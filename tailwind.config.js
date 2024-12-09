@@ -1,3 +1,4 @@
+import filters from 'tailwindcss-filters';
 /** @type {import('tailwindcss').Config} */
 export default {
     mode: 'jit',
@@ -29,7 +30,7 @@ export default {
         backdropFilter: ['responsive'] // defaults to ['responsive']
     },
     plugins: [
-        require('tailwindcss-filters'), // https://www.npmjs.com/package/tailwindcss-filters
+        filters, // https://www.npmjs.com/package/tailwindcss-filters
         function ({ addUtilities }) {
             const newUtilities = {
                 '.font-stretch-90': {

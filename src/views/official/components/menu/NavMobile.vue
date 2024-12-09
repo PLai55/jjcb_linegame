@@ -1,5 +1,5 @@
 <script setup>
-import { ref, defineProps, defineEmits } from 'vue';
+import { ref } from 'vue';
 import { AlignJustify, X } from 'lucide-vue-next';
 import { RouterLink } from 'vue-router';
 import {
@@ -48,7 +48,7 @@ const closeMenu = () => {
         >
             <X
                 v-if="isMenuOpen"
-                class="w-[46px] h-[46px] mt-[12px] top-0 right-0 absolute mr-[28px] mt-[38px]"
+                class="w-[46px] h-[46px] top-0 right-0 absolute mr-[28px] mt-[38px]"
                 @click="closeMenu"
             />
 
