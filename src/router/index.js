@@ -1,0 +1,166 @@
+import { createRouter, createWebHistory } from 'vue-router';
+import { useAuthStore } from '@/stores/useAuthStore';
+
+// Layout
+import HomeLayout from '../views/home/layout/HomeLayout';
+import OfficialLayout from '../views/official/layout/OfficialLayout';
+import PlayNowLayout from '../views/play-now/layout/PlayNowLayout';
+
+// Pages (Views)
+// Home: 首頁宣傳頁面
+import Home from '../views/home/Home';
+
+// Official: 靜態資訊頁面
+import AboutGame from '../views/official/AboutGame';
+import Topic from '../views/official/Topic';
+import Operate from '../views/official/Operate';
+import TopupPoints from '../views/official/TopupPoints';
+import HomescreenGuide from '../views/official/HomescreenGuide';
+import Login from '../views/official/Login';
+import TermsOfService from '../views/official/TermsOfService';
+import PrivacyPolicy from '../views/official/PrivacyPolicy';
+import GameRule from '../views/official/GameRule';
+
+// Play Now: 遊戲頁面
+import PlayNowLogin from '../views/play-now/Login';
+import PlayNowLobby from '../views/play-now/Lobby';
+
+// Errors
+import NotFound from '../views/errors/NotFound';
+
+// Official 頁面的選單
+export const officialMenuItems = [
+    {
+        path: '/about-game',
+        name: 'about-game',
+        component: AboutGame,
+        label: '遊戲介紹'
+    },
+    {
+        path: '/topic',
+        name: 'topic',
+        component: Topic,
+        label: '主題介紹'
+    },
+    {
+        path: '/operate',
+        name: 'operate',
+        component: Operate,
+        label: '操作說明'
+    },
+    {
+        path: '/topup-points',
+        name: 'topup-points',
+        component: TopupPoints,
+        label: '儲值點數'
+    },
+    {
+        path: '/homescreen-guide',
+        name: 'homescreen-guide',
+        component: HomescreenGuide,
+        label: '建立捷徑教學'
+    }
+];
+
+// official 導向遊戲大廳的登入頁
+export const officialLoginItem = {
+    path: '/login',
+    name: 'login',
+    component: Login,
+    label: '註冊/登入'
+};
+
+// official 其他靜態資訊頁面
+export const officialOthers = [
+    {
+        path: '/terms-of-service',
+        name: 'terms-of-service',
+        component: TermsOfService,
+        label: '服務條款'
+    },
+    {
+        path: '/privacy-policy',
+        name: 'privacy-policy',
+        component: PrivacyPolicy,
+        label: '隱私權政策'
+    },
+    {
+        path: '/game-rule',
+        name: 'game-rule',
+        component: GameRule,
+        label: '遊戲規章'
+    }
+];
+
+// 遊戲大廳的登入頁
+export const playNowItem = [
+    {
+        path: 'login',
+        name: 'play-now-login',
+        component: PlayNowLogin,
+        label: '網頁版立即玩'
+    },
+    {
+        path: 'lobby',
+        name: 'play-now-lobby',
+        component: PlayNowLobby,
+        label: ''
+    }
+];
+
+// 設定路由
+const routes = [
+    {
+        path: '/',
+        name: 'home-layout',
+        component: HomeLayout,
+        children: [{ path: '', name: 'home', component: Home }]
+    },
+    {
+        path: '/official',
+        name: 'official',
+        component: OfficialLayout,
+        children: [
+            {
+                path: '',
+                name: 'official-default',
+                redirect: '/login'
+            },
+            ...officialMenuItems, // 用於 official nav bar 選單的群組
+            officialLoginItem, // 獨立按鈕
+            ...officialOthers // 其他頁面
+        ]
+    },
+    {
+        path: '/play-now',
+        name: 'play-now',
+        component: PlayNowLayout,
+        children: [
+            {
+                path: '',
+                name: 'play-now-default',
+                redirect: '/play-now/login'
+            },
+            ...playNowItem
+        ]
+    },
+    { path: '/:catchAll(.*)*', name: 'not-found', component: NotFound }
+];
+
+// 路由配置
+const router = createRouter({
+    history: createWebHistory(import.meta.env.BASE_URL),
+    routes
+});
+
+// 權限保護: 沒有 token 禁止進入遊戲大廳頁面
+router.beforeEach((to, from, next) => {
+    const authStore = useAuthStore();
+    if (to.name === 'play-now-lobby' && !authStore.isAuthenticated) {
+        next({ name: 'play-now-login' });
+    } else {
+        next();
+    }
+});
+
+export default router;

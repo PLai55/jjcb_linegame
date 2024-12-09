@@ -1,0 +1,164 @@
+<script setup>
+import { ref, computed } from 'vue';
+
+const btnClickOutAnimate = ref(false);
+const props = defineProps({
+    size: {
+        type: String,
+        default: 'medium'
+    },
+    text: {
+        type: String,
+        default: '確定'
+    },
+    color: {
+        type: String,
+        default: 'orange'
+    },
+    icon: Function,
+    btnFn: Function,
+    disabled: {
+        type: Boolean,
+        default: false
+    }
+});
+
+const btnSize = computed(() => {
+    const customSize = {
+        mini: {
+            width: '100px',
+            height: '40px',
+            fontSize: '13px'
+        },
+        small: {
+            width: '120px',
+            height: '48px',
+            fontSize: '16px'
+        },
+        medium: {
+            width: '240px',
+            height: '56px',
+            fontSize: '19px'
+        }
+    };
+
+    return customSize[props.size];
+});
+
+const iconSize = computed(() => {
+    const customIcon = {
+        mini: {
+            width: '14px',
+            height: '14px'
+        },
+        small: {
+            width: '16px',
+            height: '16px'
+        },
+        medium: {
+            width: '24px',
+            height: '24px'
+        }
+    };
+
+    return customIcon[props.size];
+});
+
+const btnColor = computed(() => {
+    const customColor = {
+        orange: {
+            backgroundImage: `linear-gradient(135deg, #ff8700, #ff3700)`,
+            boxShadow: `0 8px 16px 0 rgba(251, 87, 35, 0.48), inset -2px -4px 2px 0 rgba(251, 141, 35, 0.72), inset 0 2px 1px 0 rgba(255, 253, 247, 0.48)`,
+            color: '#fff8e4',
+            textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
+        },
+        green: {
+            backgroundImage: `linear-gradient(135deg, #00dda4, #03a57b)`,
+            boxShadow: `0 8px 16px 0 rgba(3, 165, 123, 0.48), inset -2px -4px 2px 0 rgba(0, 221, 164, 0.72), inset 0 2px 1px 0 rgba(255, 253, 247, 0.48)`,
+            color: '#fff8e4',
+            textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
+        },
+        yellow: {
+            backgroundImage: `linear-gradient(135deg, #fbc323, #fb8d23)`,
+            boxShadow: `0 8px 16px 0 rgba(251, 141, 35, .48), inset -2px -4px 2px 0 rgba(251, 195, 35, .72), inset 0 2px 1px 0 rgba(255, 253, 247, .32)`,
+            color: '#452201',
+            textShadow: `1px 1px 0 #fff8e4`
+        },
+        white: {
+            backgroundImage: `linear-gradient(135deg, #fafafa, #e9f0f4)`,
+            boxShadow: `0 8px 16px 0 rgba(69, 34, 1, .32), inset -2px -4px 2px 0 rgba(127, 63, 2, .16), inset 0 2px 1px 0 #fafafa`,
+            color: '#452201',
+            textShadow: `1px 1px 0 #fff8e4`
+        },
+        lineGreen: {
+            backgroundColor: '#06c755',
+            boxShadow: `0 8px 16px 0 rgba(6, 199, 85, .48), inset -2px -4px 6px 0 rgba(6, 199, 85, .72), inset 0 2px 1px 0 rgba(255, 253, 247, .48)`,
+            color: '#fafafa',
+            textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
+        },
+        fbBlue: {
+            backgroundColor: '#4267b2',
+            boxShadow: `0 8px 16px 0 rgba(66, 103, 178, .48), inset -2px -4px 2px 0 rgba(83, 131, 227, .72), inset 0 2px 1px 0 rgba(255, 253, 247, .48)`,
+            color: '#fafafa',
+            textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
+        }
+    };
+
+    return customColor[props.color];
+});
+
+const handleBtnClick = async () => {
+    // 觸發 leave 動畫
+    btnClickOutAnimate.value = true;
+
+    setTimeout(() => {
+        // 執行 btnFn 前，重設動畫初始值
+        btnClickOutAnimate.value = false;
+
+        // 執行按鈕外部功能
+        props.btnFn();
+    }, 50);
+};
+</script>
+
+<template>
+    <Transition
+        v-show="!btnClickOutAnimate"
+        leave-active-class="animate__animated animate__bounceOut"
+    >
+        <div
+            class="flex justify-center items-center flex-col hover:cursor-pointer"
+        >
+            <button
+                type="button"
+                class="main-btn relative flex justify-center items-center flex-row bg-[#fafafa] px-[4px] py-[4px] rounded-[28px]"
+                :style="btnSize"
+                @click="handleBtnClick"
+                :disabled="props.disabled"
+            >
+                <div
+                    class="w-full h-full flex justify-center items-center flex-row font-extrabold rounded-[28px] font-stretch-90"
+                    :style="btnColor"
+                >
+                    <component
+                        :is="props.icon"
+                        class="w-fit h-fit mr-[8px]"
+                        :style="iconSize"
+                    />
+                    {{ text }}
+                </div>
+
+                <div
+                    v-if="props.disabled"
+                    class="mask absolute inset-0 bg-[#fafafa] opacity-50 flex justify-center items-center rounded-[28px]"
+                ></div>
+            </button>
+        </div>
+    </Transition>
+</template>
+
+<style scoped>
+.main-btn {
+    box-shadow: 0 8px 16px 0 rgba(69, 34, 1, 0.32);
+}
+</style>

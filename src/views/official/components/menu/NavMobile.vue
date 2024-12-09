@@ -1,0 +1,148 @@
+<script setup>
+import { ref, defineProps, defineEmits } from 'vue';
+import { AlignJustify, X } from 'lucide-vue-next';
+import { RouterLink } from 'vue-router';
+import {
+    officialMenuItems,
+    officialLoginItem,
+    playNowItem
+} from '@/router/index.js';
+
+const openPlayNow = () => {
+    const url = '/play-now/login';
+    const windowWidth = 390;
+    const windowHeight = 900;
+    const left = (screen.width - windowWidth) / 2;
+    const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=0,left=${left}`;
+    window.open(url, '_blank', options);
+};
+
+const props = defineProps(['modelValue']);
+const emit = defineEmits(['update:modelValue']);
+
+const isMenuOpen = ref(props.modelValue);
+const openMenu = () => {
+    console.log('open menu');
+    isMenuOpen.value = true;
+    emit('update:modelValue', isMenuOpen.value);
+};
+
+const closeMenu = () => {
+    console.log('close menu');
+    isMenuOpen.value = false;
+    emit('update:modelValue', isMenuOpen.value);
+};
+</script>
+
+<template>
+    <div class="w-fit absolute top-0 right-0 mr-[20px]">
+        <AlignJustify
+            v-if="!isMenuOpen"
+            class="w-[46px] h-[46px] mt-[12px]"
+            @click="openMenu"
+        />
+
+        <div
+            v-if="isMenuOpen"
+            class="w-[100vw] h-[100vh] fixed top-0 left-0 z-50 backdrop-blur-[10px]"
+        >
+            <X
+                v-if="isMenuOpen"
+                class="w-[46px] h-[46px] mt-[12px] top-0 right-0 absolute mr-[28px] mt-[38px]"
+                @click="closeMenu"
+            />
+
+            <div class="w-full h-fit top-0 mt-[120px]">
+                <ul class="flex-col flex justify-center text-left pl-[28px]">
+                    <RouterLink
+                        v-for="item in officialMenuItems"
+                        :key="item.label"
+                        :to="item.path"
+                        class="font-extrabold"
+                    >
+                        <li
+                            class="nav-item"
+                            :class="{
+                                'active-underline': $route.path === item.path
+                            }"
+                        >
+                            <h3
+                                class="font-extrabold text-[#001b3b] font-stretch-90"
+                            >
+                                {{ item.label }}
+                            </h3>
+                        </li>
+                    </RouterLink>
+                </ul>
+            </div>
+
+            <div class="w-full h-fit top-0 mt-[120px]">
+                <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
+                    <li class="btn-login px-[26px] mt-[12px] font-stretch-90">
+                        <RouterLink
+                            :to="officialLoginItem.path"
+                            class="font-bold"
+                        >
+                            {{ officialLoginItem.label }}
+                        </RouterLink>
+                    </li>
+                    <li class="px-[26px] pt-[12px]">
+                        <button
+                            type="button"
+                            @click="openPlayNow"
+                            class="btn-play-now font-bold font-stretch-90"
+                        >
+                            {{ playNowItem[0].label }}
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</template>
+
+<style scoped>
+.btn-login {
+    width: 120px;
+    height: 40px;
+    background-image: linear-gradient(135deg, #ff8700, #ff3700);
+    box-shadow:
+        0 8px 16px 0 rgba(251, 87, 35, 0.48),
+        inset 0 -3px 0 0 rgba(251, 141, 35, 0.72),
+        inset 0 2px 4px 0 rgba(250, 250, 250, 0.32);
+    color: #fafafa;
+    text-shadow: 1px 1px 0 rgba(0, 27, 59, 0.48);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fafafa;
+    text-shadow: 1px 1px 0 rgba(0, 27, 59, 0.48);
+}
+
+.btn-play-now {
+    width: 120px;
+    height: 40px;
+    background-image: linear-gradient(110deg, #00dda4, #03a57b);
+    box-shadow:
+        0 8px 16px 0 rgba(3, 165, 123, 0.48),
+        inset -2px -4px 2px 0 rgba(0, 221, 164, 0.72),
+        inset 0 2px 1px 0 rgba(255, 253, 247, 0.48);
+    color: #fafafa;
+    text-shadow: 1px 1px 0 rgba(0, 27, 59, 0.48);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    margin: 0 16px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fafafa;
+    text-shadow: 1px 1px 0 rgba(0, 27, 59, 0.48);
+    cursor: pointer;
+}
+</style>

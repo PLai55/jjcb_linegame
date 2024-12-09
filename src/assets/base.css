@@ -1,0 +1,112 @@
+:root,
+html {
+    background: #fff;
+    color: #452201;
+    font-size: 16px;
+    font-family: 'Archivo', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    /* font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        Oxygen,
+        Ubuntu,
+        Cantarell,
+        'Fira Sans',
+        'Droid Sans',
+        'Helvetica Neue',
+        sans-serif; */
+
+    h1 {
+        font-size: 4rem;
+        text-shadow: 1px 1px 0 #fff8e4;
+        font-weight: 800;
+    }
+
+    h2 {
+        font-size: 3rem;
+        text-shadow: 1px 1px 0 #fff8e4;
+        font-weight: 800;
+    }
+
+    h3 {
+        font-size: 2.25rem;
+        text-shadow: 1px 1px 0 #fff8e4;
+        font-weight: 800;
+    }
+
+    h4 {
+        font-size: 1.75rem;
+        text-shadow: 1px 1px 0 #fff8e4;
+        font-weight: 800;
+    }
+
+    h5 {
+        font-size: 1.5rem;
+        text-shadow: 1px 1px 0 #fff8e4;
+        font-weight: 800;
+    }
+
+    h6 {
+        font-size: 1.25rem;
+        text-shadow: 1px 1px 0 #fff8e4;
+        font-weight: 800;
+    }
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    -webkit-user-select: none;
+    user-select: none;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-weight: 500;
+}
+
+body {
+    min-height: 100vh;
+    transition:
+        color 0.5s,
+        background-color 0.5s;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    font-weight: 500;
+    font-stretch: 100%;
+    color: #452201;
+
+    /* vue3-datepicker 樣式 */
+    --vdp-selected-bg-color: rgb(244 182 63);
+    --vdp-current-date-outline-color: rgba(69, 34, 1, 0.8);
+
+    /* .v3dp__input_wrapper {
+        input {
+            outline: none;
+        }
+    } */
+
+    .v3dp__popout {
+        width: 108% !important;
+        position: fixed !important;
+        left: -4%;
+        margin-top: 24px !important;
+    }
+
+    /* Footer */
+    .divider-bottom {
+        border-bottom: solid 1px rgba(178, 187, 196, 0.32);
+    }
+
+    .divider-right {
+        border-right: solid 1px rgba(178, 187, 196, 0.32);
+    }
+
+    .divider-left {
+        border-left: 1px solid rgba(178, 187, 196, 0.32);
+    }
+}
