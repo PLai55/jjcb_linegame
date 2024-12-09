@@ -31,11 +31,17 @@ const menuItems = shallowRef([
         title: ['個人中心', '限紅退水', '遊戲明細'],
         defaultActiveIndex: 2
     },
+    // {
+    //     icon: Mail,
+    //     text: '郵件',
+    //     content: defineAsyncComponent(() => import('../nav-views/MailBox.vue')),
+    //     title: '郵件'
+    // },
     {
         icon: Mail,
-        text: '郵件',
-        content: defineAsyncComponent(() => import('../nav-views/MailBox.vue')),
-        title: '郵件'
+        text: '聊天',
+        content: defineAsyncComponent(() => import('../nav-views/Chat.vue')),
+        title: '聊天'
     },
     {
         icon: User,
