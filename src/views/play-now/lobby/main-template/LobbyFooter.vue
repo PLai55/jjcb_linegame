@@ -1,7 +1,7 @@
 <script setup>
 import { ref, shallowRef, defineAsyncComponent, onMounted } from 'vue';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
-import { Gift, Trophy, Mail, User } from 'lucide-vue-next';
+import { Apple, Gift, Store, Mail, User } from 'lucide-vue-next';
 import ingot from '@/assets/images/play-now/ingot.png';
 import PopupBox from '@/components/feedback/PopupBox';
 import { useLoading } from '@/vue-hooks/useLoading';
@@ -11,7 +11,7 @@ const { isLoaded } = useLoading('banner', emit);
 
 const menuItems = shallowRef([
     {
-        icon: Gift,
+        icon: Apple,
         text: '活動',
         content: defineAsyncComponent(
             () => import('../nav-views/Promotions.vue')
@@ -19,29 +19,22 @@ const menuItems = shallowRef([
         title: ['活動', '公告']
     },
     {
-        icon: Trophy,
-        text: '排行榜',
-        content: defineAsyncComponent(() => import('../nav-views/Ranking.vue')),
-        title: '富豪榜'
+        icon: Gift,
+        text: '贈禮',
+        content: defineAsyncComponent(() => import('../nav-views/Gift.vue')),
+        title: '贈禮'
     },
     {
-        icon: 'ingot',
-        text: '遊戲明細',
-        content: defineAsyncComponent(() => import('../nav-views/Mine.vue')),
-        title: ['個人中心', '限紅退水', '遊戲明細'],
-        defaultActiveIndex: 2
+        icon: Store,
+        text: '商城',
+        content: defineAsyncComponent(() => import('../nav-views/Charge.vue')),
+        title: '商城'
     },
-    // {
-    //     icon: Mail,
-    //     text: '郵件',
-    //     content: defineAsyncComponent(() => import('../nav-views/MailBox.vue')),
-    //     title: '郵件'
-    // },
     {
         icon: Mail,
-        text: '聊天',
+        text: '郵件', // 此頁功能為聊天室，但客戶設計稿標題寫的是郵件
         content: defineAsyncComponent(() => import('../nav-views/Chat.vue')),
-        title: '聊天'
+        title: '郵件'
     },
     {
         icon: User,

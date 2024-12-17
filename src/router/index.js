@@ -24,6 +24,8 @@ import GameRule from '../views/official/GameRule';
 // Play Now: 遊戲頁面
 import PlayNowLogin from '../views/play-now/Login';
 import PlayNowLobby from '../views/play-now/Lobby';
+import ChargeSuccess from '../views/play-now/lobby/nav-views/charge/Success';
+import ChargeFail from '../views/play-now/lobby/nav-views/charge/Fail';
 
 // Errors
 import NotFound from '../views/errors/NotFound';
@@ -104,6 +106,18 @@ export const playNowItem = [
         path: 'lobby',
         name: 'play-now-lobby',
         component: PlayNowLobby,
+        label: ''
+    },
+    {
+        path: 'charge/success',
+        name: 'charge-success',
+        component: ChargeSuccess,
+        label: ''
+    },
+    {
+        path: 'charge/fail',
+        name: 'charge-fail',
+        component: ChargeFail,
         label: ''
     }
 ];
