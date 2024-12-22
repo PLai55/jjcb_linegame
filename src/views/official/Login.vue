@@ -11,7 +11,7 @@ import DividerMini from '@/components/visuals/DividerMini';
         <div
             class="w-full h-auto flex justify-center items-center flex-col text-center pb-[40px]"
         >
-            <p>使用手機掃描QRCode開啟嘿鳳梨遊戲大廳！</p>
+            <p>使用手機掃描QRCode開啟金金財寶遊戲大廳！</p>
             <div class="w-[300px] h-[300px]">
                 <img
                     src="@/assets/images/official/qr-code.png"
