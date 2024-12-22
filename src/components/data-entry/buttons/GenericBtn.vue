@@ -32,7 +32,7 @@ const btnSize = computed(() => {
         },
         small: {
             width: '120px',
-            height: '48px',
+            height: '42px',
             fontSize: '16px'
         },
         medium: {
@@ -67,16 +67,13 @@ const iconSize = computed(() => {
 const btnColor = computed(() => {
     const customColor = {
         orange: {
-            backgroundImage: `linear-gradient(135deg, #ff8700, #ff3700)`,
-            boxShadow: `0 8px 16px 0 rgba(251, 87, 35, 0.48), inset -2px -4px 2px 0 rgba(251, 141, 35, 0.72), inset 0 2px 1px 0 rgba(255, 253, 247, 0.48)`,
-            color: '#fff8e4',
-            textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
+            backgroundImage: `linear-gradient(-90deg, #ff8700, #ff3700)`,
+            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
         },
         green: {
-            backgroundImage: `linear-gradient(135deg, #00dda4, #03a57b)`,
-            boxShadow: `0 8px 16px 0 rgba(3, 165, 123, 0.48), inset -2px -4px 2px 0 rgba(0, 221, 164, 0.72), inset 0 2px 1px 0 rgba(255, 253, 247, 0.48)`,
+            backgroundImage: `linear-gradient(-90deg, #00dda4, #03a57b)`,
             color: '#fff8e4',
-            textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
+            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
         },
         yellow: {
             backgroundImage: `linear-gradient(135deg, #fbc323, #fb8d23)`,
@@ -101,6 +98,11 @@ const btnColor = computed(() => {
             boxShadow: `0 8px 16px 0 rgba(66, 103, 178, .48), inset -2px -4px 2px 0 rgba(83, 131, 227, .72), inset 0 2px 1px 0 rgba(255, 253, 247, .48)`,
             color: '#fafafa',
             textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
+        },
+        purple: {
+            backgroundImage: `linear-gradient(-90deg, #d5008d, #a8026f)`,
+            color: '#fff8e4',
+            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
         }
     };
 
@@ -131,13 +133,13 @@ const handleBtnClick = async () => {
         >
             <button
                 type="button"
-                class="main-btn relative flex justify-center items-center flex-row bg-[#fafafa] px-[4px] py-[4px] rounded-[28px]"
+                class="main-btn relative flex justify-center items-center flex-row rounded-[28px]"
                 :style="btnSize"
                 @click="handleBtnClick"
                 :disabled="props.disabled"
             >
                 <div
-                    class="w-full h-full flex justify-center items-center flex-row font-extrabold rounded-[28px] font-stretch-90"
+                    class="w-full h-full flex justify-center items-center flex-row font-extrabold rounded-[28px]"
                     :style="btnColor"
                 >
                     <component
@@ -159,6 +161,18 @@ const handleBtnClick = async () => {
 
 <style scoped>
 .main-btn {
-    box-shadow: 0 8px 16px 0 rgba(69, 34, 1, 0.32);
+    box-shadow: 0 3px 5px 0 rgba(0, 0, 0, 0.32);
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translateY(-50%) translateX(-50%);
+        width: 97%;
+        height: 95%;
+        border: 1px solid #fff8e4;
+        border-radius: 28px;
+    }
 }
 </style>

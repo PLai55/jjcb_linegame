@@ -155,7 +155,7 @@ const formattedPrizeX = computed(() => {
     position: relative;
     top: 0;
     margin: 0 auto;
-    right: -20px;
+    right: 0px;
     margin-top: -14px;
     padding: 0 12px 0 12px;
     z-index: 33;

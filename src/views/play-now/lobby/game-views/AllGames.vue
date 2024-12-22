@@ -34,7 +34,7 @@ onMounted(() => {
     <div class="max-w-[430px] w-full h-full">
         <GameCardsSlider />
         <!-- <BandAidCard /> -->
-        <Divider :title="`全部遊戲`" class="mb-[24px] mt-[-36px]" />
+        <Divider :title="`全部遊戲`" class="mb-[24px] mt-[-50px]" />
         <GameListCapitalTemplate v-if="gameData.length" :data="gameData" />
     </div>
 </template>

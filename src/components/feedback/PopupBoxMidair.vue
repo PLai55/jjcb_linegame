@@ -88,19 +88,19 @@ watch(
             <Transition enter-active-class="animate__animated animate__zoomIn">
                 <div
                     v-show="contentInAnimate"
-                    class="popup w-[92.5%] h-fit min-w-[340px] max-w-[430px] bg-[#fafafa] border-[#f4b63f] border-[8px] rounded-[24px]"
+                    class="popup w-[83%] h-fit min-w-[340px] max-w-[430px] bg-[#5c4264]"
                 >
                     <!-- Popup 標題 -->
                     <div
-                        class="popup-header w-full h-[72px] absolute left-[50%] top-[-54px] z-10 transform translate-x-[-50%] translate-y-[0] rounded-[16px] flex justify-center items-center flex-row text-[14px] font-extrabold overflow-hidden font-stretch-90"
+                        class="popup-header w-[70%] h-[45px] absolute left-[50%] top-[-25px] z-10 transform translate-x-[-50%] translate-y-[0] rounded-full flex justify-center items-center flex-row font-extrabold overflow-hidden font-stretch-90 bg-[#935eaa]"
                     >
                         <div
                             v-if="!isTitleArray"
-                            class="header-box w-[70%] h-[60%] mt-[-18px] mb-0 mx-auto flex justify-center items-center flex-row"
+                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row"
                         >
                             <div class="title-wrapper">
                                 <span
-                                    class="text-[#fff8e4] pt-[8px]"
+                                    class="font-black tracking-wider"
                                     :class="textClass"
                                 >
                                     {{ titleComponent }}
@@ -110,7 +110,7 @@ watch(
 
                         <div
                             v-else
-                            class="header-box w-[70%] h-[60%] mt-[-18px] mb-0 mx-auto flex justify-center items-center flex-row"
+                            class="header-box w-[70%] mb-0 mx-auto flex justify-center items-center flex-row"
                         >
                             <div
                                 v-for="(title, index) in titleComponent"
@@ -119,10 +119,7 @@ watch(
                                 class="title-wrapper hover: cursor-pointer"
                                 @click="setActiveIndex(index)"
                             >
-                                <span
-                                    class="text-[#fff8e4] pt-[8px]"
-                                    :class="textClass"
-                                >
+                                <span class="text-[#fff8e4]" :class="textClass">
                                     {{ title }}
                                 </span>
                             </div>
@@ -132,7 +129,7 @@ watch(
                     <component
                         :is="contentComponent"
                         :activeTabProp="activeIndex"
-                        class="min-h-fit"
+                        class="min-h-fit text-[#faf9fa]"
                     />
                 </div>
             </Transition>
@@ -151,12 +148,12 @@ watch(
                     >
                         <div
                             v-show="!closeBtnOutAnimate"
-                            class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
+                            class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
                         >
                             <button @click="closePopup">
                                 <X
                                     :stroke-width="4"
-                                    class="w-[24px] h-[24px] text-[#7f3f02]"
+                                    class="w-[24px] h-[24px] text-[#f2f1f3]"
                                 />
                             </button>
                         </div>
@@ -169,18 +166,17 @@ watch(
 
 <style scoped>
 .popup {
+    border-image: url(@/assets/images/play-now/popup-frame.png) 50 fill/38px/8px;
     position: relative;
     margin: 0 auto;
     top: 50%;
     transform: translateY(-50%);
 }
 .popup-header {
-    background-image: url(@/assets/images/play-now/cloth-strip.png);
     background-size: 100% 100%;
 
     .active span {
         height: 28px;
-        padding: 4px 8px;
         border-radius: 100px;
         -webkit-backdrop-filter: blur(2px);
         backdrop-filter: blur(2px);
@@ -191,6 +187,16 @@ watch(
         background-color: rgba(69, 34, 1, 0.16);
     }
 
+    &::after {
+        content: '';
+        position: absolute;
+        width: 98%;
+        height: 94%;
+        border-radius: 1000px;
+        border-color: #da90b7;
+        border-width: 1px;
+    }
+
     .title-wrapper {
         flex: 1 1;
         height: 28px;
@@ -198,12 +204,9 @@ watch(
         justify-content: center;
         align-items: center;
         flex-direction: row;
-        font-size: 14px;
-        font-weight: 800;
-        font-stretch: 90%;
-        color: #fff8e4;
-        text-shadow: 1px 1px 0 rgba(69, 34, 1, 0.48);
-        padding: 0;
+        background: linear-gradient(0deg, #e7c761 0%, #ffffff 100%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
         white-space: nowrap;
         position: relative;
     }
@@ -229,6 +232,6 @@ watch(
 }
 
 .text-medium {
-    font-size: 26px;
+    font-size: 20px;
 }
 </style>

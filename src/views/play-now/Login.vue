@@ -2,6 +2,7 @@
 import { ref, provide, shallowRef, defineAsyncComponent, onMounted } from 'vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
+import LoginBtn from '@/components/data-entry/buttons/LoginBtn';
 import {
     MessageCircle,
     Facebook,
@@ -13,14 +14,13 @@ import { useRouter } from 'vue-router';
 import { getLineLoginUrl } from '@/api/auth/line/getLineLoginUrl';
 import { lineCallback } from '@/api/auth/line/lineCallback';
 import { useAuthStore } from '@/stores/useAuthStore';
-import Flakes from './login/Flakes';
 import liff from '@line/liff';
+import LineIcon from './login/LineIcon.vue';
 
-// TODO: Demo用的，直接登入
+// Demo用的，直接登入
 import { login } from '@/api/auth/login';
 import { BGMPlay } from '@/utils/bgmManager';
 
-const logoInAnimate = ref(false);
 const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
 
@@ -47,12 +47,10 @@ const closeAdultAlert = () => {
     currentContent.value = null;
 };
 
-// TODO: Demo 用的，直接登入
+// Demo 用的，直接登入，正式版本要關閉
 const directLogin = async () => {
-    // authStore.setDirectLoginMode(); // 啟用直接登入模式
-    // router.push('/play-now/lobby');
-
     try {
+        // 直接寫死，使用 Nash 的測試用帳密
         const response = await login('nashtest0000001', '1234qweR');
         console.log('response!!!!! = ' + response);
         if (response.status === 'ok') {
@@ -87,10 +85,10 @@ const checkIsAgentLink = () => {
 const lineCode = ref(null);
 
 const openByLineApp = async () => {
-    window.location.href = 'https://liff.line.me/2005494894-J9Pl6Ba5';
     // 直接觸發 Line App 開啟頁面，並授權 Line 登入並導向
+    window.location.href = 'https://liff.line.me/2006698562-ZxR8GMNK'; // Line Console 的 LIFF URL
     liff.init({
-        liffId: '2005494894-J9Pl6Ba5', // Line Developer Console 的 LIFF ID
+        liffId: '2006698562-ZxR8GMNK', // Line Developer Console 後台的 LIFF ID
         withLoginOnExternalBrowser: true
     })
         .then(() => {
@@ -122,16 +120,22 @@ const lineLogin = async () => {
     const isSafari = /safari/.test(userAgent);
     // const isDDG = /ddg/.test(userAgent); // DuckDuckGo 不額外處理，因為 DDG 預設在 iOS 會遵循 Safari 的規則，在 Android 會遵循 Chrome 的規則
 
+    // ========== 特殊處理: 針對前端瀏覽器的除錯，Line 官方已整合在 LIFF V2 框架（V1 已棄用） ========== //
+    // 針對 iOS 的 Chrome, Firefox, Brave 以及其他半殘瀏覽器，需使用 openByLineApp
+    // 強制開啟 Line 官方的 LIFF(Line Frontend Framework) URL 登入頁
     if (isIOS && (isChrome || isFirefox || (isMobile && !isSafari))) {
+        console.log('使用 Line LIFF');
         // === iOS 的 Chrome, Firefox, Brave 瀏覽器 ===//
         // Brave 判斷: isIOS && isMobile
         // iOS 的 Firefox & Brave 無法自動開啟 Line App
         openByLineApp();
     } else if (isAndroid && ((isMobile && !isChrome) || isFirefox)) {
+        console.log('使用 Line LIFF');
         // === Android 的 Brave 瀏覽器 === //
         // Brave 判斷: isAndroid && isMobile
         openByLineApp();
     } else {
+        console.log('使用後端 getLineLogin API');
         // === iOS Safari && Android Chrome, Firefox && 電腦版網頁 === //
         try {
             const response = await getLineLoginUrl();
@@ -214,9 +218,6 @@ const accountLogin = () => {
 
 onMounted(() => {
     // 處理動畫
-    setTimeout(() => {
-        logoInAnimate.value = true;
-    }, 150);
 
     setTimeout(() => {
         lineBtnInAnimate.value = true;
@@ -232,91 +233,35 @@ onMounted(() => {
     <div
         class="login-wrapper max-w-[430px] w-full h-full overflow-hidden bg-[#fff8e4] relative flex flex-col items-center text-center mx-auto my-0"
     >
-        <Transition>
-            <div class="light-box z-10"></div>
-        </Transition>
-
-        <Flakes />
         <div
-            class="w-full h-full flex justify-center items-center flex-col z-20"
+            class="w-full h-full flex justify-end mb-[40px] items-center flex-col z-20"
         >
-            <div class="logo-area">
-                <Transition
-                    enter-active-class="animate__animated animate__bounceIn"
-                >
-                    <div
-                        v-show="logoInAnimate"
-                        class="logo-box px-[24px] py-[64px] w-full h-fit"
-                    >
-                        <img
-                            src="@/assets/images/pineapple-logo.png"
-                            alt=""
-                            class="w-full h-full"
-                        />
-                    </div>
-                </Transition>
-            </div>
             <div class="btns-box mt-0 pt-0">
                 <Transition
                     enter-active-class="animate__animated animate__bounceIn"
                 >
-                    <GenericBtn
+                    <LoginBtn
                         v-show="lineBtnInAnimate"
                         :size="`medium`"
-                        :text="`直接登入`"
-                        :color="`lineGreen`"
-                        :btnFn="directLogin"
-                        class="mb-[28px]"
-                        :icon="MessageCircle"
-                    />
-                </Transition>
-                <!-- <Transition
-                    enter-active-class="animate__animated animate__bounceIn"
-                >
-                    <GenericBtn
-                        v-show="lineBtnInAnimate"
-                        :size="`medium`"
-                        :text="`LINE登入`"
+                        :text="`Line登入`"
                         :color="`lineGreen`"
                         :btnFn="lineLogin"
-                        class="mb-[28px]"
-                        :icon="MessageCircle"
+                        class="mb-[20px]"
+                        :icon="LineIcon"
                     />
-                </Transition> -->
-                <!-- <GenericBtn
-                    :size="`medium`"
-                    :text="`Facebook登入`"
-                    :color="`fbBlue`"
-                    class="mb-[28px]"
-                    :icon="Facebook"
-                /> -->
-                <!-- <Transition
+                </Transition>
+                <Transition
                     enter-active-class="animate__animated animate__bounceIn"
                 >
-                    <GenericBtn
+                    <LoginBtn
                         v-show="accountBtnInAnimate"
                         :size="`medium`"
-                        :text="`帳號登入`"
-                        :color="`yellow`"
-                        class="mb-[28px]"
-                        :btnFn="accountLogin"
-                        :icon="CircleUserRound"
+                        :text="`已有金金財寶帳號`"
+                        :color="`purple`"
+                        :btnFn="directLogin"
                     />
-                </Transition> -->
-                <!-- <GenericBtn
-                    :size="`medium`"
-                    :text="`簡訊登入`"
-                    :color="`white`"
-                    class="mb-[28px]"
-                    :icon="MessageCircleMore"
-                /> -->
+                </Transition>
             </div>
-        </div>
-
-        <div class="footer-money">
-            <div class="money-a"></div>
-            <div class="money-b"></div>
-            <div class="money-c"></div>
         </div>
 
         <!-- Popup: Adult Alert  -->
@@ -340,25 +285,10 @@ onMounted(() => {
 
 <style scoped>
 .login-wrapper {
-    background-image: url('@/assets/images/play-now/login-bg.jpg');
-    background-size: 100% 100%;
+    background-image: url('@/assets/images/play-now/login-bg.png');
+    background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
-
-    .light-box {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        top: -25%;
-        left: 0;
-
-        background-image: url('@/assets/images/play-now/bg-light.png');
-        background-position: center center;
-        background-size: contain;
-        background-repeat: no-repeat;
-        animation: rotate-animation 30s linear 2.5s infinite;
-        opacity: 0;
-    }
 
     .btns-box {
         width: 240px;
@@ -367,109 +297,6 @@ onMounted(() => {
         justify-content: center;
         align-items: center;
         flex-direction: column;
-    }
-
-    .footer-money {
-        width: 110%;
-        height: 30vh;
-        left: -5%;
-        display: flex;
-        justify-content: center;
-        perspective: 1000px;
-        transform-style: preserve-3d;
-        overflow: hidden;
-        align-items: flex-end;
-        flex-direction: column;
-
-        .money-a,
-        .money-b,
-        .money-c {
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            bottom: -50px;
-            left: 0;
-            background-position: center center;
-            background-size: contain;
-            background-repeat: no-repeat;
-            animation-duration: 6s;
-            animation-timing-function: ease-in-out;
-            animation-iteration-count: infinite;
-        }
-
-        .money-a {
-            background-image: url('@/assets/images/play-now/money-a.png');
-            animation-name: float-a;
-        }
-
-        .money-b {
-            background-image: url('@/assets/images/play-now/money-b.png');
-            animation-name: float-b;
-        }
-
-        .money-c {
-            background-image: url('@/assets/images/play-now/money-c.png');
-            animation-name: float-c;
-        }
-    }
-}
-
-@keyframes rotate-animation {
-    0% {
-        transform: rotate(0deg) scale(1.2);
-        opacity: 0.05;
-    }
-    25% {
-        transform: rotate(-90deg) scale(2);
-        opacity: 0.1;
-    }
-    50% {
-        transform: rotate(-180deg) scale(2.4);
-        opacity: 0.2;
-    }
-    75% {
-        transform: rotate(-270deg) scale(2);
-        opacity: 0.1;
-    }
-    100% {
-        transform: rotate(-360deg) scale(1.2);
-        opacity: 0.05;
-    }
-}
-
-@keyframes float-a {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-20px);
-    }
-}
-
-@keyframes float-b {
-    0%,
-    100% {
-        transform: translateY(-10px);
-    }
-    25% {
-        transform: translateY(-5px);
-    }
-    75% {
-        transform: translateY(-15px);
-    }
-}
-
-@keyframes float-c {
-    0%,
-    100% {
-        transform: translateY(10px);
-    }
-    33% {
-        transform: translateY(0px);
-    }
-    66% {
-        transform: translateY(15px);
     }
 }
 </style>

@@ -174,7 +174,7 @@ onMounted(() => {
 
 <template>
     <header
-        class="lobby-header max-w-[430px] w-full h-[56px] px-[8px] py-[8px] flex justify-between items-center flex-row fixed top-0 z-50 bg-[#174945]"
+        class="lobby-header max-w-[430px] w-full h-[56px] px-[8px] py-[8px] flex justify-between items-center flex-row fixed top-0 z-50 bg-[#940c0c]"
     >
         <!-- LEFT AREA: 用戶頭像 & 用戶名稱 & VIP等級-->
         <div class="flex justify-start items-center flex-row text-[#fff8e4]">
@@ -252,13 +252,19 @@ onMounted(() => {
 
 <style scoped>
 .lobby-header {
-    background-image: linear-gradient(
-            to bottom,
-            rgba(69, 34, 1, 0.48),
-            rgba(69, 34, 1, 0)
-        ),
+    background-image: linear-gradient(to bottom, #431515, #43151500),
         linear-gradient(to bottom, rgba(69, 34, 1, 0.48), rgba(69, 34, 1, 0));
     transform: translateZ(0);
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1.5px;
+        background-color: #ffd67f;
+    }
 }
 
 .user-level {

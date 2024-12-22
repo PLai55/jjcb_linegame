@@ -85,7 +85,7 @@ const startGame = async (gameID) => {
 <template>
     <!-- 遊戲卡片 Green -->
     <div
-        class="top-games-card relative w-[98%] h-fit left-[1%] top-0 mt-[48px] mb-[8px] active text-[#ffffff] bg-[#172a28] rounded-[50px] flex justify-start items-start flex-row pt-[54px] pr-0 pb-[24px] pl-[2px]"
+        class="top-games-card relative w-[88%] left-[50%] translate-x-[-50%] h-fit top-0 mt-[48px] mb-[8px] active text-[#ffffff] flex justify-start items-start flex-row pt-[54px] pr-0 pb-[24px] pl-[2px]"
     >
         <div
             class="game-card-title w-[210px] h-[70px] absolute top-[-35px] left-[50%]"
@@ -93,7 +93,7 @@ const startGame = async (gameID) => {
             <div
                 class="title-text-box font-stretch-90 text-[19px] font-extrabold text-[#fff8e4] text-center mt-[8px]"
             >
-                <div class="mt-[19px]">{{ props.title }}</div>
+                <div class="mt-[20px] text-[17px]">{{ props.title }}</div>
             </div>
         </div>
 
@@ -185,15 +185,27 @@ const startGame = async (gameID) => {
 
 <style scoped>
 .top-games-card {
-    box-shadow:
-        inset 0 0 0 1px #65aa83,
-        inset 0 0 0 7px #327e7b,
-        inset 0 0 0 8px #285178,
-        0 4px 8px 0 rgba(69, 34, 1, 0.48),
-        0 0 16px 0 #fff8e4;
+    background-image: radial-gradient(
+        circle,
+        rgba(190, 86, 143, 1) 0%,
+        rgba(92, 40, 103, 1) 100%
+    );
     flex-shrink: 0;
     z-index: -1;
     opacity: 0.72;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 96%;
+        height: 96%;
+        border-image: url(@/assets/images/play-now/top-games-frame.png) 65
+            fill/38px round;
+        z-index: -1;
+    }
 
     .game-card-title {
         background-image: url(@/assets/images/play-now/game-card-cloth-strip.png);
@@ -256,8 +268,8 @@ const startGame = async (gameID) => {
 
         .s-card-box {
             .s-card {
-                width: 110px;
-                height: 110px;
+                width: 95px;
+                height: 95px;
                 margin-top: -24px;
                 position: relative;
                 margin-bottom: 4px;

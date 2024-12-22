@@ -12,12 +12,12 @@ const aboutUsItems = [
     },
     {
         name: '官方LINE@',
-        info: '@pineapple >',
+        info: '@金金財寶 >',
         icon: MessageCircle
     },
     {
         name: 'Facebook',
-        info: '嘿鳳梨粉絲團',
+        info: '金金財寶粉絲團',
         icon: Facebook
     },
     {

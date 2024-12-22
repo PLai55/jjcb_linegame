@@ -4,6 +4,7 @@ import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { Apple, Gift, Store, Mail, User } from 'lucide-vue-next';
 import ingot from '@/assets/images/play-now/ingot.png';
 import PopupBox from '@/components/feedback/PopupBox';
+import FooterIcon from '../components/footer/FooterIcon';
 import { useLoading } from '@/vue-hooks/useLoading';
 
 const emit = defineEmits(['componentLoaded']);
@@ -11,7 +12,7 @@ const { isLoaded } = useLoading('banner', emit);
 
 const menuItems = shallowRef([
     {
-        icon: Apple,
+        icon: 'activities',
         text: '活動',
         content: defineAsyncComponent(
             () => import('../nav-views/Promotions.vue')
@@ -19,25 +20,25 @@ const menuItems = shallowRef([
         title: ['活動', '公告']
     },
     {
-        icon: Gift,
+        icon: 'gift',
         text: '贈禮',
         content: defineAsyncComponent(() => import('../nav-views/Gift.vue')),
         title: '贈禮'
     },
     {
-        icon: Store,
+        icon: 'shop',
         text: '商城',
         content: defineAsyncComponent(() => import('../nav-views/Charge.vue')),
         title: '商城'
     },
     {
-        icon: Mail,
+        icon: 'mail',
         text: '郵件', // 此頁功能為聊天室，但客戶設計稿標題寫的是郵件
         content: defineAsyncComponent(() => import('../nav-views/Chat.vue')),
         title: '郵件'
     },
     {
-        icon: User,
+        icon: 'profile',
         text: '我的',
         content: defineAsyncComponent(() => import('../nav-views/Mine.vue')),
         title: ['個人中心', '限紅退水', '遊戲明細'],
@@ -79,44 +80,30 @@ onMounted(async () => {
 
 <template>
     <footer class="max-w-[430px] w-full fixed bottom-0 z-50 p-0 translate-z-0">
-        <img
-            src="@/assets/images/play-now/footer-bg-left.png"
-            alt=""
-            class="h-auto w-[20%] absolute bottom-0 left-0 z-40"
-        />
-        <img
-            src="@/assets/images/play-now/footer-bg-right.png"
-            alt=""
-            class="absolute w-[18%] h-auto bottom-[-4px] right-0 z-40"
-        />
-        <img
-            src="@/assets/images/play-now/footer-bg-center.png"
-            alt=""
-            class="w-full h-full absolute bottom-[-16px] left-0 z-40"
-        />
-
         <div
-            class="footer-menu w-full h-[92px] mt-[4px] flex justify-center items-center flex-row relative bg-top-center"
+            class="footer-menu w-full h-[70px] flex justify-center items-center flex-row relative bg-top-center"
         >
             <div
                 v-for="item in menuItems"
                 :key="item.text"
                 @click="openPopup(item)"
-                class="h-[48px] flex justify-start items-center flex-col mt-[8px] text-center hover:cursor-pointer z-50"
+                class="h-[full] flex justify-start items-center flex-col text-center hover:cursor-pointer z-50 gap-1"
             >
                 <component
-                    :is="item.icon"
-                    v-if="item.icon !== 'ingot'"
-                    class="w-[20px] h-[20px] text-[#ffffff]"
+                    :is="FooterIcon"
+                    :target="item.icon.toLowerCase()"
+                    v-if="item.icon !== 'shop'"
+                    class="h-[25px]"
                 />
-                <img
+                <component
                     v-else
-                    :src="ingot"
-                    alt=""
-                    class="top-0 mt-[-32px] mb-[2px]"
+                    :is="FooterIcon"
+                    :active="true"
+                    :target="item.icon.toLowerCase()"
+                    class="h-[55px] mt-[-29px]"
                 />
                 <div
-                    class="text relative text-[#452201] text-[12px] mt-[4px] font-extrabold font-stretch-90"
+                    class="text relative font-bold text-[#a5937e] text-[12px] font-stretch-90"
                 >
                     {{ item.text }}
                 </div>
@@ -136,15 +123,18 @@ onMounted(async () => {
 
 <style scoped>
 .footer-menu {
-    background-image: url('@/assets/images/play-now/footer.png');
+    background-image: linear-gradient(
+        180deg,
+        rgba(151, 12, 12, 1) 0%,
+        rgba(69, 21, 21, 1) 100%
+    );
     background-size: 100% 100%;
+
+    border-bottom-width: 1px;
+    border-color: #70412d;
 
     div {
         flex: 1 1;
-
-        .text {
-            text-shadow: 1px 1px 0 #fff8e4;
-        }
     }
 }
 </style>

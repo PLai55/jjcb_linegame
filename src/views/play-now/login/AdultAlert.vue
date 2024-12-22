@@ -36,7 +36,7 @@ const handleAdultAnswer = (value) => {
             <GenericBtn
                 :size="`small`"
                 :text="`未滿18歲`"
-                :color="`orange`"
+                :color="`purple`"
                 :btnFn="() => handleAdultAnswer(false)"
                 class="mt-[4px] ml-[12px]"
             />

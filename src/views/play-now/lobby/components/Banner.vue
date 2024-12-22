@@ -20,28 +20,28 @@ const { isLoaded, setLoaded } = useLoading('banner', emit);
 const banners = ref([
     {
         bgImg: banner_1
-    },
-    {
-        bgImg: banner_2
-    },
-    {
-        bgImg: banner_3
-    },
-    {
-        bgImg: banner_4
-    },
-    {
-        bgImg: banner_5
-    },
-    {
-        bgImg: banner_6
-    },
-    {
-        bgImg: banner_7
-    },
-    {
-        bgImg: banner_8
     }
+    // {
+    //     bgImg: banner_2
+    // },
+    // {
+    //     bgImg: banner_3
+    // },
+    // {
+    //     bgImg: banner_4
+    // },
+    // {
+    //     bgImg: banner_5
+    // },
+    // {
+    //     bgImg: banner_6
+    // },
+    // {
+    //     bgImg: banner_7
+    // },
+    // {
+    //     bgImg: banner_8
+    // }
 ]);
 
 onMounted(() => {
@@ -51,7 +51,7 @@ onMounted(() => {
 
 <template>
     <div id="banner" class="w-full h-[177px] mt-[56px]">
-        <Carousel :autoplay="2000" :wrap-around="true">
+        <Carousel :autoplay="0" :wrap-around="true">
             <Slide v-for="(banner, index) in banners" :key="index">
                 <div
                     class="carousel__item w-full h-full overflow-hidden bg-[#001b3b] m-0 p-0"

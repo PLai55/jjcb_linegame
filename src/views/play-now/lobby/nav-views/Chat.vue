@@ -1,12 +1,13 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 import AgoraRTM from 'agora-rtm-sdk';
+import { useAuthStore } from '@/stores/useAuthStore';
+import { agoraToken } from '@/api/member/chat/agoraToken';
 
-// Agora 配置
+// Agora 配置 // 暫時先用同一個 userId 產 agoraToken
 const appId = 'e7637d4f81124f24bbb7560cf0412220';
 const userId = '39199';
-const token =
-    '007eJxTYLC+KFn978h25oszmfmnmrracd+7/9K7THSJZG9y/AsWpS8KDKnmZsbmKSZpFoaGRiZpRiZJSUnmpmYGyWkGJoZGRkYGWZuD0hsCGRlW6YkyMjIwMTACIYjPymBsaWRsAgCpMBxU';
+const aToken = ref('');
 
 // Agora RTM 客戶端
 const signalingEngine = ref(null);
@@ -15,89 +16,91 @@ const newMessage = ref('');
 const isConnected = ref(false);
 const error = ref(null);
 
-const isLoggedIn = ref(false);
-const initRTM = async () => {
+// 由自家後端產 agora 的合規 token
+// 此為測試用，暫時都先用 userid 39199
+const getAgoraToken = async (token) => {
     try {
-        const rtm = new AgoraRTM.RTM(appId, userId);
-        console.log('rtm init: ', rtm);
+        const response = await agoraToken(token);
 
-        // Log in to Signaling
-        const result = await rtm.login({ token: token, userId: userId });
-        console.log(result);
-    } catch (status) {
-        console.log('Error');
-        console.log(status);
+        if (response.status === 'ok') {
+            console.log('Agora Token:', response.data.token);
+            aToken.value = response.data.token;
+            console.log('aToken:', aToken.value);
+            console.log('typeof aToken:', typeof aToken.value);
+
+            await initRTM();
+        }
+    } catch (error) {
+        console.error('Fetching API Error:', error);
     }
-    // try {
-    //     // 1. 檢查 SDK 版本和必要參數
-    //     console.log('RTM SDK 版本:', AgoraRTM.VERSION);
-    //     if (!appId || !userId || !token) {
-    //         throw new Error('必要參數缺失');
-    //     }
-    //     // 2. 初始化 RTM 客戶端
-    //     const rtmClient = new AgoraRTM.RTM(appId, userId, {
-    //         token: token
-    //     });
-    //     // 3. 確認 RTM 客戶端實例
-    //     if (!rtmClient) {
-    //         throw new Error('RTM 客戶端創建失敗');
-    //     }
-    //     console.log('RTM 客戶端創建成功');
-    //     signalingEngine.value = rtmClient;
-    //     // 4. 添加所有可能的事件監聽
-    //     signalingEngine.value.addEventListener(
-    //         'ConnectionStateChange',
-    //         (state, reason) => {
-    //             console.log('連接狀態變更:', {
-    //                 state,
-    //                 reason,
-    //                 time: new Date().toISOString()
-    //             });
-    //         }
-    //     );
-    //     // 5. 監聽連接問題
-    //     signalingEngine.value.addEventListener('Error', (error) => {
-    //         console.error('RTM 錯誤:', {
-    //             name: error.name,
-    //             message: error.message,
-    //             code: error.code
-    //         });
-    //     });
-    //     // 6. 監聽 token 過期
-    //     signalingEngine.value.addEventListener('TokenExpired', () => {
-    //         console.warn('Token 已過期，需要更新');
-    //     });
-    //     // 7. 嘗試登入
-    //     console.log('開始登入過程...');
-    //     await signalingEngine.value.login();
-    //     // 8. 登入成功後確認連接狀態
-    //     console.log('登入完成，檢查連接狀態');
-    //     // 9. 設置成功標誌
-    //     isLoggedIn.value = true;
-    //     console.log('初始化完成');
-    //     return true;
-    // } catch (err) {
-    //     console.error('初始化連線 Agora 失敗，詳細信息:', {
-    //         name: err.name,
-    //         message: err.message,
-    //         code: err.code,
-    //         stack: err.stack,
-    //         timestamp: new Date().toISOString()
-    //     });
-    //     isLoggedIn.value = false;
-    //     error.value = err;
-    //     return false;
-    // }
 };
 
-// 使用方式
-onMounted(async () => {
-    const success = await initRTM();
-    if (success) {
-        console.log('Agora Success');
-    } else {
-        console.error('Agora Fail');
+// 初始化 Agora RTM
+const isLoggedIn = ref(false);
+const { RTM } = AgoraRTM;
+const initRTM = async () => {
+    try {
+        const rtm = new RTM(appId, userId);
+        console.log('rtm init: ', rtm);
+        loginAgoraServer(rtm);
+    } catch (status) {
+        console.log('Agora RTM init 錯誤狀態：', status);
     }
+};
+
+const loginAgoraServer = async (rtm) => {
+    try {
+        const result = await rtm.login({ token: aToken.value });
+        console.log('登入結果：', result);
+        isLoggedIn.value = true;
+        signalingEngine.value = rtm;
+
+        // 先訂閱頻道
+        await subscribeChannel(rtm);
+        // 再發送訊息
+        await sendMessage(rtm);
+    } catch (status) {
+        console.log('login Agora Server 錯誤狀態：', status);
+        isLoggedIn.value = false;
+    }
+};
+
+const subscribeChannel = async (rtm) => {
+    try {
+        const msChannelName = 'testChannel';
+        await rtm.subscribe(msChannelName, {
+            withMessage: true,
+            withPresence: true
+        });
+        console.log('訂閱頻道成功');
+    } catch (error) {
+        console.log('訂閱頻道失敗：', error);
+    }
+};
+
+const sendMessage = async (rtm) => {
+    try {
+        const msChannelName = 'testChannel';
+        const message = {
+            messageType: 'TEXT',
+            text: '測試訊息',
+            timestamp: Date.now()
+        };
+        const result = await rtm.publish(
+            msChannelName,
+            JSON.stringify(message)
+        );
+        console.log('發送訊息 結果：', result);
+    } catch (status) {
+        console.log('發送訊息 錯誤：', status);
+    }
+};
+
+onMounted(async () => {
+    const authStore = useAuthStore();
+    const token = authStore.token;
+
+    await getAgoraToken(token);
 });
 </script>
 
@@ -252,7 +255,7 @@ onMounted(async () => {
 }
 
 .input-area {
-    padding: 16px;
+    padding: 16px 20px 52px 20px;
     border-top: 1px solid #eee;
     display: flex;
     gap: 8px;

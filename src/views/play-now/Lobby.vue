@@ -30,9 +30,6 @@ watch(isLoaded, (newValue) => {
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
 
         <MainContent @componentLoaded="setChildLoaded('main')" />
-        <div class="absolute bottom-[124px] left-0 w-full h-[20px] z-40">
-            <img src="@/assets/images/play-now/lobby-bg.png" alt="" />
-        </div>
         <LobbyFooter @componentLoaded="setChildLoaded('footer')" />
     </div>
     <Loading v-if="loading" />
@@ -41,8 +38,6 @@ watch(isLoaded, (newValue) => {
 <style scoped>
 .lobby-wrapper {
     margin: 0 auto;
-
-    background-image: url('@/assets/images/play-now/lobby-bg.png');
     background-size: 100% auto;
     background-repeat: no-repeat;
     background-position: center calc(100% - 80px);
