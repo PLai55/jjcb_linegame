@@ -7,10 +7,19 @@ const props = defineProps({
         required: false,
         default: 'text'
     },
+    placeholder: {
+        type: String,
+        required: false,
+        default: ''
+    },
     label: {
         type: String,
         required: false,
         default: ''
+    },
+    hideLabel: {
+        type: Boolean,
+        default: false
     },
     modelValue: {
         type: String,
@@ -35,32 +44,29 @@ const updateValue = (event) => {
 
 <template>
     <div
-        class="w-full h-auto flex justify-center items-center flex-row pt-[24px]"
+        class="flex justify-center items-center flex-row relative w-full h-full"
     >
         <label
-            class="w-[30%] label flex justify-start items-start flex-col text-[18px] text-[#452201] font-extrabold font-stretch-90 mb-[2px]"
+            v-if="!hideLabel"
+            class="label flex justify-start items-start flex-col text-[18px] text-[#bc8299] font-extrabold"
         >
             {{ label }}
         </label>
-        <div class="w-[70%] input-box h-[48px] relative">
-            <input
-                :type="type"
-                :placeholder="`請輸入${label}`"
-                class="text-left w-full h-full text-[14px] font-extrabold font-stretch-90 text-[#452201] py-0 px-[16px] rounded-[8px] border border-[#cdc2a2] bg-[#fff8e4]"
-                v-model="inputValue"
-                @input="updateValue"
-            />
-        </div>
+        <input
+            :type="type"
+            :placeholder="`${placeholder}`"
+            class="w-full h-full p-2 text-[12px] font-normal text-center tracking-[1px] text-[#bc8299] rounded-[4px] border border-[#bc8299] bg-[#522b33] placeholder:text-[#bc8299] placeholder:text-center"
+            v-model="inputValue"
+            @input="updateValue"
+        />
     </div>
 </template>
 
 <style scoped>
 .label {
-    text-shadow: 1px 1px 0 #fff8e4;
 }
 
 input {
-    text-shadow: 1px 1px 0 #fff8e4;
     outline: none;
 }
 
@@ -70,6 +76,6 @@ input:focus {
 }
 
 input::placeholder {
-    color: #cdc2a2;
+    color: #bc8299;
 }
 </style>

@@ -258,8 +258,8 @@ onMounted(async () => {
 
 <template>
     <!-- Search Condition -->
-    <ul class="pt-[16px]">
-        <li class="info-box">
+    <ul class="mt-[-10px] flex flex-col gap-3">
+        <li class="info-box divider h-[80px]">
             <div class="content-wrapper">
                 <div class="date-picker-wrapper">
                     <Datepicker
@@ -272,7 +272,7 @@ onMounted(async () => {
                     <p class="text-[14px]">00:00:00</p>
                 </div>
 
-                <p class="mt-[10px]">～</p>
+                <p>～</p>
                 <div class="date-picker-wrapper">
                     <Datepicker
                         v-model="pickEndDate"
@@ -286,16 +286,16 @@ onMounted(async () => {
             </div>
         </li>
 
-        <li class="info-box mt-[16px]">
-            <div class="content-wrapper">
+        <li class="info-box">
+            <div class="content-wrapper dropdown">
                 <GameBrandListMenu v-model:brandList="gameGroup" />
             </div>
         </li>
 
-        <li class="mt-[16px]">
+        <li>
             <div class="flex justify-between items-start flex-row">
                 <div class="info-box">
-                    <div class="content-wrapper">
+                    <div class="content-wrapper dropdown">
                         <dropdown-menu
                             class="w-full relative"
                             closeOnClickOutside
@@ -323,7 +323,7 @@ onMounted(async () => {
                             <!-- <template #header>Dropdown Header</template> -->
 
                             <template #body>
-                                <ul class="text-left">
+                                <ul class="text-left pt-2 pb-2">
                                     <li
                                         v-for="(
                                             item, index
@@ -363,63 +363,6 @@ onMounted(async () => {
             </div>
         </li>
     </ul>
-
-    <!-- Search Result -->
-    <ul
-        class="search-result-area w-full flex justify-center items-center flex-row px-0 pt-[12px]"
-    >
-        <li class="w-[32%]">
-            <InfoCardBasic
-                :title="searchAmount.totalBetAmount"
-                :subTitle="`總投注`"
-                :withBtn="false"
-                :withIcon="false"
-                :titleReverse="true"
-            />
-        </li>
-        <li class="w-[32%] ml-[1%]">
-            <InfoCardBasic
-                :title="searchAmount.totalValidBetAmount"
-                :subTitle="`有效投注`"
-                :withBtn="false"
-                :withIcon="false"
-                :titleReverse="true"
-            />
-        </li>
-        <li class="w-[32%] ml-[1%]">
-            <InfoCardBasic
-                :title="searchAmount.totalRebateAmount"
-                :subTitle="`返利`"
-                :withBtn="false"
-                :withIcon="false"
-                :titleReverse="true"
-            />
-        </li>
-    </ul>
-
-    <ul
-        class="search-result-area w-full flex justify-center items-center flex-row px-0 pt-[12px]"
-    >
-        <li class="w-[59%]">
-            <InfoCardBasic
-                :title="searchAmount.totalPainLossAmount"
-                :subTitle="`總盈虧`"
-                :withBtn="false"
-                :withIcon="false"
-                :titleReverse="true"
-            />
-        </li>
-        <li class="w-[59%] ml-[1%]">
-            <InfoCardBasic
-                :title="searchAmount.totalWinAmount"
-                :subTitle="`總收益`"
-                :withBtn="false"
-                :withIcon="false"
-                :titleReverse="true"
-            />
-        </li>
-    </ul>
-
     <!-- 每日投注詳情 -->
     <div v-if="searchList.length !== 0" class="mb-[24px]">
         <ul v-for="(item, index) in searchList">
@@ -440,14 +383,28 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.divider {
+    position: relative;
+    &:after {
+        content: '';
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 1px;
+        background-image: linear-gradient(
+            90deg,
+            rgba(255, 209, 139, 0) 0%,
+            #b07458 50%,
+            rgba(255, 209, 139, 0) 100%
+        );
+        bottom: 0;
+    }
+}
+
 .info-box {
+    color: #ffffff;
     width: 100%;
     padding: 8px 16px;
-    box-shadow:
-        3px 8px 16px 0 rgba(255, 248, 228, 0.16),
-        1px 1px 2px 0 rgba(255, 248, 228, 0.32),
-        inset 1px 2px 4px 0 rgba(69, 34, 1, 0.24);
-    background-color: rgba(69, 34, 1, 0.2);
     border-radius: 32px;
     list-style-type: none;
 
@@ -457,15 +414,21 @@ onMounted(async () => {
         align-items: center;
         flex-direction: row;
         min-height: 40px;
-        border-bottom: 1px solid rgba(205, 194, 162, 0.48);
 
         .date-picker-wrapper {
             display: flex;
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            padding-top: 6px;
         }
+    }
+
+    .dropdown {
+        background-color: #ffffff58;
+        border-radius: 20px;
+        padding: 10px;
+        padding-bottom: 0;
+        padding-top: 0;
     }
 
     .text {

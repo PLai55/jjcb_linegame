@@ -1,22 +1,23 @@
 <script setup>
 import { Search } from 'lucide-vue-next';
-import { CircleX } from 'lucide-vue-next';
+import { Trash2 } from 'lucide-vue-next';
 
 const handleClear = () => {};
 </script>
 
 <template>
-    <div
-        class="max-w-[430px] w-full h-full pt-[20px] flex justify-center items-center"
-    >
-        <div class="search-bar w-[80%] h-[64px] top-[-4px] text-start">
-            <div
-                class="input-box flex justify-center items-center font-stretch-90"
-            >
-                <Search :stroke-width="3" class="icon-search" />
-                <input type="text" placeholder="請輸入遊戲名稱" value="" />
+    <div class="max-w-[430px] w-full h-full flex justify-center items-center">
+        <div class="search-bar w-[80%] h-[64px] -mt-[10px] text-start">
+            <div class="input-box flex justify-center items-center p-1">
+                <Search :stroke-width="3" class="icon-search h-4" />
+                <input
+                    class="placeholder:text-[#452201] placeholder:font-bold placeholder:text-[18px]"
+                    type="text"
+                    placeholder="請輸入遊戲名稱"
+                    value=""
+                />
                 <div class="btn-clear" @click="handleClear">
-                    <CircleX />
+                    <Trash2 class="h-5" />
                 </div>
             </div>
         </div>
@@ -25,16 +26,16 @@ const handleClear = () => {};
 
 <style scoped>
 .search-bar {
-    background-color: rgba(253, 227, 151, 0.72);
-    border-bottom: 2px solid #fff8e4;
+    background-color: #d07196;
     box-shadow:
         0 4px 16px 0 rgba(69, 34, 1, 0.72),
-        0 2px 0 0 #fff8e4;
-    border-radius: 0 0 12px 12px;
+        -3px -3px 4px 0 #a9677c inset,
+        1px 1px 5px 0 #ffd2e4 inset;
+    border-radius: 0 0 20px 20px;
 
     /* -webkit-transform: translate(-50%, 0);
     transform: translate(-50%, 0); */
-    padding: 8px 16px;
+    padding: 16px 16px;
 
     .input-box {
         width: 100%;
@@ -43,9 +44,8 @@ const handleClear = () => {};
         justify-content: center;
         align-items: center;
         flex-direction: row;
-        border-radius: 8px;
-        border: 1px solid #cdc2a2;
-        background-color: #fff8e4;
+        border-radius: 100px;
+        background-color: #ffffff;
         position: relative;
 
         .icon-search {
@@ -63,7 +63,7 @@ const handleClear = () => {};
             height: 100%;
             border: none;
             color: #452201;
-            text-shadow: 1px 1px 0 #fff8e4;
+            text-shadow: 1px 1px 0 #ffffff;
             font-size: 14px;
             font-weight: 800;
         }

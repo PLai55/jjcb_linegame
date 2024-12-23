@@ -13,6 +13,7 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 // My Profile 個人中心
 import PersonInfo from './mine/my-profile/PersonInfo';
 import AccountInfo from './mine/my-profile/AccountInfo';
+import PhoneVerify from './mine/my-profile/PhoneVerify';
 
 // Game Limit & Rebate 限紅退水
 import GameLimit from './mine/game-limit-rebate/GameLimit';
@@ -45,17 +46,15 @@ const register = (tabNumber) => {
         case 0:
             registerChild('personInfo');
             registerChild('accountInfo');
+            registerChild('phoneVerify');
             break;
         case 1:
-            registerChild('gameLimit');
-            registerChild('gameRebate');
-            break;
-        case 2:
             registerChild('gameLog');
             break;
         default:
             registerChild('personInfo');
             registerChild('accountInfo');
+            registerChild('phoneVerify');
     }
 };
 
@@ -131,35 +130,37 @@ onMounted(() => {
 </script>
 
 <template>
-    <div
-        class="max-w-[430px] w-full h-full pt-[24px] pb-[130px] px-[16px] content-wrapper"
-    >
+    <div class="max-w-[430px] px-[30px] content-wrapper">
         <!-- 個人中心 -->
         <div v-if="!showKyc && !showResetPwd">
             <div v-if="activeTab === 0">
                 <PersonInfo @componentLoaded="setChildLoaded('personInfo')" />
                 <AccountInfo @componentLoaded="setChildLoaded('accountInfo')" />
+                <!-- 綁定手機號 -->
+                <PhoneVerify @componentLoaded="setChildLoaded('phoneVerify')" />
 
-                <!-- 雙按鈕: 實名認證/修改密碼 -->
+                <!-- 登入及刪除 -->
                 <div
-                    class="flex justify-center items-center flex-row mt-[24px]"
+                    class="flex justify-center items-center flex-row mt-[24px] gap-6"
                 >
-                    <SquareBtn :text="`實名認證`" :btnFn="kyc" />
-                    <SquareBtn
-                        :text="`修改密碼`"
-                        :btnFn="resetPwd"
-                        class="ml-[12px]"
-                    />
-                </div>
-
-                <!-- 登出按鈕 -->
-                <div class="mt-[42px]">
-                    <GenericBtn
-                        :size="`medium`"
-                        :text="`退出登錄`"
-                        :color="`orange`"
-                        :btnFn="logout"
-                    />
+                    <div>
+                        <GenericBtn
+                            :size="`small`"
+                            :text="`登出`"
+                            :color="`goldBorderPurple`"
+                            :borderColor="`#f4b63f`"
+                            :btnFn="logout"
+                        />
+                    </div>
+                    <div>
+                        <GenericBtn
+                            :size="`small`"
+                            :text="`刪除帳號`"
+                            :color="`goldBorderPurple`"
+                            :borderColor="`#f4b63f`"
+                            :btnFn="logout"
+                        />
+                    </div>
                 </div>
             </div>
         </div>
@@ -170,14 +171,8 @@ onMounted(() => {
         <!-- 修改密碼 -->
         <ResetPwdComponent v-if="showResetPwd" />
 
-        <!-- 限紅退水 -->
-        <div v-if="activeTab === 1" class="limited-bonus content">
-            <GameLimit @componentLoaded="setChildLoaded('gameLimit')" />
-            <GameRebate @componentLoaded="setChildLoaded('gameRebate')" />
-        </div>
-
         <!-- 遊戲明細 -->
-        <div v-if="activeTab === 2">
+        <div v-if="activeTab === 1">
             <GameLog @componentLoaded="setChildLoaded('gameLog')" />
         </div>
     </div>
@@ -189,9 +184,5 @@ onMounted(() => {
 .content-wrapper {
     overflow-y: auto;
     scrollbar-width: none;
-    background-image: url('@/assets/images/play-now/my-profile-bg.png');
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-    background-position: center bottom;
 }
 </style>

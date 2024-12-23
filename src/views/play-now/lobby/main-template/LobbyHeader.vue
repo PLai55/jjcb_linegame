@@ -9,7 +9,10 @@ import {
     nextTick
 } from 'vue';
 import iconSetting from '@/assets/images/play-now/icon-setting.svg';
-import iconMoney from '@/assets/images/play-now/icon-money.png';
+import iconMoney from '@/assets/images/play-now/icon-coin-01.png';
+import iconMoney02 from '@/assets/images/play-now/icon-coin-02.png';
+import refresh from '@/assets/images/play-now/icon-refresh.png';
+import gear from '@/assets/images/play-now/icon-lobby-gear.png';
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import { RefreshCcw } from 'lucide-vue-next';
@@ -37,11 +40,13 @@ const { avatar } = useAvatar();
 // ====================
 // 顯示用戶金幣 & VIP等級
 // ====================
-const money = ref(0);
+const money = ref('1234567890.00');
+const money2 = ref('1234567890.00');
 const vipLevel = ref(0);
 const getMoneyValue = async () => {
     const { coins } = useCoinStore();
-    money.value = coins;
+    money.value = '1234567890.00';
+    //TODO: 這裡的金幣數值要改成 API 取得
 };
 
 const getMyVipLevel = async (token) => {
@@ -86,7 +91,7 @@ const refreshMoney = () => {
 const item = shallowRef([
     {
         content: defineAsyncComponent(() => import('../nav-views/Mine.vue')),
-        title: ['個人中心', '限紅退水', '遊戲明細'],
+        title: ['個人中心', '遊戲紀錄'],
         defaultActiveIndex: 0
     }
 ]);
@@ -203,30 +208,50 @@ onMounted(() => {
 
         <!-- RIGHT AREA: 用戶金幣 & 設定 -->
         <div class="flex justify-end items-center flex-row text-[#fff8e4]">
-            <div
-                class="user-money min-w-[100px] h-7 bg-[rgba(69,34,1,0.16)] rounded-full flex justify-center items-center flex-row relative backdrop-blur-[2px]"
-            >
-                <div class="icon-money w-[32px] h-[32px] absolute left-[-20px]">
-                    <img :src="iconMoney" alt="" />
-                </div>
+            <div class="flex flex-col">
+                <!-- money 01 (Gold) -->
                 <div
-                    class="count ml-[8px] text-[14px] font-extrabold py-0 px-[8px] flex justify-center items-center flex-row font-stretch-90"
+                    class="user-money min-w-[100px] h-5 bg-[rgba(69,34,1,0.16)] rounded-full flex justify-center items-center flex-row relative"
                 >
-                    {{ money }}
                     <div
-                        class="btn-reflash w-[16px] h-[16px] ml-[8px]"
-                        @click="refreshMoney"
+                        class="icon-money w-[16px] h-[16px] absolute left-[-20px]"
                     >
-                        <RefreshCcw class="w-full h-full" />
+                        <img :src="iconMoney" alt="" />
+                    </div>
+                    <div class="money01">
+                        {{ money }}
                     </div>
                 </div>
+                <!-- money 02 (Green) -->
+                <div
+                    class="user-money min-w-[100px] h-5 flex justify-center items-center flex-row relative"
+                >
+                    <div
+                        class="icon-money w-[16px] h-[16px] absolute left-[-20px]"
+                    >
+                        <img :src="iconMoney02" alt="" />
+                    </div>
+                    <div class="money02">
+                        {{ money2 }}
+                    </div>
+                </div>
+            </div>
+            <div
+                class="btn-reflash w-[20px] h-[20px] ml-[12px]"
+                @click="refreshMoney"
+            >
+                <img
+                    :src="refresh"
+                    alt=""
+                    class="w-full h-full pointer-events-none align-middle"
+                />
             </div>
             <div
                 class="btn-setting w-[20px] h-[20px] my-0 mr-[4px] ml-[12px]"
                 @click="openSetting"
             >
                 <img
-                    :src="iconSetting"
+                    :src="gear"
                     alt=""
                     class="w-full h-full pointer-events-none align-middle"
                 />
@@ -272,14 +297,15 @@ onMounted(() => {
     text-shadow: 1px 1px 0 #fff8e4;
 }
 
-.user-money {
-    box-shadow:
-        3px 8px 16px 0 rgba(255, 248, 228, 0.16),
-        1px 1px 2px 0 rgba(255, 248, 228, 0.32),
-        inset 1px 2px 4px 0 rgba(69, 34, 1, 0.24);
+.money01 {
+    background-image: linear-gradient(to top, #fbc323, #ffffff);
+    background-clip: text;
+    color: transparent;
 }
 
-.count {
-    text-shadow: 1px 1px 0 rgba(69, 34, 1, 0.48);
+.money02 {
+    background-image: linear-gradient(to top, #64ff50, #ffffff);
+    background-clip: text;
+    color: transparent;
 }
 </style>

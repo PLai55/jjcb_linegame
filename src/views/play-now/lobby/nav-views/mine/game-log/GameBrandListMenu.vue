@@ -62,7 +62,7 @@ onMounted(() => {
             <ul class="text-left">
                 <li
                     v-for="(item, index) in brandList"
-                    class="min-h-[24px] flex justify-start items-start flex-row mt-[4px]"
+                    class="min-h-[24px] flex justify-start items-start flex-row pb-2"
                 >
                     <input
                         type="checkbox"

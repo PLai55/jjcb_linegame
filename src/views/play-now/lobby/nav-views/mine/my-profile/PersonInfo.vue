@@ -1,9 +1,10 @@
 <script setup>
-import { onMounted } from 'vue';
-import { Share2 } from 'lucide-vue-next';
+import { onMounted, ref } from 'vue';
+import { Share2, Files, Info } from 'lucide-vue-next';
 import { useNickname } from '@/vue-hooks/useNickname';
 import { useAvatar } from '@/vue-hooks/useAvatar';
 import { useLoading } from '@/vue-hooks/useLoading';
+import PhotoImg from '@/assets/images/play-now/icon-photo.png';
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('personInfo', emit);
@@ -11,6 +12,11 @@ const { isLoaded } = useLoading('personInfo', emit);
 // 顯示暱稱 & 頭像
 const { nickname } = useNickname();
 const { avatar } = useAvatar();
+
+// 顯示ID、貢獻度及VIP等級
+const uid = ref(526838495);
+const contribution = ref(80);
+const vipLevel = ref(0);
 
 // 顯示註冊時間
 
@@ -22,27 +28,45 @@ onMounted(() => {
 <template>
     <div class="person-info-block">
         <div class="user-box">
-            <div class="user-img">
+            <div class="user-img relative">
                 <img :src="avatar" alt="" />
+                <div
+                    class="change-img w-[30px] h-[30px] absolute right-0 bottom-0"
+                ></div>
             </div>
             <div class="name-box-wrapper">
                 <div class="name-box">
-                    <div>
+                    <div class="">
                         <p>暱稱</p>
                         <div class="user-name font-stretch-90">
                             {{ nickname }}
+                            <span
+                                class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px] ml-2"
+                            >
+                                VIP{{ vipLevel }}
+                            </span>
                         </div>
                     </div>
                     <div class="btn-share hover: cursor-pointer">
                         <div class="text">
                             <div class="icon-share">
-                                <Share2 />
+                                <Share2 class="w-[18px]" />
                             </div>
+                            分享
                         </div>
                     </div>
                 </div>
-                <div class="login-log">
-                    <p>最後登入 2024/05/18 12:00:00</p>
+                <div class="text-[#FFFFFF] font-light text-[13px]">
+                    UID: {{ uid }}
+                    <Files class="inline" />
+                </div>
+                <div class="text-[#FFFFFF] font-light text-[13px]">
+                    貢獻度: {{ contribution }}
+                    <Info
+                        class="inline w-4 ml-1"
+                        stroke="#eeb931"
+                        stroke-width="3"
+                    />
                 </div>
             </div>
         </div>
@@ -55,7 +79,24 @@ onMounted(() => {
     justify-content: space-between;
     align-items: center;
     flex-direction: row;
-    margin-bottom: 16px;
+    position: relative;
+    padding-bottom: 30px;
+
+    &::before {
+        content: '';
+        position: absolute;
+        display: block;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-image: linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0),
+            #bc805d,
+            rgba(255, 255, 255, 0)
+        );
+    }
 
     .user-box {
         width: 100%;
@@ -70,7 +111,35 @@ onMounted(() => {
             height: 96px;
             border-radius: 100%;
             margin-right: 8px;
-            border: 4px solid #f4b63f;
+            border: 2px solid #f4b63f;
+
+            .change-img {
+                background-image: linear-gradient(90deg, #ad3757, #bd5079);
+                border-radius: 100%;
+                &::before {
+                    content: '';
+                    display: block;
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    border: #f4b63f 2px solid;
+                    border-radius: 100%;
+                }
+                &::after {
+                    content: '';
+                    display: block;
+                    position: absolute;
+                    width: 60%;
+                    height: 60%;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    background-image: url('@/assets/images/play-now/icon-photo.png');
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    background-size: contain;
+                }
+            }
 
             img {
                 width: 100%;
@@ -94,7 +163,7 @@ onMounted(() => {
 
                 p {
                     margin: 0;
-                    font-size: 12px;
+                    font-size: 14px;
                     color: #f4b63f;
                 }
 
@@ -105,51 +174,57 @@ onMounted(() => {
                     justify-content: flex-start;
                     align-items: center;
                     flex-direction: row;
-                    color: #452201;
+                    color: #ffffff;
+                }
+
+                .user-level {
+                    background-image: linear-gradient(
+                        to bottom,
+                        #fbc323,
+                        #fde397
+                    );
                     text-shadow: 1px 1px 0 #fff8e4;
                 }
 
                 .btn-share {
-                    width: 40px;
-                    height: 40px;
+                    position: relative;
+                    padding: 8px;
+                    padding-left: 12px;
+                    padding-right: 12px;
                     border-radius: 100%;
                     display: flex;
                     justify-content: center;
                     align-items: center;
                     flex-direction: row;
-                    background-color: #fafafa;
-                    box-shadow: 0 8px 16px 0 rgba(69, 34, 1, 0.32);
-                    padding: 4px;
                     border-radius: 28px;
                     margin-left: 16px;
+                    background-image: linear-gradient(90deg, #ad3757, #bd5079);
+
+                    &::after {
+                        content: '';
+                        display: block;
+                        position: absolute;
+                        width: 93%;
+                        height: 86%;
+                        left: 50%;
+                        top: 50%;
+                        transform: translate(-50%, -50%);
+                        border: #f4b63f 1px solid;
+                        border-radius: 28px;
+                    }
 
                     .text {
                         width: 100%;
                         height: 100%;
-                        background-image: linear-gradient(
-                            121deg,
-                            #fbc323,
-                            #fb8d23
-                        );
-                        box-shadow:
-                            0 8px 16px 0 rgba(251, 141, 35, 0.48),
-                            inset -2px -4px 2px 0 rgba(251, 195, 35, 0.72),
-                            inset 0 2px 1px 0 rgba(255, 253, 247, 0.32);
-                        color: #452201;
-                        text-shadow: 1px 1px 0 #fff8e4;
+                        color: #fbc232;
                         border-radius: 100px;
                         display: flex;
+                        font-weight: 800;
                         justify-content: center;
                         align-items: center;
                         flex-direction: row;
                     }
                 }
-            }
-
-            .login-log {
-                font-size: 12px;
-                color: gray;
-                margin-top: 8px;
             }
         }
     }

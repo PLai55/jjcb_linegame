@@ -2,6 +2,7 @@
 import { ref, computed, watch, onMounted } from 'vue';
 import { X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
+import background from '@/assets/images/play-now/login-board.png';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
@@ -80,21 +81,18 @@ watch(
     >
         <div class="w-full h-full m-auto relative">
             <div
-                class="w-[92.5%] h-[90%] min-w-[340px] max-w-[430px] bg-[#fafafa] border-[#f4b63f] border-[8px] rounded-[24px] absolute bottom-0 left-[50%] transform translate-x-[-50%] translate-y-[0]"
+                class="background w-[92.5%] h-[92%] min-w-[340px] max-w-[430px] rounded-[24px] absolute bottom-0 left-[50%] transform translate-x-[-50%] text-center flex flex-col items-top justify-top"
             >
                 <!-- Popup 標題 -->
                 <div
-                    class="popup-header w-full h-[72px] absolute left-[50%] top-[-54px] z-10 transform translate-x-[-50%] translate-y-[0] rounded-[16px] flex justify-center items-center flex-row text-[14px] font-extrabold overflow-hidden"
+                    class="popup-header w-full mt-3 z-10 flex justify-center items-center flex-row text-[14px] font-extrabold overflow-hidden mb-8"
                 >
                     <div
                         v-if="!isTitleArray"
-                        class="header-box w-[70%] h-[60%] mt-[-18px] mb-0 mx-auto flex justify-center items-center flex-row"
+                        class="absolute top-[-20px] w-[70%] flex justify-center items-center flex-row"
                     >
-                        <div class="title-wrapper">
-                            <span
-                                class="text-[#fff8e4] mt-[8px]"
-                                :class="textClass"
-                            >
+                        <div class="title-wrapper-single">
+                            <span :class="textClass">
                                 {{ titleComponent }}
                             </span>
                         </div>
@@ -102,12 +100,15 @@ watch(
 
                     <div
                         v-else
-                        class="header-box w-[70%] h-[60%] mt-[-18px] mb-0 mx-auto flex justify-center items-center flex-row"
+                        class="relative header-box h-[90px] w-[70%] mx-auto flex justify-center items-center flex-row gap-8"
                     >
                         <div
                             v-for="(title, index) in titleComponent"
                             :key="index"
-                            :class="{ active: index === activeIndex }"
+                            :class="{
+                                active: index === activeIndex,
+                                normal: index !== activeIndex
+                            }"
                             class="title-wrapper hover: cursor-pointer"
                             @click="setActiveIndex(index)"
                         >
@@ -118,6 +119,7 @@ watch(
                                 {{ title }}
                             </span>
                         </div>
+                        <div class="divider absolute bottom-0" />
                     </div>
                 </div>
 
@@ -159,37 +161,99 @@ watch(
 </template>
 
 <style scoped>
+.background {
+    border-image: url(@/assets/images/play-now/login-board.png) 40 fill/ 24px;
+    background-image: url(@/assets/images/play-now/login-board.png);
+    background-size: 100% 100%;
+}
+
+.divider {
+    height: 1px;
+    width: 100%;
+    background-image: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0),
+        #bc805d,
+        rgba(255, 255, 255, 0)
+    );
+}
+
 .popup-header {
-    background-image: url(@/assets/images/play-now/cloth-strip.png);
     background-size: 100% 100%;
 
-    .active span {
-        height: 28px;
-        padding: 4px 8px;
+    .normal span {
+        display: block;
+        min-width: 120px;
+        padding: 10px 5px;
         border-radius: 100px;
         -webkit-backdrop-filter: blur(2px);
         backdrop-filter: blur(2px);
         box-shadow:
-            3px 8px 16px 0 rgba(255, 248, 228, 0.16),
-            1px 1px 2px 0 rgba(255, 248, 228, 0.32),
-            inset 1px 2px 4px 0 rgba(69, 34, 1, 0.24);
-        background-color: rgba(69, 34, 1, 0.16);
+            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247),
+            inset -2px -2px 1px 0 #68343f;
+        background-color: #a55365;
     }
 
-    .title-wrapper {
+    .active span {
+        display: block;
+        min-width: 120px;
+        padding: 10px 5px;
+        border-radius: 100px;
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+        box-shadow:
+            inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
+            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
+        background-color: #4b2b31;
+    }
+
+    .title-wrapper-single {
         flex: 1 1;
-        height: 28px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: row;
-        font-size: 14px;
-        font-weight: 800;
-        font-stretch: 90%;
-        color: #fff8e4;
-        text-shadow: 1px 1px 0 rgba(69, 34, 1, 0.48);
+        display: block;
+        background-color: #bd5079;
+        border-radius: 100px;
         white-space: nowrap;
         position: relative;
+        padding: 12px;
+
+        span {
+            font-weight: 800;
+            background-image: linear-gradient(0deg, #f2c511, #dde6e8);
+            background-clip: text;
+            -webkit-text-fill-color: transparent !important;
+            color: transparent !important;
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            display: block;
+            bottom: 50%;
+            left: 50%;
+            transform: translate(-50%, 50%);
+            width: calc(100% - 4px);
+            height: calc(100% - 4px);
+
+            border-radius: 100px;
+            border-color: #d59860;
+            border-width: 1px;
+        }
+
+        &&:after {
+            content: '';
+            position: absolute;
+            display: block;
+            bottom: 50%;
+            left: 50%;
+            transform: translate(-50%, 50%);
+            width: calc(100% - 4px);
+            height: calc(100% - 4px);
+
+            border-radius: 100px;
+            border-color: #eed3dc;
+            border-width: 1px;
+            mask-image: linear-gradient(90deg, #ffffff00 0%, #ffffff 100%);
+        }
     }
 }
 
@@ -213,6 +277,6 @@ watch(
 }
 
 .text-medium {
-    font-size: 26px;
+    font-size: 20px;
 }
 </style>

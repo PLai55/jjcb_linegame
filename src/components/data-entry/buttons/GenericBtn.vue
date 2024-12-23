@@ -15,6 +15,10 @@ const props = defineProps({
         type: String,
         default: 'orange'
     },
+    borderColor: {
+        type: String,
+        default: '#fff8e4'
+    },
     icon: Function,
     btnFn: Function,
     disabled: {
@@ -28,17 +32,20 @@ const btnSize = computed(() => {
         mini: {
             width: '100px',
             height: '40px',
-            fontSize: '13px'
+            fontSize: '13px',
+            '--border-color': props.borderColor
         },
         small: {
             width: '120px',
             height: '42px',
-            fontSize: '16px'
+            fontSize: '16px',
+            '--border-color': props.borderColor
         },
         medium: {
             width: '240px',
             height: '56px',
-            fontSize: '19px'
+            fontSize: '19px',
+            '--border-color': props.borderColor
         }
     };
 
@@ -100,8 +107,14 @@ const btnColor = computed(() => {
             textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
         },
         purple: {
-            backgroundImage: `linear-gradient(-90deg, #d5008d, #a8026f)`,
+            backgroundImage: `linear-gradient(-90deg, #d4008c, #ae0274)`,
             color: '#fff8e4',
+            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+        },
+        goldBorderPurple: {
+            backgroundImage: `linear-gradient(90deg, #ad3757, #bd5079)`,
+            '--border-color': '#f4b63f',
+            color: '#f4b63f',
             textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
         }
     };
@@ -171,7 +184,7 @@ const handleBtnClick = async () => {
         transform: translateY(-50%) translateX(-50%);
         width: 97%;
         height: 95%;
-        border: 1px solid #fff8e4;
+        border: 1px solid var(--border-color);
         border-radius: 28px;
     }
 }

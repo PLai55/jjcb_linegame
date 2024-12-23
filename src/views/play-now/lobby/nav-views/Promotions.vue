@@ -31,7 +31,7 @@ const bulletinsData = [
                     <p>＊電信帳單</p>
                     <p>＊行動支付</p>
                     <p>＊轉帳</p>
-                    <p>—————————</p>
+                    <p>———————————————</p>
                     <h5>維護時間：</h5>
                     <p>2024/5/27(一)</p>
                     <p>
@@ -82,6 +82,8 @@ const selectMenu = (index) => {
                         <img :src="item.cover" alt="" />
 
                         <div class="mask"></div>
+                    </div>
+                    <div class="promotion-text">
                         <h4 class="title">{{ item.title }}</h4>
                         <p class="time font-stretch-90">
                             2024-05-08 00:00:00 ~ 2024-06-28 00:00:00
@@ -93,7 +95,7 @@ const selectMenu = (index) => {
 
         <div
             v-if="activeTab === 1"
-            class="bulletin content flex justify-between items-start flex-row"
+            class="flex flex-row items-start justify-between bulletin content"
         >
             <div class="menu-left">
                 <div
@@ -105,7 +107,7 @@ const selectMenu = (index) => {
                     <div class="text">{{ item.title }}</div>
                 </div>
             </div>
-            <div class="content-right">
+            <div class="flex-1 content-right">
                 <div
                     class="text"
                     v-html="bulletinsData[selectedMenu].content"
@@ -118,24 +120,52 @@ const selectMenu = (index) => {
 <style scoped>
 .content-wrapper {
     height: 100%;
-    padding: 24px 16px 80px 16px;
+    padding-left: 16px;
+    padding-right: 16px;
     overflow-y: auto;
     scrollbar-width: none;
 
     .promotions-list {
         width: 100%;
         height: auto;
-        padding-top: 16px;
 
         .card {
-            height: 196px;
             border-radius: 12px;
-            box-shadow:
-                0 4px 8px 0 rgba(69, 34, 1, 0.24),
-                inset 0 -3px 0 0 #7f3f02;
-            background-color: #452201;
             overflow: hidden;
             margin-bottom: 16px;
+            position: relative;
+
+            .promotion-text {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                padding-left: 7px;
+
+                .title {
+                    color: #ffffff;
+                    font-size: 18px;
+                    font-weight: 800;
+                    text-shadow: none;
+                    text-align: left;
+                    line-height: 1;
+                    margin: 0;
+                    bottom: 0;
+                    left: 0;
+                }
+
+                .time {
+                    font-size: 12px;
+                    line-height: 1;
+                    font-weight: 400;
+                    color: #f4b63f;
+                    text-align: left;
+                    bottom: 0;
+                    left: 0;
+                }
+            }
 
             .img-wrapper {
                 width: 100%;
@@ -150,39 +180,16 @@ const selectMenu = (index) => {
                 .mask {
                     content: '';
                     width: 100%;
-                    height: 82px;
+                    height: 100%;
                     background-image: linear-gradient(
-                        to bottom,
-                        rgba(69, 34, 1, 0),
-                        #452201
+                        rgba(0, 0, 0, 0) 70%,
+                        #000000 100%
                     );
                     background-size: 100% 100%;
                     position: absolute;
                     bottom: 0;
                     left: 0;
                     z-index: 0;
-                }
-
-                .title {
-                    color: #fff8e4;
-                    text-shadow: 1px 1px 0 rgba(69, 34, 1, 0.48);
-                    padding: 0 12px 4px 12px;
-                    margin: 0;
-                    position: absolute;
-                    bottom: 0;
-                    left: 0;
-                    margin-bottom: -16px;
-                }
-
-                .time {
-                    padding: 0 12px 4px;
-                    font-size: 12px;
-                    font-weight: 400;
-                    color: #f4b63f;
-                    position: absolute;
-                    bottom: 0;
-                    left: 0;
-                    margin-bottom: -28px;
                 }
             }
         }
@@ -194,10 +201,8 @@ const selectMenu = (index) => {
             height: 100%;
             padding: 8px 8px 48px 8px;
             font-size: 12px;
-            color: #452201;
-            text-shadow: 1px 1px 0 #fff8e4;
+            color: #ffffff;
             line-height: 18px;
-            border-right: 1px solid rgba(205, 194, 162, 0.32);
             overflow-y: auto;
 
             div {
@@ -210,46 +215,43 @@ const selectMenu = (index) => {
             }
 
             .active {
-                color: #452201;
+                color: #ffffff;
                 font-weight: 800;
                 font-stretch: 90%;
-                background-color: rgba(69, 34, 1, 0.16);
                 border-radius: 8px;
                 -webkit-backdrop-filter: blur(2px);
                 backdrop-filter: blur(2px);
                 box-shadow:
-                    3px 8px 16px 0 rgba(255, 248, 228, 0.16),
-                    1px 1px 2px 0 rgba(255, 248, 228, 0.32),
-                    inset 1px 2px 4px 0 rgba(69, 34, 1, 0.24);
+                    inset 0px 0px 8px 0 rgb(255, 209, 209),
+                    inset 0px 0px 5px 0 rgb(255, 255, 255);
             }
         }
 
         .content-right {
-            width: 65%;
-            height: 100%;
             padding: 16px 16px 48px 16px;
             overflow-y: auto;
             text-align: left;
 
             .text {
-                font-size: 16px;
-                color: #452201;
-                text-shadow: 1px 1px 0 #fff8e4;
-
-                h5 {
-                    font-size: 14px;
-                    color: #fb5723;
-                    margin-top: 0px;
-                    margin-bottom: 0px;
-                }
-
-                p {
-                    margin-bottom: 4px;
-                    min-height: 4px;
-                    word-break: break-word;
-                }
+                color: #ffffff;
             }
         }
+    }
+
+    :deep(h5) {
+        font-size: 16px !important;
+        font-weight: normal;
+        margin-top: 0px;
+        margin-bottom: 0px;
+        text-shadow: none;
+    }
+
+    :deep(p) {
+        font-size: 13px;
+        margin-bottom: 4px;
+        min-height: 4px;
+        word-break: break-word;
+        text-shadow: none;
     }
 }
 </style>

@@ -30,26 +30,6 @@ export default defineConfig(({ mode }) => {
             host: '0.0.0.0', // 這允許外部訪問
             port: 3000 // 指定端口，可以根據需要更改
         },
-        // server: {
-        //     host: 'localhost',
-        //     port: 3000,
-        //     proxy: {
-        //         '/api': {
-        //             target: env.VITE_API_BASE_URL,
-        //             changeOrigin: true,
-        //             secure: false,
-        //             rewrite: (path) => path.replace(/^\/api/, '')
-        //         },
-        //         '/images': {
-        //             target: env.VITE_IMAGES_BASE_URL,
-        //             changeOrigin: true,
-        //             secure: false,
-        //             rewrite: (path) => path.replace(/^\/images/, '')
-        //         }
-        //     },
-        //     open: true,
-        //     hmr: false
-        // },
         build: {
             outDir: 'dist',
             emptyOutDir: true

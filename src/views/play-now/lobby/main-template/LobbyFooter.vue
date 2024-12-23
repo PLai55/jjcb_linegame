@@ -41,7 +41,7 @@ const menuItems = shallowRef([
         icon: 'profile',
         text: '我的',
         content: defineAsyncComponent(() => import('../nav-views/Mine.vue')),
-        title: ['個人中心', '限紅退水', '遊戲明細'],
+        title: ['個人中心', '遊戲紀錄'],
         defaultActiveIndex: 0
     }
 ]);
