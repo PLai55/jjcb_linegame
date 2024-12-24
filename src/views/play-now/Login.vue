@@ -86,9 +86,9 @@ const lineCode = ref(null);
 
 const openByLineApp = async () => {
     // 直接觸發 Line App 開啟頁面，並授權 Line 登入並導向
-    window.location.href = 'https://liff.line.me/2006698562-ZxR8GMNK'; // Line Console 的 LIFF URL
+    window.location.href = 'https://liff.line.me/2006698562-oWrmjAwn'; // Line Console 的 LIFF URL
     liff.init({
-        liffId: '2006698562-ZxR8GMNK', // Line Developer Console 後台的 LIFF ID
+        liffId: '2006698562-oWrmjAwn', // Line Developer Console 後台的 LIFF ID
         withLoginOnExternalBrowser: true
     })
         .then(() => {
