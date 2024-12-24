@@ -1,23 +1,69 @@
 <script setup>
+import coinIcon from '@/assets/images/play-now/icon-coin-01.png';
+import GenericBtn from './GenericBtn.vue';
+import { computed } from 'vue';
+
 const props = defineProps({
-    text: {
+    hideDivider: {
+        type: Boolean,
+        default: false
+    },
+    hideButton: {
+        type: Boolean,
+        default: false
+    },
+    hideCoin: {
+        type: Boolean,
+        default: false
+    },
+    image: {
         type: String,
-        default: '確認'
+        default: ''
+    },
+    coinAmount: {
+        type: String,
+        default: '10,000'
+    },
+    cashAmount: {
+        type: String,
+        default: '$100'
     },
     btnFn: Function
+});
+
+const hideDivider = computed(() => {
+    return props.hideDivider ? { border: '0' } : '';
 });
 </script>
 
 <template>
-    <div class="flex justify-center items-center flex-row">
-        <button
-            type="button"
-            class="square w-[120px] h-[120px] flex justify-center items-center flex-row text-[#452201] rounded-[16px] py-0 px-[8px] text-[18px] font-extrabold font-stretch-90"
-            @click="btnFn"
+    <button
+        type="button"
+        class="square w-[100px] gap-1 flex justify-center items-center flex-col text-[#452201] rounded-[12px] py-2 px-4"
+        @click="btnFn"
+    >
+        <div
+            class="border-b-[1px] border-[#cdc2a2] pb-1 h-[20px]"
+            :style="hideDivider"
         >
-            <div class="text">{{ props.text }}</div>
-        </button>
-    </div>
+            <img :src="image" class="w-full h-full" />
+        </div>
+        <div class="text-[13px] font-extrabold leading-[20px] h-[20px]">
+            <img
+                v-if="!props.hideCoin"
+                :src="coinIcon"
+                class="inline h-[20px] -mt-1"
+            />
+            {{ props.coinAmount }}
+        </div>
+        <GenericBtn
+            v-if="!props.hideButton"
+            :color="'green'"
+            :size="'inSquare'"
+            :class="'w-full h-full'"
+            :text="props.cashAmount"
+        />
+    </button>
 </template>
 
 <style scoped>
@@ -28,5 +74,8 @@ const props = defineProps({
         inset -2px -4px 2px 0 rgba(127, 63, 2, 0.16),
         inset 0 2px 1px 0 #fafafa;
     text-shadow: 1px 1px 0 #fff8e4;
+}
+.text {
+    font-weight: 800;
 }
 </style>

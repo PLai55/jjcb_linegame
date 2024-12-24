@@ -29,6 +29,12 @@ const props = defineProps({
 
 const btnSize = computed(() => {
     const customSize = {
+        inSquare: {
+            width: '80px',
+            height: '30px',
+            fontSize: '15px',
+            '--border-color': props.borderColor
+        },
         mini: {
             width: '100px',
             height: '40px',
@@ -116,6 +122,11 @@ const btnColor = computed(() => {
             '--border-color': '#f4b63f',
             color: '#f4b63f',
             textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+        },
+        gold: {
+            backgroundImage: `linear-gradient(90deg, #fbc938, #fde191)`,
+            '--border-color': '#f7bda3',
+            color: '#723440'
         }
     };
 
