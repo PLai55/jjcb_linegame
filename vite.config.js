@@ -58,25 +58,28 @@ export default defineConfig(({ mode }) => {
         build: {
             outDir: 'dist',
             emptyOutDir: true,
-            // Code Splitting 配置
-            rollupOptions: {
-                output: {
-                    manualChunks: {
-                        agora: ['agora-rtm-sdk'],
-                        'vue-vendor': [
-                            'vue',
-                            '@vue/runtime-core',
-                            '@vue/runtime-dom'
-                        ],
-                        pinia: ['pinia', '@vue/reactivity'],
-                        'other-vendor': ['axios']
-                    }
-                }
-            },
-            // 啟用壓縮大小報告
             reportCompressedSize: true,
-            // 設置警告閾值
             chunkSizeWarningLimit: 1000
+            // 新版禁止手動配置：vite 會自動處理
+            // // Code Splitting 配置
+            // rollupOptions: {
+            //     output: {
+            //         manualChunks: {
+            //             agora: ['agora-rtm-sdk'],
+            //             'vue-vendor': [
+            //                 'vue',
+            //                 '@vue/runtime-core',
+            //                 '@vue/runtime-dom'
+            //             ],
+            //             pinia: ['pinia', '@vue/reactivity'],
+            //             'other-vendor': ['axios']
+            //         }
+            //     }
+            // },
+            // // 啟用壓縮大小報告
+            // reportCompressedSize: true,
+            // // 設置警告閾值
+            // chunkSizeWarningLimit: 1000
         }
     };
 });
