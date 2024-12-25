@@ -156,10 +156,17 @@ const getLineToken = async (lineCode) => {
     try {
         promotionLink = useLocalStorage.read('promotion_link');
         if (promotionLink) {
-            // console.log('代理連結 from localStorage: ', promotionLink);
+            console.log('代理連結 from localStorage: ', promotionLink);
         }
     } catch (error) {
-        console.error('不存在代理連結: ', error.message);
+        // host 連結不是代理連結，或是代理連結第一次登入時
+        // 因為 localStorage 沒有 promotion_link，一定會跳出此訊息
+        // 這是一個 Feature，不是 Bug
+        console.log(
+            '不存在代理連結: ',
+            error.message,
+            '可能是代理連結第一次登入，或本站非代理連結'
+        );
     }
 
     // 用 lineCode 獲取自家的 line token 並登入
