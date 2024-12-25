@@ -1,5 +1,6 @@
 import apiService from '@/api/apiService';
 
+// 公告
 export const announcement = async (token) => {
     const url = '/event/announcement';
     const headers = {

@@ -1,73 +1,63 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { Volume2 } from 'lucide-vue-next';
-import { defineComponent } from 'vue';
 import { Carousel, Navigation, Pagination, Slide } from 'vue3-carousel';
 import 'vue3-carousel/dist/carousel.css';
-import banner_1 from '@/assets/images/play-now/banner-01.png';
-import banner_2 from '@/assets/images/play-now/banner-02.png';
-import banner_3 from '@/assets/images/play-now/banner-03.png';
-import banner_4 from '@/assets/images/play-now/banner-04.png';
-import banner_5 from '@/assets/images/play-now/banner-05.png';
-import banner_6 from '@/assets/images/play-now/banner-06.png';
-import banner_7 from '@/assets/images/play-now/banner-07.png';
-import banner_8 from '@/assets/images/play-now/banner-08.png';
 import { useLoading } from '@/vue-hooks/useLoading';
+import { announcement } from '@/api/kanban/announcement'; // 公告(跑馬燈)
+import { banner } from '@/api/kanban/banner'; // 輪播圖
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded, setLoaded } = useLoading('banner', emit);
 
-const banners = ref([
-    {
-        bgImg: banner_1
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+console.log('apiBaseUrl', apiBaseUrl);
+const banners = ref([]);
+
+const announcements = ref([]);
+const getAnnouncement = async () => {
+    try {
+        const res = await announcement();
+        if (res.status === 'ok' && res.data?.list) {
+            announcements.value = res.data.list;
+        }
+    } catch (error) {
+        console.error('error', error);
     }
-    // {
-    //     bgImg: banner_2
-    // },
-    // {
-    //     bgImg: banner_3
-    // },
-    // {
-    //     bgImg: banner_4
-    // },
-    // {
-    //     bgImg: banner_5
-    // },
-    // {
-    //     bgImg: banner_6
-    // },
-    // {
-    //     bgImg: banner_7
-    // },
-    // {
-    //     bgImg: banner_8
-    // }
-]);
+};
+
+const getBanneers = async () => {
+    try {
+        const res = await banner();
+        console.log(res);
+        if (res.status === 'ok' && res.data?.list) {
+            banners.value = res.data.list;
+        }
+    } catch (error) {
+        console.error('error', error);
+    }
+};
 
 onMounted(() => {
     emit('componentLoaded');
+    getAnnouncement();
+    getBanneers();
 });
 </script>
 
 <template>
     <div id="banner" class="w-full h-[177px] mt-[56px]">
         <Carousel :autoplay="0" :wrap-around="true">
-            <Slide v-for="(banner, index) in banners" :key="index">
+            <Slide v-for="(banner, index) in banners" :key="banner.id">
                 <div
                     class="carousel__item w-full h-full overflow-hidden bg-[#001b3b] m-0 p-0"
                 >
                     <div
                         class="carousel_item-fill-bg w-full h-full bg-center bg-cover relative"
                         :style="{
-                            backgroundImage: 'url(' + banner.bgImg + ')'
+                            backgroundImage: `url(${apiBaseUrl}/file/${banner.imageH5})`
                         }"
                     ></div>
-                    <!-- <div
-                        class="carousel_item-title w-[200px] h-[108px] bg-cover absolute right-[12px] bottom-[40px]"
-                        :style="{
-                            backgroundImage: 'url(' + banner.titleImg + ')'
-                        }"
-                    ></div> -->
                 </div>
             </Slide>
 
@@ -85,17 +75,14 @@ onMounted(() => {
                     <div class="news">
                         <Volume2 class="w-[22px] h-[22px]" />
                         <div class="marquee-container">
-                            <!-- TODO: 設置維修情境的底色 -->
                             <div class="overlay"></div>
                             <div class="marquee m-w-[287%]">
-                                <div class="text">
-                                    ✤ 五一勞動節，跳動奮鬥的靈魂！ ✤
-                                </div>
-                                <div class="text">
-                                    ✤ 2024/5月商城例行性維護公告 ✤
-                                </div>
-                                <div class="text">
-                                    ✤ 針對近期冒用本公司名義、商標等事件之聲明 ✤
+                                <div
+                                    v-for="item in announcements"
+                                    :key="item.id"
+                                    class="text"
+                                >
+                                    ✤ {{ item.title }} ✤
                                 </div>
                             </div>
                         </div>
