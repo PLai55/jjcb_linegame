@@ -49,7 +49,7 @@ apiService.request = async function (
                 `${method.toUpperCase()} ${url} API Error 401: Unauthorized`
             );
             // API 401 皆強制登出，導向登入頁
-            // window.location.href = '/play-now/login';
+            window.location.href = '/play-now/login';
         } else if (error.response && error.response.status === 413) {
             console.error(
                 `${method.toUpperCase()} ${url} API Error 413: Payload Too Large`
