@@ -1,8 +1,13 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
-import AgoraRTM from 'agora-rtm-sdk';
+// import AgoraRTM from 'agora-rtm-sdk';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { agoraToken } from '@/api/member/chat/agoraToken';
+
+const loadAgoraSDK = async () => {
+    const AgoraRTM = await import('agora-rtm-sdk');
+    return AgoraRTM.default;
+};
 
 // Agora 配置 // 暫時先用同一個 userId 產 agoraToken
 const appId = 'e7637d4f81124f24bbb7560cf0412220';
@@ -37,10 +42,13 @@ const getAgoraToken = async (token) => {
 
 // 初始化 Agora RTM
 const isLoggedIn = ref(false);
-const { RTM } = AgoraRTM;
+// const { RTM } = AgoraRTM;
 const initRTM = async () => {
     try {
-        const rtm = new RTM(appId, userId);
+        // 使用動態導入獲取 AgoraRTM
+        const AgoraRTM = await loadAgoraSDK();
+
+        const rtm = new AgoraRTM.RTM(appId, userId);
         console.log('rtm init: ', rtm);
         loginAgoraServer(rtm);
     } catch (status) {
