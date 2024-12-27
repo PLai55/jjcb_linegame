@@ -14,6 +14,7 @@ import { useRouter } from 'vue-router';
 import { getLineLoginUrl } from '@/api/auth/line/getLineLoginUrl';
 import { lineCallback } from '@/api/auth/line/lineCallback';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import liff from '@line/liff';
 import LineIcon from './login/LineIcon.vue';
 
@@ -25,6 +26,7 @@ const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
 
 const authStore = useAuthStore();
+const userInfoStore = useUserInfoStore();
 const router = useRouter();
 const showAdultAlert = ref(null);
 const currentTitle = ref(null);
@@ -48,10 +50,11 @@ const closeAdultAlert = () => {
 };
 
 // Demo 用的，直接登入，正式版本要關閉
-const directLogin = async () => {
+const directLogin = async (test) => {
     try {
         // 直接寫死，使用 Nash 的測試用帳密
-        const response = await login('nashtest0000001', '1234qweR');
+        let account = test === 1 ? 'nashtest0000001' : 'sybil123';
+        const response = await login(account, '1234qweR');
         console.log('response!!!!! = ' + response);
         if (response.status === 'ok') {
             // 播放背景音樂
@@ -59,6 +62,7 @@ const directLogin = async () => {
 
             // 設置 token
             authStore.setToken(response.data.token);
+            userInfoStore.setUserId(response.data.memberID);
 
             // 導航到大廳
             router.push('/play-now/lobby');
@@ -265,9 +269,22 @@ onMounted(() => {
                         :size="`medium`"
                         :text="`已有金金財寶帳號`"
                         :color="`purple`"
-                        :btnFn="directLogin"
+                        :btnFn="() => directLogin(1)"
                     />
                 </Transition>
+
+                <!-- 不同測試帳號用的，上版時請勿開啟 -->
+                <!-- <Transition
+                    enter-active-class="animate__animated animate__bounceIn"
+                >
+                    <LoginBtn
+                        v-show="accountBtnInAnimate"
+                        :size="`medium`"
+                        :text="`已有金金財寶帳號2`"
+                        :color="`purple`"
+                        :btnFn="() => directLogin(2)"
+                    />
+                </Transition> -->
             </div>
         </div>
 
