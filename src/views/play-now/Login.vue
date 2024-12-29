@@ -60,7 +60,7 @@ const directLogin = async (test) => {
             // 播放背景音樂
             // BGMPlay();
 
-            // 設置 token
+            // 設置 token & userInfo
             authStore.setToken(response.data.token);
             userInfoStore.setUserId(response.data.memberID);
 
@@ -198,7 +198,9 @@ const getLineToken = async (lineCode) => {
         // console.log('lineCallback API Response: ', response);
 
         if (response.status === 'ok') {
+            // 設置 token & userInfo
             authStore.setToken(response.data.token);
+            userInfoStore.setUserId(response.data.memberID);
 
             // 成功登入，進入遊戲大廳
             router.push('/play-now/lobby');

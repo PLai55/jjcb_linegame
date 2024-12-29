@@ -1,11 +1,12 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useAvatar } from '@/vue-hooks/useAvatar';
 import { useNickname } from '@/vue-hooks/useNickname';
 import { agoraToken } from '@/api/member/chat/agoraToken';
 import { RotateCcw } from 'lucide-vue-next';
+// import { memberMe } from '@/api/member/memberMe';
 
 // 預設分頁為公頻
 const activeTab = ref(0);
@@ -33,6 +34,20 @@ const loadAgoraSDK = async () => {
     const AgoraRTM = await import('agora-rtm-sdk');
     return AgoraRTM.default;
 };
+
+// 獲取使用者資訊
+// const getWhoAmI = async () => {
+//     try {
+//         const response = await memberMe();
+//         if (response.status === 'ok') {
+//             console.log('使用者資訊:', response.data);
+//             nickname.value = response.data.nickname;
+//             avatar.value = response.data.avatar;
+//         }
+//     } catch (error) {
+//         console.error('Fetching API Error:', error);
+//     }
+// };
 
 // 獲取 agoraToken，此為由自家後端產的 agora 合規 token
 const getAgoraToken = async (token) => {
@@ -75,17 +90,26 @@ const loginAgoraServer = async (rtm) => {
     try {
         const result = await rtm.login({ token: aToken.value });
         console.log('登入結果：', result);
-        isLoggedIn.value = true;
-        signalingEngine.value = rtm;
-        showConnectionStatus.value = true;
+        if (result) {
+            console.log('登入成功');
 
-        // 1200毫秒後隱藏連接狀態
-        setTimeout(() => {
-            showConnectionStatus.value = false;
-        }, 1800);
+            isLoggedIn.value = true;
+            signalingEngine.value = rtm;
+            showConnectionStatus.value = true;
 
-        // 先訂閱頻道
-        await subscribeChannel(rtm);
+            // 1200毫秒後隱藏連接狀態
+            setTimeout(() => {
+                showConnectionStatus.value = false;
+            }, 1800);
+
+            // 務必先訂閱頻道
+            await subscribeChannel(rtm);
+        }
+
+        if (isLoggedIn.value) {
+            console.log('已經登入，不需要重複登入');
+            return;
+        }
     } catch (status) {
         console.log('login Agora Server 錯誤狀態：', status);
         isLoggedIn.value = false;
@@ -172,6 +196,10 @@ onMounted(async () => {
     const token = authStore.token;
 
     const userInfoStore = useUserInfoStore();
+
+    // API 401 待修復
+    // TODO: 等待 API 401 修復後，再啟用，目前先從 sessionStorage 取得 userId
+    // await getWhoAmI();
 
     // 確保 userId 已正確載入
     if (userInfoStore.userId) {
