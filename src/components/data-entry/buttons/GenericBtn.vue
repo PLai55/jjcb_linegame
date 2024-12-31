@@ -29,6 +29,12 @@ const props = defineProps({
 
 const btnSize = computed(() => {
     const customSize = {
+        inCharge: {
+            width: '60px',
+            height: '40px',
+            fontSize: '16px',
+            '--border-color': props.borderColor
+        },
         inSquare: {
             width: '80px',
             height: '30px',
@@ -114,6 +120,11 @@ const btnColor = computed(() => {
         },
         purple: {
             backgroundImage: `linear-gradient(-90deg, #d4008c, #ae0274)`,
+            color: '#fff8e4',
+            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+        },
+        blue: {
+            backgroundImage: `linear-gradient(90deg, #0271af, #0088d4)`,
             color: '#fff8e4',
             textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
         },

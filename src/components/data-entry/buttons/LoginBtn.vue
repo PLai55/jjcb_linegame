@@ -15,7 +15,7 @@ const props = defineProps({
         type: String,
         default: 'orange'
     },
-    icon: Function,
+    type: [Function, Object],
     btnFn: Function,
     disabled: {
         type: Boolean,

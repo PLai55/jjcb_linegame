@@ -66,8 +66,22 @@ const startGame = async (gameID) => {
 
         // 開啟遊戲
         if (response.status === 'ok' && response.data.url) {
-            // console.log('game url 不為空，開啟遊戲');
-            window.location.href = response.data.url;
+            console.log('game url 不為空，開啟遊戲');
+
+            // 進入遊戲的提示音效
+            if (isSoundsOpen.value) {
+                gameStartSound.currentTime = 0;
+                gameStartSound.play();
+            }
+
+            // 設定新視窗參數
+            const windowWidth = 430;
+            const windowHeight = 900;
+            const left = (screen.width - windowWidth) / 2;
+            const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=0,left=${left}`;
+
+            // 用新視窗開啟遊戲
+            window.open(response.data.url, '_blank', options);
         }
 
         // 彈出系統提示

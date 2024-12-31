@@ -1,15 +1,14 @@
 import { ref } from 'vue';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
-import cat_avatar_01 from '@/assets/images/play-now/cat-avatar-01.png';
-import cat_avatar_02 from '@/assets/images/play-now/cat-avatar-02.png';
-import cat_avatar_03 from '@/assets/images/play-now/cat-avatar-03.png';
-import cat_avatar_04 from '@/assets/images/play-now/cat-avatar-04.png';
-import cat_avatar_05 from '@/assets/images/play-now/cat-avatar-05.png';
-import cat_avatar_06 from '@/assets/images/play-now/cat-avatar-06.png';
-import cat_avatar_07 from '@/assets/images/play-now/cat-avatar-07.png';
-import cat_avatar_08 from '@/assets/images/play-now/cat-avatar-08.png';
-import cat_avatar_09 from '@/assets/images/play-now/cat-avatar-09.png';
-import cat_avatar_10 from '@/assets/images/play-now/cat-avatar-10.png';
+import avatar_img_01 from '@/assets/images/play-now/avatar_01.png';
+import avatar_img_02 from '@/assets/images/play-now/avatar_02.png';
+import avatar_img_03 from '@/assets/images/play-now/avatar_03.png';
+import avatar_img_04 from '@/assets/images/play-now/avatar_04.png';
+import avatar_img_05 from '@/assets/images/play-now/avatar_05.png';
+import avatar_img_06 from '@/assets/images/play-now/avatar_06.png';
+import avatar_img_07 from '@/assets/images/play-now/avatar_07.png';
+import avatar_img_08 from '@/assets/images/play-now/avatar_08.png';
+import avatar_img_09 from '@/assets/images/play-now/avatar_09.png';
 
 export function useAvatar() {
     const { data: avatarKey } = useLocalStorage('avatar', '');
@@ -23,21 +22,20 @@ export function useAvatar() {
         'avatar_06',
         'avatar_07',
         'avatar_08',
-        'avatar_09',
-        'avatar_10'
+        'avatar_09'
     ];
 
     const avatarMap = {
-        avatar_01: cat_avatar_01,
-        avatar_02: cat_avatar_02,
-        avatar_03: cat_avatar_03,
-        avatar_04: cat_avatar_04,
-        avatar_05: cat_avatar_05,
-        avatar_06: cat_avatar_06,
-        avatar_07: cat_avatar_07,
-        avatar_08: cat_avatar_08,
-        avatar_09: cat_avatar_09,
-        avatar_10: cat_avatar_10
+        avatar_01: avatar_img_01,
+        avatar_02: avatar_img_02,
+        avatar_03: avatar_img_03,
+        avatar_04: avatar_img_04,
+        avatar_05: avatar_img_05,
+        avatar_06: avatar_img_06,
+        avatar_07: avatar_img_07,
+        avatar_08: avatar_img_08,
+        avatar_09: avatar_img_09,
+        defaultAvatar: avatar_img_01
     };
 
     const randomName =

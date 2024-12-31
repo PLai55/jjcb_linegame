@@ -1,11 +1,14 @@
 <script setup>
-import { ref, watch, onMounted } from 'vue';
+import { ref, watch, onMounted, defineAsyncComponent } from 'vue';
 import promotionsListMock from '@mock/generator/promotionsListMock.js';
 import { announcement } from '@/api/kanban/announcement'; // 公告
 import { promotion } from '@/api/kanban/promotion'; // 活動
 
+const emit = defineEmits(['openPopupMidair']);
+
 const props = defineProps({
-    activeTabProp: Number
+    activeTabProp: Number,
+    openPopupMidair: Function
 });
 
 const activeTab = ref(props.activeTabProp);
@@ -29,7 +32,6 @@ const getPromotion = async () => {
         const res = await promotion();
         if (res.status === 'ok' && res.data?.list) {
             promotionsList.value = res.data.list;
-            console.log('promotionsList', promotionsList.value);
         }
     } catch (error) {
         console.error('error', error);
@@ -47,6 +49,15 @@ const selectMenu = (index) => {
     selectedMenu.value = index;
 };
 
+const openDetail = (props) => {
+    emit(
+        'openPopupMidair',
+        null,
+        defineAsyncComponent(() => import('./PromotionsDetail.vue')),
+        props
+    );
+};
+
 onMounted(() => {
     getAnnouncement();
     getPromotion();
@@ -59,20 +70,28 @@ onMounted(() => {
         <div v-if="activeTab === 0" class="promotions content">
             <ul class="promotions-list">
                 <li class="card" v-for="(item, index) in promotionsList">
-                    <div class="img-wrapper">
-                        <img
-                            :src="apiBaseUrl + '/file/' + item.imageH5"
-                            :alt="item.name"
-                            @error="$event.target.style.display = 'none'"
-                        />
-                        <div class="mask"></div>
-                    </div>
-                    <div class="promotion-text">
-                        <h4 class="title">{{ item.name }}</h4>
-                        <p class="time font-stretch-90">
-                            {{ item.startTime }} ~ {{ item.endTime }}
-                        </p>
-                    </div>
+                    <button
+                        @click="
+                            () => {
+                                openDetail(item);
+                            }
+                        "
+                    >
+                        <div class="img-wrapper">
+                            <img
+                                :src="apiBaseUrl + '/file/' + item.imageH5"
+                                :alt="item.name"
+                                @error="$event.target.style.display = 'none'"
+                            />
+                            <div class="mask"></div>
+                        </div>
+                        <div class="promotion-text">
+                            <h4 class="title">{{ item.name }}</h4>
+                            <p class="time font-stretch-90">
+                                {{ item.startTime }} ~ {{ item.endTime }}
+                            </p>
+                        </div>
+                    </button>
                 </li>
             </ul>
         </div>

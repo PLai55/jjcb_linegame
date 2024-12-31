@@ -1,11 +1,17 @@
 <script setup>
-import { ref, shallowRef, defineAsyncComponent, onMounted } from 'vue';
+import {
+    ref,
+    shallowRef,
+    defineAsyncComponent,
+    onMounted,
+    hydrateOnVisible
+} from 'vue';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { Apple, Gift, Store, Mail, User } from 'lucide-vue-next';
-import ingot from '@/assets/images/play-now/ingot.png';
 import PopupBox from '@/components/feedback/PopupBox';
 import FooterIcon from '../components/footer/FooterIcon';
 import { useLoading } from '@/vue-hooks/useLoading';
+import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('banner', emit);
@@ -23,7 +29,8 @@ const menuItems = shallowRef([
         icon: 'gift',
         text: '贈禮',
         content: defineAsyncComponent(() => import('../nav-views/Gift.vue')),
-        title: '贈禮'
+        title: ['贈禮', '贈禮中心', '收禮中心'],
+        titleText: '贈禮'
     },
     {
         icon: 'shop',
@@ -46,13 +53,24 @@ const menuItems = shallowRef([
     }
 ]);
 
+const currentTitleText = ref(null);
 const currentTitle = ref(null);
 const currentContent = shallowRef(null);
 const showPopup = ref(false);
+const setReturnable = ref(false);
 const activeIndex = ref(0);
+
+const showPopupMidair = ref(false);
+const midairCurrentTitle = ref(null);
+const midairCurrentContent = shallowRef(null);
+const midairCurrentProps = ref(null);
 
 function updateTitle(newTitle) {
     currentTitle.value = newTitle;
+}
+
+function setReturnableStatus(bool) {
+    setReturnable.value = bool;
 }
 
 function openPopup(item) {
@@ -61,6 +79,7 @@ function openPopup(item) {
         menuBtnSound.play();
     }
 
+    currentTitleText.value = item.titleText;
     currentTitle.value = item.title;
     currentContent.value = item.content;
 
@@ -71,6 +90,13 @@ function openPopup(item) {
     }
 
     showPopup.value = true;
+}
+
+function openPopupMidair(title, content, props) {
+    midairCurrentTitle.value = title;
+    midairCurrentContent.value = content;
+    midairCurrentProps.value = props;
+    showPopupMidair.value = true;
 }
 
 onMounted(async () => {
@@ -115,9 +141,23 @@ onMounted(async () => {
         :isOpen="showPopup"
         :titleComponent="currentTitle"
         :contentComponent="currentContent"
+        :title="currentTitleText"
+        :returnable="setReturnable"
         :activeTab="activeIndex"
         @close="showPopup = false"
         :updateTitle="updateTitle"
+        :openPopup="openPopup"
+        @openPopupMidair="openPopupMidair"
+        :setReturnable="setReturnableStatus"
+    />
+
+    <PopupBoxMidair
+        :isOpen="showPopupMidair"
+        :titleComponent="midairCurrentTitle"
+        :contentComponent="midairCurrentContent"
+        :contentProps="midairCurrentProps"
+        @openPopupMidair="openPopupMidair"
+        @close="showPopupMidair = false"
     />
 </template>
 

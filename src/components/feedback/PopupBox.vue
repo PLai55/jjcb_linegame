@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue';
-import { X } from 'lucide-vue-next';
+import { ChevronLeftIcon, X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import background from '@/assets/images/play-now/login-board.png';
 
@@ -9,17 +9,26 @@ const closeBtnOutAnimate = ref(false);
 
 const props = defineProps({
     isOpen: Boolean,
+    returnable: Boolean,
+    title: String,
     titleComponent: [String, Array],
     contentComponent: Object,
     activeTab: Number,
-    updateTitle: Function
+    updateTitle: Function,
+    openPopup: Function,
+    openPopupMidair: Function,
+    setReturnable: Function
 });
 
 const textClass = computed(() => {
     return Array.isArray(props.titleComponent) ? 'text-small' : 'text-medium';
 });
 
-const emits = defineEmits(['close']);
+const emits = defineEmits(['close', 'openPopupMidair', 'emitParent']);
+
+const openPopupMidair = (title, content, props) => {
+    emits('openPopupMidair', title, content, props);
+};
 
 function closePopup() {
     // 觸發 leave 動畫
@@ -77,15 +86,15 @@ watch(
     <!-- Mask -->
     <div
         v-if="isOpen"
-        class="max-w-[430px] w-full h-full z-100 fixed top-0 left-0 right-0 bottom-0 m-auto flex flex-col items-center justify-center text-center backdrop-blur-[5px] bg-[rgba(69,34,1,0.16)]"
+        class="w-full h-full z-100 absolute bottom-0 flex flex-col items-center justify-center text-center left-[50%] translate-x-[-50%] bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
-        <div class="w-full h-full m-auto relative">
+        <div class="w-full h-full">
             <div
-                class="background w-[92.5%] h-[92%] min-w-[340px] max-w-[430px] rounded-[24px] absolute bottom-0 left-[50%] transform translate-x-[-50%] text-center flex flex-col items-top justify-top"
+                class="background w-[90vw] h-[92vh] min-w-[340px] max-w-[400px] rounded-[24px] absolute bottom-0 left-[50%] transform translate-x-[-50%] text-center flex flex-col items-top justify-top"
             >
                 <!-- Popup 標題 -->
                 <div
-                    class="popup-header w-full mt-3 z-10 flex justify-center items-center flex-row text-[14px] font-extrabold overflow-hidden mb-8"
+                    class="popup-header w-[85%] mx-auto mt-3 z-10 flex justify-center items-center flex-row text-[14px] font-extrabold overflow-hidden mb-2"
                 >
                     <div
                         v-if="!isTitleArray"
@@ -99,8 +108,20 @@ watch(
                     </div>
 
                     <div
-                        v-else
-                        class="relative header-box h-[90px] w-[70%] mx-auto flex justify-center items-center flex-row gap-8"
+                        v-else-if="title"
+                        class="absolute top-[-20px] w-[70%] flex justify-center items-center flex-row"
+                    >
+                        <div class="title-wrapper-single">
+                            <span :class="'text-medium'">
+                                {{ title }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div
+                        v-if="isTitleArray"
+                        class="relative header-box h-[90px] w-full mx-auto flex justify-center items-center flex-row gap-2"
+                        :style="{ marginTop: `${title ? '20px' : '0'}` }"
                     >
                         <div
                             v-for="(title, index) in titleComponent"
@@ -109,7 +130,7 @@ watch(
                                 active: index === activeIndex,
                                 normal: index !== activeIndex
                             }"
-                            class="title-wrapper hover: cursor-pointer"
+                            class="hover: cursor-pointer"
                             @click="setActiveIndex(index)"
                         >
                             <span
@@ -128,6 +149,15 @@ watch(
                     :is="contentComponent"
                     :activeTabProp="activeIndex"
                     :updateTitle="props.updateTitle"
+                    :openPopup="openPopup"
+                    @openPopupMidair="openPopupMidair"
+                    @close="closePopup"
+                    @emitParent="
+                        (name, ...args) => {
+                            emits('emitParent', name, args);
+                        }
+                    "
+                    :setReturnable="setReturnable"
                 ></component>
             </div>
 
@@ -137,8 +167,24 @@ watch(
             >
                 <div
                     v-show="footerInAnimate"
-                    class="close-footer w-full h-[80px] fixed bottom-0 left-0 z-10 flex justify-center items-center flex-row"
+                    class="close-footer w-full h-[80px] absolute bottom-0 left-0 flex justify-center items-center flex-row"
                 >
+                    <Transition
+                        leave-active-class="animate__animated animate__bounceOut"
+                    >
+                        <div
+                            v-if="props.returnable"
+                            v-show="!closeBtnOutAnimate"
+                            class="btn-close font-extrabold w-[120px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
+                        >
+                            <button @click="closePopup" class="">
+                                <ChevronLeftIcon
+                                    :class="'inline -ml-2 mb-[4px]'"
+                                />
+                                上一步
+                            </button>
+                        </div>
+                    </Transition>
                     <Transition
                         leave-active-class="animate__animated animate__bounceOut"
                     >
@@ -181,9 +227,13 @@ watch(
 .popup-header {
     background-size: 100% 100%;
 
+    .normal {
+        flex: 1 1;
+        max-width: 120px;
+    }
+
     .normal span {
         display: block;
-        min-width: 120px;
         padding: 10px 5px;
         border-radius: 100px;
         -webkit-backdrop-filter: blur(2px);
@@ -194,9 +244,13 @@ watch(
         background-color: #a55365;
     }
 
+    .active {
+        flex: 1 1;
+        max-width: 120px;
+    }
+
     .active span {
         display: block;
-        min-width: 120px;
         padding: 10px 5px;
         border-radius: 100px;
         -webkit-backdrop-filter: blur(2px);

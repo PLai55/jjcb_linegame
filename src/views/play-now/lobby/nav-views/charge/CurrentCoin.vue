@@ -1,0 +1,34 @@
+<script setup>
+import coinIcon from '@/assets/images/play-now/icon-coin-01.png';
+</script>
+
+<template>
+    <div
+        class="current-coin-panel bg-[#d07196] absolute bottom-0 w-full h-36 p-4 rounded-3xl"
+    >
+        <div class="flex gap-1">
+            <div class="w-[32px]">
+                <img :src="coinIcon" class="h-full w-full object-contain" />
+            </div>
+            <div class="flex flex-col place-items-start leading-4">
+                <div class="text-[#fff]">當前金幣</div>
+                <div class="coin-text">794.10 點</div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<style scoped>
+.current-coin-panel {
+    box-shadow:
+        inset -2px -2px 5px #8c4760,
+        inset 2px 2px 5px #e1a2bb;
+}
+.coin-text {
+    background-image: linear-gradient(to top, #e9ca66, #eee4bf);
+    background-clip: text;
+    color: transparent;
+    font-weight: 900;
+    filter: drop-shadow(1px 1px 0px #7f2e3d) drop-shadow(1px 1px 0px #7f2e3d);
+}
+</style>

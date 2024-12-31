@@ -11,18 +11,26 @@ const props = defineProps({
     isOpen: Boolean,
     titleComponent: [String, Array],
     contentComponent: Object,
-    activeTab: Number,
+    activeTab: {
+        type: Number,
+        default: 0
+    },
     withCloseUI: {
         type: Boolean,
         default: true
-    }
+    },
+    contentProps: Object
 });
 
 const textClass = computed(() => {
     return Array.isArray(props.titleComponent) ? 'text-small' : 'text-medium';
 });
 
-const emits = defineEmits(['close']);
+const emits = defineEmits(['close', 'openPopupMidair']);
+
+const openPopupMidair = (title, content, props) => {
+    emits('openPopupMidair', title, content, props);
+};
 
 function closePopup() {
     closeBtnOutAnimate.value = true;
@@ -39,6 +47,17 @@ function closePopup() {
 }
 
 const isTitleArray = computed(() => Array.isArray(props.titleComponent));
+const hasTitle = computed(
+    () => isTitleArray && props.titleComponent.length === 4
+);
+const titleComponentComputed = computed(() => {
+    if (hasTitle) {
+        return props.titleComponent.slice(1, 4);
+    } else {
+        return props.titleComponent;
+    }
+});
+// console.log('titleComponentComputed', titleComponentComputed);
 
 const activeIndex = ref(props.activeTab);
 
@@ -88,17 +107,15 @@ watch(
             <Transition enter-active-class="animate__animated animate__zoomIn">
                 <div
                     v-show="contentInAnimate"
-                    class="popup w-[83%] h-fit min-w-[340px] max-w-[430px] bg-[#5c4264]"
+                    :class="`popup w-[83%] h-fit min-w-[340px] max-w-[430px] bg-[#5c4264] p-2 ${titleComponent ? 'pt-5 pb-5' : ''}  `"
                 >
                     <!-- Popup 標題 -->
-                    <div
-                        class="popup-header w-[70%] h-[45px] absolute left-[50%] top-[-25px] z-10 transform translate-x-[-50%] translate-y-[0] rounded-full flex justify-center items-center flex-row font-extrabold overflow-hidden font-stretch-90 bg-[#935eaa]"
-                    >
+                    <div v-if="titleComponent" class="popup-header">
                         <div
                             v-if="!isTitleArray"
-                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row"
+                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row absolute left-[50%] top-[-22px] z-10 transform translate-x-[-50%] translate-y-[0] rounded-full"
                         >
-                            <div class="title-wrapper">
+                            <div class="title-wrapper p-5">
                                 <span
                                     class="font-black tracking-wider"
                                     :class="textClass"
@@ -107,30 +124,54 @@ watch(
                                 </span>
                             </div>
                         </div>
+                        <div
+                            v-else-if="titleComponentComputed"
+                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row absolute left-[50%] top-[-22px] z-10 transform translate-x-[-50%] translate-y-[0] rounded-full"
+                        >
+                            <div class="title-wrapper p-5">
+                                <span
+                                    class="font-black tracking-wider"
+                                    :class="textClass"
+                                >
+                                    {{ titleComponent[0] }}
+                                </span>
+                            </div>
+                        </div>
 
                         <div
-                            v-else
-                            class="header-box w-[70%] mb-0 mx-auto flex justify-center items-center flex-row"
+                            v-if="isTitleArray"
+                            class="relative header-box w-[90%] mx-auto flex justify-center items-center flex-row gap-2 py-2"
+                            :class="`${hasTitle ? 'pt-4' : ''}`"
                         >
                             <div
-                                v-for="(title, index) in titleComponent"
+                                v-for="(title, index) in titleComponentComputed"
                                 :key="index"
-                                :class="{ active: index === activeIndex }"
-                                class="title-wrapper hover: cursor-pointer"
+                                :class="{
+                                    active: index === activeIndex,
+                                    normal: index !== activeIndex
+                                }"
+                                class="hover: cursor-pointer"
                                 @click="setActiveIndex(index)"
                             >
-                                <span class="text-[#fff8e4]" :class="textClass">
+                                <span class="text-[#fff8e4] text-[13px]">
                                     {{ title }}
                                 </span>
                             </div>
                         </div>
                     </div>
 
-                    <component
-                        :is="contentComponent"
-                        :activeTabProp="activeIndex"
-                        class="min-h-fit text-[#faf9fa]"
-                    />
+                    <div
+                        class="content max-h-[70vh] overflow-y-auto overflow-x-hidden"
+                    >
+                        <component
+                            v-bind="contentProps"
+                            :is="contentComponent"
+                            :activeTabProp="activeIndex"
+                            @openPopupMidair="openPopupMidair"
+                            @close="closePopup"
+                            class="text-[#faf9fa]"
+                        />
+                    </div>
                 </div>
             </Transition>
 
@@ -153,7 +194,7 @@ watch(
                             <button @click="closePopup">
                                 <X
                                     :stroke-width="4"
-                                    class="w-[24px] h-[24px] text-[#f2f1f3]"
+                                    class="w-[24px] h-[24px] text-[#7f3f02]"
                                 />
                             </button>
                         </div>
@@ -165,36 +206,71 @@ watch(
 </template>
 
 <style scoped>
+.content {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
+
+    &::-webkit-scrollbar {
+        height: 4px;
+        width: 7px;
+    }
+    &::-webkit-scrollbar-track {
+        background-color: transparent;
+        margin: 20px;
+    }
+    &::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        width: 4px;
+        background-color: #b199a6;
+    }
+}
+
 .popup {
     border-image: url(@/assets/images/play-now/popup-frame.png) 50 fill/38px/8px;
+    display: inline-block;
     position: relative;
     margin: 0 auto;
     top: 50%;
-    transform: translateY(-50%);
+    transform: translateY(-55%);
 }
 .popup-header {
     background-size: 100% 100%;
 
-    .active span {
-        height: 28px;
-        border-radius: 100px;
-        -webkit-backdrop-filter: blur(2px);
-        backdrop-filter: blur(2px);
-        box-shadow:
-            3px 8px 16px 0 rgba(255, 248, 228, 0.16),
-            1px 1px 2px 0 rgba(255, 248, 228, 0.32),
-            inset 1px 2px 4px 0 rgba(69, 34, 1, 0.24);
-        background-color: rgba(69, 34, 1, 0.16);
+    .normal {
+        flex: 1 1;
+        max-width: 120px;
     }
 
-    &::after {
-        content: '';
-        position: absolute;
-        width: 98%;
-        height: 94%;
-        border-radius: 1000px;
-        border-color: #da90b7;
-        border-width: 1px;
+    .normal span {
+        padding: 10px 20px;
+        height: 28px;
+        border-radius: 100px;
+        box-shadow:
+            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247),
+            inset -2px -2px 1px 0 #56405b;
+        background-color: #8a6691;
+    }
+
+    .active {
+        flex: 1 1;
+        max-width: 120px;
+    }
+
+    .active span {
+        height: 28px;
+        padding: 10px 20px;
+        border-radius: 100px;
+        box-shadow:
+            inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
+            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
+        background-color: #413243;
     }
 
     .title-wrapper {
@@ -204,11 +280,25 @@ watch(
         justify-content: center;
         align-items: center;
         flex-direction: row;
-        background: linear-gradient(0deg, #e7c761 0%, #ffffff 100%);
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        white-space: nowrap;
+        background-color: #935eaa;
+        border-radius: 100px;
+        span {
+            background: linear-gradient(0deg, #e7c761 0%, #ffffff 100%);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
         position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            width: 98%;
+            height: 94%;
+            border-radius: 1000px;
+            border-color: #da90b7;
+            border-width: 1px;
+        }
     }
 }
 

@@ -34,34 +34,6 @@ export function useLocalStorage(key, defaultValue) {
     );
 
     return { data };
-    // const handler = {
-    //     get(target, prop) {
-    //         if (prop === 'value') {
-    //             throw new Error(
-    //                 'useLocalStorage 錯誤: 請用解構赋值的方式取得 data, 請勿直接取得 value'
-    //             );
-    //         }
-    //         return target[prop];
-    //     },
-    //     set(target, prop, value) {
-    //         if (prop === 'value') {
-    //             throw new Error(
-    //                 'useLocalStorage 錯誤: 請用解構赋值的方式取得 data, 請勿直接取得 value'
-    //             );
-    //         }
-    //         target[prop] = value;
-    //         return true;
-    //     }
-    // };
-
-    // const proxy = new Proxy(
-    //     {
-    //         data
-    //     },
-    //     handler
-    // );
-
-    // return proxy;
 }
 
 useLocalStorage.clearAll = function () {

@@ -30,6 +30,7 @@ import {
 } from '@/utils/soundsManager';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { myMoney } from '@/api/member/money/myMoney';
+
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('banner', emit);
 

@@ -3,16 +3,48 @@ import { ref, onMounted, nextTick } from 'vue';
 import { useCoinStore } from '@/stores/useCoinStore';
 import { ChevronRight, RefreshCcw } from 'lucide-vue-next';
 import { useLoading } from '@/vue-hooks/useLoading';
+import { useAuthStore } from '@/stores/useAuthStore';
+import { myMoney } from '@/api/member/money/myMoney';
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('personInfo', emit);
 
+const authStore = useAuthStore();
+const token = authStore.token;
+
 // 顯示用戶金幣
-const money = ref('999,999,999');
+const money = ref('');
 const getMoneyValue = async () => {
-    const { coins } = useCoinStore();
-    money.value = coins;
-    money.value = '999,999,999';
+    try {
+        const response = await myMoney(token);
+        console.log('myMoney API Response: ', response);
+
+        if (response.status === 'ok') {
+            money.value = response.data.money;
+            console.log('my money -> ', money.value);
+        }
+    } catch (error) {
+        console.error('Fetching API Error:', error);
+    }
+};
+
+const refreshMoney = async () => {
+    try {
+        const refreshIcon = document.querySelector('.refresh svg');
+        if (refreshIcon) {
+            refreshIcon.classList.add('rotate-animation');
+        }
+
+        await getMoneyValue();
+
+        setTimeout(() => {
+            if (refreshIcon) {
+                refreshIcon.classList.remove('rotate-animation');
+            }
+        }, 1000);
+    } catch (error) {
+        console.error('Fetching API Error:', error);
+    }
 };
 
 onMounted(async () => {
@@ -31,7 +63,7 @@ onMounted(async () => {
         <div class="info-content">
             <div class="my-money font-stretch-90">
                 {{ money }}
-                <div class="refresh hover: cursor-pointer">
+                <div class="refresh hover:cursor-pointer" @click="refreshMoney">
                     <RefreshCcw />
                 </div>
             </div>
@@ -122,5 +154,27 @@ onMounted(async () => {
         font-size: 12px;
         color: #e4a4a5;
     }
+}
+
+.rotate-animation {
+    animation: rotate 1s linear;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 加入過渡效果讓hover更順暢 */
+.refresh svg {
+    transition: transform 0.2s ease;
+}
+
+.refresh:hover svg {
+    transform: scale(1.1);
 }
 </style>

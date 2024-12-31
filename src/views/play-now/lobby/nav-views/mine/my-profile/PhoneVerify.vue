@@ -1,23 +1,103 @@
 <script setup>
 import { ref, onMounted, nextTick } from 'vue';
-import { useCoinStore } from '@/stores/useCoinStore';
 import { useLoading } from '@/vue-hooks/useLoading';
 import InputSideLabel from '@/components/data-entry/InputSideLabel';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import { changePhone } from '@/api/member/phone/changePhone';
+import { verifyPhone } from '@/api/member/phone/verifyPhone';
+import { useAuthStore } from '@/stores/useAuthStore';
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('personInfo', emit);
 
-// 顯示用戶金幣
-const money = ref('999,999,999');
-const getMoneyValue = async () => {
-    const { coins } = useCoinStore();
-    money.value = coins;
-    money.value = '999,999,999';
+const authStore = useAuthStore();
+const token = authStore.token;
+
+// 傳送綁定的資料
+const newPhone = ref('');
+const verifyCode = ref('');
+const secret = ref('');
+
+// 手機號碼輸入
+const phoneInput = ref('');
+const isPhoneValid = ref(false);
+
+const countdown = ref(0);
+const btnText = ref('發送驗證碼');
+
+const handlePhoneInput = (event) => {
+    // 移除所有非數字字符
+    const numericValue = event.target.value.replace(/\D/g, '');
+    phoneInput.value = numericValue;
+
+    // 更新 newPhone
+    if (numericValue.length >= 10) {
+        // 確保手機號碼長度足夠
+        newPhone.value = numericValue;
+        isPhoneValid.value = true;
+    } else {
+        isPhoneValid.value = false;
+    }
+};
+
+const changePhoneHandler = async () => {
+    if (!isPhoneValid.value) {
+        alert('請輸入有效的手機號碼');
+        return;
+    }
+
+    try {
+        const response = await changePhone(newPhone.value, token);
+        console.log('changePhone API response:', response);
+        startCountdown();
+
+        if (response.status === 'ok') {
+            secret.value = response.data.secret;
+        }
+    } catch (error) {
+        console.error('Fetching changePhone API failed:', error);
+    }
+};
+
+const verifyPhoneHandler = async () => {
+    if (!newPhone.value || !verifyCode.value) {
+        alert('請輸入驗證碼');
+        return;
+    }
+
+    try {
+        const response = await verifyPhone(
+            verifyCode.value,
+            secret.value,
+            token
+        );
+        console.log('verifyPhone API response:', response);
+    } catch (error) {
+        console.error('Fetching verifyPhone API failed:', error);
+    }
+};
+
+const validateNumber = (event) => {
+    const keyCode = event.keyCode || event.which;
+    const keyValue = String.fromCharCode(keyCode);
+    if (!/^\d*$/.test(keyValue)) {
+        event.preventDefault();
+    }
+};
+
+const startCountdown = () => {
+    countdown.value = 60;
+    const timer = setInterval(() => {
+        countdown.value--;
+        btnText.value = `重新發送(${countdown.value}s)`;
+        if (countdown.value <= 0) {
+            clearInterval(timer);
+            btnText.value = '發送驗證碼';
+        }
+    }, 3000);
 };
 
 onMounted(async () => {
-    await getMoneyValue();
     nextTick(() => {
         emit('componentLoaded');
     });
@@ -35,10 +115,22 @@ onMounted(async () => {
                     :placeholder="`台灣(+886)`"
                     :hideLabel="true"
                     class="basis-[40%]"
+                    :disabled="true"
+                    style="
+                        pointer-events: none;
+                        background-color: rgba(239, 239, 239, 0.3);
+                        opacity: 0.7;
+                    "
                 />
                 <InputSideLabel
                     :placeholder="`請輸入手機號碼`"
                     :hideLabel="true"
+                    @input="handlePhoneInput"
+                    type="tel"
+                    pattern="[0-9]*"
+                    :maxlength="10"
+                    inputmode="numeric"
+                    @keypress="validateNumber"
                 />
             </div>
             <div class="w-[100%] h-[39px] flex flex-row gap-2">
@@ -49,7 +141,9 @@ onMounted(async () => {
                 <GenericBtn
                     :size="'small'"
                     :color="'purple'"
-                    text="發送驗證碼"
+                    :text="btnText"
+                    :btnFn="changePhoneHandler"
+                    :disabled="!isPhoneValid || countdown > 0"
                 />
             </div>
             <GenericBtn
@@ -57,6 +151,7 @@ onMounted(async () => {
                 :color="'green'"
                 text="綁定"
                 class="mt-4"
+                :btnFn="verifyPhoneHandler"
             />
         </div>
     </div>
@@ -92,29 +187,6 @@ onMounted(async () => {
         justify-content: space-between;
         align-items: flex-start;
         flex-direction: row;
-
-        .my-money {
-            /* width: calc((100% - 24px) / 2); */
-            width: 100%;
-            color: #efba31;
-            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.831);
-            font-size: 40px;
-            font-weight: 800;
-            line-height: 1;
-            left: 0;
-            letter-spacing: 2px;
-            text-align: left;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-direction: row;
-
-            .refresh {
-                padding-right: 12px;
-                padding-top: 8px;
-            }
-        }
     }
 
     .info-footer {

@@ -1,5 +1,6 @@
 <script setup>
 import { ref, watch, defineAsyncComponent, onMounted, nextTick } from 'vue';
+import { memberMe } from '@/api/member/memberMe';
 
 // Router & Methods
 import { useRouter } from 'vue-router';
@@ -25,11 +26,16 @@ import GameLog from './mine/game-log/GameLog';
 // Vue Hooks Loading
 import { useLoading } from '@/vue-hooks/useLoading';
 import Loading from '@/components/feedback/Loading';
+import ContributionInfo from './mine/my-profile/ContributionInfo.vue';
 
-const emit = defineEmits(['componentLoaded']);
+const emit = defineEmits(['componentLoaded', 'openPopupMidair', 'emitParent']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
 
 const loading = ref(true);
+
+const openPopupMidair = (title, component) => {
+    emit('openPopupMidair', title, component);
+};
 
 // 當前選擇的 Tab
 const props = defineProps({
@@ -134,7 +140,16 @@ onMounted(() => {
         <!-- 個人中心 -->
         <div v-if="!showKyc && !showResetPwd">
             <div v-if="activeTab === 0">
-                <PersonInfo @componentLoaded="setChildLoaded('personInfo')" />
+                <PersonInfo
+                    @componentLoaded="setChildLoaded('personInfo')"
+                    @openPopupMidair="openPopupMidair"
+                    @openContributionInfo="
+                        () => {
+                            console.log('openContributionInfo');
+                            emit('emitParent', 'openContributionInfo');
+                        }
+                    "
+                />
                 <AccountInfo @componentLoaded="setChildLoaded('accountInfo')" />
                 <!-- 綁定手機號 -->
                 <PhoneVerify @componentLoaded="setChildLoaded('phoneVerify')" />
@@ -184,5 +199,18 @@ onMounted(() => {
 .content-wrapper {
     overflow-y: auto;
     scrollbar-width: none;
+    height: 100vh;
+    padding-bottom: 100px;
+}
+
+.content-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+@media screen and (max-height: 667px) {
+    .content-wrapper {
+        max-height: calc(100vh - 100px);
+        height: 100%;
+    }
 }
 </style>
