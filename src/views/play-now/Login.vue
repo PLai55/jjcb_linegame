@@ -55,7 +55,6 @@ const directLogin = async (test) => {
         // 直接寫死，使用 Nash 的測試用帳密
         let account = test === 1 ? 'nashtest0000001' : 'sybil123';
         const response = await login(account, '1234qweR');
-        console.log('response!!!!! = ' + response);
         if (response.status === 'ok') {
             // 播放背景音樂
             // BGMPlay();

@@ -29,9 +29,12 @@ import {
     defaultInit
 } from '@/utils/soundsManager';
 import { useLoading } from '@/vue-hooks/useLoading';
-
+import { myMoney } from '@/api/member/money/myMoney';
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('banner', emit);
+
+const authStore = useAuthStore();
+const token = authStore.token;
 
 // 顯示暱稱 & 頭像
 const { nickname } = useNickname();
@@ -40,13 +43,24 @@ const { avatar } = useAvatar();
 // ====================
 // 顯示用戶金幣 & VIP等級
 // ====================
-const money = ref('1234567890.00');
-const money2 = ref('1234567890.00');
+const { coin } = useCoinStore();
+const money = ref('');
+const fortuneMoney = ref('');
 const vipLevel = ref(0);
 const getMoneyValue = async () => {
-    const { coins } = useCoinStore();
-    money.value = '1234567890.00';
-    //TODO: 這裡的金幣數值要改成 API 取得
+    console.log('getMoneyValue FN');
+    try {
+        const response = await myMoney(token);
+        console.log('myMoney API Response: ', response);
+
+        if (response.status === 'ok') {
+            money.value = response.data.money;
+            fortuneMoney.value = response.data.fortuneMoney;
+            console.log('money -> ', money.value);
+        }
+    } catch (error) {
+        console.log('test', error);
+    }
 };
 
 const getMyVipLevel = async (token) => {
@@ -63,9 +77,6 @@ const getMyVipLevel = async (token) => {
 };
 
 const loadData = async () => {
-    const authStore = useAuthStore();
-    const token = authStore.token;
-
     await getMoneyValue();
     await getMyVipLevel(token);
 };
@@ -79,9 +90,7 @@ onMounted(async () => {
 
 // 更新金幣數值
 const refreshMoney = () => {
-    const authStore = useAuthStore();
-    const token = authStore.token;
-    getMoneyValue(token);
+    getMoneyValue();
 };
 
 // =======================================
@@ -208,36 +217,39 @@ onMounted(() => {
 
         <!-- RIGHT AREA: 用戶金幣 & 設定 -->
         <div class="flex justify-end items-center flex-row text-[#fff8e4]">
-            <div class="flex flex-col">
+            <div class="flex flex-col w-fit">
+                <!-- 添加 w-fit -->
                 <!-- money 01 (Gold) -->
                 <div
-                    class="user-money min-w-[100px] h-5 bg-[rgba(69,34,1,0.16)] rounded-full flex justify-center items-center flex-row relative"
+                    class="user-money h-5 bg-[rgba(69,34,1,0.16)] rounded-full flex items-center pl-[24px] pr-[12px] relative w-full"
                 >
                     <div
-                        class="icon-money w-[16px] h-[16px] absolute left-[-20px]"
+                        class="icon-money w-[16px] h-[16px] absolute left-[4px]"
                     >
                         <img :src="iconMoney" alt="" />
                     </div>
-                    <div class="money01">
+                    <div class="money01 min-w-0 truncate">
+                        <!-- 修改這裡 -->
                         {{ money }}
                     </div>
                 </div>
                 <!-- money 02 (Green) -->
                 <div
-                    class="user-money min-w-[100px] h-5 flex justify-center items-center flex-row relative"
+                    class="user-money h-5 flex items-center pl-[24px] pr-[12px] relative w-full"
                 >
                     <div
-                        class="icon-money w-[16px] h-[16px] absolute left-[-20px]"
+                        class="icon-money w-[16px] h-[16px] absolute left-[4px]"
                     >
                         <img :src="iconMoney02" alt="" />
                     </div>
-                    <div class="money02">
-                        {{ money2 }}
+                    <div class="money02 min-w-0 truncate">
+                        <!-- 修改這裡 -->
+                        {{ fortuneMoney }}
                     </div>
                 </div>
             </div>
             <div
-                class="btn-reflash w-[20px] h-[20px] ml-[12px]"
+                class="btn-reflash w-[20px] h-[20px] ml-[12px] cursor-pointer"
                 @click="refreshMoney"
             >
                 <img
@@ -247,7 +259,7 @@ onMounted(() => {
                 />
             </div>
             <div
-                class="btn-setting w-[20px] h-[20px] my-0 mr-[4px] ml-[12px]"
+                class="btn-setting w-[20px] h-[20px] my-0 mr-[4px] ml-[12px] cursor-pointer"
                 @click="openSetting"
             >
                 <img
@@ -301,6 +313,7 @@ onMounted(() => {
     background-image: linear-gradient(to top, #fbc323, #ffffff);
     background-clip: text;
     color: transparent;
+    text-align: left;
 }
 
 .money02 {

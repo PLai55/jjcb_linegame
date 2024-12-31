@@ -13,7 +13,7 @@ const activeTab = ref(0);
 
 // Agora 配置
 const appId = 'e7637d4f81124f24bbb7560cf0412220';
-const userId = ref('39199');
+const userId = ref('');
 const aToken = ref('');
 
 // 顯示暱稱 & 頭像
