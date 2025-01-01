@@ -21,6 +21,7 @@ import LineIcon from './login/LineIcon.vue';
 // Demo用的，直接登入
 import { login } from '@/api/auth/login';
 import { BGMPlay } from '@/utils/bgmManager';
+import PopupBox from '@/components/feedback/PopupBox.vue';
 
 const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
@@ -47,28 +48,6 @@ const closeAdultAlert = () => {
     showAdultAlert.value = false;
     currentTitle.value = null;
     currentContent.value = null;
-};
-
-// Demo 用的，直接登入，正式版本要關閉
-const directLogin = async (test) => {
-    try {
-        // 直接寫死，使用 Nash 的測試用帳密
-        let account = test === 1 ? 'nashtest0000001' : 'sybil123';
-        const response = await login(account, '1234qweR');
-        if (response.status === 'ok') {
-            // 播放背景音樂
-            // BGMPlay();
-
-            // 設置 token & userInfo
-            authStore.setToken(response.data.token);
-            userInfoStore.setUserId(response.data.memberID);
-
-            // 導航到大廳
-            router.push('/play-now/lobby');
-        }
-    } catch (error) {
-        console.error('Login failed:', error);
-    }
 };
 
 provide('closeAdultAlert', closeAdultAlert);
@@ -228,6 +207,11 @@ const accountLogin = () => {
     );
 };
 
+const openPopupBox = (content) => {
+    showAccountLogin.value = true;
+    currentContent.value = content;
+};
+
 onMounted(() => {
     // 處理動畫
 
@@ -270,7 +254,7 @@ onMounted(() => {
                         :size="`medium`"
                         :text="`已有金金財寶帳號`"
                         :color="`purple`"
-                        :btnFn="() => directLogin(1)"
+                        :btnFn="accountLogin"
                     />
                 </Transition>
 
@@ -299,10 +283,13 @@ onMounted(() => {
         />
 
         <!-- Popup: Accout Login -->
-        <PopupBoxMidair
+        <PopupBox
             :isOpen="showAccountLogin"
-            :titleComponent="currentTitle"
+            :titleComponent="
+                defineAsyncComponent(() => import('./login/GameLogo.vue'))
+            "
             :contentComponent="currentContent"
+            :openPopup="openPopupBox"
             @close="showAccountLogin = false"
         />
     </div>

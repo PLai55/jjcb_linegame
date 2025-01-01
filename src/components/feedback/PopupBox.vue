@@ -11,7 +11,7 @@ const props = defineProps({
     isOpen: Boolean,
     returnable: Boolean,
     title: String,
-    titleComponent: [String, Array],
+    titleComponent: [String, Array, Object],
     contentComponent: Object,
     activeTab: Number,
     updateTitle: Function,
@@ -100,11 +100,18 @@ watch(
                         v-if="!isTitleArray"
                         class="absolute top-[-20px] w-[70%] flex justify-center items-center flex-row"
                     >
-                        <div class="title-wrapper-single">
+                        <div
+                            v-if="typeof titleComponent === 'string'"
+                            class="title-wrapper-single"
+                        >
                             <span :class="textClass">
                                 {{ titleComponent }}
                             </span>
                         </div>
+                        <component
+                            v-else-if="typeof titleComponent === 'object'"
+                            :is="titleComponent"
+                        />
                     </div>
 
                     <div

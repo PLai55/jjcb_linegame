@@ -8,6 +8,12 @@ import { RotateCcw } from 'lucide-vue-next';
 import { memberMe } from '@/api/member/memberMe';
 import { CircleChevronLeft } from 'lucide-vue-next';
 import { addFriend } from '@/api/member/chat/addFriend';
+import { useIndexedDB } from '@/vue-hooks/useIndexedDB';
+
+const { init, add, get, getAll, remove, clear, storageInfo } = useIndexedDB(
+    'myChatDB',
+    1
+);
 
 // 預設分頁為公頻
 const activeTab = ref(0);
@@ -495,7 +501,48 @@ const handleImageError = (event) => {
         'http://localhost:3000/src/assets/images/play-now/avatar_01.png';
 };
 
+const initIndexedDB = async () => {
+    try {
+        await init([{ name: `publicChats`, keyPath: 'id' }]);
+        console.log('初始化完成');
+
+        // 測試數據
+        const chatData = {
+            id: 0,
+            allMessages: [
+                {
+                    senderId: '12345',
+                    content: '今天又熬夜了，糟糕！',
+                    timestamp: Date.now()
+                },
+                {
+                    senderId: '99999',
+                    content: '該睡覺了，不要這麼愛寫程式',
+                    timestamp: Date.now()
+                }
+            ],
+            participants: {
+                user1: { userId: '12345', name: 'Sybil' },
+                user2: { userId: '99999', name: 'Lilac' }
+            }
+        };
+
+        await add('publicChats', chatData);
+
+        // 驗證
+        const allChats = await getAll('publicChats');
+        console.log('所有聊天紀錄:', allChats);
+
+        console.log(`已用: ${storageInfo.value.usage} bytes`);
+        console.log(`總額: ${storageInfo.value.quota} bytes`);
+    } catch (error) {
+        console.error('IndexedDB 錯誤:', error);
+    }
+};
+
 onMounted(async () => {
+    console.log('聊天 onMounted');
+
     const authStore = useAuthStore();
     const token = authStore.token;
 
@@ -508,6 +555,9 @@ onMounted(async () => {
 
             // 只有在成功獲取到 userId 後，才請求 Agora RTM Token
             await getAgoraToken(token);
+
+            // 初始化 IndexedDB 預備儲存聊天記錄使用
+            await initIndexedDB();
         }
     } catch (error) {
         // 處理未成功獲取 userId 的情況
