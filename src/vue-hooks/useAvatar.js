@@ -9,6 +9,7 @@ import avatar_img_06 from '@/assets/images/play-now/avatar_06.png';
 import avatar_img_07 from '@/assets/images/play-now/avatar_07.png';
 import avatar_img_08 from '@/assets/images/play-now/avatar_08.png';
 import avatar_img_09 from '@/assets/images/play-now/avatar_09.png';
+import avatar_img_10 from '@/assets/images/play-now/avatar_10.png';
 
 export function useAvatar() {
     const { data: avatarKey } = useLocalStorage('avatar', '');
@@ -22,7 +23,8 @@ export function useAvatar() {
         'avatar_06',
         'avatar_07',
         'avatar_08',
-        'avatar_09'
+        'avatar_09',
+        'avatar_10'
     ];
 
     const avatarMap = {
@@ -35,7 +37,7 @@ export function useAvatar() {
         avatar_07: avatar_img_07,
         avatar_08: avatar_img_08,
         avatar_09: avatar_img_09,
-        defaultAvatar: avatar_img_01
+        avatar_10: avatar_img_10 // default avatar
     };
 
     const randomName =
@@ -49,8 +51,10 @@ export function useAvatar() {
     }
 
     const avatar = ref(avatarMap[avatarName.value]);
+    const defaultAvatar = ref(avatarMap['avatar_10']);
 
     return {
-        avatar
+        avatar,
+        defaultAvatar
     };
 }

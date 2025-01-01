@@ -19,11 +19,10 @@ const aToken = ref('');
 
 // 顯示自己的暱稱 & 頭像
 const { nickname } = useNickname();
-const { avatar } = useAvatar();
+const { avatar, defaultAvatar } = useAvatar();
+
 // 別人的頭像
 const otherAvatar = ref('');
-const { defaultAvatar } = useAvatar();
-const { avatarMap } = useAvatar();
 
 // Agora RTM 客戶端
 const signalingEngine = ref(null);
@@ -37,7 +36,7 @@ const showConnectionStatus = ref(true);
 const messagesContainerRef = ref(null);
 
 // 好友相關
-const friendsListRef = ref([{ userId: '' }]); // 好友列表
+const friendsListRef = ref([]); // 好友列表
 const showFriendPopup = ref(false); // 控制好友選項彈窗的顯示
 const selectedUser = ref(null); // 當前選中的用戶（用於加好友）
 const currentPrivateChat = ref(null); // 當前私聊對象
@@ -239,7 +238,7 @@ const handleUserChannelMessage = async (event) => {
         const receivedMessage = JSON.parse(event.message);
         console.log('收到私聊消息:', receivedMessage);
 
-        // 獲取發送者ID
+        // 獲取發送者ID/頭貼/暱稱等資訊
         const senderId = receivedMessage.senderId;
         console.log('私聊消息來自:', senderId);
 
@@ -373,17 +372,19 @@ const handleFriendRequest = async (target) => {
 
 // 開始私聊
 const startPrivateChat = async (friend) => {
+    console.log('開始與好友 ', friend, ' 私聊');
     currentPrivateChat.value = friend;
     activeTab.value = 1; // 切換到私聊標籤
-    console.log('開始與好友 ', friend, ' 私聊');
 };
 
 // 新增發送私聊功能
 const sendPrivateMessage = async () => {
     if (!currentPrivateChat.value || !privateMessage.value.trim()) return;
 
+    console.log('currentPrivateChat 當前私聊對象：', currentPrivateChat.value);
+
     const targetUserId = currentPrivateChat.value.userId;
-    console.log('準備發送私訊給：', targetUserId); // 添加日志
+    console.log('準備發送私訊給：', targetUserId);
 
     const message = {
         messageType: 'TEXT',
@@ -391,7 +392,11 @@ const sendPrivateMessage = async () => {
         timestamp: Date.now(),
         senderAvatar: avatar.value,
         senderId: userId.value,
-        senderNickname: nickname.value
+        senderNickname: nickname.value,
+        senderAvatar: avatar.value,
+        targetUserId: targetUserId,
+        targetUserNickname: currentPrivateChat.value.nickname,
+        targetAvatar: currentPrivateChat.value.avatar
     };
 
     try {
@@ -437,6 +442,7 @@ const sendPrivateMessage = async () => {
 // 獲取好友資訊的方法
 const getFriendInfo = (userId) => {
     const friend = friendsListRef.value.find((f) => f.userId === userId);
+    console.log('getFriendInfo 這位朋友的資訊:', friend);
     return friend || { userId, nickname: userId, avatar: '' };
 };
 
@@ -658,7 +664,10 @@ onMounted(async () => {
                         >
                             <div class="flex items-center">
                                 <img
-                                    :src="getFriendInfo(userId)?.avatar || ''"
+                                    :src="
+                                        getFriendInfo(userId)?.avatar ||
+                                        defaultAvatar
+                                    "
                                     alt="avatar"
                                     class="w-12 h-12 rounded-full mr-3"
                                 />
@@ -712,7 +721,9 @@ onMounted(async () => {
                                 <span class="ml-1">返回</span>
                             </button>
                             <img
-                                :src="currentPrivateChat.avatar"
+                                :src="
+                                    currentPrivateChat.avatar || defaultAvatar
+                                "
                                 alt="avatar"
                                 class="w-8 h-8 rounded-full mr-2 ml-4"
                             />
@@ -759,7 +770,10 @@ onMounted(async () => {
                             <div v-else class="msg-frame flex flex-col">
                                 <div class="flex flex-row">
                                     <img
-                                        :src="currentPrivateChat.avatar"
+                                        :src="
+                                            currentPrivateChat.avatar ||
+                                            defaultAvatar
+                                        "
                                         alt=""
                                         class="avatar-other w-12 h-12 rounded-full"
                                     />
@@ -801,17 +815,24 @@ onMounted(async () => {
                         />
                         <div class="flex flex-col">
                             <span class="friend-name font-medium">
-                                {{ friend.name || '無暱稱' }}
+                                {{ friend.name || '暫無暱稱' }}
                             </span>
                             <span
+                                v-if="friend.friend_id"
+                                class="text-sm text-[#522b33]"
+                            >
+                                {{ friend.friend_id }}
+                            </span>
+                            <!-- <span
                                 v-if="friend.status"
                                 class="text-sm text-gray-500"
                             >
                                 {{ friend.status }}
-                            </span>
+                            </span> -->
                         </div>
                     </div>
                 </div>
+
                 <!-- 無好友時顯示提示 -->
                 <div
                     v-else
@@ -848,7 +869,7 @@ onMounted(async () => {
 
         <!-- 私訊輸入區域 -->
         <div v-if="activeTab === 1" class="input-box">
-            <div class="input-area">
+            <div v-if="currentPrivateChat" class="input-area">
                 <input
                     v-model="privateMessage"
                     type="text"
