@@ -1,18 +1,20 @@
 <script setup></script>
 
 <template>
-    <div class="clearify w-full mb-[32px] pb-[24px] divider-bottom">
+    <div
+        class="clearify lg:flex justify-center items-center w-full py-8 border-y border-b-white"
+    >
         <!-- 遊戲聲明 -->
         <div
-            class="game-statement-box w-[40%] flex justify-start items-start flex-row px-[20px]"
+            class="flex justify-center items-center flex-row px-5 w-full lg:w-4/5"
         >
             <img
-                src="@/assets/images/pineapple-logo.png"
+                src="@/assets/images/logo.png"
                 alt=""
-                class="game-logo w-[20%] mt-[24px]"
+                class="hidden lg:block h-28 w-fit mr-4"
             />
-            <div class="game-statement w-[80%] text-left pl-[20px]">
-                <p class="text-xs">
+            <div class="text-left">
+                <p class="text-xs lg:text-sm">
                     ※登入並進行遊戲代表您同意並遵守隱私權條款、會員服務條款、遊戲管理規章
                     本遊戲情節涉及棋牌益智及娛樂，非現金交易賭博，使用者請勿進行非法遊戲幣交易。
                     注意使用時間、避免沉迷。遊戲為免費使用，遊戲另供購買虛擬遊戲幣、物品等付費服務。
@@ -23,8 +25,8 @@
             </div>
         </div>
         <!-- APP & Payment -->
-        <div
-            class="payment-box w-[42%] flex justify-start items-start flex-col divider-left px-[24px]"
+        <!-- <div
+            class="payment-box hidden lg:flex justify-start items-start flex-col divider-left px-6"
         >
             <div class="device-box">
                 <div class="ios">
@@ -42,25 +44,33 @@
                 <img src="@/assets/images/official/payment-05.png" alt="" />
                 <img src="@/assets/images/official/payment-06.png" alt="" />
             </div>
-        </div>
+        </div> -->
 
         <!-- 儲值/登入 -->
         <div
-            class="w-[18%] flex justify-center items-center flex-col px-[24px] divider-left"
+            class="hidden lg:flex flex-col justify-center items-center gap-y-4 pl-6 border-l border-l-white"
         >
-            <div class="btn-box">
-                <div class="btn-go-add-value">儲值點數</div>
-                <div class="btn-go-login">註冊/登入</div>
-            </div>
+            <button
+                type="button"
+                class="px-6 py-2 text-white bg-stone-700 rounded-2xl shadow-xl"
+            >
+                儲值點數
+            </button>
+            <button
+                type="button"
+                class="px-6 py-2 text-white bg-orange-500 rounded-2xl shadow-xl"
+            >
+                註冊/登入
+            </button>
         </div>
     </div>
 </template>
 
 <style scoped>
 .clearify {
-    display: flex;
+    /* display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: center; */
 
     .device-box {
         width: 280px;

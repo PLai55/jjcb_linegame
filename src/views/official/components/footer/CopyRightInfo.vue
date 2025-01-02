@@ -1,52 +1,63 @@
-<script setup></script>
+<script setup>
+const currentYear = new Date().getFullYear();
+const footerMneuItem = [
+    {
+        label: '權益說明'
+    },
+    {
+        label: '服務條款'
+    },
+    {
+        label: '隱私政策'
+    },
+    {
+        label: '遊戲規章'
+    },
+    {
+        label: '詐騙宣導'
+    },
+    {
+        label: '停權列表'
+    },
+    {
+        label: '下載專區'
+    },
+    {
+        label: '申請文件'
+    }
+];
+</script>
 
 <template>
-    <div
-        class="copyright w-full flex justify-around items-center flex-row mb-[32px] pb-[24px]"
-    >
-        <div class="w-[30%] flex justify-start items-center flex-col px-[24px]">
-            <p>Copyright © 2024 All right reserved 九爺有限公司 版權所有</p>
-        </div>
-        <div
-            class="w-[10%] flex justify-start items-center flex-col px-[24px] divider-left"
+    <div class="text-cream w-full flex justify-center items-center flex-row">
+        <ul
+            class="flex-wrap text-sm lg:text-base lg:4/5 flex justify-center items-center mx-auto"
         >
-            <!-- <a href="directions">權益說明</a> -->
-            <p>權益說明</p>
+            <li
+                v-for="(item, index) in footerMneuItem"
+                :key="`footer__${index}`"
+                class="text-cream text-sm px-8"
+            >
+                {{ item.label }}
+            </li>
+        </ul>
+        <div class="hidden lg:flex justify-end items-center flex-col">
+            <img src="@/assets/images/18.jpg" alt="" class="w-16 h-16" />
         </div>
-        <div
-            class="w-[10%] flex justify-start items-center flex-col px-[24px] divider-left"
-        >
-            <p>服務條款</p>
-        </div>
-        <div
-            class="w-[10%] flex justify-start items-center flex-col px-[24px] divider-left"
-        >
-            <p>隱私條款</p>
-        </div>
-        <div
-            class="w-[10%] flex justify-start items-center flex-col px-[24px] divider-left"
-        >
-            <p>遊戲規章</p>
-        </div>
-        <div
-            class="w-[10%] flex justify-start items-center flex-col px-[24px] divider-left"
-        >
-            <p>停權列表</p>
-        </div>
-        <div class="w-[20%] flex justify-end items-center flex-col px-[24px]">
-            <img
-                src="@/assets/images/18.jpg"
-                alt=""
-                class="w-[64px] h-[64px]"
-            />
-        </div>
+    </div>
+    <div class="flex justify-start items-center flex-col my-6">
+        <p class="text-sm">
+            Copyright © {{ currentYear }} All right reserved
+            <br class="block lg:hidden" />
+            金傳科技有限公司 版權所有
+        </p>
     </div>
 </template>
 
 <style scoped>
 .copyright {
     p {
-        font-size: 12px;
+        /* font-size: 12px; */
         color: #fff8e4;
         text-shadow: 1px 1px 0 rgba(69, 34, 1, 0.48);
         line-height: 24px;
@@ -55,7 +66,7 @@
     }
 
     a {
-        font-size: 12px;
+        /* font-size: 12px; */
         color: #fafafa;
         text-decoration: none;
     }

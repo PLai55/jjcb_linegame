@@ -5,11 +5,13 @@ import Footer from '../components/Footer';
 </script>
 
 <template>
-    <div class="official-bg w-full h-full text-center overflow-y-auto">
+    <div
+        class="official-bg w-full h-full text-center overflow-y-auto overflow-x-hidden"
+    >
         <Menu />
-        <div class="mt-[72px] pt-[90px]">
+        <div class="">
             <div class="flex justify-center">
-                <RouterView class="router-view max-w-[1800px]" />
+                <RouterView class="router-view" />
             </div>
             <Footer class="w-full" />
         </div>
@@ -18,13 +20,13 @@ import Footer from '../components/Footer';
 </template>
 
 <style scoped>
-.router-view {
+/* .router-view {
     padding-left: 100px;
     padding-right: 100px;
-}
+} */
 
 .official-bg {
-    background-image: url('@/assets/images/official/official-bg.jpg');
+    background-image: url('@/assets/images/official/bg.jpg');
     background-size: cover;
     background-repeat: no-repeat;
 }
