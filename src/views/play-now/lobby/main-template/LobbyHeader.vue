@@ -138,6 +138,12 @@ const openSetting = () => {
     showSetting.value = true;
 };
 
+const openPopupMidair = (title, content) => {
+    currentTitle.value = title;
+    currentContent.value = content;
+    showSetting.value = true;
+};
+
 const isBGMPlayingRef = ref(null);
 
 // 提供背景音樂狀態給子組件
@@ -285,6 +291,7 @@ onMounted(() => {
         :titleComponent="currentTitle"
         :contentComponent="currentContent"
         @close="showSetting = false"
+        @openPopupMidair="openPopupMidair"
     />
 </template>
 
