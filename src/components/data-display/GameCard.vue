@@ -113,7 +113,6 @@ const formattedPrizeX = computed(() => {
             :src="imgUrl"
             alt=""
             class="w-full h-full bg-cover"
-            :class="`rounded-[${props.cardRadius}px]`"
             @error="handleImgError"
         />
 
@@ -140,6 +139,10 @@ const formattedPrizeX = computed(() => {
 </template>
 
 <style scoped>
+.game-card {
+    border: solid 1px transparent;
+}
+
 .game-count {
     font-family: 'Archivo', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     font-weight: 800;

@@ -72,7 +72,7 @@ const startGame = async (gameID) => {
             v-if="hasData"
             class="section-capital w-full h-full text-[#fafafa] flex justify-center items-center flex-row"
         >
-            <div class="capital-card px-0 bg-[#f0eada] rounded-[64px]">
+            <div class="capital-card px-0">
                 <button
                     @click="startGame(props.data[0].gameUrl)"
                     class="w-full h-full p-0 bg-transparent border-none"
@@ -92,10 +92,7 @@ const startGame = async (gameID) => {
                 v-if="hasSecond"
                 class="small-cards-in-capital w-fit h-auto flex flex-col"
             >
-                <div
-                    v-if="hasSecond"
-                    class="small-card bg-[#f0eada] rounded-[42px]"
-                >
+                <div v-if="hasSecond" class="small-card">
                     <button
                         @click="startGame(props.data[1].gameUrl)"
                         class="w-full h-full p-0 bg-transparent border-none"
@@ -110,10 +107,7 @@ const startGame = async (gameID) => {
                         />
                     </button>
                 </div>
-                <div
-                    v-if="hasThird"
-                    class="small-card mt-[12px] bg-[#f0eada] rounded-[42px]"
-                >
+                <div v-if="hasThird" class="small-card mt-[12px]">
                     <button
                         @click="startGame(props.data[2].gameUrl)"
                         class="w-full h-full p-0 bg-transparent border-none"
@@ -136,7 +130,7 @@ const startGame = async (gameID) => {
             class="section-list w-full h-full flex justify-start items-startflex-row flex-wrap pl-[12px]"
         >
             <div
-                class="small-card mt-[4px] bg-[#f0eada] rounded-[42px]"
+                class="small-card mt-[4px]"
                 v-for="(item, index) in props.data.slice(3)"
                 :class="{ 'ml-[20px]': index % 3 !== 0 }"
                 :key="item"

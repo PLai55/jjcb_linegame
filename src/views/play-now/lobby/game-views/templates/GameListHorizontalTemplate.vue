@@ -71,7 +71,7 @@ const startGame = async (gameID) => {
         >
             <div
                 v-if="hasSufficientData"
-                class="w-full h-[172px] mt-[12px] bg-[#f0eada] rounded-[42px]"
+                class="w-full h-[172px] mt-[12px] bg-[#f0eada]"
                 v-for="(item, index) in props.data.slice(0, 3)"
                 :key="item"
             >
@@ -93,7 +93,7 @@ const startGame = async (gameID) => {
             class="h-full flex justify-center items-center flex-row flex-wrap mt-[12px]"
         >
             <div
-                class="w-[106px] h-[106px] mt-[4px] bg-[#f0eada] rounded-[42px]"
+                class="w-[106px] h-[106px] mt-[4px]"
                 v-for="(item, index) in data.slice(3)"
                 :class="{ 'ml-[20px]': index % 3 !== 0 }"
                 :key="item"

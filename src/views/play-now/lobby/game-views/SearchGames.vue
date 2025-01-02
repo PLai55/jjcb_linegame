@@ -1,25 +1,69 @@
 <script setup>
+import { ref } from 'vue';
 import { Search } from 'lucide-vue-next';
 import { Trash2 } from 'lucide-vue-next';
+import { searchGame } from '@/api/game/searchGame';
+import GameListCapitalTemplate from './templates/GameListCapitalTemplate';
 
-const handleClear = () => {};
+const searchInput = ref('');
+const searchResult = ref([]);
+
+const handleSearch = async () => {
+    if (!searchInput.value.trim()) return;
+
+    try {
+        const response = await searchGame(searchInput.value);
+        console.log('searchGame API Response:', response);
+
+        if (response.status === 'ok') {
+            // 渲染結果
+            searchResult.value = response.data.list;
+            console.log('searchResult:', searchResult.value);
+        }
+    } catch (error) {
+        console.error('Fetching API Error:', error);
+    }
+};
+
+const handleClear = () => {
+    searchInput.value = '';
+    searchResult.value = [];
+};
+
+// 處理按鍵事件
+const handleKeyUp = (e) => {
+    if (e.key === 'Enter') {
+        handleSearch();
+    }
+};
 </script>
 
 <template>
-    <div class="max-w-[430px] w-full h-full flex justify-center items-center">
-        <div class="search-bar w-[80%] h-[64px] -mt-[10px] text-start">
-            <div class="input-box flex justify-center items-center p-1">
-                <Search :stroke-width="3" class="icon-search h-4" />
-                <input
-                    class="placeholder:text-[#452201] placeholder:font-bold placeholder:text-[18px]"
-                    type="text"
-                    placeholder="請輸入遊戲名稱"
-                    value=""
-                />
-                <div class="btn-clear" @click="handleClear">
-                    <Trash2 class="h-5" />
+    <div
+        class="max-w-[430px] w-full h-full flex flex-col justify-center items-center"
+    >
+        <div class="w-full flex justify-center">
+            <div class="search-bar w-[80%] h-[64px] -mt-[10px] text-start">
+                <div class="input-box flex justify-center items-center p-1">
+                    <Search :stroke-width="3" class="icon-search h-4" />
+                    <input
+                        v-model="searchInput"
+                        class="placeholder:text-[#452201] placeholder:font-bold placeholder:text-[18px]"
+                        type="text"
+                        placeholder="請輸入遊戲名稱"
+                        value=""
+                        @keyup="handleKeyUp"
+                    />
+                    <div class="btn-clear" @click="handleClear">
+                        <Trash2 class="h-5" />
+                    </div>
                 </div>
             </div>
+        </div>
+
+        <!-- 搜尋結果 -->
+        <div class="w-full pt-[30px]" v-if="searchResult.length">
+            <GameListCapitalTemplate :data="searchResult" />
         </div>
     </div>
 </template>

@@ -97,7 +97,7 @@ const startGame = async (gameID) => {
 </script>
 
 <template>
-    <!-- 遊戲卡片 Green -->
+    <!-- 上方遊戲卡片: new & popular  -->
     <div
         class="top-games-card relative w-[88%] left-[50%] translate-x-[-50%] h-fit top-0 mt-[48px] mb-[8px] active text-[#ffffff] flex justify-start items-start flex-row pt-[54px] pr-0 pb-[24px] pl-[2px]"
     >

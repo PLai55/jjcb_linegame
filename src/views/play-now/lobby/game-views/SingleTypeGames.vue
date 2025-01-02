@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue';
 import GameListCapitalTemplate from './templates/GameListCapitalTemplate';
-import GameListHorizontalTemplate from './templates/GameListHorizontalTemplate';
+// import GameListHorizontalTemplate from './templates/GameListHorizontalTemplate';
 import { gameListByTypes } from '@/api/game/gameListByTypes';
 import { useAuthStore } from '@/stores/useAuthStore';
 
@@ -53,7 +53,8 @@ watch(
         />
 
         <!-- 水平排版的類型: 棋牌/真人 -->
-        <GameListHorizontalTemplate
+        <!-- 依照客戶圖片需求，改為一般的版型 -->
+        <GameListCapitalTemplate
             v-if="(gameData.length && props.typeID === 3) || props.typeID === 4"
             :data="gameData"
         />
