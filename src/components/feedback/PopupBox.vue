@@ -6,6 +6,7 @@ import background from '@/assets/images/play-now/login-board.png';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
+const backBtnOutAnimate = ref(false);
 
 const props = defineProps({
     isOpen: Boolean,
@@ -15,9 +16,15 @@ const props = defineProps({
     contentComponent: Object,
     activeTab: Number,
     updateTitle: Function,
-    openPopup: Function,
+    openPopup: Function, // 單純開啟一個彈窗
     openPopupMidair: Function,
-    setReturnable: Function
+    setReturnable: Function,
+    navigateToPage: Function, // 開啟可堆疊的彈窗，配合 onBack / currentLevel 使用，具有回到上一頁彈窗的功能
+    onBack: Function,
+    currentLevel: {
+        type: Number,
+        default: 1
+    }
 });
 
 const textClass = computed(() => {
@@ -30,19 +37,24 @@ const openPopupMidair = (title, content, props) => {
     emits('openPopupMidair', title, content, props);
 };
 
-function closePopup() {
-    // 觸發 leave 動畫
-    closeBtnOutAnimate.value = true;
+function handleBack() {
+    if (props.onBack && props.returnable) {
+        backBtnOutAnimate.value = true;
+        setTimeout(() => {
+            backBtnOutAnimate.value = false;
+            props.onBack();
+        }, 300);
+    }
+}
 
+function handleClose() {
+    closeBtnOutAnimate.value = true;
     setTimeout(() => {
         if (isSoundsOpen.value) {
             closeSound.currentTime = 0;
             closeSound.play();
         }
-
-        // 關閉前，重設動畫初始值
         closeBtnOutAnimate.value = false;
-
         activeIndex.value = props.activeTab;
         emits('close');
     }, 300);
@@ -157,8 +169,9 @@ watch(
                     :activeTabProp="activeIndex"
                     :updateTitle="props.updateTitle"
                     :openPopup="openPopup"
+                    :navigateToPage="props.navigateToPage"
                     @openPopupMidair="openPopupMidair"
-                    @close="closePopup"
+                    @close="handleClose"
                     @emitParent="
                         (name, ...args) => {
                             emits('emitParent', name, args);
@@ -180,11 +193,11 @@ watch(
                         leave-active-class="animate__animated animate__bounceOut"
                     >
                         <div
-                            v-if="props.returnable"
-                            v-show="!closeBtnOutAnimate"
+                            v-if="props.returnable && props.currentLevel > 1"
+                            v-show="!backBtnOutAnimate"
                             class="btn-close font-extrabold w-[120px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
-                            <button @click="closePopup" class="">
+                            <button @click="handleBack" class="">
                                 <ChevronLeftIcon
                                     :class="'inline -ml-2 mb-[4px]'"
                                 />
@@ -199,7 +212,7 @@ watch(
                             v-show="!closeBtnOutAnimate"
                             class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
-                            <button @click="closePopup" class="">
+                            <button @click="handleClose" class="">
                                 <X
                                     :stroke-width="4"
                                     class="w-[24px] h-[24px] text-[#7f3f02]"

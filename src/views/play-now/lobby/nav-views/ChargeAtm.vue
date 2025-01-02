@@ -1,4 +1,5 @@
 <script setup>
+import { onMounted } from 'vue';
 import ChargeSelectionElement from './charge/ChargeSelectionElement.vue';
 import lineplay from '@/assets/images/play-now/store/store-payment-linepay.png';
 import ChargeSelections from './charge/ChargeSelections.vue';
@@ -10,6 +11,12 @@ import coinsLarge from '@/assets/images/play-now/store/store-coins-large.png';
 import coinsMedium from '@/assets/images/play-now/store/store-coins-medium.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import CurrentCoin from './charge/CurrentCoin.vue';
+
+const props = defineProps({
+    navigateToPage: Function,
+    setReturnable: Function,
+    openPopup: Function
+});
 
 const selections = [
     {
@@ -69,6 +76,12 @@ const selections = [
         }
     }
 ];
+
+onMounted(() => {
+    if (props.setReturnable) {
+        props.setReturnable(true);
+    }
+});
 </script>
 <template>
     <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">

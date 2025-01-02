@@ -29,7 +29,8 @@ import {
     defaultInit
 } from '@/utils/soundsManager';
 import { useLoading } from '@/vue-hooks/useLoading';
-import { myMoney } from '@/api/member/money/myMoney';
+import { myMoney } from '@/api/member/wallet/myMoney';
+import { memberMe } from '@/api/member/memberMe';
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('banner', emit);
@@ -37,22 +38,19 @@ const { isLoaded } = useLoading('banner', emit);
 const authStore = useAuthStore();
 const token = authStore.token;
 
-// 顯示暱稱 & 頭像
+const money = ref('');
+const fortuneMoney = ref('');
+const vipLevel = ref(0);
 const { nickname } = useNickname();
 const { avatar } = useAvatar();
 
 // ====================
-// 顯示用戶金幣 & VIP等級
+// 顯示用戶資訊：金幣 & VIP等級 & 暱稱
 // ====================
-const { coin } = useCoinStore();
-const money = ref('');
-const fortuneMoney = ref('');
-const vipLevel = ref(0);
-const getMoneyValue = async () => {
-    console.log('getMoneyValue FN');
+const getMyMoney = async () => {
     try {
         const response = await myMoney(token);
-        console.log('myMoney API Response: ', response);
+        // console.log('myMoney API Response: ', response);
 
         if (response.status === 'ok') {
             money.value = response.data.money;
@@ -64,7 +62,7 @@ const getMoneyValue = async () => {
     }
 };
 
-const getMyVipLevel = async (token) => {
+const getMyVipLevel = async () => {
     try {
         const response = await myVip(token);
         // console.log('myVip API Response: ', response);
@@ -77,9 +75,25 @@ const getMyVipLevel = async (token) => {
     }
 };
 
+const getMyNickname = async () => {
+    try {
+        const response = await memberMe(token);
+        console.log('mamberMe API Response: ', response);
+        if (response.status === 'ok') {
+            nickname.value = response.data.name;
+            if (response.data.name === '') {
+                nickname.value = '我沒暱稱';
+            }
+        }
+    } catch (error) {
+        console.error('Fetching API Error:', error);
+    }
+};
+
 const loadData = async () => {
-    await getMoneyValue();
-    await getMyVipLevel(token);
+    await getMyMoney();
+    await getMyVipLevel();
+    await getMyNickname();
 };
 
 onMounted(async () => {
@@ -91,7 +105,7 @@ onMounted(async () => {
 
 // 更新金幣數值
 const refreshMoney = () => {
-    getMoneyValue();
+    getMyMoney();
 };
 
 // =======================================

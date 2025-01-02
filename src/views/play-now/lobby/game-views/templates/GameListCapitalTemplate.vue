@@ -65,14 +65,15 @@ const startGame = async (gameID) => {
 };
 </script>
 
+# Template 部分修改
 <template>
     <div class="w-full h-full pt-[6px]">
-        <!-- Section Capital:  1 大圖 + 2 兩小圖 -->
+        <!-- Section Capital: 1 大圖 + 2 兩小圖 -->
         <div
             v-if="hasData"
-            class="section-capital w-full h-full text-[#fafafa] flex justify-center items-center flex-row"
+            class="section-capital w-full text-[#fafafa] flex justify-center items-start"
         >
-            <div class="capital-card px-0">
+            <div class="capital-card">
                 <button
                     @click="startGame(props.data[0].gameUrl)"
                     class="w-full h-full p-0 bg-transparent border-none"
@@ -88,10 +89,7 @@ const startGame = async (gameID) => {
                     />
                 </button>
             </div>
-            <div
-                v-if="hasSecond"
-                class="small-cards-in-capital w-fit h-auto flex flex-col"
-            >
+            <div v-if="hasSecond" class="small-cards-in-capital">
                 <div v-if="hasSecond" class="small-card">
                     <button
                         @click="startGame(props.data[1].gameUrl)"
@@ -125,29 +123,27 @@ const startGame = async (gameID) => {
             </div>
         </div>
         <!-- Section List: 扣除前三個 items 的遊戲列表 -->
-        <div
-            v-if="hasMore"
-            class="section-list w-full h-full flex justify-start items-startflex-row flex-wrap pl-[12px]"
-        >
-            <div
-                class="small-card mt-[4px]"
-                v-for="(item, index) in props.data.slice(3)"
-                :class="{ 'ml-[20px]': index % 3 !== 0 }"
-                :key="item"
-            >
-                <button
-                    @click="startGame(item.gameUrl)"
-                    class="w-full h-full p-0 bg-transparent border-none"
+        <div v-if="hasMore" class="section-list">
+            <div class="list-container">
+                <div
+                    class="small-card"
+                    v-for="(item, index) in props.data.slice(3)"
+                    :key="item.id"
                 >
-                    <GameCard
-                        :imgUrl="`${apiBaseUrl}/file/${item.imageH5}`"
-                        :cardRadius="42"
-                        :id="item.id"
-                        :isFavorite="item.isFavorite"
-                        jackpotFontSize="small"
-                        :jackpotCount="randomJackpot()"
-                    />
-                </button>
+                    <button
+                        @click="startGame(item.gameUrl)"
+                        class="w-full h-full p-0 bg-transparent border-none"
+                    >
+                        <GameCard
+                            :imgUrl="`${apiBaseUrl}/file/${item.imageH5}`"
+                            :cardRadius="42"
+                            :id="item.id"
+                            :isFavorite="item.isFavorite"
+                            jackpotFontSize="small"
+                            :jackpotCount="randomJackpot()"
+                        />
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -159,30 +155,46 @@ button {
     display: block;
 }
 
+.section-capital {
+    margin-bottom: 12px;
+}
+
 .capital-card {
     width: 240px;
     height: 240px;
-    margin-left: 0;
+    flex-shrink: 0;
 }
 
 .small-cards-in-capital {
     margin-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.section-list {
+    width: 100%;
+    padding: 0 12px;
+}
+
+.list-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
 }
 
 .small-card {
     width: 112px;
     height: 112px;
+    flex-shrink: 0;
 }
 
 @media screen and (min-width: 415px) and (max-width: 430px) {
     .capital-card {
         width: 240px;
         height: 240px;
-        margin-left: 0;
-    }
-
-    .small-cards-in-capital {
-        margin-left: 24px;
     }
 
     .small-card {
@@ -195,11 +207,6 @@ button {
     .capital-card {
         width: 224px;
         height: 224px;
-        margin-left: 0;
-    }
-
-    .small-cards-in-capital {
-        margin-left: 26px;
     }
 
     .small-card {
@@ -208,15 +215,10 @@ button {
     }
 }
 
-@media screen and (min-width: 376) and (max-width: 390px) {
+@media screen and (max-width: 390px) {
     .capital-card {
         width: 214px;
         height: 214px;
-        margin-left: 10px;
-    }
-
-    .small-cards-in-capital {
-        margin-left: 30px;
     }
 
     .small-card {
@@ -225,51 +227,10 @@ button {
     }
 }
 
-/* iPhone 12 */
-@media screen and (max-width: 390px) and (max-height: 884px) {
-    .capital-card {
-        width: 214px;
-        height: 214px;
-        margin-left: 10px;
-    }
-
-    .small-cards-in-capital {
-        margin-left: 30px;
-    }
-
-    .small-card {
-        width: 100px;
-        height: 100px;
-    }
-}
-
-/* iPhone 15 Pro */
-@media screen and (max-width: 393px) and (max-height: 852px) {
-    .capital-card {
-        width: 214px;
-        height: 214px;
-        margin-left: 10px;
-    }
-
-    .small-cards-in-capital {
-        margin-left: 30px;
-    }
-
-    .small-card {
-        width: 100px;
-        height: 100px;
-    }
-}
-
-@media screen and (min-width: 361px) and (max-width: 375px) {
+@media screen and (max-width: 375px) {
     .capital-card {
         width: 202px;
         height: 202px;
-        margin-left: 0;
-    }
-
-    .small-cards-in-capital {
-        margin-left: 28px;
     }
 
     .small-card {
@@ -278,15 +239,10 @@ button {
     }
 }
 
-@media screen and (min-width: 321px) and (max-width: 360px) {
+@media screen and (max-width: 360px) {
     .capital-card {
         width: 196px;
         height: 196px;
-        margin-left: 0;
-    }
-
-    .small-cards-in-capital {
-        margin-left: 20px;
     }
 
     .small-card {
@@ -299,11 +255,6 @@ button {
     .capital-card {
         width: 196px;
         height: 196px;
-        margin-left: 0;
-    }
-
-    .small-cards-in-capital {
-        margin-left: 20px;
     }
 
     .small-card {

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, nextTick } from 'vue';
+import { ref, onMounted, nextTick, defineAsyncComponent } from 'vue';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useAvatar } from '@/vue-hooks/useAvatar';
 import { useNickname } from '@/vue-hooks/useNickname';
@@ -9,6 +9,9 @@ import { memberMe } from '@/api/member/memberMe';
 import { CircleChevronLeft } from 'lucide-vue-next';
 import { addFriend } from '@/api/member/chat/addFriend';
 import { useIndexedDB } from '@/vue-hooks/useIndexedDB';
+import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+
+const emit = defineEmits(['openPopupMidair']);
 
 const { init, add, get, getAll, remove, clear, storageInfo } = useIndexedDB(
     'myChatDB',
@@ -501,6 +504,16 @@ const handleImageError = (event) => {
         'http://localhost:3000/src/assets/images/play-now/avatar_01.png';
 };
 
+const openAddFriend = () => {
+    console.log('openAddFriend');
+    emit(
+        'openPopupMidair',
+        '新增好友',
+        defineAsyncComponent(() => import('./chat/AddFriend.vue'))
+    );
+};
+
+// 使用 IndexedDB 紀錄歷史訊息
 const initIndexedDB = async () => {
     try {
         await init([{ name: `publicChats`, keyPath: 'id' }]);
@@ -846,6 +859,14 @@ onMounted(async () => {
         <!-- 好友列表 -->
         <div v-if="activeTab === 2" class="content mt-8">
             <div class="current-box">
+                <div class="flex justify-end mb-4 px-4">
+                    <GenericBtn
+                        size="small"
+                        @click="openAddFriend"
+                        color="green"
+                        text="加好友"
+                    />
+                </div>
                 <div
                     v-if="friendsListRef && friendsListRef.length > 0"
                     class="friends-list h-full overflow-y-auto"

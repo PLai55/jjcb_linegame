@@ -40,7 +40,7 @@ const loginFetch = async () => {
 const directLogin = async (test) => {
     try {
         // 直接寫死，使用 Nash 的測試用帳密
-        let account = test === 1 ? 'nashtest0000001' : 'sybil123';
+        let account = test === 1 ? 'sybil123' : 'nashtest0000001';
         const response = await login(account, '1234qweR');
         if (response.status === 'ok') {
             // 播放背景音樂

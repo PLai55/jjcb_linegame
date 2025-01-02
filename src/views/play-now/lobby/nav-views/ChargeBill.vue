@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import ChargeSelectionElement from './charge/ChargeSelectionElement.vue';
 import lineplay from '@/assets/images/play-now/store/store-payment-linepay.png';
 import chunghwa from '@/assets/images/play-now/store/store-payment-chunghwa.png';
@@ -15,6 +15,12 @@ import coinsMedium from '@/assets/images/play-now/store/store-coins-medium.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import CurrentCoin from './charge/CurrentCoin.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
+
+const props = defineProps({
+    navigateToPage: Function,
+    setReturnable: Function,
+    openPopup: Function
+});
 
 const selections = [
     {
@@ -99,6 +105,12 @@ const telecoms = [
 ];
 
 const selectedTelecom = ref(0);
+
+onMounted(() => {
+    if (props.setReturnable) {
+        props.setReturnable(true);
+    }
+});
 </script>
 <template>
     <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">

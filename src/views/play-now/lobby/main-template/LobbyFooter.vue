@@ -4,6 +4,7 @@ import {
     shallowRef,
     defineAsyncComponent,
     onMounted,
+    computed,
     hydrateOnVisible
 } from 'vue';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
@@ -15,6 +16,7 @@ import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('banner', emit);
+const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
 
 const menuItems = shallowRef([
     {
@@ -79,6 +81,17 @@ function openPopup(item) {
         menuBtnSound.play();
     }
 
+    // 清空 PopupBox 的頁面堆疊並加入第一頁
+    pageStack.value = [
+        {
+            title: item.title,
+            titleText: item.titleText,
+            content: item.content,
+            defaultActiveIndex: item.defaultActiveIndex,
+            level: 1 // 第一層 (PopupBox 第一頁)
+        }
+    ];
+
     currentTitleText.value = item.titleText;
     currentTitle.value = item.title;
     currentContent.value = item.content;
@@ -92,12 +105,70 @@ function openPopup(item) {
     showPopup.value = true;
 }
 
+// 處理 PopupBox 的頁面導航
+function navigateToPage(pageInfo) {
+    const currentLevel =
+        pageStack.value.length > 0
+            ? pageStack.value[pageStack.value.length - 1].level
+            : 0;
+
+    pageStack.value.push({
+        ...pageInfo,
+        level: currentLevel + 1 // 新頁面的層級為當前層級 + 1
+    });
+
+    currentTitleText.value = pageInfo.titleText;
+    currentTitle.value = pageInfo.title;
+    currentContent.value = pageInfo.content;
+
+    if (
+        Array.isArray(pageInfo.title) &&
+        pageInfo.defaultActiveIndex !== undefined
+    ) {
+        activeIndex.value = pageInfo.defaultActiveIndex;
+    } else {
+        activeIndex.value = 0;
+    }
+}
+
+function handleBack() {
+    // 如果堆疊中有多於一頁
+    if (pageStack.value.length > 1) {
+        // 移除當前頁面
+        pageStack.value.pop();
+        // 獲取上一頁的信息
+        const previousPage = pageStack.value[pageStack.value.length - 1];
+
+        // 更新顯示內容
+        currentTitleText.value = previousPage.titleText;
+        currentTitle.value = previousPage.title;
+        currentContent.value = previousPage.content;
+
+        if (
+            Array.isArray(previousPage.title) &&
+            previousPage.defaultActiveIndex !== undefined
+        ) {
+            activeIndex.value = previousPage.defaultActiveIndex;
+        } else {
+            activeIndex.value = 0;
+        }
+    } else {
+        // 如果只有一頁，則關閉整個 PopupBox
+        showPopup.value = false;
+    }
+}
+
 function openPopupMidair(title, content, props) {
     midairCurrentTitle.value = title;
     midairCurrentContent.value = content;
     midairCurrentProps.value = props;
     showPopupMidair.value = true;
 }
+
+const currentLevel = computed(() => {
+    if (pageStack.value.length === 0) return 1;
+    return pageStack.value[pageStack.value.length - 1].level;
+});
 
 onMounted(async () => {
     emit('componentLoaded');
@@ -106,34 +177,34 @@ onMounted(async () => {
 
 <template>
     <footer class="max-w-[430px] w-full fixed bottom-0 z-50 p-0 translate-z-0">
-        <div
-            class="footer-menu w-full h-[70px] flex justify-center items-center flex-row relative bg-top-center"
-        >
-            <div
-                v-for="item in menuItems"
-                :key="item.text"
-                @click="openPopup(item)"
-                class="h-[full] flex justify-start items-center flex-col text-center hover:cursor-pointer z-50 gap-1"
-            >
-                <component
-                    :is="FooterIcon"
-                    :target="item.icon.toLowerCase()"
-                    v-if="item.icon !== 'shop'"
-                    class="h-[25px]"
-                />
-                <component
-                    v-else
-                    :is="FooterIcon"
-                    :active="true"
-                    :target="item.icon.toLowerCase()"
-                    class="h-[55px] mt-[-29px]"
-                />
+        <div class="footer-menu w-full h-[70px] relative bg-top-center">
+            <nav class="menu-grid">
                 <div
-                    class="text relative font-bold text-[#a5937e] text-[12px] font-stretch-90"
+                    v-for="item in menuItems"
+                    :key="item.text"
+                    @click="openPopup(item)"
+                    class="menu-item"
                 >
-                    {{ item.text }}
+                    <component
+                        :is="FooterIcon"
+                        :target="item.icon.toLowerCase()"
+                        v-if="item.icon !== 'shop'"
+                        class="h-[25px]"
+                    />
+                    <component
+                        v-else
+                        :is="FooterIcon"
+                        :active="true"
+                        :target="item.icon.toLowerCase()"
+                        class="h-[55px] mt-[-29px]"
+                    />
+                    <div
+                        class="text relative font-bold text-[#a5937e] text-[12px] font-stretch-90"
+                    >
+                        {{ item.text }}
+                    </div>
                 </div>
-            </div>
+            </nav>
         </div>
     </footer>
 
@@ -144,9 +215,12 @@ onMounted(async () => {
         :title="currentTitleText"
         :returnable="setReturnable"
         :activeTab="activeIndex"
+        :currentLevel="currentLevel"
         @close="showPopup = false"
         :updateTitle="updateTitle"
         :openPopup="openPopup"
+        :navigateToPage="navigateToPage"
+        :onBack="handleBack"
         @openPopupMidair="openPopupMidair"
         :setReturnable="setReturnableStatus"
     />
@@ -169,12 +243,24 @@ onMounted(async () => {
         rgba(69, 21, 21, 1) 100%
     );
     background-size: 100% 100%;
-
     border-bottom-width: 1px;
     border-color: #70412d;
+}
 
-    div {
-        flex: 1 1;
-    }
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    height: 100%;
+}
+
+.menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    cursor: pointer;
 }
 </style>
