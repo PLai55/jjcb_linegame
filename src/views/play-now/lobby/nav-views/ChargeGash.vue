@@ -28,7 +28,6 @@ const props = defineProps({
     openPopup: Function
 });
 
-const cardNumber = ref('');
 const cardPassword = ref('');
 
 const amounts = [
@@ -38,26 +37,18 @@ const amounts = [
     { coin: '110,000點', cash: '$1,000', img: coinsMedium, value: 1000 },
     { coin: '51,000點', cash: '$500', img: coinsSmall, value: 500 },
     { coin: '22,000點', cash: '$200', img: coinsSmall, value: 200 },
-    { coin: '11,000點', cash: '$100', img: coinsSmall, value: 100 },
-    { coin: '30點', cash: '$1', img: coinsSmall, value: 1 }
+    { coin: '11,000點', cash: '$100', img: coinsSmall, value: 100 }
 ];
 
 const selections = amounts.map(({ coin, cash, img, value }) => ({
     coin,
     cash,
-    img,
-    btnFn: async () => {
-        // // 驗證序號和密碼不能為空
-        // if (!cardNumber.value.trim() || !cardPassword.value.trim()) {
-        //     // 可以使用彈窗或其他提示方式
-        //     alert('請輸入儲值卡序號和密碼');
-        //     return;
-        // }
-
-        console.log('購買 $', value);
-        amount.value = value;
-        await handleDeposit();
-    }
+    img
+    // btnFn: async () => {
+    //     console.log('購買 $', value);
+    //     amount.value = value;
+    //     await handleDeposit();
+    // }
 }));
 
 const decodeBase64 = (base64String) => {
@@ -77,7 +68,7 @@ const decodeBase64 = (base64String) => {
 };
 
 const submitForm = (formData) => {
-    const { decodedHTML, cardNumber, cardPassword } = formData;
+    const { decodedHTML, cardPassword } = formData;
     const parser = new DOMParser();
     const doc = parser.parseFromString(decodedHTML, 'text/html');
     const form = doc.querySelector('form');
@@ -99,18 +90,18 @@ const submitForm = (formData) => {
         });
 
         // 新增卡號和密碼
-        [
-            { name: 'cardNumber', value: cardNumber },
-            { name: 'cardPassword', value: cardPassword }
-        ].forEach(({ name, value }) => {
-            const input = document.createElement('input');
-            input.type = 'hidden';
-            input.name = name;
-            input.value = value;
-            dynamicForm.appendChild(input);
-        });
+        [{ name: 'cardPassword', value: cardPassword }].forEach(
+            ({ name, value }) => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = name;
+                input.value = value;
+                dynamicForm.appendChild(input);
+            }
+        );
 
         console.log('表單內容:', dynamicForm.innerHTML);
+
         document.body.appendChild(dynamicForm);
         dynamicForm.submit();
     }
@@ -134,12 +125,10 @@ const handleDeposit = async () => {
                 console.log('解碼後的 HTML:', decodedHTML);
 
                 // 檢查創建表單前打印即將提交的數據
-                console.log('即將提交的卡號:', cardNumber.value);
                 console.log('即將提交的密碼:', cardPassword.value);
 
                 submitForm({
                     decodedHTML,
-                    cardNumber: cardNumber.value,
                     cardPassword: cardPassword.value
                 });
             }
@@ -161,14 +150,7 @@ onMounted(() => {
             <div class="flex flex-col flex-1 gap-2 mt-3">
                 <InputSideLabel
                     :hideLabel="true"
-                    :placeholder="'輸入儲值卡序號'"
-                    :modelValue="''"
-                    @update:modelValue="cardNumber = $event"
-                    :disabled="true"
-                />
-                <InputSideLabel
-                    :hideLabel="true"
-                    :placeholder="'輸入儲值卡密碼'"
+                    :placeholder="'點擊儲值按鈕前往輸入序號'"
                     :modelValue="''"
                     @update:modelValue="cardPassword = $event"
                     :disabled="true"
@@ -180,12 +162,16 @@ onMounted(() => {
                     :color="'blue'"
                     :text="'儲值'"
                     :class="'mt-5'"
-                    :disabled="true"
+                    :btnFn="handleDeposit"
                 />
             </div>
         </div>
         <div class="flex flex-col mx-auto">
-            <ChargeSelections :data="selections" :class="'mt-5'" />
+            <ChargeSelections
+                :data="selections"
+                :class="'mt-5'"
+                :hideBuyBtn="true"
+            />
         </div>
     </div>
     <CurrentCoin />

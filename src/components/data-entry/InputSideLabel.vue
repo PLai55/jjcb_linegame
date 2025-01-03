@@ -24,6 +24,10 @@ const props = defineProps({
     modelValue: {
         type: String,
         default: ''
+    },
+    disabled: {
+        type: Boolean,
+        default: false
     }
 });
 
@@ -58,14 +62,12 @@ const updateValue = (event) => {
             class="w-full h-full p-2 text-[12px] font-normal text-center tracking-[1px] text-[#bc8299] rounded-[4px] border border-[#bc8299] bg-[#522b33] placeholder:text-[#bc8299] placeholder:text-center"
             v-model="inputValue"
             @input="updateValue"
+            :disabled="disabled"
         />
     </div>
 </template>
 
 <style scoped>
-.label {
-}
-
 input {
     outline: none;
 }

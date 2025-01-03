@@ -42,9 +42,9 @@ const menuItems = shallowRef([
     },
     {
         icon: 'mail',
-        text: '郵件', // 此頁功能為聊天室，但客戶設計稿標題寫的是郵件
+        text: '聊天', // 此頁功能為聊天室，但客戶設計稿標題寫的是郵件
         content: defineAsyncComponent(() => import('../nav-views/Chat.vue')),
-        title: '郵件'
+        title: '聊天'
     },
     {
         icon: 'profile',

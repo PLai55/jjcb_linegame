@@ -1,5 +1,5 @@
 <script setup>
-import { defineAsyncComponent, onMounted, ref } from 'vue';
+import { defineAsyncComponent, onMounted, ref, computed } from 'vue';
 import { Share2, Files, Info } from 'lucide-vue-next';
 import { useNickname } from '@/vue-hooks/useNickname';
 import { useAvatar } from '@/vue-hooks/useAvatar';
@@ -8,23 +8,20 @@ import ContributionInfo from './ContributionInfo.vue';
 import { memberMe } from '@/api/member/memberMe';
 import { useAuthStore } from '@/stores/useAuthStore';
 
-const emit = defineEmits([
-    'componentLoaded',
-    'openPopupMidair',
-    'openContributionInfo'
-]);
+const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
+
 const { isLoaded } = useLoading('personInfo', emit);
 
 const authStore = useAuthStore();
 const token = authStore.token;
 
 // 顯示暱稱 & 頭像
-const nickname = ref('');
+const { nickname } = useNickname();
 const { avatar } = useAvatar();
 
 // 顯示ID、貢獻度及VIP等級
 const uid = ref('');
-const contribution = ref(80);
+const contribution = ref(0);
 const vipLevel = ref('');
 
 const getMyInfo = async () => {
@@ -40,7 +37,7 @@ const getMyInfo = async () => {
             // avatar.value = response.data.avatar;
             uid.value = response.data.id.toString();
             console.log('我的 UID:', uid.value);
-            // contribution.value = response.data.contribution;
+            contribution.value = response.data.activityValue;
             vipLevel.value = response.data.viplevel.toString();
         }
     } catch (error) {
@@ -137,6 +134,15 @@ const copyUid = () => {
     }
 };
 
+const changeAvatar = () => {
+    console.log('Change Avatar');
+    emit(
+        'openPopupMidair',
+        '選擇頭像',
+        defineAsyncComponent(() => import('./changeAvatar.vue'))
+    );
+};
+
 onMounted(async () => {
     emit('componentLoaded');
 
@@ -150,7 +156,8 @@ onMounted(async () => {
             <div class="user-img relative">
                 <img :src="avatar" alt="" />
                 <div
-                    class="change-img w-[30px] h-[30px] absolute right-0 bottom-0"
+                    class="change-img w-[30px] h-[30px] absolute right-0 bottom-0 cursor-pointer"
+                    @click="changeAvatar"
                 ></div>
             </div>
             <div class="name-box-wrapper">
@@ -198,9 +205,15 @@ onMounted(async () => {
                 <div class="text-[#FFFFFF] font-light text-[13px]">
                     貢獻度: {{ contribution }}
                     <button
-                        :onClick="
+                        @click="
                             () => {
-                                $emit('openContributionInfo');
+                                emit(
+                                    'openPopupMidair',
+                                    '貢獻度說明',
+                                    defineAsyncComponent(
+                                        () => import('./ContributionInfo.vue')
+                                    )
+                                );
                             }
                         "
                     >

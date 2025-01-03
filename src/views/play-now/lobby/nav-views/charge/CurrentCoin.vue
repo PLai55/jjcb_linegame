@@ -1,5 +1,44 @@
 <script setup>
+import { onMounted, ref } from 'vue';
 import coinIcon from '@/assets/images/play-now/icon-coin-01.png';
+import { getGameMoneyBack } from '@/api/member/wallet/getGameMoneyBack';
+import { myMoney } from '@/api/member/wallet/myMoney';
+import { useAuthStore } from '@/stores/useAuthStore';
+
+const authStore = useAuthStore();
+const token = authStore.token;
+
+const money = ref(0);
+
+const getMoneyBackFirst = async () => {
+    try {
+        await getGameMoneyBack(token);
+    } catch (error) {
+        console.error('Fetching API Error: ', error);
+    }
+};
+
+const getMyMoney = async () => {
+    try {
+        const response = await myMoney(token);
+        console.log('myMoney API response:', response);
+
+        if (response.status === 'ok') {
+            money.value = response.data.money;
+        }
+    } catch (error) {
+        console.error('Fetching API Error:', error);
+    }
+};
+
+onMounted(async () => {
+    try {
+        await getMoneyBackFirst();
+        await getMyMoney();
+    } catch (error) {
+        console.log(error);
+    }
+});
 </script>
 
 <template>
@@ -12,7 +51,7 @@ import coinIcon from '@/assets/images/play-now/icon-coin-01.png';
             </div>
             <div class="flex flex-col place-items-start leading-4">
                 <div class="text-[#fff]">當前金幣</div>
-                <div class="coin-text">794.10 點</div>
+                <div class="coin-text">{{ money }} 點</div>
             </div>
         </div>
     </div>

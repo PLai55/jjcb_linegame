@@ -6,7 +6,9 @@ import {
     onMounted,
     watch,
     provide,
-    nextTick
+    nextTick,
+    onActivated,
+    onUnmounted
 } from 'vue';
 import iconSetting from '@/assets/images/play-now/icon-setting.svg';
 import iconMoney from '@/assets/images/play-now/icon-coin-01.png';
@@ -31,6 +33,7 @@ import {
 import { useLoading } from '@/vue-hooks/useLoading';
 import { myMoney } from '@/api/member/wallet/myMoney';
 import { memberMe } from '@/api/member/memberMe';
+import { getGameMoneyBack } from '@/api/member/wallet/getGameMoneyBack';
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('banner', emit);
@@ -43,14 +46,15 @@ const fortuneMoney = ref('');
 const vipLevel = ref(0);
 const { nickname } = useNickname();
 const { avatar } = useAvatar();
+const coinUpdateReminder = ref(null);
 
 // ====================
 // 顯示用戶資訊：金幣 & VIP等級 & 暱稱
 // ====================
-const getMyMoney = async () => {
+const getMoneyValue = async () => {
     try {
         const response = await myMoney(token);
-        // console.log('myMoney API Response: ', response);
+        console.log('myMoney API Response: ', response);
 
         if (response.status === 'ok') {
             money.value = response.data.money;
@@ -59,6 +63,42 @@ const getMyMoney = async () => {
         }
     } catch (error) {
         console.log('test', error);
+    }
+};
+
+const getMoneyBackFirst = async () => {
+    try {
+        await getGameMoneyBack(token);
+    } catch (error) {
+        console.error('Fetching API Error: ', error);
+    }
+};
+
+const getMyMoney = async () => {
+    try {
+        const refreshBtn = document.querySelector('.btn-reflash img');
+        if (refreshBtn) {
+            refreshBtn.classList.add('rotate-animation');
+        }
+
+        await getMoneyValue();
+
+        setTimeout(() => {
+            if (refreshBtn) {
+                refreshBtn.classList.remove('rotate-animation');
+            }
+        }, 1000);
+    } catch (error) {
+        console.error('Fetching API Error:', error);
+    }
+};
+
+const refreshMoney = async () => {
+    try {
+        await getMoneyBackFirst();
+        await getMyMoney();
+    } catch (error) {
+        console.log(error);
     }
 };
 
@@ -102,11 +142,6 @@ onMounted(async () => {
         emit('componentLoaded');
     });
 });
-
-// 更新金幣數值
-const refreshMoney = () => {
-    getMyMoney();
-};
 
 // =======================================
 // 點擊頭像: 顯示彈窗, 個人中心的分頁、標題、內容
@@ -201,9 +236,42 @@ watch(isBGMPlayingRef, (newVal, oldVal) => {
     }
 });
 
+// Toast 相關狀態
+const showRefreshTip = ref(false);
+
+// 顯示刷新提示的函數
+const showRefreshToast = () => {
+    showRefreshTip.value = true;
+    setTimeout(() => {
+        showRefreshTip.value = false;
+    }, 3000); // 顯示 3 秒
+};
+
 onMounted(() => {
     defaultInit(); // 初始化音效設定
     handleBGMPlayingDefault();
+
+    setTimeout(() => {
+        showRefreshToast();
+    }, 1000);
+
+    // 設定定時提醒更新金幣
+    coinUpdateReminder.value = setInterval(
+        () => {
+            showRefreshToast();
+        },
+        10 * 60 * 1000
+    );
+});
+
+onUnmounted(() => {
+    if (coinUpdateReminder.value) {
+        clearInterval(coinUpdateReminder.value);
+    }
+});
+
+onActivated(() => {
+    showRefreshToast();
 });
 </script>
 
@@ -292,6 +360,49 @@ onMounted(() => {
         </div>
     </header>
 
+    <!-- Refresh Tip Toast -->
+    <Transition name="fade">
+        <div
+            v-if="showRefreshTip"
+            class="refresh-tip-toast fixed right-4 z-50 mt-2"
+            style="top: 52px"
+        >
+            <div
+                class="tip-content bg-black/80 text-white px-4 py-2 rounded-full text-sm flex items-center shadow-lg"
+            >
+                <div class="flex items-center space-x-1">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4 w-4 text-yellow-500"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                    >
+                        <path
+                            fill-rule="evenodd"
+                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                            clip-rule="evenodd"
+                        />
+                    </svg>
+                    <span>點擊刷新金幣</span>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4 w-4 text-yellow-500 animate-bounce"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 10l7-7m0 0l7 7m-7-7v18"
+                        />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </Transition>
+
     <PopupBox
         :isOpen="showMyProfile"
         :titleComponent="currentTitle"
@@ -342,5 +453,49 @@ onMounted(() => {
     background-image: linear-gradient(to top, #64ff50, #ffffff);
     background-clip: text;
     color: transparent;
+}
+
+.btn-reflash img.rotate-animation {
+    animation: rotate 1s linear;
+    transform-origin: center;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+    transition: all 0.15s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.refresh-tip-toast {
+    pointer-events: none;
+}
+
+.tip-content {
+    border: 1px solid rgba(255, 214, 127, 0.3);
+    backdrop-filter: blur(4px);
+}
+
+@keyframes bounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(4px);
+    }
 }
 </style>

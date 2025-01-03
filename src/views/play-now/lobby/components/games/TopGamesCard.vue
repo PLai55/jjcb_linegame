@@ -99,7 +99,7 @@ const startGame = async (gameID) => {
 <template>
     <!-- 上方遊戲卡片: new & popular  -->
     <div
-        class="top-games-card relative w-[88%] left-[50%] translate-x-[-50%] h-fit top-0 mt-[48px] mb-[8px] active text-[#ffffff] flex justify-start items-start flex-row pt-[54px] pr-0 pb-[24px] pl-[2px]"
+        class="top-games-card relative w-[88%] left-[50%] translate-x-[-50%] h-[300px] top-0 mt-[48px] mb-[8px] active text-[#ffffff] flex justify-start items-start flex-row pt-[50px] pr-0 pb-[24px] pl-[2px]"
     >
         <div
             class="game-card-title w-[210px] h-[70px] absolute top-[-35px] left-[50%]"
@@ -273,18 +273,18 @@ const startGame = async (gameID) => {
     .s-card-content {
         width: 30%;
         margin: -10px 1px 0 1px;
+        height: 100%;
 
         display: flex;
-        justify-content: flex-start;
-        align-items: flex-start;
-        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-direction: column;
         flex-wrap: wrap;
 
         .s-card-box {
             .s-card {
                 width: 95px;
                 height: 95px;
-                margin-top: -24px;
                 position: relative;
                 margin-bottom: 4px;
 

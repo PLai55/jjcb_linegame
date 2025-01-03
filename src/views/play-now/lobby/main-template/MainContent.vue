@@ -76,6 +76,7 @@ onMounted(() => {
                 class="pt-[8px]"
                 :typeID="currComponentID"
                 @componentLoaded="setChildLoaded('activeGameComponent')"
+                @gameLoading="(value) => $emit('gameLoading', value)"
             />
         </div>
 
