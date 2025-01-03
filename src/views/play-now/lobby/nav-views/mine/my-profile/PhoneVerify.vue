@@ -13,6 +13,8 @@ const { isLoaded } = useLoading('personInfo', emit);
 const authStore = useAuthStore();
 const token = authStore.token;
 
+const countdownTimer = ref(null);
+
 // 傳送綁定的資料
 const newPhone = ref('');
 const verifyCode = ref('');
@@ -29,6 +31,13 @@ const handlePhoneInput = (event) => {
     // 移除所有非數字字符
     const numericValue = event.target.value.replace(/\D/g, '');
     phoneInput.value = numericValue;
+
+    // 清除倒數計時器
+    if (!numericValue) {
+        clearInterval(countdownTimer.value);
+        btnText.value = '發送驗證碼';
+        countdown.value = 0;
+    }
 
     // 更新 newPhone
     if (numericValue.length >= 10) {
@@ -54,6 +63,11 @@ const changePhoneHandler = async () => {
         if (response.status === 'ok') {
             secret.value = response.data.secret;
         }
+
+        // 錯誤訊息
+        if (response.statusCode === -1) {
+            alert(response.msg);
+        }
     } catch (error) {
         console.error('Fetching changePhone API failed:', error);
     }
@@ -72,6 +86,14 @@ const verifyPhoneHandler = async () => {
             token
         );
         console.log('verifyPhone API response:', response);
+        if (response.status === 'ok') {
+            alert('綁定成功');
+        }
+
+        // 錯誤訊息
+        if (response.statusCode === -1) {
+            alert(response.msg);
+        }
     } catch (error) {
         console.error('Fetching verifyPhone API failed:', error);
     }
@@ -87,11 +109,11 @@ const validateNumber = (event) => {
 
 const startCountdown = () => {
     countdown.value = 60;
-    const timer = setInterval(() => {
+    countdownTimer.value = setInterval(() => {
         countdown.value--;
         btnText.value = `重新發送(${countdown.value}s)`;
         if (countdown.value <= 0) {
-            clearInterval(timer);
+            clearInterval(countdownTimer.value);
             btnText.value = '發送驗證碼';
         }
     }, 3000);
@@ -135,6 +157,7 @@ onMounted(async () => {
             </div>
             <div class="w-[100%] h-[39px] flex flex-row gap-2">
                 <InputSideLabel
+                    v-model="verifyCode"
                     :placeholder="`請輸入驗證碼`"
                     :hideLabel="true"
                 />

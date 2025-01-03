@@ -10,18 +10,15 @@ import {
     onActivated,
     onUnmounted
 } from 'vue';
-import iconSetting from '@/assets/images/play-now/icon-setting.svg';
 import iconMoney from '@/assets/images/play-now/icon-coin-01.png';
 import iconMoney02 from '@/assets/images/play-now/icon-coin-02.png';
 import refresh from '@/assets/images/play-now/icon-refresh.png';
 import gear from '@/assets/images/play-now/icon-lobby-gear.png';
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
-import { RefreshCcw } from 'lucide-vue-next';
 import { myVip } from '@/api/member/myVip';
 import { useNickname } from '@/vue-hooks/useNickname';
 import { useAvatar } from '@/vue-hooks/useAvatar';
-import { useCoinStore } from '@/stores/useCoinStore';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { isBGMPlaying, BGMPlay, BGMStop } from '@/utils/bgmManager';
@@ -36,7 +33,6 @@ import { memberMe } from '@/api/member/memberMe';
 import { getGameMoneyBack } from '@/api/member/wallet/getGameMoneyBack';
 
 const emit = defineEmits(['componentLoaded']);
-const { isLoaded } = useLoading('banner', emit);
 
 const authStore = useAuthStore();
 const token = authStore.token;
@@ -54,12 +50,12 @@ const coinUpdateReminder = ref(null);
 const getMoneyValue = async () => {
     try {
         const response = await myMoney(token);
-        console.log('myMoney API Response: ', response);
+        // console.log('myMoney API Response: ', response);
 
         if (response.status === 'ok') {
             money.value = response.data.money;
             fortuneMoney.value = response.data.fortuneMoney;
-            console.log('money -> ', money.value);
+            // console.log('money -> ', money.value);
         }
     } catch (error) {
         console.log('test', error);
@@ -118,7 +114,7 @@ const getMyVipLevel = async () => {
 const getMyNickname = async () => {
     try {
         const response = await memberMe(token);
-        console.log('mamberMe API Response: ', response);
+        // console.log('mamberMe API Response: ', response);
         if (response.status === 'ok') {
             nickname.value = response.data.name;
             if (response.data.name === '') {
@@ -282,7 +278,7 @@ onActivated(() => {
         <!-- LEFT AREA: 用戶頭像 & 用戶名稱 & VIP等級-->
         <div class="flex justify-start items-center flex-row text-[#fff8e4]">
             <div
-                class="user-img w-[40px] h-[40px] relative rounded-full border-2 boder-solid border-[#F4B63F] mt-0 mx-[4px]"
+                class="user-img w-[40px] h-[40px] relative rounded-full border-2 boder-solid border-[#F4B63F] mt-0 mx-[4px] cursor-pointer"
                 @click="openMyProfile"
             >
                 <img :src="avatar" alt="" class="w-full h-full rounded-full" />

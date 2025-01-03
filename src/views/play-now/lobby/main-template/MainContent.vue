@@ -97,6 +97,12 @@ onMounted(() => {
 <style scoped>
 .main-scroll-area {
     overflow-y: auto;
-    scrollbar-width: none;
+    scrollbar-width: none; /* Firefox */
+    -webkit-overflow-scrolling: touch; /* iOS 滾動優化 */
+}
+
+/* iOS/Safari 隱藏 scrollbar */
+.main-scroll-area::-webkit-scrollbar {
+    display: none;
 }
 </style>
