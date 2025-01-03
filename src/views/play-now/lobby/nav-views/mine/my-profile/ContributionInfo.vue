@@ -32,7 +32,10 @@ const showBase = ref(false);
 const showWindow = ref(false);
 
 const props = defineProps({
-    isOpen: Boolean
+    isOpen: {
+        type: Boolean,
+        default: false // 預設為 false
+    }
 });
 
 watch(

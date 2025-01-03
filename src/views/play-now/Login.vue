@@ -17,6 +17,11 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import liff from '@line/liff';
 import LineIcon from './login/LineIcon.vue';
+import { useLoading } from '@/vue-hooks/useLoading';
+import Loading from '@/components/feedback/Loading';
+
+const { isLoaded, setLoaded } = useLoading('lineLogin');
+const isLoading = ref(false);
 
 // Demo用的，直接登入
 import { login } from '@/api/auth/login';
@@ -133,6 +138,14 @@ const lineLogin = async () => {
 };
 
 const getLineToken = async (lineCode) => {
+    if (!lineCode) {
+        console.log('No line code provided');
+        return;
+    }
+
+    // 確認有 lineCode 後才設置 loading 狀態
+    isLoading.value = true;
+
     // 確認是否有代理連結 from localStorage
     let promotionLink = null;
     try {
@@ -185,6 +198,10 @@ const getLineToken = async (lineCode) => {
         }
     } catch (error) {
         console.error('Fetching API Error: ', error);
+    } finally {
+        // 不論成功或失敗，最後都要結束 loading 狀態
+        isLoading.value = false;
+        setLoaded();
     }
 };
 
@@ -293,6 +310,7 @@ onMounted(() => {
             @close="showAccountLogin = false"
         />
     </div>
+    <Loading v-if="isLoading" />
 </template>
 
 <style scoped>

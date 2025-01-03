@@ -1,14 +1,12 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { Volume2 } from 'lucide-vue-next';
-import { Carousel, Navigation, Pagination, Slide } from 'vue3-carousel';
+import { Carousel, Navigation, Slide } from 'vue3-carousel';
 import 'vue3-carousel/dist/carousel.css';
-import { useLoading } from '@/vue-hooks/useLoading';
 import { announcement } from '@/api/kanban/announcement'; // 公告(跑馬燈)
 import { banner } from '@/api/kanban/banner'; // 輪播圖
 
 const emit = defineEmits(['componentLoaded']);
-const { isLoaded, setLoaded } = useLoading('banner', emit);
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 console.log('apiBaseUrl', apiBaseUrl);
@@ -29,13 +27,26 @@ const getAnnouncement = async () => {
 const getBanneers = async () => {
     try {
         const res = await banner();
-        console.log(res);
         if (res.status === 'ok' && res.data?.list) {
             banners.value = res.data.list;
+            // 預家載圖片
+            await preloadImages(res.data.list.map((banner) => banner.imageH5));
         }
     } catch (error) {
         console.error('error', error);
     }
+};
+
+const preloadImages = async (imageUrls) => {
+    const promises = imageUrls.map((url) => {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = `${apiBaseUrl}/file/${url}`;
+        });
+    });
+    await Promise.all(promises);
 };
 
 onMounted(() => {
@@ -57,6 +68,7 @@ onMounted(() => {
                         :style="{
                             backgroundImage: `url(${apiBaseUrl}/file/${banner.imageH5})`
                         }"
+                        @load="imageLoaded = true"
                     ></div>
                 </div>
             </Slide>
@@ -103,14 +115,14 @@ onMounted(() => {
 
 .banner-bottom-mask {
     width: 100%;
-    height: 24px;
+    height: 20px;
     background-image: linear-gradient(
         to bottom,
-        rgba(255, 248, 228, 0) 2%,
-        #fff8e4
+        rgba(255, 248, 228, 0) 0%,
+        #000000
     );
     position: absolute;
-    bottom: -2px;
+    bottom: 0px;
     left: 0;
     z-index: 0;
 }
@@ -124,7 +136,7 @@ onMounted(() => {
     flex-direction: row;
     padding: 0 12px;
     position: absolute;
-    bottom: 24px;
+    bottom: 2px;
     left: 0;
     z-index: 8;
     color: #fafafa;

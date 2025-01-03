@@ -19,6 +19,8 @@ const closeContributionInfo = () => {
 };
 
 const loading = ref(true);
+const gameLoading = ref(false);
+
 watch(isLoaded, (newValue) => {
     if (newValue) {
         // 所有組件都加載完成
@@ -27,29 +29,37 @@ watch(isLoaded, (newValue) => {
         }, 700); // 強制顯示 Loading 動畫，至少播放 700 毫秒
     }
 });
+
+const handleGameLoading = (value) => {
+    gameLoading.value = value;
+};
 </script>
 
 <template>
     <div
-        class="lobby-wrapper max-w-[430px] w-full h-full overflow-hidden bg-[#fff8e4] relative flex flex-col items-center text-center mx-auto my-0"
+        class="lobby-wrapper max-w-[430px] w-full h-full overflow-hidden relative flex flex-col items-center text-center mx-auto my-0"
     >
         <LobbyHeader
             @componentLoaded="setChildLoaded('header')"
             @openContributionInfo="showContributionInfo = true"
         />
 
-        <MainContent @componentLoaded="setChildLoaded('main')" />
+        <MainContent
+            @componentLoaded="setChildLoaded('main')"
+            @gameLoading="handleGameLoading"
+        />
         <LobbyFooter @componentLoaded="setChildLoaded('footer')" />
         <ContributionInfo
             :isOpen="showContributionInfo"
             :onClick="closeContributionInfo"
         />
     </div>
-    <Loading v-if="loading" />
+    <Loading v-if="loading || gameLoading" />
 </template>
 
 <style scoped>
 .lobby-wrapper {
+    background-image: url('@/assets/images/play-now/lobby-background.png');
     margin: 0 auto;
     background-size: 100% auto;
     background-repeat: no-repeat;

@@ -35,6 +35,10 @@ onMounted(() => {
         <GameCardsSlider />
         <!-- <BandAidCard /> -->
         <Divider :title="`全部遊戲`" class="mb-[24px] mt-[-50px]" />
-        <GameListCapitalTemplate v-if="gameData.length" :data="gameData" />
+        <GameListCapitalTemplate
+            v-if="gameData.length"
+            :data="gameData"
+            @gameLoading="(value) => $emit('gameLoading', value)"
+        />
     </div>
 </template>

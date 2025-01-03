@@ -143,12 +143,6 @@ onMounted(() => {
                 <PersonInfo
                     @componentLoaded="setChildLoaded('personInfo')"
                     @openPopupMidair="openPopupMidair"
-                    @openContributionInfo="
-                        () => {
-                            console.log('openContributionInfo');
-                            emit('emitParent', 'openContributionInfo');
-                        }
-                    "
                 />
                 <AccountInfo @componentLoaded="setChildLoaded('accountInfo')" />
                 <!-- 綁定手機號 -->

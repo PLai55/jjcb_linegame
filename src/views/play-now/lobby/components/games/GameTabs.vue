@@ -4,6 +4,7 @@ import { Search, X } from 'lucide-vue-next';
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
 import { gameTypes } from '@/api/game/gameTypes';
 import { useLoading } from '@/vue-hooks/useLoading';
+import searchIcon from '@/assets/images/play-now/search-icon.png';
 
 const tabItems = ref([
     { text: '全部', name: 'AllGames', typeID: null },
@@ -88,7 +89,7 @@ onMounted(() => {
                         <X :stroke-width="3" @click.stop="selectTab(0)" />
                     </template>
                     <template v-else>
-                        <Search :stroke-width="3" />
+                        <img :src="searchIcon" alt="搜尋" class="w-6 h-6" />
                     </template>
                 </template>
                 <template v-else>
@@ -111,7 +112,7 @@ onMounted(() => {
     width: fit-content;
     min-width: 340px;
     max-width: 360px;
-    margin: -20px auto 0 auto;
+    margin: 10px auto 0 auto;
 
     .item-box {
         height: 40px;
@@ -124,7 +125,7 @@ onMounted(() => {
             inset -2px -4px 2px 0 rgba(127, 63, 2, 0.16),
             inset 0 2px 1px 0 #fafafa;
         text-shadow: 1px 1px 0 #fff8e4;
-        color: #452201;
+        color: #765b3e;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -138,7 +139,7 @@ onMounted(() => {
             justify-content: center;
             align-items: center;
             flex-direction: row;
-            color: #452201;
+            color: #765b3e;
             text-shadow: 1px 1px 0 #fff8e4;
             font-size: 14px;
             font-weight: 800;

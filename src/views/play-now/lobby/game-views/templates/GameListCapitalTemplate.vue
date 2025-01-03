@@ -6,6 +6,9 @@ import { fetchGameData } from '@/api/game/fetchGameData';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { openSystemAlert } from '@/vue-hooks/useSystemAlert';
 import { isSoundsOpen, gameStartSound } from '@/utils/soundsManager';
+import { useLoading } from '@/vue-hooks/useLoading';
+
+const emit = defineEmits(['gameLoading']);
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
@@ -28,6 +31,9 @@ const randomJackpot = () => {
 const startGame = async (gameID) => {
     const authStore = useAuthStore();
     const token = authStore.token;
+
+    // 開始處理時設置 loading 狀態
+    emit('gameLoading', true);
 
     try {
         const response = await fetchGameData(gameID, token);
@@ -61,11 +67,13 @@ const startGame = async (gameID) => {
     } catch (error) {
         console.error('Fetching API Error:', error);
         openSystemAlert();
+    } finally {
+        // 關閉 loading 並通知父組件
+        emit('gameLoading', false);
     }
 };
 </script>
 
-# Template 部分修改
 <template>
     <div class="w-full h-full pt-[6px]">
         <!-- Section Capital: 1 大圖 + 2 兩小圖 -->

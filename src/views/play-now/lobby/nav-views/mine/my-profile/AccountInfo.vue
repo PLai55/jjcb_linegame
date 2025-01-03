@@ -4,6 +4,7 @@ import { useCoinStore } from '@/stores/useCoinStore';
 import { ChevronRight, RefreshCcw } from 'lucide-vue-next';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { getGameMoneyBack } from '@/api/member/wallet/getGameMoneyBack';
 import { myMoney } from '@/api/member/wallet/myMoney';
 
 const emit = defineEmits(['componentLoaded']);
@@ -28,7 +29,15 @@ const getMoneyValue = async () => {
     }
 };
 
-const refreshMoney = async () => {
+const getMoneyBackFirst = async () => {
+    try {
+        await getGameMoneyBack(token);
+    } catch (error) {
+        console.error('Fetching API Error: ', error);
+    }
+};
+
+const getMyMoney = async () => {
     try {
         const refreshIcon = document.querySelector('.refresh svg');
         if (refreshIcon) {
@@ -44,6 +53,15 @@ const refreshMoney = async () => {
         }, 1000);
     } catch (error) {
         console.error('Fetching API Error:', error);
+    }
+};
+
+const refreshMoney = async () => {
+    try {
+        await getMoneyBackFirst();
+        await getMyMoney();
+    } catch (error) {
+        console.log(error);
     }
 };
 

@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import avatar_img_01 from '@/assets/images/play-now/avatar_01.png';
 import avatar_img_02 from '@/assets/images/play-now/avatar_02.png';
@@ -50,11 +50,24 @@ export function useAvatar() {
         avatarKey.value = randomName;
     }
 
-    const avatar = ref(avatarMap[avatarName.value]);
+    const avatar = computed(() => {
+        return avatarMap[avatarKey.value || avatarName.value];
+    });
+
     const defaultAvatar = ref(avatarMap['avatar_10']);
+
+    // 提供一個更新方法
+    const updateAvatar = (newAvatarName) => {
+        if (avatarMap[newAvatarName]) {
+            avatarKey.value = newAvatarName;
+            avatarName.value = newAvatarName;
+        }
+    };
 
     return {
         avatar,
-        defaultAvatar
+        defaultAvatar,
+        avatarKey,
+        updateAvatar
     };
 }

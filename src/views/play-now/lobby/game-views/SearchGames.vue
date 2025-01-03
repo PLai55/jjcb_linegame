@@ -1,9 +1,9 @@
 <script setup>
 import { ref } from 'vue';
-import { Search } from 'lucide-vue-next';
-import { Trash2 } from 'lucide-vue-next';
 import { searchGame } from '@/api/game/searchGame';
 import GameListCapitalTemplate from './templates/GameListCapitalTemplate';
+import trashIcon from '@/assets/images/play-now/trash-icon.png';
+import searchIcon from '@/assets/images/play-now/search-icon.png';
 
 const searchInput = ref('');
 const searchResult = ref([]);
@@ -44,18 +44,24 @@ const handleKeyUp = (e) => {
     >
         <div class="w-full flex justify-center">
             <div class="search-bar w-[80%] h-[64px] -mt-[10px] text-start">
-                <div class="input-box flex justify-center items-center p-1">
-                    <Search :stroke-width="3" class="icon-search h-4" />
+                <div
+                    class="input-box flex justify-center items-center p-1 pl-2 gap-1"
+                >
+                    <img
+                        :src="searchIcon"
+                        alt="搜尋"
+                        class="icon-search w-6 h-6"
+                    />
                     <input
                         v-model="searchInput"
-                        class="placeholder:text-[#452201] placeholder:font-bold placeholder:text-[18px]"
+                        class="placeholder:text-[#927c66] placeholder:font-bold placeholder:text-[18px]"
                         type="text"
                         placeholder="請輸入遊戲名稱"
                         value=""
                         @keyup="handleKeyUp"
                     />
                     <div class="btn-clear" @click="handleClear">
-                        <Trash2 class="h-5" />
+                        <img :src="trashIcon" alt="清除" class="w-4 h-4" />
                     </div>
                 </div>
             </div>
@@ -93,7 +99,6 @@ const handleKeyUp = (e) => {
         position: relative;
 
         .icon-search {
-            width: 32px;
             display: flex;
             justify-content: center;
             align-items: center;
