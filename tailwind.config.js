@@ -27,11 +27,14 @@ export default {
                 cream: '#fff8e4',
                 lightGray: '#fafafa',
                 lightYellow: '#f9edbd',
+                brightRed: '#ff0000',
+                softGreen: '#a6eab9',
                 softPurple: '#dcc1ea',
                 bluishPurple: '#6666b5',
                 purpleLavender: '#c9a0df',
                 coffee: '#452201',
-                customRed: '#da2020'
+                customRed: '#da2020',
+                pineappleYellow: '#fbc323'
             },
             backgroundImage: {
                 navBg: "url('../src/assets/images/official/header-bg.jpg')",
@@ -42,7 +45,8 @@ export default {
                     "url('../src/assets/images/official/jackpot-03.png')",
                 'gradient-emerald': 'linear-gradient(110deg, #00dda4, #03a57b)',
                 'gradient-shine':
-                    'linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%)'
+                    'linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%)',
+                'gradient-pinkRose': 'linear-gradient(115deg, #ff70cd, #ff0663)'
             },
             keyframes: {
                 zoomInOut: {
@@ -98,6 +102,9 @@ export default {
                 },
                 '.text-shadow-title': {
                     'text-shadow': '2px 2px 0 #fff8e4'
+                },
+                '.text-shadow-subtitle': {
+                    'text-shadow': '1px 1px 0 #fff8e4' // 新增的樣式
                 },
                 '.text-shadow-custom': {
                     'text-shadow': '2px 2px 0 rgba(69, 34, 1, 0.48)'

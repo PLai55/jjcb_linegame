@@ -2,49 +2,165 @@
 // import allGameListMock from '@mock/generator/allGameListMock';
 
 // console.log(allGameListMock);
+import { onMounted, ref } from 'vue';
+import AOS from 'aos';
+
+const gameTypeList = [
+    {
+        type: 0,
+        label: '全部'
+    },
+    {
+        type: 1,
+        label: '老虎機'
+    },
+    {
+        type: 2,
+        label: '捕魚機'
+    },
+    {
+        type: 3,
+        label: '棋牌'
+    },
+    {
+        type: 4,
+        label: '休閒益智'
+    }
+];
+
+const activeTab = ref(0);
+
+onMounted(() => {
+    AOS.init();
+});
 </script>
 
 <template>
-    <div class="w-full h-full text-left">
-        <div>
-            <p class="deco-en">Games</p>
-            <h1 class="title mt-[-80px]">精選遊戲</h1>
+    <section
+        class="w-full px-4 xl:w-2/3 h-full text-left pt-[200px] xl:pt-[400px]"
+    >
+        <div class="w-full flex mb-20">
+            <div class="relative">
+                <p
+                    class="relative z-10 text-left text-6xl font-bold text-shadow-title after:absolute after:content-[''] after:w-20 after:h-2 after:bg-red-600 after:bottom-1 after:ml-4"
+                >
+                    精選遊戲
+                </p>
+                <span
+                    class="z-0 absolute -top-20 lg:-top-28 lg:-bottom-8 left-0 text-transparent text-[72px] lg:text-[120px] text-stroke-title font-bold font-stretch-90"
+                >
+                    Features
+                </span>
+            </div>
         </div>
 
-        <div class="w-full flex justify-center items-center flex-row py-[24px]">
-            <div class="w-[60%] pr-[10%]">
-                <h2 class="sub-title relative z-10">老虎機</h2>
-                <h6 class="mt-[24px]">體驗以小博大、一夜暴富的刺激快感</h6>
-                <p class="mt-[24px]">
+        <div
+            data-aos="fade-up"
+            data-aos-duration="1500"
+            class="w-full flex flex-col lg:flex-row justify-between items-center py-6"
+        >
+            <div class="lg:w-3/5 flex flex-col gap-y-4 lg:pr-32">
+                <h2
+                    class="relative z-10 text-shadow-custom after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0 after:-z-10"
+                >
+                    老虎機
+                </h2>
+                <h6>輕鬆一拉，瞬間翻倍！挑戰您的極限運氣！</h6>
+                <p class="text-lg font-bold text-shadow-title">
                     老虎機 (Slot Machine)
-                    是全世界最風靡的博奕遊戲，能愛上老虎機的玩家都是喜歡它的獨特性玩法、不斷推出新的遊戲風格、多變化的細節玩法。尤其在拉斯維加斯賭城、澳門賭城等，老虎機機台更是天天都有玩家上前光顧，各個摩拳擦掌準備以小博大、一夜暴富。
+                    作為全球最受歡迎的博弈遊戲，以其簡單直觀的操作、豐富多變的玩法，成為玩家心中不可取代的經典。從視覺震撼的遊戲設計到千變萬化的主題風格，每一次旋轉都充滿無限驚喜！無論是在拉斯維加斯的賭場燈光下，還是在澳門的歡樂氛圍中，老虎機機台始終吸引無數玩家躍躍欲試，只為體驗那以小搏大、一轉翻身的極致快感！
                 </p>
             </div>
-            <div class="w-[40%] pl-[24px]">
-                <img
-                    src="@/assets/images/official/pineapple-about.png"
-                    alt=""
-                />
+            <div class="lg:w-2/5">
+                <img src="@/assets/images/game/game_slot.png" alt="" />
             </div>
         </div>
 
-        <div class="w-full flex justify-center items-center flex-row py-[24px]">
-            <div class="w-[40%] pr-[24px]">
-                <img
-                    src="@/assets/images/official/game-girl-about.png"
-                    alt=""
-                />
+        <div
+            data-aos="fade-up"
+            data-aos-offset="500"
+            data-aos-duration="1500"
+            class="w-full flex flex-col lg:flex-row justify-between items-center py-6"
+        >
+            <div class="order-2 lg:order-1 lg:w-2/5">
+                <img src="@/assets/images/game/game_poker.png" alt="" />
             </div>
-
-            <div class="w-[60%] pl-[10%]">
-                <h2 class="sub-title relative z-10">棋牌、街機</h2>
-                <h6 class="mt-[24px]">感受簡單好上手、最在地的娛樂體驗</h6>
-                <p class="mt-[24px]">
-                    棋牌遊戲是現今娛樂城平台遊戲的大宗，常見的德州撲克、21點、鬥地主等，都屬於棋牌遊戲的範疇，也因為多數棋牌遊戲都是日常生活中較常接觸的牌類遊戲，故棋牌遊戲一直是娛樂城最多玩家遊玩的類別。
+            <div
+                class="order-1 lg:order-2 lg:w-3/5 flex flex-col gap-y-4 lg:pl-32"
+            >
+                <h2
+                    class="relative z-10 text-shadow-custom after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0 after:-z-10"
+                >
+                    捕魚機
+                </h2>
+                <h6>深海冒險，千倍爆金！瞄準射擊，滿載而歸！</h6>
+                <p class="text-lg font-bold text-shadow-title">
+                    捕魚機以其操作簡單、視覺震撼的海底世界，成為玩家們放鬆心情、挑戰技巧的最佳選擇！從五彩繽紛的魚群到霸氣的深海巨獸，每一發子彈都充滿驚喜與爆金機會！瞄準、射擊、捕獲，讓您在輕鬆愉快的遊戲節奏中，挑戰千倍獎勵，收穫滿滿成就感，感受深海捕魚的無限樂趣！
                 </p>
             </div>
         </div>
-    </div>
+
+        <div
+            data-aos="fade-up"
+            data-aos-offset="600"
+            data-aos-duration="1500"
+            class="w-full flex flex-col lg:flex-row justify-between items-center py-6 gap-y-4"
+        >
+            <div class="order-1 lg:w-3/5 flex flex-col gap-y-4 lg:pr-32">
+                <h2
+                    class="relative z-10 text-shadow-custom after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0 after:-z-10"
+                >
+                    棋牌
+                </h2>
+                <h6>智慧對決，勝者為王！拼牌技，爭榮耀！</h6>
+                <p class="text-lg font-bold text-shadow-title">
+                    棋牌遊戲是高手們一較高下的舞台，結合策略、技巧與運氣，讓每一局都充滿挑戰與刺激！從經典的撲克對戰到競技牌桌，每一次出牌都是智慧的較量，每一場勝利都是榮譽的象徵！無論您是老玩家還是新手，都能在這裡找到屬於自己的榮耀時刻，用牌技贏得掌聲與豐厚獎勵！
+                </p>
+            </div>
+            <div class="order-2 lg:order-1 lg:w-2/5">
+                <img src="@/assets/images/game/game_card.png" alt="" />
+            </div>
+        </div>
+
+        <div
+            data-aos="fade-up"
+            data-aos-offset="700"
+            data-aos-duration="1500"
+            class="w-full flex flex-col lg:flex-row justify-between items-center py-6 gap-y-4"
+        >
+            <div class="order-2 lg:order-1 lg:w-2/5">
+                <img src="@/assets/images/game/game_mahjong.png" alt="" />
+            </div>
+            <div class="order-1 lg:w-3/5 flex flex-col gap-y-4 lg:pl-32">
+                <h2
+                    class="relative z-10 text-shadow-custom after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0 after:-z-10"
+                >
+                    休閒益智
+                </h2>
+                <h6>輕鬆玩樂，快意人生！放鬆一下，輕鬆致勝！</h6>
+                <p class="text-lg font-bold text-shadow-title">
+                    休閒益智遊戲是繁忙生活中的一抹輕鬆綠洲，簡單易上手的玩法搭配清新的視覺設計，讓您在閒暇時光中放鬆心情，舒壓解悶。從經典麻將到趣味消除，各式輕鬆有趣的玩法滿足您的休閒需求，隨時隨地開局一玩，體驗輕鬆致勝的樂趣，讓快樂無所不在！
+                </p>
+            </div>
+        </div>
+
+        <ul
+            class="w-full flex justify-around border-b border-b-softGreen mt-10"
+        >
+            <li
+                v-for="gameType in gameTypeList"
+                :key="gameType.type"
+                class="relative after:absolute after:contents-[''] after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:bg-gradient-pinkRose after:w-20 after:h-2 after:rounded-t-xl after:hidden after:hover:block"
+            >
+                <button
+                    class="block p-4 text-shadow-subtitle text-coffee text-[15px] font-extrabold"
+                    @click="activeTab = gameType.type"
+                >
+                    {{ gameType.label }}
+                </button>
+            </li>
+        </ul>
+    </section>
 </template>
 
 <style scoped>

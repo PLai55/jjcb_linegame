@@ -3,7 +3,6 @@ import DividerMini from '@/components/visuals/DividerMini';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
 import AOS from 'aos';
-import 'aos/dist/aos.css';
 
 const images = [
     new URL('@/assets/images/official/slogan_01.png', import.meta.url).href,
@@ -154,9 +153,7 @@ const startImageRotation = () => {
 
 onMounted(() => {
     startImageRotation();
-    AOS.init({
-        once: false
-    });
+    AOS.init();
 });
 </script>
 
@@ -184,10 +181,14 @@ onMounted(() => {
             class="flex flex-col items-center gap-y-60 w-full pt-20 relative bg-maskB bg-no-repeat z-10"
         >
             <img
+                data-aos="fade-up"
+                data-aos-delay="10"
+                data-aos-duration="2000"
                 class="-z-10 absolute -top-24 right-10 lg:-top-48 lg:right-20 w-1/3"
                 src="@/assets/images/official/floating_01.png"
                 alt=""
             />
+
             <img
                 class="-z-10 absolute left-0 lg:top-80 lg:-left-64 animate-panahama-spin w-1/3"
                 src="@/assets/images/official/floating_05.png"
@@ -224,7 +225,12 @@ onMounted(() => {
                 </button>
             </div>
             <div class="pt-60 px-4">
-                <div class="w-full lg:w-2/5 flex lg:justify-center">
+                <div
+                    data-aos="fade-up"
+                    data-aos-delay="100"
+                    data-aos-duration="1000"
+                    class="w-full lg:w-2/5 flex lg:justify-center"
+                >
                     <div class="relative">
                         <p
                             class="relative text-left text-5xl font-bold text-shadow-title after:absolute after:content-[''] after:w-20 after:h-2 after:bg-red-600 after:bottom-1 after:ml-4"
@@ -239,6 +245,9 @@ onMounted(() => {
                     </div>
                 </div>
                 <ul
+                    data-aos="fade-up"
+                    data-aos-delay="800"
+                    data-aos-duration="1500"
                     class="lg:w-3/4 flex flex-col lg:flex-row flex-wrap justify-around mx-auto mt-12"
                 >
                     <li
@@ -267,7 +276,12 @@ onMounted(() => {
             </div>
             <div class="flex flex-col w-full px-4 gap-y-20">
                 <div class="w-full lg:w-2/5 flex lg:justify-center">
-                    <div class="relative">
+                    <div
+                        data-aos="fade-up"
+                        data-aos-delay="100"
+                        data-aos-duration="1000"
+                        class="relative"
+                    >
                         <p
                             class="relative text-left text-5xl font-bold text-shadow-title after:absolute after:content-[''] after:w-20 after:h-2 after:bg-red-600 after:bottom-1 after:ml-4"
                         >
@@ -281,6 +295,9 @@ onMounted(() => {
                     </div>
                 </div>
                 <ul
+                    data-aos="fade-up"
+                    data-aos-delay="800"
+                    data-aos-duration="1500"
                     class="md:w-2/3 flex flex-wrap lg:flex-nowrap justify-around gap-8 mx-auto"
                 >
                     <li
@@ -309,7 +326,12 @@ onMounted(() => {
                 </ul>
             </div>
             <div class="flex flex-col w-full px-4">
-                <div class="w-full lg:w-2/5 flex lg:justify-center">
+                <div
+                    data-aos="fade-up"
+                    data-aos-delay="100"
+                    data-aos-duration="1000"
+                    class="w-full lg:w-2/5 flex lg:justify-center"
+                >
                     <div class="relative">
                         <p
                             class="relative text-left text-5xl font-bold text-shadow-title after:absolute after:content-[''] after:w-20 after:h-2 after:bg-red-600 after:bottom-1 after:ml-4"
@@ -324,6 +346,9 @@ onMounted(() => {
                     </div>
                 </div>
                 <ul
+                    data-aos="fade-up"
+                    data-aos-delay="800"
+                    data-aos-duration="1500"
                     class="w-2/3 flex flex-wrap justify-around gap-8 mx-auto mt-10"
                 >
                     <li
