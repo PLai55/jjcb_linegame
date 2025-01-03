@@ -4,7 +4,7 @@ import { useCoinStore } from '@/stores/useCoinStore';
 import { ChevronRight, RefreshCcw } from 'lucide-vue-next';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useAuthStore } from '@/stores/useAuthStore';
-import { myMoney } from '@/api/member/money/myMoney';
+import { myMoney } from '@/api/member/wallet/myMoney';
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('personInfo', emit);

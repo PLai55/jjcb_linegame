@@ -13,14 +13,15 @@ import CurrentCoin from './charge/CurrentCoin.vue';
 
 const props = defineProps({
     openPopup: Function,
-    setReturnable: Function
+    setReturnable: Function,
+    navigateToPage: Function
 });
 
 const showConfirm = ref(false);
 const showSelections = ref(false);
 
 const goToChargeMobile = () => {
-    props.openPopup({
+    props.navigateToPage({
         content: defineAsyncComponent(() => import('./ChargeMobile.vue')),
         title: '行動支付'
     });
@@ -28,7 +29,7 @@ const goToChargeMobile = () => {
 };
 
 const goToChargeCreditCard = () => {
-    props.openPopup({
+    props.navigateToPage({
         content: defineAsyncComponent(() => import('./ChargeCreditCard.vue')),
         title: '信用卡'
     });
@@ -36,7 +37,7 @@ const goToChargeCreditCard = () => {
 };
 
 const goToChargeAtm = () => {
-    props.openPopup({
+    props.navigateToPage({
         content: defineAsyncComponent(() => import('./ChargeAtm.vue')),
         title: '銀行轉帳'
     });
@@ -44,7 +45,7 @@ const goToChargeAtm = () => {
 };
 
 const goToChargeBill = () => {
-    props.openPopup({
+    props.navigateToPage({
         content: defineAsyncComponent(() => import('./ChargeBill.vue')),
         title: '電信支付'
     });
@@ -52,7 +53,7 @@ const goToChargeBill = () => {
 };
 
 const goToChargeGash = () => {
-    props.openPopup({
+    props.navigateToPage({
         content: defineAsyncComponent(() => import('./ChargeGash.vue')),
         title: 'GASH序號儲值'
     });
@@ -166,6 +167,7 @@ const ChargeComponent = defineAsyncComponent(
         border-radius: 1000px;
     }
 }
+
 .content-wrapper {
     width: 100%;
     height: 100%;
@@ -174,7 +176,16 @@ const ChargeComponent = defineAsyncComponent(
 
     .content {
         width: 100%;
-        height: 100%;
+        height: calc(100% - 100px);
+        padding-bottom: 50px;
+        overflow-y: auto;
+
+        /* 隱藏滾動條 */
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
     }
 }
 </style>
