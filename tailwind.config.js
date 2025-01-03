@@ -34,6 +34,7 @@ export default {
                 customRed: '#da2020'
             },
             backgroundImage: {
+                navBg: "url('../src/assets/images/official/header-bg.jpg')",
                 main: "url('../src/assets/images/official/main_bg.jpg')",
                 maskA: "url('../src/assets/images/official/mask_a.png')",
                 maskB: "url('../src/assets/images/official/mask_b.png')",
