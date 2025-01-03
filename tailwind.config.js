@@ -22,6 +22,62 @@ export default {
             },
             fontStretch: {
                 90: '90%'
+            },
+            colors: {
+                cream: '#fff8e4',
+                lightGray: '#fafafa',
+                lightYellow: '#f9edbd',
+                softPurple: '#dcc1ea',
+                bluishPurple: '#6666b5',
+                purpleLavender: '#c9a0df',
+                coffee: '#452201',
+                customRed: '#da2020'
+            },
+            backgroundImage: {
+                main: "url('../src/assets/images/official/main_bg.jpg')",
+                maskA: "url('../src/assets/images/official/mask_a.png')",
+                maskB: "url('../src/assets/images/official/mask_b.png')",
+                jackpot03:
+                    "url('../src/assets/images/official/jackpot-03.png')",
+                'gradient-emerald': 'linear-gradient(110deg, #00dda4, #03a57b)',
+                'gradient-shine':
+                    'linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%)'
+            },
+            keyframes: {
+                zoomInOut: {
+                    '0%, 100%': { transform: 'scale(0.8)' },
+                    '50%': { transform: 'scale(0.85)' }
+                },
+                'panahama-ani03': {
+                    '0%': { transform: 'rotate(0deg) translate(0, 0)' },
+                    '25%': {
+                        transform: 'rotate(-90deg) translate(15px, 15px)'
+                    },
+                    '50%': { transform: 'rotate(-180deg) translate(0, 0)' },
+                    '75%': {
+                        transform: 'rotate(-270deg) translate(15px, 15px)'
+                    },
+                    '100%': { transform: 'rotate(-360deg) translate(0, 0)' }
+                },
+                shine: {
+                    '0%': { left: '-75%' },
+                    '100%': { left: '125%' }
+                }
+            },
+            animation: {
+                zoomInOut: 'zoomInOut 1.5s ease-in-out infinite',
+                'panahama-spin': 'panahama-ani03 270s linear infinite',
+                shine: 'shine 0.75s linear 1'
+            },
+            textStroke: {
+                title: '1.6px #8572a6'
+            },
+            boxShadow: {
+                'custom-glow':
+                    '0 8px 16px 0 rgba(3, 165, 123, 0.48), inset -2px -4px 2px 0 rgba(0, 221, 164, 0.72), inset 0 2px 1px 0 rgba(255, 253, 247, 0.48)'
+            },
+            textShadow: {
+                custom: '2px 2px 0 rgba(69, 34, 1, 0.48)'
             }
         }
     },
@@ -35,6 +91,15 @@ export default {
             const newUtilities = {
                 '.font-stretch-90': {
                     fontStretch: '90%'
+                },
+                '.text-stroke-title': {
+                    '-webkit-text-stroke': '1.6px #8572a6'
+                },
+                '.text-shadow-title': {
+                    'text-shadow': '2px 2px 0 #fff8e4'
+                },
+                '.text-shadow-custom': {
+                    'text-shadow': '2px 2px 0 rgba(69, 34, 1, 0.48)'
                 }
             };
             addUtilities(newUtilities, ['responsive', 'hover']);

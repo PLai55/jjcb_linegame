@@ -13,7 +13,7 @@ const handleMenuOpen = (isOpen) => {
 
 <template>
     <nav
-        class="nav-bar fixed w-[96%] left-[2%] top-[26px] z-10 flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-lightGray px-6"
+        class="nav-bar fixed w-[96%] left-[2%] top-[26px] z-20 flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-lightGray px-6"
     >
         <NavDesktop class="nav-desktop" />
         <NavMobile
@@ -24,7 +24,7 @@ const handleMenuOpen = (isOpen) => {
     </nav>
     <div v-if="!isMenuOpen" class="logo-box h-auto fixed top-0 z-40">
         <RouterLink to="/">
-            <img src="@/assets/images/logo.png" alt="" />
+            <img class="w-full" src="@/assets/images/logoGif.gif" alt="" />
         </RouterLink>
     </div>
 </template>
@@ -45,8 +45,9 @@ const handleMenuOpen = (isOpen) => {
 }
 
 .logo-box {
-    width: 200px;
-    top: 0;
+    width: 280px;
+    height: 120px;
+    top: -15px;
     margin-top: 20px;
     left: 90px;
 }

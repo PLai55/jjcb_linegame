@@ -5,7 +5,7 @@ import CopyRightInfo from './footer/CopyRightInfo.vue';
 </script>
 
 <template>
-    <footer class="w-full h-auto">
+    <footer class="w-full h-auto relative">
         <!-- Deco -->
         <div class="w-full h-fit relative top-0 left-0 z-10">
             <img
@@ -13,13 +13,13 @@ import CopyRightInfo from './footer/CopyRightInfo.vue';
                 alt=""
                 class="w-full"
             />
-        </div>
-        <div class="red-envolope h-auto relative top-0 left-0 z-50 mt-[-340px]">
-            <img src="@/assets/images/official/red-envolope.png" alt="" />
+            <div class="w-1/3 lg:w-[300px] absolute -top-20 -left-12">
+                <img src="@/assets/images/official/floating_04.png" alt="" />
+            </div>
         </div>
         <!-- Content -->
         <div
-            class="w-full h-[120%] relative top-0 left-0 z-20 -mt-6 flex justify-center items-center flex-col bg-purpleLavender lg:px-28 text-white pt-6"
+            class="w-full h-[120%] relative top-0 left-0 -mt-6 flex justify-center items-center flex-col bg-purpleLavender lg:px-28 text-white pt-6"
         >
             <AboutUsInfo />
             <ClearifyInfo />

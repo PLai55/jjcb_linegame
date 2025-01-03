@@ -29,9 +29,11 @@ const footerMneuItem = [
 </script>
 
 <template>
-    <div class="text-cream w-full flex justify-center items-center flex-row">
+    <div
+        class="text-cream w-full flex justify-center items-center flex-row py-6"
+    >
         <ul
-            class="flex-wrap text-sm lg:text-base lg:4/5 flex justify-center items-center mx-auto"
+            class="flex-wrap text-sm lg:text-base lg:4/5 flex justify-center items-center mx-auto gap-y-2"
         >
             <li
                 v-for="(item, index) in footerMneuItem"
@@ -45,7 +47,7 @@ const footerMneuItem = [
             <img src="@/assets/images/18.jpg" alt="" class="w-16 h-16" />
         </div>
     </div>
-    <div class="flex justify-start items-center flex-col my-6">
+    <div class="flex justify-start items-center flex-col mb-6">
         <p class="text-sm">
             Copyright © {{ currentYear }} All right reserved
             <br class="block lg:hidden" />

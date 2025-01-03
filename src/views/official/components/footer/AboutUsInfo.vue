@@ -46,7 +46,7 @@ const handleClick = () => {
 
 <template>
     <div
-        class="flex lg:hidden justify-center items-center flex-col relative text-left gap-y-4"
+        class="flex lg:hidden justify-center items-center flex-col relative text-left gap-y-6 py-8"
     >
         <div
             v-for="(item, index) in aboutUsItems"
@@ -80,19 +80,29 @@ const handleClick = () => {
             :key="index"
             class="item gap-x-2"
         >
-            <div class="p-2 rounded-full bg-gray-300/30">
-                <component :is="item.icon" :size="24" class="text-white" />
+            <div class="p-2 rounded-full bg-softPurple">
+                <component
+                    :is="item.icon"
+                    :size="24"
+                    class="text-bluishPurple"
+                />
             </div>
             <div v-if="item.link">
                 <a :href="item.link" target="_blank">
-                    <span class="text-yellow-400">{{ item.name }}</span>
+                    <span
+                        class="text-customRed text-lg font-semibold font-stretch-90"
+                    >
+                        {{ item.name }}
+                    </span>
                     <span>
                         <p>{{ item.info }}</p>
                     </span>
                 </a>
             </div>
             <div v-else>
-                <span class="text-yellow-400">{{ item.name }}</span>
+                <span class="text-customRed">
+                    {{ item.name }}
+                </span>
                 <span>
                     <p>{{ item.info }}</p>
                 </span>
