@@ -41,7 +41,7 @@ const menuItems = shallowRef([
         title: '商城'
     },
     {
-        icon: 'mail',
+        icon: 'chat',
         text: '聊天', // 此頁功能為聊天室，但客戶設計稿標題寫的是郵件
         content: defineAsyncComponent(() => import('../nav-views/Chat.vue')),
         title: '聊天'

@@ -9,7 +9,7 @@ import { banner } from '@/api/kanban/banner'; // 輪播圖
 const emit = defineEmits(['componentLoaded']);
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-console.log('apiBaseUrl', apiBaseUrl);
+// console.log('apiBaseUrl', apiBaseUrl);
 const banners = ref([]);
 
 const announcements = ref([]);

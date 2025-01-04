@@ -12,8 +12,7 @@ import {
     subWeeks,
     set
 } from 'date-fns';
-import InfoCardBasic from '@/components/data-display/InfoCardBasic';
-import { myGameLog } from '@/api/member/my-game-data/myGameLog';
+import { myGameLogBetlistByGame } from '@/api/member/my-game-data/myGameLogBetlistByGame';
 import { useAuthStore } from '@/stores/useAuthStore';
 import DropdownMenu from 'v-dropdown-menu';
 import GameBrandListMenu from './GameBrandListMenu';
@@ -53,18 +52,8 @@ const handleConditionSelected = (item) => {
 };
 
 // 搜尋結果
-const searchAmount = ref({
-    totalBetAmount: null,
-    totalValidBetAmount: null,
-    totalRebateAmount: null,
-    totalPainLossAmount: null,
-    totalWinAmount: null
-});
-
 const searchList = ref([]);
-const searchListOpen = () => {
-    console.log('searchListOpen');
-};
+const totalWinAmount = ref(0);
 
 const setMoreContent = (betList) => {
     console.log('setMoreContent:', betList);
@@ -148,72 +137,17 @@ const onDatePickerChange = () => {
 const searchGameLog = async () => {
     try {
         const token = authStore.token;
-        const response = await myGameLog(
-            token,
+        const response = await myGameLogBetlistByGame(
             startTime.value,
             endTime.value,
-            gameGroup.value
+            token
         );
 
+        console.log('myGameLogBetlistByGame API Response:', response);
+
         if (response.status === 'ok') {
-            // console.log('myGameLog API Response:', response);
-            const data = response.data;
-            searchAmount.value = {
-                totalBetAmount: data.totalBetAmount,
-                totalValidBetAmount: data.totalValidBetAmount,
-                totalRebateAmount: data.totalRebateAmount,
-                totalPainLossAmount: data.totalPainLossAmount,
-                totalWinAmount: data.totalWinAmount
-            };
-
-            searchList.value = data.list;
-
-            // mock data
-            // if (searchList.value.length === 0) {
-            //     console.log('searchList is empyt, set mock data');
-            //     searchList.value = [
-            //         {
-            //             betDate: '2024-06-27',
-            //             betList: [
-            //                 {
-            //                     betTime: '2024-06-27 00:06:50',
-            //                     betAmount: 10,
-            //                     winAmount: 0
-            //                 },
-            //                 {
-            //                     betTime: '2024-06-27 00:06:50',
-            //                     betAmount: 0,
-            //                     winAmount: 10
-            //                 },
-            //                 {
-            //                     betTime: '2024-06-27 00:05:50',
-            //                     betAmount: 1,
-            //                     winAmount: 0
-            //                 }
-            //             ]
-            //         },
-            //         {
-            //             betDate: '2024-06-24',
-            //             betList: [
-            //                 {
-            //                     betTime: '2024-06-24 00:06:50',
-            //                     betAmount: 10,
-            //                     winAmount: 0
-            //                 },
-            //                 {
-            //                     betTime: '2024-06-24 00:06:50',
-            //                     betAmount: 0,
-            //                     winAmount: 10
-            //                 },
-            //                 {
-            //                     betTime: '2024-06-24 00:05:50',
-            //                     betAmount: 1,
-            //                     winAmount: 0
-            //                 }
-            //             ]
-            //         }
-            //     ];
-            // }
+            searchList.value = response.data.list;
+            totalWinAmount.value = response.data.totalWinAmount;
         }
     } catch (error) {
         console.error('Fetching API Error:', error);
@@ -354,7 +288,7 @@ onMounted(async () => {
                 </div>
 
                 <GenericBtn
-                    class="mt-[2px] ml-[24px] hover:cursor-pointer min-h-[40px]"
+                    class="mt-[2px] hover:cursor-pointer min-h-[40px]"
                     :size="`small`"
                     :text="`搜尋`"
                     :color="`green`"
@@ -363,22 +297,45 @@ onMounted(async () => {
             </div>
         </li>
     </ul>
-    <!-- 每日投注詳情 -->
-    <div v-if="searchList.length !== 0" class="mb-[24px]">
-        <ul v-for="(item, index) in searchList">
-            <li class="pt-[12px]">
-                <InfoCardBasic
-                    :title="item.betDate"
-                    :withBtn="false"
-                    :withIcon="false"
-                    :titleReverse="true"
-                    :isAccordion="true"
-                    :accordionDown="searchListOpen"
-                    :moreContent="setMoreContent()"
-                    :moreContentProps="{ betList: item.betList }"
-                />
-            </li>
-        </ul>
+    <!-- 搜尋結果: 遊戲投注統計 -->
+    <div
+        v-if="searchList.length !== 0"
+        class="mt-[24px] mb-[24px] px-[8px] py-[8px] rounded-[8px] bg-[#53333a] border-[1px] border-[#ad98a1]"
+    >
+        <div
+            class="flex flex-row items-center justify-between text-[18px] text- font-bold text-white text-center"
+        >
+            <span class="flex-1 text-center">遊戲</span>
+            <span class="flex-1 text-center">勝負</span>
+        </div>
+        <div
+            class="w-full h-full bg-[#723e4b] rounded-[8px] py-[12px] mb-[12px]"
+        >
+            <ul
+                v-for="item in searchList"
+                class="flex flex-row items-center justify-between text-[14px] text-[#452201] font-bold text-center"
+            >
+                <li class="flex-1 text-center text-[#e9d9ab]">
+                    {{ item.displayName }}
+                </li>
+                <li
+                    class="flex-1 text-center"
+                    :class="
+                        item.winAmount >= 0 ? 'text-white' : 'text-[#ff4040]'
+                    "
+                >
+                    {{ item.winAmount }}
+                </li>
+            </ul>
+        </div>
+        <div
+            class="flex flex-row items-center justify-between text-[14px] text- font-bold text-white text-center"
+        >
+            <span class="flex-1 text-center">僅供查詢近30天遊戲記錄</span>
+            <span class="flex-1 text-center text-[#e9d9ab] text-[16px]">
+                總勝負：{{ totalWinAmount }}
+            </span>
+        </div>
     </div>
 </template>
 

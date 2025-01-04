@@ -3,7 +3,6 @@ import { onMounted, ref } from 'vue';
 import ChargeSelectionElement from './charge/ChargeSelectionElement.vue';
 import lineplay from '@/assets/images/play-now/store/store-payment-linepay.png';
 import ChargeSelections from './charge/ChargeSelections.vue';
-
 import off95percent from '@/assets/images/play-now/store/store-95off.png';
 import coins from '@/assets/images/play-now/store/store-coins.png';
 import coinsHuge from '@/assets/images/play-now/store/store-coins-huge.png';
@@ -16,6 +15,7 @@ import InputSideLabel from '@/components/data-entry/InputSideLabel.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { requestDeposit } from '@/api/member/charge/requestDeposit';
 import { useAuthStore } from '@/stores/useAuthStore';
+import gashDepositBtn from '@/assets/images/play-now/store/gash-deposit-btn.png';
 
 const authStore = useAuthStore();
 const token = authStore.token;
@@ -44,11 +44,6 @@ const selections = amounts.map(({ coin, cash, img, value }) => ({
     coin,
     cash,
     img
-    // btnFn: async () => {
-    //     console.log('購買 $', value);
-    //     amount.value = value;
-    //     await handleDeposit();
-    // }
 }));
 
 const decodeBase64 = (base64String) => {
@@ -147,22 +142,16 @@ onMounted(() => {
 <template>
     <div class="scroll-bar w-[90%] mx-auto overflow-y-auto">
         <div class="divider w-full pb-5 gap-3 flex flex-row justify-center">
-            <div class="flex flex-col flex-1 gap-2 mt-3">
-                <InputSideLabel
-                    :hideLabel="true"
-                    :placeholder="'點擊儲值按鈕前往輸入序號'"
-                    :modelValue="''"
-                    @update:modelValue="cardPassword = $event"
-                    :disabled="true"
-                />
-            </div>
-            <div class="flex place-self-end">
-                <GenericBtn
-                    :size="'mini'"
-                    :color="'blue'"
-                    :text="'儲值'"
-                    :class="'mt-5'"
-                    :btnFn="handleDeposit"
+            <div class="flex flex-col gap-3 items-center mt-4 max-w-[280px]">
+                <span class="text-white">
+                    使用
+                    <span class="text-[#e9d9ab]">GASH儲值密碼</span>
+                    於gash儲值平台輸入 即可完成儲值
+                </span>
+                <img
+                    :src="gashDepositBtn"
+                    class="cursor-pointer w-[200px] h-[65px]"
+                    @click="handleDeposit"
                 />
             </div>
         </div>

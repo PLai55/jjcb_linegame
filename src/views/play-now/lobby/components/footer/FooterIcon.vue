@@ -6,7 +6,7 @@
 import { ref, computed } from 'vue';
 import activities from '@/assets/images/play-now/icon-bottom-activities.png';
 import gift from '@/assets/images/play-now/icon-bottom-gift.png';
-import mail from '@/assets/images/play-now/icon-bottom-mail.png';
+import chat from '@/assets/images/play-now/icon-bottom-chat.png';
 import profile from '@/assets/images/play-now/icon-bottom-profile.png';
 import shop from '@/assets/images/play-now/icon-bottom-shop.png';
 
@@ -29,7 +29,7 @@ const iconSource = computed(() => {
     const sources = {
         activities: activities,
         gift: gift,
-        mail: mail,
+        chat: chat,
         profile: profile,
         shop: shop
     };
