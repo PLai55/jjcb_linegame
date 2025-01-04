@@ -1,7 +1,5 @@
 <script setup>
-// import allGameListMock from '@mock/generator/allGameListMock';
-
-// console.log(allGameListMock);
+import Tabs from '@/components/visuals/Tabs.vue';
 import { onMounted, ref } from 'vue';
 import AOS from 'aos';
 
@@ -28,7 +26,7 @@ const gameTypeList = [
     }
 ];
 
-const activeTab = ref(0);
+const activeTab = ref();
 
 onMounted(() => {
     AOS.init();
@@ -102,7 +100,7 @@ onMounted(() => {
 
         <div
             data-aos="fade-up"
-            data-aos-offset="600"
+            data-aos-offset="500"
             data-aos-duration="1500"
             class="w-full flex flex-col lg:flex-row justify-between items-center py-6 gap-y-4"
         >
@@ -124,7 +122,7 @@ onMounted(() => {
 
         <div
             data-aos="fade-up"
-            data-aos-offset="700"
+            data-aos-offset="500"
             data-aos-duration="1500"
             class="w-full flex flex-col lg:flex-row justify-between items-center py-6 gap-y-4"
         >
@@ -143,23 +141,8 @@ onMounted(() => {
                 </p>
             </div>
         </div>
-
-        <ul
-            class="w-full flex justify-around border-b border-b-softGreen mt-10"
-        >
-            <li
-                v-for="gameType in gameTypeList"
-                :key="gameType.type"
-                class="relative after:absolute after:contents-[''] after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:bg-gradient-pinkRose after:w-20 after:h-2 after:rounded-t-xl after:hidden after:hover:block"
-            >
-                <button
-                    class="block p-4 text-shadow-subtitle text-coffee text-[15px] font-extrabold"
-                    @click="activeTab = gameType.type"
-                >
-                    {{ gameType.label }}
-                </button>
-            </li>
-        </ul>
+        <Tabs :tab-list="gameTypeList" v-model="activeTab" />
+        <hr class="border-softGreen" />
     </section>
 </template>
 

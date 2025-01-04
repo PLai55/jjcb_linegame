@@ -303,7 +303,7 @@ onMounted(() => {
                     <li
                         v-for="(game, index) in games"
                         :key="`game__${index}`"
-                        class="w-[200px] lg:w-[300px] flex justify-center relative z-10 overflow-hidden rounded-2xl before:absolute before:top-0 before:-left-2/3 before:z-[2] before:block before:w-1/2 before:h-full before:bg-gradient-shine before:skew-x-[-25deg] before:hover:animate-shine after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0"
+                        class="w-[200px] lg:w-[300px] flex justify-center relative z-10 overflow-hidden rounded-2xl before:absolute before:-translate-y-2/3 before:-translate-x-3/4 before:z-[2] before:block before:w-1/2 before:h-full before:bg-gradient-shine before:skew-x-[-25deg] before:hover:will-change-transform before:hover:animate-shine after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0"
                     >
                         <RouterLink
                             to="/login"
@@ -348,7 +348,7 @@ onMounted(() => {
                 <ul
                     data-aos="fade-up"
                     data-aos-delay="800"
-                    data-aos-duration="1500"
+                    data-aos-duration="1000"
                     class="w-2/3 flex flex-wrap justify-around gap-8 mx-auto mt-10"
                 >
                     <li

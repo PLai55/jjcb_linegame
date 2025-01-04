@@ -30,6 +30,7 @@ export default {
                 brightRed: '#ff0000',
                 softGreen: '#a6eab9',
                 softPurple: '#dcc1ea',
+                deepPurple: '#8572a6',
                 bluishPurple: '#6666b5',
                 purpleLavender: '#c9a0df',
                 coffee: '#452201',
@@ -46,7 +47,9 @@ export default {
                 'gradient-emerald': 'linear-gradient(110deg, #00dda4, #03a57b)',
                 'gradient-shine':
                     'linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%)',
-                'gradient-pinkRose': 'linear-gradient(115deg, #ff70cd, #ff0663)'
+                'gradient-pinkRose':
+                    'linear-gradient(115deg, #ff70cd, #ff0663)',
+                neonGlow: 'linear-gradient(115deg, #ff70cd, #ff0663)'
             },
             keyframes: {
                 zoomInOut: {
@@ -65,24 +68,36 @@ export default {
                     '100%': { transform: 'rotate(-360deg) translate(0, 0)' }
                 },
                 shine: {
-                    '0%': { left: '-75%' },
-                    '100%': { left: '125%' }
+                    '0%': {
+                        transform:
+                            'translateX(-75%) translateY(-66.67%) skewX(-25deg)'
+                    },
+                    '100%': {
+                        transform:
+                            'translateX(125%) translateY(125%) skewX(-25deg)'
+                    }
                 }
             },
             animation: {
                 zoomInOut: 'zoomInOut 1.5s ease-in-out infinite',
                 'panahama-spin': 'panahama-ani03 270s linear infinite',
-                shine: 'shine 0.75s linear 1'
+                shine: 'shine .75s ease-in-out'
             },
             textStroke: {
                 title: '1.6px #8572a6'
             },
             boxShadow: {
                 'custom-glow':
-                    '0 8px 16px 0 rgba(3, 165, 123, 0.48), inset -2px -4px 2px 0 rgba(0, 221, 164, 0.72), inset 0 2px 1px 0 rgba(255, 253, 247, 0.48)'
+                    '0 8px 16px 0 rgba(3, 165, 123, 0.48), inset -2px -4px 2px 0 rgba(0, 221, 164, 0.72), inset 0 2px 1px 0 rgba(255, 253, 247, 0.48)',
+                neonGlow:
+                    '0 8px 16px 0 rgba(51, 89, 242, 0.48), inset -2px -4px 2px 0 rgba(35, 163, 251, 0.72), inset 0 2px 0 0 rgba(255, 253, 247, 0.32)'
             },
             textShadow: {
-                custom: '2px 2px 0 rgba(69, 34, 1, 0.48)'
+                custom: '2px 2px 0 rgba(69, 34, 1, 0.48)',
+                subtle: '1px 1px 0 rgba(69, 34, 1, 0.48)'
+            },
+            objectPosition: {
+                'topic-image-center': 'center 12%'
             }
         }
     },
@@ -108,6 +123,9 @@ export default {
                 },
                 '.text-shadow-custom': {
                     'text-shadow': '2px 2px 0 rgba(69, 34, 1, 0.48)'
+                },
+                '.text-shadow-subtle': {
+                    textShadow: '1px 1px 0 rgba(69, 34, 1, 0.48)'
                 }
             };
             addUtilities(newUtilities, ['responsive', 'hover']);

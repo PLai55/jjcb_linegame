@@ -45,6 +45,12 @@ export const officialMenuItems = [
         label: '主題介紹'
     },
     {
+        path: '/topic/:id',
+        name: 'topic-detail',
+        component: () => import('@/components/topic/TopicDetail.vue'), // 動態加載文章詳情頁
+        props: true // 將路由參數作為 props 傳遞
+    },
+    {
         path: '/operate',
         name: 'operate',
         component: Operate,
@@ -164,7 +170,14 @@ const routes = [
 // 路由配置
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
-    routes
+    routes,
+    scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) {
+            return savedPosition;
+        } else {
+            return { top: 0 };
+        }
+    }
 });
 
 // 權限保護: 沒有 token 禁止進入遊戲大廳頁面

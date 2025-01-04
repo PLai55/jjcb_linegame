@@ -1,5 +1,8 @@
 <script setup>
+import Tabs from '@/components/visuals/Tabs.vue';
+import TopicCard from '@/components/topic/TopicCard.vue';
 import DividerMini from '@/components/visuals/DividerMini';
+import topicSummaries from '@/assets/json/topic-summaries.json';
 import { ref } from 'vue';
 
 const topicList = [
@@ -25,38 +28,56 @@ const topicList = [
     }
 ];
 const activeTab = ref(0);
+const sortTopicSummaries = topicSummaries.sort((a, b) => b.id - a.id);
 </script>
 
 <template>
-    <div class="w-full pt-[200px]">
-        <h1 class="title">主題介紹</h1>
-        <DividerMini />
-        <ul
-            class="w-2/3 flex justify-center gap-x-8 border-b border-b-softGreen mt-10 mx-auto"
-        >
-            <li
-                v-for="topic in topicList"
-                :key="topic.type"
-                class="relative after:absolute after:contents-[''] after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:bg-gradient-pinkRose after:w-20 after:h-2 after:rounded-t-xl after:hidden after:hover:block"
-            >
-                <button
-                    class="block p-4 text-shadow-subtitle text-coffee text-[15px] font-extrabold"
-                    @click="activeTab = topic.type"
+    <section class="w-full pt-[200px]">
+        <section class="w-2/3 mx-auto">
+            <h1 class="title">主題介紹</h1>
+            <DividerMini />
+            <div class="w-2/5 flex justify-around mx-auto">
+                <Tabs :tab-list="topicList" v-model="activeTab" />
+            </div>
+            <hr class="border-softGreen" />
+        </section>
+        <section class="w-4/5 py-10 mx-auto">
+            <ul class="flex gap-y-16 flex-wrap">
+                <li
+                    v-for="topic in sortTopicSummaries"
+                    :key="`topicIndex__${topic.id}`"
+                    class="w-1/3 px-8"
                 >
-                    {{ topic.label }}
-                </button>
-            </li>
-        </ul>
-        <section>
-            <ul class="w-2/3 flex flex-wrap justify-around">
-                <li>
-                    <a>
-                        <img src="" alt="" />
-                    </a>
+                    <RouterLink :to="`/topic/${topic.id}`">
+                        <TopicCard :topic-data="topic" />
+                    </RouterLink>
                 </li>
+                <!-- <li class="w-1/3 px-8">
+                    <RouterLink :to="`/topic/1`">
+                        <TopicCard />
+                    </RouterLink>
+                </li>
+                <li class="w-1/3 px-8">
+                    <TopicCard />
+                </li>
+                <li class="w-1/3 px-8">
+                    <TopicCard />
+                </li>
+                <li class="w-1/3 px-8">
+                    <TopicCard />
+                </li>
+                <li class="w-1/3 px-8">
+                    <TopicCard />
+                </li>
+                <li class="w-1/3 px-8">
+                    <TopicCard />
+                </li>
+                <li class="w-1/3 px-8">
+                    <TopicCard />
+                </li> -->
             </ul>
         </section>
-    </div>
+    </section>
 </template>
 
 <style scoped></style>
