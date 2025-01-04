@@ -30,7 +30,7 @@ import {
 import { useLoading } from '@/vue-hooks/useLoading';
 import { myMoney } from '@/api/member/wallet/myMoney';
 import { memberMe } from '@/api/member/memberMe';
-import { getGameMoneyBack } from '@/api/member/wallet/getGameMoneyBack';
+import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
 
 const emit = defineEmits(['componentLoaded']);
 
@@ -58,13 +58,13 @@ const getMoneyValue = async () => {
             // console.log('money -> ', money.value);
         }
     } catch (error) {
-        console.log('test', error);
+        console.error('Fetching API Error: ', error);
     }
 };
 
 const getMoneyBackFirst = async () => {
     try {
-        await getGameMoneyBack(token);
+        await requestGameMoneyBack(token);
     } catch (error) {
         console.error('Fetching API Error: ', error);
     }
@@ -360,11 +360,11 @@ onActivated(() => {
     <Transition name="fade">
         <div
             v-if="showRefreshTip"
-            class="refresh-tip-toast fixed right-4 z-50 mt-2"
+            class="refresh-tip-toast absolute max-w-[430px] w-full right-4 z-50 mt-2 mx-auto mr-3"
             style="top: 52px"
         >
             <div
-                class="tip-content bg-black/80 text-white px-4 py-2 rounded-full text-sm flex items-center shadow-lg"
+                class="tip-content bg-black/80 text-white px-4 py-2 rounded-full text-sm flex items-center shadow-lg mr-0 ml-auto w-fit"
             >
                 <div class="flex items-center space-x-1">
                     <svg

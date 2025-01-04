@@ -1,15 +1,15 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import ChargeSelectionElement from './charge/ChargeSelectionElement.vue';
+import ChargeSelectionElement from '../components/ChargeSelectionElement.vue';
 import lineplay from '@/assets/images/play-now/store/store-payment-linepay.png';
-import ChargeSelections from './charge/ChargeSelections.vue';
+import ChargeSelections from '../components/ChargeSelections.vue';
 import off95percent from '@/assets/images/play-now/store/store-95off.png';
 import coins from '@/assets/images/play-now/store/store-coins.png';
 import coinsHuge from '@/assets/images/play-now/store/store-coins-huge.png';
 import coinsLarge from '@/assets/images/play-now/store/store-coins-large.png';
 import coinsMedium from '@/assets/images/play-now/store/store-coins-medium.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
-import CurrentCoin from './charge/CurrentCoin.vue';
+import CurrentCoin from '../components/CurrentCoin.vue';
 import Input from '@/components/data-entry/Input.vue';
 import InputSideLabel from '@/components/data-entry/InputSideLabel.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
@@ -49,11 +49,12 @@ const selections = amounts.map(({ coin, cash, img, value }) => ({
 const decodeBase64 = (base64String) => {
     try {
         if (!base64String) {
-            console.log('base64String 是空的');
+            // console.log('base64String 是空的');
+
             return null;
         }
-        console.log('解碼前的值:', base64String);
-        console.log('長度:', base64String.length);
+        // console.log('解碼前的值:', base64String);
+        // console.log('長度:', base64String.length);
         return window.atob(base64String);
     } catch (error) {
         console.error('Base64 解碼錯誤:', error);
@@ -68,7 +69,7 @@ const submitForm = (formData) => {
     const doc = parser.parseFromString(decodedHTML, 'text/html');
     const form = doc.querySelector('form');
     const dataInput = doc.querySelector('input[name="data"]');
-    console.log('data 的 XML 內容:', atob(dataInput.value));
+    // console.log('data 的 XML 內容:', atob(dataInput.value));
 
     if (form) {
         const dynamicForm = document.createElement('form');
@@ -95,7 +96,7 @@ const submitForm = (formData) => {
             }
         );
 
-        console.log('表單內容:', dynamicForm.innerHTML);
+        // console.log('表單內容:', dynamicForm.innerHTML);
 
         document.body.appendChild(dynamicForm);
         dynamicForm.submit();
@@ -104,10 +105,11 @@ const submitForm = (formData) => {
 
 const handleDeposit = async () => {
     try {
-        console.log('typeof amount.value: ', typeof amount.value);
+        // console.log('typeof amount.value: ', typeof amount.value);
 
         const response = await requestDeposit(serviceID, amount.value, token);
-        console.log('requestDeposit API response: ', response);
+        // console.log('requestDeposit API response: ', response);
+
         if (response.status === 'ok') {
             if (response.data && response.data.data.data) {
                 const decodedHTML = decodeBase64(response.data.data.data);
@@ -117,10 +119,10 @@ const handleDeposit = async () => {
                 }
 
                 // 檢查解碼後的 HTML 看看有什麼內容
-                console.log('解碼後的 HTML:', decodedHTML);
+                // console.log('解碼後的 HTML:', decodedHTML);
 
                 // 檢查創建表單前打印即將提交的數據
-                console.log('即將提交的密碼:', cardPassword.value);
+                // console.log('即將提交的密碼:', cardPassword.value);
 
                 submitForm({
                     decodedHTML,

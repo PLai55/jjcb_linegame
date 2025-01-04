@@ -24,8 +24,8 @@ import GameRule from '../views/official/GameRule';
 // Play Now: 遊戲頁面
 import PlayNowLogin from '../views/play-now/Login';
 import PlayNowLobby from '../views/play-now/Lobby';
-import ChargeSuccess from '../views/play-now/lobby/nav-views/charge/Success';
-import ChargeFail from '../views/play-now/lobby/nav-views/charge/Fail';
+import ChargeSuccess from '../views/play-now/lobby/nav-views/charge/components/Success';
+import ChargeFail from '../views/play-now/lobby/nav-views/charge/components/Fail';
 
 // Errors
 import NotFound from '../views/errors/NotFound';

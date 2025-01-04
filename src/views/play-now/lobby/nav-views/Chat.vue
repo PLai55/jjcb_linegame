@@ -63,13 +63,13 @@ const getWhoAmI = async (token) => {
     try {
         const response = await memberMe(token);
         if (response.status === 'ok') {
-            console.log('使用者資訊:', response.data);
+            // console.log('使用者資訊:', response.data);
             userId.value = response.data.id.toString();
             nickname.value = response.data.name;
 
             // 獲取好友清單
             friendsListRef.value = response.data.friends;
-            console.log('好友清單', friendsListRef.value);
+            // console.log('好友清單', friendsListRef.value);
             return 'ok';
         }
     } catch (error) {
@@ -83,7 +83,7 @@ const getAgoraToken = async (token) => {
         const response = await agoraToken(token);
 
         if (response.status === 'ok') {
-            console.log('Agora Token:', response.data.token);
+            // console.log('Agora Token:', response.data.token);
             aToken.value = response.data.token;
 
             if (userId.value && aToken.value) {
@@ -102,7 +102,7 @@ const initRTM = async () => {
         const AgoraRTM = await loadAgoraSDK();
 
         const rtm = new AgoraRTM.RTM(appId, userId.value);
-        console.log('rtm init: ', rtm);
+        // console.log('rtm init: ', rtm);
         loginAgoraServer(rtm);
     } catch (status) {
         console.log('Agora RTM init 錯誤狀態：', status);

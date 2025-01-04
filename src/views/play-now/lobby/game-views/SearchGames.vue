@@ -13,12 +13,12 @@ const handleSearch = async () => {
 
     try {
         const response = await searchGame(searchInput.value);
-        console.log('searchGame API Response:', response);
+        // console.log('searchGame API Response:', response);
 
         if (response.status === 'ok') {
             // 渲染結果
             searchResult.value = response.data.list;
-            console.log('searchResult:', searchResult.value);
+            // console.log('searchResult:', searchResult.value);
         }
     } catch (error) {
         console.error('Fetching API Error:', error);

@@ -1,15 +1,32 @@
 <script setup>
-import { ref } from 'vue';
-import CurrentCoin from '../charge/CurrentCoin.vue';
+import { ref, onMounted } from 'vue';
+import CurrentCoin from '../charge/components/CurrentCoin.vue';
+import { useAuthStore } from '@/stores/useAuthStore';
+import { receivedGiftList } from '@/api/member/gift/receivedGiftList';
 
-const data = ref([
-    {
-        time: '09-01 12:00',
-        nickname: '收禮測試',
-        score: 100,
-        status: '已接收'
+const authStore = useAuthStore();
+const token = authStore.token;
+
+const myReceivedGiftList = ref([]);
+const page = ref(1);
+const pageSize = ref(100);
+
+onMounted(async () => {
+    try {
+        const response = await receivedGiftList(
+            page.value,
+            pageSize.value,
+            token
+        );
+        // console.log('receivedGiftList response: ', response);
+
+        if (response.status === 'ok') {
+            myReceivedGiftList.value = response.data.list;
+        }
+    } catch (error) {
+        console.error('Fetching API Error: ', error);
     }
-]);
+});
 </script>
 
 <template>
@@ -17,7 +34,7 @@ const data = ref([
         class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px]"
     >
         <div
-            v-if="data.length"
+            v-if="myReceivedGiftList.length"
             class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
         >
             <div class="flex-1 basis-5">時間</div>
@@ -26,18 +43,17 @@ const data = ref([
             <div class="flex-1">狀態</div>
         </div>
         <div
-            v-if="data.length"
-            v-for="item in data"
+            v-if="myReceivedGiftList.length"
+            v-for="item in myReceivedGiftList"
             class="mb-1 w-[90%] text-center mx-auto flex justify-between"
         >
-            <div class="flex-1 basis-5">{{ item.time }}</div>
-            <div class="flex-1 basis-10">{{ item.nickname }}</div>
-            <div class="flex-1 basis-10">{{ item.score }}</div>
-            <div class="flex-1">{{ item.status }}</div>
+            <div class="flex-1 basis-10">{{ item.name }}</div>
+            <div class="flex-1 basis-10">{{ item.money }}</div>
+            <div class="flex-1">{{ item.statusDesc }}</div>
         </div>
         <div
             class="h-full flex justify-center items-center"
-            v-if="data == null || data.length === 0"
+            v-if="myReceivedGiftList == null || myReceivedGiftList.length === 0"
         >
             <span class="mb-20">目前尚未有紀錄</span>
         </div>

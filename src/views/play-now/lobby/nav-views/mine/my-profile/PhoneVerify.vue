@@ -57,7 +57,7 @@ const changePhoneHandler = async () => {
 
     try {
         const response = await changePhone(newPhone.value, token);
-        console.log('changePhone API response:', response);
+        // console.log('changePhone API response:', response);
         startCountdown();
 
         if (response.status === 'ok') {
@@ -85,7 +85,8 @@ const verifyPhoneHandler = async () => {
             secret.value,
             token
         );
-        console.log('verifyPhone API response:', response);
+        // console.log('verifyPhone API response:', response);
+
         if (response.status === 'ok') {
             alert('綁定成功');
         }

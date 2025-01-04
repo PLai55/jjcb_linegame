@@ -22,21 +22,22 @@ watch(newPassword, (newValue) => {
 });
 
 const verifyOldPassword = async () => {
-    console.log('驗證舊密碼:', oldPassword.value);
+    // console.log('驗證舊密碼:', oldPassword.value);
 
     try {
         const token = authStore.token;
         const response = await verifyPassword(token, oldPassword.value);
 
         if (response.status === 'ok') {
-            console.log('verifyPassword API Response:', response);
+            // console.log('verifyPassword API Response:', response);
 
             secret.value = response.data.secret;
             oldIsVerified.value = true;
         }
 
         if (response.status === 'alert' && response.msgCode === 1001) {
-            console.log(response.msg);
+            // console.log(response.msg);
+
             alert('密碼驗證錯誤，請重新輸入');
 
             // 清空暫存資料
@@ -49,7 +50,7 @@ const verifyOldPassword = async () => {
 };
 
 const submitNewPassword = async () => {
-    console.log('提交新密碼:', newPassword.value);
+    // console.log('提交新密碼:', newPassword.value);
 
     try {
         const token = authStore.token;
@@ -60,7 +61,8 @@ const submitNewPassword = async () => {
         );
 
         if (response.status === 'ok') {
-            console.log('changePassword API Response:', response);
+            // console.log('changePassword API Response:', response);
+
             alert('密碼修改成功');
 
             // 清空暫存資料

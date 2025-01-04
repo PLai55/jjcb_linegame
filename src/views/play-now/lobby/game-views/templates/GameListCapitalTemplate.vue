@@ -41,7 +41,7 @@ const startGame = async (gameID) => {
 
         // 開啟遊戲
         if (response.status === 'ok' && response.data.url) {
-            console.log('game url 不為空，開啟遊戲');
+            // console.log('game url 不為空，開啟遊戲');
 
             // 進入遊戲的提示音效
             if (isSoundsOpen.value) {

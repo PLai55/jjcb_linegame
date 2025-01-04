@@ -7,7 +7,7 @@ const emit = defineEmits(['openPopupMidair']);
 const entryCode = defineModel('entryCode');
 
 const submit = async () => {
-    console.log('submit', entryCode.value);
+    // console.log('submit', entryCode.value);
     try {
         const response = await addFriend(
             avatar,
@@ -16,7 +16,7 @@ const submit = async () => {
             token
         );
 
-        console.log('addFriendResponse', addFriendResponse);
+        // console.log('addFriendResponse', addFriendResponse);
     } catch (error) {
         console.error('Fetching API error: ', error);
     }

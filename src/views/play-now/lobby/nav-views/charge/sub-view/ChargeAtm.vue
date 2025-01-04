@@ -1,8 +1,8 @@
 <script setup>
 import { onMounted } from 'vue';
-import ChargeSelectionElement from './charge/ChargeSelectionElement.vue';
+import ChargeSelectionElement from '../components/ChargeSelectionElement.vue';
 import lineplay from '@/assets/images/play-now/store/store-payment-linepay.png';
-import ChargeSelections from './charge/ChargeSelections.vue';
+import ChargeSelections from '../components/ChargeSelections.vue';
 
 import off95percent from '@/assets/images/play-now/store/store-95off.png';
 import coins from '@/assets/images/play-now/store/store-coins.png';
@@ -10,7 +10,7 @@ import coinsHuge from '@/assets/images/play-now/store/store-coins-huge.png';
 import coinsLarge from '@/assets/images/play-now/store/store-coins-large.png';
 import coinsMedium from '@/assets/images/play-now/store/store-coins-medium.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
-import CurrentCoin from './charge/CurrentCoin.vue';
+import CurrentCoin from '../components/CurrentCoin.vue';
 
 const props = defineProps({
     navigateToPage: Function,
@@ -85,16 +85,10 @@ onMounted(() => {
 </script>
 <template>
     <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
-        <!-- 圖片 -->
-        <div class="w-[50%] bg-[#fff] p-4 rounded-md mx-auto">
-            <img :src="lineplay" class="h-full w-full object-contain" />
-        </div>
-        <!-- 架子 -->
         <ChargeSelections :data="selections" :class="'mt-5'" />
     </div>
     <CurrentCoin />
 </template>
-
 <style scoped>
 .scroll-bar {
     height: calc(100% - 200px);

@@ -25,7 +25,7 @@ const GiftGiveCenter = defineAsyncComponent(
             "
             @close="emit('close')"
         />
-        <GiftReciveCenter v-else-if="activeTabProp === 1" />
-        <GiftGiveCenter v-else-if="activeTabProp === 2" />
+        <GiftGiveCenter v-else-if="activeTabProp === 1" />
+        <GiftReciveCenter v-else-if="activeTabProp === 2" />
     </div>
 </template>

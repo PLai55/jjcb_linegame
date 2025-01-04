@@ -27,7 +27,7 @@ const vipLevel = ref('');
 const getMyInfo = async () => {
     try {
         const response = await memberMe(token);
-        console.log('memberMe API Response:', response);
+        // console.log('memberMe API Response:', response);
 
         if (response.status === 'ok') {
             nickname.value = response.data.name;
@@ -36,7 +36,7 @@ const getMyInfo = async () => {
             }
             // avatar.value = response.data.avatar;
             uid.value = response.data.id.toString();
-            console.log('我的 UID:', uid.value);
+            // console.log('我的 UID:', uid.value);
             contribution.value = response.data.activityValue;
             vipLevel.value = response.data.viplevel.toString();
         }
@@ -58,9 +58,9 @@ const handleShare = async () => {
                 text: shareText,
                 url: shareUrl
             });
-            console.log('分享成功');
+            // console.log('分享成功');
         } catch (error) {
-            console.log('分享取消或失敗:', error);
+            console.error('分享取消或失敗:', error);
             // 如果用戶取消分享或失敗，轉為使用 LINE 分享
             openLineShare();
         }
@@ -107,7 +107,7 @@ const copyUid = () => {
         navigator.clipboard
             .writeText(textToCopy)
             .then(() => {
-                console.log('複製成功');
+                // console.log('複製成功');
                 showCopyAlert();
             })
             .catch((err) => {
@@ -124,7 +124,7 @@ const copyUid = () => {
 
         try {
             document.execCommand('copy');
-            console.log('複製成功');
+            // console.log('複製成功');
             showCopyAlert();
         } catch (err) {
             console.error('複製失敗:', err);
@@ -135,7 +135,6 @@ const copyUid = () => {
 };
 
 const changeAvatar = () => {
-    console.log('Change Avatar');
     emit(
         'openPopupMidair',
         '選擇頭像',
@@ -170,7 +169,6 @@ onMounted(async () => {
                                 class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px] ml-2"
                                 :onclick="
                                     () => {
-                                        console.log('VIP Level:', vipLevel);
                                         emit(
                                             'openPopupMidair',
                                             'VIP',

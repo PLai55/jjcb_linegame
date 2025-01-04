@@ -1,7 +1,7 @@
 <script setup>
 import InputSideLabel from '@/components/data-entry/InputSideLabel.vue';
 import { ref, defineAsyncComponent } from 'vue';
-import CurrentCoin from '../charge/CurrentCoin.vue';
+import CurrentCoin from '../charge/components/CurrentCoin.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 
 const emit = defineEmits(['openPopupMidair', 'close']);
@@ -72,7 +72,7 @@ const giftQuota = ref('123,456,789,321.10');
         <div class="element">
             <div class="mb-5">贈禮分數：</div>
             <div class="flex flex-col place-items-start">
-                <input placeholder="別的玩家ID" v-model="sendPoint" />
+                <input placeholder="" v-model="sendPoint" />
                 <div class="text-[#ec8a0c]">贈禮手續費：{{ fee }}</div>
             </div>
         </div>

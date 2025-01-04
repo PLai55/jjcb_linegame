@@ -4,7 +4,7 @@ import { useCoinStore } from '@/stores/useCoinStore';
 import { ChevronRight, RefreshCcw } from 'lucide-vue-next';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useAuthStore } from '@/stores/useAuthStore';
-import { getGameMoneyBack } from '@/api/member/wallet/getGameMoneyBack';
+import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
 import { myMoney } from '@/api/member/wallet/myMoney';
 import { myWinAmount } from '@/api/member/my-game-data/myWinAmount';
 import { format } from 'date-fns';
@@ -25,16 +25,16 @@ const startTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 00:00:00`);
 const endTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 23:59:59`);
 
 const getMyWinPoints = async () => {
-    console.log('startTime -> ', startTime.value);
-    console.log('endTime -> ', endTime.value);
+    // console.log('startTime -> ', startTime.value);
+    // console.log('endTime -> ', endTime.value);
 
     try {
         const response = await myWinAmount(startTime, endTime, token);
-        console.log('myWinAmount API Response: ', response);
+        // console.log('myWinAmount API Response: ', response);
 
         if (response.status === 'ok') {
             winPoints.value = response.data.totalWinAmount;
-            console.log('my win points -> ', winPoints.value);
+            // console.log('my win points -> ', winPoints.value);
         }
     } catch (error) {
         console.error('Fetching API Error:', error);
@@ -44,11 +44,11 @@ const getMyWinPoints = async () => {
 const getMoneyValue = async () => {
     try {
         const response = await myMoney(token);
-        console.log('myMoney API Response: ', response);
+        // console.log('myMoney API Response: ', response);
 
         if (response.status === 'ok') {
             money.value = response.data.money;
-            console.log('my money -> ', money.value);
+            // console.log('my money -> ', money.value);
         }
     } catch (error) {
         console.error('Fetching API Error:', error);
@@ -57,7 +57,7 @@ const getMoneyValue = async () => {
 
 const getMoneyBackFirst = async () => {
     try {
-        await getGameMoneyBack(token);
+        await requestGameMoneyBack(token);
     } catch (error) {
         console.error('Fetching API Error: ', error);
     }
@@ -87,7 +87,7 @@ const refreshMoney = async () => {
         await getMoneyBackFirst();
         await getMyMoney();
     } catch (error) {
-        console.log(error);
+        console.error('Fetching API Error: ', error);
     }
 };
 
