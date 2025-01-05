@@ -12,9 +12,15 @@ const emit = defineEmits(['openPopupMidair']);
 
 // 忘記密碼的重設條件：金鑰/簡訊驗證碼/新密碼/新密碼確認
 const resetPwdKey = ref('');
-const verificationCode = defineModel('verificationCode');
-const newPassword = defineModel('newPassword');
-const newPasswordConfirm = defineModel('newPasswordConfirm');
+const verificationCode = defineModel('verificationCode', {
+    default: ''
+});
+const newPassword = defineModel('newPassword', {
+    default: ''
+});
+const newPasswordConfirm = defineModel('newPasswordConfirm', {
+    default: ''
+});
 
 // 發送驗證碼的倒數
 const countdownTimer = ref(null);
@@ -34,8 +40,6 @@ const startCountdown = () => {
 };
 
 const sendVerificationCode = async () => {
-    startCountdown();
-
     try {
         const response = await sendVerifyCode(token);
         console.log('sendVerifyCode API Response: ', response);
@@ -171,7 +175,7 @@ const confirm = async () => {
             size="mini"
             text="確定"
             :btn-fn="confirm"
-            :disabled="!!passwordError"
+            :disabled="!!passwordError || verificationCode === ''"
         />
     </div>
 </template>
