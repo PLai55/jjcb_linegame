@@ -44,8 +44,8 @@ const props = defineProps({
 });
 
 const activeTab = ref(props.activeTabProp);
-const showKyc = ref(false);
-const showResetPwd = ref(false);
+// const showKyc = ref(false);
+// const showResetPwd = ref(false);
 
 const register = (tabNumber) => {
     switch (tabNumber) {
@@ -81,10 +81,10 @@ watch(
         activeTab.value = newVal;
 
         // 當 activeTab 切換到 限紅退水 or 遊戲明細，kyc 與 resetPwd 設為 false
-        if (newVal !== 0) {
-            showKyc.value = false;
-            showResetPwd.value = false;
-        }
+        // if (newVal !== 0) {
+        //     showKyc.value = false;
+        //     showResetPwd.value = false;
+        // }
 
         // 加載完成，立即隱藏 Loading 動畫
         if (isLoaded.value) {
@@ -95,24 +95,24 @@ watch(
     }
 );
 
-const kyc = () => {
-    showKyc.value = true;
-    showResetPwd.value = false;
-    props.updateTitle('實名驗證');
-};
+// const kyc = () => {
+//     showKyc.value = true;
+//     showResetPwd.value = false;
+//     props.updateTitle('實名驗證');
+// };
 
-const resetPwd = () => {
-    showResetPwd.value = true;
-    showKyc.value = false;
-    props.updateTitle('修改密碼');
-};
+// const resetPwd = () => {
+//     showResetPwd.value = true;
+//     showKyc.value = false;
+//     props.updateTitle('修改密碼');
+// };
 
-const KycComponent = defineAsyncComponent(
-    () => import('./mine/my-profile/Kyc.vue')
-);
-const ResetPwdComponent = defineAsyncComponent(
-    () => import('./mine/my-profile/ResetPwd.vue')
-);
+// const KycComponent = defineAsyncComponent(
+//     () => import('./mine/my-profile/Kyc.vue')
+// );
+// const ResetPwdComponent = defineAsyncComponent(
+//     () => import('./mine/my-profile/ResetPwd.vue')
+// );
 
 // 登出並導航至登入頁
 const router = useRouter();
@@ -138,7 +138,8 @@ onMounted(() => {
 <template>
     <div class="max-w-[430px] px-[30px] content-wrapper">
         <!-- 個人中心 -->
-        <div v-if="!showKyc && !showResetPwd">
+        <!-- <div v-if="!showKyc && !showResetPwd"> -->
+        <div>
             <div v-if="activeTab === 0">
                 <PersonInfo
                     @componentLoaded="setChildLoaded('personInfo')"
@@ -175,10 +176,10 @@ onMounted(() => {
         </div>
 
         <!-- 實名認證 -->
-        <KycComponent v-if="showKyc" />
+        <!-- <KycComponent v-if="showKyc" /> -->
 
         <!-- 修改密碼 -->
-        <ResetPwdComponent v-if="showResetPwd" />
+        <!-- <ResetPwdComponent v-if="showResetPwd" /> -->
 
         <!-- 遊戲明細 -->
         <div v-if="activeTab === 1">

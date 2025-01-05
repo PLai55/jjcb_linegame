@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import coinIcon from '@/assets/images/play-now/icon-coin-01.png';
-import { getGameMoneyBack } from '@/api/member/wallet/getGameMoneyBack';
+import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
 import { myMoney } from '@/api/member/wallet/myMoney';
 import { useAuthStore } from '@/stores/useAuthStore';
 
@@ -12,7 +12,7 @@ const money = ref(0);
 
 const getMoneyBackFirst = async () => {
     try {
-        await getGameMoneyBack(token);
+        await requestGameMoneyBack(token);
     } catch (error) {
         console.error('Fetching API Error: ', error);
     }
@@ -21,7 +21,7 @@ const getMoneyBackFirst = async () => {
 const getMyMoney = async () => {
     try {
         const response = await myMoney(token);
-        console.log('myMoney API response:', response);
+        // console.log('myMoney API response:', response);
 
         if (response.status === 'ok') {
             money.value = response.data.money;
@@ -36,7 +36,7 @@ onMounted(async () => {
         await getMoneyBackFirst();
         await getMyMoney();
     } catch (error) {
-        console.log(error);
+        console.error('Fetching API Error: ', error);
     }
 });
 </script>

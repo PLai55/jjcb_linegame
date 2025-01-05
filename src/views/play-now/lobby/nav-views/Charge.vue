@@ -1,15 +1,15 @@
 <script setup>
 import { ref, defineAsyncComponent } from 'vue';
-import Divider from './charge/Divider.vue';
-import ChargeType from './charge/ChargeType.vue';
+import Divider from './charge/components/Divider.vue';
+import ChargeType from './charge/components/ChargeType.vue';
 
 import gash from '@/assets/images/play-now/store/store-payment-gash-logo.png';
 import atm from '@/assets/images/play-now/store/payment-atm.png';
 import bill from '@/assets/images/play-now/store/payment-bill.png';
 import credicard from '@/assets/images/play-now/store/payment-creditcard.png';
 import mobile from '@/assets/images/play-now/store/payment-mobile.png';
-import FastCharge from './charge/FastCharge.vue';
-import CurrentCoin from './charge/CurrentCoin.vue';
+import FastCharge from './charge/components/FastCharge.vue';
+import CurrentCoin from './charge/components/CurrentCoin.vue';
 
 const props = defineProps({
     openPopup: Function,
@@ -22,7 +22,9 @@ const showSelections = ref(false);
 
 const goToChargeMobile = () => {
     props.navigateToPage({
-        content: defineAsyncComponent(() => import('./ChargeMobile.vue')),
+        content: defineAsyncComponent(
+            () => import('./charge/sub-view/ChargeMobile.vue')
+        ),
         title: '行動支付'
     });
     props.setReturnable(true);
@@ -30,7 +32,9 @@ const goToChargeMobile = () => {
 
 const goToChargeCreditCard = () => {
     props.navigateToPage({
-        content: defineAsyncComponent(() => import('./ChargeCreditCard.vue')),
+        content: defineAsyncComponent(
+            () => import('./charge/sub-view/ChargeCreditCard.vue')
+        ),
         title: '信用卡'
     });
     props.setReturnable(true);
@@ -38,7 +42,9 @@ const goToChargeCreditCard = () => {
 
 const goToChargeAtm = () => {
     props.navigateToPage({
-        content: defineAsyncComponent(() => import('./ChargeAtm.vue')),
+        content: defineAsyncComponent(
+            () => import('./charge/sub-view/ChargeAtm.vue')
+        ),
         title: '銀行轉帳'
     });
     props.setReturnable(true);
@@ -46,7 +52,9 @@ const goToChargeAtm = () => {
 
 const goToChargeBill = () => {
     props.navigateToPage({
-        content: defineAsyncComponent(() => import('./ChargeBill.vue')),
+        content: defineAsyncComponent(
+            () => import('./charge/sub-view/ChargeBill.vue')
+        ),
         title: '電信支付'
     });
     props.setReturnable(true);
@@ -54,29 +62,29 @@ const goToChargeBill = () => {
 
 const goToChargeGash = () => {
     props.navigateToPage({
-        content: defineAsyncComponent(() => import('./ChargeGash.vue')),
+        content: defineAsyncComponent(
+            () => import('./charge/sub-view/ChargeGash.vue')
+        ),
         title: 'GASH序號儲值'
     });
     props.setReturnable(true);
 };
 
-const chargeConnect = (paymentType) => {
-    console.log('待串接後端 api, call back 後回到成功頁或失敗頁');
-
-    // 模擬 API 回應
-    if (paymentType === 'serial') {
-        window.location.href = '/play-now/charge/success';
-    } else if (paymentType === 'mobile') {
-        window.location.href = '/play-now/charge/fail';
-    }
-};
+// 前端測試用，實際由後端直接導向成功/失敗頁面
+// const chargeConnect = (paymentType) => {
+//     // 暫時模擬 API 回應後的導向
+//     if (paymentType === 'serial') {
+//         window.location.href = '/play-now/charge/success';
+//     } else if (paymentType === 'mobile') {
+//         window.location.href = '/play-now/charge/fail';
+//     }
+// };
 
 const SuccessComponent = defineAsyncComponent(
-    () => import('./charge/Success.vue')
+    () => import('./charge/components/Success.vue')
 );
-const FailComponent = defineAsyncComponent(() => import('./charge/Fail.vue'));
-const ChargeComponent = defineAsyncComponent(
-    () => import('./ChargeConfirm.vue')
+const FailComponent = defineAsyncComponent(
+    () => import('./charge/components/Fail.vue')
 );
 </script>
 

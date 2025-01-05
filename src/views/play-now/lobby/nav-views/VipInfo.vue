@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import VipinfoElement from './vipInfo/vipinfo-element.vue';
-import Divider from './charge/Divider.vue';
+import Divider from './charge/components/Divider.vue';
 import vip0 from '@/assets/images/play-now/vip/vip-00.png';
 import vip1 from '@/assets/images/play-now/vip/vip-01.png';
 import vip2 from '@/assets/images/play-now/vip/vip-02.png';

@@ -15,7 +15,7 @@ const submit = async () => {
 
     try {
         const response = await giftExchange(giftCode.value, token);
-        console.log('giftExchange API response:', response);
+        // console.log('giftExchange API response:', response);
 
         if (response.status === 'ok') {
             emit(
@@ -31,7 +31,8 @@ const submit = async () => {
         }
 
         if (response.statusCode === -1) {
-            console.log('alert msg', response.msg);
+            // console.log('alert msg', response.msg);
+
             emit(
                 'openPopupMidair',
                 '溫馨提醒',

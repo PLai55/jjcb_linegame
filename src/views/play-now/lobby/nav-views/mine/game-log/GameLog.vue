@@ -56,7 +56,7 @@ const searchList = ref([]);
 const totalWinAmount = ref(0);
 
 const setMoreContent = (betList) => {
-    console.log('setMoreContent:', betList);
+    // console.log('setMoreContent:', betList);
     return defineAsyncComponent(() => import('./GameLogDailyContent.vue'));
 };
 
@@ -123,7 +123,7 @@ const setSearchCondition = async (searchCondition) => {
             break;
 
         default:
-            console.log('default');
+            // console.log('default');
             break;
     }
 };
@@ -143,7 +143,7 @@ const searchGameLog = async () => {
             token
         );
 
-        console.log('myGameLogBetlistByGame API Response:', response);
+        // console.log('myGameLogBetlistByGame API Response:', response);
 
         if (response.status === 'ok') {
             searchList.value = response.data.list;
