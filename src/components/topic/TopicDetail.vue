@@ -1,4 +1,8 @@
-<script setup></script>
+<script setup>
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
+</script>
 <template>
-    <div>123123</div>
+    <div>{{ route.params.id }}</div>
 </template>

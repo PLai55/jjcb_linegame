@@ -361,6 +361,31 @@ onMounted(() => {
                 </ul>
             </div>
         </section>
+        <div
+            class="fixed z-20 bottom-36 will-change-transform w-full flex justify-between"
+        >
+            <div>
+                <img
+                    class="h-36"
+                    src="@/assets/images/official/150a.png"
+                    alt=""
+                />
+            </div>
+        </div>
+        <div class="fixed z-20 bottom-32 right-10">
+            <div class="flex flex-col items-center">
+                <div
+                    class="bg-jackpot01 bg-contain bg-bottom p-4 bg-no-repeat text-white flex justify-center items-center text-sm h-12"
+                >
+                    掃描QR code直接體驗
+                </div>
+                <img
+                    class="w-40 p-2 bg-white rounded-2xl shadow-2xl"
+                    src="@/assets/images/official/u2xymtx_B.png"
+                    alt=""
+                />
+            </div>
+        </div>
     </main>
 </template>
 

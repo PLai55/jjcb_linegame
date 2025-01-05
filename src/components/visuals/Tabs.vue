@@ -13,7 +13,8 @@ const model = defineModel();
         <li
             v-for="(tab, index) in tabList"
             :key="`tabIndex__${index}`"
-            class="relative after:absolute after:content-[''] after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:bg-gradient-pinkRose after:w-20 after:h-2 after:rounded-t-xl after:hidden after:hover:block"
+            class="relative will-change-transform after:absolute after:content-[''] after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:bg-gradient-pinkRose after:w-20 after:h-2 after:rounded-t-xl after:hover:block"
+            :class="{ 'after:hidden': model !== tab.type }"
         >
             <button
                 type="button"

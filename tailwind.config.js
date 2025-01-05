@@ -42,6 +42,8 @@ export default {
                 main: "url('../src/assets/images/official/main_bg.jpg')",
                 maskA: "url('../src/assets/images/official/mask_a.png')",
                 maskB: "url('../src/assets/images/official/mask_b.png')",
+                jackpot01:
+                    "url('../src/assets/images/official/jackpot-01.png')",
                 jackpot03:
                     "url('../src/assets/images/official/jackpot-03.png')",
                 'gradient-emerald': 'linear-gradient(110deg, #00dda4, #03a57b)',
@@ -49,6 +51,7 @@ export default {
                     'linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%)',
                 'gradient-pinkRose':
                     'linear-gradient(115deg, #ff70cd, #ff0663)',
+                'green-gradient': 'linear-gradient(135deg, #a6eab9, #6cc083)',
                 neonGlow: 'linear-gradient(115deg, #ff70cd, #ff0663)'
             },
             keyframes: {

@@ -45,12 +45,6 @@ export const officialMenuItems = [
         label: '主題介紹'
     },
     {
-        path: '/topic/:id',
-        name: 'topic-detail',
-        component: () => import('@/components/topic/TopicDetail.vue'), // 動態加載文章詳情頁
-        props: true // 將路由參數作為 props 傳遞
-    },
-    {
         path: '/operate',
         name: 'operate',
         component: Operate,
@@ -145,6 +139,12 @@ const routes = [
                 path: '',
                 name: 'official-default',
                 redirect: '/login'
+            },
+            {
+                path: '/topic/:id',
+                name: 'topic-detail',
+                component: () => import('@/components/topic/TopicDetail.vue'),
+                props: true
             },
             ...officialMenuItems, // 用於 official nav bar 選單的群組
             officialLoginItem, // 獨立按鈕
