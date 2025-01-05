@@ -28,13 +28,13 @@ import { useLoading } from '@/vue-hooks/useLoading';
 import Loading from '@/components/feedback/Loading';
 import ContributionInfo from './mine/my-profile/ContributionInfo.vue';
 
-const emit = defineEmits(['componentLoaded', 'openPopupMidair', 'emitParent']);
+const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
 
 const loading = ref(true);
 
 const openPopupMidair = (title, component) => {
-    emit('openPopupMidair', title, component);
+    emit('openPopupMidair', title, component, props);
 };
 
 // 當前選擇的 Tab

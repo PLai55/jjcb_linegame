@@ -142,6 +142,16 @@ const changeAvatar = () => {
     );
 };
 
+const openContributionInfo = () => {
+    emit(
+        'openPopupMidair',
+        '貢獻度說明',
+        defineAsyncComponent(() => import('./ContributionInfo.vue'), {
+            isOpen: true
+        })
+    );
+};
+
 onMounted(async () => {
     emit('componentLoaded');
 
@@ -202,19 +212,7 @@ onMounted(async () => {
                 </div>
                 <div class="text-[#FFFFFF] font-light text-[13px]">
                     貢獻度: {{ contribution }}
-                    <button
-                        @click="
-                            () => {
-                                emit(
-                                    'openPopupMidair',
-                                    '貢獻度說明',
-                                    defineAsyncComponent(
-                                        () => import('./ContributionInfo.vue')
-                                    )
-                                );
-                            }
-                        "
-                    >
+                    <button @click="openContributionInfo">
                         <Info
                             class="inline w-4 ml-1"
                             stroke="#eeb931"

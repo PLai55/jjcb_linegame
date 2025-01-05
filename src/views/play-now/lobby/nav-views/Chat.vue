@@ -722,7 +722,7 @@ onMounted(async () => {
                                                 message.senderId &&
                                             activeMessageId === message.id
                                         "
-                                        class="friend-popup absolute left-0 top-14 bg-white p-2 rounded shadow-lg z-50"
+                                        class="friend-popup absolute left-0 top-14 bg-[#5c4264] p-2 rounded shadow-lg z-50"
                                     >
                                         <button
                                             class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
@@ -925,7 +925,7 @@ onMounted(async () => {
                 </div>
                 <div
                     v-if="friendsListRef && friendsListRef.length > 0"
-                    class="friends-list h-full overflow-y-auto"
+                    class="friends-list overflow-y-auto"
                 >
                     <div
                         v-for="friend in friendsListRef"
@@ -1025,13 +1025,15 @@ onMounted(async () => {
     padding: 24px 0 32px 0;
 
     .tabs {
+        width: 100%;
         display: flex;
-        gap: 8px;
+        gap: 12px;
         margin-bottom: 16px;
         position: absolute;
         top: 0;
         left: 10%;
         width: 80%;
+        font-size: 14px;
     }
 
     .tabs button {
@@ -1039,14 +1041,24 @@ onMounted(async () => {
         padding: 8px;
         border: none;
         border-radius: 40px;
-        background: #ca6c90;
         color: white;
         cursor: pointer;
+
+        -webkit-backdrop-filter: blur(1px);
+        backdrop-filter: blur(1px);
+        box-shadow:
+            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.147),
+            inset -2px -2px 1px 0 #68343f;
+        background-color: #a55365;
     }
 
     .tabs button.active {
-        background: #522b33;
         color: white;
+
+        box-shadow:
+            inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
+            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
+        background-color: #4b2b31;
     }
 
     .content {
@@ -1279,11 +1291,19 @@ onMounted(async () => {
 }
 
 .friends-list {
+    height: calc(100% - 140px);
     padding: 16px;
     background-color: #522b33;
     border-radius: 10px;
     border: solid 1px #94639d;
     overflow-y: auto;
+
+    /* 隱藏滾動條 */
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
 }
 
 .friend-item {
