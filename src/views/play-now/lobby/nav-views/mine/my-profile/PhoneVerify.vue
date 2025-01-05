@@ -85,10 +85,12 @@ const verifyPhoneHandler = async () => {
             secret.value,
             token
         );
-        // console.log('verifyPhone API response:', response);
+        console.log('verifyPhone API response:', response);
 
         if (response.status === 'ok') {
             alert('綁定手機: ', newPhone.value);
+        } else {
+            alert(response.msg);
         }
 
         // 錯誤訊息
@@ -117,7 +119,7 @@ const startCountdown = () => {
             clearInterval(countdownTimer.value);
             btnText.value = '發送驗證碼';
         }
-    }, 3000);
+    }, 1000);
 };
 
 onMounted(async () => {

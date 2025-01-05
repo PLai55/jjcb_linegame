@@ -1,28 +1,44 @@
 <script setup>
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import { closeGiftPassword } from '@/api/member/gift/password/closeGiftPassword';
+import { useAuthStore } from '@/stores/useAuthStore';
+
+const authStore = useAuthStore();
+const token = authStore.token;
+
 const emit = defineEmits(['openPopupMidair']);
-const verificationCode = defineModel('verificationCode');
-const sendVerificationCode = () => {
-    console.log('send verification code');
-};
-const confirm = () => {
+const password = defineModel('password');
+
+const confirm = async () => {
     console.log('confirm');
+
+    try {
+        const response = await closeGiftPassword(password.value, token);
+        console.log('closeGiftPassword API Response: ', response);
+
+        if (response.status === 'ok') {
+            emit(
+                'openPopupMidair',
+                null,
+                defineAsyncComponent(() => import('../GiftPwdSuccess.vue')),
+                {
+                    msg: '贈禮密碼已關閉'
+                }
+            );
+        } else {
+            alert(response.msg);
+        }
+    } catch (error) {
+        console.error('Fetching API  Error: ', error);
+    }
 };
 </script>
 <template>
     <div
-        class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px] flex flex-col gap-1"
+        class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px] flex flex-col gap-1 px-24"
     >
-        <div class="text-[16px]">請輸入簡訊驗證碼</div>
-        <div class="flex px-5 mt-5 gap-4 justify-end">
-            <input v-model="verificationCode" placeholder="請輸入驗證碼" />
-            <GenericBtn
-                color="purple"
-                size="mini"
-                text="發送驗證碼"
-                :btn-fn="sendVerificationCode"
-            />
-        </div>
+        <div class="text-[16px]">輸入贈禮密碼</div>
+        <input class="mt-5" v-model="password" placeholder="請輸入贈禮密碼" />
         <GenericBtn
             class="mt-10"
             color="green"

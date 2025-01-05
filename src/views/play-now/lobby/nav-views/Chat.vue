@@ -8,7 +8,7 @@ import { RotateCcw } from 'lucide-vue-next';
 import { memberMe } from '@/api/member/memberMe';
 import { CircleChevronLeft } from 'lucide-vue-next';
 import { addFriend } from '@/api/member/chat/addFriend';
-import { useIndexedDB } from '@/vue-hooks/useIndexedDB';
+// import { useIndexedDB } from '@/vue-hooks/useIndexedDB';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 
 const emit = defineEmits(['openPopupMidair']);
@@ -61,6 +61,10 @@ const loadAgoraSDK = async () => {
     return AgoraRTM.default;
 };
 
+const checkIsOnline = (friendId) => {
+    return friendsListRef.value.some((friend) => friend.userId === friendId);
+};
+
 // 獲取使用者資訊
 const getWhoAmI = async (token) => {
     try {
@@ -76,7 +80,9 @@ const getWhoAmI = async (token) => {
             friendsListRef.value = response.data.friends.map((friend) => ({
                 userId: String(friend.friend_id),
                 name: friend.name,
-                avatar: friend.avatar
+                avatar: friend.avatar,
+                activityValue: friend.activityValue,
+                viplevel: friend.viplevel
             }));
             console.log('處理後的好友列表:', friendsListRef.value);
             return 'ok';
@@ -940,23 +946,41 @@ onMounted(async () => {
                             class="w-12 h-12 rounded-full mr-4 object-cover"
                             @error="handleImageError"
                         />
-                        <div class="flex flex-col">
-                            <span class="friend-name font-medium">
+                        <div class="flex-1">
+                            <div class="flex flex-row items-start gap-2">
+                                <span
+                                    class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
+                                >
+                                    VIP {{ friend.viplevel || 0 }}
+                                </span>
+                                <span class="text-sm text-white">
+                                    貢獻度 {{ friend.activityValue || 0 }}
+                                </span>
+                            </div>
+                            <p
+                                class="flex flex-row item-start text-sm text-white truncate mt-2"
+                            >
                                 {{ friend.name || '暫無暱稱' }}
-                            </span>
+                            </p>
                             <span
                                 v-if="friend.friend_id"
                                 class="text-sm text-[#522b33]"
                             >
                                 {{ friend.friend_id }}
                             </span>
-                            <!-- <span
-                                v-if="friend.status"
-                                class="text-sm text-gray-500"
-                            >
-                                {{ friend.status }}
-                            </span> -->
                         </div>
+                        <span
+                            class="text-sm text-[#a3a3a3]"
+                            :class="
+                                'text-[' +
+                                (checkIsOnline(friend.userId)
+                                    ? '#28a745'
+                                    : '#dc3545') +
+                                ']'
+                            "
+                        >
+                            {{ checkIsOnline() ? '在線' : '離線' }}
+                        </span>
                     </div>
                 </div>
 
@@ -1307,7 +1331,7 @@ onMounted(async () => {
 }
 
 .friend-item {
-    background: rgba(255, 255, 255, 0.1);
+    background: #522b33;
     margin-bottom: 8px;
     border-radius: 8px;
     transition: all 0.3s;
@@ -1319,5 +1343,10 @@ onMounted(async () => {
 
 .friend-name {
     color: #fff;
+}
+
+.user-level {
+    background-image: linear-gradient(to bottom, #fbc323, #fde397);
+    text-shadow: 1px 1px 0 #fff8e4;
 }
 </style>

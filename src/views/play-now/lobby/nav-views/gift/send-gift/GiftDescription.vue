@@ -1,18 +1,7 @@
 <script setup>
-import InputSideLabel from '@/components/data-entry/InputSideLabel.vue';
-import { ref } from 'vue';
-import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-
 const props = defineProps({
     openPopupMidair: Function
 });
-
-const fee = ref('123,456,789');
-const currentPoint = ref('123,456,789,321.10');
-const giftablePoint = ref('123,456,789,321.10');
-const frozenPoint = ref('123,456,789,321.10');
-const giftTimes = ref('0/0無限制');
-const giftQuota = ref('123,456,789,321.10');
 </script>
 
 <template>

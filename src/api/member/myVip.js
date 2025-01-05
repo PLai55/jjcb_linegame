@@ -6,5 +6,5 @@ export const myVip = async (token) => {
         Authorization: `Bearer ${token}`
     };
 
-    return apiService.request('get', url, {}, headers);
+    return apiService.GET(url, {}, headers);
 };

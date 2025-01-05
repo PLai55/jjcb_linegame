@@ -1,10 +1,18 @@
 <script setup>
-import { defineAsyncComponent } from 'vue';
+import { defineAsyncComponent, onMounted } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 const emit = defineEmits(['openPopupMidair']);
 const password = defineModel('password');
 const passwordConfirm = defineModel('passwordConfirm');
 const verificationCode = defineModel('verificationCode');
+
+const props = defineProps({
+    accountCanSendGift: {
+        type: Boolean,
+        required: true
+    }
+});
+
 const sendVerificationCode = () => {
     console.log('send verification code');
 };
@@ -13,9 +21,17 @@ const confirm = () => {
     emit(
         'openPopupMidair',
         null,
-        defineAsyncComponent(() => import('./GiftSucess.vue'))
+        defineAsyncComponent(() => import('./GiftPwdSuccess.vue'))
     );
 };
+
+onMounted(() => {
+    // 確認是否有贈禮資格，沒有的話，禁止設置贈禮密碼(input, btn disabled)
+    console.log(
+        '此帳號是否可以贈禮? accountCanSendGift: ',
+        props.accountCanSendGift
+    );
+});
 </script>
 <template>
     <div
@@ -23,15 +39,27 @@ const confirm = () => {
     >
         <div class="element">
             <div>設定贈禮密碼：</div>
-            <input v-model="password" placeholder="請輸入英文或數字4~8碼" />
+            <input
+                v-model="password"
+                placeholder="請輸入英文或數字4~8碼"
+                :disabled="!props.accountCanSendGift"
+            />
         </div>
         <div class="element">
             <div>再次確認密碼：</div>
-            <input v-model="passwordConfirm" placeholder="請再次輸入密碼" />
+            <input
+                v-model="passwordConfirm"
+                placeholder="請再次輸入密碼"
+                :disabled="!props.accountCanSendGift"
+            />
         </div>
         <div class="element">
             <div>請輸入驗證碼：</div>
-            <input v-model="verificationCode" placeholder="請輸入驗證碼" />
+            <input
+                v-model="verificationCode"
+                placeholder="請輸入驗證碼"
+                :disabled="!props.accountCanSendGift"
+            />
         </div>
         <div class="flex px-2 justify-end">
             <GenericBtn
@@ -39,6 +67,7 @@ const confirm = () => {
                 size="mini"
                 text="發送驗證碼"
                 :btn-fn="sendVerificationCode"
+                :disabled="!props.accountCanSendGift"
             />
         </div>
         <ul class="flex flex-col mt-2 text-left list-decimal px-10">
@@ -53,6 +82,7 @@ const confirm = () => {
             size="mini"
             text="確定"
             :btn-fn="confirm"
+            :disabled="!props.accountCanSendGift"
         />
     </div>
 </template>
