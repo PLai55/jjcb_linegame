@@ -19,9 +19,11 @@ const account = defineModel('account');
 const password = defineModel('password');
 
 const loginFetch = async () => {
+    console.log('account:', account.value);
+    console.log('password:', password.value);
     try {
         const response = await login(account.value, password.value);
-        // console.log('login API Response: ', response);
+        console.log('login API Response: ', response);
 
         if (response.status === 'ok') {
             // 在按鈕點擊事件中播放背景音樂
@@ -89,7 +91,11 @@ const gotoDeleteAccount = () => {
                 v-model="account"
                 class="mb-[24px]"
             />
-            <input type="text" placeholder="請輸入密碼" v-model="password" />
+            <input
+                type="password"
+                placeholder="請輸入密碼"
+                v-model="password"
+            />
         </div>
         <GenericBtn
             :size="`small`"
@@ -97,7 +103,7 @@ const gotoDeleteAccount = () => {
             :color="`green`"
             :btnFn="
                 () => {
-                    directLogin(1);
+                    loginFetch();
                 }
             "
             class="mt-[24px] mb-[28px]"

@@ -88,9 +88,9 @@ const verifyPhoneHandler = async () => {
         // console.log('verifyPhone API response:', response);
 
         if (response.status === 'ok') {
-            alert('綁定成功');
+            alert('綁定手機: ', newPhone.value);
         }
-
+        ㄋ;
         // 錯誤訊息
         if (response.statusCode === -1) {
             alert(response.msg);

@@ -13,10 +13,10 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 
 const emit = defineEmits(['openPopupMidair']);
 
-const { init, add, get, getAll, remove, clear, storageInfo } = useIndexedDB(
-    'myChatDB',
-    1
-);
+// const { init, add, get, getAll, remove, clear, storageInfo } = useIndexedDB(
+//     'myChatDB',
+//     1
+// );
 
 // 預設分頁為公頻
 const activeTab = ref(0);
@@ -44,6 +44,9 @@ const showConnectionStatus = ref(true);
 // 聊天訊息自動滾至最新(底部)
 const messagesContainerRef = ref(null);
 
+// 公頻相關
+const activeMessageId = ref(null); // 追踪當前被點擊的訊息頭像 ID
+
 // 好友相關
 const friendsListRef = ref([]); // 好友列表
 const showFriendPopup = ref(false); // 控制好友選項彈窗的顯示
@@ -67,9 +70,15 @@ const getWhoAmI = async (token) => {
             userId.value = response.data.id.toString();
             nickname.value = response.data.name;
 
+            console.log('API 返回的好友列表:', response.data.friends);
+
             // 獲取好友清單
-            friendsListRef.value = response.data.friends;
-            // console.log('好友清單', friendsListRef.value);
+            friendsListRef.value = response.data.friends.map((friend) => ({
+                userId: String(friend.friend_id),
+                name: friend.name,
+                avatar: friend.avatar
+            }));
+            console.log('處理後的好友列表:', friendsListRef.value);
             return 'ok';
         }
     } catch (error) {
@@ -300,33 +309,56 @@ const handleUserChannelMessage = async (event) => {
 const showUserOptions = (message) => {
     // 檢查是否已經是好友
     console.log('顯示私訊/加好友選項: message = ', message);
-    const storeFriendsList = JSON.parse(localStorage.getItem('friends_list'));
+    console.log('當前用戶 ID:', userId.value);
+    console.log('目前的好友列表 friendsListRef:', friendsListRef.value);
+
     console.log(
-        '確認是否已經加好友，顯示不同 UI, current storeFriendsList:',
-        storeFriendsList
+        '確認是否已經加好友，顯示不同 UI, current friendsListRef:',
+        friendsListRef.value
     );
 
-    if (storeFriendsList) {
-        const isFriend = storeFriendsList.some(
+    if (friendsListRef.value) {
+        const isFriend = friendsListRef.value.some(
             (friend) => friend.userId === message.senderId
         );
 
-        console.log('isFriend:', isFriend);
+        console.log('是否已經是好友:', isFriend);
+        console.log('目前的好友列表:', friendsListRef.value);
+        console.log('檢查 ID 類型:', {
+            friendIds: friendsListRef.value?.map((f) => typeof f.userId),
+            messageSenderId: typeof message.senderId
+        });
+
         if (isFriend) {
             // 如果已經是好友，直接跳轉到私聊
-            startPrivateChat({
-                userId: message.senderId,
-                nickname: message.senderNickname,
-                avatar: message.senderAvatar
-            });
-            return;
+            // startPrivateChat({
+            //     userId: message.senderId,
+            //     nickname: message.senderNickname,
+            //     avatar: message.senderAvatar
+            // });
+            // return;
         }
     }
 
+    activeMessageId.value = message.id;
     selectedUser.value = message;
     showFriendPopup.value = true;
 
     console.log('selectedUser:', selectedUser.value);
+
+    console.log('下拉選單條件檢查：', {
+        showFriendPopup: showFriendPopup.value,
+        selectedUserSenderId: selectedUser.value?.senderId,
+        messageSenderId: message.senderId,
+        activeMessageId: activeMessageId.value,
+        messageId: message.id
+    });
+};
+
+const closeUserOptions = () => {
+    showFriendPopup.value = false;
+    activeMessageId.value = null;
+    selectedUser.value = null;
 };
 
 // 發送好友邀請
@@ -346,10 +378,19 @@ const handleFriendRequest = async (target) => {
         // 發送好友邀請至後端 API
         const authStore = useAuthStore();
         const token = authStore.token;
+        console.log('發送加好友邀請, token:', token);
+        console.log(
+            '發送加好友邀請，被加的人:',
+            avatar.value,
+            newFriend.userId,
+            newFriend.nickname,
+            token
+        );
+
         const addFriendResponse = await addFriend(
-            avatar,
-            target.senderId,
-            target.senderNickname,
+            avatar.value,
+            newFriend.userId,
+            newFriend.nickname,
             token
         );
 
@@ -514,44 +555,44 @@ const openAddFriend = () => {
 };
 
 // 使用 IndexedDB 紀錄歷史訊息
-const initIndexedDB = async () => {
-    try {
-        await init([{ name: `publicChats`, keyPath: 'id' }]);
-        console.log('初始化完成');
+// const initIndexedDB = async () => {
+//     try {
+//         await init([{ name: `publicChats`, keyPath: 'id' }]);
+//         console.log('初始化完成');
 
-        // 測試數據
-        const chatData = {
-            id: 0,
-            allMessages: [
-                {
-                    senderId: '12345',
-                    content: '今天又熬夜了，糟糕！',
-                    timestamp: Date.now()
-                },
-                {
-                    senderId: '99999',
-                    content: '該睡覺了，不要這麼愛寫程式',
-                    timestamp: Date.now()
-                }
-            ],
-            participants: {
-                user1: { userId: '12345', name: 'Sybil' },
-                user2: { userId: '99999', name: 'Lilac' }
-            }
-        };
+//         // 測試數據
+//         const chatData = {
+//             id: 0,
+//             allMessages: [
+//                 {
+//                     senderId: '12345',
+//                     content: '今天又熬夜了，糟糕！',
+//                     timestamp: Date.now()
+//                 },
+//                 {
+//                     senderId: '99999',
+//                     content: '該睡覺了，不要這麼愛寫程式',
+//                     timestamp: Date.now()
+//                 }
+//             ],
+//             participants: {
+//                 user1: { userId: '12345', name: 'Sybil' },
+//                 user2: { userId: '99999', name: 'Lilac' }
+//             }
+//         };
 
-        await add('publicChats', chatData);
+//         await add('publicChats', chatData);
 
-        // 驗證
-        const allChats = await getAll('publicChats');
-        console.log('所有聊天紀錄:', allChats);
+//         // 驗證
+//         const allChats = await getAll('publicChats');
+//         console.log('所有聊天紀錄:', allChats);
 
-        console.log(`已用: ${storageInfo.value.usage} bytes`);
-        console.log(`總額: ${storageInfo.value.quota} bytes`);
-    } catch (error) {
-        console.error('IndexedDB 錯誤:', error);
-    }
-};
+//         console.log(`已用: ${storageInfo.value.usage} bytes`);
+//         console.log(`總額: ${storageInfo.value.quota} bytes`);
+//     } catch (error) {
+//         console.error('IndexedDB 錯誤:', error);
+//     }
+// };
 
 onMounted(async () => {
     console.log('聊天 onMounted');
@@ -569,8 +610,8 @@ onMounted(async () => {
             // 只有在成功獲取到 userId 後，才請求 Agora RTM Token
             await getAgoraToken(token);
 
-            // 初始化 IndexedDB 預備儲存聊天記錄使用
-            await initIndexedDB();
+            // // 初始化 IndexedDB 預備儲存聊天記錄使用
+            // await initIndexedDB();
         }
     } catch (error) {
         // 處理未成功獲取 userId 的情況
@@ -622,7 +663,11 @@ onMounted(async () => {
                 </div>
 
                 <!-- 消息列表 -->
-                <div ref="messagesContainerRef" class="messages-container">
+                <div
+                    ref="messagesContainerRef"
+                    class="messages-container"
+                    @click="closeUserOptions"
+                >
                     <div
                         v-for="message in messages"
                         :key="message.id"
@@ -661,29 +706,40 @@ onMounted(async () => {
                             <div class="flex flex-row">
                                 <div class="relative">
                                     <img
-                                        :src="otherAvatar"
+                                        :src="
+                                            message.senderAvatar ||
+                                            defaultAvatar
+                                        "
                                         alt=""
                                         class="avatar-other w-12 h-12 rounded-full cursor-pointer"
-                                        @click="showUserOptions(message)"
+                                        @click.stop="showUserOptions(message)"
                                     />
                                     <!-- 加好友下拉按鈕 -->
                                     <div
                                         v-if="
                                             showFriendPopup &&
                                             selectedUser?.senderId ===
-                                                message.senderId
+                                                message.senderId &&
+                                            activeMessageId === message.id
                                         "
                                         class="friend-popup absolute left-0 top-14 bg-white p-2 rounded shadow-lg z-50"
                                     >
                                         <button
                                             class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
-                                            @click="
-                                                handleFriendRequest(message)
-                                            "
+                                            @click="startPrivateChat(message)"
                                         >
                                             私訊
                                         </button>
                                         <button
+                                            v-if="
+                                                !friendsListRef.some(
+                                                    (friend) =>
+                                                        String(
+                                                            friend.userId
+                                                        ) ===
+                                                        String(message.senderId)
+                                                )
+                                            "
                                             class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
                                             @click="
                                                 handleFriendRequest(message)
