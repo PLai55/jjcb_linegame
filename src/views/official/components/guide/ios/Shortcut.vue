@@ -1,20 +1,20 @@
 <script setup></script>
 <template>
-    <div class="my-10">
+    <div class="my-10 px-4">
         為了確保您擁有更流暢的使用體驗，建議將您的iOS系統升級至 17.0.1
         或以上版本。
     </div>
-    <ol class="w-1/2 flex flex-col items-center mx-auto space-y-8">
+    <ol class="flex flex-col items-center mx-auto space-y-8">
         <li
-            class="w-full flex justify-center relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
+            class="w-full flex relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     1
                 </span>
-                <div class="flex flex-col items-start gap-y-4">
+                <div class="flex flex-col items-start sm:gap-y-4">
                     <span class="text-xl text-blue-800 font-bold">
                         設定瀏覽器
                     </span>
@@ -23,7 +23,7 @@
                         Code，前往安裝頁面。
                     </p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/qr-pwa-login.png"
                         alt=""
                     />
@@ -31,11 +31,11 @@
             </div>
         </li>
         <li
-            class="w-full flex justify-center relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
+            class="w-full flex relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     2
                 </span>
@@ -48,7 +48,7 @@
                         下方工具列的「分享」按鈕，展開選項列表。
                     </p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/ios-step1.jpg"
                         alt=""
                     />
@@ -56,9 +56,9 @@
             </div>
         </li>
         <li class="w-full flex justify-center relative">
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     3
                 </span>
@@ -68,7 +68,7 @@
                     </span>
                     <p>在選項列表中點擊「加入主畫面」，即完成安裝。</p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/ios-step2.jpg"
                         alt=""
                     />
@@ -76,8 +76,8 @@
             </div>
         </li>
     </ol>
-    <div class="flex flex-col items-center gap-y-4 mt-20">
-        <p class="text-coffee text-2xl font-bold">
+    <div class="flex flex-col items-center gap-y-4 mt-20 px-4 lg:px-0">
+        <p class="text-coffee text-lg lg:text-2xl font-bold">
             安裝並登入後，記得啟用推播通知，隨時掌握專屬紅包與優惠資訊，不錯過任何精彩活動！
         </p>
         <button

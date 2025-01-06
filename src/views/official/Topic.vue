@@ -36,17 +36,19 @@ const sortTopicSummaries = topicSummaries.sort((a, b) => b.id - a.id);
         <section class="w-2/3 mx-auto">
             <h1 class="title">主題介紹</h1>
             <DividerMini />
-            <div class="w-2/5 flex justify-around mx-auto">
+            <div class="lg:w-3/5 flex justify-around mx-auto">
                 <Tabs :tab-list="topicList" v-model="activeTab" />
             </div>
             <hr class="border-softGreen" />
         </section>
         <section class="w-4/5 py-10 mx-auto">
-            <ul class="flex gap-y-16 flex-wrap">
+            <ul
+                class="flex flex-col items-center lg:flex-row flex-nowrap lg:flex-wrap gap-y-16"
+            >
                 <li
                     v-for="topic in sortTopicSummaries"
                     :key="`topicIndex__${topic.id}`"
-                    class="w-1/3 px-8"
+                    class="w-2/3 lg:w-1/3 px-8"
                 >
                     <RouterLink :to="`/topic/${topic.id}`">
                         <TopicCard :topic-data="topic" />

@@ -12,7 +12,7 @@ import { ChevronUp } from 'lucide-vue-next';
         </div>
         <button
             tyhe="button"
-            class="z-10 fixed bottom-12 right-24 text-shadow-subtle bg-green-gradient shadow-2xl rounded-full p-3"
+            class="z-10 fixed bottom-12 right-10 lg:right-24 text-shadow-subtle bg-green-gradient shadow-2xl rounded-full p-3"
         >
             <ChevronUp size="32" class="text-white text-2" />
         </button>

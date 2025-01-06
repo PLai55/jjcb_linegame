@@ -65,9 +65,9 @@ onMounted(() => {
 
 <template>
     <section class="w-full pt-[200px]">
-        <section class="w-2/3 mx-auto">
+        <section>
             <ul
-                class="w-1/4 fixed z-10 translate-x-[85%] -translate-y-full flex justify-around mx-auto bg-deepPurple py-2 rounded-full backdrop-blur-3xl"
+                class="min-w-[350px] fixed z-20 left-1/2 -translate-x-1/2 top-32 flex justify-around mx-auto bg-deepPurple p-2 rounded-full backdrop-blur-3xl"
             >
                 <li
                     v-for="(guide, index) in guideList"
@@ -75,7 +75,7 @@ onMounted(() => {
                     class="flex items-center"
                 >
                     <button
-                        class="text-white text-sm font-extrabold font-stretch-90 px-6 py-3 rounded-full"
+                        class="text-white text-sm font-extrabold font-stretch-90 px-4 py-3 rounded-full"
                         @click="activeGuideTab = guide"
                         :class="{
                             'text-cream text-base bg-neonGlow shadow-neonGlow text-shadow-subtle font-bold':
@@ -94,12 +94,12 @@ onMounted(() => {
                 <div>
                     <h1 class="title">{{ activeGuideTab.label }}</h1>
                     <DividerMini />
-                    <div class="w-1/3 flex justify-center mx-auto">
+                    <div class="lg:w-1/3 flex justify-center mx-auto">
                         <Tabs :tab-list="systemList" v-model="activeTab" />
                     </div>
                     <hr class="border-softGreen" />
                 </div>
-                <section>
+                <section class="w-4/5 lg:w-2/3 mx-auto">
                     <component :is="currentComponent" />
                 </section>
             </section>

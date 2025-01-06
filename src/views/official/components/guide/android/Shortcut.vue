@@ -1,12 +1,12 @@
 <script setup></script>
 <template>
-    <ol class="w-1/2 flex flex-col items-center mx-auto space-y-8 my-10">
+    <ol class="flex flex-col items-center mx-auto space-y-8 my-10">
         <li
-            class="w-full flex justify-center relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
+            class="w-full flex relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     1
                 </span>
@@ -19,7 +19,7 @@
                         瀏覽器，以確保安裝過程順暢。
                     </p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/qr-pwa-login.png"
                         alt=""
                     />
@@ -29,9 +29,9 @@
         <li
             class="w-full flex justify-center relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     2
                 </span>
@@ -41,7 +41,7 @@
                     </span>
                     <p>在瀏覽器右上角，點擊「更多」按鈕，展開操作選單。</p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/android-step1.jpg"
                         alt=""
                     />
@@ -49,9 +49,9 @@
             </div>
         </li>
         <li class="w-full flex justify-center relative">
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     3
                 </span>
@@ -61,7 +61,7 @@
                     </span>
                     <p>在操作選單中點擊「安裝應用程式」，即可快速完成安裝。</p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/android-step2.jpg"
                         alt=""
                     />

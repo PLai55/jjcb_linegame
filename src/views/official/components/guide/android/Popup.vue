@@ -1,12 +1,12 @@
 <script setup></script>
 <template>
-    <ol class="w-1/2 flex flex-col items-center mx-auto space-y-8 my-10">
+    <ol class="flex flex-col items-center mx-auto space-y-8 my-10">
         <li
-            class="w-full flex justify-center relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
+            class="w-full flex relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     1
                 </span>
@@ -18,7 +18,7 @@
                         點擊 Chrome 瀏覽器右上角的「更多」圖示（三個垂直點）。
                     </p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/android-blocking01.jpg"
                         alt="點擊 Chrome 瀏覽器右上角的「更多」圖示（三個垂直點）。"
                     />
@@ -28,9 +28,9 @@
         <li
             class="w-full flex justify-center relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     2
                 </span>
@@ -40,7 +40,7 @@
                     </span>
                     <p>在下拉選單中，找到並點選「網站設定」。</p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/android-blocking02.jpg"
                         alt=""
                     />
@@ -48,9 +48,9 @@
             </div>
         </li>
         <li class="w-full flex justify-center relative">
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     3
                 </span>
@@ -62,7 +62,7 @@
                         在網站設定頁面，找到「彈出式視窗與重新導向」選項，點擊後將其設為「允許」。
                     </p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/android-step2.jpg"
                         alt="在網站設定頁面，找到「彈出式視窗與重新導向」選項，點擊後將其設為「允許」。"
                     />

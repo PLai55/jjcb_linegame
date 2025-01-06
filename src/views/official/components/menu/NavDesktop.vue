@@ -5,8 +5,6 @@ import {
     officialLoginItem,
     playNowItem
 } from '@/router/index.js';
-import RegisterDialog from '@/components/visuals/Dialog/RegisterDialog.vue';
-import { ref } from 'vue';
 
 const openPlayNow = () => {
     const url = '/play-now/login';
@@ -16,8 +14,6 @@ const openPlayNow = () => {
     const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=0,left=${left}`;
     window.open(url, '_blank', options);
 };
-
-const isRegisterDialogOpen = ref(false);
 </script>
 
 <template>
@@ -42,7 +38,7 @@ const isRegisterDialogOpen = ref(false);
             </RouterLink>
         </ul>
 
-        <ul class="flex justify-end flex-shrink-0 mt-[-15px]">
+        <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
             <li class="btn-login px-[26px] mt-[12px] font-stretch-90">
                 <a @click="isRegisterDialogOpen = true" class="cursor-pointer">
                     {{ officialLoginItem.label }}
@@ -62,7 +58,6 @@ const isRegisterDialogOpen = ref(false);
             </li>
         </ul>
     </div>
-    <RegisterDialog v-model="isRegisterDialogOpen" />
 </template>
 
 <style scoped>

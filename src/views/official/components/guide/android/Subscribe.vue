@@ -1,16 +1,16 @@
 <script setup></script>
 <template>
-    <div class="text-red-500 font-bold mt-10">
+    <div class="text-red-500 font-bold my-10">
         注意：由於每個 Android
         裝置的設定方式可能略有不同，若仍無法成功開啟通知，請聯繫客服人員協助處理。
     </div>
-    <ol class="w-2/3 flex flex-col items-center mx-auto space-y-8 my-10">
+    <ol class="flex flex-col items-center mx-auto space-y-8">
         <li
             class="w-full flex relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     1
                 </span>
@@ -20,7 +20,7 @@
                     </span>
                     <p>進入您的 Android 裝置設定頁面，選擇「通知與狀態列」。</p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/android-subscribe01.jpg"
                         alt="進入您的 Android 裝置設定頁面，選擇「通知與狀態列」。"
                     />
@@ -28,11 +28,11 @@
             </div>
         </li>
         <li
-            class="w-full flex justify-center relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
+            class="w-full flex relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     2
                 </span>
@@ -42,7 +42,7 @@
                     </span>
                     <p>在通知與狀態列選項中，找到並點擊「通知管理」。</p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/android-subscribe02.jpg"
                         alt="在通知與狀態列選項中，找到並點擊「通知管理」。"
                     />
@@ -50,11 +50,11 @@
             </div>
         </li>
         <li
-            class="w-full flex justify-center relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
+            class="w-full flex relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     3
                 </span>
@@ -66,7 +66,7 @@
                         在通知管理列表中，搜尋或滑動找到「金金財寶」應用程式，然後點擊進入詳細設定。
                     </p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/android-subscribe03.jpg"
                         alt="在通知管理列表中，搜尋或滑動找到「金金財寶」應用程式，然後點擊進入詳細設定。"
                     />
@@ -74,11 +74,11 @@
             </div>
         </li>
         <li
-            class="w-full flex justify-center relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
+            class="w-full flex relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     4
                 </span>
@@ -90,7 +90,7 @@
                         將「允許通知」選項切換為開啟狀態，確保可以接收推播訊息。
                     </p>
                     <img
-                        class="w-1/2"
+                        class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/android-subscribe03.jpg"
                         alt="將「允許通知」選項切換為開啟狀態，確保可以接收推播訊息。"
                     />
@@ -100,9 +100,9 @@
         <li
             class="w-full flex relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     5
                 </span>
@@ -119,9 +119,9 @@
         <li
             class="w-full relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
         >
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     6
                 </span>
@@ -136,9 +136,9 @@
             </div>
         </li>
         <li class="w-full relative">
-            <div class="flex items-start gap-x-8">
+            <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
-                    class="w-24 h-24 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center mr-3 text-2xl text-gray-800 lg:w-10 lg:h-10"
+                    class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
                 >
                     7
                 </span>
