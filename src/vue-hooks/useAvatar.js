@@ -14,7 +14,7 @@ import avatar_img_10 from '@/assets/images/play-now/avatar_10.png';
 export function useAvatar() {
     const { data: avatarKey } = useLocalStorage('avatar', '');
     const avatarName = ref('');
-    const fakeNameArr = [
+    const avatarKeyList = [
         'avatar_01',
         'avatar_02',
         'avatar_03',
@@ -23,8 +23,7 @@ export function useAvatar() {
         'avatar_06',
         'avatar_07',
         'avatar_08',
-        'avatar_09',
-        'avatar_10'
+        'avatar_09'
     ];
 
     const avatarMap = {
@@ -36,12 +35,11 @@ export function useAvatar() {
         avatar_06: avatar_img_06,
         avatar_07: avatar_img_07,
         avatar_08: avatar_img_08,
-        avatar_09: avatar_img_09,
-        avatar_10: avatar_img_10 // default avatar
+        avatar_09: avatar_img_09
     };
 
     const randomName =
-        fakeNameArr[Math.floor(Math.random() * fakeNameArr.length)];
+        avatarKeyList[Math.floor(Math.random() * avatarKeyList.length)];
 
     if (avatarKey.value) {
         avatarName.value = avatarKey.value;
@@ -54,9 +52,8 @@ export function useAvatar() {
         return avatarMap[avatarKey.value || avatarName.value];
     });
 
-    const defaultAvatar = ref(avatarMap['avatar_10']);
+    const defaultAvatar = ref(avatar_img_10);
 
-    // 提供一個更新方法
     const updateAvatar = (newAvatarName) => {
         if (avatarMap[newAvatarName]) {
             avatarKey.value = newAvatarName;
@@ -68,6 +65,8 @@ export function useAvatar() {
         avatar,
         defaultAvatar,
         avatarKey,
+        avatarKeyList,
+        avatarMap,
         updateAvatar
     };
 }

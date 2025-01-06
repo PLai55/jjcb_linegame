@@ -12,31 +12,33 @@ import avatar_img_08 from '@/assets/images/play-now/avatar_08.png';
 import avatar_img_09 from '@/assets/images/play-now/avatar_09.png';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 
-const { data: avatarKey } = useLocalStorage('avatar', '');
-const { avatar, updateAvatar } = useAvatar();
-const avatarMap = {
-    avatar_01: avatar_img_01,
-    avatar_02: avatar_img_02,
-    avatar_03: avatar_img_03,
-    avatar_04: avatar_img_04,
-    avatar_05: avatar_img_05,
-    avatar_06: avatar_img_06,
-    avatar_07: avatar_img_07,
-    avatar_08: avatar_img_08,
-    avatar_09: avatar_img_09
-};
+// const { data: avatarKey } = useLocalStorage('avatar', '');
+const { avatar, avatarKey, avatarKeyList, avatarMap, updateAvatar } =
+    useAvatar();
 
-const avatars = [
-    'avatar_01',
-    'avatar_02',
-    'avatar_03',
-    'avatar_04',
-    'avatar_05',
-    'avatar_06',
-    'avatar_07',
-    'avatar_08',
-    'avatar_09'
-];
+// const avatarMap = {
+//     avatar_01: avatar_img_01,
+//     avatar_02: avatar_img_02,
+//     avatar_03: avatar_img_03,
+//     avatar_04: avatar_img_04,
+//     avatar_05: avatar_img_05,
+//     avatar_06: avatar_img_06,
+//     avatar_07: avatar_img_07,
+//     avatar_08: avatar_img_08,
+//     avatar_09: avatar_img_09
+// };
+
+// const avatars = [
+//     'avatar_01',
+//     'avatar_02',
+//     'avatar_03',
+//     'avatar_04',
+//     'avatar_05',
+//     'avatar_06',
+//     'avatar_07',
+//     'avatar_08',
+//     'avatar_09'
+// ];
 
 const getCurrentAvatarName = () => {
     return avatarKey.value || '';
@@ -47,16 +49,16 @@ const handleAvatarClick = (avatarName) => {
     avatar.value = avatarMap[avatarName];
 };
 
-const handlePopupClose = () => {
-    if (nickname.value !== initialNickname) {
-        window.location.reload();
-    }
-};
+// const handlePopupClose = () => {
+//     if (nickname.value !== initialNickname) {
+//         window.location.reload();
+//     }
+// };
 </script>
 <template>
     <div class="avatar-grid">
         <div
-            v-for="avatarName in avatars"
+            v-for="avatarName in avatarKeyList"
             :key="avatarName"
             class="avatar-item"
             :class="{ selected: getCurrentAvatarName() === avatarName }"

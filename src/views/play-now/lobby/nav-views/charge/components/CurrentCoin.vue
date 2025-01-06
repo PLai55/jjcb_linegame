@@ -50,7 +50,7 @@ onMounted(async () => {
                 <img :src="coinIcon" class="h-full w-full object-contain" />
             </div>
             <div class="flex flex-col place-items-start leading-4">
-                <div class="text-[#fff]">當前金幣</div>
+                <div class="text-[#fff]">當前寶幣</div>
                 <div class="coin-text">{{ money }} 點</div>
             </div>
         </div>

@@ -45,7 +45,7 @@ const { avatar } = useAvatar();
 const coinUpdateReminder = ref(null);
 
 // ====================
-// 顯示用戶資訊：金幣 & VIP等級 & 暱稱
+// 顯示用戶資訊：寶幣 & VIP等級 & 暱稱
 // ====================
 const getMoneyValue = async () => {
     try {
@@ -251,7 +251,7 @@ onMounted(() => {
         showRefreshToast();
     }, 1000);
 
-    // 設定定時提醒更新金幣
+    // 設定定時提醒更新寶幣
     coinUpdateReminder.value = setInterval(
         () => {
             showRefreshToast();
@@ -300,7 +300,7 @@ onActivated(() => {
             </div>
         </div>
 
-        <!-- RIGHT AREA: 用戶金幣 & 設定 -->
+        <!-- RIGHT AREA: 用戶寶幣 & 設定 -->
         <div class="flex justify-end items-center flex-row text-[#fff8e4]">
             <div class="flex flex-col w-fit">
                 <!-- 添加 w-fit -->
@@ -379,7 +379,7 @@ onActivated(() => {
                             clip-rule="evenodd"
                         />
                     </svg>
-                    <span>點擊刷新金幣</span>
+                    <span>點擊刷新寶幣</span>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         class="h-4 w-4 text-yellow-500 animate-bounce"
