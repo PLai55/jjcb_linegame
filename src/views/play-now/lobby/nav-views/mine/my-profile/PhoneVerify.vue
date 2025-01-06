@@ -132,9 +132,6 @@ onMounted(async () => {
 <template>
     <div class="account-info-box">
         <div class="flex flex-col gap-2">
-            <!-- <div class="text-[#fcf202] text-left text-[12px]">
-                綁定手機，贈送3000實幣
-            </div> -->
             <div class="w-[100%] h-[39px] relative flex flex-row gap-2">
                 <InputSideLabel
                     :placeholder="`台灣(+886)`"

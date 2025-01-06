@@ -14,7 +14,7 @@ const props = defineProps({
             "
         >
             <div class="title p-[1px] px-[20px]">金額</div>
-            <div class="title ml-20 px-[30px]">實幣數量</div>
+            <div class="title ml-20 px-[30px]">寶幣數量</div>
             <div v-if="!hideBuyBtn" class="title px-[15px]">操作</div>
         </div>
         <div class="mt-2">

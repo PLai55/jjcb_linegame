@@ -5,9 +5,9 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import LoginBtn from '@/components/data-entry/buttons/LoginBtn';
 import {
     MessageCircle,
-    Facebook,
     CircleUserRound,
-    MessageCircleMore
+    MessageCircleMore,
+    Headset
 } from 'lucide-vue-next';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { useRouter } from 'vue-router';
@@ -205,6 +205,33 @@ const getLineToken = async (lineCode) => {
     }
 };
 
+// Demo 用的，直接登入，正式版本要關閉
+let clickCount = 0;
+const handleDirectLogin = (test) => {
+    clickCount++;
+    if (clickCount === 9) {
+        directLogin(test);
+        clickCount = 0;
+    }
+};
+const directLogin = async (test) => {
+    try {
+        // 直接寫死，使用 Nash 的測試用帳密
+        let account = test === 1 ? 'nashtest0000001' : 'sybil123';
+        const response = await login(account, '1234qweR');
+        if (response.status === 'ok') {
+            // 設置 token & userInfo
+            authStore.setToken(response.data.token);
+            userInfoStore.setUserId(response.data.memberID);
+
+            // 導航到大廳
+            router.push('/play-now/lobby');
+        }
+    } catch (error) {
+        console.error('Login failed:', error);
+    }
+};
+
 onMounted(async () => {
     const urlParams = new URLSearchParams(window.location.search);
     lineCode.value = urlParams.get('code');
@@ -216,17 +243,39 @@ onMounted(async () => {
     }
 });
 
-const accountLogin = () => {
-    showAccountLogin.value = true;
-    currentTitle.value = '帳號登入';
-    currentContent.value = defineAsyncComponent(
-        () => import('./login/AccountLoginForm.vue')
-    );
-};
+// const accountLogin = () => {
+//     showAccountLogin.value = true;
+//     currentTitle.value = '帳號登入';
+//     currentContent.value = defineAsyncComponent(
+//         () => import('./login/AccountLoginForm.vue')
+//     );
+// };
 
 const openPopupBox = (content) => {
     showAccountLogin.value = true;
     currentContent.value = content;
+};
+
+// Line 客服
+const openCustomerService = () => {
+    // LINE URL
+    const lineUrl = 'line://ti/p/@9453vip'; // 手機 LINE APP
+    const webUrl = 'https://line.me/R/ti/p/@9453vip'; // 網頁版
+
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (isMobile) {
+        // 先嘗試開啟 LINE APP
+        window.location.href = lineUrl;
+
+        // 設定一個延遲，如果無法開啟 APP 則導向網頁版
+        setTimeout(() => {
+            window.location.href = webUrl;
+        }, 700);
+    } else {
+        // 桌面版直接開啟網頁版
+        window.open(webUrl);
+    }
 };
 
 onMounted(() => {
@@ -263,7 +312,7 @@ onMounted(() => {
                         :icon="LineIcon"
                     />
                 </Transition>
-                <Transition
+                <!-- <Transition
                     enter-active-class="animate__animated animate__bounceIn"
                 >
                     <LoginBtn
@@ -273,7 +322,7 @@ onMounted(() => {
                         :color="`purple`"
                         :btnFn="accountLogin"
                     />
-                </Transition>
+                </Transition> -->
 
                 <!-- 不同測試帳號用的，上版時請勿開啟 -->
                 <!-- <Transition
@@ -289,6 +338,17 @@ onMounted(() => {
                 </Transition> -->
             </div>
         </div>
+
+        <Headset
+            class="bottom-6 right-6 absolute text-white cursor-pointer"
+            @click="openCustomerService"
+        />
+
+        <!-- 測試用的，TODO: 正式上線要刪除 -->
+        <div
+            class="w-12 h-12 absolute top-0 left-0 z-50"
+            @click="handleDirectLogin(1)"
+        ></div>
 
         <!-- Popup: Adult Alert  -->
         <PopupBoxMidair

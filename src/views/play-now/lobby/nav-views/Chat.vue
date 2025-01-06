@@ -8,15 +8,10 @@ import { RotateCcw } from 'lucide-vue-next';
 import { memberMe } from '@/api/member/memberMe';
 import { CircleChevronLeft } from 'lucide-vue-next';
 import { addFriend } from '@/api/member/chat/addFriend';
-// import { useIndexedDB } from '@/vue-hooks/useIndexedDB';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import Divider from './chat/Divider.vue';
 
 const emit = defineEmits(['openPopupMidair']);
-
-// const { init, add, get, getAll, remove, clear, storageInfo } = useIndexedDB(
-//     'myChatDB',
-//     1
-// );
 
 // 預設分頁為公頻
 const activeTab = ref(0);
@@ -556,49 +551,34 @@ const openAddFriend = () => {
     emit(
         'openPopupMidair',
         '新增好友',
-        defineAsyncComponent(() => import('./chat/AddFriend.vue'))
+        defineAsyncComponent(() => import('./chat/AddFriend.vue')),
+        {
+            onFriendAdded: () => refreshFriendsList()
+        }
     );
 };
 
-// 使用 IndexedDB 紀錄歷史訊息
-// const initIndexedDB = async () => {
-//     try {
-//         await init([{ name: `publicChats`, keyPath: 'id' }]);
-//         console.log('初始化完成');
+const refreshFriendsList = async () => {
+    try {
+        const authStore = useAuthStore();
+        const token = authStore.token;
 
-//         // 測試數據
-//         const chatData = {
-//             id: 0,
-//             allMessages: [
-//                 {
-//                     senderId: '12345',
-//                     content: '今天又熬夜了，糟糕！',
-//                     timestamp: Date.now()
-//                 },
-//                 {
-//                     senderId: '99999',
-//                     content: '該睡覺了，不要這麼愛寫程式',
-//                     timestamp: Date.now()
-//                 }
-//             ],
-//             participants: {
-//                 user1: { userId: '12345', name: 'Sybil' },
-//                 user2: { userId: '99999', name: 'Lilac' }
-//             }
-//         };
-
-//         await add('publicChats', chatData);
-
-//         // 驗證
-//         const allChats = await getAll('publicChats');
-//         console.log('所有聊天紀錄:', allChats);
-
-//         console.log(`已用: ${storageInfo.value.usage} bytes`);
-//         console.log(`總額: ${storageInfo.value.quota} bytes`);
-//     } catch (error) {
-//         console.error('IndexedDB 錯誤:', error);
-//     }
-// };
+        const response = await memberMe(token);
+        if (response.status === 'ok') {
+            // 更新好友列表
+            friendsListRef.value = response.data.friends.map((friend) => ({
+                userId: String(friend.friend_id),
+                name: friend.name,
+                avatar: friend.avatar,
+                activityValue: friend.activityValue,
+                viplevel: friend.viplevel
+            }));
+            console.log('好友列表已更新:', friendsListRef.value);
+        }
+    } catch (error) {
+        console.error('刷新好友列表失敗:', error);
+    }
+};
 
 onMounted(async () => {
     console.log('聊天 onMounted');
@@ -921,7 +901,7 @@ onMounted(async () => {
         <!-- 好友列表 -->
         <div v-if="activeTab === 2" class="content mt-8">
             <div class="current-box">
-                <div class="flex justify-end mb-4 px-4">
+                <div class="flex justify-end mb-4 right-0">
                     <GenericBtn
                         size="small"
                         @click="openAddFriend"
@@ -936,51 +916,54 @@ onMounted(async () => {
                     <div
                         v-for="friend in friendsListRef"
                         :key="friend.userId"
-                        class="friend-item flex items-center p-4 cursor-pointer hover:bg-gray-100"
+                        class="friend-item flex flex-col items-center pt-2 cursor-pointer hover:bg-gray-10"
                         :data-userid="friend.userId"
                         @click="startPrivateChat(friend)"
                     >
-                        <img
-                            :src="getAvatarUrl(friend.avatar)"
-                            :alt="friend.avatar"
-                            class="w-12 h-12 rounded-full mr-4 object-cover"
-                            @error="handleImageError"
-                        />
-                        <div class="flex-1">
-                            <div class="flex flex-row items-start gap-2">
-                                <span
-                                    class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
+                        <div class="flex flex-row items-center gap-4">
+                            <img
+                                :src="getAvatarUrl(friend.avatar)"
+                                :alt="friend.avatar"
+                                class="w-16 h-16 rounded-full mr-2 object-cover border-[#d7a762] border-solid border-2"
+                                @error="handleImageError"
+                            />
+                            <div class="flex-1">
+                                <div class="flex flex-row items-start gap-2">
+                                    <span
+                                        class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
+                                    >
+                                        VIP {{ friend.viplevel || 0 }}
+                                    </span>
+                                    <span class="text-[12px] text-white">
+                                        貢獻度 {{ friend.activityValue || 0 }}
+                                    </span>
+                                </div>
+                                <p
+                                    class="flex flex-row item-start text-[18] text-white truncate mt-2"
                                 >
-                                    VIP {{ friend.viplevel || 0 }}
-                                </span>
-                                <span class="text-sm text-white">
-                                    貢獻度 {{ friend.activityValue || 0 }}
+                                    {{ friend.name || '暫無暱稱' }}
+                                </p>
+                                <span
+                                    v-if="friend.friend_id"
+                                    class="text-sm text-[#522b33]"
+                                >
+                                    {{ friend.friend_id }}
                                 </span>
                             </div>
-                            <p
-                                class="flex flex-row item-start text-sm text-white truncate mt-2"
-                            >
-                                {{ friend.name || '暫無暱稱' }}
-                            </p>
                             <span
-                                v-if="friend.friend_id"
-                                class="text-sm text-[#522b33]"
+                                class="text-sm text-[#a3a3a3]"
+                                :class="
+                                    'text-[' +
+                                    (checkIsOnline(friend.userId)
+                                        ? '#28a745'
+                                        : '#dc3545') +
+                                    ']'
+                                "
                             >
-                                {{ friend.friend_id }}
+                                {{ checkIsOnline() ? '在線' : '離線' }}
                             </span>
                         </div>
-                        <span
-                            class="text-sm text-[#a3a3a3]"
-                            :class="
-                                'text-[' +
-                                (checkIsOnline(friend.userId)
-                                    ? '#28a745'
-                                    : '#dc3545') +
-                                ']'
-                            "
-                        >
-                            {{ checkIsOnline() ? '在線' : '離線' }}
-                        </span>
+                        <Divider />
                     </div>
                 </div>
 
@@ -989,12 +972,7 @@ onMounted(async () => {
                     v-else
                     class="flex flex-col items-center justify-center h-64"
                 >
-                    <p class="text-gray-500">目前沒有好友</p>
-                    <button
-                        class="mt-4 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
-                    >
-                        新增好友
-                    </button>
+                    <p class="text-[#a97855]">目前沒有好友</p>
                 </div>
             </div>
         </div>

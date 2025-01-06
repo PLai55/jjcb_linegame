@@ -15,7 +15,7 @@ const { isLoaded } = useLoading('personInfo', emit);
 const authStore = useAuthStore();
 const token = authStore.token;
 
-// 用戶金幣
+// 用戶寶幣
 const money = ref('');
 
 // 用戶今日贏分
@@ -103,7 +103,7 @@ onMounted(async () => {
 <template>
     <div class="account-info-box">
         <div class="info-header">
-            <div>實幣</div>
+            <div>寶幣</div>
         </div>
         <div class="info-content">
             <div class="my-money font-stretch-90">

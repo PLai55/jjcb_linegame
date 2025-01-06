@@ -39,17 +39,20 @@ const toggleSoundSettings = () => {
 };
 
 const openTermsOfService = () => {
-    const url = '/terms-of-service';
+    // 服務條款
+    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
     window.open(url, '_blank');
 };
 
 const openPrivacyPolicy = () => {
-    const url = '/privacy-policy';
+    // 隱私條款
+    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
     window.open(url, '_blank');
 };
 
 const openGameRule = () => {
-    const url = '/game-rule';
+    // 遊戲規章
+    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
     window.open(url, '_blank');
 };
 

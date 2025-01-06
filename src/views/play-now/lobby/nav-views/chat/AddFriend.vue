@@ -10,7 +10,8 @@ const { avatar, defaultAvatar } = useAvatar();
 const authStore = useAuthStore();
 const token = authStore.token;
 
-const emit = defineEmits(['openPopupMidair']);
+const emit = defineEmits(['openPopupMidair', 'friendAdded']);
+
 const entryCode = defineModel('entryCode');
 const showAddFriendBtn = ref(false);
 
@@ -38,6 +39,13 @@ const submit = async () => {
         if (response.status === 'ok') {
             console.log('已加好友');
             isFriend.value = true;
+
+            emit('friendAdded', {
+                userId: someoneId.value,
+                name: someoneNickname.value,
+                viplevel: someoneViplevel.value,
+                activityValue: someoneActivityValue.value
+            });
         }
     } catch (error) {
         console.error('Fetching API error: ', error);

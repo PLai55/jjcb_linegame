@@ -1,16 +1,15 @@
 <script setup>
-import { defineAsyncComponent, onMounted, ref, computed } from 'vue';
+import { defineAsyncComponent, onMounted, ref } from 'vue';
 import { Share2, Files, Info } from 'lucide-vue-next';
 import { useNickname } from '@/vue-hooks/useNickname';
 import { useAvatar } from '@/vue-hooks/useAvatar';
-import { useLoading } from '@/vue-hooks/useLoading';
-import ContributionInfo from './ContributionInfo.vue';
+// import { useLoading } from '@/vue-hooks/useLoading';
 import { memberMe } from '@/api/member/memberMe';
 import { useAuthStore } from '@/stores/useAuthStore';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
-const { isLoaded } = useLoading('personInfo', emit);
+// const { isLoaded } = useLoading('personInfo', emit);
 
 const authStore = useAuthStore();
 const token = authStore.token;
@@ -138,7 +137,7 @@ const changeAvatar = () => {
     emit(
         'openPopupMidair',
         '選擇頭像',
-        defineAsyncComponent(() => import('./changeAvatar.vue'))
+        defineAsyncComponent(() => import('./ChangeAvatar.vue'))
     );
 };
 
