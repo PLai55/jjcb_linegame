@@ -60,16 +60,20 @@ const activeTabComponent = computed(() => components[activeTab.value.tab]);
 </script>
 
 <template>
-    <div class="w-2/3 mx-auto pt-[200px]">
-        <section class="">
+    <div class="w-full lg:w-2/3 mx-auto pt-[200px]">
+        <section class="w-full">
             <h1 class="title">服務支援中心</h1>
             <DividerMini />
-            <div class="w-4/5 flex justify-around mx-auto">
-                <Tabs :tab-list="serviceList" v-model="activeTab" />
+            <div class="flex mx-auto w-full overflow-x-auto">
+                <div
+                    class="flex whitespace-nowrap max-w-[600px] lg:max-w-full w-full"
+                >
+                    <Tabs :tab-list="serviceList" v-model="activeTab" />
+                </div>
             </div>
             <hr class="border-softGreen" />
         </section>
-        <section class="pt-10">
+        <section class="mx-auto pt-10">
             <h4 class="text-left">{{ activeTab.label }}</h4>
             <div>
                 <component :is="activeTabComponent" />
