@@ -362,7 +362,7 @@ onMounted(() => {
             </div>
         </section>
         <div
-            class="fixed z-20 bottom-36 will-change-transform w-full flex justify-between"
+            class="hidden lg:fixed z-20 bottom-36 will-change-transform w-full lg:flex justify-between"
         >
             <div>
                 <img
@@ -372,7 +372,7 @@ onMounted(() => {
                 />
             </div>
         </div>
-        <div class="fixed z-20 bottom-32 right-10">
+        <div class="hidden lg:fixed lg:block z-20 bottom-32 right-10">
             <div class="flex flex-col items-center">
                 <div
                     class="bg-jackpot01 bg-contain bg-bottom p-4 bg-no-repeat text-white flex justify-center items-center text-sm h-12"

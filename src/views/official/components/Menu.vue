@@ -2,7 +2,6 @@
 import { ref } from 'vue';
 import NavDesktop from './menu/NavDesktop';
 import NavMobile from './menu/NavMobile';
-
 const isMenuOpen = ref(false);
 const handleMenuOpen = (isOpen) => {
     console.log('handleMenuOpen', isOpen);
