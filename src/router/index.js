@@ -17,9 +17,7 @@ import Operate from '../views/official/Operate';
 import TopupPoints from '../views/official/TopupPoints';
 import HomescreenGuide from '../views/official/HomescreenGuide';
 import Login from '../views/official/Login';
-import TermsOfService from '../views/official/TermsOfService';
-import PrivacyPolicy from '../views/official/PrivacyPolicy';
-import GameRule from '../views/official/GameRule';
+import Service from '../views/official/Service';
 
 // Play Now: 遊戲頁面
 import PlayNowLogin from '../views/play-now/Login';
@@ -75,24 +73,32 @@ export const officialLoginItem = {
 // official 其他靜態資訊頁面
 export const officialOthers = [
     {
-        path: '/terms-of-service',
-        name: 'terms-of-service',
-        component: TermsOfService,
-        label: '服務條款'
-    },
-    {
-        path: '/privacy-policy',
-        name: 'privacy-policy',
-        component: PrivacyPolicy,
-        label: '隱私權政策'
-    },
-    {
-        path: '/game-rule',
-        name: 'game-rule',
-        component: GameRule,
-        label: '遊戲規章'
+        path: '/service',
+        name: 'service',
+        component: Service,
+        label: '服務支援中心'
     }
 ];
+// export const officialOthers = [
+//     {
+//         path: '/terms-of-service',
+//         name: 'terms-of-service',
+//         component: TermsOfService,
+//         label: '服務條款'
+//     },
+//     {
+//         path: '/privacy-policy',
+//         name: 'privacy-policy',
+//         component: PrivacyPolicy,
+//         label: '隱私權政策'
+//     },
+//     {
+//         path: '/game-rule',
+//         name: 'game-rule',
+//         component: GameRule,
+//         label: '遊戲規章'
+//     }
+// ];
 
 // 遊戲大廳的登入頁
 export const playNowItem = [

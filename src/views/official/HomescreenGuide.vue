@@ -1,7 +1,8 @@
 <script setup>
 import Tabs from '@/components/visuals/Tabs.vue';
 import DividerMini from '@/components/visuals/DividerMini';
-import { ref } from 'vue';
+import AOS from 'aos';
+import { onMounted, ref } from 'vue';
 
 const guideList = [
     {
@@ -28,8 +29,12 @@ const systemList = [
         label: 'Android'
     }
 ];
-const activeGuideTab = ref(0);
-const activeTab = ref(0);
+const activeGuideTab = ref(guideList[0]);
+const activeTab = ref(systemList[0]);
+
+onMounted(() => {
+    AOS.init();
+});
 </script>
 
 <template>
@@ -45,22 +50,24 @@ const activeTab = ref(0);
                 >
                     <button
                         class="text-gray-300 text-sm font-extrabold font-stretch-90 px-6 py-3 rounded-full"
-                        @click="activeGuideTab = guide.type"
+                        @click="activeGuideTab = guide"
                         :class="{
                             'text-cream text-base bg-neonGlow shadow-neonGlow text-shadow-subtle font-bold':
-                                activeGuideTab === guide.type
+                                activeGuideTab.type === guide.type
                         }"
                     >
                         {{ guide.label }}
                     </button>
                 </li>
             </ul>
-            <h1 class="title">建立捷徑教學</h1>
-            <DividerMini />
-            <div class="w-1/3 flex justify-center mx-auto">
-                <Tabs :tab-list="systemList" v-model="activeTab" />
+            <div data-aos="fade-up" data-aos-duration="1500">
+                <h1 class="title">建立捷徑教學</h1>
+                <DividerMini />
+                <div class="w-1/3 flex justify-center mx-auto">
+                    <Tabs :tab-list="systemList" v-model="activeTab" />
+                </div>
+                <hr class="border-softGreen" />
             </div>
-            <hr class="border-softGreen" />
         </section>
     </section>
 </template>

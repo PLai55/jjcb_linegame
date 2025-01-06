@@ -1,9 +1,8 @@
 <script setup>
 import Tabs from '@/components/visuals/Tabs.vue';
 import TopicCard from '@/components/topic/TopicCard.vue';
-
 import DividerMini from '@/components/visuals/DividerMini';
-import topicSummaries from '@/assets/json/topic-summaries.json';
+import topicSummaries from '@/assets/data/topic-summaries.json';
 import { ref } from 'vue';
 
 const topicList = [
@@ -28,7 +27,7 @@ const topicList = [
         label: '反詐騙專區'
     }
 ];
-const activeTab = ref(0);
+const activeTab = ref(topicList[0]);
 const sortTopicSummaries = topicSummaries.sort((a, b) => b.id - a.id);
 </script>
 
@@ -45,12 +44,12 @@ const sortTopicSummaries = topicSummaries.sort((a, b) => b.id - a.id);
         <section class="w-4/5 py-10 mx-auto">
             <ul class="flex gap-y-16 flex-wrap">
                 <li
-                    v-for="topic in list"
+                    v-for="topic in sortTopicSummaries"
                     :key="`topicIndex__${topic.id}`"
                     class="w-1/3 px-8"
                 >
                     <RouterLink :to="`/topic/${topic.id}`">
-                        <TopicCard :topic-data="topic.data" />
+                        <TopicCard :topic-data="topic" />
                     </RouterLink>
                 </li>
             </ul>

@@ -2,28 +2,32 @@
 const currentYear = new Date().getFullYear();
 const footerMneuItem = [
     {
-        label: '權益說明'
+        label: '服務條款',
+        tab: 'Terms'
     },
     {
-        label: '服務條款'
+        label: '隱私政策',
+        tab: 'Privacy'
     },
     {
-        label: '隱私政策'
+        label: '遊戲規章',
+        tab: 'Rules'
     },
     {
-        label: '遊戲規章'
+        label: '詐騙宣導',
+        tab: 'AntiFraud'
     },
     {
-        label: '詐騙宣導'
+        label: '停權列表',
+        tab: 'BanList'
     },
     {
-        label: '停權列表'
+        label: '下載專區',
+        tab: 'Downloads'
     },
     {
-        label: '下載專區'
-    },
-    {
-        label: '申請文件'
+        label: '申請文件',
+        tab: 'Documents'
     }
 ];
 </script>
@@ -40,7 +44,11 @@ const footerMneuItem = [
                 :key="`footer__${index}`"
                 class="text-cream text-sm px-8"
             >
-                {{ item.label }}
+                <RouterLink
+                    :to="{ path: '/service', query: { tab: item.tab } }"
+                >
+                    {{ item.label }}
+                </RouterLink>
             </li>
         </ul>
         <div class="hidden lg:flex justify-end items-center flex-col">

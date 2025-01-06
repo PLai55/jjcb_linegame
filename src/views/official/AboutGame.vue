@@ -1,6 +1,7 @@
 <script setup>
 import Tabs from '@/components/visuals/Tabs.vue';
-import { onMounted, ref } from 'vue';
+import allGames from '@/assets/data/allGames.json';
+import { computed, onMounted, ref } from 'vue';
 import AOS from 'aos';
 
 const gameTypeList = [
@@ -26,8 +27,15 @@ const gameTypeList = [
     }
 ];
 
-const activeTab = ref();
+const activeTab = ref(gameTypeList[0]);
 
+const gameList = computed(() => {
+    if (activeTab.value.type === 0) {
+        return allGames;
+    }
+
+    return allGames.filter((game) => game.type === activeTab.value.type);
+});
 onMounted(() => {
     AOS.init();
 });
@@ -141,8 +149,34 @@ onMounted(() => {
                 </p>
             </div>
         </div>
-        <Tabs :tab-list="gameTypeList" v-model="activeTab" />
-        <hr class="border-softGreen" />
+        <section
+            data-aos="fade-up"
+            data-aos-delay="50"
+            data-aos-duration="2000"
+        >
+            <Tabs :tab-list="gameTypeList" v-model="activeTab" />
+            <hr class="border-softGreen" />
+            <div class="flex justify-center w-full">
+                <ul class="flex flex-wrap gap-2 py-10">
+                    <li
+                        data-aos="fade-left"
+                        data-aos-delay="50"
+                        data-aos-duration="1000"
+                        v-for="game in gameList"
+                        :key="game.id"
+                        class=""
+                    >
+                        <img
+                            class="w-36 h-36 rounded-2xl cursor-pointer hover:drop-shadow-xl"
+                            type="image/webp"
+                            loading="lazy"
+                            :src="game.image"
+                            :alt="game.name"
+                        />
+                    </li>
+                </ul>
+            </div>
+        </section>
     </section>
 </template>
 
