@@ -137,7 +137,7 @@ const changeAvatar = () => {
     emit(
         'openPopupMidair',
         '選擇頭像',
-        defineAsyncComponent(() => import('./ChangeAvatar.vue'))
+        defineAsyncComponent(() => import('./ChangeUserAvatar.vue'))
     );
 };
 
