@@ -4,5 +4,5 @@ import { useRoute } from 'vue-router';
 const route = useRoute();
 </script>
 <template>
-    <div>{{ route.params.id }}</div>
+    <section class="w-2/3 pt-[200px]">{{ route.params.id }}</section>
 </template>

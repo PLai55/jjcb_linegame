@@ -167,7 +167,7 @@ onMounted(() => {
                         class=""
                     >
                         <img
-                            class="w-36 h-36 rounded-2xl cursor-pointer hover:drop-shadow-xl"
+                            class="w-36 h-36 rounded-2xl hover:drop-shadow-xl"
                             type="image/webp"
                             loading="lazy"
                             :src="game.image"

@@ -3,7 +3,7 @@ import Tabs from '@/components/visuals/Tabs.vue';
 import TopicCard from '@/components/topic/TopicCard.vue';
 import DividerMini from '@/components/visuals/DividerMini';
 import topicSummaries from '@/assets/data/topic-summaries.json';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 const topicList = [
     {
@@ -20,15 +20,20 @@ const topicList = [
     },
     {
         type: 3,
-        label: '競猜'
-    },
-    {
-        type: 4,
-        label: '反詐騙專區'
+        label: '休閒益智'
     }
 ];
 const activeTab = ref(topicList[0]);
 const sortTopicSummaries = topicSummaries.sort((a, b) => b.id - a.id);
+const filterTopicList = computed(() => {
+    if (activeTab.value.type === 0) {
+        return sortTopicSummaries;
+    }
+
+    return sortTopicSummaries.filter(
+        (topic) => topic.type === activeTab.value.type
+    );
+});
 </script>
 
 <template>
@@ -46,7 +51,7 @@ const sortTopicSummaries = topicSummaries.sort((a, b) => b.id - a.id);
                 class="flex flex-col items-center lg:flex-row flex-nowrap lg:flex-wrap gap-y-16"
             >
                 <li
-                    v-for="topic in sortTopicSummaries"
+                    v-for="topic in filterTopicList"
                     :key="`topicIndex__${topic.id}`"
                     class="w-2/3 lg:w-1/3 px-8"
                 >
