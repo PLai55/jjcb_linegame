@@ -8,7 +8,7 @@ import { RotateCcw } from 'lucide-vue-next';
 import { memberMe } from '@/api/member/memberMe';
 import { CircleChevronLeft } from 'lucide-vue-next';
 import { addFriend } from '@/api/member/chat/addFriend';
-import { useIndexedDB } from '@/vue-hooks/useIndexedDB';
+// import { useIndexedDB } from '@/vue-hooks/useIndexedDB';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 
 const emit = defineEmits(['openPopupMidair']);
@@ -61,6 +61,10 @@ const loadAgoraSDK = async () => {
     return AgoraRTM.default;
 };
 
+const checkIsOnline = (friendId) => {
+    return friendsListRef.value.some((friend) => friend.userId === friendId);
+};
+
 // 獲取使用者資訊
 const getWhoAmI = async (token) => {
     try {
@@ -76,7 +80,9 @@ const getWhoAmI = async (token) => {
             friendsListRef.value = response.data.friends.map((friend) => ({
                 userId: String(friend.friend_id),
                 name: friend.name,
-                avatar: friend.avatar
+                avatar: friend.avatar,
+                activityValue: friend.activityValue,
+                viplevel: friend.viplevel
             }));
             console.log('處理後的好友列表:', friendsListRef.value);
             return 'ok';
@@ -722,7 +728,7 @@ onMounted(async () => {
                                                 message.senderId &&
                                             activeMessageId === message.id
                                         "
-                                        class="friend-popup absolute left-0 top-14 bg-white p-2 rounded shadow-lg z-50"
+                                        class="friend-popup absolute left-0 top-14 bg-[#5c4264] p-2 rounded shadow-lg z-50"
                                     >
                                         <button
                                             class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
@@ -925,7 +931,7 @@ onMounted(async () => {
                 </div>
                 <div
                     v-if="friendsListRef && friendsListRef.length > 0"
-                    class="friends-list h-full overflow-y-auto"
+                    class="friends-list overflow-y-auto"
                 >
                     <div
                         v-for="friend in friendsListRef"
@@ -940,23 +946,41 @@ onMounted(async () => {
                             class="w-12 h-12 rounded-full mr-4 object-cover"
                             @error="handleImageError"
                         />
-                        <div class="flex flex-col">
-                            <span class="friend-name font-medium">
+                        <div class="flex-1">
+                            <div class="flex flex-row items-start gap-2">
+                                <span
+                                    class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
+                                >
+                                    VIP {{ friend.viplevel || 0 }}
+                                </span>
+                                <span class="text-sm text-white">
+                                    貢獻度 {{ friend.activityValue || 0 }}
+                                </span>
+                            </div>
+                            <p
+                                class="flex flex-row item-start text-sm text-white truncate mt-2"
+                            >
                                 {{ friend.name || '暫無暱稱' }}
-                            </span>
+                            </p>
                             <span
                                 v-if="friend.friend_id"
                                 class="text-sm text-[#522b33]"
                             >
                                 {{ friend.friend_id }}
                             </span>
-                            <!-- <span
-                                v-if="friend.status"
-                                class="text-sm text-gray-500"
-                            >
-                                {{ friend.status }}
-                            </span> -->
                         </div>
+                        <span
+                            class="text-sm text-[#a3a3a3]"
+                            :class="
+                                'text-[' +
+                                (checkIsOnline(friend.userId)
+                                    ? '#28a745'
+                                    : '#dc3545') +
+                                ']'
+                            "
+                        >
+                            {{ checkIsOnline() ? '在線' : '離線' }}
+                        </span>
                     </div>
                 </div>
 
@@ -1025,13 +1049,15 @@ onMounted(async () => {
     padding: 24px 0 32px 0;
 
     .tabs {
+        width: 100%;
         display: flex;
-        gap: 8px;
+        gap: 12px;
         margin-bottom: 16px;
         position: absolute;
         top: 0;
         left: 10%;
         width: 80%;
+        font-size: 14px;
     }
 
     .tabs button {
@@ -1039,14 +1065,24 @@ onMounted(async () => {
         padding: 8px;
         border: none;
         border-radius: 40px;
-        background: #ca6c90;
         color: white;
         cursor: pointer;
+
+        -webkit-backdrop-filter: blur(1px);
+        backdrop-filter: blur(1px);
+        box-shadow:
+            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.147),
+            inset -2px -2px 1px 0 #68343f;
+        background-color: #a55365;
     }
 
     .tabs button.active {
-        background: #522b33;
         color: white;
+
+        box-shadow:
+            inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
+            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
+        background-color: #4b2b31;
     }
 
     .content {
@@ -1279,15 +1315,23 @@ onMounted(async () => {
 }
 
 .friends-list {
+    height: calc(100% - 140px);
     padding: 16px;
     background-color: #522b33;
     border-radius: 10px;
     border: solid 1px #94639d;
     overflow-y: auto;
+
+    /* 隱藏滾動條 */
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
 }
 
 .friend-item {
-    background: rgba(255, 255, 255, 0.1);
+    background: #522b33;
     margin-bottom: 8px;
     border-radius: 8px;
     transition: all 0.3s;
@@ -1299,5 +1343,10 @@ onMounted(async () => {
 
 .friend-name {
     color: #fff;
+}
+
+.user-level {
+    background-image: linear-gradient(to bottom, #fbc323, #fde397);
+    text-shadow: 1px 1px 0 #fff8e4;
 }
 </style>

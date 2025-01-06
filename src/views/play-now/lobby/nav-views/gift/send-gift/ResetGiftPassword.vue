@@ -1,10 +1,7 @@
 <script setup>
-import InputSideLabel from '@/components/data-entry/InputSideLabel.vue';
-import { ref } from 'vue';
-import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import GiftPasswordChange from './GiftPasswordChange.vue';
-import GiftPasswordForgot from './GiftPasswordForgot.vue';
-import GiftPasswordClose from './GiftPasswordClose.vue';
+import GiftPasswordChange from './reset-gift-password/GiftPasswordChange.vue';
+import GiftPasswordForgot from './reset-gift-password/GiftPasswordForgot.vue';
+import GiftPasswordClose from './reset-gift-password/GiftPasswordClose.vue';
 
 const props = defineProps({
     activeTabProp: Number
@@ -12,6 +9,7 @@ const props = defineProps({
 </script>
 
 <template>
+    <!-- 重設贈禮密碼有三個功能: 變更密碼/忘記密碼/關閉密碼 -->
     <GiftPasswordChange v-if="activeTabProp === 0" />
     <GiftPasswordForgot v-else-if="activeTabProp === 1" />
     <GiftPasswordClose v-else-if="activeTabProp === 2" />

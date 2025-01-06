@@ -6,5 +6,5 @@ export const myWalletMoney = async (token) => {
         Authorization: `Bearer ${token}`
     };
 
-    return apiService.request('get', url, {}, headers);
+    return apiService.GET(url, {}, headers);
 };

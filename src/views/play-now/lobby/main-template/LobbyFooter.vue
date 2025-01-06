@@ -31,8 +31,7 @@ const menuItems = shallowRef([
         icon: 'gift',
         text: '贈禮',
         content: defineAsyncComponent(() => import('../nav-views/Gift.vue')),
-        title: ['贈禮', '贈禮中心', '收禮中心'],
-        titleText: '贈禮'
+        title: '贈禮'
     },
     {
         icon: 'shop',
@@ -42,7 +41,7 @@ const menuItems = shallowRef([
     },
     {
         icon: 'chat',
-        text: '聊天', // 此頁功能為聊天室，但客戶設計稿標題寫的是郵件
+        text: '聊天',
         content: defineAsyncComponent(() => import('../nav-views/Chat.vue')),
         title: '聊天'
     },

@@ -135,15 +135,20 @@ const onDatePickerChange = () => {
 };
 
 const searchGameLog = async () => {
+    console.log('gameGroup: ', gameGroup.value);
+    const gameList = gameGroup.value.join(',');
+    console.log('gameList', gameList);
+
     try {
         const token = authStore.token;
         const response = await myGameLogBetlistByGame(
+            gameList,
             startTime.value,
             endTime.value,
             token
         );
 
-        // console.log('myGameLogBetlistByGame API Response:', response);
+        console.log('myGameLogBetlistByGame API Response:', response);
 
         if (response.status === 'ok') {
             searchList.value = response.data.list;

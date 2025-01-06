@@ -7,6 +7,11 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import { openSystemAlert } from '@/vue-hooks/useSystemAlert';
 import { isSoundsOpen, gameStartSound } from '@/utils/soundsManager';
 import { useLoading } from '@/vue-hooks/useLoading';
+import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
+import { myMoney } from '@/api/member/wallet/myMoney';
+
+const authStore = useAuthStore();
+const token = authStore.token;
 
 const emit = defineEmits(['gameLoading']);
 
@@ -28,9 +33,51 @@ const randomJackpot = () => {
     return Math.floor(Math.random() * 1000000);
 };
 
+const getMoneyBackFirst = async () => {
+    try {
+        await requestGameMoneyBack(token);
+        console.log('requestGameMoneyBack API response: ', response);
+
+        if (response.status === 'ok') {
+            console.log('%c遊戲幣已退回', 'color: green;');
+        }
+    } catch (error) {
+        console.error('Fetching API Error: ', error);
+    }
+};
+
+const getMyMoney = async () => {
+    try {
+        const response = await myMoney(token);
+        console.log('myMoney API Response: ', response);
+
+        if (response.status === 'ok') {
+            console.log(
+                '%c更新錢包餘額, my money = ',
+                response.data.money,
+                'color: blue;'
+            );
+
+            // 首頁 reload
+            location.reload();
+        }
+    } catch (error) {
+        console.error('Fetching API Error: ', error);
+    }
+};
+
+const refreshMoney = async () => {
+    try {
+        await getMoneyBackFirst();
+        await getMyMoney();
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+const gameWindows = new Map();
 const startGame = async (gameID) => {
-    const authStore = useAuthStore();
-    const token = authStore.token;
+    console.log('開啟遊戲喔！');
 
     // 開始處理時設置 loading 狀態
     emit('gameLoading', true);
@@ -55,8 +102,41 @@ const startGame = async (gameID) => {
             const left = (screen.width - windowWidth) / 2;
             const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=0,left=${left}`;
 
-            // 用新視窗開啟遊戲
-            window.open(response.data.url, '_blank', options);
+            // 用新視窗開啟遊戲（原本）
+            //  window.open(response.data.url, '_blank', options);
+
+            // 用新視窗開啟遊戲，並且保存視窗參考
+            const gameWindow = window.open(
+                response.data.url,
+                '_blank',
+                options
+            );
+
+            // 設置輪詢
+            const intervalId = setInterval(async () => {
+                console.log(`檢查遊戲視窗 ${gameID} 狀態...`);
+                console.log('視窗是否關閉:', gameWindow.closed);
+
+                // 檢查視窗是否關閉
+                if (gameWindow.closed) {
+                    console.log(`遊戲視窗 ${gameID} 已關閉`);
+                    // 清除輪詢
+                    clearInterval(intervalId);
+                    // 從 Map 中移除
+                    gameWindows.delete(gameID);
+                    console.log('關閉後的遊戲視窗狀態:', gameWindows);
+
+                    // 更新錢包餘額
+                    refreshMoney();
+                }
+            }, 10000); // 每10秒檢查一次
+
+            // 將視窗資訊存入 Map
+            gameWindows.set(gameID, {
+                window: gameWindow,
+                intervalId: intervalId
+            });
+            console.log(`新增遊戲視窗 ${gameID}:`, gameWindows);
         }
 
         // 彈出系統提示

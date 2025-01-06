@@ -5,18 +5,12 @@ import MainContent from './lobby/main-template/MainContent';
 import LobbyFooter from './lobby/main-template/LobbyFooter';
 import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/vue-hooks/useLoading';
-import ContributionInfo from './lobby/nav-views/mine/my-profile/ContributionInfo.vue';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 
 registerChild('header');
 registerChild('main');
 registerChild('footer');
-
-const showContributionInfo = ref(false);
-const closeContributionInfo = () => {
-    showContributionInfo.value = false;
-};
 
 const loading = ref(true);
 const gameLoading = ref(false);
@@ -39,20 +33,13 @@ const handleGameLoading = (value) => {
     <div
         class="lobby-wrapper max-w-[430px] w-full h-full overflow-hidden relative flex flex-col items-center text-center mx-auto my-0"
     >
-        <LobbyHeader
-            @componentLoaded="setChildLoaded('header')"
-            @openContributionInfo="showContributionInfo = true"
-        />
+        <LobbyHeader @componentLoaded="setChildLoaded('header')" />
 
         <MainContent
             @componentLoaded="setChildLoaded('main')"
             @gameLoading="handleGameLoading"
         />
         <LobbyFooter @componentLoaded="setChildLoaded('footer')" />
-        <ContributionInfo
-            :isOpen="showContributionInfo"
-            :onClick="closeContributionInfo"
-        />
     </div>
     <Loading v-if="loading || gameLoading" />
 </template>

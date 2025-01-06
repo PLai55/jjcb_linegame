@@ -1,8 +1,10 @@
 <script setup>
-import { defineAsyncComponent } from 'vue';
+import { ref, defineAsyncComponent } from 'vue';
 import SendGift from './gift/SendGift.vue';
 
 const emit = defineEmits(['openPopupMidair', 'close']);
+
+const activeTab = ref(0);
 
 const props = defineProps({
     activeTabProp: Number
@@ -17,15 +19,74 @@ const GiftGiveCenter = defineAsyncComponent(
 </script>
 <template>
     <div class="max-w-[430px] w-full h-full content-wrapper">
-        <SendGift
-            v-if="activeTabProp === 0"
-            @openPopupMidair="
-                (title, content, props) =>
-                    emit('openPopupMidair', title, content, props)
-            "
-            @close="emit('close')"
-        />
-        <GiftGiveCenter v-else-if="activeTabProp === 1" />
-        <GiftReciveCenter v-else-if="activeTabProp === 2" />
+        <div class="tabs mt-8">
+            <button
+                v-for="(tab, index) in ['贈禮', '贈禮中心', '收禮中心']"
+                :key="index"
+                :class="{ active: activeTab === index }"
+                @click="activeTab = index"
+            >
+                {{ tab }}
+            </button>
+        </div>
+
+        <div class="w-full mt-[72px]">
+            <SendGift
+                v-if="activeTab === 0"
+                @openPopupMidair="
+                    (title, content, props) =>
+                        emit('openPopupMidair', title, content, props)
+                "
+                @close="emit('close')"
+            />
+            <GiftGiveCenter v-else-if="activeTab === 1" />
+            <GiftReciveCenter v-else-if="activeTab === 2" />
+        </div>
     </div>
 </template>
+
+<style scoped>
+.content-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: 24px 0 32px 0;
+
+    .tabs {
+        width: 100%;
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        position: absolute;
+        top: 0;
+        left: 10%;
+        width: 80%;
+        font-size: 14px;
+    }
+
+    .tabs button {
+        flex: 1;
+        padding: 8px;
+        border: none;
+        border-radius: 40px;
+        color: white;
+        cursor: pointer;
+
+        -webkit-backdrop-filter: blur(1px);
+        backdrop-filter: blur(1px);
+        box-shadow:
+            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.147),
+            inset -2px -2px 1px 0 #68343f;
+        background-color: #a55365;
+    }
+
+    .tabs button.active {
+        color: white;
+
+        box-shadow:
+            inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
+            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
+        background-color: #4b2b31;
+    }
+}
+</style>
