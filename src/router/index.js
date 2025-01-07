@@ -130,14 +130,14 @@ export const playNowItem = [
 
 // 設定路由
 const routes = [
+    // {
+    //     path: '/',
+    //     name: 'home-layout',
+    //     component: HomeLayout,
+    //     children: [{ path: '', name: 'home', component: Home }]
+    // },
     {
         path: '/',
-        name: 'home-layout',
-        component: HomeLayout,
-        children: [{ path: '', name: 'home', component: Home }]
-    },
-    {
-        path: '/official',
         name: 'official',
         component: OfficialLayout,
         children: [

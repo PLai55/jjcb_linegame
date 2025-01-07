@@ -8,13 +8,12 @@ import AntiFraud from '@/views/official/components/service/AntiFraud.vue';
 import BanList from '@/views/official/components/service/BanList.vue';
 import Downloads from '@/views/official/components/service/Downloads.vue';
 import Documents from '@/views/official/components/service/Documents.vue';
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-
+import router from '@/router';
 const route = useRoute();
 const serviceList = [
     {
-        type: 0,
         label: '服務條款',
         tab: 'Terms'
     },
@@ -53,10 +52,28 @@ const components = {
     Downloads,
     Documents
 };
-
 const activeTab = ref(serviceList[0]);
-
 const activeTabComponent = computed(() => components[activeTab.value.tab]);
+
+onMounted(() => {
+    syncActiveTabWithRoute();
+});
+
+watch(() => route.query.tab, syncActiveTabWithRoute, { immediate: true });
+
+watch(
+    () => activeTab.value,
+    (newTab) => {
+        if (newTab?.tab !== route.query.tab) {
+            router.replace({ query: { ...route.query, tab: newTab.tab } });
+        }
+    }
+);
+
+function syncActiveTabWithRoute() {
+    const targetTab = serviceList.find((tab) => tab.tab === route.query.tab);
+    activeTab.value = targetTab || serviceList[0];
+}
 </script>
 
 <template>
@@ -73,9 +90,9 @@ const activeTabComponent = computed(() => components[activeTab.value.tab]);
             </div>
             <hr class="border-softGreen" />
         </section>
-        <section class="mx-auto pt-10">
-            <h4 class="text-left">{{ activeTab.label }}</h4>
-            <div>
+        <section class="mx-auto px-4 pt-10">
+            <h3 class="text-left">{{ activeTab.label }}</h3>
+            <div class="my-10 pb-20">
                 <component :is="activeTabComponent" />
             </div>
         </section>

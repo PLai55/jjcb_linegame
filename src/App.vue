@@ -1,6 +1,19 @@
 <script setup>
-import { RouterView } from 'vue-router';
+import { RouterView, useRoute } from 'vue-router';
 import { ChevronUp } from 'lucide-vue-next';
+import { computed } from 'vue';
+const route = useRoute();
+
+const showScrollButton = computed(() => {
+    return !route.path.startsWith('/play-now');
+});
+
+const scrollToTop = () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+};
 </script>
 
 <template>
@@ -11,8 +24,10 @@ import { ChevronUp } from 'lucide-vue-next';
             <RouterView />
         </div>
         <button
+            v-if="showScrollButton"
             tyhe="button"
             class="z-10 fixed bottom-12 right-10 lg:right-24 text-shadow-subtle bg-green-gradient shadow-2xl rounded-full p-3"
+            @click="scrollToTop"
         >
             <ChevronUp size="32" class="text-white text-2" />
         </button>

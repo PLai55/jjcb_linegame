@@ -1,4 +1,4 @@
 <script setup></script>
 <template>
-    <div>123123</div>
+    <section>暫無資料</section>
 </template>
