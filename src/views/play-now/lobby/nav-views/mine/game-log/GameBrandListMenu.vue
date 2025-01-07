@@ -11,7 +11,7 @@ const props = defineProps({
 const emit = defineEmits(['update:brandList']);
 const brandList = ref([]);
 const selectedBrandList = ref([]);
-const displayCondition = ref('下拉選擇遊戲廠商');
+const displayCondition = ref('下拉選擇遊戲');
 const isConditionDropdownOpen = ref(false);
 
 const getGameGroupList = async () => {
@@ -28,7 +28,7 @@ const getGameGroupList = async () => {
 
 watch(selectedBrandList, (newValue) => {
     if (selectedBrandList.length === 0) {
-        displayCondition.value = '下拉選擇遊戲廠商';
+        displayCondition.value = '下拉選擇遊戲';
     } else {
         displayCondition.value = selectedBrandList.value.join(',');
     }

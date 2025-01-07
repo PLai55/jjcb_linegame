@@ -1,5 +1,12 @@
 <script setup>
-import { ref, shallowRef, computed, defineAsyncComponent } from 'vue';
+import {
+    ref,
+    shallowRef,
+    computed,
+    defineAsyncComponent,
+    onMounted,
+    onUnmounted
+} from 'vue';
 import FavoriteBtn from '@/components/data-entry/buttons/FavoriteBtn';
 import { addToMyFavorites } from '@/api/member/favorite-game/addToMyFavorites';
 import { removeFromMyFavorites } from '@/api/member/favorite-game/removeFromMyFavorites';
@@ -8,6 +15,17 @@ import ShowJackpot from '@/components/data-display/ShowJackpot';
 import { fetchGameData } from '@/api/game/fetchGameData';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { openSystemAlert } from '@/vue-hooks/useSystemAlert';
+import { useLoading } from '@/vue-hooks/useLoading';
+import { RotateCcw, Expand } from 'lucide-vue-next';
+import { isSoundsOpen, gameStartSound } from '@/utils/soundsManager';
+import { useMyCoins } from '@/vue-hooks/useMyCoins';
+
+const emit = defineEmits(['startGame', 'gameLoading']);
+
+const authStore = useAuthStore();
+const token = authStore.token;
+
+const { money, fortuneMoney } = useMyCoins();
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
@@ -57,6 +75,14 @@ const randomPrizeX = () => {
 };
 
 const startGame = async (gameID) => {
+    console.log('top cards 開啟遊戲喔！');
+    console.log(
+        '目前我有多少錢？ ',
+        money.value,
+        '多少幸運幣？',
+        fortuneMoney.value
+    );
+
     const authStore = useAuthStore();
     const token = authStore.token;
 
@@ -66,7 +92,7 @@ const startGame = async (gameID) => {
 
         // 開啟遊戲
         if (response.status === 'ok' && response.data.url) {
-            console.log('game url 不為空，開啟遊戲');
+            // console.log('game url 不為空，開啟遊戲');
 
             // 進入遊戲的提示音效
             if (isSoundsOpen.value) {
@@ -74,14 +100,7 @@ const startGame = async (gameID) => {
                 gameStartSound.play();
             }
 
-            // 設定新視窗參數
-            const windowWidth = 430;
-            const windowHeight = 900;
-            const left = (screen.width - windowWidth) / 2;
-            const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=0,left=${left}`;
-
-            // 用新視窗開啟遊戲
-            window.open(response.data.url, '_blank', options);
+            emit('startGame', response.data.url);
         }
 
         // 彈出系統提示
@@ -112,7 +131,7 @@ const startGame = async (gameID) => {
         </div>
 
         <div class="tall-card-box">
-            <button @click="startGame(props.data[0].gameUrl)">
+            <button @click.stop="startGame(props.data[0].gameUrl)">
                 <div class="game-card tall-card w-[97px] h-[180px]">
                     <div clsss="w-full h-full">
                         <img
@@ -156,7 +175,7 @@ const startGame = async (gameID) => {
                 class="s-card-box"
                 :class="{ 'mt-[12px]': index === 1 }"
             >
-                <button @click="startGame(item.gameUrl)">
+                <button @click.stop="startGame(item.gameUrl)">
                     <GameCard
                         :imgUrl="`${apiBaseUrl}/file/${item.imageH5}`"
                         :cardRadius="34"

@@ -1,22 +1,46 @@
-import { ref } from 'vue';
-import { myWalletMoney } from '@/api/member/myWalletMoney';
+import { computed } from 'vue';
+import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
+import { myMoney } from '@/api/member/wallet/myMoney';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { useCoinStore } from '@/stores/useCoinStore';
 
-export async function useMyCoins() {
-    const myCoins = ref(0);
-    try {
-        const authStore = useAuthStore();
-        const token = authStore.token;
+export function useMyCoins() {
+    const authStore = useAuthStore();
+    const coinStore = useCoinStore();
 
-        const response = await myWalletMoney(token);
-        // console.log('myWalletMoney API Response: ', response);
+    const updateCoins = async () => {
+        console.log('Vue Hook: useMyCoins -> updateCoins');
+        console.log('開始更新金幣');
+        try {
+            const token = authStore.token;
 
-        if (response.status === 'ok') {
-            myCoins.value = response.data.money;
+            // 1. 請求遊戲金錢回收
+            await requestGameMoneyBack(token);
+
+            // 2. 獲取更新後的錢包金額
+            const response = await myMoney(token);
+            console.log('API 返回:', response);
+
+            if (response.status === 'ok') {
+                coinStore.setCoins(
+                    response.data.money,
+                    response.data.fortuneMoney
+                );
+                console.log('更新後的 store 值:', {
+                    money: coinStore.money,
+                    fortuneMoney: coinStore.fortuneMoney
+                });
+            }
+        } catch (error) {
+            console.error('Fetching Coins Error:', error);
         }
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
+    };
 
-    return myCoins;
+    return {
+        updateCoins,
+        money: computed(() => coinStore.money),
+        fortuneMoney: computed(() => coinStore.fortuneMoney),
+        formattedMoney: computed(() => coinStore.formattedMoney),
+        formattedFortuneMoney: computed(() => coinStore.formattedFortuneMoney)
+    };
 }

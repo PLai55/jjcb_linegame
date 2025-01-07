@@ -16,10 +16,14 @@ import { myGameLogBetlistByGame } from '@/api/member/my-game-data/myGameLogBetli
 import { useAuthStore } from '@/stores/useAuthStore';
 import DropdownMenu from 'v-dropdown-menu';
 import GameBrandListMenu from './GameBrandListMenu';
-import { useLoading } from '@/vue-hooks/useLoading';
+// import { useLoading } from '@/vue-hooks/useLoading';
+
+defineOptions({
+    inheritAttrs: false
+});
 
 const emit = defineEmits(['componentLoaded']);
-const { isLoaded } = useLoading('gameLimit', emit);
+// const { isLoaded } = useLoading('gameLimit', emit);
 
 const authStore = useAuthStore();
 
@@ -334,10 +338,10 @@ onMounted(async () => {
             </ul>
         </div>
         <div
-            class="flex flex-row items-center justify-between text-[14px] text- font-bold text-white text-center"
+            class="flex flex-row items-center justify-between text-[13px] text- font-bold text-white text-center"
         >
             <span class="flex-1 text-center">僅供查詢近30天遊戲記錄</span>
-            <span class="flex-1 text-center text-[#e9d9ab] text-[16px]">
+            <span class="flex-1 text-center text-[#e9d9ab] text-[15px]">
                 總勝負：{{ totalWinAmount }}
             </span>
         </div>

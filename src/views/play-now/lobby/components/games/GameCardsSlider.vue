@@ -5,8 +5,15 @@ import TopGamesCard from './TopGamesCard.vue';
 import { popularGameList } from '@/api/game/popularGameList';
 import { newGameList } from '@/api/game/newGameList';
 import { useAuthStore } from '@/stores/useAuthStore';
+import GameIframe from '@/views/play-now/lobby/game-views/GameIframe.vue';
+import { useMyCoins } from '@/vue-hooks/useMyCoins';
 
 const authStore = useAuthStore();
+
+const { updateCoins } = useMyCoins();
+
+const showGameIframe = ref(false);
+const gameIframeUrl = ref(null);
 
 // 設置四個輪播，將左側 item隱藏透明，以利快速修復 carousel-3d 在兩個 item 輪播時的問題
 const topGames = ref([
@@ -15,6 +22,21 @@ const topGames = ref([
     { title: '最受歡迎', games: [] },
     { title: '最新遊戲', games: [] }
 ]);
+
+const openGame = (url) => {
+    gameIframeUrl.value = url;
+    showGameIframe.value = true;
+};
+
+const closeGame = async () => {
+    gameIframeUrl.value = null;
+    showGameIframe.value = false;
+    try {
+        await updateCoins();
+    } catch (error) {
+        console.error('更新金幣失敗:', error);
+    }
+};
 
 const getPopularGamesData = async () => {
     try {
@@ -74,11 +96,17 @@ const hasData = (category) => {
                     <TopGamesCard
                         :title="category.title"
                         :data="category.games"
+                        @startGame="openGame"
                     />
                 </div>
             </slide>
         </carousel-3d>
     </div>
+    <GameIframe
+        :show="showGameIframe"
+        :url="gameIframeUrl"
+        @return="closeGame"
+    />
 </template>
 
 <style scoped>

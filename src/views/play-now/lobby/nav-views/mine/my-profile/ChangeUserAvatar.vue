@@ -1,59 +1,17 @@
 <script setup>
 import { ref } from 'vue';
 import { useAvatar } from '@/vue-hooks/useAvatar';
-import avatar_img_01 from '@/assets/images/play-now/avatar_01.png';
-import avatar_img_02 from '@/assets/images/play-now/avatar_02.png';
-import avatar_img_03 from '@/assets/images/play-now/avatar_03.png';
-import avatar_img_04 from '@/assets/images/play-now/avatar_04.png';
-import avatar_img_05 from '@/assets/images/play-now/avatar_05.png';
-import avatar_img_06 from '@/assets/images/play-now/avatar_06.png';
-import avatar_img_07 from '@/assets/images/play-now/avatar_07.png';
-import avatar_img_08 from '@/assets/images/play-now/avatar_08.png';
-import avatar_img_09 from '@/assets/images/play-now/avatar_09.png';
-import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 
-// const { data: avatarKey } = useLocalStorage('avatar', '');
 const { avatar, avatarKey, avatarKeyList, avatarMap, updateAvatar } =
     useAvatar();
-
-// const avatarMap = {
-//     avatar_01: avatar_img_01,
-//     avatar_02: avatar_img_02,
-//     avatar_03: avatar_img_03,
-//     avatar_04: avatar_img_04,
-//     avatar_05: avatar_img_05,
-//     avatar_06: avatar_img_06,
-//     avatar_07: avatar_img_07,
-//     avatar_08: avatar_img_08,
-//     avatar_09: avatar_img_09
-// };
-
-// const avatars = [
-//     'avatar_01',
-//     'avatar_02',
-//     'avatar_03',
-//     'avatar_04',
-//     'avatar_05',
-//     'avatar_06',
-//     'avatar_07',
-//     'avatar_08',
-//     'avatar_09'
-// ];
 
 const getCurrentAvatarName = () => {
     return avatarKey.value || '';
 };
 
 const handleAvatarClick = (avatarName) => {
-    avatarKey.value = avatarName;
-    avatar.value = avatarMap[avatarName];
+    updateAvatar(avatarName);
 };
-
-// const handlePopupClose = () => {
-//     if (nickname.value !== initialNickname) {
-//         window.location.reload();
-//     }
-// };
 </script>
 <template>
     <div class="avatar-grid">
