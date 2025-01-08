@@ -315,7 +315,7 @@ onMounted(async () => {
             <div class="pt-60 px-4">
                 <div
                     data-aos="fade-up"
-                    data-aos-delay="100"
+                    data-aos-delay="50"
                     data-aos-duration="1000"
                     class="w-full lg:w-2/5 flex lg:justify-center"
                 >
@@ -334,7 +334,7 @@ onMounted(async () => {
                 </div>
                 <ul
                     data-aos="fade-up"
-                    data-aos-delay="800"
+                    data-aos-delay="150"
                     data-aos-duration="1500"
                     class="lg:w-3/4 flex flex-col lg:flex-row flex-wrap justify-around mx-auto mt-12"
                 >
@@ -366,7 +366,6 @@ onMounted(async () => {
                 <div class="w-full lg:w-2/5 flex lg:justify-center">
                     <div
                         data-aos="fade-up"
-                        data-aos-delay="100"
                         data-aos-duration="1000"
                         class="relative"
                     >
@@ -416,7 +415,7 @@ onMounted(async () => {
             <div class="flex flex-col w-full px-4">
                 <div
                     data-aos="fade-up"
-                    data-aos-delay="100"
+                    data-aos-delay="500"
                     data-aos-duration="1000"
                     class="w-full lg:w-2/5 flex lg:justify-center"
                 >
