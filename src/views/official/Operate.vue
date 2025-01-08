@@ -103,7 +103,11 @@ onMounted(() => {
 </script>
 
 <template>
-    <section class="w-full pt-[200px]">
+    <section
+        data-aos="fade-up"
+        data-aos-duration="1500"
+        class="w-full pt-[200px]"
+    >
         <section class="w-2/3 mx-auto">
             <h1 class="title">操作說明</h1>
             <DividerMini />
@@ -112,7 +116,12 @@ onMounted(() => {
             </div>
             <hr class="border-softGreen" />
         </section>
-        <section class="pt-10 pb-20">
+        <section
+            data-aos="fade-up"
+            data-aos-duration="1000"
+            class="pt-10 pb-20"
+            :key="activeTabTitle"
+        >
             <div
                 v-if="activeTabTitle === '介面說明'"
                 class="lg:w-3/4 flex flex-col items-center lg:items-start lg:flex-row justify-between gap-y-10 lg:gap-y-0 lg:gap-x-10 lg:px-20 mx-auto"

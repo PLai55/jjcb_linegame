@@ -1,7 +1,18 @@
-<script setup></script>
+<script setup>
+import AOS from 'aos';
+import { onMounted } from 'vue';
+
+onMounted(() => {
+    AOS.init();
+});
+</script>
 
 <template>
-    <section class="w-full pt-[200px]">
+    <section
+        data-aos="fade-up"
+        data-aos-duration="1500"
+        class="w-full pt-[200px]"
+    >
         <section class="w-2/3 mx-auto">
             <h1 class="title">儲值點數</h1>
         </section>

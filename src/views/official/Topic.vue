@@ -3,7 +3,8 @@ import Tabs from '@/components/visuals/Tabs.vue';
 import TopicCard from '@/components/topic/TopicCard.vue';
 import DividerMini from '@/components/visuals/DividerMini';
 import topicSummaries from '@/assets/data/topic-summaries.json';
-import { computed, ref } from 'vue';
+import AOS from 'aos';
+import { computed, ref, onMounted } from 'vue';
 
 const topicList = [
     {
@@ -48,10 +49,18 @@ const filterTopicList = computed(() => {
         (topic) => topic.type === activeTab.value.type
     );
 });
+
+onMounted(() => {
+    AOS.init();
+});
 </script>
 
 <template>
-    <section class="w-full pt-[200px]">
+    <section
+        data-aos="fade-up"
+        data-aos-duration="1500"
+        class="w-full pt-[200px]"
+    >
         <section class="w-2/3 mx-auto">
             <h1 class="title">主題介紹</h1>
             <DividerMini />
