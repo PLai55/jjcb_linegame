@@ -26,20 +26,26 @@ const gameTypeList = [
         label: '休閒益智'
     }
 ];
+const images = import.meta.glob('/src/assets/images/game/icons/*', {
+    eager: true,
+    import: 'default'
+});
+
+const games = allGames.map((game) => {
+    const resolvedImage = images[`/src/assets/images/game/icons/${game.image}`];
+    return { ...game, resolvedImage };
+});
 
 const activeTab = ref(gameTypeList[0]);
 
 const gameList = computed(() => {
     if (activeTab.value.type === 0) {
-        return allGames;
+        return games;
     }
 
-    return allGames.filter((game) => game.type === activeTab.value.type);
+    return games.filter((game) => game.type === activeTab.value.type);
 });
 
-const getImagePath = (path) => {
-    return new URL(path.replace('@', '/src'), import.meta.url).href;
-};
 onMounted(() => {
     AOS.init();
 });
@@ -173,7 +179,7 @@ onMounted(() => {
                         <img
                             class="w-36 h-36 rounded-2xl hover:drop-shadow-xl"
                             loading="lazy"
-                            :src="getImagePath(game.image)"
+                            :src="game.resolvedImage"
                             :alt="game.name"
                         />
                     </li>

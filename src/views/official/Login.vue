@@ -232,11 +232,6 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         const res = await lineLogin(payload);
         uStore.setOfficialProfile(res.data.data);
 
-        // apiService add haeder
-        // const { token } = res.data.data;
-        // apiService.interceptors.request.use((config) => {
-        //     config.headers['pToken'] = token;
-        // });
         uStore.setLoginStatus(true);
     } catch (err) {
         console.error(err);

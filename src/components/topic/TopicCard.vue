@@ -10,7 +10,7 @@ const props = defineProps({
     <div class="relative px-4">
         <img
             class="w-full h-[230px] bg-white object-cover object-center rounded-t-3xl"
-            :src="topicData.imagePath"
+            :src="topicData.resolvedImage"
             loading="lazy"
             alt=""
         />

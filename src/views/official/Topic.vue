@@ -23,8 +23,22 @@ const topicList = [
         label: '休閒益智'
     }
 ];
+
+const images = import.meta.glob('/src/assets/images/topic/*', {
+    eager: true,
+    import: 'default'
+});
+
+const sortTopicSummaries = topicSummaries
+    .reduce((acc, topic) => {
+        const resolvedImage = images[`/src/assets/images/topic/${topic.image}`];
+        acc.push({ ...topic, resolvedImage });
+        return acc;
+    }, [])
+    .sort((a, b) => b.id - a.id);
+
 const activeTab = ref(topicList[0]);
-const sortTopicSummaries = topicSummaries.sort((a, b) => b.id - a.id);
+
 const filterTopicList = computed(() => {
     if (activeTab.value.type === 0) {
         return sortTopicSummaries;
