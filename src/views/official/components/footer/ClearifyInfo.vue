@@ -1,4 +1,8 @@
-<script setup></script>
+<script setup>
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+const uStore = useUserInfoStore();
+</script>
 
 <template>
     <div
@@ -50,15 +54,16 @@
         <div
             class="hidden lg:flex flex-col justify-center items-center gap-y-4 pl-6 border-l border-l-white"
         >
-            <button
-                type="button"
-                class="px-6 py-2 text-white bg-stone-700 rounded-2xl shadow-xl"
+            <RouterLink
+                to="/topup-points/"
+                class="px-6 py-2 text-white bg-stone-700 rounded-2xl shadow-xl font-bold"
             >
                 儲值點數
-            </button>
+            </RouterLink>
             <button
                 type="button"
-                class="px-6 py-2 text-white bg-orange-500 rounded-2xl shadow-xl"
+                class="px-6 py-2 text-white bg-orange-500 rounded-2xl shadow-xl font-bold"
+                @click="uStore.dialog.register = true"
             >
                 註冊/登入
             </button>

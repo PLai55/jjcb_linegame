@@ -448,18 +448,16 @@ onMounted(async () => {
                 </ul>
             </div>
         </section>
-        <div
-            class="hidden lg:fixed z-20 bottom-36 will-change-transform w-full lg:flex justify-between"
-        >
-            <div>
+        <div class="hidden lg:block fixed z-20 bottom-36">
+            <RouterLink to="/topup-points">
                 <img
                     class="h-36"
                     src="@/assets/images/official/150a.png"
                     alt=""
                 />
-            </div>
+            </RouterLink>
         </div>
-        <div class="hidden lg:fixed lg:block z-20 bottom-32 right-10">
+        <div class="hidden lg:block fixed z-20 bottom-36 right-10">
             <div class="flex flex-col items-center">
                 <div
                     class="bg-jackpot01 bg-contain bg-bottom p-4 bg-no-repeat text-white flex justify-center items-center text-sm h-12"
