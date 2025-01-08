@@ -1,5 +1,5 @@
 <script setup>
-import { defineAsyncComponent, onMounted, ref } from 'vue';
+import { defineAsyncComponent, onMounted, ref, nextTick } from 'vue';
 import { Share2, Files, Info } from 'lucide-vue-next';
 import { useNickname } from '@/vue-hooks/useNickname';
 import { useAvatar } from '@/vue-hooks/useAvatar';
@@ -8,15 +8,12 @@ import { memberMe } from '@/api/member/memberMe';
 import { useAuthStore } from '@/stores/useAuthStore';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
-
-// const { isLoaded } = useLoading('personInfo', emit);
-
 const authStore = useAuthStore();
 const token = authStore.token;
 
 // 顯示暱稱 & 頭像
 const { nickname } = useNickname();
-const { avatar } = useAvatar();
+const { avatar, avatarKey } = useAvatar();
 
 // 顯示ID、貢獻度及VIP等級
 const uid = ref('');
@@ -133,11 +130,21 @@ const copyUid = () => {
     }
 };
 
+const refreshAvatar = () => {
+    console.log('Refresh Avatar Called');
+    console.log('Before update:', avatar.value);
+    avatarKey.value = avatarKey.value;
+    console.log('After update:', avatar.value);
+};
+
 const changeAvatar = () => {
     emit(
         'openPopupMidair',
         '選擇頭像',
-        defineAsyncComponent(() => import('./ChangeUserAvatar.vue'))
+        defineAsyncComponent(() => import('./ChangeUserAvatar.vue')),
+        {
+            onClose: () => refreshAvatar()
+        }
     );
 };
 
@@ -170,10 +177,9 @@ onMounted(async () => {
             </div>
             <div class="name-box-wrapper">
                 <div class="name-box">
-                    <div class="">
-                        <p>暱稱</p>
-                        <div class="user-name font-stretch-90">
-                            {{ nickname }}
+                    <div class="flex flex-col items-start">
+                        <div class="flex flex-row items-start">
+                            <p>暱稱</p>
                             <button
                                 class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px] ml-2"
                                 :onclick="
@@ -191,6 +197,9 @@ onMounted(async () => {
                             >
                                 VIP{{ vipLevel }}
                             </button>
+                        </div>
+                        <div class="user-name font-stretch-90">
+                            {{ nickname }}
                         </div>
                     </div>
                     <div

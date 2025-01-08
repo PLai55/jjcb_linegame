@@ -8,7 +8,8 @@ import {
     provide,
     nextTick,
     onActivated,
-    onUnmounted
+    onUnmounted,
+    computed
 } from 'vue';
 import iconMoney from '@/assets/images/play-now/icon-coin-01.png';
 import iconMoney02 from '@/assets/images/play-now/icon-coin-02.png';
@@ -31,14 +32,15 @@ import { useLoading } from '@/vue-hooks/useLoading';
 import { myMoney } from '@/api/member/wallet/myMoney';
 import { memberMe } from '@/api/member/memberMe';
 import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
+import { useMyCoins } from '@/vue-hooks/useMyCoins';
 
 const emit = defineEmits(['componentLoaded']);
 
 const authStore = useAuthStore();
 const token = authStore.token;
 
-const money = ref('');
-const fortuneMoney = ref('');
+const { money, fortuneMoney, updateCoins } = useMyCoins();
+
 const vipLevel = ref(0);
 const { nickname } = useNickname();
 const { avatar } = useAvatar();
@@ -47,54 +49,66 @@ const coinUpdateReminder = ref(null);
 // ====================
 // 顯示用戶資訊：寶幣 & VIP等級 & 暱稱
 // ====================
-const getMoneyValue = async () => {
-    try {
-        const response = await myMoney(token);
-        // console.log('myMoney API Response: ', response);
+// const getMoneyValue = async () => {
+//     try {
+//         const response = await myMoney(token);
+//         // console.log('myMoney API Response: ', response);
 
-        if (response.status === 'ok') {
-            money.value = response.data.money;
-            fortuneMoney.value = response.data.fortuneMoney;
-            // console.log('money -> ', money.value);
-        }
-    } catch (error) {
-        console.error('Fetching API Error: ', error);
-    }
-};
+//         if (response.status === 'ok') {
+//             money.value = response.data.money;
+//             fortuneMoney.value = response.data.fortuneMoney;
+//             // console.log('money -> ', money.value);
+//         }
+//     } catch (error) {
+//         console.error('Fetching API Error: ', error);
+//     }
+// };
 
-const getMoneyBackFirst = async () => {
-    try {
-        await requestGameMoneyBack(token);
-    } catch (error) {
-        console.error('Fetching API Error: ', error);
-    }
-};
+// const getMoneyBackFirst = async () => {
+//     try {
+//         await requestGameMoneyBack(token);
+//     } catch (error) {
+//         console.error('Fetching API Error: ', error);
+//     }
+// };
 
-const getMyMoney = async () => {
+// const getMyMoney = async () => {
+//     try {
+//         const refreshBtn = document.querySelector('.btn-reflash img');
+//         if (refreshBtn) {
+//             refreshBtn.classList.add('rotate-animation');
+//         }
+
+//         await updateCoins(); // 更新金幣(在 hooks 內 Fetch API)
+
+//         setTimeout(() => {
+//             if (refreshBtn) {
+//                 refreshBtn.classList.remove('rotate-animation');
+//             }
+//         }, 1000);
+//     } catch (error) {
+//         console.error('更新金幣失敗:', error);
+//     }
+// };
+
+const refreshMoney = async () => {
     try {
+        // 加入旋轉動畫
         const refreshBtn = document.querySelector('.btn-reflash img');
         if (refreshBtn) {
             refreshBtn.classList.add('rotate-animation');
         }
 
-        await getMoneyValue();
+        await updateCoins();
 
+        // 延遲移除動畫
         setTimeout(() => {
             if (refreshBtn) {
                 refreshBtn.classList.remove('rotate-animation');
             }
         }, 1000);
     } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
-};
-
-const refreshMoney = async () => {
-    try {
-        await getMoneyBackFirst();
-        await getMyMoney();
-    } catch (error) {
-        console.log(error);
+        console.error('刷新金幣失敗:', error);
     }
 };
 
@@ -127,7 +141,7 @@ const getMyNickname = async () => {
 };
 
 const loadData = async () => {
-    await getMyMoney();
+    await updateCoins();
     await getMyVipLevel();
     await getMyNickname();
 };
@@ -138,6 +152,16 @@ onMounted(async () => {
         emit('componentLoaded');
     });
 });
+
+watch(
+    [money, fortuneMoney],
+    ([newMoney, newFortune], [oldMoney, oldFortune]) => {
+        console.log('Header 金額更新:', {
+            money: { old: oldMoney, new: newMoney },
+            fortune: { old: oldFortune, new: newFortune }
+        });
+    }
+);
 
 // =======================================
 // 點擊頭像: 顯示彈窗, 個人中心的分頁、標題、內容
@@ -154,6 +178,11 @@ const item = shallowRef([
 const currentTitle = ref(null);
 const currentContent = shallowRef(null);
 const showMyProfile = ref(false);
+
+const midairCurrentTitle = ref(null);
+const midairCurrentContent = shallowRef(null);
+const showPopupMidair = ref(false);
+
 const showSetting = ref(false);
 const activeIndex = ref(0);
 
@@ -176,17 +205,17 @@ function openMyProfile() {
 }
 
 const openSetting = () => {
-    currentTitle.value = '設定';
-    currentContent.value = defineAsyncComponent(
+    midairCurrentTitle.value = '設定';
+    midairCurrentContent.value = defineAsyncComponent(
         () => import('../components/Setting.vue')
     );
-    showSetting.value = true;
+    showPopupMidair.value = true;
 };
 
 const openPopupMidair = (title, content) => {
-    currentTitle.value = title;
-    currentContent.value = content;
-    showSetting.value = true;
+    midairCurrentTitle.value = title;
+    midairCurrentContent.value = content;
+    showPopupMidair.value = true;
 };
 
 const isBGMPlayingRef = ref(null);
@@ -405,13 +434,14 @@ onActivated(() => {
         :contentComponent="currentContent"
         :activeTab="activeIndex"
         @close="showMyProfile = false"
+        @openPopupMidair="openPopupMidair"
     />
 
     <PopupBoxMidair
-        :isOpen="showSetting"
-        :titleComponent="currentTitle"
-        :contentComponent="currentContent"
-        @close="showSetting = false"
+        :isOpen="showPopupMidair"
+        :titleComponent="midairCurrentTitle"
+        :contentComponent="midairCurrentContent"
+        @close="showPopupMidair = false"
         @openPopupMidair="openPopupMidair"
     />
 </template>

@@ -10,6 +10,15 @@ import avatar_img_07 from '@/assets/images/play-now/avatar_07.png';
 import avatar_img_08 from '@/assets/images/play-now/avatar_08.png';
 import avatar_img_09 from '@/assets/images/play-now/avatar_09.png';
 import avatar_img_10 from '@/assets/images/play-now/avatar_10.png';
+import avatar_img_11 from '@/assets/images/play-now/avatar_11.png';
+import avatar_img_12 from '@/assets/images/play-now/avatar_12.png';
+import avatar_img_13 from '@/assets/images/play-now/avatar_13.png';
+import avatar_img_14 from '@/assets/images/play-now/avatar_14.png';
+import avatar_img_15 from '@/assets/images/play-now/avatar_15.png';
+import avatar_img_16 from '@/assets/images/play-now/avatar_16.png';
+import avatar_img_17 from '@/assets/images/play-now/avatar_17.png';
+
+import avatar_default from '@/assets/images/play-now/avatar-default.png';
 
 export function useAvatar() {
     const { data: avatarKey } = useLocalStorage('avatar', '');
@@ -23,7 +32,15 @@ export function useAvatar() {
         'avatar_06',
         'avatar_07',
         'avatar_08',
-        'avatar_09'
+        'avatar_09',
+        'avatar_10',
+        'avatar_11',
+        'avatar_12',
+        'avatar_13',
+        'avatar_14',
+        'avatar_15',
+        'avatar_16',
+        'avatar_17'
     ];
 
     const avatarMap = {
@@ -35,7 +52,15 @@ export function useAvatar() {
         avatar_06: avatar_img_06,
         avatar_07: avatar_img_07,
         avatar_08: avatar_img_08,
-        avatar_09: avatar_img_09
+        avatar_09: avatar_img_09,
+        avatar_10: avatar_img_10,
+        avatar_11: avatar_img_11,
+        avatar_12: avatar_img_12,
+        avatar_13: avatar_img_13,
+        avatar_14: avatar_img_14,
+        avatar_15: avatar_img_15,
+        avatar_16: avatar_img_16,
+        avatar_17: avatar_img_17
     };
 
     const randomName =
@@ -52,7 +77,7 @@ export function useAvatar() {
         return avatarMap[avatarKey.value || avatarName.value];
     });
 
-    const defaultAvatar = ref(avatar_img_10);
+    const defaultAvatar = ref(avatar_default);
 
     const updateAvatar = (newAvatarName) => {
         if (avatarMap[newAvatarName]) {

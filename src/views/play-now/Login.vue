@@ -18,10 +18,12 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import liff from '@line/liff';
 import LineIcon from './login/LineIcon.vue';
 import { useLoading } from '@/vue-hooks/useLoading';
-import Loading from '@/components/feedback/Loading';
+import LoadingBg from '@/components/feedback/LoadingBg';
 
 const { isLoaded, setLoaded } = useLoading('lineLogin');
 const isLoading = ref(false);
+
+const isTest = ref(true);
 
 // Demo用的，直接登入
 import { login } from '@/api/auth/login';
@@ -370,7 +372,7 @@ onMounted(() => {
             @close="showAccountLogin = false"
         />
     </div>
-    <Loading v-if="isLoading" />
+    <LoadingBg v-if="isLoading" />
 </template>
 
 <style scoped>

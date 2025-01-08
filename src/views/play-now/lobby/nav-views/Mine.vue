@@ -16,10 +16,6 @@ import PersonInfo from './mine/my-profile/PersonInfo';
 import AccountInfo from './mine/my-profile/AccountInfo';
 import PhoneVerify from './mine/my-profile/PhoneVerify';
 
-// Game Limit & Rebate 限紅退水
-import GameLimit from './mine/game-limit-rebate/GameLimit';
-import GameRebate from './mine/game-limit-rebate/GameRebate';
-
 // Game Log 遊戲明細
 import GameLog from './mine/game-log/GameLog';
 
@@ -37,15 +33,20 @@ const openPopupMidair = (title, component) => {
     emit('openPopupMidair', title, component, props);
 };
 
+defineOptions({
+    inheritAttrs: false
+});
+
 // 當前選擇的 Tab
 const props = defineProps({
     activeTabProp: Number,
-    updateTitle: Function
+    updateTitle: Function,
+    openPopup: Function,
+    navigateToPage: Function,
+    setReturnable: Function
 });
 
 const activeTab = ref(props.activeTabProp);
-// const showKyc = ref(false);
-// const showResetPwd = ref(false);
 
 const register = (tabNumber) => {
     switch (tabNumber) {
@@ -80,39 +81,14 @@ watch(
 
         activeTab.value = newVal;
 
-        // 當 activeTab 切換到 限紅退水 or 遊戲明細，kyc 與 resetPwd 設為 false
-        // if (newVal !== 0) {
-        //     showKyc.value = false;
-        //     showResetPwd.value = false;
-        // }
-
         // 加載完成，立即隱藏 Loading 動畫
         if (isLoaded.value) {
             setTimeout(() => {
                 loading.value = false;
-            }, 700);
+            }, 500);
         }
     }
 );
-
-// const kyc = () => {
-//     showKyc.value = true;
-//     showResetPwd.value = false;
-//     props.updateTitle('實名驗證');
-// };
-
-// const resetPwd = () => {
-//     showResetPwd.value = true;
-//     showKyc.value = false;
-//     props.updateTitle('修改密碼');
-// };
-
-// const KycComponent = defineAsyncComponent(
-//     () => import('./mine/my-profile/Kyc.vue')
-// );
-// const ResetPwdComponent = defineAsyncComponent(
-//     () => import('./mine/my-profile/ResetPwd.vue')
-// );
 
 // 登出並導航至登入頁
 const router = useRouter();
@@ -174,12 +150,6 @@ onMounted(() => {
                 </div>
             </div>
         </div>
-
-        <!-- 實名認證 -->
-        <!-- <KycComponent v-if="showKyc" /> -->
-
-        <!-- 修改密碼 -->
-        <!-- <ResetPwdComponent v-if="showResetPwd" /> -->
 
         <!-- 遊戲明細 -->
         <div v-if="activeTab === 1">

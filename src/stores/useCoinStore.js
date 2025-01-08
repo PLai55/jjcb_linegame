@@ -1,24 +1,37 @@
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
-import { useMyCoins } from '@/vue-hooks/useMyCoins';
 
-export const useCoinStore = defineStore('coin', () => {
-    const coins = ref(0);
-    const isLoaded = ref(false);
+export const useCoinStore = defineStore('coin', {
+    state: () => ({
+        money: 0,
+        fortuneMoney: 0
+    }),
 
-    const fetchCoins = async () => {
-        await refreshCoins();
-    };
+    getters: {
+        formattedMoney: (state) => state.money.toLocaleString(),
+        formattedFortuneMoney: (state) => state.fortuneMoney.toLocaleString()
+    },
 
-    const refreshCoins = async () => {
-        try {
-            const myCoins = await useMyCoins();
-            coins.value = myCoins.value;
-            isLoaded.value = true;
-        } catch (error) {
-            console.error('Failed to fetch coins:', error);
+    actions: {
+        // 更新兩種錢幣的值
+        setCoins(money, fortuneMoney) {
+            console.log('Store setCoins 被調用:', { money, fortuneMoney });
+            this.money = money;
+            this.fortuneMoney = fortuneMoney;
+        },
+
+        // 重設金額
+        resetCoins() {
+            this.money = 0;
+            this.fortuneMoney = 0;
+        },
+
+        // 如果需要單獨更新某一個值
+        setMoney(money) {
+            this.money = money;
+        },
+
+        setFortuneMoney(fortuneMoney) {
+            this.fortuneMoney = fortuneMoney;
         }
-    };
-
-    return { coins, fetchCoins, refreshCoins };
+    }
 });

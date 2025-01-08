@@ -21,7 +21,7 @@ import { useLoading } from '@/vue-hooks/useLoading';
 // import GoShortcutBubble from '@/components/data-entry/bubbles/GoShortcutBubble';
 // import LineShareBubble from '@/components/data-entry/bubbles/LineShareBubble';
 
-const emit = defineEmits(['componentLoaded']);
+const emit = defineEmits(['componentLoaded', 'gameLoading']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
