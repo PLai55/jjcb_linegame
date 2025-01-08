@@ -2,36 +2,23 @@
 import { ref } from 'vue';
 import BaseDialog from './BaseDialog.vue';
 import ForgetPasswordDialog from './ForgetPasswordDialog.vue';
-
+import { lineAuth } from '@/api/login/line';
 const isOpen = defineModel();
 const forgetPasswordDialogOpen = ref(false);
 const account = ref('');
 const password = ref('');
-
-const lineLogin = () => {
-    const loginUrl = 'http://localhost:9986/api/v1/thirdparty/line/login';
-
-    // 打開新視窗
-    window.open(
-        loginUrl, // 要打開的 URL
-        '_blank' // 在新視窗中打開
-    );
-};
 </script>
 <template>
     <BaseDialog v-model="isOpen">
         <template #title>
-            <div class="text-2xl font-bold">請選擇登入方式</div>
+            <div class="text-2xl text-center font-bold">請選擇登入方式</div>
         </template>
         <template #content>
             <ul
-                class="flex flex-wrap justify-between mx-auto w-2/3 gap-y-4 px-8 py-4 items-center"
+                class="flex flex-wrap justify-center mx-auto gap-y-4 px-8 py-4 items-center"
             >
                 <li>
-                    <button
-                        class="flex items-center gap-x-4"
-                        @click="lineLogin"
-                    >
+                    <button class="flex items-center gap-x-4" @click="lineAuth">
                         <img src="@/assets/images/official/line.png" alt="" />
                         <span class="text-xl text-gray-600">LINE</span>
                     </button>
@@ -40,7 +27,7 @@ const lineLogin = () => {
             <hr class="my-4" />
 
             <form action="" class="py-4">
-                <p class="text-2xl font-bold">舊會員登入</p>
+                <p class="text-2xl font-bold text-center">舊會員登入</p>
 
                 <div
                     class="flex flex-col items-center justify-center py-4 gap-4"
@@ -76,12 +63,14 @@ const lineLogin = () => {
                         </a>
                     </div>
                 </div>
-                <button
-                    type="button"
-                    class="mt-2 px-6 py-4 bg-blue-500 text-white rounded-2xl text-2xl font-bold"
-                >
-                    會員登入
-                </button>
+                <div class="text-center">
+                    <button
+                        type="button"
+                        class="mt-2 px-6 py-4 bg-blue-500 text-white rounded-2xl text-2xl font-bold"
+                    >
+                        會員登入
+                    </button>
+                </div>
             </form>
         </template>
     </BaseDialog>

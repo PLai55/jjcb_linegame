@@ -1,8 +1,12 @@
 <script setup>
-import { RouterView, useRoute } from 'vue-router';
+import RegisterDialog from '@/components/visuals/Dialog/RegisterDialog.vue';
 import { ChevronUp } from 'lucide-vue-next';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { RouterView, useRoute } from 'vue-router';
 import { computed } from 'vue';
+
 const route = useRoute();
+const uStore = useUserInfoStore();
 
 const showScrollButton = computed(() => {
     return !route.path.startsWith('/play-now');
@@ -32,4 +36,5 @@ const scrollToTop = () => {
             <ChevronUp size="32" class="text-white text-2" />
         </button>
     </div>
+    <RegisterDialog v-model="uStore.dialog.register" />
 </template>

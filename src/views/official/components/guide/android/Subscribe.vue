@@ -21,7 +21,7 @@
                     <p>進入您的 Android 裝置設定頁面，選擇「通知與狀態列」。</p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-subscribe01.jpg"
+                        src="@/assets/images/official/android-blocking-step1.webp"
                         alt="進入您的 Android 裝置設定頁面，選擇「通知與狀態列」。"
                     />
                 </div>
@@ -43,7 +43,7 @@
                     <p>在通知與狀態列選項中，找到並點擊「通知管理」。</p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-subscribe02.jpg"
+                        src="@/assets/images/official/android-subscribe-2.webp"
                         alt="在通知與狀態列選項中，找到並點擊「通知管理」。"
                     />
                 </div>
@@ -67,7 +67,7 @@
                     </p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-subscribe03.jpg"
+                        src="@/assets/images/official/android-subscribe-3.webp"
                         alt="在通知管理列表中，搜尋或滑動找到「金金財寶」應用程式，然後點擊進入詳細設定。"
                     />
                 </div>
@@ -91,7 +91,7 @@
                     </p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-subscribe03.jpg"
+                        src="@/assets/images/official/android-subscribe-4.webp"
                         alt="將「允許通知」選項切換為開啟狀態，確保可以接收推播訊息。"
                     />
                 </div>

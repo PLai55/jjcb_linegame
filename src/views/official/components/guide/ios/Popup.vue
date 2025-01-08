@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+const activeGuideTab = defineModel();
+</script>
 <template>
     <div class="flex flex-col gap-y-4 my-10 px-4">
         <p>
@@ -29,7 +31,7 @@
                     </p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/ios-blocking01.jpg"
+                        src="@/assets/images/official/ios-blocking-1.webp"
                         alt="在您的 iPhone 上，進入「設定」，然後向下滑動找到並點選
                         Safari。"
                     />
@@ -55,7 +57,7 @@
                     </p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/ios-step1.jpg"
+                        src="@/assets/images/official/ios-blocking-2.webp"
                         alt="進入 Safari
                         設定頁面後，找到「阻擋彈出式視窗」選項，將其關閉即可。"
                     />
@@ -63,9 +65,4 @@
             </div>
         </li>
     </ol>
-    <div class="py-20">
-        <p class="text-coffee text-lg font-bold">
-            完成以上步驟後，彈出式視窗功能將恢復正常，您可以重新操作以進行相關操作！
-        </p>
-    </div>
 </template>

@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+const activeGuideTab = defineModel();
+</script>
 <template>
     <div class="my-10 px-4">
         為了確保您擁有更流暢的使用體驗，建議將您的iOS系統升級至 17.0.1
@@ -49,8 +51,9 @@
                     </p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/ios-step1.jpg"
-                        alt=""
+                        src="@/assets/images/official/ios-shortcut-1.webp"
+                        alt="點擊「分享」按鈕，進入安裝頁面後，點擊 Safari
+                        下方工具列的「分享」按鈕，展開選項列表。"
                     />
                 </div>
             </div>
@@ -69,8 +72,8 @@
                     <p>在選項列表中點擊「加入主畫面」，即完成安裝。</p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/ios-step2.jpg"
-                        alt=""
+                        src="@/assets/images/official/ios-shortcut-2.webp"
+                        alt="選擇「加入主畫面」，在選項列表中點擊「加入主畫面」，即完成安裝。"
                     />
                 </div>
             </div>
@@ -81,7 +84,14 @@
             安裝並登入後，記得啟用推播通知，隨時掌握專屬紅包與優惠資訊，不錯過任何精彩活動！
         </p>
         <button
+            type="button"
             class="flex items-center bg-coffee px-4 py-2 rounded-xl shadow-2xl text-white text-2xl"
+            @click="
+                activeGuideTab = {
+                    type: 2,
+                    label: '訂閱通知教學'
+                }
+            "
         >
             訂閱通知教學＞
         </button>

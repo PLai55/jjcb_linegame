@@ -1,8 +1,15 @@
 <script setup>
-import DividerMini from '@/components/visuals/DividerMini';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
 import AOS from 'aos';
+import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useAuthStore } from '@/stores/useAuthStore';
+import { useRouter } from 'vue-router';
+import apiService from '@/api/apiService';
+
+const uStore = useUserInfoStore();
+const aStore = useAuthStore();
 
 const images = [
     new URL('@/assets/images/official/slogan_01.png', import.meta.url).href,
@@ -151,9 +158,95 @@ const startImageRotation = () => {
     }, 3000);
 };
 
-onMounted(() => {
+const handleLineCallback = async () => {
+    const router = useRouter();
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+
+    if (!code) {
+        return;
+    }
+
+    try {
+        const tokenResult = await fetchLineToken(code);
+        if (tokenResult) {
+            await handleUserProfile(tokenResult, router);
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const fetchLineToken = async (code) => {
+    const clientId = import.meta.env.VITE_LINE_CLIENT_ID;
+    const clientSecret = import.meta.env.VITE_LINE_CLIENT_SECRET;
+    const redirectUri = import.meta.env.VITE_LINE_REDIRECT_URI;
+
+    try {
+        const result = await getLineToken({
+            grant_type: 'authorization_code',
+            code: code,
+            redirect_uri: redirectUri,
+            client_id: clientId,
+            client_secret: clientSecret
+        });
+
+        return result.data;
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const handleUserProfile = async (tokenResult, router) => {
+    const accessToken = tokenResult.access_token;
+    aStore.setLineAuthToken(tokenResult);
+
+    try {
+        const response = await getLineUserProfile(accessToken);
+        if (response.data) {
+            uStore.setLineProfile(response.data);
+
+            await handleLineLogin(tokenResult, response.data);
+            // 清除 query string
+            router.replace({ path: window.location.pathname, query: {} });
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const handleLineLogin = async (tokenResult, userProfile) => {
+    const payload = {
+        device_id: '',
+        id_token: tokenResult.id_token,
+        line_user_profile: {
+            displayName: userProfile.displayName,
+            userId: userProfile.userId,
+            pictureUrl: userProfile.pictureUrl,
+            statusMessage: userProfile.statusMessage
+        },
+        platform_code: '00000000-0000-0000-0000-000000000001' // 暫時固定
+    };
+
+    try {
+        const res = await lineLogin(payload);
+        uStore.setOfficialProfile(res.data.data);
+
+        // apiService add haeder
+        // const { token } = res.data.data;
+        // apiService.interceptors.request.use((config) => {
+        //     config.headers['pToken'] = token;
+        // });
+        uStore.setLoginStatus(true);
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+onMounted(async () => {
     startImageRotation();
     AOS.init();
+    await handleLineCallback();
 });
 </script>
 

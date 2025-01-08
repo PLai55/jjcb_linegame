@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+const activeGuideTab = defineModel();
+</script>
 <template>
     <ol class="flex flex-col items-center mx-auto space-y-8 my-10">
         <li
@@ -18,11 +20,6 @@
                         請將您的 Android 手機預設瀏覽器設定為 Chrome
                         瀏覽器，以確保安裝過程順暢。
                     </p>
-                    <img
-                        class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/qr-pwa-login.png"
-                        alt=""
-                    />
                 </div>
             </div>
         </li>
@@ -37,13 +34,13 @@
                 </span>
                 <div class="flex flex-col items-start gap-y-4">
                     <span class="text-xl text-blue-800 font-bold">
-                        點擊「更多」圖示
+                        掃描QR Code
                     </span>
-                    <p>在瀏覽器右上角，點擊「更多」按鈕，展開操作選單。</p>
+                    <p>使用手機掃描下方QR Code</p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-step1.jpg"
-                        alt=""
+                        src="@/assets/images/official/qr-pwa-login.png"
+                        alt="QR Code"
                     />
                 </div>
             </div>
@@ -60,11 +57,11 @@
                         選擇「安裝應用程式」
                     </span>
                     <p>在操作選單中點擊「安裝應用程式」，即可快速完成安裝。</p>
-                    <img
+                    <!-- <img
                         class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/android-step2.jpg"
                         alt=""
-                    />
+                    /> -->
                 </div>
             </div>
         </li>
@@ -77,7 +74,14 @@
             安裝並登入後，記得啟用推播通知，隨時掌握專屬紅包與優惠訊，不錯過任何精彩活動！
         </p>
         <button
+            type="button"
             class="flex items-center bg-coffee px-4 py-2 rounded-xl shadow-2xl text-white text-2xl"
+            @click="
+                activeGuideTab = {
+                    type: 2,
+                    label: '訂閱通知教學'
+                }
+            "
         >
             訂閱通知教學＞
         </button>

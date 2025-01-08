@@ -119,7 +119,7 @@ onMounted(() => {
             >
                 <img
                     class="min-w-[300px] max-w-[25%] lg:w-1/4 h-fit"
-                    src="@/assets/images/official/lobby.png"
+                    src="@/assets/images/official/interface.webp"
                     alt=""
                 />
                 <OperateRecursiveList :items="operate[activeTabTitle]" />

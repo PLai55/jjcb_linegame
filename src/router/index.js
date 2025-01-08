@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 // Layout
 import HomeLayout from '../views/home/layout/HomeLayout';
@@ -152,6 +153,11 @@ const routes = [
                 component: () => import('@/components/topic/TopicDetail.vue'),
                 props: true
             },
+            {
+                path: '/personal-center',
+                name: 'personal-center',
+                component: () => import('@/views/official/PersonalCenter.vue')
+            },
             ...officialMenuItems, // 用於 official nav bar 選單的群組
             officialLoginItem, // 獨立按鈕
             ...officialOthers // 其他頁面
@@ -189,11 +195,15 @@ const router = createRouter({
 // 權限保護: 沒有 token 禁止進入遊戲大廳頁面
 router.beforeEach((to, from, next) => {
     const authStore = useAuthStore();
+    const uStore = useUserInfoStore();
+    if (to.name === 'personal-center' && !uStore.isLoggin) {
+        next({ name: 'login' });
+    }
     if (to.name === 'play-now-lobby' && !authStore.isAuthenticated) {
         next({ name: 'play-now-login' });
-    } else {
-        next();
     }
+
+    next();
 });
 
 export default router;

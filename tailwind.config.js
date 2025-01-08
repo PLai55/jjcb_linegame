@@ -5,6 +5,9 @@ export default {
     content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
     theme: {
         extend: {
+            screens: {
+                xs: '575px'
+            },
             zIndex: {
                 100: '100'
             },

@@ -8,7 +8,7 @@ import Android_Shortcut from '@/views/official/components/guide/android/Shortcut
 import Android_Popup from '@/views/official/components/guide/android/Popup.vue';
 import Android_Subscribe from '@/views/official/components/guide/android/Subscribe.vue';
 import AOS from 'aos';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
 const guideList = [
     {
@@ -36,15 +36,15 @@ const systemList = [
     }
 ];
 const componentMap = {
-    捷徑教學: {
+    0: {
         iOS: iOS_Shortcut,
         Android: Android_Shortcut
     },
-    阻擋視窗教學: {
+    1: {
         iOS: iOS_Popup,
         Android: Android_Popup
     },
-    訂閱通知教學: {
+    2: {
         iOS: iOS_Subscribe,
         Android: Android_Subscribe
     }
@@ -53,14 +53,24 @@ const activeGuideTab = ref(guideList[0]);
 const activeTab = ref(systemList[0]);
 
 const currentComponent = computed(() => {
-    const guideLabel = activeGuideTab.value.label;
+    const guideType = activeGuideTab.value.type;
     const systemLabel = activeTab.value.label;
-    return componentMap[guideLabel][systemLabel];
+    return componentMap[guideType][systemLabel];
 });
 
 onMounted(() => {
     AOS.init();
 });
+
+watch(
+    () => activeGuideTab.value,
+    () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+);
 </script>
 
 <template>
@@ -100,7 +110,10 @@ onMounted(() => {
                     <hr class="border-softGreen" />
                 </div>
                 <section class="w-4/5 lg:w-2/3 mx-auto">
-                    <component :is="currentComponent" />
+                    <component
+                        :is="currentComponent"
+                        v-model="activeGuideTab"
+                    />
                 </section>
             </section>
         </section>

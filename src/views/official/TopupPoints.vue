@@ -37,6 +37,9 @@
                                     src="@/assets/images/official/qr-pwa-login.png"
                                     alt=""
                                 />
+                                <p>
+                                    畫面將自動跳轉至商城，若未自動轉導，您可至大廳內點擊「商城」按鈕，手動進入。
+                                </p>
                             </div>
                         </div>
                     </li>
@@ -51,16 +54,17 @@
                             </span>
                             <div class="flex flex-col items-start gap-y-4">
                                 <span class="text-xl text-blue-800 font-bold">
-                                    系統會自動跳轉到商城頁面
+                                    選擇儲值方式與商品
                                 </span>
+
+                                <img
+                                    class="min-w-[250px] w-1/2 mx-auto"
+                                    src="@/assets/images/official/topup-1.webp"
+                                    alt=""
+                                />
                                 <p>
                                     畫面將自動跳轉至商城，若未自動轉導，您可至大廳內點擊「商城」按鈕，手動進入。
                                 </p>
-                                <img
-                                    class="min-w-[250px] w-1/2 mx-auto"
-                                    src="@/assets/images/official/ios-step1.jpg"
-                                    alt=""
-                                />
                             </div>
                         </div>
                     </li>
@@ -75,14 +79,15 @@
                                 <span class="text-xl text-blue-800 font-bold">
                                     選擇儲值方式與商品
                                 </span>
+
+                                <img
+                                    class="min-w-[250px] w-1/2 mx-auto"
+                                    src="@/assets/images/official/topup-1.webp"
+                                    alt="選擇儲值方式與商品，進入商城後，選擇您喜愛的儲值方式與商品，即可輕鬆完成儲值！"
+                                />
                                 <p>
                                     進入商城後，選擇您喜愛的儲值方式與商品，即可輕鬆完成儲值！
                                 </p>
-                                <img
-                                    class="min-w-[250px] w-1/2 mx-auto"
-                                    src="@/assets/images/official/ios-step2.jpg"
-                                    alt=""
-                                />
                             </div>
                         </div>
                     </li>

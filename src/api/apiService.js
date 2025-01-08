@@ -1,3 +1,4 @@
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import axios from 'axios';
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL;
@@ -12,6 +13,20 @@ const apiService = axios.create({
 //         'Content-Type': 'application/json'
 //     }
 // });
+
+// apiService.interceptors.request.use(
+//     (config) => {
+//         const uStore = useUserInfoStore();
+//         const token = uStore.officialProfile.token;
+//         if (token) {
+//             config.headers['pToken'] = token;
+//         }
+//         return config;
+//     },
+//     (error) => {
+//         return Promise.reject(error);
+//     }
+// );
 
 /**
  * 通用請求方法

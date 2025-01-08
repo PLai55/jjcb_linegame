@@ -5,6 +5,9 @@ import {
     officialLoginItem,
     playNowItem
 } from '@/router/index.js';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+const uStore = useUserInfoStore();
 
 const openPlayNow = () => {
     const url = '/play-now/login';
@@ -39,13 +42,19 @@ const openPlayNow = () => {
         </ul>
 
         <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
-            <li class="btn-login px-[26px] mt-[12px] font-stretch-90">
-                <a @click="isRegisterDialogOpen = true" class="cursor-pointer">
+            <li
+                v-if="!uStore.isLoggin"
+                class="btn-login px-[26px] mt-[12px] font-stretch-90"
+            >
+                <a
+                    @click="uStore.dialog.register = true"
+                    class="cursor-pointer"
+                >
                     {{ officialLoginItem.label }}
                 </a>
-                <!-- <RouterLink :to="officialLoginItem.path" class="font-bold">
-                    {{ officialLoginItem.label }}
-                </RouterLink> -->
+            </li>
+            <li class="btn-login px-[26px] mt-[12px] font-stretch-90" v-else>
+                <RouterLink to="/personal-center">個人中心</RouterLink>
             </li>
             <li class="px-[26px] pt-[12px]">
                 <button

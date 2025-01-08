@@ -19,8 +19,8 @@
                     </p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-blocking01.jpg"
-                        alt="點擊 Chrome 瀏覽器右上角的「更多」圖示（三個垂直點）。"
+                        src="@/assets/images/official/android-step1.webp"
+                        alt="點擊右上角「更多」按鈕"
                     />
                 </div>
             </div>
@@ -38,12 +38,13 @@
                     <span class="text-xl text-blue-800 font-bold">
                         選擇「網站設定」
                     </span>
-                    <p>在下拉選單中，找到並點選「網站設定」。</p>
+                    <p>下拉找尋「網站設定」</p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-blocking02.jpg"
-                        alt=""
+                        src="@/assets/images/official/android-blocking-step1.webp"
+                        alt="選擇「網站設定」，下拉找尋「網站設定」，在下拉選單中，找到並點選「網站設定」。"
                     />
+                    <p>在下拉選單中，找到並點選「網站設定」。</p>
                 </div>
             </div>
         </li>
@@ -59,11 +60,11 @@
                         允許彈出式視窗與重新導向
                     </span>
                     <p>
-                        在網站設定頁面，找到「彈出式視窗與重新導向」選項，點擊後將其設為「允許」。
+                        在網站設定頁面，找到「彈出式視窗與重新導向」選項，點擊後將其設為「允許」。。
                     </p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-step2.jpg"
+                        src="@/assets/images/official/android-blocking-step2.webp"
                         alt="在網站設定頁面，找到「彈出式視窗與重新導向」選項，點擊後將其設為「允許」。"
                     />
                 </div>

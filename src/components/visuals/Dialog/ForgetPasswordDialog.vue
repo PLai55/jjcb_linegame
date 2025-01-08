@@ -6,7 +6,7 @@ const isOpen = defineModel();
 <template>
     <BaseDialog v-model="isOpen">
         <template #title>
-            <div class="text-xl font-bold">忘記密碼</div>
+            <div class="text-xl font-bold text-center">忘記密碼</div>
         </template>
         <template #content>
             <div class="flex flex-col items-center gap-y-4">

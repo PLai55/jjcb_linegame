@@ -36,6 +36,10 @@ const gameList = computed(() => {
 
     return allGames.filter((game) => game.type === activeTab.value.type);
 });
+
+const getImagePath = (path) => {
+    return new URL(path.replace('@', '/src'), import.meta.url).href;
+};
 onMounted(() => {
     AOS.init();
 });
@@ -168,9 +172,8 @@ onMounted(() => {
                     >
                         <img
                             class="w-36 h-36 rounded-2xl hover:drop-shadow-xl"
-                            type="image/webp"
                             loading="lazy"
-                            :src="game.image"
+                            :src="getImagePath(game.image)"
                             :alt="game.name"
                         />
                     </li>

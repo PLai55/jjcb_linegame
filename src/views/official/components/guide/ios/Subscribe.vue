@@ -21,12 +21,12 @@
                         開啟「設定」應用程式
                     </span>
                     <p>進入 iPhone 的「設定」，選擇「通知」。</p>
-                    <img
+                    <!-- <img
                         class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/ios-subscribe01.jpg"
                         alt="在您的 iPhone 上，進入「設定」，然後向下滑動找到並點選
                         Safari。"
-                    />
+                    /> -->
                 </div>
             </div>
         </li>
@@ -44,12 +44,12 @@
                         找到「金金財寶」選項
                     </span>
                     <p>在通知列表中找到「金金財寶」，並點擊進入。</p>
-                    <img
+                    <!-- <img
                         class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/ios-subscribe02.jpg"
                         alt="進入 Safari
                         設定頁面後，找到「阻擋彈出式視窗」選項，將其關閉即可。"
-                    />
+                    /> -->
                 </div>
             </div>
         </li>
@@ -69,12 +69,12 @@
                     <p>
                         將「允許通知」選項切換為開啟狀態，確保您能接收相關推播訊息。
                     </p>
-                    <img
+                    <!-- <img
                         class="min-w-[250px] w-1/2 mx-auto"
                         src="@/assets/images/official/ios-subscribe03.jpg"
                         alt="進入 Safari
                         設定頁面後，找到「阻擋彈出式視窗」選項，將其關閉即可。"
-                    />
+                    /> -->
                 </div>
             </div>
         </li>

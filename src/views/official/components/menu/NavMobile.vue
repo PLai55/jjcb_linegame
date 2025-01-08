@@ -1,12 +1,15 @@
 <script setup>
 import { ref } from 'vue';
-import { AlignJustify, X } from 'lucide-vue-next';
+import { AlignJustify, X, Mail } from 'lucide-vue-next';
 import { RouterLink } from 'vue-router';
 import {
     officialMenuItems,
     officialLoginItem,
     playNowItem
 } from '@/router/index.js';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+const uStore = useUserInfoStore();
 
 const openPlayNow = () => {
     const url = '/play-now/login';
@@ -22,13 +25,11 @@ const emit = defineEmits(['update:modelValue']);
 
 const isMenuOpen = ref(props.modelValue);
 const openMenu = () => {
-    console.log('open menu');
     isMenuOpen.value = true;
     emit('update:modelValue', isMenuOpen.value);
 };
 
 const closeMenu = () => {
-    console.log('close menu');
     isMenuOpen.value = false;
     emit('update:modelValue', isMenuOpen.value);
 };
@@ -58,6 +59,7 @@ const closeMenu = () => {
                         v-for="item in officialMenuItems"
                         :key="item.label"
                         :to="item.path"
+                        @click="isMenuOpen = false"
                         class="font-extrabold"
                     >
                         <li
@@ -78,13 +80,22 @@ const closeMenu = () => {
 
             <div class="w-full h-fit top-0 mt-[120px]">
                 <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
-                    <li class="btn-login px-[26px] mt-[12px] font-stretch-90">
-                        <RouterLink
-                            :to="officialLoginItem.path"
-                            class="font-bold"
+                    <li
+                        v-if="!uStore.isLoggin"
+                        class="btn-login px-[26px] mt-[12px] font-stretch-90"
+                    >
+                        <a
+                            @click="uStore.dialog.register = true"
+                            class="cursor-pointer"
                         >
                             {{ officialLoginItem.label }}
-                        </RouterLink>
+                        </a>
+                    </li>
+                    <li
+                        class="btn-login px-[26px] mt-[12px] font-stretch-90"
+                        v-else
+                    >
+                        <RouterLink to="/personal-center">個人中心</RouterLink>
                     </li>
                     <li class="px-[26px] pt-[12px]">
                         <button
@@ -96,6 +107,40 @@ const closeMenu = () => {
                         </button>
                     </li>
                 </ul>
+            </div>
+            <div class="flex flex-col text-left text-sm pl-7 gap-y-4">
+                <a
+                    href="mailto:9453vip@heyungame.com"
+                    class="flex items-center gap-x-2 w-fit"
+                >
+                    <Mail :size="32" class="text-white" />
+                    <div class="flex flex-col">
+                        <span class="text-shadow-custom text-yellow-300">
+                            客服信箱
+                        </span>
+                        <span class="text-shadow-custom text-white">
+                            CS@9453vip.com
+                        </span>
+                    </div>
+                </a>
+                <a
+                    href="mailto:9453vip@heyungame.com"
+                    class="flex items-center gap-x-2 w-fit"
+                >
+                    <img
+                        src="@/assets/images/official/line.png"
+                        class="w-8 h-8"
+                        alt="LINE"
+                    />
+                    <div class="flex flex-col">
+                        <span class="text-shadow-custom text-yellow-300">
+                            官方LINE@
+                        </span>
+                        <span class="text-shadow-custom text-white">
+                            @9453vip
+                        </span>
+                    </div>
+                </a>
             </div>
         </div>
     </div>
