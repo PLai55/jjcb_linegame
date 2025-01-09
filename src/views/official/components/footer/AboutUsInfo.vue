@@ -23,7 +23,7 @@ const aboutUsItems = [
         name: '官方LINE@',
         info: '@9453vip >',
         icon: MessageCircle,
-        link: 'https://www.9453vip.com/'
+        link: 'https://lin.ee/3ysUKiO'
     },
     {
         name: 'Facebook',

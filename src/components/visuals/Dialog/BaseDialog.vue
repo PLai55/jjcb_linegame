@@ -30,7 +30,7 @@ watch(
 <template>
     <dialog
         ref="dialogRef"
-        class="fixed z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-1/3 p-4 rounded-xl drop-shadow-xl"
+        class="fixed z-50 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full lg:w-1/3 p-4 rounded-xl drop-shadow-xl"
         @click="handleBackdropClick"
     >
         <button

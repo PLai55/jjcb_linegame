@@ -53,6 +53,8 @@ html {
         text-shadow: 1px 1px 0 #fff8e4;
         font-weight: 800;
     }
+
+    scroll-behavior: smooth;
 }
 
 *,

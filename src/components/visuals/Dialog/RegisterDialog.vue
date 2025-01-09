@@ -32,7 +32,7 @@ const password = ref('');
                 <div
                     class="flex flex-col items-center justify-center py-4 gap-4"
                 >
-                    <div class="flex items-center gap-x-2">
+                    <div class="flex flex-col xs:flex-row items-center gap-x-2">
                         <label class="text-lg" for="account">帳號</label>
                         <input
                             id="account"
@@ -43,7 +43,7 @@ const password = ref('');
                         />
                     </div>
                     <div
-                        class="w-full flex justify-center items-center gap-x-2 relative"
+                        class="w-full flex flex-col xs:flex-row justify-center items-center gap-2 xs:pl-16"
                     >
                         <label class="text-lg whitespace-nowrap" for="password">
                             密碼
@@ -56,7 +56,7 @@ const password = ref('');
                             v-model="password"
                         />
                         <a
-                            class="absolute right-24 text-sm text-blue-500 whitespace-nowrap cursor-pointer"
+                            class="text-sm text-blue-500 whitespace-nowrap cursor-pointer"
                             @click="forgetPasswordDialogOpen = true"
                         >
                             忘記密碼

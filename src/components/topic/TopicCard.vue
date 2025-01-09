@@ -22,10 +22,10 @@ const props = defineProps({
             </div>
         </div>
         <div
-            class="w-full flex justify-between items-end bg-white rounded-b-xl px-4 pt-8 pb-1"
+            class="w-full flex justify-between items-end bg-white text-sm rounded-b-xl px-4 pt-8 pb-1"
         >
-            <span>{{ topicData.date }}</span>
-            <span>詳細內容 ></span>
+            <span class="font-bold">{{ topicData.date }}</span>
+            <span class="font-bold">詳細內容 ></span>
         </div>
     </div>
 </template>

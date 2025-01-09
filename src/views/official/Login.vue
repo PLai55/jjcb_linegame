@@ -1,15 +1,13 @@
 <script setup>
-import { LaptopMinimalCheck } from 'lucide-vue-next';
-import { onMounted, ref } from 'vue';
 import AOS from 'aos';
+import { LaptopMinimalCheck } from 'lucide-vue-next';
+import EventDialog from '@/components/visuals/Dialog/EventDialog.vue';
+import { onMounted, ref, useTemplateRef } from 'vue';
 import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useRouter } from 'vue-router';
-import apiService from '@/api/apiService';
-
-const uStore = useUserInfoStore();
-const aStore = useAuthStore();
+import { openPlayNow } from '@/utils/common';
 
 const images = [
     new URL('@/assets/images/official/slogan_01.png', import.meta.url).href,
@@ -150,6 +148,11 @@ const games = [
         ).href
     }
 ];
+
+const uStore = useUserInfoStore();
+const aStore = useAuthStore();
+
+const showEventDialog = ref(false);
 const currentImageIndex = ref(0);
 
 const startImageRotation = () => {
@@ -238,9 +241,17 @@ const handleLineLogin = async (tokenResult, userProfile) => {
     }
 };
 
+const isShowReminderDialog = () => {
+    const isChecked = localStorage.getItem('hideReminder');
+    if (!isChecked) {
+        showEventDialog.value = true;
+    }
+};
+
 onMounted(async () => {
-    startImageRotation();
     AOS.init();
+    startImageRotation();
+    isShowReminderDialog();
     await handleLineCallback();
 });
 </script>
@@ -298,6 +309,7 @@ onMounted(async () => {
                 <button
                     class="px-6 py-4 bg-gradient-emerald shadow-custom-glow text-white text-shadow-custom text-2xl rounded-2xl"
                     tpye="button"
+                    @click="openPlayNow"
                 >
                     網頁版立即玩
                 </button>
@@ -393,7 +405,7 @@ onMounted(async () => {
                         class="w-[200px] lg:w-[300px] flex justify-center relative z-10 overflow-hidden rounded-2xl before:absolute before:-translate-y-2/3 before:-translate-x-3/4 before:z-[2] before:block before:w-1/2 before:h-full before:bg-gradient-shine before:skew-x-[-25deg] before:hover:will-change-transform before:hover:animate-shine after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0"
                     >
                         <RouterLink
-                            to="/login"
+                            to="/about-game"
                             class="w-full flex justify-center"
                         >
                             <div class="relative flex justify-center">
@@ -472,6 +484,7 @@ onMounted(async () => {
             </div>
         </div>
     </main>
+    <EventDialog v-model="showEventDialog" />
 </template>
 
 <style scoped>
