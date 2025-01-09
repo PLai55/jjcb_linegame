@@ -2,6 +2,7 @@
 import { Share2, Copy } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { getVIPImage } from '@/utils/common';
 const uStore = useUserInfoStore();
 
 const userProfile = computed(() => uStore.officialProfile);
@@ -95,7 +96,7 @@ const formatWithCommas = (number) => {
                             type="text"
                             disabled
                             class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                            value="091234566778"
+                            value=""
                         />
                     </li>
                     <li class="flex flex-col xs:flex-row items-center">
@@ -109,7 +110,11 @@ const formatWithCommas = (number) => {
                     </li>
                     <li class="flex flex-col xs:flex-row items-center">
                         <span class="inline-block xs:w-28">VIP：</span>
-                        <span>VIP6</span>
+                        <img
+                            class="w-20 h-10"
+                            :src="getVIPImage(uStore.officialProfile.vip)"
+                            alt="VIP Level"
+                        />
                     </li>
                     <li class="flex flex-col xs:flex-row items-center">
                         <span class="inline-block xs:w-28">暱稱：</span>

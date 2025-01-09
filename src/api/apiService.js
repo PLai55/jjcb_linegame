@@ -7,27 +7,6 @@ const apiService = axios.create({
     baseURL: apiUrl
 });
 
-// const apiService = axios.create({
-//     baseURL: apiUrl,
-//     headers: {
-//         'Content-Type': 'application/json'
-//     }
-// });
-
-// apiService.interceptors.request.use(
-//     (config) => {
-//         const uStore = useUserInfoStore();
-//         const token = uStore.officialProfile.token;
-//         if (token) {
-//             config.headers['pToken'] = token;
-//         }
-//         return config;
-//     },
-//     (error) => {
-//         return Promise.reject(error);
-//     }
-// );
-
 /**
  * 通用請求方法
  * @param {string} method - HTTP 方法（GET、POST、PUT、DELETE 等）

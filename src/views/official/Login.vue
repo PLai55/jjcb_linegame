@@ -258,7 +258,9 @@ onMounted(async () => {
 
 <template>
     <main class="flex flex-col w-full">
-        <div class="relative h-[800px] w-screen bg-main bg-no-repeat bg-top">
+        <div
+            class="relative h-[800px] w-screen bg-main bg-cover bg-no-repeat bg-top"
+        >
             <transition-group
                 name="fade"
                 tag="div"
@@ -273,11 +275,11 @@ onMounted(async () => {
                 />
             </transition-group>
             <div
-                class="absolute inset-y-0 bg-maskA w-full bg-no-repeat bg-bottom"
+                class="absolute inset-y-0 bg-maskA w-full bg-no-repeat bg-cover bg-bottom"
             ></div>
         </div>
         <section
-            class="flex flex-col items-center gap-y-60 w-full pt-20 relative bg-maskB bg-no-repeat z-10"
+            class="flex flex-col items-center gap-y-60 w-full pt-20 relative bg-maskB bg-no-repeat bg-cover z-10"
         >
             <img
                 data-aos="fade-up"
@@ -460,7 +462,7 @@ onMounted(async () => {
                 </ul>
             </div>
         </section>
-        <div class="hidden lg:block fixed z-20 bottom-36">
+        <div class="hidden xl:block fixed z-20 bottom-36">
             <RouterLink to="/topup-points">
                 <img
                     class="h-36"
@@ -469,7 +471,7 @@ onMounted(async () => {
                 />
             </RouterLink>
         </div>
-        <div class="hidden lg:block fixed z-20 bottom-36 right-10">
+        <div class="hidden xl:block fixed z-20 bottom-36 right-10">
             <div class="flex flex-col items-center">
                 <div
                     class="bg-jackpot01 bg-contain bg-bottom p-4 bg-no-repeat text-white flex justify-center items-center text-sm h-12"

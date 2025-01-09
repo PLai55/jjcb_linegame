@@ -75,7 +75,7 @@ const handleReminderCheck = () => {
         </template>
         <template #footer>
             <div class="flex flex-col items-center gap-y-4">
-                <div class="flex lg:w-2/3 justify-around">
+                <div class="flex flex-col lg:flex-row gap-y-4 lg:w-2/3 justify-around">
                     <a href="https://lin.ee/3ysUKiO" target="_blank" class="px-8 py-4 text-xl bg-green-500 text-white rounded-xl">立即申請</a>
                     <button type="button" class="px-8 py-4 text-xl bg-gray-400 text-white rounded-xl" @click="isOpen = false">下次再說</button>
                 </div>
@@ -85,7 +85,6 @@ const handleReminderCheck = () => {
                         已經申請，不再提醒
                     </label>
                 </div>
-
             </div>
         </template>
     </BaseDialog>

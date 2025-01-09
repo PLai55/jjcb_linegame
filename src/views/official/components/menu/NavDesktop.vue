@@ -5,7 +5,7 @@ import {
     officialLoginItem,
     playNowItem
 } from '@/router/index.js';
-import { openPlayNow } from '@/utils/common';
+import { openPlayNow, getVIPImage } from '@/utils/common';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const uStore = useUserInfoStore();
@@ -45,8 +45,19 @@ const uStore = useUserInfoStore();
                     {{ officialLoginItem.label }}
                 </a>
             </li>
-            <li class="btn-login px-[26px] mt-[12px] font-stretch-90" v-else>
-                <RouterLink to="/personal-center">個人中心</RouterLink>
+            <li class="px-6 font-stretch-90" v-else>
+                <RouterLink to="/personal-center">
+                    <div class="flex flex-col">
+                        <img
+                            class="w-20 h-10"
+                            :src="getVIPImage(uStore.officialProfile.vip)"
+                            alt="VIP Level"
+                        />
+                        <span class="font-bold text-lg text-red-600">
+                            {{ uStore.officialProfile.nickName }}
+                        </span>
+                    </div>
+                </RouterLink>
             </li>
             <li class="px-[26px] pt-[12px]">
                 <button

@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import BaseDialog from './BaseDialog.vue';
 import ForgetPasswordDialog from './ForgetPasswordDialog.vue';
 import { lineAuth } from '@/api/login/line';
+
 const isOpen = defineModel();
 const forgetPasswordDialogOpen = ref(false);
 const account = ref('');
@@ -39,6 +40,7 @@ const password = ref('');
                             type="text"
                             class="text-lg p-1.5 border border-gray-300 rounded-lg"
                             placeholder="請輸入帳號"
+                            autocomplete="username"
                             v-model="account"
                         />
                     </div>
@@ -53,6 +55,7 @@ const password = ref('');
                             type="password"
                             class="text-lg p-1.5 border border-gray-300 rounded-lg"
                             placeholder="請輸入密碼"
+                            autocomplete="current-password"
                             v-model="password"
                         />
                         <a

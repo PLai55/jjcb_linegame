@@ -15,7 +15,8 @@ export const useUserInfoStore = defineStore('userInfo', {
             seqUserId: null,
             token: '',
             userId: '',
-            userName: ''
+            userName: '',
+            vip: null
         },
         lineProfile: {
             userId: '',
@@ -46,6 +47,7 @@ export const useUserInfoStore = defineStore('userInfo', {
             this.officialProfile.token = newProfile.token || '';
             this.officialProfile.userId = newProfile.user_id || '';
             this.officialProfile.userName = newProfile.user_name || '';
+            this.officialProfile.vip = newProfile.vip || null;
         },
         setLineProfile(newProfile) {
             this.lineProfile.userId = newProfile.userId || '';

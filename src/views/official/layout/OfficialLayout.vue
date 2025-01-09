@@ -6,12 +6,12 @@ import Footer from '../components/Footer';
 
 <template>
     <div
-        class="official-bg w-full h-full text-center overflow-y-auto overflow-x-hidden"
+        class="bg-official bg-no-repeat bg-cover w-full h-full text-center overflow-y-auto overflow-x-hidden"
     >
         <Menu />
-        <div class="">
+        <div>
             <div class="flex justify-center">
-                <RouterView class="router-view" />
+                <RouterView />
             </div>
             <Footer class="w-full" />
         </div>
@@ -24,12 +24,6 @@ import Footer from '../components/Footer';
     padding-left: 100px;
     padding-right: 100px;
 } */
-
-.official-bg {
-    background-image: url('@/assets/images/official/bg.jpg');
-    background-size: cover;
-    background-repeat: no-repeat;
-}
 
 /* 最小桌機以上 */
 @media only screen and (min-width: 1280px) {

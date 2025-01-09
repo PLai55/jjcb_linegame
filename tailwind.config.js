@@ -41,6 +41,7 @@ export default {
                 pineappleYellow: '#fbc323'
             },
             backgroundImage: {
+                official: "url('../src/assets/images/official/bg.jpg')",
                 navBg: "url('../src/assets/images/official/header-bg.jpg')",
                 main: "url('../src/assets/images/official/main_bg.jpg')",
                 maskA: "url('../src/assets/images/official/mask_a.png')",
