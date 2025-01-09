@@ -117,7 +117,7 @@ const partner = [
 const games = [
     {
         title: '老虎機',
-        link: '',
+        link: 'tiger',
         images: new URL(
             '@/assets/images/official/index_slot.jpg',
             import.meta.url
@@ -125,7 +125,7 @@ const games = [
     },
     {
         title: '捕魚機',
-        link: '',
+        link: 'fish',
         images: new URL(
             '@/assets/images/official/index_arcade.jpg',
             import.meta.url
@@ -133,7 +133,7 @@ const games = [
     },
     {
         title: '棋牌',
-        link: '',
+        link: 'board',
         images: new URL(
             '@/assets/images/official/index_poker.jpg',
             import.meta.url
@@ -141,7 +141,7 @@ const games = [
     },
     {
         title: '休閒益智',
-        link: '',
+        link: 'casual',
         images: new URL(
             '@/assets/images/official/index_sport.jpg',
             import.meta.url
@@ -407,7 +407,10 @@ onMounted(async () => {
                         class="w-[200px] lg:w-[300px] flex justify-center relative z-10 overflow-hidden rounded-2xl before:absolute before:-translate-y-2/3 before:-translate-x-3/4 before:z-[2] before:block before:w-1/2 before:h-full before:bg-gradient-shine before:skew-x-[-25deg] before:hover:will-change-transform before:hover:animate-shine after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0"
                     >
                         <RouterLink
-                            to="/about-game"
+                            :to="{
+                                path: '/about-game',
+                                query: { link: game.link }
+                            }"
                             class="w-full flex justify-center"
                         >
                             <div class="relative flex justify-center">

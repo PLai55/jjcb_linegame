@@ -1,8 +1,11 @@
 <script setup>
 import Tabs from '@/components/visuals/Tabs.vue';
 import allGames from '@/assets/data/allGames.json';
-import { computed, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 import AOS from 'aos';
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
 
 const gameTypeList = [
     {
@@ -46,8 +49,27 @@ const gameList = computed(() => {
     return games.filter((game) => game.type === activeTab.value.type);
 });
 
+const scrollTo = () => {
+    const selector = `#${route.query.link}`;
+
+    nextTick(() => {
+        const targetElement = document.querySelector(selector);
+
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+    });
+};
+
 onMounted(() => {
     AOS.init();
+
+    setTimeout(() => {
+        scrollTo();
+    }, 300);
 });
 </script>
 
@@ -74,6 +96,7 @@ onMounted(() => {
             data-aos="fade-up"
             data-aos-duration="1500"
             class="w-full flex flex-col lg:flex-row justify-between items-center py-6"
+            id="tiger"
         >
             <div class="lg:w-3/5 flex flex-col gap-y-4 lg:pr-32">
                 <h2
@@ -97,6 +120,7 @@ onMounted(() => {
             data-aos-offset="500"
             data-aos-duration="1500"
             class="w-full flex flex-col lg:flex-row justify-between items-center py-6"
+            id="fish"
         >
             <div class="order-2 lg:order-1 lg:w-2/5">
                 <img src="@/assets/images/game/game_poker.png" alt="" />
@@ -121,6 +145,7 @@ onMounted(() => {
             data-aos-offset="500"
             data-aos-duration="1500"
             class="w-full flex flex-col lg:flex-row justify-between items-center py-6 gap-y-4"
+            id="board"
         >
             <div class="order-1 lg:w-3/5 flex flex-col gap-y-4 lg:pr-32">
                 <h2
@@ -143,6 +168,7 @@ onMounted(() => {
             data-aos-offset="500"
             data-aos-duration="1500"
             class="w-full flex flex-col lg:flex-row justify-between items-center py-6 gap-y-4"
+            id="casual"
         >
             <div class="order-2 lg:order-1 lg:w-2/5">
                 <img src="@/assets/images/game/game_mahjong.png" alt="" />

@@ -186,9 +186,11 @@ const router = createRouter({
     scrollBehavior(to, from, savedPosition) {
         if (savedPosition) {
             return savedPosition;
-        } else {
-            return { top: 0 };
         }
+        if (to.query.link) {
+            return false; // 禁止自動滾動
+        }
+        return { top: 0 };
     }
 });
 
