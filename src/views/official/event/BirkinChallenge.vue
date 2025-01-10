@@ -16,6 +16,7 @@ const eventPhase = [
     {
         step: 1,
         isLock: false,
+        isExpired: false,
         name: '第一階段',
         startTime: '2025-01-20 00:00:00',
         endTime: '2025-02-19 23:59:59',
@@ -56,6 +57,7 @@ const eventPhase = [
     {
         step: 2,
         isLock: true,
+        isExpired: false,
         startTime: '2025-02-20 00:00:00',
         endTime: '2025-03-19 23:59:59',
         name: '第二階段',
@@ -108,6 +110,7 @@ const eventPhase = [
     {
         step: 3,
         isLock: true,
+        isExpired: false,
         name: '第三階段',
         startTime: '2025-03-20 00:00:00',
         endTime: '2025-04-19 23:59:59',
@@ -166,6 +169,7 @@ const eventPhase = [
     {
         step: 4,
         isLock: true,
+        isExpired: false,
         name: '第四階段',
         startTime: '2025-04-20 00:00:00',
         endTime: '2025-05-19 23:59:59',
@@ -230,6 +234,7 @@ const eventPhase = [
     {
         step: 5,
         isLock: true,
+        isExpired: false,
         name: '第五階段',
         startTime: '2025-05-20 00:00:00',
         endTime: '2025-06-19 23:59:59',
@@ -336,6 +341,17 @@ const activePhaseContent = computed(() => {
     return eventPhase.find((phase) => phase.step === activePhase.value);
 });
 
+const userProfile = computed(() => uStore.officialProfile);
+
+const copyInviteCode = async () => {
+    try {
+        if (userProfile.value.inviteCode !== '') {
+            await navigator.clipboard.writeText(userProfile.value.inviteCode);
+            alert('邀請碼已複製！');
+        }
+    } catch (err) {}
+};
+
 const updateEventPhases = (phases) => {
     const now = new Date();
 
@@ -343,9 +359,21 @@ const updateEventPhases = (phases) => {
         if (phase.startTime && phase.endTime) {
             const startTime = new Date(phase.startTime);
             const endTime = new Date(phase.endTime);
-            phase.isLock = now < startTime || now > endTime;
+
+            // 如果未解鎖且當前時間已超過 startTime，則解鎖
+            if (!phase.isLock && now >= startTime && now <= endTime) {
+                phase.isLock = false; // 保持解鎖狀態
+            } else if (now > endTime) {
+                // 如果時間已超過 endTime，設置為過期
+                phase.isExpired = true;
+            } else {
+                // 保持鎖定
+                phase.isLock = true;
+                phase.isExpired = false; // 未過期
+            }
         } else {
-            phase.isLock = true;
+            phase.isLock = true; // 如果沒有時間，保持鎖定
+            phase.isExpired = false; // 不設為過期
         }
     });
 };
@@ -399,7 +427,7 @@ onMounted(() => {
                         type="button"
                         v-for="(phase, index) in eventPhase"
                         :key="`step__${index}`"
-                        class="w-2/3 xl:w-fit flex items-center justify-center px-6 py-2 text-white rounded-xl shadow-xl"
+                        class="w-2/3 xl:w-40 flex items-center justify-center px-6 py-2 text-white rounded-xl shadow-xl"
                         :class="{
                             'bg-royalPurple': activePhase === phase.step,
                             'bg-amethyst': !phase.isLock,
@@ -408,11 +436,11 @@ onMounted(() => {
                         :disabled="phase.isLock"
                         @click="activePhase = phase.step"
                     >
-                        <span class="font-bold text-lg mr-2">
+                        <span class="font-bold text-lg">
                             {{ phase.name }}
                         </span>
                         <Lock
-                            v-if="phase.isLock"
+                            v-if="!phase.isLock"
                             :size="20"
                             class="ml-auto"
                         ></Lock>
@@ -443,10 +471,10 @@ onMounted(() => {
                     <SectionContent>
                         <template #content>
                             <div
-                                class="w-full flex items-center gap-x-2 relative"
+                                class="w-full flex flex-col xl:flex-row items-center gap-x-2 relative"
                             >
                                 <img
-                                    class="w-fit h-fit"
+                                    class="w-fit h-fit mb-2"
                                     :src="
                                         getVIPImage(uStore.officialProfile.vip)
                                     "
@@ -519,6 +547,7 @@ onMounted(() => {
                                     </li>
                                 </ul>
                                 <div
+                                    v-if="activePhaseContent.isExpired"
                                     class="absolute w-full h-full top-1/2 left-1/2 rounded-xl -translate-x-1/2 -translate-y-1/2 flex justify-center items-center"
                                 >
                                     <img
@@ -543,12 +572,13 @@ onMounted(() => {
                                 <span class="text-3xl font-bold">
                                     我的邀請碼
                                 </span>
-                                <input
-                                    type="text"
-                                    class="py-1 rounded-2xl w-full xs:w-fit text-center text-lg bg-lightLavender text-dustyPurple"
-                                    disabled
-                                    v-model="uStore.officialProfile.inviteCode"
-                                />
+                                <button
+                                    type="button"
+                                    class="py-1 px-8 rounded-2xl w-full xs:w-fit text-center text-lg bg-lightLavender text-dustyPurple"
+                                    @click="copyInviteCode"
+                                >
+                                    {{ userProfile.inviteCode }}
+                                </button>
                             </div>
                         </div>
                     </div>
