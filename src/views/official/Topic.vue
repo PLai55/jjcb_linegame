@@ -61,22 +61,24 @@ onMounted(() => {
         data-aos-duration="1500"
         class="w-full pt-[200px]"
     >
-        <section class="w-2/3 mx-auto">
-            <h1 class="title">主題介紹</h1>
+        <section class="lg:w-2/3 mx-auto">
+            <span class="text-5xl xs:text-6xl font-bold text-shadow-title">
+                主題介紹
+            </span>
             <DividerMini />
             <div class="lg:w-3/5 flex justify-around mx-auto">
                 <Tabs :tab-list="topicList" v-model="activeTab" />
             </div>
             <hr class="border-softGreen" />
         </section>
-        <section class="w-4/5 py-10 mx-auto">
+        <section class="lg:w-4/5 py-10 mx-auto px-4">
             <ul
-                class="flex flex-col items-center lg:flex-row flex-nowrap lg:flex-wrap gap-y-16"
+                class="flex flex-col justify-center items-center lg:flex-row lg:flex-wrap gap-y-10 gap-x-4"
             >
                 <li
                     v-for="topic in filterTopicList"
                     :key="`topicIndex__${topic.id}`"
-                    class="w-2/3 lg:w-1/3 px-8"
+                    class="w-full xs:w-2/3 lg:w-30 min-w-[350px]"
                 >
                     <RouterLink :to="`/topic/${topic.id}`">
                         <TopicCard :topic-data="topic" />

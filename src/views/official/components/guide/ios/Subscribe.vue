@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+const activeGuideTab = defineModel();
+</script>
 <template>
     <div class="flex flex-col gap-y-4 my-10 px-4">
         <p>

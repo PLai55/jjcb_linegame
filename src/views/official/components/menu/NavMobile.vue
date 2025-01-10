@@ -74,11 +74,11 @@ const closeMenu = () => {
                 <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
                     <li
                         v-if="!uStore.isLoggin"
-                        class="btn-login px-[26px] mt-[12px] font-stretch-90"
+                        class="btn-login px-6 mt-3 font-stretch-90"
                     >
                         <a
                             @click="uStore.dialog.register = true"
-                            class="cursor-pointer"
+                            class="cursor-pointer font-bold"
                         >
                             {{ officialLoginItem.label }}
                         </a>
@@ -99,7 +99,7 @@ const closeMenu = () => {
                             </div>
                         </RouterLink>
                     </li>
-                    <li class="px-[26px] pt-[12px]">
+                    <li class="px-6 pt-3">
                         <button
                             type="button"
                             @click="openPlayNow"
@@ -110,7 +110,7 @@ const closeMenu = () => {
                     </li>
                 </ul>
             </div>
-            <div class="flex flex-col text-left text-sm pl-7 gap-y-4">
+            <div class="flex flex-col text-left text-sm pl-7 gap-y-4 mt-4">
                 <a
                     href="mailto:9453vip@heyungame.com"
                     class="flex items-center gap-x-2 w-fit"

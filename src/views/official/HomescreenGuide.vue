@@ -102,7 +102,11 @@ watch(
                 :key="activeGuideTab.type"
             >
                 <div>
-                    <h1 class="title">{{ activeGuideTab.label }}</h1>
+                    <span
+                        class="text-5xl text-shadow-title font-bold xs:text-6xl"
+                    >
+                        {{ activeGuideTab.label }}
+                    </span>
                     <DividerMini />
                     <div class="lg:w-1/3 flex justify-center mx-auto">
                         <Tabs :tab-list="systemList" v-model="activeTab" />

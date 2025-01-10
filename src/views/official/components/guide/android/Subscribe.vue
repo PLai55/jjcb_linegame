@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+const activeGuideTab = defineModel();
+</script>
 <template>
     <div class="text-red-500 font-bold my-10">
         注意：由於每個 Android

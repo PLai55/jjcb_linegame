@@ -320,7 +320,9 @@ onMounted(async () => {
                 class="absolute top-4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex justify-center items-center lg:hidden"
             >
                 <button
-                    class="flex flex-col items-center px-16 py-4 bg-gradient-emerald shadow-custom-glow text-white text-shadow-custom text-2xl rounded-2xl"
+                    class="flex flex-col items-center min-w-60 px-12 py-4 bg-gradient-emerald shadow-custom-glow text-white text-shadow-custom text-2xl rounded-2xl"
+                    type="button"
+                    @click="openPlayNow"
                 >
                     <LaptopMinimalCheck class="shadow-2xl" :size="48" />
                     <span class="text-2xl font-bold">網頁版</span>

@@ -38,10 +38,6 @@ const aboutUsItems = [
         link: 'https://www.instagram.com/goldent9453/'
     }
 ];
-
-const handleClick = () => {
-    console.log('handle');
-};
 </script>
 
 <template>

@@ -1,4 +1,5 @@
 <script setup>
+import router from '@/router';
 import { ref, onMounted, computed } from 'vue';
 import { useRoute } from 'vue-router';
 
@@ -14,14 +15,33 @@ const images = import.meta.glob('/src/assets/images/topic/*', {
     import: 'default'
 });
 
-const articleLinks = computed(() =>
-    articleData.value.sections.map((section) => {
-        return {
-            title: `【${section.title}】`,
-            id: `#${section.id}`
-        };
-    })
-);
+const articleLinks = computed(() => {
+    const extractLinks = (sections) => {
+        const links = [];
+        sections.forEach((section) => {
+            if (section.title && section.id) {
+                links.push({
+                    title: `【${section.title}】`,
+                    id: `#${section.id}`
+                });
+            }
+
+            if (section.subsections) {
+                section.subsections.forEach((subsection) => {
+                    if (subsection.id && subsection.title) {
+                        links.push({
+                            title: `【${subsection.title}】`,
+                            id: `#${subsection.id}`
+                        });
+                    }
+                });
+            }
+        });
+        return links;
+    };
+
+    return extractLinks(articleData.value.sections);
+});
 
 const loadArticleData = (id) => {
     try {
@@ -29,19 +49,21 @@ const loadArticleData = (id) => {
         const article = articles[filePath];
 
         if (!article) {
-            return null;
+            router.push('/topic');
         }
 
         const mainImagePath = `/src/assets/images/topic/${article.image.src}`;
         article.image.src = images[mainImagePath];
 
         article.sections.forEach((section) => {
-            section.content.forEach((content) => {
-                if (content.image) {
-                    const sectionImagePath = `/src/assets/images/topic/${content.image.src}`;
-                    content.image.src = images[sectionImagePath];
-                }
-            });
+            if (section.content) {
+                section.content.forEach((content) => {
+                    if (content.image) {
+                        const sectionImagePath = `/src/assets/images/topic/${content.image.src}`;
+                        content.image.src = images[sectionImagePath];
+                    }
+                });
+            }
 
             if (section.subsections) {
                 section.subsections.forEach((subsection) => {
@@ -57,7 +79,7 @@ const loadArticleData = (id) => {
 
         return article;
     } catch (error) {
-        console.error(`Failed to load article data for ID: ${id}`, error);
+        console.error(error);
     }
 };
 
@@ -65,8 +87,6 @@ const scrollTo = (selector) => {
     const targetElement = document.querySelector(selector);
     if (targetElement) {
         targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } else {
-        console.error(`Element with selector ${selector} not found.`);
     }
 };
 
@@ -83,7 +103,7 @@ onMounted(async () => {
     >
         <div class="flex flex-col lg:flex-row justify-between lg:gap-x-10">
             <div class="flex flex-col gap-y-4 text-left">
-                <span class="text-4xl font-bold text-shadow-title lg:text-7xl">
+                <span class="text-5xl font-bold text-shadow-title lg:text-6xl">
                     {{ articleData?.title || 'Loading...' }}
                 </span>
                 <div class="flex items-center text-sm gap-x-10 pl-8">
@@ -98,7 +118,7 @@ onMounted(async () => {
             </div>
             <div class="flex flex-col items-center">
                 <img
-                    class="lg:min-w-[300px] lg:w-3/4"
+                    class="lg:min-w-[300px] lg:w-3/4 max-w-[300px] max-h-[300px] object-center"
                     :src="articleData?.image.src"
                     :alt="articleData?.image.alt"
                 />
@@ -165,7 +185,8 @@ onMounted(async () => {
                         <div
                             v-for="subsection in section.subsections"
                             :key="subsection.id"
-                            class="flex flex-col gap-y-6"
+                            class="flex flex-col gap-y-4"
+                            :id="subsection.id"
                         >
                             <p class="text-blue-950 text-3xl font-bold">
                                 {{ subsection.title }}
@@ -176,7 +197,10 @@ onMounted(async () => {
                                 ) in subsection.content"
                                 :key="subIndex"
                             >
-                                <p v-if="typeof subContent === 'string'">
+                                <p
+                                    v-if="typeof subContent === 'string'"
+                                    class="mb-4"
+                                >
                                     {{ subContent }}
                                 </p>
                                 <img

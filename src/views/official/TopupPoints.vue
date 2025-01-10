@@ -14,10 +14,12 @@ onMounted(() => {
         class="w-full pt-[200px]"
     >
         <section class="w-2/3 mx-auto">
-            <h1 class="title">儲值點數</h1>
+            <span class="text-5xl text-shadow-title font-bold xs:text-6xl">
+                儲值點數
+            </span>
         </section>
         <section class="px-4 lg:px-0 lg:w-2/3 mx-auto my-10">
-            <h3 class="w-fit border-b-4 border-b-blue-400 text-left">
+            <h3 class="w-fit border-b-4 border-b-blue-400 xs:text-left">
                 限時儲值優惠盡在金金財寶
             </h3>
             <p class="my-4 text-left">

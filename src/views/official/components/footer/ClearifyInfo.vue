@@ -12,11 +12,13 @@ const uStore = useUserInfoStore();
         <div
             class="flex justify-center items-center flex-row px-5 w-full lg:w-4/5"
         >
-            <img
-                src="@/assets/images/logo.png"
-                alt=""
-                class="hidden lg:block h-28 w-fit mr-4"
-            />
+            <RouterLink to="/">
+                <img
+                    src="@/assets/images/logo.png"
+                    alt=""
+                    class="hidden lg:block h-28 w-80 min-w-40 mr-4"
+                />
+            </RouterLink>
             <div class="text-left">
                 <p class="text-xs lg:text-sm">
                     ※登入並進行遊戲代表您同意並遵守隱私權條款、會員服務條款、遊戲管理規章
@@ -28,27 +30,6 @@ const uStore = useUserInfoStore();
                 </p>
             </div>
         </div>
-        <!-- APP & Payment -->
-        <!-- <div
-            class="payment-box hidden lg:flex justify-start items-start flex-col divider-left px-6"
-        >
-            <div class="device-box">
-                <div class="ios">
-                    <img src="@/assets/images/official/ios.png" alt="" />
-                </div>
-                <div class="android">
-                    <img src="@/assets/images/official/android.png" alt="" />
-                </div>
-            </div>
-            <div class="payment-logo-box">
-                <img src="@/assets/images/official/payment-01.png" alt="" />
-                <img src="@/assets/images/official/payment-02.png" alt="" />
-                <img src="@/assets/images/official/payment-03.png" alt="" />
-                <img src="@/assets/images/official/payment-04.png" alt="" />
-                <img src="@/assets/images/official/payment-05.png" alt="" />
-                <img src="@/assets/images/official/payment-06.png" alt="" />
-            </div>
-        </div> -->
 
         <!-- 儲值/登入 -->
         <div

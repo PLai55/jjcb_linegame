@@ -193,7 +193,7 @@ onMounted(() => {
             <Tabs :tab-list="gameTypeList" v-model="activeTab" />
             <hr class="border-softGreen" />
             <div class="flex justify-center w-full">
-                <ul class="flex flex-wrap gap-2 py-10">
+                <ul class="flex flex-wrap justify-center gap-2 py-10">
                     <li
                         data-aos="fade-left"
                         data-aos-delay="50"

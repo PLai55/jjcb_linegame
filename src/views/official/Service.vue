@@ -79,7 +79,9 @@ function syncActiveTabWithRoute() {
 <template>
     <div class="w-full lg:w-2/3 mx-auto pt-[200px]">
         <section class="w-full">
-            <h1 class="title">服務支援中心</h1>
+            <span class="text-5xl xs:text-6xl font-bold text-shadow-title">
+                服務支援中心
+            </span>
             <DividerMini />
             <div class="flex mx-auto w-full overflow-x-auto">
                 <div

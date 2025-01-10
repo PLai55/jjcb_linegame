@@ -109,7 +109,9 @@ onMounted(() => {
         class="w-full pt-[200px]"
     >
         <section class="w-2/3 mx-auto">
-            <h1 class="title">操作說明</h1>
+            <span class="text-5xl text-shadow-title font-bold xs:text-6xl">
+                操作說明
+            </span>
             <DividerMini />
             <div class="lg:w-1/3 flex justify-center mx-auto">
                 <Tabs :tab-list="operateList" v-model="activeTab" />

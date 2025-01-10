@@ -36,11 +36,11 @@ const uStore = useUserInfoStore();
         <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
             <li
                 v-if="!uStore.isLoggin"
-                class="btn-login px-[26px] mt-[12px] font-stretch-90"
+                class="btn-login px-6 mt-3 font-stretch-90"
             >
                 <a
                     @click="uStore.dialog.register = true"
-                    class="cursor-pointer"
+                    class="cursor-pointer font-bold"
                 >
                     {{ officialLoginItem.label }}
                 </a>
