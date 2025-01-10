@@ -22,6 +22,7 @@ import Service from '../views/official/Service';
 
 // Play Now: 遊戲頁面
 import PlayNowLogin from '../views/play-now/Login';
+import PlayNowLobbyTest from '../views/play-now/Lobby_test';
 import PlayNowLobby from '../views/play-now/Lobby';
 import ChargeSuccess from '../views/play-now/lobby/nav-views/charge/components/Success';
 import ChargeFail from '../views/play-now/lobby/nav-views/charge/components/Fail';
@@ -113,6 +114,12 @@ export const playNowItem = [
         path: 'lobby',
         name: 'play-now-lobby',
         component: PlayNowLobby,
+        label: ''
+    },
+    {
+        path: 'lobby_test',
+        name: 'play-now-lobby2',
+        component: PlayNowLobbyTest,
         label: ''
     },
     {
