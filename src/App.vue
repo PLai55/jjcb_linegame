@@ -23,7 +23,7 @@ const scrollToTop = () => {
 <template>
     <!-- 此專案結構 Home 首頁 => 進入 Official 官網資訊頁 => 進入 PlayNow 遊戲頁 -->
     <div>
-        <div class="w-full h-full overflow-hidden">
+        <div class="w-full h-full">
             <!-- HomeLayout and Home -->
             <RouterView />
         </div>

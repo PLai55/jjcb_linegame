@@ -19,10 +19,8 @@ watch(
     () => {
         if (visible.value) {
             dialogRef.value.showModal();
-            document.body.style.overflow = 'hidden';
         } else {
             dialogRef.value.close();
-            document.body.style.overflow = 'auto';
         }
     }
 );

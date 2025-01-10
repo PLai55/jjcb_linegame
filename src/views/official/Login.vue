@@ -366,15 +366,6 @@ onMounted(async () => {
                         </p>
                     </li>
                 </ul>
-                <!-- <div class="flex w-[300px] h-[300px]">
-                    <img
-                        src="@/assets/images/official/qr-code.png"
-                        alt=""
-                        class="qr-code"
-                    />
-                </div>
-                <p>LINE 應用程式專用功能</p>
-                <p>請用 LINE 掃描行動條碼來顯示內容</p> -->
             </div>
             <div class="flex flex-col w-full px-4 gap-y-20">
                 <div class="w-full lg:w-2/5 flex lg:justify-center">
