@@ -465,11 +465,27 @@ onMounted(async () => {
                 </ul>
             </div>
         </section>
-        <div class="hidden xl:block fixed z-20 bottom-36">
+        <div
+            class="hidden xl:flex flex-col fixed z-20"
+            :class="[uStore.isLoggin ? 'bottom-4' : 'bottom-36']"
+        >
             <RouterLink to="/topup-points">
                 <img
                     class="h-36"
                     src="@/assets/images/official/150a.png"
+                    alt=""
+                />
+            </RouterLink>
+            <RouterLink
+                v-if="uStore.isLoggin"
+                :to="{
+                    name: 'event-birkin',
+                    params: { name: 'BirkinChallenge' }
+                }"
+            >
+                <img
+                    class="h-fit w-fit"
+                    src="@/assets/images/event/birkin/event.png"
                     alt=""
                 />
             </RouterLink>

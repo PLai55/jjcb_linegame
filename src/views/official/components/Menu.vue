@@ -12,7 +12,7 @@ const handleMenuOpen = (isOpen) => {
 
 <template>
     <nav
-        class="bg-navBg fixed w-[96%] left-[2%] top-[26px] z-20 flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-lightGray px-6"
+        class="bg-navBg bg-cover bg-no-repeat fixed w-[96%] left-[2%] top-[26px] z-20 flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-lightGray px-6"
     >
         <NavDesktop class="nav-desktop" />
         <NavMobile
@@ -33,12 +33,6 @@ const handleMenuOpen = (isOpen) => {
 </template>
 
 <style scoped>
-.nav-bar {
-    background-image: url('@/assets/images/official/nav-bg.jpeg');
-    background-size: cover;
-    background-repeat: no-repeat;
-}
-
 .nav-desktop {
     display: none;
 }

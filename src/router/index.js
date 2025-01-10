@@ -3,22 +3,22 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 // Layout
-import HomeLayout from '../views/home/layout/HomeLayout';
+// import HomeLayout from '../views/home/layout/HomeLayout';
 import OfficialLayout from '../views/official/layout/OfficialLayout';
 import PlayNowLayout from '../views/play-now/layout/PlayNowLayout';
 
 // Pages (Views)
 // Home: 首頁宣傳頁面
-import Home from '../views/home/Home';
+// import Home from '../views/home/Home';
 
 // Official: 靜態資訊頁面
-import AboutGame from '../views/official/AboutGame';
-import Topic from '../views/official/Topic';
-import Operate from '../views/official/Operate';
-import TopupPoints from '../views/official/TopupPoints';
-import HomescreenGuide from '../views/official/HomescreenGuide';
+// import AboutGame from '../views/official/AboutGame';
+// import Topic from '../views/official/Topic';
+// import Operate from '../views/official/Operate';
+// import TopupPoints from '../views/official/TopupPoints';
+// import HomescreenGuide from '../views/official/HomescreenGuide';
+// import Service from '../views/official/Service';
 import Login from '../views/official/Login';
-import Service from '../views/official/Service';
 
 // Play Now: 遊戲頁面
 import PlayNowLogin from '../views/play-now/Login';
@@ -35,31 +35,31 @@ export const officialMenuItems = [
     {
         path: '/about-game',
         name: 'about-game',
-        component: AboutGame,
+        component: () => import('@/views/official/AboutGame.vue'),
         label: '遊戲介紹'
     },
     {
         path: '/topic',
         name: 'topic',
-        component: Topic,
+        component: () => import('@/views/official/Topic.vue'),
         label: '主題介紹'
     },
     {
         path: '/operate',
         name: 'operate',
-        component: Operate,
+        component: () => import('@/views/official/Operate.vue'),
         label: '操作說明'
     },
     {
         path: '/topup-points',
         name: 'topup-points',
-        component: TopupPoints,
+        component: () => import('@/views/official/TopupPoints.vue'),
         label: '儲值點數'
     },
     {
         path: '/homescreen-guide',
         name: 'homescreen-guide',
-        component: HomescreenGuide,
+        component: () => import('@/views/official/HomescreenGuide.vue'),
         label: '建立捷徑教學'
     }
 ];
@@ -77,8 +77,26 @@ export const officialOthers = [
     {
         path: '/service',
         name: 'service',
-        component: Service,
+        component: () => import('@/views/official/Service.vue'),
         label: '服務支援中心'
+    },
+    {
+        path: '/personal-center',
+        name: 'personal-center',
+        component: () => import('@/views/official/PersonalCenter.vue')
+    },
+    {
+        path: '/event',
+        name: 'event',
+        component: () => import('@/views/official/Event.vue'),
+        children: [
+            {
+                path: ':name',
+                name: 'event-birkin',
+                component: () =>
+                    import('@/views/official/event/BirkinChallenge.vue')
+            }
+        ]
     }
 ];
 // export const officialOthers = [
@@ -160,11 +178,6 @@ const routes = [
                 component: () => import('@/components/topic/TopicDetail.vue'),
                 props: true
             },
-            {
-                path: '/personal-center',
-                name: 'personal-center',
-                component: () => import('@/views/official/PersonalCenter.vue')
-            },
             ...officialMenuItems, // 用於 official nav bar 選單的群組
             officialLoginItem, // 獨立按鈕
             ...officialOthers // 其他頁面
@@ -205,7 +218,11 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
     const authStore = useAuthStore();
     const uStore = useUserInfoStore();
-    if (to.name === 'personal-center' && !uStore.isLoggin) {
+
+    if (
+        (to.name === 'personal-center' || to.name === 'event') &&
+        !uStore.isLoggin
+    ) {
         next({ name: 'login' });
     }
     if (to.name === 'play-now-lobby' && !authStore.isAuthenticated) {

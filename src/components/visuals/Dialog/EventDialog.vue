@@ -28,7 +28,7 @@ const handleReminderCheck = () => {
         <template #content>
             <div class="text-left p-4 leading-7">
                 <span>很高興通知各位金寶：</span>
-                <p class="pl-8">
+                <p class="xs:pl-8">
                     <span class="font-bold">
                         金金財寶WEB版已於 2025 年 1 月 17 日隆重上線！
                     </span>
@@ -48,7 +48,7 @@ const handleReminderCheck = () => {
                         為確保您的遊戲旅程無縫銜接，特提供 APP 帳號合併至 WEB
                         版的專屬服務：
                     </span>
-                    <ul class="pl-8 list-decimal">
+                    <ul class="xs:pl-8 list-decimal">
                         <li>
                             原有帳號全面升級：合併後，您的帳號資料與餘額將安全移轉至
                             WEB 版，享受更豐富的遊戲內容！

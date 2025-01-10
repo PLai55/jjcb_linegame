@@ -30,7 +30,7 @@ const scrollToTop = () => {
         <button
             v-if="showScrollButton"
             tyhe="button"
-            class="z-10 fixed bottom-12 right-10 lg:right-24 text-shadow-subtle bg-green-gradient shadow-2xl rounded-full p-3"
+            class="z-10 fixed bottom-12 right-10 lg:right-24 text-shadow-subtle bg-gradient-green shadow-2xl rounded-full p-3"
             @click="scrollToTop"
         >
             <ChevronUp size="32" class="text-white text-2" />

@@ -2,7 +2,7 @@
 import { Share2, Copy } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { getVIPImage } from '@/utils/common';
+import { getVIPImage, formatWithCommas } from '@/utils/common';
 const uStore = useUserInfoStore();
 
 const userProfile = computed(() => uStore.officialProfile);
@@ -20,10 +20,6 @@ const copyInviteCode = async () => {
             alert('邀請碼已複製！');
         }
     } catch (err) {}
-};
-
-const formatWithCommas = (number) => {
-    return number.toLocaleString('en-US');
 };
 </script>
 <template>

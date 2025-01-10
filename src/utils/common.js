@@ -20,3 +20,7 @@ export const getVIPImage = (vipLevel) => {
 
     return vipImageMap[vipLevel];
 };
+
+export const formatWithCommas = (number) => {
+    return number.toLocaleString('en-US');
+};

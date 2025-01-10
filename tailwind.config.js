@@ -35,10 +35,17 @@ export default {
                 softPurple: '#dcc1ea',
                 deepPurple: '#8572a6',
                 bluishPurple: '#6666b5',
+                dustyPurple: '#ab9bc6',
+                lightLavender: '#eadefe',
                 purpleLavender: '#c9a0df',
                 coffee: '#452201',
                 customRed: '#da2020',
-                pineappleYellow: '#fbc323'
+                pineappleYellow: '#fbc323',
+                sunnyYellow: '#ffea37',
+                lavenderBlush: '#cfb2fb',
+                royalPurple: '#764d8d',
+                amethyst: '#a96dca',
+                mediumGray: '#9b9b9b'
             },
             backgroundImage: {
                 official: "url('../src/assets/images/official/bg.jpg')",
@@ -55,8 +62,15 @@ export default {
                     'linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%)',
                 'gradient-pinkRose':
                     'linear-gradient(115deg, #ff70cd, #ff0663)',
-                'green-gradient': 'linear-gradient(135deg, #a6eab9, #6cc083)',
-                neonGlow: 'linear-gradient(115deg, #ff70cd, #ff0663)'
+                'gradient-green': 'linear-gradient(135deg, #a6eab9, #6cc083)',
+                'gradient-purpleBlush':
+                    'linear-gradient(180deg, rgba(178,171,224,1) 0%, rgba(183,169,226,1) 30% ,rgba(240,189,228,1) 100%)',
+                'gradient-softPurple':
+                    'linear-gradient(180deg, rgba(133,114,166,1) 0%, rgba(183,159,205,1) 35%)',
+                'gradient-softPink':
+                    'linear-gradient(180deg, rgba(166,114,126,1) 0%, rgba(205,159,163,1) 35%)',
+                neonGlow: 'linear-gradient(115deg, #ff70cd, #ff0663)',
+                friend: "url('../src/assets/images/event/birkin/friend_bg.png')"
             },
             keyframes: {
                 zoomInOut: {
@@ -97,7 +111,8 @@ export default {
                 'custom-glow':
                     '0 8px 16px 0 rgba(3, 165, 123, 0.48), inset -2px -4px 2px 0 rgba(0, 221, 164, 0.72), inset 0 2px 1px 0 rgba(255, 253, 247, 0.48)',
                 neonGlow:
-                    '0 8px 16px 0 rgba(51, 89, 242, 0.48), inset -2px -4px 2px 0 rgba(35, 163, 251, 0.72), inset 0 2px 0 0 rgba(255, 253, 247, 0.32)'
+                    '0 8px 16px 0 rgba(51, 89, 242, 0.48), inset -2px -4px 2px 0 rgba(35, 163, 251, 0.72), inset 0 2px 0 0 rgba(255, 253, 247, 0.32)',
+                'inner-white': 'inset 0px 0px 20px 10px rgb(255 255 255 / 0.3)'
             },
             textShadow: {
                 custom: '2px 2px 0 rgba(69, 34, 1, 0.48)',
@@ -105,6 +120,9 @@ export default {
             },
             objectPosition: {
                 'topic-image-center': 'center 12%'
+            },
+            width: {
+                30: '30%'
             }
         }
     },
@@ -126,13 +144,25 @@ export default {
                     'text-shadow': '2px 2px 0 #fff8e4'
                 },
                 '.text-shadow-subtitle': {
-                    'text-shadow': '1px 1px 0 #fff8e4' // 新增的樣式
+                    'text-shadow': '1px 1px 0 #fff8e4'
                 },
                 '.text-shadow-custom': {
                     'text-shadow': '2px 2px 0 rgba(69, 34, 1, 0.48)'
                 },
                 '.text-shadow-subtle': {
                     textShadow: '1px 1px 0 rgba(69, 34, 1, 0.48)'
+                },
+                '.text-shadow-sm': {
+                    textShadow:
+                        '1px 1px 1px rgba(0, 0, 0, 0.3), 1px 1px 3px rgba(0, 0, 0, 0.2),1px 1px 5px rgba(0, 0, 0, 0.1)'
+                },
+                '.text-shadow-md': {
+                    textShadow:
+                        '1px 1px 3px rgba(0, 0, 0, 0.3), 1px 1px 5px rgba(0, 0, 0, 0.3),1px 1px 8px rgba(0, 0, 0, 0.3)'
+                },
+                '.text-shadow-lg': {
+                    textShadow:
+                        '1px 1px 3px rgba(0, 0, 0, 0.6), 1px 1px 5px rgba(0, 0, 0, 0.6),1px 1px 8px rgba(0, 0, 0, 0.6), 1px 1px 10px rgba(0, 0, 0, 0.6), 1px 1px 12px rgba(0, 0, 0, 0.6)'
                 }
             };
             addUtilities(newUtilities, ['responsive', 'hover']);
