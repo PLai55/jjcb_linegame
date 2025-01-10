@@ -93,8 +93,9 @@ const openByLineApp = async () => {
 
 const lineLogin = async () => {
     // 假如有代理連結，存入 localStorage
-    alert('test login');
+    alert('test login22');
     router.push('/play-now/lobby_test');
+    return;
     const isAgentLink = checkIsAgentLink();
     if (isAgentLink) {
         // console.log('promotionLink from url: ', isAgentLink);
@@ -330,6 +331,37 @@ onMounted(() => {
 </template>
 
 <style scoped>
+body {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    background-image: url('@/assets/images/official/bg.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+}
+.main-page {
+    width: 100%;
+    height: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: row;
+    background-image: url('@/assets/images/official/bg.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+}
+/*
 .main-page {
     position: fixed;
     top: 0;
@@ -340,7 +372,7 @@ onMounted(() => {
     background-position: top;
     background-size: cover;
 }
-
+*/
 .main-content {
     width: 100%;
     height: 100%;

@@ -1,7 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue';
 import LobbyHeader from './lobby/main-template/LobbyHeader';
-import MainContent from './lobby/main-template/MainContent';
+//import MainContent from './lobby/main-template/MainContent';
 import LobbyFooter from './lobby/main-template/LobbyFooter';
 import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/vue-hooks/useLoading';
