@@ -3,6 +3,7 @@ import { Share2, Copy } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getVIPImage, formatWithCommas } from '@/utils/common';
+import { verifyRewardCode } from '@/api/reward/reward';
 const uStore = useUserInfoStore();
 
 const userProfile = computed(() => uStore.officialProfile);
@@ -20,6 +21,30 @@ const copyInviteCode = async () => {
             alert('邀請碼已複製！');
         }
     } catch (err) {}
+};
+
+const submitRewardCode = async () => {
+    if (!redeemCode.value) {
+        return;
+    }
+
+    try {
+        const payload = {
+            code: redeemCode.value
+        };
+        const result = await verifyRewardCode(payload);
+
+        const { status } = result.data.data;
+        if (status !== 'success') {
+            alert('兌換失敗！');
+            return;
+        }
+
+        alert('兌換成功！');
+        redeemCode.value = '';
+    } catch (err) {
+        console.error(err);
+    }
 };
 </script>
 <template>
@@ -62,7 +87,7 @@ const copyInviteCode = async () => {
                 {{ activeTab.label }}
             </p>
             <hr class="my-4" />
-            <div v-show="activeTab.label === '個人資訊'">
+            <div v-if="activeTab.label === '個人資訊'">
                 <ul class="flex flex-col justify-between gap-y-8">
                     <li
                         class="flex flex-wrap xs:flex-nowrap flex-col gap-y-2 xs:flex-row items-center gap-x-2"
@@ -141,23 +166,21 @@ const copyInviteCode = async () => {
                     </li>
                 </ul>
             </div>
-            <div
-                v-show="activeTab.label !== '個人資訊'"
-                class="flex flex-col gap-y-4"
-            >
+            <div v-else class="flex flex-col gap-y-4">
                 <div class="flex flex-col gap-y-2 xs:flex-row items-center">
                     <span class="inline-block xs:w-36">輸入序號：</span>
                     <input
                         type="text"
-                        v-model="redeemCode"
+                        v-model.trim()="redeemCode"
                         placeholder="請輸入序號"
-                        class="rounded-lg px-2 py-1 w-full"
+                        class="rounded-lg px-2 py-1 w-full text-black"
                     />
                 </div>
                 <div class="mx-auto">
                     <button
                         type="button"
                         class="bg-blue-500 text-white px-2 py-1 rounded-lg w-20"
+                        @click="submitRewardCode"
                     >
                         確定
                     </button>

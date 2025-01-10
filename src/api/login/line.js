@@ -30,13 +30,5 @@ export const getLineUserProfile = async (accessToken) => {
 };
 
 export const lineLogin = async (params) => {
-    return apiService.post(`${path}/linelogin`, params, {
-        baseURL: import.meta.env.VITE_OFFICIAL_API_URL
-    });
-};
-
-export const userLogout = async (params) => {
-    return apiService.post(`${path}/logout`, params, {
-        baseURL: import.meta.env.VITE_OFFICIAL_API_URL
-    });
+    return apiService.post(`${path}/linelogin`, params);
 };

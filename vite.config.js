@@ -43,7 +43,13 @@ export default defineConfig(({ mode }) => {
         },
         server: {
             host: '0.0.0.0', // 這允許外部訪問
-            port: 3000
+            port: 3000,
+            proxy: {
+                '/api': {
+                    target: env.VITE_OFFICIAL_API_URL,
+                    changeOrigin: true
+                }
+            }
         },
         build: {
             outDir: 'dist',

@@ -440,7 +440,7 @@ onMounted(() => {
                             {{ phase.name }}
                         </span>
                         <Lock
-                            v-if="!phase.isLock"
+                            v-if="phase.isLock"
                             :size="20"
                             class="ml-auto"
                         ></Lock>
