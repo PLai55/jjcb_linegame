@@ -22,6 +22,7 @@ import liff from '@line/liff';
 import LineIcon from './login/LineIcon.vue';
 import { useLoading } from '@/vue-hooks/useLoading';
 import LoadingBg from '@/components/feedback/LoadingBg';
+import { lineLogin as v1LineLoign } from '@/api/v1/auth/lineLogin';
 
 const { isLoaded, setLoaded } = useLoading('lineLogin');
 const isLoading = ref(false);
@@ -91,11 +92,35 @@ const openByLineApp = async () => {
         });
 };
 
-const lineLogin = async () => {
-    // 假如有代理連結，存入 localStorage
-    alert('test login22');
+/* ****@tag-dev**** */
+const openTest = 1;
+const testLoing = async () => {
+    //測試登入到
+    try {
+        const response = await v1LineLoign();
+        console.log('getLineLogin API Response', response.data);
+        authStore.setToken(response.data.token);
+        userInfoStore.setUserId(response.data.seq_user_id);
+        alert('login id:' + response.data.seq_user_id);
+    } catch (error) {
+        alert('ERROR!');
+        console.error('Fetching API Error:', error);
+    }
     router.push('/play-now/lobby_test');
     return;
+};
+/* ****@tag-dev**** */
+
+const lineLogin = async () => {
+    /* ****@tag-dev**** */
+    if (openTest == 1) {
+        testLoing();
+        return;
+    }
+    /* ****@tag-dev**** */
+
+    // 假如有代理連結，存入 localStorage
+
     const isAgentLink = checkIsAgentLink();
     if (isAgentLink) {
         // console.log('promotionLink from url: ', isAgentLink);
@@ -351,7 +376,7 @@ body {
 .main-page {
     width: 100%;
     height: 100%;
-    max-width: 400px;
+    max-width: 430px;
     display: flex;
     justify-content: center;
     align-items: flex-start;
