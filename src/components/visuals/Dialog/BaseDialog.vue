@@ -33,13 +33,11 @@ watch(
             class="fixed z-20 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 xl:w-1/3 p-4 rounded-xl drop-shadow-xl"
             @click="handleBackdropClick"
         >
-            <button
-                class="absolute right-4 flex justify-end"
-                @click.stop="closeDialog"
-            >
-                <CircleX class="w-6 h-6" />
-            </button>
-            <br />
+            <div class="sticky top-0 right-0 flex justify-end">
+                <button @click.stop="closeDialog">
+                    <CircleX class="w-6 h-6" />
+                </button>
+            </div>
             <slot name="title"></slot>
             <slot name="content"></slot>
             <slot name="footer"></slot>
