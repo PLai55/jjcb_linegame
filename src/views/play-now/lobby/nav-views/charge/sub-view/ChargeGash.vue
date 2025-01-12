@@ -14,6 +14,7 @@ import Input from '@/components/data-entry/Input.vue';
 import InputSideLabel from '@/components/data-entry/InputSideLabel.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { requestDeposit } from '@/api/member/charge/requestDeposit';
+import { deposit } from '@/api/v1/member/charge/deposit';
 import { useAuthStore } from '@/stores/useAuthStore';
 import gashDepositBtn from '@/assets/images/play-now/store/gash-deposit-btn.png';
 
@@ -106,10 +107,13 @@ const submitForm = (formData) => {
 const handleDeposit = async () => {
     try {
         // console.log('typeof amount.value: ', typeof amount.value);
-
-        const response = await requestDeposit(serviceID, amount.value, token);
-        // console.log('requestDeposit API response: ', response);
-
+        console.log('serviceID', serviceID);
+        console.log('token', token);
+        console.log('amount', amount.value);
+        const paid = 'COPGAM05';
+        const response = await deposit(paid, amount.value);
+        console.log('requestDeposit API response: ', response);
+        return;
         if (response.status === 'ok') {
             if (response.data && response.data.data.data) {
                 const decodedHTML = decodeBase64(response.data.data.data);

@@ -1,4 +1,5 @@
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useAuthStore } from '@/stores/useAuthStore';
 import axios from 'axios';
 
 const fetchService = axios.create({
@@ -6,9 +7,11 @@ const fetchService = axios.create({
 });
 
 fetchService.interceptors.request.use((config) => {
-    const uStore = useUserInfoStore();
-    const token = uStore.officialProfile.token;
-
+    //const uStore = useUserInfoStore();
+    //const token = uStore.officialProfile.token;
+    const authStore = useAuthStore();
+    const token = authStore.token;
+    console.log('token', `${token}`);
     if (token) {
         config.headers['pToken'] = token;
     }
