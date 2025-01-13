@@ -141,9 +141,9 @@ const getMyNickname = async () => {
 };
 
 const loadData = async () => {
-    await updateCoins();
-    await getMyVipLevel();
-    await getMyNickname();
+    // await updateCoins();
+    // await getMyVipLevel();
+    // await getMyNickname();
 };
 
 onMounted(async () => {

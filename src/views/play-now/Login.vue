@@ -99,7 +99,7 @@ const testLoing = async () => {
     try {
         const response = await v1LineLoign();
         console.log('getLineLogin API Response', response.data);
-        authStore.setToken(response.data.token);
+        uStro.setToken(response.data.token);
         userInfoStore.setUserId(response.data.seq_user_id);
         alert('login id:' + response.data.seq_user_id);
     } catch (error) {

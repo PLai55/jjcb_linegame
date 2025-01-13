@@ -23,3 +23,13 @@ export const getVIPImage = (vipLevel) => {
 export const formatWithCommas = (number) => {
     return number.toLocaleString('en-US');
 };
+
+export const getUserDevice = () => {
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+    if (/android|iPhone|iPad|iPod/i.test(userAgent)) {
+        return 'mobile'; // 手機
+    }
+
+    return 'desktop'; // 電腦
+};

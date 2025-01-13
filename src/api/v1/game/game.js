@@ -1,0 +1,30 @@
+import fetchService from '@/api/v1/fetchService';
+
+const path = 'api/v1/game';
+
+/** 取得遊戲列表 */
+export const getGameList = async () => {
+    return fetchService.get(`${path}/list`);
+};
+
+/** 取得第三方遊戲入口連結 */
+export const getGameTicket = async (params) => {
+    return fetchService.get(
+        `${path}/ticket?id=${params.id}&game_type=${params.gameType}&locale=${params.locale}`
+    );
+};
+
+/** 通知server 進入遊戲 */
+export const enterGame = async () => {
+    return fetchService.post(`${path}/enter`);
+};
+
+/** 通知server 退出遊戲 */
+export const leaveGame = async (params) => {
+    return fetchService.post(`${path}/leave`, params);
+};
+
+/** 通知server 轉出遊戲幣至帳戶 */
+export const exchangeCoin = async () => {
+    return fetchService.post(`${path}/exchange`);
+};

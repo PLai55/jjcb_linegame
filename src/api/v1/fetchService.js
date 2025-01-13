@@ -1,5 +1,6 @@
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useAuthStore } from '@/stores/useAuthStore';
+import constant from '@/utils/constant';
 import axios from 'axios';
 
 const fetchService = axios.create({
@@ -7,8 +8,8 @@ const fetchService = axios.create({
 });
 
 fetchService.interceptors.request.use((config) => {
-    //const uStore = useUserInfoStore();
-    //const token = uStore.officialProfile.token;
+    // const uStore = useUserInfoStore();
+    // const token = uStore.officialProfile.token;
     const authStore = useAuthStore();
     const token = authStore.token;
     console.log('token', `${token}`);
@@ -16,6 +17,28 @@ fetchService.interceptors.request.use((config) => {
         config.headers['pToken'] = token;
     }
     return config;
+});
+
+fetchService.interceptors.response.use((response) => {
+    const { code } = response.data;
+
+    if (code === constant.responseCode.Success) {
+        return response; // 成功直接返回
+    }
+
+    // 其他情況下根據回應碼處理
+    switch (code) {
+        case constant.responseCode.ErrorJWT:
+            console.error('JWT 錯誤，請重新登入');
+            break;
+        case constant.responseCode.ErrorPermission:
+            console.error('權限不足');
+            break;
+        default:
+            console.error('未知錯誤');
+    }
+
+    return Promise.reject(new Error(`Response Code: ${code}`));
 });
 
 /**
