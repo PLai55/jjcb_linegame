@@ -7,7 +7,7 @@ const props = defineProps({
 });
 </script>
 <template>
-    <div class="relative px-4">
+    <div class="relative max-w-[500px] px-4">
         <img
             class="w-full h-[230px] bg-white object-cover object-center rounded-t-3xl"
             :src="topicData.resolvedImage"

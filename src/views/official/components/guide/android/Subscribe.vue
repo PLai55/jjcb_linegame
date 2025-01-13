@@ -23,7 +23,7 @@ const activeGuideTab = defineModel();
                     <p>進入您的 Android 裝置設定頁面，選擇「通知與狀態列」。</p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-blocking-step1.webp"
+                        src="@/assets/images/official/android-subscribe-1.webp"
                         alt="進入您的 Android 裝置設定頁面，選擇「通知與狀態列」。"
                     />
                 </div>

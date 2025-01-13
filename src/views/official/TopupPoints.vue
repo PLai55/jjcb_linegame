@@ -1,4 +1,5 @@
 <script setup>
+import DividerMini from '@/components/visuals/DividerMini';
 import AOS from 'aos';
 import { onMounted } from 'vue';
 
@@ -17,6 +18,7 @@ onMounted(() => {
             <span class="text-5xl text-shadow-title font-bold xs:text-6xl">
                 儲值點數
             </span>
+            <DividerMini />
         </section>
         <section class="px-4 lg:px-0 lg:w-2/3 mx-auto my-10">
             <h3 class="w-fit border-b-4 border-b-blue-400 xs:text-left">

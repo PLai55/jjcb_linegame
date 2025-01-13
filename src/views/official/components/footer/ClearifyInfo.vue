@@ -6,11 +6,11 @@ const uStore = useUserInfoStore();
 
 <template>
     <div
-        class="clearify lg:flex justify-center items-center w-full py-8 border-y border-b-white"
+        class="clearify lg:flex justify-center items-center w-full py-8 border-y"
     >
         <!-- 遊戲聲明 -->
         <div
-            class="flex justify-center items-center flex-row px-5 w-full lg:w-4/5"
+            class="flex justify-center items-center flex-row px-5 w-full lg:w-4/5 border-r"
         >
             <RouterLink to="/">
                 <img
@@ -33,7 +33,7 @@ const uStore = useUserInfoStore();
 
         <!-- 儲值/登入 -->
         <div
-            class="hidden lg:flex flex-col justify-center items-center gap-y-4 pl-6 border-l border-l-white"
+            class="hidden lg:flex flex-col justify-center items-center gap-y-4 pl-6"
         >
             <RouterLink
                 to="/topup-points/"
@@ -42,6 +42,7 @@ const uStore = useUserInfoStore();
                 儲值點數
             </RouterLink>
             <button
+                v-if="!uStore.isLoggin"
                 type="button"
                 class="px-6 py-2 text-white bg-orange-500 rounded-2xl shadow-xl font-bold"
                 @click="uStore.dialog.register = true"

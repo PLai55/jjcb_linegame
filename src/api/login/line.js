@@ -1,5 +1,6 @@
 import fetchService from '@/api/v1/fetchService';
 
+const officialApiUrl = import.meta.env.VITE_OFFICIAL_API_URL;
 const path = 'api/v1/account';
 
 export const lineAuth = async () => {
@@ -30,5 +31,7 @@ export const getLineUserProfile = async (accessToken) => {
 };
 
 export const lineLogin = async (params) => {
-    return fetchService.post(`${path}/linelogin`, params);
+    return fetchService.post(`${path}/linelogin`, params, {
+        baseURL: officialApiUrl
+    });
 };
