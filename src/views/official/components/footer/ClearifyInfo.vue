@@ -36,7 +36,7 @@ const uStore = useUserInfoStore();
             class="hidden lg:flex flex-col justify-center items-center gap-y-4 pl-6"
         >
             <RouterLink
-                to="/topup-points/"
+                to="/topup-points"
                 class="px-6 py-2 text-white bg-stone-700 rounded-2xl shadow-xl font-bold"
             >
                 儲值點數

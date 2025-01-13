@@ -101,7 +101,8 @@ const features = [
 const partner = [
     new URL('@/assets/images/partner/astar.png', import.meta.url).href,
     new URL('@/assets/images/partner/atg.png', import.meta.url).href,
-    new URL('@/assets/images/partner/gash.png', import.meta.url).href
+    new URL('@/assets/images/partner/gash.png', import.meta.url).href,
+    new URL('@/assets/images/partner/linepay.png', import.meta.url).href
 ];
 
 const games = [
