@@ -113,6 +113,21 @@ const handleDeposit = async () => {
         const paid = 'COPGAM05';
         const response = await deposit(paid, amount.value);
         console.log('requestDeposit API response: ', response);
+
+        let my_form = document.createElement('FORM');
+        my_form.name = 'myForm';
+        my_form.method = 'POST';
+        my_form.action =
+            'https://stage-api.eg.gashplus.com/CP_Module/order.aspx';
+
+        let my_tb = document.createElement('INPUT');
+        my_tb.type = 'HIDDEN';
+        my_tb.name = 'data';
+        my_tb.value = response.data.data;
+        my_form.appendChild(my_tb);
+        document.body.appendChild(my_form);
+        my_form.submit();
+
         return;
         if (response.status === 'ok') {
             if (response.data && response.data.data.data) {

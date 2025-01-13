@@ -36,7 +36,9 @@ const menuItems = shallowRef([
     {
         icon: 'shop',
         text: '商城',
-        content: defineAsyncComponent(() => import('../nav-views/Charge.vue')),
+        content: defineAsyncComponent(
+            () => import('../v1/nav-views/Charge.vue')
+        ),
         title: '商城'
     },
     {
