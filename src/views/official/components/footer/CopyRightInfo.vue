@@ -21,10 +21,10 @@ const footerMneuItem = [
         label: '停權列表',
         tab: 'BanList'
     },
-    {
-        label: '下載專區',
-        tab: 'Downloads'
-    },
+    // {
+    //     label: '下載專區',
+    //     tab: 'Downloads'
+    // },
     {
         label: '申請文件',
         tab: 'Documents'
