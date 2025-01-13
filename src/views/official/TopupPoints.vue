@@ -95,7 +95,7 @@ onMounted(() => {
 
                                 <img
                                     class="min-w-[250px] w-1/2 mx-auto"
-                                    src="@/assets/images/official/topup-1.webp"
+                                    src="@/assets/images/official/topup-2.webp"
                                     alt="選擇儲值方式與商品，進入商城後，選擇您喜愛的儲值方式與商品，即可輕鬆完成儲值！"
                                 />
                                 <p>
