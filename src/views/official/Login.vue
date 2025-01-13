@@ -2,7 +2,7 @@
 import AOS from 'aos';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
 import EventDialog from '@/components/visuals/Dialog/EventDialog.vue';
-import { onMounted, ref, useTemplateRef } from 'vue';
+import { onMounted, ref } from 'vue';
 import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useAuthStore } from '@/stores/useAuthStore';
