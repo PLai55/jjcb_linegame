@@ -1,8 +1,9 @@
-import { set } from 'date-fns';
+import { getUserDevice } from '@/utils/common';
 import { defineStore } from 'pinia';
 
 export const useUserInfoStore = defineStore('userInfo', {
     state: () => ({
+        deviceType: getUserDevice(),
         userId: sessionStorage.getItem('user_id') || '',
         officialProfile: {
             amountFree: 0,

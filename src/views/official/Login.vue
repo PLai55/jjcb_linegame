@@ -211,7 +211,7 @@ const handleUserProfile = async (tokenResult, router) => {
 
 const handleLineLogin = async (tokenResult, userProfile) => {
     const payload = {
-        device_id: '',
+        device_id: uStore.deviceType,
         id_token: tokenResult.id_token,
         line_user_profile: {
             displayName: userProfile.displayName,

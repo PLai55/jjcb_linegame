@@ -18,8 +18,7 @@ import {
 } from '@/vue-hooks/useSystemAlert';
 import { useLoading } from '@/vue-hooks/useLoading';
 import * as api from '@/api/v1/game/game';
-import constant from '@/utils/constant';
-import { getUserDevice } from '@/utils/common';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 // 懸浮球: 先暫時關閉
 // import GoChatBubble from '@/components/data-entry/bubbles/GoChatBubble';
@@ -31,7 +30,7 @@ const { isLoaded, registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
 
-const userDevice = computed(() => getUserDevice());
+const uStore = useUserInfoStore();
 
 /** 取得遊戲列表 */
 const gameList = ref([]);
@@ -58,7 +57,7 @@ const getGameEnterance = async (gameId) => {
     try {
         const params = {
             id: gameId,
-            gameType: userDevice.value,
+            gameType: userI,
             locale: 'zh-tw'
         };
         const result = await api.getGameTicket(params);
@@ -81,7 +80,7 @@ const leaveGame = async () => {
     try {
         const params = {
             id: activeGame.id,
-            gameType: userDevice.value,
+            gameType: uStore.deviceType,
             locale: 'zh-tw'
         };
 

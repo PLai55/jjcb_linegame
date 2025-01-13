@@ -19,28 +19,6 @@ fetchService.interceptors.request.use((config) => {
     return config;
 });
 
-fetchService.interceptors.response.use((response) => {
-    const { code } = response.data;
-
-    if (code === constant.responseCode.Success) {
-        return response; // 成功直接返回
-    }
-
-    // 其他情況下根據回應碼處理
-    switch (code) {
-        case constant.responseCode.ErrorJWT:
-            console.error('JWT 錯誤，請重新登入');
-            break;
-        case constant.responseCode.ErrorPermission:
-            console.error('權限不足');
-            break;
-        default:
-            console.error('未知錯誤');
-    }
-
-    return Promise.reject(new Error(`Response Code: ${code}`));
-});
-
 /**
  * 通用請求方法
  * @param {string} method - HTTP 方法（GET、POST、PUT、DELETE 等）
