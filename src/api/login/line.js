@@ -1,7 +1,5 @@
-import apiService from '@/api/apiService';
-// import fetchService from '@/api/v1/fetchService';
+import fetchService from '@/api/v1/fetchService';
 
-const officialApiUrl = import.meta.env.VITE_OFFICIAL_API_URL;
 const path = 'api/v1/account';
 
 export const lineAuth = async () => {
@@ -16,7 +14,7 @@ export const lineAuth = async () => {
 };
 
 export const getLineToken = async (params) => {
-    return apiService.post('https://api.line.me/oauth2/v2.1/token', params, {
+    return fetchService.post('https://api.line.me/oauth2/v2.1/token', params, {
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded'
         }
@@ -24,7 +22,7 @@ export const getLineToken = async (params) => {
 };
 
 export const getLineUserProfile = async (accessToken) => {
-    return apiService.get('https://api.line.me/v2/profile', {
+    return fetchService.get('https://api.line.me/v2/profile', {
         headers: {
             Authorization: `Bearer ${accessToken}`
         }
@@ -32,7 +30,5 @@ export const getLineUserProfile = async (accessToken) => {
 };
 
 export const lineLogin = async (params) => {
-    return apiService.post(`${path}/linelogin`, params, {
-        baseURL: officialApiUrl
-    });
+    return fetchService.post(`${path}/linelogin`, params);
 };

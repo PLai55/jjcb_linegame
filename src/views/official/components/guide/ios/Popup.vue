@@ -38,9 +38,7 @@ const activeGuideTab = defineModel();
                 </div>
             </div>
         </li>
-        <li
-            class="w-full flex relative after:content-[''] after:w-0.5 after:h-full after:bg-gray-200 after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5"
-        >
+        <li class="w-full flex relative">
             <div class="w-full flex items-start gap-x-2 lg:gap-x-8">
                 <span
                     class="w-8 h-8 aspect-square bg-gray-400 outline outline-white rounded-full flex justify-center items-center text-2xl text-gray-800 lg:w-10 lg:h-10"
