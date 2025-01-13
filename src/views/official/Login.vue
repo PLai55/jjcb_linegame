@@ -397,7 +397,7 @@ onMounted(async () => {
                     <li
                         v-for="(game, index) in games"
                         :key="`game__${index}`"
-                        class="w-[200px] lg:w-[300px] flex justify-center relative z-10 overflow-hidden rounded-2xl before:absolute before:-translate-y-2/3 before:-translate-x-3/4 before:z-[2] before:block before:w-1/2 before:h-full before:bg-gradient-shine before:skew-x-[-25deg] before:hover:will-change-transform before:hover:animate-shine after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0"
+                        class="w-[200px] lg:w-[300px] flex justify-center relative z-10 overflow-hidden rounded-2xl before:absolute before:-translate-y-2/3 before:-translate-x-3/4 before:z-[2] before:block before:w-1/2 before:h-[200%] before:bg-gradient-shine before:skew-x-[-25deg] before:hover:will-change-transform before:hover:animate-shine after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0"
                     >
                         <RouterLink
                             :to="{
@@ -458,7 +458,7 @@ onMounted(async () => {
                 </ul>
             </div>
         </section>
-        <div
+        <!-- <div
             class="hidden xl:flex flex-col fixed z-20"
             :class="[uStore.isLoggin ? 'bottom-4' : 'bottom-36']"
         >
@@ -496,7 +496,7 @@ onMounted(async () => {
                     alt=""
                 />
             </div>
-        </div>
+        </div> -->
     </main>
     <EventDialog v-model="showEventDialog" />
 </template>

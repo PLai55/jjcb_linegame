@@ -67,7 +67,7 @@ const handleReminderCheck = () => {
                 </div>
                 <p class="mt-4 font-bold text-center">如有疑問，歡迎聯繫24H客服（官方LINE@9453vip），將有專人隨時為您提供協助！</p>
                 <div class="flex justify-center">
-                    <a href="https://lin.ee/3ysUKiO" target="_blank">
+                    <a href="https://lin.ee/kotW071" target="_blank">
                         <img src="@/assets/images/official/line-official.png" alt="LINE官方帳號">
                     </a>
                 </div>
@@ -76,7 +76,7 @@ const handleReminderCheck = () => {
         <template #footer>
             <div class="flex flex-col items-center gap-y-4">
                 <div class="flex flex-col lg:flex-row gap-y-4 lg:w-2/3 justify-around">
-                    <a href="https://lin.ee/3ysUKiO" target="_blank" class="px-8 py-4 text-xl bg-green-500 text-white rounded-xl">立即申請</a>
+                    <a href="https://lin.ee/kotW071" target="_blank" class="px-8 py-4 text-xl bg-green-500 text-white rounded-xl">立即申請</a>
                     <button type="button" class="px-8 py-4 text-xl bg-gray-400 text-white rounded-xl" @click="isOpen = false">下次再說</button>
                 </div>
                 <div class="flex cursor-pointer">

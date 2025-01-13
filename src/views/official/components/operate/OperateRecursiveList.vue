@@ -19,14 +19,14 @@ const props = defineProps({
         <li
             v-for="(item, index) in items"
             :key="`recursive-item-${index}`"
-            class="text-left text-coffee text-shadow text-shadow-subtitle"
+            class="w-full text-left text-coffee text-shadow text-shadow-subtitle"
         >
             <div v-if="typeof item === 'string'">
                 {{ item }}
             </div>
 
             <div v-else>
-                <p class="mb-1">{{ Object.keys(item)[0] }}</p>
+                <p class="mb-2">{{ Object.keys(item)[0] }}</p>
                 <OperateRecursiveList
                     :items="item[Object.keys(item)[0]]"
                     :is-top-level="false"

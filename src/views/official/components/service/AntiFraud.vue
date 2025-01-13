@@ -33,6 +33,7 @@
                 <a
                     href="https://www.instagram.com/goldent9453/"
                     target="_blank"
+                    class="text-indigo-500"
                 >
                     https://www.instagram.com/goldent9453/
                 </a>

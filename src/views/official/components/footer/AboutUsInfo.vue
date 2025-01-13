@@ -23,7 +23,7 @@ const aboutUsItems = [
         name: '官方LINE@',
         info: '@9453vip >',
         icon: MessageCircle,
-        link: 'https://lin.ee/3ysUKiO'
+        link: 'https://lin.ee/kotW071'
     },
     {
         name: 'Facebook',
@@ -96,7 +96,9 @@ const aboutUsItems = [
                 </a>
             </div>
             <div v-else>
-                <span class="text-customRed">
+                <span
+                    class="text-customRed text-lg font-semibold font-stretch-90"
+                >
                     {{ item.name }}
                 </span>
                 <span>

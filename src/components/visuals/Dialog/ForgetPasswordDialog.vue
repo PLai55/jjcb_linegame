@@ -10,8 +10,11 @@ const isOpen = defineModel();
         </template>
         <template #content>
             <div class="flex flex-col items-center gap-y-4">
+                <img src="@/assets/images/official/line-official.png" alt="" />
                 <a
                     class="px-10 py-2 text-white bg-green-600 shadow-xl rounded-lg"
+                    href="https://lin.ee/kotW071"
+                    target="_blank"
                 >
                     聯繫客服
                 </a>
