@@ -31,7 +31,5 @@ export const getLineUserProfile = async (accessToken) => {
 };
 
 export const lineLogin = async (params) => {
-    return fetchService.post(`${path}/linelogin`, params, {
-        baseURL: officialApiUrl
-    });
+    return fetchService.post(`${path}/linelogin`, params);
 };

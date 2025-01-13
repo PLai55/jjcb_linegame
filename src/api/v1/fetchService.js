@@ -1,6 +1,5 @@
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useAuthStore } from '@/stores/useAuthStore';
-import constant from '@/utils/constant';
 import axios from 'axios';
 
 const fetchService = axios.create({

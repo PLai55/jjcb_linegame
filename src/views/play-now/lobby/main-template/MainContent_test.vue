@@ -57,7 +57,7 @@ const getGameEnterance = async (gameId) => {
     try {
         const params = {
             id: gameId,
-            gameType: userI,
+            gameType: uStore.deviceType,
             locale: 'zh-tw'
         };
         const result = await api.getGameTicket(params);
