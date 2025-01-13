@@ -99,19 +99,9 @@ const features = [
 ];
 
 const partner = [
-    new URL('@/assets/images/partner/applepay.png', import.meta.url).href,
-    new URL('@/assets/images/partner/googlepay.png', import.meta.url).href,
-    new URL('@/assets/images/partner/linepay.png', import.meta.url).href,
-    new URL('@/assets/images/partner/funpoint.png', import.meta.url).href,
-    new URL('@/assets/images/partner/mycard.png', import.meta.url).href,
-    new URL('@/assets/images/partner/bl.png', import.meta.url).href,
-    new URL('@/assets/images/partner/bng.png', import.meta.url).href,
-    new URL('@/assets/images/partner/gr.png', import.meta.url).href,
-    new URL('@/assets/images/partner/i8.png', import.meta.url).href,
-    new URL('@/assets/images/partner/qt.png', import.meta.url).href,
-    new URL('@/assets/images/partner/rsg.png', import.meta.url).href,
-    new URL('@/assets/images/partner/gio.png', import.meta.url).href,
-    new URL('@/assets/images/partner/pxpayplus.png', import.meta.url).href
+    new URL('@/assets/images/partner/astar.png', import.meta.url).href,
+    new URL('@/assets/images/partner/atg.png', import.meta.url).href,
+    new URL('@/assets/images/partner/gash.png', import.meta.url).href
 ];
 
 const games = [
@@ -422,7 +412,7 @@ onMounted(async () => {
                     </li>
                 </ul>
             </div>
-            <div class="flex flex-col w-full px-4">
+            <div class="flex flex-col w-full px-4 mb-20 xs:mb-0">
                 <div
                     data-aos="fade-up"
                     data-aos-delay="500"
@@ -446,7 +436,7 @@ onMounted(async () => {
                     data-aos="fade-up"
                     data-aos-delay="800"
                     data-aos-duration="1000"
-                    class="w-2/3 flex flex-wrap justify-around gap-8 mx-auto mt-10"
+                    class="w-2/3 flex flex-wrap justify-around items-center gap-8 mx-auto mt-10"
                 >
                     <li
                         v-for="(payment, index) in partner"
