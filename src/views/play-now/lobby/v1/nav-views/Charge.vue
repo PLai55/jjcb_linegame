@@ -1,19 +1,20 @@
 <script setup>
-import { ref } from 'vue';
+import { reactive, ref } from 'vue';
 import off95percent from '@/assets/images/play-now/store/store-95off.png';
 import coinsLarge from '@/assets/images/play-now/store/store-coins-large.png';
 import coinsMedium from '@/assets/images/play-now/store/store-coins-medium.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import ChargeSelections from '@/views/play-now/lobby/nav-views/charge/components/ChargeSelections.vue';
 import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
+import Charge from '../../nav-views/Charge.vue';
 
 const selections = [
     {
         coin: '50000點',
         cash: '$50',
         img: coinsSmall,
-        btnFn: () => {
-            console.log('購買');
+        btnFn:  () => {
+            handleSelect(50, 50000);
         }
     },
     {
@@ -80,14 +81,28 @@ const props = defineProps({
     navigateToPage: Function
 });
 
+const selectedTopup = reactive({
+    coin: 0,
+    cash: 0
+})
+
+const handleSelect = (cash, coin) => {
+    selectedTopup.cash = cash
+    selectedTopup.coin = coin
+}
 const showConfirm = ref(false);
 const showSelections = ref(false);
 </script>
 
 <template>
-    <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
-        <ChargeSelections :data="selections" :class="'mt-5'" />
-    </div>
+    <template v-if="selectedTopup.coin && selectedTopup.cash">
+        <Charge :topup="selectedTopup" />
+    </template>
+    <template v-else>
+        <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
+            <ChargeSelections :data="selections" :class="'mt-5'" />
+        </div>
+    </template>
     <CurrentCoin />
 </template>
 
