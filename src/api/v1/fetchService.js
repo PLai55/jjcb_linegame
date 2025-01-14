@@ -3,7 +3,10 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import axios from 'axios';
 
 const fetchService = axios.create({
-    baseURL: '/goapi'
+    baseURL:
+        process.env.NODE_ENV === 'production'
+            ? import.meta.env.VITE_GO_API_BASE_URL
+            : '/goapi'
 });
 
 fetchService.interceptors.request.use((config) => {
