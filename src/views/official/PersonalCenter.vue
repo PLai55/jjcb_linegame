@@ -49,43 +49,35 @@ const submitRewardCode = async () => {
 </script>
 <template>
     <section
-        class="w-full xs:h-[800px] lg:w-2/3 mx-auto flex flex-col gap-y-4 py-8 px-4 lg:flex-row xs:justify-between gap-x-4 pt-[200px] text-white"
+        class="w-full xs:h-[800px] lg:w-2/3 mx-auto flex flex-col gap-y-4 py-8 px-4 lg:flex-row xs:justify-between gap-x-4 pt-[200px]"
     >
-        <ul
-            class="flex flex-col justify-start gap-y-4 bg-gray-800/80 lg:w-1/3 rounded-xl py-10"
+        <div
+            class="xl:w-1/4 h-fit bg-gradient-purpleBlush px-4 rounded-xl py-4 xl:py-10"
         >
-            <li v-for="item in menuItems" :key="item.key" class="font-bold">
-                <button
-                    type="button"
-                    class="pb-1 border-b-8"
+            <ul
+                class="flex flex-col justify-start gap-y-8 h-fit rounded-xl px-2 py-4"
+            >
+                <li
+                    v-for="(item, index) in menuItems"
+                    :key="`menuItem__${index}`"
+                    class="font-bold text-2xl text-white cursor-pointer px-2 py-4"
                     :class="{
-                        'border-b-gray-400 text-bluishPurple':
-                            activeTab.label !== item.label,
-                        ' border-b-purple-400 text-white w-1/3':
+                        'border border-white rounded-2xl shadow-inner-white':
                             activeTab.label === item.label
                     }"
                     @click="activeTab = item"
                 >
                     {{ item.label }}
-                </button>
-            </li>
-
-            <!-- <li class="mt-auto">
-                <button
-                    type="button"
-                    class="text-white bg-indigo-500 px-4 py-2 w-28 rounded-lg"
-                    @click="logout"
-                >
-                    登出
-                </button>
-            </li> -->
-        </ul>
+                </li>
+            </ul>
+            <img src="@/assets/images/logo.png" alt="" class="mt-auto" />
+        </div>
         <div
-            class="px-4 py-6 mb-10 bg-gray-800/80 w-full h-full text-left rounded-xl"
+            class="px-4 py-6 mb-10 bg-gray-800/80 w-full h-full text-left rounded-xl bg-gradient-purpleBlush"
         >
-            <p class="font-bold text-xl text-center lg:text-left">
+            <span class="font-bold text-3xl lg:text-left">
                 {{ activeTab.label }}
-            </p>
+            </span>
             <hr class="my-4" />
             <div v-if="activeTab.label === '個人資訊'">
                 <ul class="flex flex-col justify-between gap-y-8">
@@ -96,7 +88,7 @@ const submitRewardCode = async () => {
                         <input
                             type="text"
                             v-model="userProfile.inviteCode"
-                            class="rounded-lg px-2 py-1 w-full"
+                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
                             disabled
                         />
                         <div class="flex gap-x-2 items-center">
@@ -126,7 +118,7 @@ const submitRewardCode = async () => {
                             type="text"
                             disabled
                             class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                            v-model="userProfile.userId"
+                            v-model="userProfile.seqUserId"
                         />
                     </li>
                     <li class="flex flex-col xs:flex-row items-center">
@@ -152,7 +144,7 @@ const submitRewardCode = async () => {
                             type="text"
                             disabled
                             class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                            :value="formatWithCommas(999999999)"
+                            :value="formatWithCommas(userProfile.amountPay)"
                         />
                     </li>
                     <li class="flex flex-col xs:flex-row items-center">
@@ -161,7 +153,7 @@ const submitRewardCode = async () => {
                             type="text"
                             disabled
                             class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                            :value="formatWithCommas(999999999)"
+                            :value="formatWithCommas(userProfile.amountFree)"
                         />
                     </li>
                 </ul>
