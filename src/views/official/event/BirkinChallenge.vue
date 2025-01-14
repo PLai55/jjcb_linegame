@@ -15,7 +15,7 @@ const eventList = [
 const eventPhase = [
     {
         step: 1,
-        isLock: false,
+        isLock: true,
         isExpired: false,
         name: '第一階段',
         startTime: '2025-01-20 00:00:00',
@@ -336,9 +336,9 @@ const events = [
 
 const uStore = useUserInfoStore();
 
-const activePhase = ref(1);
+const activePhase = ref(null);
 const activePhaseContent = computed(() => {
-    return eventPhase.find((phase) => phase.step === activePhase.value);
+    return eventPhase.find((phase) => phase.step === activePhase.value) || [];
 });
 
 const userProfile = computed(() => uStore.officialProfile);
@@ -473,88 +473,103 @@ onMounted(() => {
                             <div
                                 class="w-full flex flex-col xl:flex-row items-center gap-x-2 relative"
                             >
-                                <img
-                                    class="w-fit h-fit mb-2"
-                                    :src="
-                                        getVIPImage(uStore.officialProfile.vip)
-                                    "
-                                    alt=""
-                                />
-                                <ul
-                                    class="w-full flex flex-col items-start gap-y-4"
-                                >
-                                    <li
-                                        v-for="(
-                                            mission, index
-                                        ) in activePhaseContent.missionList"
-                                        :key="`mission__${index}`"
-                                        class="w-full flex flex-col xs:flex-row items-center border-b border-b-gray-200 pb-4 xs:border-b-0"
-                                    >
-                                        <div
-                                            class="w-fit flex flex-col xs:flex-row xs:flex-1 items-center"
-                                        >
-                                            <p
-                                                class="flex items-center gap-x-1 xs:w-2/3 font-bold text-shadow-sm text-xl"
-                                                :class="{
-                                                    'text-gray-600':
-                                                        mission.isHighlight,
-                                                    'text-gray-300':
-                                                        !mission.isHighlight
-                                                }"
-                                            >
-                                                {{ `${mission.description}` }}
-                                                <Flame
-                                                    v-if="mission.isHighlight"
-                                                    :stroke-width="4"
-                                                    class="text-red-500 min-w-5 min-h-5"
-                                                />
-                                            </p>
-                                            <span
-                                                class="mx-1 my-2 xs:my-0 font-bold text-xl text-shadow-sm"
-                                                :class="{
-                                                    'text-gray-600':
-                                                        mission.isHighlight,
-                                                    'text-gray-300':
-                                                        !mission.isHighlight
-                                                }"
-                                            >
-                                                積分：{{
-                                                    formatWithCommas(
-                                                        mission.score[0]
-                                                    )
-                                                }}
-                                            </span>
-                                        </div>
-                                        <div
-                                            class="flex items-center w-fit text-shadow-sm font-bold text-lg"
-                                            :class="{
-                                                'text-gray-600':
-                                                    mission.isHighlight,
-                                                'text-gray-300':
-                                                    !mission.isHighlight
-                                            }"
-                                        >
-                                            <span>累積積分：</span>
-                                            <span>
-                                                {{
-                                                    formatWithCommas(999999999)
-                                                }}
-                                            </span>
-                                        </div>
-                                        <hr
-                                            class="block border-gray-200 xs:hidden"
-                                        />
-                                    </li>
-                                </ul>
-                                <div
-                                    v-if="activePhaseContent.isExpired"
-                                    class="absolute w-full h-full top-1/2 left-1/2 rounded-xl -translate-x-1/2 -translate-y-1/2 flex justify-center items-center"
-                                >
+                                <template v-if="activePhaseContent.length">
                                     <img
-                                        src="@/assets/images/event/birkin/Finish.png"
+                                        class="w-fit h-fit mb-2"
+                                        :src="
+                                            getVIPImage(
+                                                uStore.officialProfile.vip
+                                            )
+                                        "
                                         alt=""
                                     />
-                                </div>
+                                    <ul
+                                        class="w-full flex flex-col items-start gap-y-4"
+                                    >
+                                        <li
+                                            v-for="(
+                                                mission, index
+                                            ) in activePhaseContent.missionList"
+                                            :key="`mission__${index}`"
+                                            class="w-full flex flex-col xs:flex-row items-center border-b border-b-gray-200 pb-4 xs:border-b-0"
+                                        >
+                                            <div
+                                                class="w-fit flex flex-col xs:flex-row xs:flex-1 items-center"
+                                            >
+                                                <p
+                                                    class="flex items-center gap-x-1 xs:w-2/3 font-bold text-shadow-sm text-xl"
+                                                    :class="{
+                                                        'text-gray-600':
+                                                            mission.isHighlight,
+                                                        'text-gray-300':
+                                                            !mission.isHighlight
+                                                    }"
+                                                >
+                                                    {{
+                                                        `${mission.description}`
+                                                    }}
+                                                    <Flame
+                                                        v-if="
+                                                            mission.isHighlight
+                                                        "
+                                                        :stroke-width="4"
+                                                        class="text-red-500 min-w-5 min-h-5"
+                                                    />
+                                                </p>
+                                                <span
+                                                    class="mx-1 my-2 xs:my-0 font-bold text-xl text-shadow-sm"
+                                                    :class="{
+                                                        'text-gray-600':
+                                                            mission.isHighlight,
+                                                        'text-gray-300':
+                                                            !mission.isHighlight
+                                                    }"
+                                                >
+                                                    積分：{{
+                                                        formatWithCommas(
+                                                            mission.score[0]
+                                                        )
+                                                    }}
+                                                </span>
+                                            </div>
+                                            <div
+                                                class="flex items-center w-fit text-shadow-sm font-bold text-lg"
+                                                :class="{
+                                                    'text-gray-600':
+                                                        mission.isHighlight,
+                                                    'text-gray-300':
+                                                        !mission.isHighlight
+                                                }"
+                                            >
+                                                <span>累積積分：</span>
+                                                <span>
+                                                    {{
+                                                        formatWithCommas(
+                                                            999999999
+                                                        )
+                                                    }}
+                                                </span>
+                                            </div>
+                                            <hr
+                                                class="block border-gray-200 xs:hidden"
+                                            />
+                                        </li>
+                                    </ul>
+                                    <div
+                                        v-if="activePhaseContent.isExpired"
+                                        class="absolute w-full h-full top-1/2 left-1/2 rounded-xl -translate-x-1/2 -translate-y-1/2 flex justify-center items-center"
+                                    >
+                                        <img
+                                            src="@/assets/images/event/birkin/Finish.png"
+                                            alt=""
+                                        />
+                                    </div>
+                                </template>
+                                <template v-else>
+                                    <div class="font-bold text-2xl mx-auto">
+                                        活動尚未開始
+                                    </div>
+                                </template>
                             </div>
                         </template>
                     </SectionContent>
@@ -584,7 +599,8 @@ onMounted(() => {
                     </div>
                     <SectionContent>
                         <template #content>
-                            <ul class="p-4 flex flex-wrap gap-y-2 xs:gap-x-5">
+                            <div class="text-2xl font-bold">尚未有好友資料</div>
+                            <!-- <ul class="p-4 flex flex-wrap gap-y-2 xs:gap-x-5">
                                 <li
                                     class="flex justify-center items-center gap-x-2 bg-friend bg-cover bg-center bg-no-repeat h-fit w-[320px] p-2 rounded-2xl"
                                 >
@@ -731,7 +747,7 @@ onMounted(() => {
                                     </div>
                                 </li>
                             </ul>
-                            <Pagination />
+                            <Pagination /> -->
                         </template>
                     </SectionContent>
 
