@@ -2,7 +2,7 @@
 import { Lock, Flame } from 'lucide-vue-next';
 import SectionContent from '../components/event/SectionContent.vue';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import Pagination from '@/components/visuals/Pagination.vue';
 
@@ -12,7 +12,7 @@ const eventList = [
     }
 ];
 
-const eventPhase = [
+const eventPhase = reactive([
     {
         step: 1,
         isLock: true,
@@ -302,7 +302,7 @@ const eventPhase = [
             }
         ]
     }
-];
+]);
 
 const events = [
     {
@@ -338,7 +338,12 @@ const uStore = useUserInfoStore();
 
 const activePhase = ref(null);
 const activePhaseContent = computed(() => {
-    return eventPhase.find((phase) => phase.step === activePhase.value) || [];
+    // 如果沒有階段，找第一個解鎖的階段
+    if (!activePhase.value) {
+        return eventPhase.find((phase) => !phase.isLock);
+    }
+    // 不然返回使用者點擊的階段
+    return eventPhase.find((phase) => phase.step === activePhase.value);
 });
 
 const userProfile = computed(() => uStore.officialProfile);
@@ -361,21 +366,21 @@ const updateEventPhases = (phases) => {
             const endTime = new Date(phase.endTime);
 
             // 如果未解鎖且當前時間已超過 startTime，則解鎖
-            if (!phase.isLock && now >= startTime && now <= endTime) {
+            if (phase.isLock && now >= startTime) {
                 phase.isLock = false; // 保持解鎖狀態
-            } else if (now > endTime) {
+                activePhase.value = phase.step; //
+            }
+            if (now > endTime) {
                 // 如果時間已超過 endTime，設置為過期
                 phase.isExpired = true;
-            } else {
-                // 保持鎖定
-                phase.isLock = true;
-                phase.isExpired = false; // 未過期
             }
         } else {
             phase.isLock = true; // 如果沒有時間，保持鎖定
             phase.isExpired = false; // 不設為過期
         }
     });
+
+    console.log(phases);
 };
 
 onMounted(() => {
@@ -473,7 +478,7 @@ onMounted(() => {
                             <div
                                 class="w-full flex flex-col xl:flex-row items-center gap-x-2 relative"
                             >
-                                <template v-if="activePhaseContent.length">
+                                <template v-if="activePhaseContent">
                                     <img
                                         class="w-fit h-fit mb-2"
                                         :src="

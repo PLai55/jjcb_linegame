@@ -69,6 +69,7 @@ export default {
                     'linear-gradient(180deg, rgba(133,114,166,1) 0%, rgba(183,159,205,1) 35%)',
                 'gradient-softPink':
                     'linear-gradient(180deg, rgba(166,114,126,1) 0%, rgba(205,159,163,1) 35%)',
+                'gradient-blue': 'linear-gradient(115deg, #61a2ff, #03f)',
                 neonGlow: 'linear-gradient(115deg, #ff70cd, #ff0663)',
                 friend: "url('../src/assets/images/event/birkin/friend_bg.png')"
             },
@@ -122,7 +123,8 @@ export default {
                 'topic-image-center': 'center 12%'
             },
             width: {
-                30: '30%'
+                30: '30%',
+                90: '90%'
             }
         }
     },

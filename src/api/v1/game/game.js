@@ -3,8 +3,10 @@ import fetchService from '@/api/v1/fetchService';
 const path = 'api/v1/game';
 
 /** 取得遊戲列表 */
-export const getGameList = async () => {
-    return fetchService.get(`${path}/list`);
+export const getGameList = async (params) => {
+    return fetchService.get(
+        `${path}/list?type=${params.type}&page=${params.page}&size=${params.size}`
+    );
 };
 
 /** 取得第三方遊戲入口連結 */

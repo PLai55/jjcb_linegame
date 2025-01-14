@@ -1,34 +1,14 @@
 <script setup>
 import Tabs from '@/components/visuals/Tabs.vue';
 import allGames from '@/assets/data/allGames.json';
+import constant from '@/utils/constant';
 import { computed, nextTick, onMounted, ref } from 'vue';
 import AOS from 'aos';
 import { useRoute } from 'vue-router';
+import { RecycleScroller } from 'vue-virtual-scroller';
 
 const route = useRoute();
 
-const gameTypeList = [
-    {
-        type: 0,
-        label: '全部'
-    },
-    {
-        type: 1,
-        label: '老虎機'
-    },
-    {
-        type: 2,
-        label: '捕魚機'
-    },
-    {
-        type: 3,
-        label: '棋牌'
-    },
-    {
-        type: 4,
-        label: '休閒益智'
-    }
-];
 const images = import.meta.glob('/src/assets/images/game/icons/*', {
     eager: true,
     import: 'default'
@@ -39,7 +19,7 @@ const games = allGames.map((game) => {
     return { ...game, resolvedImage };
 });
 
-const activeTab = ref(gameTypeList[0]);
+const activeTab = ref(constant.GameTypeList[0]);
 
 const gameList = computed(() => {
     if (activeTab.value.type === 0) {
@@ -190,10 +170,10 @@ onMounted(() => {
             data-aos-delay="50"
             data-aos-duration="2000"
         >
-            <Tabs :tab-list="gameTypeList" v-model="activeTab" />
+            <Tabs :tab-list="constant.GameTypeList" v-model="activeTab" />
             <hr class="border-softGreen" />
             <div class="flex justify-center w-full">
-                <ul class="flex flex-wrap justify-center gap-2 py-10">
+                <ul class="flex flex-wrap gap-2 py-10">
                     <li
                         data-aos="fade-left"
                         data-aos-delay="50"

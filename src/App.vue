@@ -12,6 +12,10 @@ const showScrollButton = computed(() => {
     return !route.path.startsWith('/play-now');
 });
 
+const isEventImageShow = computed(
+    () => uStore.isLoggin && route.name !== 'event-birkin'
+);
+
 const scrollToTop = () => {
     window.scrollTo({
         top: 0,
@@ -29,7 +33,7 @@ const scrollToTop = () => {
         </div>
         <div
             class="hidden xl:flex flex-col fixed z-20"
-            :class="[uStore.isLoggin ? 'bottom-4' : 'bottom-36']"
+            :class="[isEventImageShow ? 'bottom-4' : 'bottom-36']"
         >
             <RouterLink to="/topup-points">
                 <img
@@ -39,7 +43,7 @@ const scrollToTop = () => {
                 />
             </RouterLink>
             <RouterLink
-                v-if="uStore.isLoggin"
+                v-show="isEventImageShow"
                 :to="{
                     name: 'event-birkin',
                     params: { name: 'BirkinChallenge' }

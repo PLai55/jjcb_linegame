@@ -6,7 +6,8 @@ import {
     onMounted,
     nextTick,
     reactive,
-    computed
+    computed,
+    watch
 } from 'vue';
 import Banner from '../components/Banner';
 import GameTabs from '../components/games/GameTabs';
@@ -19,6 +20,7 @@ import {
 import { useLoading } from '@/vue-hooks/useLoading';
 import * as api from '@/api/v1/game/game';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
 
 // 懸浮球: 先暫時關閉
 // import GoChatBubble from '@/components/data-entry/bubbles/GoChatBubble';
@@ -33,10 +35,17 @@ registerChild('banner');
 const uStore = useUserInfoStore();
 
 /** 取得遊戲列表 */
+const currentGame = ref(constant.GameTypeList[0]);
 const gameList = ref([]);
+
 const getGameList = async () => {
     try {
-        const result = await api.getGameList();
+        const params = {
+            type: currentGame.value.type, // 預設類別: 全部
+            page: 1,
+            size: 100
+        };
+        const result = await api.getGameList(params);
 
         const { data } = result.data;
 
@@ -121,6 +130,13 @@ const resetActiveGame = () => {
 //     currComponentID.value = componentID;
 // };
 
+watch(
+    () => currentGame.value,
+    async () => {
+        await getGameList();
+    }
+);
+
 onMounted(async () => {
     await getGameList();
     nextTick(() => {
@@ -142,22 +158,55 @@ onMounted(async () => {
             @update:activeTab="updateActiveTab"
             @componentLoaded="setChildLoaded('gameTabs')"
         /> -->
-        <ul v-if="!activeGame.url" class="flex w-full overflow-x-auto">
-            <li v-for="game in gameList" :key="game.id" class="w-full">
-                <img
-                    :src="game.image"
-                    alt=""
-                    class="h-20 min-w-20 cursor-pointer"
-                    @click="getGameEnterance(game.id)"
-                />
-            </li>
-        </ul>
-
-        <div
-            class="flex relatieve justify-center items-center h-full overscroll-none"
-        >
+        <div v-if="!activeGame.id">
+            <ul
+                class="w-11/12 mx-auto flex justify-around items-center px-1 py-2 my-3 bg-white rounded-full gap-x-3 drop-shadow-2xl"
+            >
+                <li
+                    v-for="game in constant.GameTypeList"
+                    :key="game.type"
+                    class="font-semibold px-2 py-1 text-coffee text-sm cursor-pointer w-fit"
+                    :class="{
+                        'bg-gradient-blue text-white rounded-3xl shadow-2xl text-shadow-sm':
+                            game.type == currentGame.type
+                    }"
+                    @click="currentGame = game"
+                >
+                    {{ game.label }}
+                </li>
+            </ul>
             <div
-                v-if="activeGame.id"
+                v-if="gameList.length"
+                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 px-4"
+            >
+                <!-- 特大圖片 -->
+                <div class="col-span-2 row-span-2">
+                    <img
+                        :src="gameList[0].image"
+                        alt=""
+                        class="w-60 h-60 cursor-pointer hover:drop-shadow-lg"
+                        @click="getGameEnterance(gameList[0].id)"
+                    />
+                </div>
+
+                <!-- 其他小圖片 -->
+                <div
+                    v-for="game in gameList.slice(1, gameList.length - 1)"
+                    :key="game.id"
+                >
+                    <img
+                        :src="game.image"
+                        alt=""
+                        loading="lazy"
+                        class="h-28 w-28 cursor-pointer hover:drop-shadow-lg"
+                        @click="getGameEnterance(game.id)"
+                    />
+                </div>
+            </div>
+        </div>
+
+        <div v-else class="flex relatieve justify-center items-center h-full">
+            <div
                 class="w-full absolute top-14 backdrop-blur bg-white/30 flex p-2"
             >
                 <button
