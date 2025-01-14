@@ -6,14 +6,15 @@ import coinsMedium from '@/assets/images/play-now/store/store-coins-medium.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import ChargeSelections from '@/views/play-now/lobby/nav-views/charge/components/ChargeSelections.vue';
 import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
-import Charge from '../../nav-views/Charge.vue';
+import Charge from '@/views/play-now/lobby/v1/nav-views/ChargeMethods.vue';
 
 const selections = [
     {
         coin: '50000點',
         cash: '$50',
         img: coinsSmall,
-        btnFn:  () => {
+        btnFn: () => {
+            alert('111');
             handleSelect(50, 50000);
         }
     },
@@ -84,12 +85,12 @@ const props = defineProps({
 const selectedTopup = reactive({
     coin: 0,
     cash: 0
-})
+});
 
 const handleSelect = (cash, coin) => {
-    selectedTopup.cash = cash
-    selectedTopup.coin = coin
-}
+    selectedTopup.cash = cash;
+    selectedTopup.coin = coin;
+};
 const showConfirm = ref(false);
 const showSelections = ref(false);
 </script>

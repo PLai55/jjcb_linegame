@@ -1,16 +1,16 @@
 <script setup>
 import { ref, defineAsyncComponent } from 'vue';
-import Divider from './charge/components/Divider.vue';
-import ChargeType from './charge/components/ChargeType.vue';
-
+import chunghwa from '@/assets/images/play-now/store/store-payment-chunghwa.png';
 import gash from '@/assets/images/play-now/store/store-payment-gash-logo.png';
 import atm from '@/assets/images/play-now/store/payment-atm.png';
 import bill from '@/assets/images/play-now/store/payment-bill.png';
 import credicard from '@/assets/images/play-now/store/payment-creditcard.png';
 import mobile from '@/assets/images/play-now/store/payment-mobile.png';
-import FastCharge from './charge/components/FastCharge.vue';
-import CurrentCoin from './charge/components/CurrentCoin.vue';
-
+import taiwanmobile from '@/assets/images/play-now/store/store-payment-tai.png';
+import farEasTone from '@/assets/images/play-now/store/store-payment-fet.png';
+import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
+import lineplay from '@/assets/images/play-now/store/store-payment-linepay.png';
+import ChargeType from '@/views/play-now/lobby/nav-views/charge/components/ChargeType.vue';
 const props = defineProps({
     openPopup: Function,
     setReturnable: Function,
@@ -26,55 +26,64 @@ const props = defineProps({
 
 const showConfirm = ref(false);
 const showSelections = ref(false);
-
+console.log(props.topup);
 const goToChargeMobile = () => {
-    props.navigateToPage({
+    console.log('goToChargeMobile');
+    /* props.navigateToPage({
         content: defineAsyncComponent(
             () => import('./charge/sub-view/ChargeMobile.vue')
         ),
         title: '行動支付'
     });
-    props.setReturnable(true);
+    props.setReturnable(true);*/
 };
 
 const goToChargeCreditCard = () => {
+    console.log('goToChargeCreditCard');
+    /*
     props.navigateToPage({
         content: defineAsyncComponent(
             () => import('./charge/sub-view/ChargeCreditCard.vue')
         ),
         title: '信用卡'
     });
-    props.setReturnable(true);
+    props.setReturnable(true);*/
 };
 
 const goToChargeAtm = () => {
+    console.log('goToChargeAtm');
+    /*
     props.navigateToPage({
         content: defineAsyncComponent(
             () => import('./charge/sub-view/ChargeAtm.vue')
         ),
         title: '銀行轉帳'
     });
-    props.setReturnable(true);
+    props.setReturnable(true);*/
 };
 
 const goToChargeBill = () => {
+    console.log('goToChargeBill');
+    /*
     props.navigateToPage({
         content: defineAsyncComponent(
             () => import('./charge/sub-view/ChargeBill.vue')
         ),
         title: '電信支付'
     });
-    props.setReturnable(true);
+    props.setReturnable(true);*/
 };
 
 const goToChargeGash = () => {
+    console.log('goToChargeGash');
+    /*
     props.navigateToPage({
         content: defineAsyncComponent(
             () => import('./charge/sub-view/ChargeGash.vue')
         ),
         title: 'GASH序號儲值'
     });
-    props.setReturnable(true);
+    props.setReturnable(true);*/
 };
 
 // 前端測試用，實際由後端直接導向成功/失敗頁面
@@ -86,13 +95,13 @@ const goToChargeGash = () => {
 //         window.location.href = '/play-now/charge/fail';
 //     }
 // };
-
+/*
 const SuccessComponent = defineAsyncComponent(
     () => import('./charge/components/Success.vue')
 );
 const FailComponent = defineAsyncComponent(
     () => import('./charge/components/Fail.vue')
-);
+);*/
 </script>
 
 <template>
@@ -118,9 +127,9 @@ const FailComponent = defineAsyncComponent(
                 <div class="w-full flex justify-start flex-row gap-6">
                     <ChargeType
                         :class="'element'"
-                        :src="mobile"
+                        :src="lineplay"
                         :text="'行動支付'"
-                        :btnFn="goToChargeMobile"
+                        :btnFn="goToChargeBill"
                     />
                     <ChargeType
                         :class="'element'"
@@ -132,28 +141,23 @@ const FailComponent = defineAsyncComponent(
                 <div class="w-full flex justify-start flex-row gap-6">
                     <ChargeType
                         :class="'element'"
-                        :src="bill"
-                        :text="'電信支付'"
+                        :src="chunghwa"
+                        :text="'中華手機'"
+                        :btnFn="goToChargeMobile"
+                    />
+                    <ChargeType
+                        :class="'element'"
+                        :src="farEasTone"
+                        :text="'遠傳手機'"
                         :btnFn="goToChargeBill"
                     />
                 </div>
-            </div>
-            <Divider :text="'快速儲值'" />
-            <div class="flex m-auto w-[80%] flex-wrap gap-3 justify-center">
-                <div class="flex-1 w-full flex flex-row gap-6 justify-center">
-                    <FastCharge
+                <div class="w-full flex justify-start flex-row gap-6">
+                    <ChargeType
                         :class="'element'"
-                        :src="credicard"
-                        :text="'信用卡'"
-                        :amount="'$1,000'"
-                        :btnFn="''"
-                    />
-                    <FastCharge
-                        :class="'element'"
-                        :src="credicard"
-                        :text="'信用卡'"
-                        :amount="'$5,000'"
-                        :btnFn="''"
+                        :src="taiwanmobile"
+                        :text="'台哥大手機'"
+                        :btnFn="goToChargeBill"
                     />
                 </div>
             </div>
