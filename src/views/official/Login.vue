@@ -219,7 +219,7 @@ const handleLineLogin = async (tokenResult, userProfile) => {
             pictureUrl: userProfile.pictureUrl,
             statusMessage: userProfile.statusMessage
         },
-        platform_code: '00000000-0000-0000-0000-000000000000' // 暫時固定
+        platform_code: '00000000-0000-0000-0000-000000000001' // 暫時固定
     };
 
     try {

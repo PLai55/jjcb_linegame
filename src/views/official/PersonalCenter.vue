@@ -4,6 +4,8 @@ import { computed, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getVIPImage, formatWithCommas } from '@/utils/common';
 import { verifyRewardCode } from '@/api/reward/reward';
+import BaseList from '@/components/visuals/BaseList.vue';
+
 const uStore = useUserInfoStore();
 
 const userProfile = computed(() => uStore.officialProfile);
@@ -49,9 +51,20 @@ const submitRewardCode = async () => {
 </script>
 <template>
     <section
-        class="w-full xs:h-[800px] lg:w-2/3 mx-auto flex flex-col gap-y-4 py-8 px-4 lg:flex-row xs:justify-between gap-x-4 pt-[200px]"
+        class="w-full xs:h-[800px] lg:w-3/4 mx-auto flex flex-col gap-y-4 py-8 px-4 lg:flex-row xs:justify-between gap-x-4 pt-[200px]"
     >
-        <div
+        <div class="2xl:w-1/4 h-fit px-4 rounded-xl">
+            <BaseList :list="menuItems" v-model="activeTab">
+                <template #default>
+                    <img
+                        src="@/assets/images/logo.png"
+                        alt=""
+                        class="mt-auto mx-auto max-w-[200px]"
+                    />
+                </template>
+            </BaseList>
+        </div>
+        <!-- <div
             class="xl:w-1/4 h-fit bg-gradient-purpleBlush px-4 rounded-xl py-4 xl:py-10"
         >
             <ul
@@ -71,7 +84,7 @@ const submitRewardCode = async () => {
                 </li>
             </ul>
             <img src="@/assets/images/logo.png" alt="" class="mt-auto" />
-        </div>
+        </div> -->
         <div
             class="px-4 py-6 mb-10 bg-gray-800/80 w-full h-full text-left rounded-xl bg-gradient-purpleBlush"
         >

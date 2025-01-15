@@ -1,4 +1,5 @@
 <script setup></script>
 <template>
-    <RouterView></RouterView>
+    <section class="flex flex-col"></section>
+    <RouterView />
 </template>

@@ -1,6 +1,7 @@
 <script setup>
 import { Lock, Flame } from 'lucide-vue-next';
 import SectionContent from '../components/event/SectionContent.vue';
+import BaseList from '@/components/visuals/BaseList.vue';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -9,6 +10,36 @@ import Pagination from '@/components/visuals/Pagination.vue';
 const eventList = [
     {
         label: '柏金積分挑戰賽'
+    }
+];
+
+const events = [
+    {
+        name: '活動一. 階段積分挑戰賽',
+        descriptions: [
+            '每階段於 19 日 23:59 結束排行並結算積分，依名次派發獎勵，並於下一階段開始時更新條件。',
+            '每階段積分獎勵如下：'
+        ],
+        rewards: [
+            { rankRange: '第 1 ~ 20 名', reward: '1,000,000 寶幣' },
+            { rankRange: '第 21 ~ 50 名', reward: '500,000 寶幣' },
+            { rankRange: '第 51 ~ 100 名', reward: '200,000 寶幣' }
+        ],
+        style: 'bg-gradient-softPurple'
+    },
+    {
+        name: '活動二. 總積分王者賽',
+        descriptions: [
+            '活動結束時，將五個階段的積分進行累計，根據總積分排行發放豐厚獎勵。',
+            '總排行獎勵如下：'
+        ],
+        rewards: [
+            { rankRange: '第 1 名', reward: '柏金包' },
+            { rankRange: '第 2 ~ 20 名', reward: '1,000,000 寶幣' },
+            { rankRange: '第 21 ~ 50 名', reward: '600,000 寶幣' },
+            { rankRange: '第 51 ~ 100 名', reward: '300,000 寶幣' }
+        ],
+        style: 'bg-gradient-softPink'
     }
 ];
 
@@ -304,39 +335,11 @@ const eventPhase = reactive([
     }
 ]);
 
-const events = [
-    {
-        name: '活動一. 階段積分挑戰賽',
-        descriptions: [
-            '每階段於 19 日 23:59 結束排行並結算積分，依名次派發獎勵，並於下一階段開始時更新條件。',
-            '每階段積分獎勵如下：'
-        ],
-        rewards: [
-            { rankRange: '第 1 ~ 20 名', reward: '1,000,000 寶幣' },
-            { rankRange: '第 21 ~ 50 名', reward: '500,000 寶幣' },
-            { rankRange: '第 51 ~ 100 名', reward: '200,000 寶幣' }
-        ],
-        style: 'bg-gradient-softPurple'
-    },
-    {
-        name: '活動二. 總積分王者賽',
-        descriptions: [
-            '活動結束時，將五個階段的積分進行累計，根據總積分排行發放豐厚獎勵。',
-            '總排行獎勵如下：'
-        ],
-        rewards: [
-            { rankRange: '第 1 名', reward: '柏金包' },
-            { rankRange: '第 2 ~ 20 名', reward: '1,000,000 寶幣' },
-            { rankRange: '第 21 ~ 50 名', reward: '600,000 寶幣' },
-            { rankRange: '第 51 ~ 100 名', reward: '300,000 寶幣' }
-        ],
-        style: 'bg-gradient-softPink'
-    }
-];
-
 const uStore = useUserInfoStore();
 
+const activeEvent = ref(eventList[0]);
 const activePhase = ref(null);
+
 const activePhaseContent = computed(() => {
     // 如果沒有階段，找第一個解鎖的階段
     if (!activePhase.value) {
@@ -395,22 +398,10 @@ onMounted(() => {
             alt=""
         />
         <section
-            class="xl:w-3/4 flex flex-col xl:flex-row mx-auto gap-x-4 px-4"
+            class="2xl:w-4/5 flex flex-col xl:flex-row mx-auto gap-x-4 px-4"
         >
-            <div
-                class="xl:w-1/4 h-fit bg-gradient-purpleBlush px-8 rounded-xl py-4 xl:py-10 xl:mt-28"
-            >
-                <ul
-                    class="flex flex-col justify-start gap-y-4 h-fit shadow-inner-white rounded-xl px-2 py-4 border border-white"
-                >
-                    <li
-                        v-for="(event, index) in eventList"
-                        :key="`event__${index}`"
-                        class="font-bold text-2xl text-white"
-                    >
-                        {{ event.label }}
-                    </li>
-                </ul>
+            <div class="w-full xl:w-1/4 xl:mt-28">
+                <BaseList :list="eventList" v-model="activeEvent" />
             </div>
             <div class="w-full flex flex-col gap-y-4">
                 <div class="pt-3 xl:pt-0">
