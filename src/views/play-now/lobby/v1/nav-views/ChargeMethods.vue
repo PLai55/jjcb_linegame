@@ -1,32 +1,25 @@
 <script setup>
-import { ref, defineAsyncComponent } from 'vue';
-import chunghwa from '@/assets/images/play-now/store/store-payment-chunghwa.png';
-import gash from '@/assets/images/play-now/store/store-payment-gash-logo.png';
-import atm from '@/assets/images/play-now/store/payment-atm.png';
-import bill from '@/assets/images/play-now/store/payment-bill.png';
-import credicard from '@/assets/images/play-now/store/payment-creditcard.png';
-import mobile from '@/assets/images/play-now/store/payment-mobile.png';
-import taiwanmobile from '@/assets/images/play-now/store/store-payment-tai.png';
-import farEasTone from '@/assets/images/play-now/store/store-payment-fet.png';
-import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
-import lineplay from '@/assets/images/play-now/store/store-payment-linepay.png';
+import { ref, onMounted } from 'vue';
+import { deposit } from '@/api/v1/member/charge/deposit';
+import Divider from '../../nav-views/charge/components/Divider.vue';
 import ChargeType from '@/views/play-now/lobby/nav-views/charge/components/ChargeType.vue';
+import { gashItemList } from '@/api/v1/data/gashItem';
+
 const props = defineProps({
     openPopup: Function,
     setReturnable: Function,
     navigateToPage: Function,
     topup: {
         type: Object,
-        default: {
+        default: () => ({
             coin: 0,
             cash: 0
-        }
+        })
     }
 });
 
 const showConfirm = ref(false);
 const showSelections = ref(false);
-console.log(props.topup);
 const goToChargeMobile = () => {
     console.log('goToChargeMobile');
     /* props.navigateToPage({
@@ -86,6 +79,69 @@ const goToChargeGash = () => {
     props.setReturnable(true);*/
 };
 
+// 取得儲值金額的付款方式
+const paymentData = ref([]);
+const getChargeMethodsData = () => {
+    try {
+        const handleCash = props.topup.cash;
+        const paymentDetail = gashItemList.find(
+            (item) => item.type === handleCash
+        );
+
+        paymentData.value = paymentDetail;
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+/**
+ * 依payment way去做不同的付款
+ * gash -> 橘子
+ * credit -> 信用卡
+ * bank -> 銀行轉帳
+ * line -> linepay
+ * changwa -> 中華
+ * fet -> 遠傳
+ * twm -> 台灣大哥大
+ */
+const handlePayment = (payment) => {
+    switch (payment.way) {
+        case 'gash':
+            handleDeposit(payment);
+            break;
+        // TODO 其它付款
+        default:
+            return;
+    }
+};
+
+const handleDeposit = async (payment) => {
+    try {
+        const { paid, amount } = payment;
+        const response = await deposit(paid, amount);
+
+        let my_form = document.createElement('FORM');
+        my_form.name = 'myForm';
+        my_form.method = 'POST';
+        my_form.action =
+            'https://stage-api.eg.gashplus.com/CP_Module/order.aspx';
+
+        let my_tb = document.createElement('INPUT');
+        my_tb.type = 'HIDDEN';
+        my_tb.name = 'data';
+        my_tb.value = response.data.data;
+        my_form.appendChild(my_tb);
+        document.body.appendChild(my_form);
+        my_form.submit();
+    } catch (error) {
+        console.error('Feching API error: ', error);
+    }
+};
+
+onMounted(() => {
+    getChargeMethodsData();
+});
+
 // 前端測試用，實際由後端直接導向成功/失敗頁面
 // const chargeConnect = (paymentType) => {
 //     // 暫時模擬 API 回應後的導向
@@ -108,8 +164,17 @@ const FailComponent = defineAsyncComponent(
     <div class="max-w-[430px] w-full h-full content-wrapper">
         <div class="content">
             <Divider :text="'儲值方式'" />
-            {{ props.topup }}
-            <div class="m-auto w-[80%] flex justify-center flex-wrap gap-4">
+            <div class="flex flex-wrap gap-4 px-8">
+                <ChargeType
+                    v-for="(payment, index) in paymentData.item"
+                    :key="`methodIndex__${index}`"
+                    :src="payment.image"
+                    :text="payment.name"
+                    class="element hover:text-deepPurple"
+                    @click="handlePayment(payment)"
+                />
+            </div>
+            <!-- <div class="m-auto w-[80%] flex justify-center flex-wrap gap-4">
                 <div class="w-full flex justify-start flex-row gap-6">
                     <ChargeType
                         :class="'element'"
@@ -160,8 +225,8 @@ const FailComponent = defineAsyncComponent(
                         :btnFn="goToChargeBill"
                     />
                 </div>
-            </div>
-            <CurrentCoin />
+            </div> -->
+            <!-- <CurrentCoin /> -->
         </div>
     </div>
 </template>

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch, onMounted, defineAsyncComponent } from 'vue';
-import promotionsListMock from '@mock/generator/promotionsListMock.js';
+// import promotionsListMock from '@mock/generator/promotionsListMock.js';
 import { announcement } from '@/api/kanban/announcement'; // 公告
 import { promotion } from '@/api/kanban/promotion'; // 活動
 

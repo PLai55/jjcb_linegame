@@ -6,15 +6,14 @@ import coinsMedium from '@/assets/images/play-now/store/store-coins-medium.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import ChargeSelections from '@/views/play-now/lobby/nav-views/charge/components/ChargeSelections.vue';
 import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
-import Charge from '@/views/play-now/lobby/v1/nav-views/ChargeMethods.vue';
+import ChargeMethods from '@/views/play-now/lobby/v1/nav-views/ChargeMethods.vue';
 
 const selections = [
     {
-        coin: '50000點',
+        coin: '5,000點',
         cash: '$50',
         img: coinsSmall,
         btnFn: () => {
-            alert('111');
             handleSelect(50, 50000);
         }
     },
@@ -23,15 +22,15 @@ const selections = [
         cash: '$100',
         img: coinsSmall,
         btnFn: () => {
-            console.log('購買');
+            handleSelect(100, 11000);
         }
     },
     {
-        coin: '22,000點',
-        cash: '$200',
+        coin: '33,000點',
+        cash: '$300',
         img: coinsSmall,
         btnFn: () => {
-            console.log('購買');
+            handleSelect(300, 33000);
         }
     },
     {
@@ -39,7 +38,7 @@ const selections = [
         cash: '$500',
         img: coinsSmall,
         btnFn: () => {
-            console.log('購買');
+            handleSelect(500, 51000);
         }
     },
     {
@@ -47,7 +46,7 @@ const selections = [
         cash: '$1,000',
         img: coinsMedium,
         btnFn: () => {
-            console.log('購買');
+            handleSelect(1000, 110000);
         }
     },
     {
@@ -55,7 +54,15 @@ const selections = [
         cash: '$2,000',
         img: coinsLarge,
         btnFn: () => {
-            console.log('購買');
+            handleSelect(2000, 220000);
+        }
+    },
+    {
+        coin: '330,000點',
+        cash: '$3,000',
+        img: coinsLarge,
+        btnFn: () => {
+            handleSelect(3000, 330000);
         }
     },
     {
@@ -63,7 +70,7 @@ const selections = [
         cash: '$5,000',
         img: off95percent,
         btnFn: () => {
-            console.log('購買');
+            handleSelect(5000, 11000);
         }
     },
     {
@@ -71,15 +78,18 @@ const selections = [
         cash: '$10,000',
         img: off95percent,
         btnFn: () => {
-            console.log('購買');
+            handleSelect(10000, 1100000);
         }
     }
 ];
 
+const emits = defineEmits(['openPopupMidair', 'close', 'emitParent']);
 const props = defineProps({
     openPopup: Function,
     setReturnable: Function,
-    navigateToPage: Function
+    navigateToPage: Function,
+    updateTitle: Function,
+    activeTabProp: Number
 });
 
 const selectedTopup = reactive({
@@ -97,7 +107,7 @@ const showSelections = ref(false);
 
 <template>
     <template v-if="selectedTopup.coin && selectedTopup.cash">
-        <Charge :topup="selectedTopup" />
+        <ChargeMethods :topup="selectedTopup" />
     </template>
     <template v-else>
         <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
