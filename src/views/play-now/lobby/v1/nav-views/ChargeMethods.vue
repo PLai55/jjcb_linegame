@@ -115,24 +115,42 @@ const handlePayment = (payment) => {
     }
 };
 
+const decodeBase64 = (base64String) => {
+    try {
+        if (!base64String) {
+            // console.log('base64String 是空的');
+
+            return null;
+        }
+        // console.log('解碼前的值:', base64String);
+        // console.log('長度:', base64String.length);
+        return window.atob(base64String);
+    } catch (error) {
+        console.error('Base64 解碼錯誤:', error);
+        console.error('問題字串:', base64String);
+        return null;
+    }
+};
+
 const handleDeposit = async (payment) => {
     try {
-        const { paid, amount } = payment;
-        const response = await deposit(paid, amount);
+        const { code } = payment;
+        const response = await deposit(code);
+        //todo vip才可以儲值
+        if (response.data.status === 'ok') {
+            let my_form = document.createElement('FORM');
+            my_form.name = 'myForm';
+            my_form.method = 'POST';
+            my_form.action = decodeBase64(response.data.url);
 
-        let my_form = document.createElement('FORM');
-        my_form.name = 'myForm';
-        my_form.method = 'POST';
-        my_form.action =
-            'https://stage-api.eg.gashplus.com/CP_Module/order.aspx';
-
-        let my_tb = document.createElement('INPUT');
-        my_tb.type = 'HIDDEN';
-        my_tb.name = 'data';
-        my_tb.value = response.data.data;
-        my_form.appendChild(my_tb);
-        document.body.appendChild(my_form);
-        my_form.submit();
+            let my_tb = document.createElement('INPUT');
+            my_tb.type = 'HIDDEN';
+            my_tb.name = 'data';
+            my_tb.value = response.data.data;
+            my_form.appendChild(my_tb);
+            document.body.appendChild(my_form);
+            my_form.submit();
+        }
     } catch (error) {
         console.error('Feching API error: ', error);
     }
