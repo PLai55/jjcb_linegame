@@ -5,11 +5,12 @@ import {
     defineAsyncComponent,
     onMounted,
     computed,
-    hydrateOnVisible
+    hydrateOnVisible,
+    markRaw
 } from 'vue';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { Apple, Gift, Store, Mail, User } from 'lucide-vue-next';
-import PopupBox from '@/components/feedback/PopupBox';
+import PopupBox from '@/components/feedback/PopupBox_test';
 import FooterIcon from '../components/footer/FooterIcon';
 import { useLoading } from '@/vue-hooks/useLoading';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
@@ -36,8 +37,8 @@ const menuItems = shallowRef([
     {
         icon: 'shop',
         text: '商城',
-        content: defineAsyncComponent(
-            () => import('../v1/nav-views/Charge.vue')
+        content: markRaw(
+            defineAsyncComponent(() => import('../v1/nav-views/Charge.vue'))
         ),
         title: '商城'
     },
@@ -58,6 +59,7 @@ const menuItems = shallowRef([
 
 const currentTitleText = ref(null);
 const currentTitle = ref(null);
+const currentPageData = ref(null);
 const currentContent = shallowRef(null);
 const showPopup = ref(false);
 const setReturnable = ref(false);
@@ -108,6 +110,7 @@ function openPopup(item) {
 
 // 處理 PopupBox 的頁面導航
 function navigateToPage(pageInfo) {
+    console.log(pageInfo);
     const currentLevel =
         pageStack.value.length > 0
             ? pageStack.value[pageStack.value.length - 1].level
@@ -121,6 +124,9 @@ function navigateToPage(pageInfo) {
     currentTitleText.value = pageInfo.titleText;
     currentTitle.value = pageInfo.title;
     currentContent.value = pageInfo.content;
+    if (pageInfo.pageData) {
+        currentPageData.value = pageInfo.pageData;
+    }
 
     if (
         Array.isArray(pageInfo.title) &&
@@ -224,6 +230,7 @@ onMounted(async () => {
         :onBack="handleBack"
         @openPopupMidair="openPopupMidair"
         :setReturnable="setReturnableStatus"
+        :pageData="currentPageData"
     />
 
     <PopupBoxMidair

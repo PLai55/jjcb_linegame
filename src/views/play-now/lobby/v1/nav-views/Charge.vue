@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from 'vue';
+import { reactive, ref, defineAsyncComponent, onMounted } from 'vue';
 import off95percent from '@/assets/images/play-now/store/store-95off.png';
 import coinsLarge from '@/assets/images/play-now/store/store-coins-large.png';
 import coinsMedium from '@/assets/images/play-now/store/store-coins-medium.png';
@@ -89,7 +89,8 @@ const props = defineProps({
     setReturnable: Function,
     navigateToPage: Function,
     updateTitle: Function,
-    activeTabProp: Number
+    activeTabProp: Number,
+    pageData: Object || null
 });
 
 const selectedTopup = reactive({
@@ -100,20 +101,34 @@ const selectedTopup = reactive({
 const handleSelect = (cash, coin) => {
     selectedTopup.cash = cash;
     selectedTopup.coin = coin;
+
+    props.navigateToPage({
+        content: defineAsyncComponent(() => import('./ChargeMethods.vue')),
+        title: '行動支付',
+        pageData: selectedTopup
+    });
+    props.setReturnable(true);
 };
 const showConfirm = ref(false);
 const showSelections = ref(false);
+
+onMounted(() => {
+    console.log(props.pageData);
+});
 </script>
 
 <template>
-    <template v-if="selectedTopup.coin && selectedTopup.cash">
+    <!-- <template v-if="selectedTopup.coin && selectedTopup.cash">
         <ChargeMethods :topup="selectedTopup" />
     </template>
     <template v-else>
         <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
             <ChargeSelections :data="selections" :class="'mt-5'" />
         </div>
-    </template>
+    </template> -->
+    <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
+        <ChargeSelections :data="selections" :class="'mt-5'" />
+    </div>
     <CurrentCoin />
 </template>
 

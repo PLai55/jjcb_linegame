@@ -9,13 +9,7 @@ const props = defineProps({
     openPopup: Function,
     setReturnable: Function,
     navigateToPage: Function,
-    topup: {
-        type: Object,
-        default: () => ({
-            coin: 0,
-            cash: 0
-        })
-    }
+    pageData: Object
 });
 
 const showConfirm = ref(false);
@@ -83,7 +77,7 @@ const goToChargeGash = () => {
 const paymentData = ref([]);
 const getChargeMethodsData = () => {
     try {
-        const handleCash = props.topup.cash;
+        const handleCash = props.pageData.cash;
         const paymentDetail = gashItemList.find(
             (item) => item.type === handleCash
         );
@@ -91,27 +85,6 @@ const getChargeMethodsData = () => {
         paymentData.value = paymentDetail;
     } catch (err) {
         console.error(err);
-    }
-};
-
-/**
- * 依payment way去做不同的付款
- * gash -> 橘子
- * credit -> 信用卡
- * bank -> 銀行轉帳
- * line -> linepay
- * changwa -> 中華
- * fet -> 遠傳
- * twm -> 台灣大哥大
- */
-const handlePayment = (payment) => {
-    switch (payment.way) {
-        case 'gash':
-            handleDeposit(payment);
-            break;
-        // TODO 其它付款
-        default:
-            return;
     }
 };
 
@@ -189,7 +162,7 @@ const FailComponent = defineAsyncComponent(
                     :src="payment.image"
                     :text="payment.name"
                     class="element hover:text-deepPurple"
-                    @click="handlePayment(payment)"
+                    @click="handleDeposit(payment)"
                 />
             </div>
             <!-- <div class="m-auto w-[80%] flex justify-center flex-wrap gap-4">
