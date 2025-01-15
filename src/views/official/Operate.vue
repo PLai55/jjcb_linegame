@@ -19,13 +19,13 @@ const operateList = [
 const VIPTable = {
     headers: [
         '項目',
-        'VIP 0',
-        'VIP 1',
-        'VIP 2',
-        'VIP 3',
-        'VIP 4',
-        'VIP 5',
-        'VIP 6'
+        new URL('@/assets/images/play-now/vip/vip-00.png', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-01.png', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-02.png', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-03.png', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-04.png', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-05.png', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-06.png', import.meta.url)
     ],
     rows: [
         {
@@ -161,7 +161,19 @@ onMounted(() => {
                                         'bg-coffee text-white': index === 0
                                     }"
                                 >
-                                    {{ header }}
+                                    <span v-if="typeof header === 'string'">
+                                        {{ header }}
+                                    </span>
+                                    <div
+                                        class="flex justify-center items-center"
+                                        v-else
+                                    >
+                                        <img
+                                            class="w-28 h-20"
+                                            :src="header"
+                                            alt=""
+                                        />
+                                    </div>
                                 </th>
                             </tr>
                         </thead>

@@ -31,3 +31,7 @@ export const getLineUserProfile = async (accessToken) => {
 export const lineLogin = async (params) => {
     return fetchService.post(`${path}/linelogin`, params);
 };
+
+export const logout = async (params) => {
+    return fetchService.post(`${path}/logout`, params);
+};

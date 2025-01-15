@@ -59,8 +59,20 @@ export const useUserInfoStore = defineStore('userInfo', {
             this.userId = '';
             sessionStorage.removeItem('user_id');
         },
-        setLoginStatus(status) {
-            this.isLoggin = status;
+        userLogout() {
+            this.officialProfile.amountFree = 0;
+            this.officialProfile.amountPay = 0;
+            this.officialProfile.inviteCode = '';
+            this.officialProfile.isTransWallet = false;
+            this.officialProfile.loginType = null;
+            this.officialProfile.nickName = '';
+            this.officialProfile.platform_code = '';
+            this.officialProfile.seqUserId = null;
+            this.officialProfile.token = '';
+            this.officialProfile.userId = '';
+            this.officialProfile.userName = '';
+            this.officialProfile.vip = null;
+            this.isLoggin = false;
         }
     },
     getters: {

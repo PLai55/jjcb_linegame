@@ -4,7 +4,9 @@ import { computed, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getVIPImage, formatWithCommas } from '@/utils/common';
 import { verifyRewardCode } from '@/api/reward/reward';
+import { logout } from '@/api/login/line';
 import BaseList from '@/components/visuals/BaseList.vue';
+import router from '@/router';
 
 const uStore = useUserInfoStore();
 
@@ -48,10 +50,31 @@ const submitRewardCode = async () => {
         console.error(err);
     }
 };
+
+const handleLogout = async () => {
+    try {
+        const { amountFree, amountPay, token } = uStore.officialProfile;
+        const params = {
+            amount_free: amountFree,
+            amount_pay: amountPay,
+            token: token,
+            trace_id: ''
+        };
+
+        const reuslt = confirm('確定要登出嗎？');
+        if (reuslt) {
+            await logout(params);
+            uStore.userLogout();
+            router.push('/');
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
 </script>
 <template>
     <section
-        class="w-full xs:h-[800px] lg:w-3/4 mx-auto flex flex-col gap-y-4 py-8 px-4 lg:flex-row xs:justify-between gap-x-4 pt-[200px]"
+        class="w-full xs:h-[850px] lg:w-3/4 mx-auto flex flex-col gap-y-4 p-4 lg:flex-row xs:justify-between gap-x-4 pt-[200px]"
     >
         <div class="2xl:w-1/4 h-fit px-4 rounded-xl">
             <BaseList :list="menuItems" v-model="activeTab">
@@ -64,27 +87,6 @@ const submitRewardCode = async () => {
                 </template>
             </BaseList>
         </div>
-        <!-- <div
-            class="xl:w-1/4 h-fit bg-gradient-purpleBlush px-4 rounded-xl py-4 xl:py-10"
-        >
-            <ul
-                class="flex flex-col justify-start gap-y-8 h-fit rounded-xl px-2 py-4"
-            >
-                <li
-                    v-for="(item, index) in menuItems"
-                    :key="`menuItem__${index}`"
-                    class="font-bold text-2xl text-white cursor-pointer px-2 py-4"
-                    :class="{
-                        'border border-white rounded-2xl shadow-inner-white':
-                            activeTab.label === item.label
-                    }"
-                    @click="activeTab = item"
-                >
-                    {{ item.label }}
-                </li>
-            </ul>
-            <img src="@/assets/images/logo.png" alt="" class="mt-auto" />
-        </div> -->
         <div
             class="px-4 py-6 mb-10 bg-gray-800/80 w-full h-full text-left rounded-xl bg-gradient-purpleBlush"
         >
@@ -190,6 +192,16 @@ const submitRewardCode = async () => {
                         確定
                     </button>
                 </div>
+            </div>
+
+            <div class="flex justify-center mt-8">
+                <button
+                    type="button"
+                    class="px-6 py-2 bg-indigo-500 rounded-2xl text-white text-lg font-bold"
+                    @click="handleLogout"
+                >
+                    登出
+                </button>
             </div>
         </div>
     </section>

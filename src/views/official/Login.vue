@@ -225,8 +225,7 @@ const handleLineLogin = async (tokenResult, userProfile) => {
     try {
         const res = await lineLogin(payload);
         uStore.setOfficialProfile(res.data.data);
-
-        uStore.setLoginStatus(true);
+        uStore.isLoggin = true;
     } catch (err) {
         console.error(err);
     }

@@ -38,7 +38,7 @@ const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
 
 const authStore = useAuthStore();
-const userInfoStore = useUserInfoStore();
+const uStore = useUserInfoStore();
 const router = useRouter();
 const showAdultAlert = ref(null);
 const currentTitle = ref(null);
@@ -99,8 +99,8 @@ const testLoing = async () => {
     try {
         const response = await v1LineLoign();
         console.log('getLineLogin API Response', response.data);
-        authStore.setToken(response.data.token);
-        userInfoStore.setUserId(response.data.seq_user_id);
+        uStore.setOfficialProfile(response.data);
+        uStore.isLoggin = true;
         alert('login id:' + response.data.seq_user_id);
     } catch (error) {
         alert('ERROR!');
