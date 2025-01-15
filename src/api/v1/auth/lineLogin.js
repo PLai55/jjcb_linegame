@@ -5,7 +5,7 @@ export const lineLogin = async () => {
     const data = {
         account: 'testAdmin',
         password: '123456',
-        platform_code: '00000000-0000-0000-0000-000000000001'
+        platform_code: '00000000-0000-0000-0000-000000000000'
     };
     console.log(` ${url}`);
 
