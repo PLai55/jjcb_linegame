@@ -7,7 +7,8 @@ import {
     nextTick,
     reactive,
     computed,
-    watch
+    watch,
+    useTemplateRef
 } from 'vue';
 import Banner from '../components/Banner';
 import GameTabs from '../components/games/GameTabs';
@@ -21,6 +22,7 @@ import { useLoading } from '@/vue-hooks/useLoading';
 import * as api from '@/api/v1/game/game';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
+import router from '@/router';
 
 // 懸浮球: 先暫時關閉
 // import GoChatBubble from '@/components/data-entry/bubbles/GoChatBubble';
@@ -57,55 +59,6 @@ const getGameList = async () => {
     }
 };
 
-/** 選擇遊戲 */
-const activeGame = reactive({
-    id: '',
-    url: ''
-});
-const getGameEnterance = async (gameId) => {
-    try {
-        const params = {
-            id: gameId,
-            gameType: uStore.deviceType,
-            locale: 'zh-tw'
-        };
-        const result = await api.getGameTicket(params);
-
-        const { url } = result.data.data;
-
-        if (url) {
-            await api.enterGame();
-            activeGame.id = gameId;
-            activeGame.url = url;
-        }
-    } catch (err) {
-        console.error(err);
-    }
-};
-
-// step 1. 通知後端離開遊戲
-// step 2. 離開後將遊戲幣轉回平台
-const leaveGame = async () => {
-    try {
-        const params = {
-            id: activeGame.id,
-            gameType: uStore.deviceType,
-            locale: 'zh-tw'
-        };
-
-        await api.leaveGame(params);
-        await api.exchangeCoin();
-
-        resetActiveGame();
-    } catch (err) {
-        console.error(err);
-    }
-};
-
-const resetActiveGame = () => {
-    activeGame.id = '';
-    activeGame.url = '';
-};
 // const components = {
 //     AllGames: defineAsyncComponent(() => import('../game-views/AllGames.vue')),
 //     FavoriteGames: defineAsyncComponent(
@@ -150,17 +103,14 @@ onMounted(async () => {
         class="main-scroll-area w-full h-full overflow-y-scroll scroll-smooth"
         ref="scrollParent"
     >
-        <Banner
-            v-if="!activeGame.url"
-            @componentLoaded="setChildLoaded('banner')"
-        />
+        <Banner @componentLoaded="setChildLoaded('banner')" />
         <!-- <GameTabs
             @update:activeTab="updateActiveTab"
             @componentLoaded="setChildLoaded('gameTabs')"
         /> -->
-        <div v-if="!activeGame.id">
+        <div>
             <ul
-                class="w-11/12 mx-auto flex justify-around items-center px-1 py-2 my-3 bg-white rounded-full gap-x-3 drop-shadow-2xl"
+                class="w-11/12 mx-auto flex justify-around items-center px-1 py-2 my-3 sticky top-14 z-10 bg-white rounded-full gap-x-3 drop-shadow-2xl"
             >
                 <li
                     v-for="game in constant.GameTypeList"
@@ -177,53 +127,41 @@ onMounted(async () => {
             </ul>
             <div
                 v-if="gameList.length"
-                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 px-4"
+                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 px-4 mb-20"
             >
                 <!-- 特大圖片 -->
                 <div class="col-span-2 row-span-2">
-                    <img
-                        :src="gameList[0].image"
-                        alt=""
-                        class="w-60 h-60 cursor-pointer hover:drop-shadow-lg"
-                        @click="getGameEnterance(gameList[0].id)"
-                    />
+                    <RouterLink
+                        :to="{
+                            path: 'game-iframe',
+                            query: { id: gameList[0].id }
+                        }"
+                    >
+                        <img
+                            :src="gameList[0].image"
+                            alt=""
+                            class="w-60 h-60 cursor-pointer hover:drop-shadow-lg"
+                        />
+                    </RouterLink>
                 </div>
 
                 <!-- 其他小圖片 -->
-                <div
-                    v-for="game in gameList.slice(1, gameList.length - 1)"
-                    :key="game.id"
-                >
-                    <img
-                        :src="game.image"
-                        alt=""
-                        loading="lazy"
-                        class="h-28 w-28 cursor-pointer hover:drop-shadow-lg"
-                        @click="getGameEnterance(game.id)"
-                    />
+                <div v-for="game in gameList.slice(1)" :key="game.id">
+                    <RouterLink
+                        :to="{
+                            path: 'game-iframe',
+                            query: { id: game.id }
+                        }"
+                    >
+                        <img
+                            :src="game.image"
+                            alt=""
+                            loading="lazy"
+                            class="h-28 w-28 cursor-pointer hover:drop-shadow-lg"
+                        />
+                    </RouterLink>
                 </div>
             </div>
-        </div>
-
-        <div v-else class="flex relatieve justify-center items-center h-full">
-            <div
-                class="w-full absolute top-14 backdrop-blur bg-white/30 flex p-2"
-            >
-                <button
-                    type="button"
-                    class="bg-white rounded-xl px-2"
-                    @click="leaveGame"
-                >
-                    回到大廳
-                </button>
-            </div>
-            <iframe
-                :src="activeGame.url"
-                height="100%"
-                width="100%"
-                frameborder="0"
-                class="pt-14"
-            ></iframe>
         </div>
 
         <!-- <div class="game-content pb-[150px] px-[16px]">
