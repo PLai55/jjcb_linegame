@@ -174,7 +174,9 @@ const handleLineCallback = async () => {
 const fetchLineToken = async (code) => {
     const clientId = import.meta.env.VITE_LINE_CLIENT_ID;
     const clientSecret = import.meta.env.VITE_LINE_CLIENT_SECRET;
-    const redirectUri = import.meta.env.VITE_LINE_REDIRECT_URI;
+    const redirectUri = window.location.pathname.includes('/play-now')
+        ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
+        : import.meta.env.VITE_LINE_REDIRECT_URI;
 
     try {
         const result = await getLineToken({

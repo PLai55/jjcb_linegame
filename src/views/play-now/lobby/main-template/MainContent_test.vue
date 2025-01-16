@@ -90,10 +90,10 @@ watch(
     }
 );
 
-onMounted(async () => {
-    await getGameList();
-    nextTick(() => {
+onMounted(() => {
+    nextTick(async () => {
         emit('componentLoaded');
+        await getGameList();
     });
 });
 </script>

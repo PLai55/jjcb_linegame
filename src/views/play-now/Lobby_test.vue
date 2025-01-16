@@ -1,12 +1,16 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue';
+import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
 import LobbyHeader from './lobby/main-template/LobbyHeader';
 import MainContent from './lobby/main-template/MainContent_test';
 import LobbyFooter from './lobby/main-template/LobbyFooter';
 import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/vue-hooks/useLoading';
+import { useRouter } from 'vue-router';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
+const uStore = useUserInfoStore();
 
 registerChild('header');
 registerChild('main');
@@ -14,6 +18,86 @@ registerChild('footer');
 
 const loading = ref(true);
 const gameLoading = ref(false);
+
+const handleLineCallback = async () => {
+    const router = useRouter();
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+
+    if (!code) {
+        return;
+    }
+
+    try {
+        const tokenResult = await fetchLineToken(code);
+        if (tokenResult) {
+            await handleUserProfile(tokenResult, router);
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const fetchLineToken = async (code) => {
+    const clientId = import.meta.env.VITE_LINE_CLIENT_ID;
+    const clientSecret = import.meta.env.VITE_LINE_CLIENT_SECRET;
+    const redirectUri = window.location.pathname.includes('/play-now')
+        ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
+        : import.meta.env.VITE_LINE_REDIRECT_URI;
+
+    try {
+        const result = await getLineToken({
+            grant_type: 'authorization_code',
+            code: code,
+            redirect_uri: redirectUri,
+            client_id: clientId,
+            client_secret: clientSecret
+        });
+
+        return result.data;
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const handleUserProfile = async (tokenResult, router) => {
+    const accessToken = tokenResult.access_token;
+
+    try {
+        const response = await getLineUserProfile(accessToken);
+        if (response.data) {
+            uStore.setLineProfile(response.data);
+
+            await handleLineLogin(tokenResult, response.data);
+            // 清除 query string
+            router.replace({ path: window.location.pathname, query: {} });
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const handleLineLogin = async (tokenResult, userProfile) => {
+    const payload = {
+        device_id: '',
+        id_token: tokenResult.id_token,
+        line_user_profile: {
+            displayName: userProfile.displayName,
+            userId: userProfile.userId,
+            pictureUrl: userProfile.pictureUrl,
+            statusMessage: userProfile.statusMessage
+        },
+        platform_code: '00000000-0000-0000-0000-000000000000'
+    };
+
+    try {
+        const res = await lineLogin(payload);
+        uStore.setOfficialProfile(res.data.data);
+        uStore.isLoggin = true;
+    } catch (err) {
+        console.error(err);
+    }
+};
 
 watch(isLoaded, (newValue) => {
     if (newValue) {
@@ -27,10 +111,14 @@ watch(isLoaded, (newValue) => {
 const handleGameLoading = (value) => {
     gameLoading.value = value;
 };
+
+onMounted(async () => {
+    await handleLineCallback();
+});
 </script>
 
 <template>
-    <div class="lobby-wrapper">
+    <div class="lobby-wrapper" v-if="uStore.isLoggin">
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <!-- <div class="flex gap-x-5 w-full overflow-auto">
             <div v-for="game in gameList" :key="game.id">

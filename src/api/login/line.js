@@ -3,9 +3,11 @@ const path = 'api/v1/account';
 
 export const lineAuth = async () => {
     const clientId = import.meta.env.VITE_LINE_CLIENT_ID;
-    const redirectUri = import.meta.env.VITE_LINE_REDIRECT_URI;
     const state = 'noCSRF';
     const scope = 'profile openid email';
+    const redirectUri = window.location.pathname.includes('/play-now')
+        ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
+        : import.meta.env.VITE_LINE_REDIRECT_URI;
 
     const loginUrl = `https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=${clientId}&redirect_uri=${redirectUri}&state=${state}&scope=${scope}`;
 

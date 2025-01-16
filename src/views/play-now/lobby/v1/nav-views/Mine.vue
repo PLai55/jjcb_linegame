@@ -1,20 +1,18 @@
 <script setup>
 import { ref, watch, defineAsyncComponent, onMounted, nextTick } from 'vue';
 import { memberMe } from '@/api/member/memberMe';
-
 // Router & Methods
 import { useRouter } from 'vue-router';
 import { useLogout } from '@/vue-hooks/useLogout';
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
 
 // Components
-import SquareBtn from '@/components/data-entry/buttons/SquareBtn';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 
 // My Profile 個人中心 '/mine/my-profile/PersonInfo';
-import PersonInfo from '@/views/play-now/lobby/nav-views/mine/my-profile/PersonInfo';
+import PersonInfo from '@/views/play-now/lobby/v1/nav-views/PersonInfo';
 import AccountInfo from '@/views/play-now/lobby/nav-views/mine/my-profile/AccountInfo';
-import PhoneVerify from '@/views/play-now/lobby/nav-views/mine/my-profile/PhoneVerify';
+import PhoneVerify from '@/views/play-now/lobby/v1/nav-views/PhoneVerify';
 
 // Game Log 遊戲明細
 import GameLog from '@/views/play-now/lobby/nav-views/mine/game-log/GameLog';
@@ -23,8 +21,13 @@ import GameLog from '@/views/play-now/lobby/nav-views/mine/game-log/GameLog';
 import { useLoading } from '@/vue-hooks/useLoading';
 import Loading from '@/components/feedback/Loading';
 
+import { logout } from '@/api/login/line';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
+
+const uStore = useUserInfoStore();
 
 const loading = ref(true);
 
@@ -91,9 +94,25 @@ watch(
 
 // 登出並導航至登入頁
 const router = useRouter();
-const logout = async () => {
-    await useLogout();
-    router.push('/play-now/login');
+const userLogout = async () => {
+    try {
+        const { token } = uStore.officialProfile;
+        const params = {
+            amount_free: 0,
+            amount_pay: 0,
+            token: token,
+            trace_id: ''
+        };
+
+        const reuslt = confirm('確定要登出嗎？');
+        if (reuslt) {
+            await logout(params);
+            uStore.userLogout();
+            router.push('/play-now');
+        }
+    } catch (err) {
+        console.error(err);
+    }
 };
 
 watch(isLoaded, (newValue) => {
@@ -105,7 +124,7 @@ watch(isLoaded, (newValue) => {
     }
 });
 
-onMounted(() => {
+onMounted(async () => {
     register(props.activeTabProp);
 });
 </script>
@@ -120,7 +139,7 @@ onMounted(() => {
                     @componentLoaded="setChildLoaded('personInfo')"
                     @openPopupMidair="openPopupMidair"
                 />
-                <AccountInfo @componentLoaded="setChildLoaded('accountInfo')" />
+                <!-- <AccountInfo @componentLoaded="setChildLoaded('accountInfo')" /> -->
                 <!-- 綁定手機號 -->
                 <PhoneVerify @componentLoaded="setChildLoaded('phoneVerify')" />
 
@@ -134,18 +153,18 @@ onMounted(() => {
                             :text="`登出`"
                             :color="`goldBorderPurple`"
                             :borderColor="`#f4b63f`"
-                            :btnFn="logout"
+                            :btnFn="userLogout"
                         />
                     </div>
-                    <div>
+                    <!-- <div>
                         <GenericBtn
                             :size="`small`"
                             :text="`刪除帳號`"
                             :color="`goldBorderPurple`"
                             :borderColor="`#f4b63f`"
-                            :btnFn="logout"
+                            :btnFn="userLogout"
                         />
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </div>

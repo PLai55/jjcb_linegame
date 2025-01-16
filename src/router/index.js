@@ -21,7 +21,7 @@ import PlayNowLayout from '../views/play-now/layout/PlayNowLayout';
 import Login from '../views/official/Login';
 
 // Play Now: 遊戲頁面
-import PlayNowLogin from '../views/play-now/Login';
+import PlayNowLogin from '../views/play-now/Login_test';
 import PlayNowLobbyTest from '../views/play-now/Lobby_test';
 import PlayNowLobby from '../views/play-now/Lobby';
 import ChargeSuccess from '../views/play-now/lobby/nav-views/charge/components/Success';
@@ -141,6 +141,11 @@ export const playNowItem = [
         label: ''
     },
     {
+        path: 'game-iframe',
+        name: 'game-iframe',
+        component: import('@/views/play-now/lobby/v1/nav-views/GameIframe.vue')
+    },
+    {
         path: 'charge/success',
         name: 'charge-success',
         component: ChargeSuccess,
@@ -225,9 +230,9 @@ router.beforeEach((to, from, next) => {
     ) {
         next({ name: 'login' });
     }
-    if (to.name === 'play-now-lobby' && !authStore.isAuthenticated) {
-        next({ name: 'play-now-login' });
-    }
+    // if (to.name === 'play-now-lobby' && !uStore.isAuthenticated) {
+    //     next({ name: 'play-now-login' });
+    // }
 
     next();
 });

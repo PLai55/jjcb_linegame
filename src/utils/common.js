@@ -9,6 +9,7 @@ export const openPlayNow = () => {
 
 export const getVIPImage = (vipLevel) => {
     const vipImageMap = {
+        0: new URL('@/assets/images/play-now/vip/vip-00.png', import.meta.url),
         1: new URL('@/assets/images/play-now/vip/vip-01.png', import.meta.url),
         2: new URL('@/assets/images/play-now/vip/vip-02.png', import.meta.url),
         3: new URL('@/assets/images/play-now/vip/vip-03.png', import.meta.url),

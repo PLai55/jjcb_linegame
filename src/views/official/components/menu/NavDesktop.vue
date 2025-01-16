@@ -54,7 +54,10 @@ const uStore = useUserInfoStore();
                             alt="VIP Level"
                         />
                         <span class="font-bold text-lg text-red-600">
-                            {{ uStore.officialProfile.nickName }}
+                            {{
+                                uStore.officialProfile.nickName ||
+                                uStore.lineProfile.displayName
+                            }}
                         </span>
                     </div>
                 </RouterLink>

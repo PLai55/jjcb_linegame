@@ -88,113 +88,119 @@ const handleLogout = async () => {
             </BaseList>
         </div>
         <div
-            class="px-4 py-6 mb-10 bg-gray-800/80 w-full h-full text-left rounded-xl bg-gradient-purpleBlush"
+            class="px-4 py-6 mb-10 bg-gray-800/80 w-full h-full flex flex-col items-center justify-between text-left rounded-xl bg-gradient-purpleBlush"
         >
-            <span class="font-bold text-3xl lg:text-left">
-                {{ activeTab.label }}
-            </span>
-            <hr class="my-4" />
-            <div v-if="activeTab.label === '個人資訊'">
-                <ul class="flex flex-col justify-between gap-y-8">
-                    <li
-                        class="flex flex-wrap xs:flex-nowrap flex-col gap-y-2 xs:flex-row items-center gap-x-2"
-                    >
-                        <span class="inline-block xs:w-28">邀請碼：</span>
-                        <input
-                            type="text"
-                            v-model="userProfile.inviteCode"
-                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                            disabled
-                        />
-                        <div class="flex gap-x-2 items-center">
-                            <Share2
-                                :size="32"
-                                class="block lg:hidden cursor-pointer border rounded-md p-1"
-                            ></Share2>
-                            <Copy
-                                :size="32"
-                                class="cursor-pointer border rounded-md p-1"
-                                @click="copyInviteCode"
-                            ></Copy>
-                        </div>
-                    </li>
-                    <li class="flex flex-col xs:flex-row items-center">
-                        <span class="inline-block xs:w-28">手機門號：</span>
-                        <input
-                            type="text"
-                            disabled
-                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                            value=""
-                        />
-                    </li>
-                    <li class="flex flex-col xs:flex-row items-center">
-                        <span class="inline-block xs:w-28">UID：</span>
-                        <input
-                            type="text"
-                            disabled
-                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                            v-model="userProfile.seqUserId"
-                        />
-                    </li>
-                    <li class="flex flex-col xs:flex-row items-center">
-                        <span class="inline-block xs:w-28">VIP：</span>
-                        <img
-                            class="w-20 h-10"
-                            :src="getVIPImage(uStore.officialProfile.vip)"
-                            alt="VIP Level"
-                        />
-                    </li>
-                    <li class="flex flex-col xs:flex-row items-center">
-                        <span class="inline-block xs:w-28">暱稱：</span>
-                        <input
-                            type="text"
-                            disabled
-                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                            v-model="userProfile.nickName"
-                        />
-                    </li>
-                    <li class="flex flex-col xs:flex-row items-center">
-                        <span class="inline-block xs:w-28">寶幣餘額：</span>
-                        <input
-                            type="text"
-                            disabled
-                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                            :value="formatWithCommas(userProfile.amountPay)"
-                        />
-                    </li>
-                    <li class="flex flex-col xs:flex-row items-center">
-                        <span class="inline-block xs:w-28">幸運幣餘額：</span>
-                        <input
-                            type="text"
-                            disabled
-                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                            :value="formatWithCommas(userProfile.amountFree)"
-                        />
-                    </li>
-                </ul>
-            </div>
-            <div v-else class="flex flex-col gap-y-4">
-                <div class="flex flex-col gap-y-2 xs:flex-row items-center">
-                    <span class="inline-block xs:w-36">輸入序號：</span>
-                    <input
-                        type="text"
-                        v-model.trim()="redeemCode"
-                        placeholder="請輸入序號"
-                        class="rounded-lg px-2 py-1 w-full text-black"
-                    />
+            <div class="w-full">
+                <span class="font-bold text-3xl lg:text-left">
+                    {{ activeTab.label }}
+                </span>
+                <hr class="my-4" />
+                <div v-if="activeTab.label === '個人資訊'">
+                    <ul class="flex flex-col justify-between gap-y-8">
+                        <li
+                            class="flex flex-wrap xs:flex-nowrap flex-col gap-y-2 xs:flex-row items-center gap-x-2"
+                        >
+                            <span class="inline-block xs:w-28">邀請碼：</span>
+                            <input
+                                type="text"
+                                v-model="userProfile.inviteCode"
+                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                disabled
+                            />
+                            <div class="flex gap-x-2 items-center">
+                                <Share2
+                                    :size="32"
+                                    class="block lg:hidden cursor-pointer border rounded-md p-1"
+                                ></Share2>
+                                <Copy
+                                    :size="32"
+                                    class="cursor-pointer border rounded-md p-1"
+                                    @click="copyInviteCode"
+                                ></Copy>
+                            </div>
+                        </li>
+                        <li class="flex flex-col xs:flex-row items-center">
+                            <span class="inline-block xs:w-28">手機門號：</span>
+                            <input
+                                type="text"
+                                disabled
+                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                value=""
+                            />
+                        </li>
+                        <li class="flex flex-col xs:flex-row items-center">
+                            <span class="inline-block xs:w-28">UID：</span>
+                            <input
+                                type="text"
+                                disabled
+                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                v-model="userProfile.seqUserId"
+                            />
+                        </li>
+                        <li class="flex flex-col xs:flex-row items-center">
+                            <span class="inline-block xs:w-28">VIP：</span>
+                            <img
+                                class="w-20 h-10"
+                                :src="getVIPImage(uStore.officialProfile.vip)"
+                                alt="VIP Level"
+                            />
+                        </li>
+                        <li class="flex flex-col xs:flex-row items-center">
+                            <span class="inline-block xs:w-28">暱稱：</span>
+                            <input
+                                type="text"
+                                disabled
+                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                v-model="userProfile.nickName"
+                            />
+                        </li>
+                        <li class="flex flex-col xs:flex-row items-center">
+                            <span class="inline-block xs:w-28">寶幣餘額：</span>
+                            <input
+                                type="text"
+                                disabled
+                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                :value="formatWithCommas(userProfile.amountPay)"
+                            />
+                        </li>
+                        <li class="flex flex-col xs:flex-row items-center">
+                            <span class="inline-block xs:w-28">
+                                幸運幣餘額：
+                            </span>
+                            <input
+                                type="text"
+                                disabled
+                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                :value="
+                                    formatWithCommas(userProfile.amountFree)
+                                "
+                            />
+                        </li>
+                    </ul>
                 </div>
-                <div class="mx-auto">
-                    <button
-                        type="button"
-                        class="bg-blue-500 text-white px-2 py-1 rounded-lg w-20"
-                        @click="submitRewardCode"
-                    >
-                        確定
-                    </button>
+                <div v-else class="flex flex-col gap-y-4">
+                    <div class="flex flex-col gap-y-2 xs:flex-row items-center">
+                        <span class="inline-block xs:w-36">輸入序號：</span>
+                        <input
+                            type="text"
+                            v-model.trim()="redeemCode"
+                            placeholder="請輸入序號"
+                            class="rounded-lg px-2 py-1 w-full text-black"
+                        />
+                    </div>
+                    <div class="mx-auto">
+                        <button
+                            type="button"
+                            class="bg-blue-500 text-white px-2 py-1 rounded-lg w-20"
+                            @click="submitRewardCode"
+                        >
+                            確定
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <div class="flex justify-center mt-8">
+            <div class="flex justify-center items-end">
                 <button
                     type="button"
                     class="px-6 py-2 bg-indigo-500 rounded-2xl text-white text-lg font-bold"
