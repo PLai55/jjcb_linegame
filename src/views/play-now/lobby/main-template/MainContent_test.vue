@@ -133,7 +133,7 @@ onMounted(() => {
                 <div class="col-span-2 row-span-2">
                     <RouterLink
                         :to="{
-                            path: 'game-iframe',
+                            path: '/game-iframe',
                             query: { id: gameList[0].id }
                         }"
                     >
@@ -149,7 +149,7 @@ onMounted(() => {
                 <div v-for="game in gameList.slice(1)" :key="game.id">
                     <RouterLink
                         :to="{
-                            path: 'game-iframe',
+                            path: '/game-iframe',
                             query: { id: game.id }
                         }"
                     >

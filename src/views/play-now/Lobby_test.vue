@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue';
 import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
-import LobbyHeader from './lobby/main-template/LobbyHeader';
+import LobbyHeader from './lobby/main-template/LobbyHeader_test';
 import MainContent from './lobby/main-template/MainContent_test';
 import LobbyFooter from './lobby/main-template/LobbyFooter';
 import Loading from '@/components/feedback/Loading';
@@ -118,7 +118,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="lobby-wrapper" v-if="uStore.isLoggin">
+    <div class="lobby-wrapper max-w-[430px]" v-if="uStore.isLoggin">
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <!-- <div class="flex gap-x-5 w-full overflow-auto">
             <div v-for="game in gameList" :key="game.id">

@@ -5,7 +5,6 @@ import constant from '@/utils/constant';
 import { computed, nextTick, onMounted, ref } from 'vue';
 import AOS from 'aos';
 import { useRoute } from 'vue-router';
-import { RecycleScroller } from 'vue-virtual-scroller';
 
 const route = useRoute();
 

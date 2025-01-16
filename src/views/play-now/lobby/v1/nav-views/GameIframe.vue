@@ -32,8 +32,6 @@ const getGameEnterance = async () => {
             await api.enterGame();
             activeGame.id = id;
             activeGame.url = url;
-
-            console.log(activeGame);
         }
     } catch (err) {
         console.error(err);
@@ -56,7 +54,7 @@ const leaveGame = async () => {
         if (result) {
             await api.leaveGame(params);
             await api.exchangeCoin();
-            router.push('lobby_test');
+            router.push('play-now/lobby_test');
         }
     } catch (err) {
         console.error(err);
@@ -71,8 +69,8 @@ const checkIframeOrientation = (iframeURL) => {
     }
 };
 
-onMounted(() => {
-    getGameEnterance();
+onMounted(async () => {
+    await getGameEnterance();
 });
 </script>
 <template>

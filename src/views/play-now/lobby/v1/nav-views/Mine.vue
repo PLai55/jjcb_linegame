@@ -141,11 +141,14 @@ onMounted(async () => {
                 />
                 <!-- <AccountInfo @componentLoaded="setChildLoaded('accountInfo')" /> -->
                 <!-- 綁定手機號 -->
-                <PhoneVerify @componentLoaded="setChildLoaded('phoneVerify')" />
+                <PhoneVerify
+                    v-if="uStore.officialProfile.vip === 0"
+                    @componentLoaded="setChildLoaded('phoneVerify')"
+                />
 
                 <!-- 登入及刪除 -->
                 <div
-                    class="flex justify-center items-center flex-row mt-[24px] gap-6"
+                    class="flex justify-center items-center flex-row mt-6 gap-6"
                 >
                     <div>
                         <GenericBtn

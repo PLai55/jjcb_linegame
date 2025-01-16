@@ -125,7 +125,7 @@ const handleLogout = async () => {
                                 type="text"
                                 disabled
                                 class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                value=""
+                                :value="userProfile.phone"
                             />
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">

@@ -22,14 +22,17 @@ export const useChatServiceStore = defineStore('chatService', () => {
         }
 
         const chatServiceConnInfo = {
-            scheme: 'ws',
-            domain: 'localhost:8896/',
+            scheme: window.location.protocol === 'http:' ? 'ws' : 'wss',
+            domain:
+                process.env.NODE_ENV === 'production'
+                    ? 'memberapi.9453vip.com'
+                    : 'localhost:8896',
             wsConnPath: 'chatservice.ws',
             token: officialProfile.value.token
         };
 
         chatServiceWS = new WebSocket(
-            `${chatServiceConnInfo.scheme}://${chatServiceConnInfo.domain}${chatServiceConnInfo.wsConnPath}?token=${chatServiceConnInfo.token}`
+            `${chatServiceConnInfo.scheme}://${chatServiceConnInfo.domain}/${chatServiceConnInfo.wsConnPath}?token=${chatServiceConnInfo.token}`
         );
         // 開啟連線
         chatServiceWS.onopen = () => {
