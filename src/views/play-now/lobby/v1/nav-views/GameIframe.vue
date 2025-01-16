@@ -54,7 +54,7 @@ const leaveGame = async () => {
         if (result) {
             await api.leaveGame(params);
             await api.exchangeCoin();
-            router.push('play-now/lobby_test');
+            router.push({ path: '/lobby_test' });
         }
     } catch (err) {
         console.error(err);

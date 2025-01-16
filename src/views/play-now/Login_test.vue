@@ -73,7 +73,7 @@ const testLoing = async () => {
         uStore.setOfficialProfile(response.data);
         uStore.isLoggin = true;
         alert('login id:' + response.data.seq_user_id);
-        router.push('/play-now/lobby_test');
+        router.push({ path: '/lobby_test' });
     } catch (error) {
         alert('ERROR!');
         console.error('Fetching API Error:', error);
