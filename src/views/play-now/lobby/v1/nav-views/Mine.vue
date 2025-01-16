@@ -14,8 +14,10 @@ import PersonInfo from '@/views/play-now/lobby/v1/nav-views/PersonInfo';
 import AccountInfo from '@/views/play-now/lobby/nav-views/mine/my-profile/AccountInfo';
 import PhoneVerify from '@/views/play-now/lobby/v1/nav-views/PhoneVerify';
 
+// 儲值 Log 遊戲明細
+import PaymentLog from '@/views/play-now/lobby/v1/nav-views/activeTab/PaymentLog';
 // Game Log 遊戲明細
-import GameLog from '@/views/play-now/lobby/nav-views/mine/game-log/GameLog';
+import GameLog from '@/views/play-now/lobby/v1/nav-views/activeTab/GameLog';
 
 // Vue Hooks Loading
 import { useLoading } from '@/vue-hooks/useLoading';
@@ -59,6 +61,9 @@ const register = (tabNumber) => {
             break;
         case 1:
             registerChild('gameLog');
+            break;
+        case 2:
+            registerChild('paymentLog');
             break;
         default:
             registerChild('personInfo');
@@ -175,6 +180,9 @@ onMounted(async () => {
         <!-- 遊戲明細 -->
         <div v-if="activeTab === 1">
             <GameLog @componentLoaded="setChildLoaded('gameLog')" />
+        </div>
+        <div v-if="activeTab === 2">
+            <PaymentLog @componentLoaded="setChildLoaded('paymentLog')" />
         </div>
     </div>
 

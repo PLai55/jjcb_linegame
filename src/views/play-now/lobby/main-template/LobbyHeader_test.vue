@@ -198,7 +198,7 @@ watch(
 const item = shallowRef([
     {
         content: defineAsyncComponent(() => import('../v1/nav-views/Mine.vue')),
-        title: ['個人中心', '遊戲紀錄'],
+        title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
         defaultActiveIndex: 0
     }
 ]);
