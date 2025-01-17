@@ -84,11 +84,15 @@ const testLoing = async () => {
 const loginForPlay = async () => {
     try {
         const token = localStorage.getItem('token');
-        if (token) {
-            router.push('/play-now/lobby_test');
+        if (!token) {
+            // 設置 sessionStorage， beforeEach允許進入
+            sessionStorage.setItem('isLoggingIn', 'true');
+
+            await lineAuth();
             return;
         }
-        await lineAuth();
+
+        router.push('/play-now/lobby_test');
     } catch (err) {
         console.error(err);
     }

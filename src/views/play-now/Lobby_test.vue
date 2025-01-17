@@ -114,7 +114,9 @@ const handleGameLoading = (value) => {
 
 onMounted(async () => {
     const token = localStorage.getItem('token');
+
     if (token) {
+        sessionStorage.removeItem('isLoggingIn');
         const parseToken = JSON.parse(token);
         await handleUserProfile(parseToken);
     } else {
@@ -126,16 +128,6 @@ onMounted(async () => {
 <template>
     <div class="lobby-wrapper max-w-[430px]" v-if="uStore.isLoggin">
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
-        <!-- <div class="flex gap-x-5 w-full overflow-auto">
-            <div v-for="game in gameList" :key="game.id">
-                <div class="w-44 h-44 cursor-pointer">
-                    <a @click="activeGame = game.id">
-                        <img :src="game.image" alt="" />
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div>{{ activeGame }}</div> -->
         <MainContent
             @componentLoaded="setChildLoaded('main')"
             @gameLoading="handleGameLoading"

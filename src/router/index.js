@@ -228,34 +228,48 @@ const router = createRouter({
 
 // 權限保護: 沒有 token 禁止進入遊戲大廳頁面
 router.beforeEach((to, from, next) => {
-    const uStore = useUserInfoStore();
-    const isLoggedIn = uStore.isLoggin;
+    const isLoggedIn = localStorage.getItem('token');
 
-    //  `/play-now/login` 允許訪問（不需登入）
-    const isPlayNowLogin = to.path === '/play-now/login';
+    // 🎯 `/play-now/login` 允許訪問
+    if (to.path === '/play-now/login') {
+        next();
+        return;
+    }
 
-    //  `/play-now/*` 需要登入（除了 `/play-now/login`）
+    // 🎯 `/play-now/lobby_test` 允許訪問 **如果正在登入**
+    if (
+        to.path === '/play-now/lobby_test' &&
+        sessionStorage.getItem('isLoggingIn')
+    ) {
+        console.log('允許 `/play-now/lobby_test`，等待登入完成');
+        next();
+        return;
+    }
+
+    // 🎯 其他 `/play-now/*`、`/event/*`、`personal-center` 需要登入
     const isPlayNowRestricted =
-        to.path.startsWith('/play-now') && !isPlayNowLogin;
-
-    //  `/event/*` 需要登入
+        to.path.startsWith('/play-now') && to.path !== '/play-now/login';
     const isEventRestricted = to.path.startsWith('/event');
-
-    //  `personal-center` 需要登入
     const isPersonalCenterRestricted = to.name === 'personal-center';
 
-    //  檢查是否登入，決定要跳轉到哪裡
-    if (!isLoggedIn) {
-        if (isPlayNowRestricted) {
-            next({ path: '/play-now/login' }); //  `/play-now/*` 跳轉到 `/play-now/login`
-        } else if (isEventRestricted || isPersonalCenterRestricted) {
-            next({ name: 'login' }); //  其他頁面跳轉到 `/login`
-        } else {
-            next();
-        }
+    if (
+        (isPlayNowRestricted ||
+            isEventRestricted ||
+            isPersonalCenterRestricted) &&
+        !isLoggedIn
+    ) {
+        next({ path: '/play-now/login' });
     } else {
-        next(); // 允許訪問
+        next();
     }
+    // if (
+    //     (to.name === 'personal-center' || to.name === 'event') &&
+    //     !uStore.isLoggin
+    // ) {
+    //     next({ name: 'login' });
+    // }
+
+    // next();
 });
 
 export default router;
