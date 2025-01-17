@@ -135,13 +135,13 @@ export const playNowItem = [
         label: ''
     },
     {
-        path: '/lobby_test',
+        path: 'lobby_test',
         name: 'play-now-lobby2',
         component: PlayNowLobbyTest,
         label: ''
     },
     {
-        path: '/game-iframe',
+        path: 'game-iframe',
         name: 'game-iframe',
         component: () =>
             import('@/views/play-now/lobby/v1/nav-views/GameIframe.vue')
