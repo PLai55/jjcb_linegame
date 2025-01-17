@@ -2,11 +2,6 @@ import { defineStore, storeToRefs } from 'pinia';
 import { useUserInfoStore } from './useUserInfoStore';
 import { reactive, ref } from 'vue';
 
-const chatServerMessageSubject = {
-    message: 'message',
-    sticker: 'sticker'
-};
-
 export const useChatServiceStore = defineStore('chatService', () => {
     const { officialProfile } = storeToRefs(useUserInfoStore());
 
@@ -28,7 +23,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
         const chatServiceConnInfo = {
             scheme: window.location.protocol === 'http:' ? 'ws' : 'wss',
-            domain: 'memberapi.9453vip.com',
+            domain: 'lineplaymemberapi.9453vip.com',
             wsConnPath: 'chatservice.ws',
             token: officialProfile.value.token
         };

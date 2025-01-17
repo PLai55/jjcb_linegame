@@ -47,7 +47,7 @@ const uStore = useUserInfoStore();
             </li>
             <li class="px-6 font-stretch-90" v-else>
                 <RouterLink to="/personal-center">
-                    <div class="flex flex-col">
+                    <div class="flex flex-col items-center">
                         <img
                             class="w-20 h-10"
                             :src="getVIPImage(uStore.officialProfile.vip)"
