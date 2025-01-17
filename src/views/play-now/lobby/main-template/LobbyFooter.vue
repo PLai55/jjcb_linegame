@@ -31,7 +31,7 @@ const menuItems = shallowRef([
     {
         icon: 'gift',
         text: '贈禮',
-        content: defineAsyncComponent(() => import('../nav-views/Gift.vue')),
+        content: defineAsyncComponent(() => import('../v1/nav-views/Gift.vue')),
         title: '贈禮'
     },
     {
