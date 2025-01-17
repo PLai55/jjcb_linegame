@@ -8,8 +8,8 @@ import { computed } from 'vue';
 const route = useRoute();
 const uStore = useUserInfoStore();
 
-const showScrollButton = computed(() => {
-    return !route.path.startsWith('/play-now');
+const inPlayNowPage = computed(() => {
+    return route.path.startsWith('/play-now');
 });
 
 const isEventImageShow = computed(
@@ -32,6 +32,7 @@ const scrollToTop = () => {
             <RouterView />
         </div>
         <div
+            v-if="!inPlayNowPage"
             class="hidden xl:flex flex-col fixed z-20"
             :class="[isEventImageShow ? 'bottom-4' : 'bottom-36']"
         >
@@ -56,7 +57,10 @@ const scrollToTop = () => {
                 />
             </RouterLink>
         </div>
-        <div class="hidden xl:block fixed z-20 bottom-36 right-10">
+        <div
+            v-if="!inPlayNowPage"
+            class="hidden xl:block fixed z-20 bottom-36 right-10"
+        >
             <div class="flex flex-col items-center">
                 <div
                     class="bg-jackpot01 bg-contain bg-bottom p-4 bg-no-repeat text-white flex justify-center items-center text-sm h-12"
@@ -71,7 +75,7 @@ const scrollToTop = () => {
             </div>
         </div>
         <button
-            v-if="showScrollButton"
+            v-if="!inPlayNowPage"
             tyhe="button"
             class="z-10 fixed bottom-12 right-10 lg:right-24 text-shadow-subtle bg-gradient-green shadow-2xl rounded-full p-3"
             @click="scrollToTop"

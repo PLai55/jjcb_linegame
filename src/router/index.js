@@ -202,7 +202,13 @@ const routes = [
             ...playNowItem
         ]
     },
-    { path: '/:catchAll(.*)*', name: 'not-found', component: NotFound }
+    { path: '/:catchAll(.*)*', name: 'not-found', component: NotFound },
+    {
+        path: '/maintain',
+        name: 'maintain',
+        component: () => import('@/views/play-now/Maintain.vue'),
+        props: true
+    }
 ];
 
 // 路由配置
@@ -222,7 +228,6 @@ const router = createRouter({
 
 // 權限保護: 沒有 token 禁止進入遊戲大廳頁面
 router.beforeEach((to, from, next) => {
-    const authStore = useAuthStore();
     const uStore = useUserInfoStore();
 
     if (
