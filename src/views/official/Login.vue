@@ -3,7 +3,12 @@ import AOS from 'aos';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
 import EventDialog from '@/components/visuals/Dialog/EventDialog.vue';
 import { onMounted, ref } from 'vue';
-import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
+import {
+    lineLogin,
+    getLineToken,
+    getLineUserProfile,
+    lineAuth
+} from '@/api/login/line';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useRouter } from 'vue-router';
@@ -142,6 +147,7 @@ const games = [
 
 const uStore = useUserInfoStore();
 const aStore = useAuthStore();
+const router = useRouter();
 
 const showEventDialog = ref(false);
 const currentImageIndex = ref(0);
@@ -153,7 +159,6 @@ const startImageRotation = () => {
 };
 
 const handleLineCallback = async () => {
-    const router = useRouter();
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code');
 
@@ -193,19 +198,27 @@ const fetchLineToken = async (code) => {
     }
 };
 
-const handleUserProfile = async (tokenResult, router) => {
+const handleUserProfile = async (tokenResult) => {
     const accessToken = tokenResult.access_token;
     aStore.setLineAuthToken(tokenResult);
 
+    if (!localStorage.getItem('token')) {
+        localStorage.setItem('token', JSON.stringify(tokenResult));
+    }
+
     try {
         const response = await getLineUserProfile(accessToken);
+        // 如果登入成功
         if (response.data) {
             uStore.setLineProfile(response.data);
-
             await handleLineLogin(tokenResult, response.data);
             // 清除 query string
             router.replace({ path: window.location.pathname, query: {} });
+            return;
         }
+
+        // 如果失敗，轉到LINE重新登入
+        await lineAuth();
     } catch (err) {
         console.error(err);
     }
@@ -244,7 +257,14 @@ onMounted(async () => {
     AOS.init();
     startImageRotation();
     isShowReminderDialog();
-    await handleLineCallback();
+
+    const token = localStorage.getItem('token');
+    if (token) {
+        const parseToken = JSON.parse(token);
+        await handleUserProfile(parseToken);
+    } else {
+        await handleLineCallback();
+    }
 });
 </script>
 

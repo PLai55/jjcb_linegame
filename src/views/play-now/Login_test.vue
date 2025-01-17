@@ -81,6 +81,18 @@ const testLoing = async () => {
 };
 /* ****@tag-dev**** */
 
+const loginForPlay = async () => {
+    try {
+        const token = localStorage.getItem('token');
+        if (token) {
+            router.push('/play-now/lobby_test');
+            return;
+        }
+        await lineAuth();
+    } catch (err) {
+        console.error(err);
+    }
+};
 // Line 客服
 const openCustomerService = () => {
     // LINE URL
@@ -150,7 +162,7 @@ onMounted(() => {
                             :size="`medium`"
                             :text="`LINE登入`"
                             :color="`lineGreen`"
-                            :btnFn="lineAuth"
+                            :btnFn="loginForPlay"
                             class="mb-[20px]"
                             :icon="LineIcon"
                         />

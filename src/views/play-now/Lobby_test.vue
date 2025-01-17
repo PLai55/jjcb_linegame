@@ -11,6 +11,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const uStore = useUserInfoStore();
+const router = useRouter();
 
 registerChild('header');
 registerChild('main');
@@ -20,7 +21,6 @@ const loading = ref(true);
 const gameLoading = ref(false);
 
 const handleLineCallback = async () => {
-    const router = useRouter();
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code');
 
@@ -31,7 +31,7 @@ const handleLineCallback = async () => {
     try {
         const tokenResult = await fetchLineToken(code);
         if (tokenResult) {
-            await handleUserProfile(tokenResult, router);
+            await handleUserProfile(tokenResult);
         }
     } catch (err) {
         console.error(err);
@@ -60,7 +60,7 @@ const fetchLineToken = async (code) => {
     }
 };
 
-const handleUserProfile = async (tokenResult, router) => {
+const handleUserProfile = async (tokenResult) => {
     const accessToken = tokenResult.access_token;
 
     try {
@@ -113,7 +113,13 @@ const handleGameLoading = (value) => {
 };
 
 onMounted(async () => {
-    await handleLineCallback();
+    const token = localStorage.getItem('token');
+    if (token) {
+        const parseToken = JSON.parse(token);
+        await handleUserProfile(parseToken);
+    } else {
+        await handleLineCallback();
+    }
 });
 </script>
 

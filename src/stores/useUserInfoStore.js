@@ -1,4 +1,5 @@
 import { getUserDevice } from '@/utils/common';
+import { information } from '@/api/v1/member/member';
 import { defineStore } from 'pinia';
 
 export const useUserInfoStore = defineStore('userInfo', {
@@ -75,6 +76,23 @@ export const useUserInfoStore = defineStore('userInfo', {
             this.officialProfile.userName = '';
             this.officialProfile.vip = null;
             this.isLoggin = false;
+
+            localStorage.removeItem('token');
+        },
+        async updateUserInformation() {
+            try {
+                const result = await information();
+
+                const { data } = result.data;
+                if (data) {
+                    this.setOfficialProfile(data);
+                    if (data.line_user_profile) {
+                        this.setLineProfile(data.line_user_profile);
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+            }
         }
     },
     getters: {

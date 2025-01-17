@@ -7,6 +7,7 @@ import { verifyRewardCode } from '@/api/reward/reward';
 import { logout } from '@/api/login/line';
 import BaseList from '@/components/visuals/BaseList.vue';
 import router from '@/router';
+import constant from '@/utils/constant';
 
 const uStore = useUserInfoStore();
 
@@ -39,13 +40,16 @@ const submitRewardCode = async () => {
         const result = await verifyRewardCode(payload);
 
         const { status } = result.data.data;
-        if (status !== 'success') {
+        if (status !== constant.ResponseCode.Success) {
             alert('兌換失敗！');
             return;
         }
 
         alert('兌換成功！');
         redeemCode.value = '';
+
+        const { updateUserInformation } = uStore();
+        await updateUserInformation();
     } catch (err) {
         console.error(err);
     }

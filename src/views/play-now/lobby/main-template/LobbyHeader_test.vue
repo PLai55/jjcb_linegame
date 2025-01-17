@@ -36,6 +36,7 @@ import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
 import { useMyCoins } from '@/vue-hooks/useMyCoins';
 
 import * as api from '@/api/v1/member/member';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const emit = defineEmits(['componentLoaded']);
 
@@ -93,6 +94,28 @@ const coinUpdateReminder = ref(null);
 //         console.error('更新金幣失敗:', error);
 //     }
 // };
+
+const refreshInfomation = async () => {
+    try {
+        // 加入旋轉動畫
+        const refreshBtn = document.querySelector('.btn-reflash img');
+        if (refreshBtn) {
+            refreshBtn.classList.add('rotate-animation');
+        }
+
+        const { updateUserInformation } = useUserInfoStore();
+        await updateUserInformation();
+
+        // 延遲移除動畫
+        setTimeout(() => {
+            if (refreshBtn) {
+                refreshBtn.classList.remove('rotate-animation');
+            }
+        }, 1000);
+    } catch (err) {
+        console.error(err);
+    }
+};
 
 const refreshMoney = async () => {
     try {
@@ -392,7 +415,7 @@ onActivated(() => {
             </div>
             <div
                 class="btn-reflash w-[20px] h-[20px] ml-[12px] cursor-pointer"
-                @click="refreshMoney"
+                @click="refreshInfomation"
             >
                 <img
                     :src="refresh"

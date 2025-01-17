@@ -9,7 +9,6 @@ import {
 } from 'vue';
 import { useRouter } from 'vue-router';
 import { ChevronRight, ChevronDown } from 'lucide-vue-next';
-import { useLogout } from '@/vue-hooks/useLogout';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { BGMPlay, BGMStop } from '@/utils/bgmManager';
 import { isSoundsOpen } from '@/utils/soundsManager';
@@ -23,14 +22,28 @@ const emit = defineEmits(['openPopupMidair']);
 
 // 登出並導航至登入頁
 const router = useRouter();
+// 觸發動畫
 const logout = async () => {
-    // 觸發動畫
-    logoutBtnOutAnimate.value = true;
+    try {
+        const reuslt = confirm('確定要登出嗎？');
 
-    setTimeout(async () => {
-        await useLogout();
-        router.push('/play-now/login');
-    }, 300);
+        if (reuslt) {
+            logoutBtnOutAnimate.value = true;
+
+            const { amountFree, amountPay, token } = uStore.officialProfile;
+            const params = {
+                amount_free: amountFree,
+                amount_pay: amountPay,
+                token: token,
+                trace_id: ''
+            };
+            await logout(params);
+            uStore.userLogout();
+            router.push('/');
+        }
+    } catch (err) {
+        console.error(err);
+    }
 };
 
 const isSoundSettingsOpen = ref(false);

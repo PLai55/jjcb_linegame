@@ -31,7 +31,9 @@ const isPhoneValid = ref(false);
 const countdown = ref(0);
 const btnText = ref('發送驗證碼');
 
-const isBindPhone = computed(() => uStore.officialProfile.vip !== 0);
+const isBindPhone = computed(
+    () => uStore.officialProfile.vip !== 0 && uStore.officialProfile.phone
+);
 
 const handlePhoneInput = (event) => {
     // 移除所有非數字字符
@@ -62,7 +64,7 @@ const getPhoneSMS = async () => {
     }
 
     try {
-        // startCountdown();
+        startCountdown();
 
         const result = await api.sendSMS({
             phone: phoneInput.value
