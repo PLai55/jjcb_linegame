@@ -230,13 +230,13 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
     const isLoggedIn = localStorage.getItem('token');
 
-    // 🎯 `/play-now/login` 允許訪問
+    //  `/play-now/login` 允許訪問
     if (to.path === '/play-now/login') {
         next();
         return;
     }
 
-    // 🎯 `/play-now/lobby_test` 允許訪問 **如果正在登入**
+    //  `/play-now/lobby_test` 允許訪問 **如果正在登入**
     if (
         to.path === '/play-now/lobby_test' &&
         sessionStorage.getItem('isLoggingIn')
@@ -246,7 +246,7 @@ router.beforeEach((to, from, next) => {
         return;
     }
 
-    // 🎯 其他 `/play-now/*`、`/event/*`、`personal-center` 需要登入
+    //  其他 `/play-now/*`、`/event/*`、`personal-center` 需要登入
     const isPlayNowRestricted =
         to.path.startsWith('/play-now') && to.path !== '/play-now/login';
     const isEventRestricted = to.path.startsWith('/event');
@@ -262,14 +262,6 @@ router.beforeEach((to, from, next) => {
     } else {
         next();
     }
-    // if (
-    //     (to.name === 'personal-center' || to.name === 'event') &&
-    //     !uStore.isLoggin
-    // ) {
-    //     next({ name: 'login' });
-    // }
-
-    // next();
 });
 
 export default router;
