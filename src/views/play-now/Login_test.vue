@@ -134,7 +134,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="main-page">
+    <div class="main-page m-auto">
         <div class="main-content">
             <div class="my-logo">
                 <img :src="slogan_01" alt="slogan_01" />
