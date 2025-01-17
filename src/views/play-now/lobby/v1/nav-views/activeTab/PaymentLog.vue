@@ -12,7 +12,7 @@ import {
     subWeeks,
     set
 } from 'date-fns';
-import { myGameLogBetlistByGame } from '@/api/member/my-game-data/myGameLogBetlistByGame';
+import { paymentLog } from '@/api/v1/member/log/userlog';
 import { useAuthStore } from '@/stores/useAuthStore';
 import DropdownMenu from 'v-dropdown-menu';
 import GameBrandListMenu from './GameBrandListMenu';
@@ -145,18 +145,17 @@ const searchGameLog = async () => {
 
     try {
         const token = authStore.token;
-        const response = await myGameLogBetlistByGame(
-            gameList,
-            startTime.value,
-            endTime.value,
-            token
-        );
+        const response = await paymentLog({
+            startTime: startTime.value,
+            endTime: endTime.value
+        });
 
-        console.log('myGameLogBetlistByGame API Response:', response);
-
-        if (response.status === 'ok') {
-            searchList.value = response.data.list;
-            totalWinAmount.value = response.data.totalWinAmount;
+        console.log('paymentLog API Response:', response);
+        console.log('paymentLog :', response.data.code);
+        if (response.data.code === 0) {
+            console.log('paymentLog2 :', response.data.data);
+            searchList.value = response.data.data;
+            totalWinAmount.value = response.data.data.length;
         }
     } catch (error) {
         console.error('Fetching API Error:', error);
@@ -308,8 +307,8 @@ onMounted(async () => {
         <div
             class="flex flex-row items-center justify-between text-[18px] text- font-bold text-white text-center"
         >
-            <span class="flex-1 text-center">遊戲</span>
-            <span class="flex-1 text-center">勝負</span>
+            <span class="flex-1 text-center">儲值</span>
+            <span class="flex-1 text-center">點數</span>
         </div>
         <div
             class="w-full h-full bg-[#723e4b] rounded-[8px] py-[12px] mb-[12px]"
@@ -319,24 +318,28 @@ onMounted(async () => {
                 class="flex flex-row items-center justify-between text-[14px] text-[#452201] font-bold text-center"
             >
                 <li class="flex-1 text-center text-[#e9d9ab]">
-                    {{ item.displayName }}
+                    {{ item.name }}
                 </li>
                 <li
                     class="flex-1 text-center"
-                    :class="
-                        item.winAmount >= 0 ? 'text-white' : 'text-[#ff4040]'
-                    "
+                    :class="item.amount >= 0 ? 'text-white' : 'text-[#ff4040]'"
                 >
-                    {{ item.winAmount }}
+                    {{ item.amount }}
                 </li>
             </ul>
         </div>
         <div
             class="flex flex-row items-center justify-between text-[13px] text- font-bold text-white text-center"
         >
-            <span class="flex-1 text-center">僅供查詢近30天遊戲記錄</span>
+            <span class="flex-1 text-center">
+                僅供查詢
+                <p></p>
+                30天儲值記錄,
+                <p></p>
+                最多能顯示100筆
+            </span>
             <span class="flex-1 text-center text-[#e9d9ab] text-[15px]">
-                總勝負：{{ totalWinAmount }}
+                筆數：{{ totalWinAmount }}
             </span>
         </div>
     </div>
