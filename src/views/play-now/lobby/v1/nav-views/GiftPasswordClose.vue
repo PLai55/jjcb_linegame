@@ -20,7 +20,7 @@ const confirm = async () => {
             emit(
                 'openPopupMidair',
                 null,
-                defineAsyncComponent(() => import('../GiftPwdSuccess.vue')),
+                defineAsyncComponent(() => import('./GiftPwdSuccess.vue')),
                 {
                     msg: '贈禮密碼已關閉'
                 }

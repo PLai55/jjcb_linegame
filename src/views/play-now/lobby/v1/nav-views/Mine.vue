@@ -146,10 +146,7 @@ onMounted(async () => {
                 />
                 <!-- <AccountInfo @componentLoaded="setChildLoaded('accountInfo')" /> -->
                 <!-- 綁定手機號 -->
-                <PhoneVerify
-                    v-if="uStore.officialProfile.vip === 0"
-                    @componentLoaded="setChildLoaded('phoneVerify')"
-                />
+                <PhoneVerify @componentLoaded="setChildLoaded('phoneVerify')" />
 
                 <!-- 登入及刪除 -->
                 <div

@@ -11,9 +11,14 @@ export const useChatServiceStore = defineStore('chatService', () => {
     const { officialProfile } = storeToRefs(useUserInfoStore());
 
     let chatServiceWS;
+
     const isConnected = ref(false);
+    const currentPrivateId = ref(null);
+    const currentPrivateMessages = ref([]);
     const messages = reactive({
-        publicChannel: []
+        publicChannel: [],
+        privateChannel: [],
+        unknownMessages: {}
     });
     /** 與chat service server進行ws連線 */
     function start() {
@@ -23,10 +28,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
         const chatServiceConnInfo = {
             scheme: window.location.protocol === 'http:' ? 'ws' : 'wss',
-            domain:
-                process.env.NODE_ENV === 'production'
-                    ? 'memberapi.9453vip.com'
-                    : 'localhost:8896',
+            domain: 'memberapi.9453vip.com',
             wsConnPath: 'chatservice.ws',
             token: officialProfile.value.token
         };
@@ -98,56 +100,51 @@ export const useChatServiceStore = defineStore('chatService', () => {
     }
 
     /** 解析chat service server發送ws的新資訊 */
-    function processMessage(data, createTime) {
+    function processMessage(data) {
         const msg = JSON.parse(data);
+        const parsePayload = JSON.parse(msg.payload);
+        if (!parsePayload) {
+            return;
+        }
 
+        const channelId = parsePayload.channel_id;
         switch (msg.id) {
+            case 'cwct_privatechatlist':
+                messages.privateChannel = parsePayload.reduce((acc, item) => {
+                    acc[item.channel_id] = item;
+                    return acc;
+                }, {});
+                break;
             case 'ctwc_saytochannel':
-                messages.publicChannel.push(JSON.parse(msg.payload));
+                if (channelId === 'publicChannel') {
+                    messages.publicChannel.push(parsePayload);
+                } else {
+                    if (channelId === currentPrivateId.value) {
+                        currentPrivateMessages.value.push(parsePayload);
+                    }
+                    // messages.privateChannel[channelId].push(parsePayload);
+                }
+                break;
+            case 'cwct_sayto':
+                if (channelId === 'publicChannel') {
+                    messages.publicChannel.push(parsePayload);
+                }
+                break;
+            case 'cwct_inviteto':
+                currentPrivateId.value = channelId;
+                break;
+            case 'ctwc_invitetochannel':
+                messages.unknownMessages = parsePayload;
+                break;
+            case 'ctwc_confirmtothechannel':
+                currentPrivateId.value = channelId;
+                break;
+            case 'cwct_privatechatcontent':
+                currentPrivateMessages.value = [...parsePayload];
                 break;
         }
     }
-
-    /** 與chat service server發送ws已讀所有的資訊 */
-    function sendReadAllMessages() {
-        chatServiceWS.send(
-            JSON.stringify({
-                id: 'CWCT_READNOTIFICATION'
-            })
-        );
-    }
-
-    /** 下面此區功能為預想先做起來的，目前沒有用到先將eslint關閉，未來有使用到eslint記得開啟檢查 */
-    /* eslint-disable */
-
-    /** 與chat service server發送ws已讀指定subject類型的所有資訊 */
-    function sendReadAllSubjectMessages(subject) {
-        // notice: 目前只有已讀全部訊息，沒有辦法針對單一類型訊息已讀，所以此處只能先用 readAllMessages，未來有實作再修改
-        sendReadAllMessages();
-    }
-
-    /** 取得目前未讀的訊息數量 */
-    function getUnreadMessageCount() {
-        return unreadMessageCount.value;
-    }
-
-    /** 取得所有未讀的訊息 */
-    function getAllUnreadMessages() {
-        return Object.keys(chatServerMessageSubject).reduce(
-            (messages, subject) => {
-                return messages.concat(unreadMessages[subject]);
-            },
-            []
-        );
-    }
-
-    /** 取得指定ubject所有未讀的訊息 */
-    function getAllUnreadSubjectMessages(subject) {
-        return unreadMessages[subject] || [];
-    }
-    /* eslint-enable */
-
-    /** 向後台發送特定的聊天訊息 */
+    /** 發送特定的聊天訊息 */
     async function sendMessage(message) {
         if (!message) {
             return;
@@ -159,9 +156,8 @@ export const useChatServiceStore = defineStore('chatService', () => {
     return {
         isConnected,
         messages,
-        sendGetUnreadMessages,
-        sendReadAllMessages,
-        sendReadAllSubjectMessages,
+        currentPrivateId,
+        currentPrivateMessages,
         sendMessage,
         start,
         stop

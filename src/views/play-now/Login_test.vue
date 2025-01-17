@@ -129,7 +129,7 @@ onMounted(() => {
             </div>
             <div class="btns-box">
                 <div>
-                    <Transition
+                    <!-- <Transition
                         enter-active-class="animate__animated animate__bounceIn"
                     >
                         <LoginBtn
@@ -141,7 +141,7 @@ onMounted(() => {
                             class="mb-[20px]"
                             :icon="LineIcon"
                         />
-                    </Transition>
+                    </Transition> -->
                     <Transition
                         enter-active-class="animate__animated animate__bounceIn"
                     >

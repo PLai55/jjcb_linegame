@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, nextTick } from 'vue';
+import { ref, onMounted, nextTick, computed } from 'vue';
 import { useLoading } from '@/vue-hooks/useLoading';
 import InputSideLabel from '@/components/data-entry/InputSideLabel';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
@@ -8,10 +8,12 @@ import { verifyPhone } from '@/api/member/phone/verifyPhone';
 import { useAuthStore } from '@/stores/useAuthStore';
 import * as api from '@/api/v1/member/member';
 import constant from '@/utils/constant';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('personInfo', emit);
 
+const uStore = useUserInfoStore();
 const authStore = useAuthStore();
 const token = authStore.token;
 
@@ -28,6 +30,8 @@ const isPhoneValid = ref(false);
 
 const countdown = ref(0);
 const btnText = ref('發送驗證碼');
+
+const isBindPhone = computed(() => uStore.officialProfile.vip !== 0);
 
 const handlePhoneInput = (event) => {
     // 移除所有非數字字符
@@ -137,6 +141,7 @@ onMounted(async () => {
                     "
                 />
                 <InputSideLabel
+                    v-if="!isBindPhone"
                     :placeholder="`請輸入手機號碼`"
                     :hideLabel="true"
                     @input="handlePhoneInput"
@@ -146,28 +151,40 @@ onMounted(async () => {
                     inputmode="numeric"
                     @keypress="validateNumber"
                 />
-            </div>
-            <div class="w-[100%] h-[39px] flex flex-row gap-2">
                 <InputSideLabel
-                    v-model="verifyCode"
-                    :placeholder="`請輸入驗證碼`"
+                    v-else
                     :hideLabel="true"
+                    type="tel"
+                    pattern="[0-9]*"
+                    :maxlength="10"
+                    inputmode="numeric"
+                    :value="uStore.officialProfile.phone"
+                    disabled
                 />
+            </div>
+            <div v-if="!isBindPhone">
+                <div class="w-[100%] h-[39px] flex flex-row gap-2">
+                    <InputSideLabel
+                        v-model="verifyCode"
+                        :placeholder="`請輸入驗證碼`"
+                        :hideLabel="true"
+                    />
+                    <GenericBtn
+                        :size="'small'"
+                        :color="'purple'"
+                        :text="btnText"
+                        :btnFn="getPhoneSMS"
+                        :disabled="!isPhoneValid || countdown > 0"
+                    />
+                </div>
                 <GenericBtn
                     :size="'small'"
-                    :color="'purple'"
-                    :text="btnText"
-                    :btnFn="getPhoneSMS"
-                    :disabled="!isPhoneValid || countdown > 0"
+                    :color="'green'"
+                    text="綁定"
+                    class="mt-4"
+                    :btnFn="verifyPhoneHandler"
                 />
             </div>
-            <GenericBtn
-                :size="'small'"
-                :color="'green'"
-                text="綁定"
-                class="mt-4"
-                :btnFn="verifyPhoneHandler"
-            />
         </div>
     </div>
 </template>

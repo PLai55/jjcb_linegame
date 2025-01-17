@@ -1,5 +1,13 @@
 <script setup>
-import { ref, onMounted, nextTick, defineAsyncComponent } from 'vue';
+import {
+    ref,
+    onMounted,
+    nextTick,
+    defineAsyncComponent,
+    computed,
+    useTemplateRef,
+    watch
+} from 'vue';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useAvatar } from '@/vue-hooks/useAvatar';
 import { useNickname } from '@/vue-hooks/useNickname';
@@ -11,13 +19,60 @@ import { addFriend } from '@/api/member/chat/addFriend';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import Divider from '@/views/play-now/lobby/nav-views/chat/Divider.vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
+import { format, fromUnixTime } from 'date-fns';
+
+const channelMap = {
+    0: 'publicChannel',
+    1: 'privateChannel'
+};
 
 const cStore = useChatServiceStore();
+const uStore = useUserInfoStore();
 
+const { messages } = storeToRefs(cStore);
 const emit = defineEmits(['openPopupMidair']);
+
+const publicMessages = computed(() => {
+    const myName = uStore.officialProfile.nickName;
+    const c = channelMap[activeTab.value];
+    const m = messages.value[c].map((msg) => {
+        return {
+            ...msg,
+            isSelf: myName === msg.sender_name
+        };
+    });
+
+    return m;
+});
+
+const privateChannelList = computed(() => {
+    const m = Object.values(messages.value.privateChannel).map((msg) => {
+        return {
+            channelId: msg.channel_id,
+            messages: JSON.parse(msg.last_msg)
+        };
+    });
+
+    return m;
+});
+
+const privateMessages = computed(() => {
+    const myName = uStore.officialProfile.nickName;
+    const m = cStore.currentPrivateMessages.map((msg) => {
+        return {
+            ...msg,
+            isSelf: myName === msg.sender_name
+        };
+    });
+    return m;
+});
 
 // 預設分頁為公頻
 const activeTab = ref(0);
+
+const privateMessageContainer = useTemplateRef('privateMessageContainer');
 
 // Agora 配置
 const appId = 'e7637d4f81124f24bbb7560cf0412220';
@@ -33,7 +88,7 @@ const otherAvatar = ref('');
 
 // Agora RTM 客戶端
 const signalingEngine = ref(null);
-const messages = ref([]);
+// const messages = ref([]);
 const newMessage = ref('');
 const isLoggedIn = ref(false);
 const isError = ref(false);
@@ -50,7 +105,7 @@ const friendsListRef = ref([]); // 好友列表
 const showFriendPopup = ref(false); // 控制好友選項彈窗的顯示
 const selectedUser = ref(null); // 當前選中的用戶（用於加好友）
 const currentPrivateChat = ref(null); // 當前私聊對象
-const privateMessages = ref({});
+// const privateMessages = ref({});
 const privateMessage = ref('');
 
 // 動態引入 Agora RTM SDK
@@ -198,7 +253,7 @@ const handleSomeoneAvatar = (url) => {
 const sendPublicMessage = async () => {
     try {
         const msgData = {
-            id: 'CWCT_SAYTO',
+            id: 'cwct_sayto',
             payload: JSON.stringify({
                 channel_id: 'publicChannel', // 公頻
                 t: 'message',
@@ -206,13 +261,11 @@ const sendPublicMessage = async () => {
             })
         };
 
-        // console.log(msgData);
-        cStore.sendMessage(msgData);
+        cStore.sendMessage(msgData, 'publicChannel');
 
         // 發送消息後滾動到底部
         nextTick(() => {
             scrollToBottom();
-            console.log(cStore.messages);
         });
     } catch (status) {
         console.log('發送訊息 錯誤：', status);
@@ -306,7 +359,7 @@ const handleUserChannelMessage = async (event) => {
 };
 
 // 點擊頭像時顯示選項
-const showUserOptions = (message) => {
+const showUserOptions = (message, index) => {
     // 檢查是否已經是好友
     console.log('顯示私訊/加好友選項: message = ', message);
     console.log('當前用戶 ID:', userId.value);
@@ -340,7 +393,7 @@ const showUserOptions = (message) => {
         }
     }
 
-    activeMessageId.value = message.id;
+    activeMessageId.value = index;
     selectedUser.value = message;
     showFriendPopup.value = true;
 
@@ -422,70 +475,52 @@ const handleFriendRequest = async (target) => {
 
 // 開始私聊
 const startPrivateChat = async (friend) => {
-    console.log('開始與好友 ', friend, ' 私聊');
-    currentPrivateChat.value = friend;
-    activeTab.value = 1; // 切換到私聊標籤
+    try {
+        console.log('開始與好友 ', friend, ' 私聊');
+        activeTab.value = 1; // 切換到私聊標籤
+        const msgData = {
+            id: 'cwct_inviteto',
+            payload: JSON.stringify({
+                receiver_id: friend.sender_id
+            })
+        };
+
+        cStore.sendMessage(msgData);
+        currentPrivateChat.value = friend;
+    } catch (status) {
+        console.log('發送訊息 錯誤：', status);
+    }
 };
 
 // 新增發送私聊功能
 const sendPrivateMessage = async () => {
     if (!currentPrivateChat.value || !privateMessage.value.trim()) return;
 
-    console.log('currentPrivateChat 當前私聊對象：', currentPrivateChat.value);
-
-    const targetUserId = currentPrivateChat.value.userId;
-    console.log('準備發送私訊給：', targetUserId);
-
-    const message = {
-        messageType: 'TEXT',
-        text: privateMessage.value,
-        timestamp: Date.now(),
-        senderAvatar: avatar.value,
-        senderId: userId.value,
-        senderNickname: nickname.value,
-        senderAvatar: avatar.value,
-        targetUserId: targetUserId,
-        targetUserNickname: currentPrivateChat.value.nickname,
-        targetAvatar: currentPrivateChat.value.avatar
-    };
-
     try {
-        // 初始化消息存储结构
-        if (!privateMessages.value[targetUserId]) {
-            privateMessages.value[targetUserId] = {
-                messages: []
-            };
-        }
-
-        // 创建新消息
-        const newMessage = {
-            id: Date.now(),
-            senderId: userId.value,
-            text: privateMessage.value,
-            timestamp: Date.now(),
-            isSelf: true,
-            senderAvatar: avatar.value,
-            senderNickname: nickname.value
+        const channedlId = cStore.currentPrivateId;
+        const senderId = uStore.officialProfile.userId;
+        const sendName = uStore.officialProfile.nickName;
+        const recevierId = currentPrivateChat.value.sender_id;
+        const recevierName = currentPrivateChat.value.sender_name;
+        const msgData = {
+            id: 'cwct_sayto',
+            payload: JSON.stringify({
+                channel_id: channedlId,
+                receiver_id: recevierId,
+                receiver_name: recevierName,
+                sender_id: senderId,
+                sender_name: sendName,
+                t: 'message',
+                m: privateMessage.value
+            })
         };
-
-        // 添加到消息列表
-        privateMessages.value[targetUserId].messages.push(newMessage);
-
-        // 发送消息
-        await signalingEngine.value.publish(
-            targetUserId,
-            JSON.stringify(message)
-        );
-
-        // 清空输入框
-        privateMessage.value = '';
-
-        // 滚动到底部
+        cStore.sendMessage(msgData);
+        // 發送消息後滾動到底部
         nextTick(() => {
             scrollToBottom();
         });
-    } catch (error) {
-        console.error('發送私訊失敗:', error);
+    } catch (status) {
+        console.log('發送訊息 錯誤：', status);
     }
 };
 
@@ -510,14 +545,27 @@ const getLastMessage = (userId) => {
 };
 
 // 打開私聊
-const openPrivateChat = (friend) => {
-    currentPrivateChat.value = friend;
+const openPrivateChat = (chat) => {
+    currentPrivateChat.value = chat;
+
+    const { channel_id } = chat;
+    const msgData = {
+        id: 'CWCT_PRIVATECHATCONTENT',
+        payload: JSON.stringify({
+            channel_id: channel_id,
+            page: 1,
+            page_size: 10
+        })
+    };
+
+    cStore.sendMessage(msgData);
 };
 
 // 關閉私聊，返回列表
 const closePrivateChat = () => {
     currentPrivateChat.value = null;
     privateMessage.value = ''; // 清空輸入框
+    getPrivateChatList();
 };
 
 const handleReload = () => {
@@ -527,9 +575,17 @@ const handleReload = () => {
 };
 
 const scrollToBottom = () => {
-    if (messagesContainerRef.value) {
-        const container = messagesContainerRef.value;
-        container.scrollTop = container.scrollHeight;
+    let container = null;
+    if (activeTab.value === 0) {
+        container = messagesContainerRef.value;
+    }
+
+    if (activeTab.value === 1) {
+        container = privateMessageContainer.value;
+    }
+
+    if (container) {
+        container.scrollTop = container.scrollHeight - container.clientHeight;
     }
 };
 
@@ -581,34 +637,54 @@ const refreshFriendsList = async () => {
     }
 };
 
+const getPrivateChatList = () => {
+    const msgData = {
+        id: 'CWCT_PRIVATECHATLIST',
+        payload: JSON.stringify({})
+    };
+
+    cStore.sendMessage(msgData);
+};
+
+const confirmNewMessage = () => {
+    try {
+        const { channel_id, receiver_id } = messages.value.unknownMessages;
+        const msgData = {
+            id: 'cwct_confirmto',
+            payload: JSON.stringify({
+                channel_id: channel_id,
+                receiver_id: receiver_id
+            })
+        };
+
+        cStore.sendMessage(msgData);
+        // currentPrivateChat.value = getPriveateMesasgeContent();
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+watch(
+    () => activeTab.value,
+    () => {
+        if (activeTab.value === 1) {
+            getPrivateChatList();
+        }
+    }
+);
+
+watch(
+    () => messages.value.unknownMessages,
+    (oldValue, newValue) => {
+        if (newValue) {
+            confirmNewMessage();
+        }
+    },
+    { deep: true }
+);
+
 onMounted(() => {
     cStore.start();
-
-    // const authStore = useAuthStore();
-    // const token = authStore.token;
-
-    // console.log('useAvatar:', avatar);
-
-    // try {
-    //     const result = await getWhoAmI(token);
-    //     if (result === 'ok') {
-    //         console.log('使用者資訊獲取成功');
-
-    //         // 只有在成功獲取到 userId 後，才請求 Agora RTM Token
-    //         await getAgoraToken(token);
-
-    //         // // 初始化 IndexedDB 預備儲存聊天記錄使用
-    //         // await initIndexedDB();
-    //     }
-    // } catch (error) {
-    //     // 處理未成功獲取 userId 的情況
-    //     console.error(
-    //         '初始化 Agora RTM 錯誤, 可能原因: 無法獲取使用者 ID, ErrorMsg: ',
-    //         error
-    //     );
-
-    //     isError.value = true;
-    // }
 });
 </script>
 
@@ -650,55 +726,53 @@ onMounted(() => {
                     @click="closeUserOptions"
                 >
                     <div
-                        v-for="message in cStore.messages.publicChannel"
-                        :key="message.id"
-                        class="message-wrapper"
-                        :class="{ 'message-self': message.isSelf }"
+                        v-for="(message, index) in publicMessages"
+                        :key="`msgIndex__${index}`"
+                        class="message-wrapper flex-col"
+                        :class="{
+                            'message-self': message.isSelf
+                        }"
                     >
-                        <!-- 自己的訊息 -->
-                        <div class="msg-frame flex flex-col">
-                            <div class="flex flex-row">
+                        <div
+                            class="msg-frame flex flex-col"
+                            :class="{ 'ml-auto': message.isSelf }"
+                        >
+                            <div
+                                class="flex flex-row"
+                                :class="{
+                                    ' flex-row-reverse': !message.isSelf
+                                }"
+                            >
                                 <div class="message">
                                     <div class="message-content">
-                                        {{ message.text }}
+                                        {{ message.m }}
                                     </div>
                                 </div>
-                                <img
-                                    :src="avatar"
-                                    alt=""
-                                    class="avatar-me w-12 h-12 rounded-full"
-                                />
-                            </div>
-
-                            <div class="message-time-me">
-                                {{
-                                    new Date(
-                                        message.timestamp
-                                    ).toLocaleTimeString()
-                                }}
-                            </div>
-                        </div>
-
-                        <!-- 其他人的訊息 -->
-                        <div class="msg-frame flex flex-col">
-                            <div class="flex flex-row">
                                 <div class="relative">
                                     <img
                                         :src="
-                                            message.senderAvatar ||
-                                            defaultAvatar
+                                            message.isSelf
+                                                ? avatar
+                                                : defaultAvatar
                                         "
                                         alt=""
-                                        class="avatar-other w-12 h-12 rounded-full cursor-pointer"
-                                        @click.stop="showUserOptions(message)"
+                                        class="w-12 h-12 rounded-full"
+                                        :class="[
+                                            message.isSelf
+                                                ? 'ml-2'
+                                                : 'mr-2 cursor-pointer'
+                                        ]"
+                                        @click.stop="
+                                            showUserOptions(message, index)
+                                        "
                                     />
-                                    <!-- 加好友下拉按鈕 -->
                                     <div
-                                        v-if="
+                                        v-show="
+                                            !message.isSelf &&
                                             showFriendPopup &&
-                                            selectedUser?.senderId ===
-                                                message.senderId &&
-                                            activeMessageId === message.id
+                                            selectedUser?.sender_id ===
+                                                message.sender_id &&
+                                            activeMessageId === index
                                         "
                                         class="friend-popup absolute left-0 top-14 bg-[#5c4264] p-2 rounded shadow-lg z-50"
                                     >
@@ -727,18 +801,11 @@ onMounted(() => {
                                         </button>
                                     </div>
                                 </div>
-                                <div class="message">
-                                    <div class="message-content">
-                                        {{ message.text }}
-                                    </div>
-                                </div>
                             </div>
 
-                            <div class="message-time-other">
+                            <div class="message-time-me">
                                 {{
-                                    new Date(
-                                        message.timestamp
-                                    ).toLocaleTimeString()
+                                    new Date(message.timstamp).toLocaleString()
                                 }}
                             </div>
                         </div>
@@ -752,19 +819,19 @@ onMounted(() => {
             <div class="current-box">
                 <!-- 私訊列表 -->
                 <div v-if="!currentPrivateChat" class="w-full h-full">
-                    <div class="messages-container">
-                        <div
-                            v-for="(messages, userId) in privateMessages"
-                            :key="userId"
+                    <div
+                        class="messages-container"
+                        ref="privateMessageContainer"
+                    >
+                        <!-- <div
+                            v-for="(pMsg, index) in privateChannelList"
+                            :key="`pMessage__${index}`"
                             class="private-chat-item p-4 border-b cursor-pointer hover:bg-gray-50"
-                            @click="openPrivateChat(getFriendInfo(userId))"
+                            @click="openPrivateChat(pMsg)"
                         >
                             <div class="flex items-center">
                                 <img
-                                    :src="
-                                        getFriendInfo(userId)?.avatar ||
-                                        defaultAvatar
-                                    "
+                                    :src="defaultAvatar"
                                     alt="avatar"
                                     class="w-12 h-12 rounded-full mr-3"
                                 />
@@ -773,36 +840,22 @@ onMounted(() => {
                                         class="flex justify-between items-center"
                                     >
                                         <span class="font-medium">
-                                            {{
-                                                getFriendInfo(userId)
-                                                    ?.nickname || userId
-                                            }}
+                                            {{ pMsg.messages.sender_name }}
                                         </span>
                                         <span class="text-sm text-gray-500">
-                                            {{
-                                                formatTime(
-                                                    getLastMessage(userId)
-                                                        ?.timestamp
-                                                )
-                                            }}
+                                            {{ pMsg.messages.timstamp }}
                                         </span>
                                     </div>
-                                    <p class="text-sm text-gray-600 truncate">
-                                        {{ getLastMessage(userId)?.text || '' }}
-                                    </p>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
 
                 <!-- 單一對象對話 -->
                 <div v-else class="w-full h-full">
                     <div
-                        v-if="
-                            currentPrivateChat &&
-                            privateMessages[currentPrivateChat.userId]
-                        "
+                        v-if="currentPrivateChat"
                         ref="messagesContainerRef"
                         class="messages-container-private"
                     >
@@ -818,22 +871,60 @@ onMounted(() => {
                                 <span class="ml-1">返回</span>
                             </button>
                             <img
-                                :src="
-                                    currentPrivateChat.avatar || defaultAvatar
-                                "
+                                :src="defaultAvatar"
                                 alt="avatar"
                                 class="w-8 h-8 rounded-full mr-2 ml-4"
                             />
                             <span class="font-medium">
-                                {{
-                                    currentPrivateChat.nickname ||
-                                    currentPrivateChat.userId
-                                }}
+                                {{ currentPrivateChat.sender_name }}
                             </span>
                         </div>
 
-                        <!-- 消息列表 -->
                         <div
+                            v-for="(message, index) in privateMessages"
+                            :key="`currentPrivateMsg__${index}`"
+                            class="message-wrapper"
+                            :class="{
+                                'message-self': message.isSelf
+                            }"
+                        >
+                            <div
+                                class="msg-frame flex flex-col"
+                                :class="{ 'ml-auto': message.isSelf }"
+                            >
+                                <div
+                                    class="flex flex-row"
+                                    :class="{
+                                        ' flex-row-reverse': !message.isSelf
+                                    }"
+                                >
+                                    <div class="message">
+                                        <div class="message-content">
+                                            {{ message.m }}
+                                        </div>
+                                    </div>
+                                    <img
+                                        :src="avatar"
+                                        alt=""
+                                        class="avatar-me w-12 h-12 rounded-full"
+                                        :class="[
+                                            message.isSelf
+                                                ? 'ml-2'
+                                                : 'mr-2 cursor-pointer'
+                                        ]"
+                                    />
+                                </div>
+                                <div class="message-time-me">
+                                    {{
+                                        new Date(
+                                            message.timstamp
+                                        ).toLocaleString()
+                                    }}
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 消息列表 -->
+                        <!-- <div
                             v-for="message in privateMessages[
                                 currentPrivateChat.userId
                             ]?.messages"
@@ -841,7 +932,6 @@ onMounted(() => {
                             class="message-wrapper"
                             :class="{ 'message-self': message.isSelf }"
                         >
-                            <!-- 自己的訊息 -->
                             <div
                                 v-if="message.isSelf"
                                 class="msg-frame flex flex-col"
@@ -863,7 +953,6 @@ onMounted(() => {
                                 </div>
                             </div>
 
-                            <!-- 對方的訊息 -->
                             <div v-else class="msg-frame flex flex-col">
                                 <div class="flex flex-row">
                                     <img
@@ -884,7 +973,7 @@ onMounted(() => {
                                     {{ formatTime(message.timestamp) }}
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
@@ -1124,7 +1213,7 @@ onMounted(() => {
     border: solid 1px #94639d;
     height: 100%;
     scroll-behavior: smooth;
-    max-height: calc(100vh - 300px);
+    max-height: calc(100vh - 400px);
 
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none; /* Firefox */
@@ -1167,10 +1256,6 @@ onMounted(() => {
 
 .msg-frame {
     width: fit-content;
-
-    .avatar-me {
-        margin-left: 8px;
-    }
 
     .avatar-other {
         margin-right: 16px;

@@ -1,7 +1,7 @@
 <script setup>
-import GiftPasswordChange from './reset-gift-password/GiftPasswordChange.vue';
-import GiftPasswordForgot from './reset-gift-password/GiftPasswordForgot.vue';
-import GiftPasswordClose from './reset-gift-password/GiftPasswordClose.vue';
+import GiftPasswordChange from './GiftPasswordChange.vue';
+import GiftPasswordForgot from './GiftPasswordForgot.vue';
+import GiftPasswordClose from './GiftPasswordClose.vue';
 
 const props = defineProps({
     activeTabProp: Number

@@ -98,7 +98,7 @@ const confirm = async () => {
             emit(
                 'openPopupMidair',
                 null,
-                defineAsyncComponent(() => import('../GiftPwdSuccess.vue')),
+                defineAsyncComponent(() => import('./GiftPwdSuccess.vue')),
                 {
                     msg: '贈禮密碼已完成'
                 }
@@ -107,7 +107,7 @@ const confirm = async () => {
             emit(
                 'openPopupMidair',
                 null,
-                defineAsyncComponent(() => import('../GiftPwdFail.vue')),
+                defineAsyncComponent(() => import('./GiftPwdFail.vue')),
                 {
                     errorMsg: response.msg
                 }
@@ -118,7 +118,7 @@ const confirm = async () => {
             emit(
                 'openPopupMidair',
                 null,
-                defineAsyncComponent(() => import('../GiftPwdFail.vue')),
+                defineAsyncComponent(() => import('./GiftPwdFail.vue')),
                 {
                     errorMsg: response.msg
                 }
