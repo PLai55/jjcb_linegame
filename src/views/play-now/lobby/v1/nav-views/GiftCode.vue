@@ -45,10 +45,24 @@ const submitRewardCode = async () => {
         const payload = {
             code: giftCode.value
         };
+        const success_msg = 'success';
         const result = await verifyRewardCode(payload);
-        console.info('result', result);
-        const { status } = result.data.data;
-        if (status !== constant.ResponseCode.Success) {
+
+        if (result.data.data.status === success_msg) {
+            emit(
+                'openPopupMidair',
+                '溫馨提醒',
+                defineAsyncComponent(
+                    () =>
+                        import(
+                            '@/views/play-now/lobby/v1/nav-views/GiftCodeSucess.vue'
+                        )
+                )
+            );
+            const { updateUserInformation } = uStore();
+            await updateUserInformation();
+            return;
+        } else {
             emit(
                 'openPopupMidair',
                 '溫馨提醒',
@@ -60,20 +74,6 @@ const submitRewardCode = async () => {
                 )
             );
             return;
-        } else {
-            const { updateUserInformation } = uStore();
-            await updateUserInformation();
-            emit(
-                'openPopupMidair',
-                '溫馨提醒',
-                defineAsyncComponent(
-                    () =>
-                        import(
-                            '@/views/play-now/lobby/v1/nav-views/GiftCodeSucess.vue'
-                        )
-                )
-            );
-            giftCode.value = '';
         }
     } catch (err) {
         console.error(err);

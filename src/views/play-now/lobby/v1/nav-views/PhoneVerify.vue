@@ -87,11 +87,13 @@ const verifyPhoneHandler = async () => {
             code: verifyCode.value,
             phone: phoneInput.value
         });
+        const sussess_msg = 'ok';
+        const { status } = result.data.data;
 
-        const { status } = result.data;
-
-        if (status === constant.ResponseCode.Success) {
+        if (status === sussess_msg) {
             alert('綁定成功');
+            //todo Ian
+            //uStore.officialProfile.vip = 1;
         } else {
             alert('綁定失敗');
         }
