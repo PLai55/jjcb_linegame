@@ -248,7 +248,7 @@ const reportProcess = [
             </p>
         </div>
         <div class="my-2">
-            <span class="font-bold text-xl">叁、違規事項說明：</span>
+            <span class="font-bold text-xl">參、違規事項說明：</span>
             <p class="pl-8">
                 一、使用者在本公司網站註冊之個人基本資料（以下簡稱註冊資料）與實際狀況不符時，本公司將不對其帳號提供服務（例如：帳號、密碼查詢，申請遊戲歷程，活動領獎等）。
                 <br />

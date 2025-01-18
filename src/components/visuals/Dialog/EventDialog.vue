@@ -30,7 +30,7 @@ const handleReminderCheck = () => {
                 <span>很高興通知各位金寶：</span>
                 <p class="xs:pl-8">
                     <span class="font-bold">
-                        金金財寶WEB版已於 2025 年 1 月 17 日隆重上線！
+                        金金財寶WEB版已於 2025 年 1 月 20 日隆重上線！
                     </span>
                     <br />
                     全新內容、更多遊戲選擇，打造前所未有的極致娛樂新體驗！為配合系統更新，提供

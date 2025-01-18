@@ -31,11 +31,11 @@
             <span>
                 LINE@：
                 <a
-                    href="https://www.instagram.com/goldent9453/"
+                    href="https://lin.ee/kotW071"
                     target="_blank"
                     class="text-indigo-500"
                 >
-                    https://www.instagram.com/goldent9453/
+                    https://lin.ee/kotW071
                 </a>
             </span>
         </div>

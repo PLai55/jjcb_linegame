@@ -112,7 +112,7 @@ const closeMenu = () => {
             </div>
             <div class="flex flex-col text-left text-sm pl-7 gap-y-4 mt-4">
                 <a
-                    href="mailto:9453vip@heyungame.com"
+                    href="mailto:CS@9453VIP.com"
                     class="flex items-center gap-x-2 w-fit"
                 >
                     <Mail :size="32" class="text-white" />
@@ -126,7 +126,7 @@ const closeMenu = () => {
                     </div>
                 </a>
                 <a
-                    href="mailto:9453vip@heyungame.com"
+                    href="mailto:CS@9453VIP.com"
                     class="flex items-center gap-x-2 w-fit"
                 >
                     <img

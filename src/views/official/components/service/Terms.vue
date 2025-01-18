@@ -86,6 +86,16 @@ const refundPolicies = [
             </p>
         </div>
         <div class="my-2">
+            <span class="font-bold text-xl">二、合約之內容</span>
+            <br />
+            <p class="pl-8">
+                以下視為本合約之一部分，與本合約具有相同之效力：
+                <br />
+                乙方有關本服務之廣告、公告、活動規定或宣傳內容。費率表及遊戲管理規則
+                前項合約內容相互間有衝突者，應為消費者有利之解釋。
+            </p>
+        </div>
+        <div class="my-2">
             <span class="font-bold text-xl">三、名詞定義</span>
             <br />
             <p class="pl-8">以下之名詞定義適用於本使用者合約及遊戲管理規則：</p>

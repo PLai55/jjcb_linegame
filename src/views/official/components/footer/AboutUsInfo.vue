@@ -10,14 +10,14 @@ import {
 const aboutUsItems = [
     {
         name: '維護時間',
-        info: '每週二 09:30-12:00',
+        info: '每週二 09:00~11:00',
         icon: Settings
     },
     {
         name: '客服信箱',
         info: 'CS@9453vip.com',
         icon: Mail,
-        link: 'mailto:9453vip@heyungame.com'
+        link: 'mailto:CS@9453VIP.com'
     },
     {
         name: '官方LINE@',
