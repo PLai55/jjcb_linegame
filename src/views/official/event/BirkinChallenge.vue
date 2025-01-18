@@ -6,6 +6,7 @@ import { formatWithCommas, getVIPImage } from '@/utils/common';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import Pagination from '@/components/visuals/Pagination.vue';
+import { list } from '@/api/v1/friend';
 
 const eventList = [
     {
@@ -339,6 +340,7 @@ const uStore = useUserInfoStore();
 
 const activeEvent = ref(eventList[0]);
 const activePhase = ref(null);
+const friendList = ref([]);
 
 const activePhaseContent = computed(() => {
     // 如果沒有階段，找第一個解鎖的階段
@@ -386,8 +388,20 @@ const updateEventPhases = (phases) => {
     console.log(phases);
 };
 
-onMounted(() => {
+// TODO 好友列表
+const getFriendList = async () => {
+    try {
+        const result = await list();
+
+        console.log(result);
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+onMounted(async () => {
     updateEventPhases(eventPhase);
+    await getFriendList();
 });
 </script>
 <template>
