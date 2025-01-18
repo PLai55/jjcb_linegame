@@ -5,6 +5,7 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { giftInfo } from '@/api/member/gift/giftInfo';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { requestSendGift } from '@/api/member/gift/requestSendGift';
+import { give } from '@/api/v1/gift';
 
 const authStore = useAuthStore();
 const token = authStore.token;
@@ -22,7 +23,7 @@ const vipLimitAmount = ref(0);
 const lockMoney = ref(0);
 const todayBonusTimes = ref(0);
 const todayBonusAmount = ref(0);
-const accountCanSendGift = ref(false); // 此帳號是否可以贈禮（0: 不可贈禮，需要先綁定手機號）
+const accountCanSendGift = ref(true); // 此帳號是否可以贈禮（0: 不可贈禮，需要先綁定手機號）
 const accountHasGiftPassword = ref(false); // 此帳號是否有設定過贈禮密碼
 
 const openGiftDescription = () => {
@@ -67,29 +68,17 @@ const openSetGiftPassword = () => {
     );
 };
 
+// 贈禮 未完成
 const send = async () => {
     console.log('send gift', sendTarget, sendPoint);
 
     try {
-        const response = await requestSendGift(
-            sendTarget.value,
-            sendPoint.value,
-            token
-        );
-        console.log('requestSendGift API Response: ', response);
+        const result = await give({
+            amount_apy: sendPoint.value * 1,
+            receiver_id: sendTarget.value
+        });
 
-        if (response.status === 'ok') {
-            emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdSuccess.vue')),
-                {
-                    msg: '贈禮成功'
-                }
-            );
-        } else {
-            alert(response.msg);
-        }
+        console.log(result);
     } catch (error) {
         console.error('Fetching API Error: ', error);
     }
