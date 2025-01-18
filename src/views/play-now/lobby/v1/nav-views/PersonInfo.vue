@@ -6,47 +6,20 @@ import { useAvatar } from '@/vue-hooks/useAvatar';
 // import { useLoading } from '@/vue-hooks/useLoading';
 import { memberMe } from '@/api/member/memberMe';
 import { useAuthStore } from '@/stores/useAuthStore';
-
 import * as api from '@/api/v1/member/member';
-
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const authStore = useAuthStore();
 const token = authStore.token;
 
-// 顯示暱稱 & 頭像
-const { nickname } = useNickname();
 const { avatar, avatarKey } = useAvatar();
 
 // 顯示ID、貢獻度及VIP等級
-const uid = ref('');
-const contribution = ref(0);
-const vipLevel = ref('');
-
-const getMyInfo = async () => {
-    try {
-        const response = await memberMe(token);
-        // console.log('memberMe API Response:', response);
-
-        if (response.status === 'ok') {
-            nickname.value = response.data.name;
-            if (response.data.name === '') {
-                nickname.value = '我沒暱稱';
-            }
-            // avatar.value = response.data.avatar;
-            uid.value = response.data.id.toString();
-            // console.log('我的 UID:', uid.value);
-            contribution.value = response.data.activityValue;
-            vipLevel.value = response.data.viplevel.toString();
-        }
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
-};
+const contribution = ref(60);
 
 const handleShare = async () => {
     const shareUrl = window.location.href; // 目前網頁網址
-    const shareTitle = `${nickname.value} 的個人頁面`; // 分享標題
-    const shareText = `快來看看 ${nickname.value} 的個人頁面！`; // 分享文字
+    const shareTitle = `${userInfo.nickName} 的個人頁面`; // 分享標題
+    const shareText = `快來看看 ${userInfo.nickName} 的個人頁面！`; // 分享文字
 
     // 檢查是否支援 Web Share API
     if (navigator.share) {
@@ -70,12 +43,12 @@ const handleShare = async () => {
 
 const openLineShare = () => {
     const shareUrl = window.location.href;
-    const shareText = `${nickname.value} 的個人頁面`;
+    const shareText = `${userInfo.nickName} 的個人頁面`;
     const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
     window.open(lineShareUrl, '_blank', 'width=600,height=500');
 };
 
-const copyUid = () => {
+const copyNickname = () => {
     const showCopyAlert = () => {
         const alert = document.createElement('div');
         alert.className = 'copy-alert';
@@ -99,7 +72,7 @@ const copyUid = () => {
         }, 1500);
     };
 
-    const textToCopy = uid.value;
+    const textToCopy = userInfo.nickName;
 
     if (navigator.clipboard) {
         navigator.clipboard
@@ -232,32 +205,39 @@ onMounted(async () => {
                 ></div> -->
             </div>
             <div class="name-box-wrapper">
+                <!--暱稱-->
                 <div class="name-box">
                     <div class="flex flex-col items-start">
+                        <button
+                            class="user-level h-[24px] text-[#452201] text-sm font-extrabold pt-0 px-[8px] rounded-[4px]"
+                            :onclick="
+                                () => {
+                                    emit(
+                                        'openPopupMidair',
+                                        'VIP',
+                                        defineAsyncComponent(
+                                            () =>
+                                                import(
+                                                    '@/views/play-now/lobby/v1/nav-views/VipInfo.vue'
+                                                )
+                                        )
+                                    );
+                                }
+                            "
+                        >
+                            VIP{{ userInfo.vip }}
+                        </button>
+                        <!--
                         <div class="flex flex-row items-start">
                             <p>暱稱</p>
-                            <button
-                                class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px] ml-2"
-                                :onclick="
-                                    () => {
-                                        emit(
-                                            'openPopupMidair',
-                                            'VIP',
-                                            defineAsyncComponent(
-                                                () =>
-                                                    import(
-                                                        '@/views/play-now/lobby/nav-views/VipInfo.vue'
-                                                    )
-                                            )
-                                        );
-                                    }
-                                "
-                            >
-                                VIP{{ userInfo.vip }}
-                            </button>
-                        </div>
+                        </div>-->
+
                         <div class="user-name font-stretch-90">
                             {{ userInfo.nickName }}
+                            <Files
+                                class="inline cursor-pointer ml-2"
+                                @click="copyNickname"
+                            />
                         </div>
                     </div>
                     <div
@@ -272,11 +252,12 @@ onMounted(async () => {
                         </div>
                     </div>
                 </div>
-                <div class="text-[#FFFFFF] font-light text-[13px]">
+                <!--
+                <div class="text-[#FFFFFF] font-light text-sm">
                     UID: {{ userInfo.uid }}
-                    <Files class="inline cursor-pointer" @click="copyUid" />
-                </div>
-                <div class="text-[#FFFFFF] font-light text-[13px]">
+                </div>-->
+                <!--貢獻度-->
+                <div class="text-[#FFFFFF] font-light text-[14px]">
                     貢獻度: {{ contribution }}
                     <button @click="openContributionInfo">
                         <Info
@@ -301,10 +282,10 @@ onMounted(async () => {
                 </div>
             </div>
         </div>
-
+        <!--
         <div class="info-footer">
             <div>今日贏分: {{ winPoints }}</div>
-        </div>
+        </div>-->
     </div>
 </template>
 
@@ -403,7 +384,7 @@ onMounted(async () => {
                 }
 
                 .user-name {
-                    font-size: 19px;
+                    font-size: 1rem;
                     font-weight: 800;
                     display: flex;
                     justify-content: flex-start;
@@ -413,6 +394,7 @@ onMounted(async () => {
                 }
 
                 .user-level {
+                    margin-bottom: 8px;
                     background-image: linear-gradient(
                         to bottom,
                         #fbc323,
