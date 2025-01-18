@@ -94,6 +94,8 @@ const verifyPhoneHandler = async () => {
             alert('綁定成功');
             //todo Ian
             //uStore.officialProfile.vip = 1;
+            const { updateUserInformation } = uStore;
+            await updateUserInformation();
         } else {
             alert('綁定失敗');
         }
