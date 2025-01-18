@@ -258,7 +258,7 @@ function openMyProfile() {
 const openSetting = () => {
     midairCurrentTitle.value = '設定';
     midairCurrentContent.value = defineAsyncComponent(
-        () => import('../components/Setting.vue')
+        () => import('@/views/play-now/lobby/v1/nav-views/Setting.vue')
     );
     showPopupMidair.value = true;
 };
@@ -362,9 +362,11 @@ onActivated(() => {
                 @click="openMyProfile"
             >
                 <img :src="avatar" alt="" class="w-full h-full rounded-full" />
+                <!-- 
                 <div
                     class="w-[10px] h-[10px] rounded-full bg-[#fb5723] absolute top-0 left-0 mt-[-2px] ml-[-2px] border border-solid border-[#fff8e4]"
                 ></div>
+                -->
             </div>
             <div class="m-0 p-0 text-left ml-[2px]">
                 <div
