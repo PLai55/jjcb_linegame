@@ -21,7 +21,9 @@ import Divider from '@/views/play-now/lobby/nav-views/chat/Divider.vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
+import { add, del, list } from '@/api/v1/friend';
 import { format, fromUnixTime } from 'date-fns';
+import constant from '@/utils/constant';
 
 const channelMap = {
     0: 'publicChannel',
@@ -51,7 +53,7 @@ const privateChannelList = computed(() => {
     const m = Object.values(messages.value.privateChannel).map((msg) => {
         return {
             channelId: msg.channel_id,
-            messages: JSON.parse(msg.last_msg)
+            ...JSON.parse(msg.last_msg)
         };
     });
 
@@ -62,10 +64,12 @@ const privateMessages = computed(() => {
     const myName = uStore.officialProfile.nickName;
     const m = cStore.currentPrivateMessages.map((msg) => {
         return {
-            ...msg,
+            ...JSON.parse(msg.content),
             isSelf: myName === msg.sender_name
         };
     });
+
+    console.log(m);
     return m;
 });
 
@@ -262,6 +266,7 @@ const sendPublicMessage = async () => {
         };
 
         cStore.sendMessage(msgData, 'publicChannel');
+        newMessage.value = '';
 
         // 發送消息後滾動到底部
         nextTick(() => {
@@ -418,58 +423,71 @@ const closeUserOptions = () => {
 const handleFriendRequest = async (target) => {
     console.log('發送加好友邀請, target:', target);
     try {
-        // 關閉彈窗
-        showFriendPopup.value = false;
+        const { sender_name, sender_id } = target;
+        const result = await add({
+            target_nickname: sender_name,
+            target_user_id: sender_id
+        });
 
-        // 準備加新好友
-        const newFriend = {
-            userId: target.senderId,
-            nickname: target.senderNickname,
-            avatar: target.senderAvatar
-        };
-
-        // 發送好友邀請至後端 API
-        const authStore = useAuthStore();
-        const token = authStore.token;
-        console.log('發送加好友邀請, token:', token);
-        console.log(
-            '發送加好友邀請，被加的人:',
-            avatar.value,
-            newFriend.userId,
-            newFriend.nickname,
-            token
-        );
-
-        const addFriendResponse = await addFriend(
-            avatar.value,
-            newFriend.userId,
-            newFriend.nickname,
-            token
-        );
-
-        console.log('加好友 Fetching API 回應:', addFriendResponse);
-
-        // 發送訊息，讓對方也將自己加入好友列表(全程自動化=強制加好友)
-        const message = {
-            messageType: 'TEXT',
-            text: '__ADD_FRIEND__',
-            timestamp: Date.now(),
-            senderAvatar: avatar.value,
-            senderId: userId.value,
-            senderNickname: nickname.value
-        };
-
-        const result = await signalingEngine.value.publish(
-            target.senderId,
-            JSON.stringify(message)
-        );
-
-        // 跳轉到私聊頁面
-        startPrivateChat(newFriend);
-
-        console.log('UserChannel 加好友，結果：', result);
+        const { code } = result.data;
+        if (code !== constant.ResponseCode.Success) {
+            alert('加入好友失敗');
+            return;
+        }
+        alert('加入好友成功');
     } catch (error) {
         console.error('發送 UserChannel 加好友，失敗:', error);
+    }
+};
+
+const getFriendList = async () => {
+    try {
+        const params = {
+            page: 1, //預設從第1頁
+            size: 10 //每頁10筆
+        };
+
+        const result = await list(params);
+
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            const list = result.data.data.map((f) => {
+                return {
+                    sender_id: f.friend_user_id,
+                    sender_name: f.friend_nickname,
+                    ...f
+                };
+            });
+            friendsListRef.value = list;
+
+            console.log(friendsListRef.value);
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const removeFriend = async (friend) => {
+    try {
+        const confirmRemove = confirm(
+            `確定要從好友名單移除${friend.friend_nickname}嗎?`
+        );
+
+        if (confirmRemove) {
+            const result = await del({
+                target_nickname: friend.friend_nickname,
+                target_user_id: friend.friend_user_id
+            });
+
+            const { code } = result.data;
+            if (code !== constant.ResponseCode.Success) {
+                alert('刪除失敗');
+                return;
+            }
+            await getFriendList();
+        }
+    } catch (err) {
+        console.error(err);
     }
 };
 
@@ -487,6 +505,8 @@ const startPrivateChat = async (friend) => {
 
         cStore.sendMessage(msgData);
         currentPrivateChat.value = friend;
+
+        // console.log(friend);
     } catch (status) {
         console.log('發送訊息 錯誤：', status);
     }
@@ -524,35 +544,14 @@ const sendPrivateMessage = async () => {
     }
 };
 
-// 獲取好友資訊的方法
-const getFriendInfo = (userId) => {
-    const friend = friendsListRef.value.find((f) => f.userId === userId);
-    console.log('getFriendInfo 這位朋友的資訊:', friend);
-    return friend || { userId, nickname: userId, avatar: '' };
-};
-
-// 格式化時間的方法
-const formatTime = (timestamp) => {
-    if (!timestamp) return '';
-    return new Date(timestamp).toLocaleTimeString();
-};
-
-// 獲取最後一條私訊
-const getLastMessage = (userId) => {
-    const messages = privateMessages.value[userId]?.messages;
-    if (!messages || messages.length === 0) return null;
-    return messages[messages.length - 1];
-};
-
 // 打開私聊
 const openPrivateChat = (chat) => {
     currentPrivateChat.value = chat;
-
-    const { channel_id } = chat;
+    const { channelId } = chat;
     const msgData = {
         id: 'CWCT_PRIVATECHATCONTENT',
         payload: JSON.stringify({
-            channel_id: channel_id,
+            channel_id: channelId,
             page: 1,
             page_size: 10
         })
@@ -575,18 +574,23 @@ const handleReload = () => {
 };
 
 const scrollToBottom = () => {
-    let container = null;
-    if (activeTab.value === 0) {
-        container = messagesContainerRef.value;
-    }
+    setTimeout(() => {
+        nextTick(() => {
+            let container = null;
+            if (activeTab.value === 0) {
+                container = messagesContainerRef.value;
+            }
 
-    if (activeTab.value === 1) {
-        container = privateMessageContainer.value;
-    }
+            if (activeTab.value === 1) {
+                container = privateMessageContainer.value;
+            }
 
-    if (container) {
-        container.scrollTop = container.scrollHeight - container.clientHeight;
-    }
+            if (container) {
+                container.scrollTop =
+                    container.scrollHeight - container.clientHeight;
+            }
+        });
+    }, 100);
 };
 
 const getAvatarUrl = (avatarName) => {
@@ -667,8 +671,13 @@ const confirmNewMessage = () => {
 watch(
     () => activeTab.value,
     () => {
-        if (activeTab.value === 1) {
+        if (activeTab.value === 1 && !currentPrivateChat.value) {
             getPrivateChatList();
+            return;
+        }
+        if (activeTab.value === 2) {
+            getFriendList();
+            return;
         }
     }
 );
@@ -823,10 +832,10 @@ onMounted(() => {
                         class="messages-container"
                         ref="privateMessageContainer"
                     >
-                        <!-- <div
+                        <div
                             v-for="(pMsg, index) in privateChannelList"
                             :key="`pMessage__${index}`"
-                            class="private-chat-item p-4 border-b cursor-pointer hover:bg-gray-50"
+                            class="private-chat-item p-2 border-b cursor-pointer hover:bg-gray-50"
                             @click="openPrivateChat(pMsg)"
                         >
                             <div class="flex items-center">
@@ -840,15 +849,15 @@ onMounted(() => {
                                         class="flex justify-between items-center"
                                     >
                                         <span class="font-medium">
-                                            {{ pMsg.messages.sender_name }}
+                                            {{ pMsg.sender_name }}
                                         </span>
                                         <span class="text-sm text-gray-500">
-                                            {{ pMsg.messages.timstamp }}
+                                            {{ new Date().toLocaleString() }}
                                         </span>
                                     </div>
                                 </div>
                             </div>
-                        </div> -->
+                        </div>
                     </div>
                 </div>
 
@@ -904,7 +913,7 @@ onMounted(() => {
                                         </div>
                                     </div>
                                     <img
-                                        :src="avatar"
+                                        :src="defaultAvatar"
                                         alt=""
                                         class="avatar-me w-12 h-12 rounded-full"
                                         :class="[
@@ -995,16 +1004,18 @@ onMounted(() => {
                     class="friends-list overflow-y-auto"
                 >
                     <div
-                        v-for="friend in friendsListRef"
-                        :key="friend.userId"
+                        v-for="f in friendsListRef"
+                        :key="f.friend_user_seq_id"
                         class="friend-item flex flex-col items-center pt-2 cursor-pointer hover:bg-gray-10"
-                        :data-userid="friend.userId"
-                        @click="startPrivateChat(friend)"
+                        :data-userid="f.friend_user_id"
+                        @click="startPrivateChat(f)"
                     >
-                        <div class="flex flex-row items-center gap-4">
+                        <div
+                            class="flex flex-row w-full justify-around px-2 items-center gap-4"
+                        >
                             <img
-                                :src="getAvatarUrl(friend.avatar)"
-                                :alt="friend.avatar"
+                                :src="defaultAvatar"
+                                :alt="f.avatar"
                                 class="w-16 h-16 rounded-full mr-2 object-cover border-[#d7a762] border-solid border-2"
                                 @error="handleImageError"
                             />
@@ -1013,25 +1024,32 @@ onMounted(() => {
                                     <span
                                         class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
                                     >
-                                        VIP {{ friend.viplevel || 0 }}
+                                        VIP {{ f.friend_vip || 0 }}
                                     </span>
-                                    <span class="text-[12px] text-white">
-                                        貢獻度 {{ friend.activityValue || 0 }}
-                                    </span>
+                                    <!-- <span class="text-[12px] text-white">
+                                        貢獻度 {{ f.activityValue || 0 }}
+                                    </span> -->
                                 </div>
                                 <p
                                     class="flex flex-row item-start text-[18] text-white truncate mt-2"
                                 >
-                                    {{ friend.name || '暫無暱稱' }}
+                                    {{ f.friend_nickname || '暫無暱稱' }}
                                 </p>
-                                <span
-                                    v-if="friend.friend_id"
+                                <!-- <span
+                                    v-if="f.friend_id"
                                     class="text-sm text-[#522b33]"
                                 >
-                                    {{ friend.friend_id }}
-                                </span>
+                                    {{ f.friend_user_id }}
+                                </span> -->
                             </div>
-                            <span
+                            <button
+                                type="button"
+                                class="rounded-lg bg-red-400 px-2 py-1"
+                                @click.stop="removeFriend(f)"
+                            >
+                                刪除
+                            </button>
+                            <!-- <span
                                 class="text-sm text-[#a3a3a3]"
                                 :class="
                                     'text-[' +
@@ -1042,7 +1060,7 @@ onMounted(() => {
                                 "
                             >
                                 {{ checkIsOnline() ? '在線' : '離線' }}
-                            </span>
+                            </span> -->
                         </div>
                         <Divider />
                     </div>

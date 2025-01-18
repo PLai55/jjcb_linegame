@@ -23,7 +23,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
         const chatServiceConnInfo = {
             scheme: window.location.protocol === 'http:' ? 'ws' : 'wss',
-            domain: 'lineplaymemberapi.9453vip.com',
+            domain: 'lineplaymemberapi.9453vip.com', // lineplaymemberapi.9453vip.com
             wsConnPath: 'chatservice.ws',
             token: officialProfile.value.token
         };
@@ -72,15 +72,6 @@ export const useChatServiceStore = defineStore('chatService', () => {
         chatServiceWS = null;
     }
 
-    /** 與chat service server發送ws取得未讀取的資訊 */
-    function sendGetUnreadMessages() {
-        chatServiceWS.send(
-            JSON.stringify({
-                id: 'CWCT_UNREADCOUNT'
-            })
-        );
-    }
-
     /** 與chat service serve重新進行ws連線 */
     async function restart() {
         // 每1秒重試一次
@@ -97,46 +88,49 @@ export const useChatServiceStore = defineStore('chatService', () => {
     /** 解析chat service server發送ws的新資訊 */
     function processMessage(data) {
         const msg = JSON.parse(data);
-        const parsePayload = JSON.parse(msg.payload);
-        if (!parsePayload) {
-            return;
-        }
 
-        const channelId = parsePayload.channel_id;
-        switch (msg.id) {
-            case 'cwct_privatechatlist':
-                messages.privateChannel = parsePayload.reduce((acc, item) => {
-                    acc[item.channel_id] = item;
-                    return acc;
-                }, {});
-                break;
-            case 'ctwc_saytochannel':
-                if (channelId === 'publicChannel') {
-                    messages.publicChannel.push(parsePayload);
-                } else {
-                    if (channelId === currentPrivateId.value) {
-                        currentPrivateMessages.value.push(parsePayload);
+        if (msg.payload) {
+            const parsePayload = JSON.parse(msg.payload);
+
+            const channelId = parsePayload.channel_id;
+            switch (msg.id) {
+                case 'cwct_privatechatlist':
+                    messages.privateChannel = parsePayload.reduce(
+                        (acc, item) => {
+                            acc[item.channel_id] = item;
+                            return acc;
+                        },
+                        {}
+                    );
+                    break;
+                case 'ctwc_saytochannel':
+                    if (channelId === 'publicChannel') {
+                        messages.publicChannel.push(parsePayload);
+                    } else {
+                        if (channelId === currentPrivateId.value) {
+                            currentPrivateMessages.value.push(parsePayload);
+                        }
+                        // messages.privateChannel[channelId].push(parsePayload);
                     }
-                    // messages.privateChannel[channelId].push(parsePayload);
-                }
-                break;
-            case 'cwct_sayto':
-                if (channelId === 'publicChannel') {
-                    messages.publicChannel.push(parsePayload);
-                }
-                break;
-            case 'cwct_inviteto':
-                currentPrivateId.value = channelId;
-                break;
-            case 'ctwc_invitetochannel':
-                messages.unknownMessages = parsePayload;
-                break;
-            case 'ctwc_confirmtothechannel':
-                currentPrivateId.value = channelId;
-                break;
-            case 'cwct_privatechatcontent':
-                currentPrivateMessages.value = [...parsePayload];
-                break;
+                    break;
+                case 'cwct_sayto':
+                    if (channelId === 'publicChannel') {
+                        messages.publicChannel.push(parsePayload);
+                    }
+                    break;
+                case 'cwct_inviteto':
+                    currentPrivateId.value = channelId;
+                    break;
+                case 'ctwc_invitetochannel':
+                    messages.unknownMessages = parsePayload;
+                    break;
+                case 'ctwc_confirmtothechannel':
+                    currentPrivateId.value = channelId;
+                    break;
+                case 'cwct_privatechatcontent':
+                    currentPrivateMessages.value = [...parsePayload];
+                    break;
+            }
         }
     }
     /** 發送特定的聊天訊息 */

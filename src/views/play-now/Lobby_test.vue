@@ -23,7 +23,6 @@ const gameLoading = ref(false);
 const handleLineCallback = async () => {
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code');
-
     if (!code) {
         return;
     }
@@ -114,7 +113,6 @@ const handleGameLoading = (value) => {
 
 onMounted(async () => {
     const token = localStorage.getItem('token');
-
     if (token) {
         sessionStorage.removeItem('isLoggingIn');
         const parseToken = JSON.parse(token);

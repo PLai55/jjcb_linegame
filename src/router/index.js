@@ -229,7 +229,8 @@ const router = createRouter({
 // 權限保護: 沒有 token 禁止進入遊戲大廳頁面
 router.beforeEach((to, from, next) => {
     const isLoggedIn = localStorage.getItem('token');
-
+    const uStore = useUserInfoStore();
+    const isOfficialLogin = uStore.isLoggin;
     //  `/play-now/login` 允許訪問
     if (to.path === '/play-now/login') {
         next();
@@ -238,10 +239,10 @@ router.beforeEach((to, from, next) => {
 
     //  `/play-now/lobby_test` 允許訪問 **如果正在登入**
     if (
-        to.path === '/play-now/lobby_test' &&
-        sessionStorage.getItem('isLoggingIn')
+        (to.path === '/play-now/lobby_test' &&
+            sessionStorage.getItem('isLoggingIn')) ||
+        isOfficialLogin
     ) {
-        console.log('允許 `/play-now/lobby_test`，等待登入完成');
         next();
         return;
     }
