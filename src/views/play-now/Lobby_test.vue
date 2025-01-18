@@ -61,6 +61,9 @@ const fetchLineToken = async (code) => {
 
 const handleUserProfile = async (tokenResult) => {
     const accessToken = tokenResult.access_token;
+    if (!localStorage.getItem('token')) {
+        localStorage.setItem('token', JSON.stringify(tokenResult));
+    }
 
     try {
         const response = await getLineUserProfile(accessToken);
