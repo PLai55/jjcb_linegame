@@ -7,7 +7,7 @@ export const sendSMS = async (params) => {
 };
 
 export const verifySMS = async (params) => {
-    return fetchService.post(`${path}/sendsms`, params);
+    return fetchService.post(`${path}/verifysms`, params);
 };
 
 export const information = async () => {

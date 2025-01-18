@@ -8,13 +8,15 @@ import { isSoundsOpen } from '@/utils/soundsManager';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
 import giftIcon from '@/assets/images/play-now/gift-icon.png';
-
+import { logout } from '@/api/login/line';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 const logoutBtnOutAnimate = ref(false);
-
+const uStore = useUserInfoStore();
 const emit = defineEmits(['openPopupMidair']);
 
 // 登出並導航至登入頁
 const router = useRouter();
+/*
 const logout = async () => {
     // 觸發動畫
     logoutBtnOutAnimate.value = true;
@@ -23,6 +25,27 @@ const logout = async () => {
         await useLogout();
         router.push('/play-now/login');
     }, 300);
+};*/
+
+const userLogout = async () => {
+    try {
+        const { token } = uStore.officialProfile;
+        const params = {
+            amount_free: 0,
+            amount_pay: 0,
+            token: token,
+            trace_id: ''
+        };
+
+        const reuslt = confirm('確定要登出嗎？');
+        if (reuslt) {
+            await logout(params);
+            uStore.userLogout();
+            router.push('/play-now');
+        }
+    } catch (err) {
+        console.error(err);
+    }
 };
 
 const isSoundSettingsOpen = ref(false);
@@ -145,7 +168,7 @@ watch(isBGMPlaying, (newVal) => {
             >
                 <GenericBtn
                     size="small"
-                    @click="logout"
+                    @click="userLogout"
                     color="green"
                     text="登出"
                 />

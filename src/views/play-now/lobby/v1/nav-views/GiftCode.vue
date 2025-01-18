@@ -5,9 +5,9 @@ import { giftExchange } from '@/api/member/exchange/giftExchange';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { verifyRewardCode } from '@/api/v1/member/reward/reward';
 import constant from '@/utils/constant';
-const authStore = useAuthStore();
-const token = authStore.token;
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
+const uStore = useUserInfoStore();
 const emit = defineEmits(['openPopupMidair']);
 const giftCode = defineModel('giftCode');
 
@@ -60,22 +60,21 @@ const submitRewardCode = async () => {
                 )
             );
             return;
+        } else {
+            const { updateUserInformation } = uStore();
+            await updateUserInformation();
+            emit(
+                'openPopupMidair',
+                '溫馨提醒',
+                defineAsyncComponent(
+                    () =>
+                        import(
+                            '@/views/play-now/lobby/v1/nav-views/GiftCodeSucess.vue'
+                        )
+                )
+            );
+            giftCode.value = '';
         }
-
-        emit(
-            'openPopupMidair',
-            '溫馨提醒',
-            defineAsyncComponent(
-                () =>
-                    import(
-                        '@/views/play-now/lobby/v1/nav-views/GiftCodeSucess.vue'
-                    )
-            )
-        );
-        giftCode.value = '';
-
-        const { updateUserInformation } = uStore();
-        await updateUserInformation();
     } catch (err) {
         console.error(err);
     }

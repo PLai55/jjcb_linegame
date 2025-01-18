@@ -297,7 +297,7 @@ onMounted(async () => {
                 </div>
 
                 <GenericBtn
-                    class="mt-[2px] hover:cursor-pointer min-h-[40px]"
+                    class="mt-[6px] hover:cursor-pointer min-h-[40px]"
                     :size="`small`"
                     :text="`搜尋`"
                     :color="`green`"
