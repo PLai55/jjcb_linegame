@@ -129,7 +129,7 @@ onMounted(() => {
                 class="lg:w-3/4 flex flex-col items-center lg:items-start lg:flex-row justify-between gap-y-10 lg:gap-y-0 lg:gap-x-10 lg:px-20 mx-auto"
             >
                 <img
-                    class="min-w-[300px] max-w-[25%] lg:w-1/4 h-fit"
+                    class="min-w-[350px] w-1/3 lg:w-1/4 h-fit"
                     src="@/assets/images/official/interface.webp"
                     alt=""
                 />

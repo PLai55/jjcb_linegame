@@ -4,7 +4,7 @@ import { Expand } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { onMounted, reactive, ref, useTemplateRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-
+import { BGMStop } from '@/utils/bgmManager';
 const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
@@ -48,6 +48,8 @@ const getGameEnterance = async () => {
         const { url } = result.data.data;
 
         if (url) {
+            BGMStop();
+
             await api.enterGame();
             activeGame.id = id;
             activeGame.url = url;

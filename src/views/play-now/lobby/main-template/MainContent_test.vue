@@ -110,7 +110,7 @@ onMounted(() => {
         /> -->
         <div>
             <ul
-                class="w-11/12 mx-auto flex justify-around items-center px-1 py-2 my-3 sticky top-14 z-10 bg-white rounded-full gap-x-3 drop-shadow-2xl"
+                class="mx-auto flex justify-around items-center px-1 py-2 my-3 sticky top-14 z-10 bg-white rounded-full gap-x-3 drop-shadow-2xl"
             >
                 <li
                     v-for="game in constant.GameTypeList"
@@ -127,7 +127,7 @@ onMounted(() => {
             </ul>
             <div
                 v-if="gameList.length"
-                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 px-4 mb-20"
+                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 px-2 mb-20"
             >
                 <!-- 特大圖片 -->
                 <div class="col-span-2 row-span-2">

@@ -164,7 +164,7 @@ onMounted(() => {
                         <LoginBtn
                             v-show="lineBtnInAnimate"
                             :size="`medium`"
-                            :text="`LINE登入`"
+                            :text="`馬上玩`"
                             :color="`lineGreen`"
                             :btnFn="loginForPlay"
                             class="mb-[20px]"

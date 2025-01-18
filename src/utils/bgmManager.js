@@ -1,41 +1,47 @@
-import BGMPathOne from '@/assets/media/pineapple_music_01.wav';
-import BGMPathTwo from '@/assets/media/pineapple_music_02.wav';
+import BGMPath from '@/assets/media/background.mp3';
 
 let isBGMAlreadyPlaying = false;
 
-const BGMOne = new Audio(BGMPathOne);
-const BGMTwo = new Audio(BGMPathTwo);
+const BGM = new Audio(BGMPath);
+BGM.loop = false;
+// const BGMOne = new Audio(BGMPathOne);
+// const BGMTwo = new Audio(BGMPathTwo);
 
-BGMOne.loop = false;
-BGMTwo.loop = false;
+// BGMOne.loop = false;
+// BGMTwo.loop = false;
 
-BGMOne.addEventListener('ended', () => {
-    BGMTwo.play().catch((error) => {
-        console.error('自動播放被阻止：', error);
-    });
-});
+// BGMOne.addEventListener('ended', () => {
+//     BGMTwo.play().catch((error) => {
+//         console.error('自動播放被阻止：', error);
+//     });
+// });
 
-BGMTwo.addEventListener('ended', () => {
-    BGMOne.play().catch((error) => {
-        console.error('自動播放被阻止：', error);
-    });
-});
+// BGMTwo.addEventListener('ended', () => {
+//     BGMOne.play().catch((error) => {
+//         console.error('自動播放被阻止：', error);
+//     });
+// });
 
 export function BGMPlay() {
     if (!isBGMAlreadyPlaying) {
-        BGMOne.play().catch((error) => {
+        BGM.play().catch((error) => {
             console.error('自動播放被阻止：', error);
         });
-        isBGMAlreadyPlaying = true;
+        // BGMOne.play().catch((error) => {
+        //     console.error('自動播放被阻止：', error);
+        // });
+        // isBGMAlreadyPlaying = true;
     }
 }
 
 export function BGMStop() {
     if (isBGMAlreadyPlaying) {
-        BGMOne.pause();
-        BGMTwo.pause();
-        BGMOne.currentTime = 0;
-        BGMTwo.currentTime = 0;
+        BGM.pause();
+        BGM.currentTime = 0;
+        // BGMOne.pause();
+        // BGMTwo.pause();
+        // BGMOne.currentTime = 0;
+        // BGMTwo.currentTime = 0;
         isBGMAlreadyPlaying = false;
     }
 }
