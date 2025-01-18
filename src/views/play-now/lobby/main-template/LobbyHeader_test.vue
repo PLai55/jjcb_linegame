@@ -258,7 +258,7 @@ function openMyProfile() {
 const openSetting = () => {
     midairCurrentTitle.value = '設定';
     midairCurrentContent.value = defineAsyncComponent(
-        () => import('../components/Setting.vue')
+        () => import('@/views/play-now/lobby/v1/nav-views/Setting.vue')
     );
     showPopupMidair.value = true;
 };

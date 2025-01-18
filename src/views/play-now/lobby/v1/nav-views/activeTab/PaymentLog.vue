@@ -25,16 +25,12 @@ defineOptions({
 const emit = defineEmits(['componentLoaded']);
 // const { isLoaded } = useLoading('gameLimit', emit);
 
-const authStore = useAuthStore();
-
 const pickStartDate = ref(new Date());
 const pickEndDate = ref(new Date());
 
 // pickStartDate &  pickEndDate Format for API
 const startTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 00:00:00`);
 const endTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 23:59:59`);
-
-const gameGroup = ref([]);
 
 // 搜尋條件 (default: 今天)
 // custom: 自訂, today: 今天, yesterday: 昨天, thisWeek: 本週, lastWeek: 上週, lastMonth: 上個月, thisMonth: 本月
@@ -58,11 +54,6 @@ const handleConditionSelected = (item) => {
 // 搜尋結果
 const searchList = ref([]);
 const totalWinAmount = ref(0);
-
-const setMoreContent = (betList) => {
-    // console.log('setMoreContent:', betList);
-    return defineAsyncComponent(() => import('./GameLogDailyContent.vue'));
-};
 
 const setSearchCondition = async (searchCondition) => {
     switch (searchCondition) {
@@ -138,22 +129,14 @@ const onDatePickerChange = () => {
     setSearchCondition('custom');
 };
 
-const searchGameLog = async () => {
-    // console.log('gameGroup: ', gameGroup.value);
-    // const gameList = gameGroup.value.join(',');
-    // console.log('gameList', gameList);
-
+const searchPaymentLog = async () => {
     try {
-        const token = authStore.token;
         const response = await paymentLog({
             startTime: startTime.value,
             endTime: endTime.value
         });
 
-        console.log('paymentLog API Response:', response);
-        console.log('paymentLog :', response.data.code);
         if (response.data.code === 0) {
-            console.log('paymentLog2 :', response.data.data);
             searchList.value = response.data.data;
             totalWinAmount.value = response.data.data.length;
         }
@@ -193,7 +176,7 @@ watch(gameGroup, (newValue) => {
 });
 */
 onMounted(async () => {
-    // searchGameLog();
+    searchPaymentLog();
     emit('componentLoaded');
 });
 </script>
@@ -294,7 +277,7 @@ onMounted(async () => {
                     :size="`small`"
                     :text="`搜尋`"
                     :color="`green`"
-                    :btnFn="searchGameLog"
+                    :btnFn="searchPaymentLog"
                 />
             </div>
         </li>
