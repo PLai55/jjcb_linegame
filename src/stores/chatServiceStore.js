@@ -13,7 +13,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
     const messages = reactive({
         publicChannel: [],
         privateChannel: [],
-        unknownMessages: {}
+        unknownMessages: []
     });
     /** 與chat service server進行ws連線 */
     function start() {
@@ -23,7 +23,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
         const chatServiceConnInfo = {
             scheme: window.location.protocol === 'http:' ? 'ws' : 'wss',
-            domain: 'lineplaymemberapi.9453vip.com', // lineplaymemberapi.9453vip.com
+            domain: 'memberapi.9453vip.com', // lineplaymemberapi.9453vip.com
             wsConnPath: 'chatservice.ws',
             token: officialProfile.value.token
         };
@@ -122,13 +122,16 @@ export const useChatServiceStore = defineStore('chatService', () => {
                     currentPrivateId.value = channelId;
                     break;
                 case 'ctwc_invitetochannel':
-                    messages.unknownMessages = parsePayload;
+                    messages.unknownMessages.push(parsePayload);
                     break;
                 case 'ctwc_confirmtothechannel':
                     currentPrivateId.value = channelId;
                     break;
                 case 'cwct_privatechatcontent':
                     currentPrivateMessages.value = [...parsePayload];
+                    break;
+                case 'cwct_leaveto':
+                    currentPrivateMessages.value = [];
                     break;
             }
         }

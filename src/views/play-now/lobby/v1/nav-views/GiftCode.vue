@@ -59,7 +59,7 @@ const submitRewardCode = async () => {
                         )
                 )
             );
-            const { updateUserInformation } = uStore();
+            const { updateUserInformation } = uStore;
             await updateUserInformation();
             return;
         } else {

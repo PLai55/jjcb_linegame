@@ -57,20 +57,31 @@ const privateChannelList = computed(() => {
         };
     });
 
+    console.log(m);
     return m;
 });
 
 const privateMessages = computed(() => {
     const myName = uStore.officialProfile.nickName;
     const m = cStore.currentPrivateMessages.map((msg) => {
-        return {
-            ...JSON.parse(msg.content),
-            isSelf: myName === msg.sender_name
-        };
+        if (msg.content) {
+            return {
+                ...JSON.parse(msg.content),
+                isSelf: myName === msg.sender_name
+            };
+        } else {
+            return {
+                ...msg,
+                isSelf: myName === msg.sender_name
+            };
+        }
     });
 
-    console.log(m);
     return m;
+});
+
+const unknownMessagesList = computed(() => {
+    return messages.value.unknownMessages;
 });
 
 // 預設分頁為公頻
@@ -113,138 +124,6 @@ const currentPrivateChat = ref(null); // 當前私聊對象
 const privateMessage = ref('');
 
 // 動態引入 Agora RTM SDK
-const loadAgoraSDK = async () => {
-    const AgoraRTM = await import('agora-rtm-sdk');
-    return AgoraRTM.default;
-};
-
-const checkIsOnline = (friendId) => {
-    return friendsListRef.value.some((friend) => friend.userId === friendId);
-};
-
-// 獲取使用者資訊
-const getWhoAmI = async (token) => {
-    try {
-        const response = await memberMe(token);
-        if (response.status === 'ok') {
-            // console.log('使用者資訊:', response.data);
-            userId.value = response.data.id.toString();
-            nickname.value = response.data.name;
-
-            console.log('API 返回的好友列表:', response.data.friends);
-
-            // 獲取好友清單
-            friendsListRef.value = response.data.friends.map((friend) => ({
-                userId: String(friend.friend_id),
-                name: friend.name,
-                avatar: friend.avatar,
-                activityValue: friend.activityValue,
-                viplevel: friend.viplevel
-            }));
-            console.log('處理後的好友列表:', friendsListRef.value);
-            return 'ok';
-        }
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
-};
-
-// 獲取 agoraToken，此為由自家後端產的 agora 合規 token
-const getAgoraToken = async (token) => {
-    try {
-        const response = await agoraToken(token);
-
-        if (response.status === 'ok') {
-            // console.log('Agora Token:', response.data.token);
-            aToken.value = response.data.token;
-
-            if (userId.value && aToken.value) {
-                await initRTM();
-            }
-        }
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
-};
-
-// 初始化 Agora RTM
-const initRTM = async () => {
-    try {
-        // 使用動態導入獲取 AgoraRTM
-        const AgoraRTM = await loadAgoraSDK();
-
-        const rtm = new AgoraRTM.RTM(appId, userId.value);
-        // console.log('rtm init: ', rtm);
-        loginAgoraServer(rtm);
-    } catch (status) {
-        console.log('Agora RTM init 錯誤狀態：', status);
-        isError.value = true;
-    }
-};
-
-const loginAgoraServer = async (rtm) => {
-    try {
-        const result = await rtm.login({ token: aToken.value });
-        console.log('登入結果：', result);
-        if (result) {
-            console.log('登入成功');
-
-            isLoggedIn.value = true;
-            signalingEngine.value = rtm;
-            showConnectionStatus.value = true;
-
-            // 1200毫秒後隱藏連接狀態
-            setTimeout(() => {
-                showConnectionStatus.value = false;
-            }, 1800);
-
-            // 務必先訂閱頻道
-            await subscribeChannels(rtm);
-        }
-
-        if (isLoggedIn.value) {
-            console.log('已經登入，不需要重複登入');
-            return;
-        }
-    } catch (status) {
-        console.log('login Agora Server 錯誤狀態：', status);
-        isLoggedIn.value = false;
-    }
-};
-
-const subscribeChannels = async (rtm) => {
-    try {
-        // 訂閱公頻
-        const msChannelName = 'publicChannel';
-        await rtm.subscribe(msChannelName, {
-            withMessage: true,
-            withPresence: true
-        });
-
-        // 訂閱自己的個人頻道
-        await rtm.subscribe(userId.value, {
-            withMessage: true,
-            withPresence: true
-        });
-
-        // 監聽所有消息
-        rtm.addEventListener('message', (event) => {
-            console.log('訊息事件完整內容:', event);
-            if (event.channelName === 'publicChannel') {
-                // 處理公頻消息
-                handlePublicChannelMessage(event);
-            } else {
-                // 處理 User Channel 消息
-                console.log('這是個人頻道的監聽！！！！！！');
-                handleUserChannelMessage(event);
-            }
-        });
-
-        console.log('訂閱頻道成功');
-    } catch (error) {
-        console.log('訂閱頻道失敗：', error);
-    }
-};
 
 const handleSomeoneAvatar = (url) => {
     if (activeTab.value === 0) {
@@ -304,62 +183,6 @@ const handlePublicChannelMessage = (event) => {
         });
     } catch (error) {
         console.error('處理公頻消息錯誤:', error);
-    }
-};
-
-// 處理 UserChannel 消息
-const handleUserChannelMessage = async (event) => {
-    console.log('FN handleUserChannelMessage, 所有私聊訊息的事件 :', event);
-    try {
-        const receivedMessage = JSON.parse(event.message);
-        console.log('收到私聊消息:', receivedMessage);
-
-        // 獲取發送者ID/頭貼/暱稱等資訊
-        const senderId = receivedMessage.senderId;
-        console.log('私聊消息來自:', senderId);
-
-        // 处理加好友消息
-        if (receivedMessage.text === '__ADD_FRIEND__') {
-            const newFriend = {
-                userId: senderId
-            };
-
-            if (
-                !friendsListRef.value.some(
-                    (friend) => friend.userId === senderId
-                )
-            ) {
-                if (friendsListRef.value[0].userId === '') {
-                    friendsListRef.value[0] = newFriend;
-                } else {
-                    friendsListRef.value.push(newFriend);
-                }
-            }
-            return;
-        }
-
-        // 初始化消息存储结构
-        if (!privateMessages.value[senderId]) {
-            privateMessages.value[senderId] = {
-                messages: [] // 添加 messages 数组
-            };
-        }
-
-        // 添加新消息
-        const newMessage = {
-            id: Date.now(),
-            senderId: senderId,
-            text: receivedMessage.text,
-            timestamp: receivedMessage.timestamp,
-            isSelf: false,
-            senderAvatar: receivedMessage.senderAvatar || '',
-            senderNickname: receivedMessage.senderNickname || ''
-        };
-
-        // 更新消息列表
-        privateMessages.value[senderId].messages.push(newMessage);
-    } catch (error) {
-        console.error('處理 UserChannel 私聊消息錯誤:', error);
     }
 };
 
@@ -431,10 +254,10 @@ const handleFriendRequest = async (target) => {
 
         const { code } = result.data;
         if (code !== constant.ResponseCode.Success) {
-            alert('加入好友失敗');
+            alert('加入失敗');
             return;
         }
-        alert('加入好友成功');
+        alert('加入成功');
     } catch (error) {
         console.error('發送 UserChannel 加好友，失敗:', error);
     }
@@ -505,8 +328,6 @@ const startPrivateChat = async (friend) => {
 
         cStore.sendMessage(msgData);
         currentPrivateChat.value = friend;
-
-        // console.log(friend);
     } catch (status) {
         console.log('發送訊息 錯誤：', status);
     }
@@ -562,8 +383,15 @@ const openPrivateChat = (chat) => {
 
 // 關閉私聊，返回列表
 const closePrivateChat = () => {
-    currentPrivateChat.value = null;
+    const msgData = {
+        id: 'CWCT_LEAVETO',
+        payload: JSON.stringify({
+            channel_id: currentPrivateChat.value.channel_id
+        })
+    };
+    cStore.sendMessage(msgData);
     privateMessage.value = ''; // 清空輸入框
+    currentPrivateChat.value = null;
     getPrivateChatList();
 };
 
@@ -576,14 +404,14 @@ const handleReload = () => {
 const scrollToBottom = () => {
     setTimeout(() => {
         nextTick(() => {
-            let container = null;
-            if (activeTab.value === 0) {
-                container = messagesContainerRef.value;
-            }
+            let container = messagesContainerRef.value;
+            // if (activeTab.value === 0) {
+            //     container = messagesContainerRef.value;
+            // }
 
-            if (activeTab.value === 1) {
-                container = privateMessageContainer.value;
-            }
+            // if (activeTab.value === 1) {
+            //     container = privateMessageContainer.value;
+            // }
 
             if (container) {
                 container.scrollTop =
@@ -650,9 +478,9 @@ const getPrivateChatList = () => {
     cStore.sendMessage(msgData);
 };
 
-const confirmNewMessage = () => {
+const confirmNewMessage = (msg) => {
     try {
-        const { channel_id, receiver_id } = messages.value.unknownMessages;
+        const { channel_id, receiver_id } = msg;
         const msgData = {
             id: 'cwct_confirmto',
             payload: JSON.stringify({
@@ -662,6 +490,7 @@ const confirmNewMessage = () => {
         };
 
         cStore.sendMessage(msgData);
+        openPrivateChat(msg);
         // currentPrivateChat.value = getPriveateMesasgeContent();
     } catch (err) {
         console.error(err);
@@ -682,15 +511,16 @@ watch(
     }
 );
 
-watch(
-    () => messages.value.unknownMessages,
-    (oldValue, newValue) => {
-        if (newValue) {
-            confirmNewMessage();
-        }
-    },
-    { deep: true }
-);
+// watch(
+//     () => messages.value.unknownMessages,
+//     (oldValue, newValue) => {
+//         if (newValue) {
+//             console.log(newValue);
+//             // confirmNewMessage();
+//         }
+//     },
+//     { deep: true }
+// );
 
 onMounted(() => {
     cStore.start();
@@ -833,6 +663,36 @@ onMounted(() => {
                         ref="privateMessageContainer"
                     >
                         <div
+                            v-for="(unknownMsg, index) in unknownMessagesList"
+                            :key="`unknownMsg__${index}`"
+                            class="private-chat-item p-2 border-b cursor-pointer hover:bg-gray-50"
+                            @click="confirmNewMessage(unknownMsg)"
+                        >
+                            <div class="flex items-center">
+                                <img
+                                    :src="defaultAvatar"
+                                    alt="avatar"
+                                    class="w-12 h-12 rounded-full mr-3"
+                                />
+                                <div class="flex-1">
+                                    <div
+                                        class="flex justify-between items-center"
+                                    >
+                                        <span class="font-medium">
+                                            {{ unknownMsg.sender_name }}
+                                        </span>
+                                        <span class="text-sm text-gray-500">
+                                            {{
+                                                new Date(
+                                                    unknownMsg.timstamp
+                                                ).toLocaleString()
+                                            }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div
                             v-for="(pMsg, index) in privateChannelList"
                             :key="`pMessage__${index}`"
                             class="private-chat-item p-2 border-b cursor-pointer hover:bg-gray-50"
@@ -852,7 +712,11 @@ onMounted(() => {
                                             {{ pMsg.sender_name }}
                                         </span>
                                         <span class="text-sm text-gray-500">
-                                            {{ new Date().toLocaleString() }}
+                                            {{
+                                                new Date(
+                                                    pMsg.timstamp
+                                                ).toLocaleString()
+                                            }}
                                         </span>
                                     </div>
                                 </div>
@@ -870,7 +734,7 @@ onMounted(() => {
                     >
                         <!-- 私訊頭部 -->
                         <div
-                            class="private-chat-header sticky top-0 z-10 w-[120%] mt-[-20px] ml-[-10%] px-4 py-3 flex items-center bg-[#ca6c90] mb-6"
+                            class="private-chat-header sticky top-0 z-10 mt-[-20px] px-4 py-3 flex items-center bg-[#ca6c90] mb-6"
                         >
                             <button
                                 class="mr-2 text-white hover:text-gray-800 flex flex-row items-left"
@@ -892,7 +756,7 @@ onMounted(() => {
                         <div
                             v-for="(message, index) in privateMessages"
                             :key="`currentPrivateMsg__${index}`"
-                            class="message-wrapper"
+                            class="message-wrapper px-2"
                             :class="{
                                 'message-self': message.isSelf
                             }"
@@ -1231,7 +1095,7 @@ onMounted(() => {
     border: solid 1px #94639d;
     height: 100%;
     scroll-behavior: smooth;
-    max-height: calc(100vh - 400px);
+    max-height: calc(100vh - 350px);
 
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none; /* Firefox */
@@ -1244,7 +1108,6 @@ onMounted(() => {
 .messages-container-private {
     flex: 1;
     overflow-y: auto;
-    padding: 0 16px 16px 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -1253,7 +1116,7 @@ onMounted(() => {
     border: solid 1px #94639d;
     height: 100%;
     scroll-behavior: smooth;
-    max-height: calc(100vh - 300px);
+    max-height: calc(100vh - 350px);
 
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none; /* Firefox */
