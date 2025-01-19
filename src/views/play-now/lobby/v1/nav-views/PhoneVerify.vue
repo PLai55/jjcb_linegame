@@ -9,6 +9,7 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import * as api from '@/api/v1/member/member';
 import constant from '@/utils/constant';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
 
 const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('personInfo', emit);
@@ -31,9 +32,13 @@ const isPhoneValid = ref(false);
 const countdown = ref(0);
 const btnText = ref('發送驗證碼');
 
-const isBindPhone = computed(
-    () => uStore.officialProfile.vip !== 0 && uStore.officialProfile.phone
-);
+const isBindPhone = computed(() => {
+    const { officialProfile } = storeToRefs(uStore);
+
+    return (
+        officialProfile.value.phone !== '' && officialProfile.value.vip !== 0
+    );
+});
 
 const handlePhoneInput = (event) => {
     // 移除所有非數字字符
@@ -164,7 +169,7 @@ onMounted(async () => {
                     pattern="[0-9]*"
                     :maxlength="10"
                     inputmode="numeric"
-                    :value="uStore.officialProfile.phone"
+                    v-model="uStore.officialProfile.phone"
                     disabled
                 />
             </div>
