@@ -2,6 +2,7 @@ import { getUserDevice } from '@/utils/common';
 import { information, nowCoin } from '@/api/v1/member/member';
 import { defineStore } from 'pinia';
 import constant from '@/utils/constant';
+import { exchangeCoin } from '@/api/v1/game/game';
 
 export const useUserInfoStore = defineStore('userInfo', {
     state: () => ({
@@ -100,7 +101,7 @@ export const useUserInfoStore = defineStore('userInfo', {
         // 更新錢包
         async updateCoin() {
             try {
-                const result = await nowCoin();
+                const result = await exchangeCoin();
                 const { code } = result.data;
 
                 if (code === constant.ResponseCode.Success) {
