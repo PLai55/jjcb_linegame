@@ -19,22 +19,10 @@ const activeGame = reactive({
 });
 
 function toggleFullScreen() {
-    const elem = document.documentElement;
-
-    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        if (elem.requestFullscreen) {
-            elem.requestFullscreen();
-        } else if (elem.webkitRequestFullscreen) {
-            // ✅ iOS Safari 需要 `webkitRequestFullscreen()`
-            elem.webkitRequestFullscreen();
-        }
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
     } else {
-        if (document.exitFullscreen) {
-            document.exitFullscreen();
-        } else if (document.webkitExitFullscreen) {
-            // ✅ iOS Safari 需要 `webkitExitFullscreen()`
-            document.webkitExitFullscreen();
-        }
+        document.exitFullscreen();
     }
 }
 
