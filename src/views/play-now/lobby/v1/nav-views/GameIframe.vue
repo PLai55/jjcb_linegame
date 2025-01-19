@@ -3,7 +3,7 @@ import * as api from '@/api/v1/game/game';
 import { Expand } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { onMounted, reactive, ref, useTemplateRef } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
 const route = useRoute();
 const router = useRouter();
@@ -19,10 +19,22 @@ const activeGame = reactive({
 });
 
 function toggleFullScreen() {
-    if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen();
+    const elem = document.documentElement;
+
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+            // ✅ iOS Safari 需要 `webkitRequestFullscreen()`
+            elem.webkitRequestFullscreen();
+        }
     } else {
-        document.exitFullscreen();
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+            // ✅ iOS Safari 需要 `webkitExitFullscreen()`
+            document.webkitExitFullscreen();
+        }
     }
 }
 
@@ -71,15 +83,12 @@ const leaveGame = async () => {
             locale: 'zh-tw'
         };
 
-        // 暫時使用的彈窗功能
-        const result = confirm('確定要返回大廳嗎？');
+        restoreWindowSize();
+        // router.push('/play-now/lobby_test');
+        await api.exchangeCoin();
+        await api.leaveGame(params);
 
-        if (result) {
-            await api.leaveGame(params);
-            await api.exchangeCoin();
-            router.push('/play-now/lobby_test');
-            restoreWindowSize();
-        }
+        console.log('已退出遊戲');
     } catch (err) {
         console.error(err);
     }
@@ -102,19 +111,25 @@ const checkIframeOrientation = (iframeURL) => {
 onMounted(async () => {
     await getGameEnterance();
 });
+
+onBeforeRouteLeave(async (to, from, next) => {
+    const confirmLeave = confirm('確定要退出遊戲嗎？');
+    if (confirmLeave) {
+        await leaveGame();
+        next();
+    } else {
+        next(false);
+    }
+});
 </script>
 <template>
-    <div class="flex relatieve justify-center items-center h-full">
+    <div class="flex justify-center items-center h-full">
         <div
-            class="w-full absolute top-0 backdrop-blur bg-white/20 flex justify-between p-2"
+            class="w-dvw fixed top-0 backdrop-blur bg-white/20 flex justify-between p-2"
         >
-            <button
-                type="button"
-                class="bg-white rounded-xl px-2"
-                @click="leaveGame"
-            >
+            <RouterLink to="/lobby_test" class="bg-white rounded-xl px-2">
                 回到大廳
-            </button>
+            </RouterLink>
             <button type="button" class="bg-white rounded-xl p-1">
                 <Expand class="h-4 w-4" @click="toggleFullScreen" />
             </button>
@@ -122,11 +137,8 @@ onMounted(async () => {
         <iframe
             ref="gameIframe"
             :src="activeGame.url"
-            height="100%"
-            width="100%"
             frameborder="0"
-            class="-my-4"
-            :class="[isLandscapeScreen ? 'pt-10' : '-my-4']"
+            class="pt-10 w-dvw h-dvh"
         ></iframe>
     </div>
 </template>

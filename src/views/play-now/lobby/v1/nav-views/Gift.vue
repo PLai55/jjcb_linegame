@@ -19,7 +19,9 @@ const GiftGiveCenter = defineAsyncComponent(
 </script>
 <template>
     <div class="max-w-[430px] w-full h-full content-wrapper">
-        <div class="tabs mt-8">
+        <div class="text-lg text-white font-bold">即將開放，敬請期待</div>
+        <!-- API尚未完成 -->
+        <!-- <div class="tabs mt-8">
             <button
                 v-for="(tab, index) in ['贈禮', '贈禮中心', '收禮中心']"
                 :key="index"
@@ -41,7 +43,7 @@ const GiftGiveCenter = defineAsyncComponent(
             />
             <GiftGiveCenter v-else-if="activeTab === 1" />
             <GiftReciveCenter v-else-if="activeTab === 2" />
-        </div>
+        </div> -->
     </div>
 </template>
 

@@ -5,24 +5,18 @@ import {
     nextTick,
     defineAsyncComponent,
     computed,
-    useTemplateRef,
     watch
 } from 'vue';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useAvatar } from '@/vue-hooks/useAvatar';
-import { useNickname } from '@/vue-hooks/useNickname';
-import { agoraToken } from '@/api/member/chat/agoraToken';
-import { RotateCcw } from 'lucide-vue-next';
+import { RotateCcw, CircleChevronLeft } from 'lucide-vue-next';
 import { memberMe } from '@/api/member/memberMe';
-import { CircleChevronLeft } from 'lucide-vue-next';
-import { addFriend } from '@/api/member/chat/addFriend';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import Divider from '@/views/play-now/lobby/nav-views/chat/Divider.vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { add, del, list } from '@/api/v1/friend';
-import { format, fromUnixTime } from 'date-fns';
 import constant from '@/utils/constant';
 
 const channelMap = {
@@ -86,22 +80,16 @@ const unknownMessagesList = computed(() => {
 // 預設分頁為公頻
 const activeTab = ref(0);
 
-const privateMessageContainer = useTemplateRef('privateMessageContainer');
-
 // Agora 配置
-const appId = 'e7637d4f81124f24bbb7560cf0412220';
 const userId = ref(''); // 自己的 UserId
-const aToken = ref('');
 
 // 顯示自己的暱稱 & 頭像
-const { nickname } = useNickname();
 const { avatar, defaultAvatar } = useAvatar();
 
 // 別人的頭像
 const otherAvatar = ref('');
 
 // Agora RTM 客戶端
-const signalingEngine = ref(null);
 // const messages = ref([]);
 const newMessage = ref('');
 const isLoggedIn = ref(false);
@@ -119,18 +107,7 @@ const friendsListRef = ref([]); // 好友列表
 const showFriendPopup = ref(false); // 控制好友選項彈窗的顯示
 const selectedUser = ref(null); // 當前選中的用戶（用於加好友）
 const currentPrivateChat = ref(null); // 當前私聊對象
-// const privateMessages = ref({});
 const privateMessage = ref('');
-
-// 動態引入 Agora RTM SDK
-
-const handleSomeoneAvatar = (url) => {
-    if (activeTab.value === 0) {
-        otherAvatar.value = url;
-    } else if (activeTab.value === 1 && currentPrivateChat.value) {
-        currentPrivateChat.value.avatar = url;
-    }
-};
 
 const sendPublicMessage = async () => {
     try {
@@ -152,36 +129,6 @@ const sendPublicMessage = async () => {
         });
     } catch (status) {
         console.log('發送訊息 錯誤：', status);
-    }
-};
-
-// 處理公頻消息
-const handlePublicChannelMessage = (event) => {
-    try {
-        console.log('收到公頻消息:', event);
-        const receivedMessage = JSON.parse(event.message);
-
-        // 如果是其他人的訊息，更新其他人的頭像
-        if (event.publisher !== userId.value) {
-            handleSomeoneAvatar(receivedMessage.senderAvatar || '');
-        }
-
-        messages.value.push({
-            id: Date.now(),
-            senderId: event.publisher,
-            text: receivedMessage.text,
-            timestamp: receivedMessage.timestamp,
-            isSelf: event.publisher === userId.value,
-            senderAvatar: receivedMessage.senderAvatar || '',
-            senderNickname: receivedMessage.senderNickname || ''
-        });
-
-        // 有人傳新訊息，就滾動到底部
-        nextTick(() => {
-            scrollToBottom();
-        });
-    } catch (error) {
-        console.error('處理公頻消息錯誤:', error);
     }
 };
 
@@ -404,32 +351,12 @@ const scrollToBottom = () => {
     setTimeout(() => {
         nextTick(() => {
             let container = messagesContainerRef.value;
-            // if (activeTab.value === 0) {
-            //     container = messagesContainerRef.value;
-            // }
-
-            // if (activeTab.value === 1) {
-            //     container = privateMessageContainer.value;
-            // }
-
             if (container) {
                 container.scrollTop =
                     container.scrollHeight - container.clientHeight;
             }
         });
     }, 100);
-};
-
-const getAvatarUrl = (avatarName) => {
-    if (!avatarName) {
-        return 'http://localhost:3000/src/assets/images/play-now/avatar_01.png';
-    }
-    return `http://localhost:3000/src/assets/images/play-now/${avatarName}.png`;
-};
-
-const handleImageError = (event) => {
-    event.target.src =
-        'http://localhost:3000/src/assets/images/play-now/avatar_01.png';
 };
 
 const openAddFriend = () => {

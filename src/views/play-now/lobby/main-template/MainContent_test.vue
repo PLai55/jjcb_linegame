@@ -34,14 +34,13 @@ const { isLoaded, registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
 
-const uStore = useUserInfoStore();
-
 /** 取得遊戲列表 */
 const currentGame = ref(constant.GameTypeList[0]);
 const gameList = ref([]);
 
 const getGameList = async () => {
     try {
+        emit('gameLoading', true);
         const params = {
             type: currentGame.value.type, // 預設類別: 全部
             page: 1,
@@ -56,32 +55,10 @@ const getGameList = async () => {
         }
     } catch (err) {
         console.error(err);
+    } finally {
+        emit('gameLoading', false);
     }
 };
-
-// const components = {
-//     AllGames: defineAsyncComponent(() => import('../game-views/AllGames.vue')),
-//     FavoriteGames: defineAsyncComponent(
-//         () => import('../game-views/FavoriteGames.vue')
-//     ),
-//     SingleTypeGames: defineAsyncComponent(
-//         () => import('../game-views/SingleTypeGames.vue')
-//     ),
-//     SearchGames: defineAsyncComponent(
-//         () => import('../game-views/SearchGames.vue')
-//     )
-// };
-
-// 預設顯示全部遊戲
-// const ActiveGameComponent = shallowRef(components['AllGames']);
-
-// const currComponentID = ref(null);
-// 顯示不同遊戲分類的版型
-// const updateActiveTab = (componentName, componentID) => {
-//     // console.log('顯示不同遊戲分類的版型', componentName, componentID);
-//     ActiveGameComponent.value = components[componentName];
-//     currComponentID.value = componentID;
-// };
 
 watch(
     () => currentGame.value,
@@ -104,13 +81,9 @@ onMounted(() => {
         ref="scrollParent"
     >
         <Banner @componentLoaded="setChildLoaded('banner')" />
-        <!-- <GameTabs
-            @update:activeTab="updateActiveTab"
-            @componentLoaded="setChildLoaded('gameTabs')"
-        /> -->
         <div>
             <ul
-                class="mx-auto flex justify-around items-center px-1 py-2 my-3 sticky top-14 z-10 bg-white rounded-full gap-x-3 drop-shadow-2xl"
+                class="mx-auto max-w-400 flex justify-around items-center px-1 py-2 my-3 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
             >
                 <li
                     v-for="game in constant.GameTypeList"
@@ -140,7 +113,7 @@ onMounted(() => {
                         <img
                             :src="gameList[0].image"
                             alt=""
-                            class="w-60 h-60 cursor-pointer hover:drop-shadow-lg"
+                            class="w-60 h-60 cursor-pointer drop-shadow-xl"
                         />
                     </RouterLink>
                 </div>
@@ -156,8 +129,7 @@ onMounted(() => {
                         <img
                             :src="game.image"
                             alt=""
-                            loading="lazy"
-                            class="h-28 w-28 cursor-pointer hover:drop-shadow-lg"
+                            class="h-28 w-28 cursor-pointer drop-shadow-xl"
                         />
                     </RouterLink>
                 </div>

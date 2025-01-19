@@ -49,7 +49,6 @@ const vipLevel = ref(0);
 const { nickname } = useNickname();
 const { avatar } = useAvatar();
 const coinUpdateReminder = ref(null);
-const { updateCoin } = useUserInfoStore();
 
 const getMyVipLevel = async () => {
     try {
@@ -109,6 +108,26 @@ const getUserInfo = async () => {
     }
 };
 
+const refreshCoin = async () => {
+    try {
+        const refreshBtn = document.querySelector('.btn-reflash img');
+        if (refreshBtn) {
+            refreshBtn.classList.add('rotate-animation');
+        }
+        const { updateCoin } = useUserInfoStore();
+        await updateCoin();
+
+        // 延遲移除動畫
+        setTimeout(() => {
+            if (refreshBtn) {
+                refreshBtn.classList.remove('rotate-animation');
+            }
+        }, 1000);
+    } catch (err) {
+        console.error(err);
+    }
+};
+
 onMounted(async () => {
     // await loadData();
     await getUserInfo();
@@ -116,17 +135,6 @@ onMounted(async () => {
         emit('componentLoaded');
     });
 });
-
-watch(
-    [money, fortuneMoney],
-    ([newMoney, newFortune], [oldMoney, oldFortune]) => {
-        console.log('Header 金額更新:', {
-            money: { old: oldMoney, new: newMoney },
-            fortune: { old: oldFortune, new: newFortune }
-        });
-    }
-);
-
 // =======================================
 // 點擊頭像: 顯示彈窗, 個人中心的分頁、標題、內容
 // 點擊設定: 顯示彈窗，設定的標題、內容
@@ -330,7 +338,7 @@ onActivated(() => {
             </div>
             <div
                 class="btn-reflash w-[20px] h-[20px] ml-[12px] cursor-pointer"
-                @click="updateCoin"
+                @click="refreshCoin"
             >
                 <img
                     :src="refresh"
@@ -456,8 +464,9 @@ onActivated(() => {
     from {
         transform: rotate(0deg);
     }
+
     to {
-        transform: rotate(360deg);
+        transform: rotate(-360deg);
     }
 }
 
@@ -486,6 +495,7 @@ onActivated(() => {
     100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(4px);
     }

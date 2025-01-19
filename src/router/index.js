@@ -23,7 +23,7 @@ import Login from '../views/official/Login';
 // Play Now: 遊戲頁面
 import PlayNowLogin from '../views/play-now/Login_test';
 import PlayNowLobbyTest from '../views/play-now/Lobby_test';
-import PlayNowLobby from '../views/play-now/Lobby';
+// import PlayNowLobby from '../views/play-now/Lobby';
 import ChargeSuccess from '../views/play-now/lobby/nav-views/charge/components/Success';
 import ChargeFail from '../views/play-now/lobby/nav-views/charge/components/Fail';
 
@@ -128,14 +128,14 @@ export const playNowItem = [
         component: PlayNowLogin,
         label: '網頁版立即玩'
     },
+    // {
+    //     path: 'lobby',
+    //     name: 'play-now-lobby',
+    //     component: PlayNowLobby,
+    //     label: ''
+    // },
     {
         path: 'lobby',
-        name: 'play-now-lobby',
-        component: PlayNowLobby,
-        label: ''
-    },
-    {
-        path: 'lobby_test',
         name: 'play-now-lobby2',
         component: PlayNowLobbyTest,
         label: ''
