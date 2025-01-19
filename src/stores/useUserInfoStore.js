@@ -1,6 +1,7 @@
 import { getUserDevice } from '@/utils/common';
-import { information } from '@/api/v1/member/member';
+import { information, nowCoin } from '@/api/v1/member/member';
 import { defineStore } from 'pinia';
+import constant from '@/utils/constant';
 
 export const useUserInfoStore = defineStore('userInfo', {
     state: () => ({
@@ -79,6 +80,8 @@ export const useUserInfoStore = defineStore('userInfo', {
 
             localStorage.removeItem('token');
         },
+        /** 時程關係，先把個人資料相關的API都放在store */
+        // 取個人資料快取
         async updateUserInformation() {
             try {
                 const result = await information();
@@ -89,6 +92,21 @@ export const useUserInfoStore = defineStore('userInfo', {
                     if (data.line_user_profile) {
                         this.setLineProfile(data.line_user_profile);
                     }
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        },
+        // 更新錢包
+        async updateCoin() {
+            try {
+                const result = await nowCoin();
+                const { code } = result.data;
+
+                if (code === constant.ResponseCode.Success) {
+                    const { amount_free, amount_pay } = result.data.data;
+                    this.officialProfile.amountFree = amount_free;
+                    this.officialProfile.amountPay = amount_pay;
                 }
             } catch (err) {
                 console.error(err);

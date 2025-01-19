@@ -57,7 +57,6 @@ const privateChannelList = computed(() => {
         };
     });
 
-    console.log(m);
     return m;
 });
 
@@ -508,22 +507,18 @@ watch(
             getFriendList();
             return;
         }
+
+        nextTick(() => {
+            scrollToBottom();
+        });
     }
 );
-
-// watch(
-//     () => messages.value.unknownMessages,
-//     (oldValue, newValue) => {
-//         if (newValue) {
-//             console.log(newValue);
-//             // confirmNewMessage();
-//         }
-//     },
-//     { deep: true }
-// );
-
 onMounted(() => {
     cStore.start();
+
+    nextTick(() => {
+        scrollToBottom();
+    });
 });
 </script>
 
@@ -678,7 +673,9 @@ onMounted(() => {
                                     <div
                                         class="flex justify-between items-center"
                                     >
-                                        <span class="font-medium">
+                                        <span
+                                            class="font-medium text-white hover:text-black"
+                                        >
                                             {{ unknownMsg.sender_name }}
                                         </span>
                                         <span class="text-sm text-gray-500">
@@ -708,7 +705,9 @@ onMounted(() => {
                                     <div
                                         class="flex justify-between items-center"
                                     >
-                                        <span class="font-medium">
+                                        <span
+                                            class="font-medium text-white hover:text-black"
+                                        >
                                             {{ pMsg.sender_name }}
                                         </span>
                                         <span class="text-sm text-gray-500">
@@ -781,9 +780,7 @@ onMounted(() => {
                                         alt=""
                                         class="avatar-me w-12 h-12 rounded-full"
                                         :class="[
-                                            message.isSelf
-                                                ? 'ml-2'
-                                                : 'mr-2 cursor-pointer'
+                                            message.isSelf ? 'ml-2' : 'mr-2'
                                         ]"
                                     />
                                 </div>
@@ -796,57 +793,6 @@ onMounted(() => {
                                 </div>
                             </div>
                         </div>
-                        <!-- 消息列表 -->
-                        <!-- <div
-                            v-for="message in privateMessages[
-                                currentPrivateChat.userId
-                            ]?.messages"
-                            :key="message.id"
-                            class="message-wrapper"
-                            :class="{ 'message-self': message.isSelf }"
-                        >
-                            <div
-                                v-if="message.isSelf"
-                                class="msg-frame flex flex-col"
-                            >
-                                <div class="flex flex-row">
-                                    <div class="message">
-                                        <div class="message-content">
-                                            {{ message.text }}
-                                        </div>
-                                    </div>
-                                    <img
-                                        :src="avatar"
-                                        alt=""
-                                        class="avatar-me w-12 h-12 rounded-full"
-                                    />
-                                </div>
-                                <div class="message-time-me">
-                                    {{ formatTime(message.timestamp) }}
-                                </div>
-                            </div>
-
-                            <div v-else class="msg-frame flex flex-col">
-                                <div class="flex flex-row">
-                                    <img
-                                        :src="
-                                            currentPrivateChat.avatar ||
-                                            defaultAvatar
-                                        "
-                                        alt=""
-                                        class="avatar-other w-12 h-12 rounded-full"
-                                    />
-                                    <div class="message">
-                                        <div class="message-content">
-                                            {{ message.text }}
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="message-time-other">
-                                    {{ formatTime(message.timestamp) }}
-                                </div>
-                            </div>
-                        </div> -->
                     </div>
                 </div>
             </div>
@@ -877,12 +823,12 @@ onMounted(() => {
                         <div
                             class="flex flex-row w-full justify-around px-2 items-center gap-4"
                         >
-                            <img
+                            <!-- <img
                                 :src="defaultAvatar"
                                 :alt="f.avatar"
                                 class="w-16 h-16 rounded-full mr-2 object-cover border-[#d7a762] border-solid border-2"
                                 @error="handleImageError"
-                            />
+                            /> -->
                             <div class="flex-1">
                                 <div class="flex flex-row items-start gap-2">
                                     <span
@@ -1098,10 +1044,14 @@ onMounted(() => {
     max-height: calc(100vh - 350px);
 
     /* 隱藏滾動條但保持滾動功能 */
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
     &::-webkit-scrollbar {
-        display: none; /* Chrome, Safari and Opera */
+        display: none;
+        /* Chrome, Safari and Opera */
     }
 }
 
@@ -1119,10 +1069,14 @@ onMounted(() => {
     max-height: calc(100vh - 350px);
 
     /* 隱藏滾動條但保持滾動功能 */
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
     &::-webkit-scrollbar {
-        display: none; /* Chrome, Safari and Opera */
+        display: none;
+        /* Chrome, Safari and Opera */
     }
 }
 
@@ -1262,8 +1216,11 @@ onMounted(() => {
     &::-webkit-scrollbar {
         display: none;
     }
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
 }
 
 .friend-item {

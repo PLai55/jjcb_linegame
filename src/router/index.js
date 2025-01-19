@@ -228,13 +228,11 @@ const router = createRouter({
 
 // 權限保護: 沒有 token 禁止進入遊戲大廳頁面
 router.beforeEach((to, from, next) => {
-    const isLoggedIn = localStorage.getItem('token');
     const uStore = useUserInfoStore();
     const isOfficialLogin = uStore.isLoggin;
     //  `/play-now/login` 允許訪問
     if (to.path === '/play-now/login') {
-        next();
-        return;
+        return next();
     }
 
     //  `/play-now/lobby_test` 允許訪問 **如果正在登入**
@@ -243,26 +241,17 @@ router.beforeEach((to, from, next) => {
             sessionStorage.getItem('isLoggingIn')) ||
         isOfficialLogin
     ) {
-        next();
-        return;
+        return next();
     }
 
-    //  其他 `/play-now/*`、`/event/*`、`personal-center` 需要登入
-    const isPlayNowRestricted =
-        to.path.startsWith('/play-now') && to.path !== '/play-now/login';
+    // `/event/*`、`personal-center` 需要登入
     const isEventRestricted = to.path.startsWith('/event');
     const isPersonalCenterRestricted = to.name === 'personal-center';
 
-    if (
-        (isPlayNowRestricted ||
-            isEventRestricted ||
-            isPersonalCenterRestricted) &&
-        !isLoggedIn
-    ) {
-        next({ path: '/play-now/login' });
-    } else {
-        next();
+    if (isEventRestricted || (isPersonalCenterRestricted && !isOfficialLogin)) {
+        return next({ path: '/login' });
     }
+    return next();
 });
 
 export default router;

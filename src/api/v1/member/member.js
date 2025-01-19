@@ -13,3 +13,7 @@ export const verifySMS = async (params) => {
 export const information = async () => {
     return fetchService.post(`${path}/information`);
 };
+
+export const nowCoin = async () => {
+    return fetchService.post(`${path}/nowcoin`);
+};

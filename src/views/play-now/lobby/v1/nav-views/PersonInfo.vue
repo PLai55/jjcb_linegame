@@ -7,9 +7,11 @@ import { useAvatar } from '@/vue-hooks/useAvatar';
 import { memberMe } from '@/api/member/memberMe';
 import { useAuthStore } from '@/stores/useAuthStore';
 import * as api from '@/api/v1/member/member';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const authStore = useAuthStore();
 const token = authStore.token;
+const { updateCoin } = useUserInfoStore();
 
 const { avatar, avatarKey } = useAvatar();
 
@@ -277,7 +279,7 @@ onMounted(async () => {
         <div class="info-content">
             <div class="my-money font-stretch-90">
                 {{ userInfo.amountPay }}
-                <div class="refresh hover:cursor-pointer" @click="getMyMoney">
+                <div class="refresh hover:cursor-pointer" @click="updateCoin">
                     <RefreshCcw />
                 </div>
             </div>
