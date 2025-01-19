@@ -135,7 +135,7 @@ export const playNowItem = [
     //     label: ''
     // },
     {
-        path: 'lobby',
+        path: 'lobby_test',
         name: 'play-now-lobby2',
         component: PlayNowLobbyTest,
         label: ''

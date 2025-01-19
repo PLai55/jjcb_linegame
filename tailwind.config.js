@@ -72,6 +72,8 @@ export default {
                 'gradient-blue': 'linear-gradient(115deg, #61a2ff, #03f)',
                 'gradient-lightGray':
                     'linear-gradient(135deg, #fafafa, #e9f0f4)',
+                'gradient-yellow':
+                    'linear-gradient(to bottom, #fbc323, #fde397)',
                 neonGlow: 'linear-gradient(115deg, #ff70cd, #ff0663)',
                 friend: "url('../src/assets/images/event/birkin/friend_bg.png')"
             },

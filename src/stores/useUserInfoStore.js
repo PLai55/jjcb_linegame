@@ -112,6 +112,9 @@ export const useUserInfoStore = defineStore('userInfo', {
             } catch (err) {
                 console.error(err);
             }
+        },
+        getVIPLevel() {
+            return this.officialProfile.vip;
         }
     },
     getters: {

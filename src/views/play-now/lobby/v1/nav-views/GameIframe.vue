@@ -5,6 +5,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { onMounted, reactive, ref, useTemplateRef } from 'vue';
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
+import Loading from '@/components/feedback/Loading.vue';
 const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
@@ -13,6 +14,7 @@ const gameIframe = useTemplateRef('gameIframe');
 const originalWidth = ref(window.outerWidth);
 const originalHeight = ref(window.outerHeight);
 const isLandscapeScreen = ref(false);
+const isLoading = ref(false);
 const activeGame = reactive({
     id: '',
     url: ''
@@ -65,6 +67,7 @@ const getGameEnterance = async () => {
 // step 2. 離開後將遊戲幣轉回平台
 const leaveGame = async () => {
     try {
+        isLoading.value = true;
         const params = {
             id: activeGame.id,
             gameType: uStore.deviceType,
@@ -79,6 +82,8 @@ const leaveGame = async () => {
         console.log('已退出遊戲');
     } catch (err) {
         console.error(err);
+    } finally {
+        isLoading.value = false;
     }
 };
 
@@ -115,7 +120,7 @@ onBeforeRouteLeave(async (to, from, next) => {
         <div
             class="w-dvw fixed top-0 backdrop-blur bg-white/20 flex justify-between p-2"
         >
-            <RouterLink to="/lobby_test" class="bg-white rounded-xl px-2">
+            <RouterLink to="lobby_test" class="bg-white rounded-xl px-2">
                 回到大廳
             </RouterLink>
             <button type="button" class="bg-white rounded-xl p-1">
@@ -128,5 +133,6 @@ onBeforeRouteLeave(async (to, from, next) => {
             frameborder="0"
             class="pt-10 w-dvw h-dvh"
         ></iframe>
+        <Loading v-if="isLoading" />
     </div>
 </template>

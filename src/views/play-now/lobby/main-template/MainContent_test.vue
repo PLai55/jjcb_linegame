@@ -1,18 +1,9 @@
 <script setup>
-import {
-    ref,
-    shallowRef,
-    defineAsyncComponent,
-    onMounted,
-    nextTick,
-    reactive,
-    computed,
-    watch,
-    useTemplateRef
-} from 'vue';
+import { ref, onMounted, nextTick, watch } from 'vue';
 import Banner from '../components/Banner';
 import GameTabs from '../components/games/GameTabs';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
+import { Lock } from 'lucide-vue-next';
 import {
     isSystemError,
     currentTitle,
@@ -51,13 +42,37 @@ const getGameList = async () => {
         const { data } = result.data;
 
         if (data.length) {
-            gameList.value = data;
+            const sortList = data.sort((a, b) => a.vip - b.vip);
+            gameList.value = sortList;
         }
     } catch (err) {
         console.error(err);
     } finally {
         emit('gameLoading', false);
     }
+};
+
+const goToGame = (game) => {
+    const { getVIPLevel } = useUserInfoStore();
+    const myVIPLevel = getVIPLevel();
+
+    if (game.vip > myVIPLevel) {
+        alert(
+            `此遊戲VIP等級為${game.vip}，您的VIP等級為${myVIPLevel}\n請提升VIP等級`
+        );
+        return;
+    }
+    router.push({
+        name: 'game-iframe',
+        query: { id: game.id }
+    });
+};
+
+const isCanPlay = (game) => {
+    const { getVIPLevel } = useUserInfoStore();
+    const myVIPLevel = getVIPLevel();
+
+    return myVIPLevel >= game.vip;
 };
 
 watch(
@@ -104,34 +119,46 @@ onMounted(() => {
             >
                 <!-- 特大圖片 -->
                 <div class="col-span-2 row-span-2">
-                    <RouterLink
-                        :to="{
-                            name: 'game-iframe',
-                            query: { id: gameList[0].id }
-                        }"
-                    >
-                        <img
-                            :src="gameList[0].image"
-                            alt=""
-                            class="w-60 h-60 cursor-pointer drop-shadow-xl"
-                        />
-                    </RouterLink>
+                    <div class="relative">
+                        <button type="button" @click="goToGame(gameList[0])">
+                            <img
+                                :src="gameList[0].image"
+                                alt=""
+                                class="w-60 h-60 cursor-pointer drop-shadow-xl"
+                            />
+                        </button>
+                        <div
+                            v-if="!isCanPlay(gameList[0])"
+                            class="absolute right-2 bottom-0 flex items-center px-2 rounded-md bg-gradient-yellow"
+                        >
+                            <Lock class="w-3 h-3 mr-0.5" />
+                            <span class="text-xs font-bold">
+                                VIP{{ gameList[0].vip }}
+                            </span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 其他小圖片 -->
                 <div v-for="game in gameList.slice(1)" :key="game.id">
-                    <RouterLink
-                        :to="{
-                            name: 'game-iframe',
-                            query: { id: game.id }
-                        }"
-                    >
-                        <img
-                            :src="game.image"
-                            alt=""
-                            class="h-28 w-28 cursor-pointer drop-shadow-xl"
-                        />
-                    </RouterLink>
+                    <div class="relative">
+                        <button type="button" @click="goToGame(game)">
+                            <img
+                                :src="game.image"
+                                alt=""
+                                class="h-28 w-28 cursor-pointer drop-shadow-xl"
+                            />
+                        </button>
+                        <div
+                            v-if="!isCanPlay(game)"
+                            class="absolute right-2 bottom-0 flex items-center px-2 rounded-md bg-gradient-yellow"
+                        >
+                            <Lock class="w-3 h-3 mr-0.5" />
+                            <span class="text-xs font-bold">
+                                VIP{{ game.vip }}
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
