@@ -19,7 +19,7 @@ const props = defineProps({
         <li
             v-for="(item, index) in items"
             :key="`recursive-item-${index}`"
-            class="w-full text-left text-coffee text-shadow text-shadow-subtitle"
+            class="w-full text-left text-coffee text-shadow"
         >
             <div v-if="typeof item === 'string'">
                 {{ item }}

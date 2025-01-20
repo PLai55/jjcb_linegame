@@ -12,6 +12,12 @@ import App from './App';
 import router from './router';
 import './style.css';
 
+// 手機用開發者工具 for dev環境
+if (!import.meta.env.PROD && import.meta.env.VITE_APP_ENV === 'dev') {
+    import('eruda').then((eruda) => {
+        eruda.default.init();
+    });
+}
 const app = createApp(App);
 
 app.use(createPinia());

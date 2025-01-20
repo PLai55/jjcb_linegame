@@ -7,9 +7,10 @@ import { verifyRewardCode } from '@/api/reward/reward';
 import { logout } from '@/api/login/line';
 import BaseList from '@/components/visuals/BaseList.vue';
 import router from '@/router';
-import constant from '@/utils/constant';
+import { useClipboard } from '@/vue-hooks/useClipboard';
 
 const uStore = useUserInfoStore();
+const { copyToClipboard } = useClipboard();
 
 const userProfile = computed(() => uStore.officialProfile);
 const menuItems = [
@@ -19,14 +20,6 @@ const menuItems = [
 
 const activeTab = ref(menuItems[0]);
 const redeemCode = ref('');
-const copyInviteCode = async () => {
-    try {
-        if (userProfile.value.inviteCode !== '') {
-            await navigator.clipboard.writeText(userProfile.value.inviteCode);
-            alert('邀請碼已複製！');
-        }
-    } catch (err) {}
-};
 
 const submitRewardCode = async () => {
     if (!redeemCode.value) {
@@ -78,9 +71,9 @@ const handleLogout = async () => {
 </script>
 <template>
     <section
-        class="w-full xs:h-[850px] lg:w-3/4 mx-auto flex flex-col gap-y-4 p-4 lg:flex-row xs:justify-between gap-x-4 pt-[200px]"
+        class="w-full xs:h-full lg:w-3/4 mx-auto flex flex-col gap-y-4 p-4 lg:flex-row xs:justify-between gap-x-4 pt-[200px]"
     >
-        <div class="2xl:w-1/4 h-fit px-4 rounded-xl">
+        <div class="2xl:w-1/4 h-fit rounded-xl">
             <BaseList :list="menuItems" v-model="activeTab">
                 <template #default>
                     <img
@@ -102,7 +95,7 @@ const handleLogout = async () => {
                 <div v-if="activeTab.label === '個人資訊'">
                     <ul class="flex flex-col justify-between gap-y-8">
                         <li
-                            class="flex flex-wrap xs:flex-nowrap flex-col gap-y-2 xs:flex-row items-center gap-x-2"
+                            class="flex flex-wrap xs:flex-nowrap flex-col xs:flex-row items-center gap-2"
                         >
                             <span class="inline-block xs:w-28">邀請碼：</span>
                             <input
@@ -119,7 +112,12 @@ const handleLogout = async () => {
                                 <Copy
                                     :size="32"
                                     class="cursor-pointer border rounded-md p-1"
-                                    @click="copyInviteCode"
+                                    @click="
+                                        copyToClipboard(
+                                            userProfile.inviteCode,
+                                            '邀請碼已複製！'
+                                        )
+                                    "
                                 ></Copy>
                             </div>
                         </li>
@@ -132,7 +130,9 @@ const handleLogout = async () => {
                                 :value="userProfile.phone"
                             />
                         </li>
-                        <li class="flex flex-col xs:flex-row items-center">
+                        <li
+                            class="flex flex-col xs:flex-row gap-2 items-center"
+                        >
                             <span class="inline-block xs:w-28">UID：</span>
                             <input
                                 type="text"
@@ -140,6 +140,16 @@ const handleLogout = async () => {
                                 class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                 v-model="userProfile.seqUserId"
                             />
+                            <Copy
+                                :size="32"
+                                class="cursor-pointer border rounded-md p-1"
+                                @click="
+                                    copyToClipboard(
+                                        userProfile.seqUserId,
+                                        'UID已複製！'
+                                    )
+                                "
+                            ></Copy>
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">VIP：</span>
@@ -149,7 +159,9 @@ const handleLogout = async () => {
                                 alt="VIP Level"
                             />
                         </li>
-                        <li class="flex flex-col xs:flex-row items-center">
+                        <li
+                            class="flex flex-col xs:flex-row gap-2 items-center"
+                        >
                             <span class="inline-block xs:w-28">暱稱：</span>
                             <input
                                 type="text"
@@ -157,6 +169,16 @@ const handleLogout = async () => {
                                 class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                 v-model="userProfile.nickName"
                             />
+                            <Copy
+                                :size="32"
+                                class="cursor-pointer border rounded-md p-1"
+                                @click="
+                                    copyToClipboard(
+                                        userProfile.nickName,
+                                        '暱稱已複製！'
+                                    )
+                                "
+                            ></Copy>
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">寶幣餘額：</span>
@@ -204,7 +226,7 @@ const handleLogout = async () => {
                 </div>
             </div>
 
-            <div class="flex justify-center items-end">
+            <div class="flex justify-center items-end mt-10">
                 <button
                     type="button"
                     class="px-6 py-2 bg-indigo-500 rounded-2xl text-white text-lg font-bold"

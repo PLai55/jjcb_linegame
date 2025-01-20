@@ -1,20 +1,25 @@
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useAuthStore } from '@/stores/useAuthStore';
 import axios from 'axios';
 
+// 讀取環境變數
+const API_ENV = import.meta.env.VITE_APP_ENV || 'dev'; // 預設為 "dev"
+
+// 設定不同環境的 API URL
+const BASE_URL_MAP = {
+    dev: import.meta.env.VITE_GO_API_BASE_URL || '/goapi',
+    uat: import.meta.env.VITE_GO_API_BASE_URL,
+    production: import.meta.env.VITE_GO_API_BASE_URL
+};
+
+const BASE_URL = BASE_URL_MAP[API_ENV] || '/goapi';
+
 const fetchService = axios.create({
-    baseURL:
-        process.env.NODE_ENV === 'production'
-            ? import.meta.env.VITE_GO_API_BASE_URL
-            : '/goapi'
+    baseURL: BASE_URL
 });
 
 fetchService.interceptors.request.use((config) => {
     const uStore = useUserInfoStore();
     const token = uStore.officialProfile.token;
-    // const authStore = useAuthStore();
-    // const token = authStore.token;
-    console.log('token', `${token}`);
     if (token) {
         config.headers['pToken'] = token;
     }

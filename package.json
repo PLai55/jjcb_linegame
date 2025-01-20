@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --mode dev",
-    "start": "vite --mode production",
     "preview": "vite preview",
-    "build:dev": "vite build --mode dev",
+    "build:dev": "vite build --mode dev --emptyOutDir",
+    "build:uat": "vite build --mode uat --emptyOutDir",
     "build:prod": "vite build --mode production --emptyOutDir",
     "test:unit": "vitest",
     "format": "prettier --write \"src/**/*.js\" \"src/**/*.vue\""
@@ -34,6 +34,7 @@
     "@vitejs/plugin-vue": "^5.2.1",
     "@vue/test-utils": "^2.4.6",
     "autoprefixer": "^10.4.20",
+    "eruda": "^3.4.1",
     "eslint": "^9.16.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.2.1",
