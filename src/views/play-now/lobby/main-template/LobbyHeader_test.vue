@@ -274,8 +274,22 @@ onActivated(() => {
                 >
                     {{ officialProfile.nickName }}
                 </div>
+
                 <span
-                    class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
+                    class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px] cursor-pointer"
+                    @click="
+                        () => {
+                            openPopupMidair(
+                                'VIP',
+                                defineAsyncComponent(
+                                    () =>
+                                        import(
+                                            '@/views/play-now/lobby/v1/nav-views/VipInfo.vue'
+                                        )
+                                )
+                            );
+                        }
+                    "
                 >
                     VIP{{ officialProfile.vip }}
                 </span>
