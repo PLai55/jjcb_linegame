@@ -10,6 +10,7 @@ const promotionsList = [
             '@/assets/images/event/birkin/banner_01.webp',
             import.meta.url
         ).href,
+        link: 'https://lineplaymemberapi.9453vip.com/login',
         name: '例行維護時間公告',
         content:
             '金金財寶娛樂城例行維護時間： <br> 每週二：09:00 ~ 11:00 (UTC+8) <br>如有異動都會在官方LINE@ 中公佈最新消息唷！ <br>遊戲中有任何問題或是建議，請聯繫金金財寶娛樂城LINE官方：@9453VIP<br>金金財寶娛樂城，為您打造最頂級的極致娛樂體驗！'
@@ -25,32 +26,14 @@ const props = defineProps({
 
 const activeTab = ref(props.activeTabProp);
 
-const announcements = ref([]);
-const getAnnouncement = async () => {
-    try {
-        const res = await announcement();
-        if (res.status === 'ok' && res.data?.list) {
-            announcements.value = res.data.list.map((item) => ({
-                ...item,
-                context: item.context.replace(/\n/g, '<br>')
-            }));
-        }
-    } catch (error) {
-        console.error('error', error);
+const announcements = ref([
+    {
+        title: '例行維護時間公告',
+        context:
+            '金金財寶娛樂城例行維護時間： <br> 每週二：09:00 ~ 11:00 (UTC+8) <br>如有異動都會在官方LINE@ 中公佈最新消息唷！ <br>遊戲中有任何問題或是建議，請聯繫金金財寶娛樂城LINE官方：@9453VIP<br>金金財寶娛樂城，為您打造最頂級的極致娛樂體驗！'
     }
-};
+]);
 
-// const promotionsList = ref([]);
-const getPromotion = async () => {
-    try {
-        const res = await promotion();
-        if (res.status === 'ok' && res.data?.list) {
-            promotionsList.value = res.data.list;
-        }
-    } catch (error) {
-        console.error('error', error);
-    }
-};
 watch(
     () => props.activeTabProp,
     (newVal) => {
@@ -63,6 +46,14 @@ const selectMenu = (index) => {
     selectedMenu.value = index;
 };
 
+const handleClick = (item) => {
+    if (item.link) {
+        window.open(item.link, '_blank');
+    } else {
+        openDetail(item);
+    }
+};
+
 const openDetail = (props) => {
     emit(
         'openPopupMidair',
@@ -73,8 +64,8 @@ const openDetail = (props) => {
 };
 
 onMounted(() => {
-    getAnnouncement();
-    getPromotion();
+    // getAnnouncement();
+    // getPromotion();
 });
 </script>
 
@@ -84,28 +75,30 @@ onMounted(() => {
         <div v-if="activeTab === 0" class="promotions content">
             <ul class="promotions-list">
                 <li class="card" v-for="(item, index) in promotionsList">
-                    <button
-                        @click="
-                            () => {
-                                openDetail(item);
-                            }
-                        "
-                    >
-                        <div class="img-wrapper">
-                            <img
-                                :src="item.image"
-                                :alt="item.name"
-                                @error="$event.target.style.display = 'none'"
-                            />
-                            <div class="mask"></div>
-                        </div>
-                        <!-- <div class="promotion-text">
-                            <h4 class="title">{{ item.name }}</h4>
-                            <p class="time font-stretch-90">
-                                {{ item.startTime }} ~ {{ item.endTime }}
-                            </p>
-                        </div> -->
-                    </button>
+                    <div @click="handleClick(item)">
+                        <img
+                            :src="item.image"
+                            :alt="item.name"
+                            @error="$event.target.style.display = 'none'"
+                        />
+                        <a
+                            v-if="item.link"
+                            :href="item.link"
+                            target="_blank"
+                            class="hidden"
+                        />
+                        <button v-else>
+                            <div class="img-wrapper">
+                                <div class="mask"></div>
+                            </div>
+                            <!-- <div class="promotion-text">
+                                <h4 class="title">{{ item.name }}</h4>
+                                <p class="time font-stretch-90">
+                                    {{ item.startTime }} ~ {{ item.endTime }}
+                                </p>
+                            </div> -->
+                        </button>
+                    </div>
                 </li>
             </ul>
         </div>
