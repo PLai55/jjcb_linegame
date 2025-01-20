@@ -55,19 +55,23 @@ const toggleSoundSettings = () => {
 
 const openTermsOfService = () => {
     // 使用者條款
-    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
+    //const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
+    const url = 'https://linegame.9453vip.com/service?tab=Terms';
+
     window.open(url, '_blank');
 };
 
 const openPrivacyPolicy = () => {
-    // 隱私權政策
-    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
+    // 隱私權政策service?tab=Privacy
+    //const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
+    const url = 'https://linegame.9453vip.com/service?tab=Privacy';
     window.open(url, '_blank');
 };
 
 const openGameRule = () => {
     // 遊戲使用規章
-    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
+    const url = 'https://linegame.9453vip.com/service?tab=Rules';
+    //const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
     window.open(url, '_blank');
 };
 
