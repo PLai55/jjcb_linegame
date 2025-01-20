@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, nextTick, watch } from 'vue';
+import { ref, onMounted, nextTick, watch, computed } from 'vue';
 import Banner from '../components/Banner';
 import GameTabs from '../components/games/GameTabs';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
@@ -25,9 +25,19 @@ const { isLoaded, registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
 
+const experienceGame = 2;
 /** 取得遊戲列表 */
 const currentGame = ref(constant.GameTypeList[0]);
 const gameList = ref([]);
+
+const currentGameList = computed(() => {
+    if (currentGame.value.type === 0) {
+        return gameList.value;
+    }
+    return gameList.value.filter(
+        (game) => game.type === currentGame.value.type
+    );
+});
 
 const getGameList = async () => {
     try {
@@ -75,13 +85,6 @@ const isCanPlay = (game) => {
     return myVIPLevel >= game.vip;
 };
 
-watch(
-    () => currentGame.value,
-    async () => {
-        await getGameList();
-    }
-);
-
 onMounted(() => {
     nextTick(async () => {
         emit('componentLoaded');
@@ -119,16 +122,17 @@ onMounted(() => {
             >
                 <!-- 特大圖片 -->
                 <div class="col-span-2 row-span-2">
-                    <div class="relative" @click="goToGame(gameList[0])">
+                    <div class="relative" @click="goToGame(currentGameList[0])">
                         <button type="button">
                             <img
-                                :src="gameList[0].image"
+                                :src="currentGameList[0].image"
                                 alt=""
+                                loading="eager"
                                 class="w-60 h-60 cursor-pointer drop-shadow-xl"
                             />
                         </button>
                         <div
-                            v-if="gameList[0].type === 2"
+                            v-if="currentGameList[0].type === experienceGame"
                             class="absolute top-0 left-0"
                         >
                             <img
@@ -137,29 +141,30 @@ onMounted(() => {
                             />
                         </div>
                         <div
-                            v-if="!isCanPlay(gameList[0])"
+                            v-if="!isCanPlay(currentGameList[0])"
                             class="absolute right-2 bottom-0 flex items-center px-2 rounded-md bg-gradient-yellow"
                         >
                             <Lock class="w-3 h-3 mr-0.5" />
                             <span class="text-xs font-bold">
-                                VIP{{ gameList[0].vip }}
+                                VIP{{ currentGameList[0].vip }}
                             </span>
                         </div>
                     </div>
                 </div>
 
                 <!-- 其他小圖片 -->
-                <div v-for="game in gameList.slice(1)" :key="game.id">
+                <div v-for="game in currentGameList.slice(1)" :key="game.id">
                     <div class="relative" @click="goToGame(game)">
                         <button type="button">
                             <img
+                                loading="eager"
                                 :src="game.image"
                                 alt=""
                                 class="h-28 w-28 cursor-pointer drop-shadow-xl"
                             />
                         </button>
                         <div
-                            v-if="game.type === 2"
+                            v-if="game.type === experienceGame"
                             class="absolute top-0 left-0"
                         >
                             <img
@@ -208,8 +213,10 @@ onMounted(() => {
 <style scoped>
 .main-scroll-area {
     overflow-y: auto;
-    scrollbar-width: none; /* Firefox */
-    -webkit-overflow-scrolling: touch; /* iOS 滾動優化 */
+    scrollbar-width: none;
+    /* Firefox */
+    -webkit-overflow-scrolling: touch;
+    /* iOS 滾動優化 */
 }
 
 /* iOS/Safari 隱藏 scrollbar */
