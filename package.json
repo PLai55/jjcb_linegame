@@ -7,7 +7,7 @@
     "dev": "vite --mode dev",
     "start": "vite --mode production",
     "preview": "vite preview",
-    "build": "vite build --mode dev",
+    "build:dev": "vite build --mode dev",
     "build:prod": "vite build --mode production --emptyOutDir",
     "test:unit": "vitest",
     "format": "prettier --write \"src/**/*.js\" \"src/**/*.vue\""
