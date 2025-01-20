@@ -2,7 +2,7 @@
 import * as api from '@/api/v1/game/game';
 import { Expand } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { onMounted, reactive, ref, useTemplateRef } from 'vue';
+import { computed, onMounted, reactive, ref, useTemplateRef } from 'vue';
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
 import Loading from '@/components/feedback/Loading.vue';
@@ -20,13 +20,18 @@ const activeGame = reactive({
     url: ''
 });
 
-function toggleFullScreen() {
+// 判斷直向橫向
+const isPortrait = computed(() => {
+    return window.matchMedia('(orientation: portrait)').matches;
+});
+
+const toggleFullScreen = () => {
     if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen();
     } else {
         document.exitFullscreen();
     }
-}
+};
 
 const restoreWindowSize = () => {
     if (isLandscapeScreen.value) {
@@ -75,11 +80,8 @@ const leaveGame = async () => {
         };
 
         restoreWindowSize();
-        // router.push('/play-now/lobby_test');
         await api.exchangeCoin();
         await api.leaveGame(params);
-
-        console.log('已退出遊戲');
     } catch (err) {
         console.error(err);
     } finally {
@@ -90,6 +92,7 @@ const leaveGame = async () => {
 const checkIframeOrientation = (iframeURL) => {
     const url = new URL(iframeURL);
     const viewMode = url.searchParams.get('view_mode');
+
     if (viewMode === 'landscape') {
         isLandscapeScreen.value = true;
         const height =
@@ -131,7 +134,8 @@ onBeforeRouteLeave(async (to, from, next) => {
             ref="gameIframe"
             :src="activeGame.url"
             frameborder="0"
-            class="ctrl-game py-2 pb-10 w-dvw h-dvh"
+            class="py-2 pb-10 w-dvw h-dvh"
+            :class="{ 'pb-10': !isPortrait }"
         ></iframe>
         <Loading v-if="isLoading" />
     </div>
