@@ -8,9 +8,7 @@ import {
     provide,
     nextTick,
     onActivated,
-    onUnmounted,
-    computed,
-    reactive
+    onUnmounted
 } from 'vue';
 import iconMoney from '@/assets/images/play-now/icon-coin-01.png';
 import iconMoney02 from '@/assets/images/play-now/icon-coin-02.png';
@@ -18,8 +16,6 @@ import refresh from '@/assets/images/play-now/icon-refresh.png';
 import gear from '@/assets/images/play-now/icon-lobby-gear.png';
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
-import { myVip } from '@/api/member/myVip';
-import { useNickname } from '@/vue-hooks/useNickname';
 import { useAvatar } from '@/vue-hooks/useAvatar';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
@@ -29,103 +25,30 @@ import {
     isSoundsOpen,
     defaultInit
 } from '@/utils/soundsManager';
-import { useLoading } from '@/vue-hooks/useLoading';
-import { myMoney } from '@/api/member/wallet/myMoney';
-import { memberMe } from '@/api/member/memberMe';
-import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
-import { useMyCoins } from '@/vue-hooks/useMyCoins';
 
-import * as api from '@/api/v1/member/member';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 
-const emit = defineEmits(['componentLoaded']);
-
-const authStore = useAuthStore();
-const token = authStore.token;
-
-const { money, fortuneMoney, updateCoins } = useMyCoins();
-
-const vipLevel = ref(0);
-const { nickname } = useNickname();
-const { avatar } = useAvatar();
-const coinUpdateReminder = ref(null);
-
-const getMyVipLevel = async () => {
-    try {
-        const response = await myVip(token);
-        // console.log('myVip API Response: ', response);
-
-        if (response.status === 'ok') {
-            vipLevel.value = response.data.level;
-        }
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
-};
-
-const getMyNickname = async () => {
-    try {
-        const response = await memberMe(token);
-        // console.log('mamberMe API Response: ', response);
-        if (response.status === 'ok') {
-            nickname.value = response.data.name;
-            if (response.data.name === '') {
-                nickname.value = '我沒暱稱';
-            }
-        }
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
-};
-
-const loadData = async () => {
-    // await updateCoins();
-    // await getMyVipLevel();
-    // await getMyNickname();
-};
-
-const { officialProfile } = storeToRefs(useUserInfoStore());
-
-const refreshCoin = async () => {
-    try {
-        const refreshBtn = document.querySelector('.btn-reflash img');
-        if (refreshBtn) {
-            refreshBtn.classList.add('rotate-animation');
-        }
-        const { updateCoin } = useUserInfoStore();
-        await updateCoin();
-
-        // 延遲移除動畫
-        setTimeout(() => {
-            if (refreshBtn) {
-                refreshBtn.classList.remove('rotate-animation');
-            }
-        }, 1000);
-    } catch (err) {
-        console.error(err);
-    }
-};
-
-onMounted(async () => {
-    // await loadData();
-    await getUserInfo();
-    nextTick(() => {
-        emit('componentLoaded');
-    });
-});
-// =======================================
-// 點擊頭像: 顯示彈窗, 個人中心的分頁、標題、內容
-// 點擊設定: 顯示彈窗，設定的標題、內容
-// =======================================
 const item = shallowRef([
     {
         content: defineAsyncComponent(() => import('../v1/nav-views/Mine.vue')),
         title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
         defaultActiveIndex: 0
+    },
+    {
+        content: defineAsyncComponent(
+            () => import('../v1/nav-views/Charge.vue')
+        ),
+        title: '商城'
     }
 ]);
 
+const emit = defineEmits(['componentLoaded']);
+
+const { officialProfile } = storeToRefs(useUserInfoStore());
+const { avatar } = useAvatar();
+const coinUpdateReminder = ref(null);
+const showPopup = ref(false);
 const currentTitle = ref(null);
 const currentContent = shallowRef(null);
 const showMyProfile = ref(false);
@@ -133,8 +56,6 @@ const showMyProfile = ref(false);
 const midairCurrentTitle = ref(null);
 const midairCurrentContent = shallowRef(null);
 const showPopupMidair = ref(false);
-
-const showSetting = ref(false);
 const activeIndex = ref(0);
 
 function openMyProfile() {
@@ -146,13 +67,37 @@ function openMyProfile() {
     currentTitle.value = item.value[0].title;
     currentContent.value = item.value[0].content;
 
-    if (Array.isArray(item.title) && item.defaultActiveIndex !== undefined) {
-        activeIndex.value = item.defaultActiveIndex;
+    if (
+        Array.isArray(item.value[0].title) &&
+        item.value[0].defaultActiveIndex !== undefined
+    ) {
+        activeIndex.value = item.value[0].defaultActiveIndex;
     } else {
         activeIndex.value = 0;
     }
 
-    showMyProfile.value = true;
+    showPopup.value = true;
+}
+
+function openTopup() {
+    if (isSoundsOpen.value) {
+        normalBtnSound.currentTime = 0;
+        normalBtnSound.play();
+    }
+
+    currentTitle.value = item.value[1].title;
+    currentContent.value = item.value[1].content;
+
+    if (
+        Array.isArray(item.value[1].title) &&
+        item.value[1].defaultActiveIndex !== undefined
+    ) {
+        activeIndex.value = item.value[1].defaultActiveIndex;
+    } else {
+        activeIndex.value = 0;
+    }
+
+    showPopup.value = true;
 }
 
 const openSetting = () => {
@@ -179,16 +124,8 @@ const handleBGMPlayingDefault = () => {
     if (localStorage.getItem('is_bgm_playing') === null) {
         const { data: defaultVal } = useLocalStorage('is_bgm_playing', true); // 默認設置為 true
         isBGMPlayingRef.value = defaultVal.value;
-        // console.log(
-        //     'localStorage 沒有值，視同第一次登入，替用戶預設開啟背景音樂: ',
-        //     isBGMPlayingRef.value
-        // );
     } else {
         isBGMPlayingRef.value = useLocalStorage.read('is_bgm_playing');
-        // console.log(
-        //     'localStorage 有值 is_bgm_playing: ',
-        //     isBGMPlayingRef.value
-        // );
     }
 
     // 設置背景音樂播放狀態
@@ -196,6 +133,26 @@ const handleBGMPlayingDefault = () => {
         BGMPlay();
     } else if (!isBGMPlayingRef.value && isBGMPlaying()) {
         BGMStop();
+    }
+};
+
+const refreshCoin = async () => {
+    try {
+        const refreshBtn = document.querySelector('.btn-reflash img');
+        if (refreshBtn) {
+            refreshBtn.classList.add('rotate-animation');
+        }
+        const { updateCoin } = useUserInfoStore();
+        await updateCoin();
+
+        // 延遲移除動畫
+        setTimeout(() => {
+            if (refreshBtn) {
+                refreshBtn.classList.remove('rotate-animation');
+            }
+        }, 1000);
+    } catch (err) {
+        console.error(err);
     }
 };
 
@@ -238,6 +195,10 @@ onMounted(() => {
         },
         10 * 60 * 1000
     );
+
+    nextTick(() => {
+        emit('componentLoaded');
+    });
 });
 
 onUnmounted(() => {
@@ -262,11 +223,6 @@ onActivated(() => {
                 @click="openMyProfile"
             >
                 <img :src="avatar" alt="" class="w-full h-full rounded-full" />
-                <!-- 
-                <div
-                    class="w-[10px] h-[10px] rounded-full bg-[#fb5723] absolute top-0 left-0 mt-[-2px] ml-[-2px] border border-solid border-[#fff8e4]"
-                ></div>
-                -->
             </div>
             <div class="m-0 p-0 text-left ml-[2px]">
                 <div
@@ -274,22 +230,8 @@ onActivated(() => {
                 >
                     {{ officialProfile.nickName }}
                 </div>
-
                 <span
-                    class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px] cursor-pointer"
-                    @click="
-                        () => {
-                            openPopupMidair(
-                                'VIP',
-                                defineAsyncComponent(
-                                    () =>
-                                        import(
-                                            '@/views/play-now/lobby/v1/nav-views/VipInfo.vue'
-                                        )
-                                )
-                            );
-                        }
-                    "
+                    class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
                 >
                     VIP{{ officialProfile.vip }}
                 </span>
@@ -298,7 +240,7 @@ onActivated(() => {
 
         <!-- RIGHT AREA: 用戶寶幣 & 設定 -->
         <div class="flex justify-end items-center flex-row text-[#fff8e4]">
-            <div class="flex flex-col w-fit">
+            <div class="flex flex-col w-fit cursor-pointer" @click="openTopup">
                 <!-- 添加 w-fit -->
                 <!-- money 01 (Gold) -->
                 <div
@@ -396,11 +338,11 @@ onActivated(() => {
     </Transition>
 
     <PopupBox
-        :isOpen="showMyProfile"
+        :isOpen="showPopup"
         :titleComponent="currentTitle"
         :contentComponent="currentContent"
         :activeTab="activeIndex"
-        @close="showMyProfile = false"
+        @close="showPopup = false"
         @openPopupMidair="openPopupMidair"
     />
 
