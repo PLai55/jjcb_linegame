@@ -9,28 +9,44 @@ import {
 } from 'vue';
 import { useRouter } from 'vue-router';
 import { ChevronRight, ChevronDown } from 'lucide-vue-next';
-import { useLogout } from '@/vue-hooks/useLogout';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { BGMPlay, BGMStop } from '@/utils/bgmManager';
 import { isSoundsOpen } from '@/utils/soundsManager';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
 import giftIcon from '@/assets/images/play-now/gift-icon.png';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { logout } from '@/api/login/line';
 
 const logoutBtnOutAnimate = ref(false);
 
 const emit = defineEmits(['openPopupMidair']);
+const uStore = useUserInfoStore();
 
 // 登出並導航至登入頁
 const router = useRouter();
-const logout = async () => {
-    // 觸發動畫
-    logoutBtnOutAnimate.value = true;
+// 觸發動畫
+const handleLogout = async () => {
+    try {
+        const reuslt = confirm('確定要登出嗎？');
 
-    setTimeout(async () => {
-        await useLogout();
-        router.push('/play-now/login');
-    }, 300);
+        if (reuslt) {
+            logoutBtnOutAnimate.value = true;
+
+            const { amountFree, amountPay, token } = uStore.officialProfile;
+            const params = {
+                amount_free: amountFree,
+                amount_pay: amountPay,
+                token: token,
+                trace_id: ''
+            };
+            await logout(params);
+            uStore.userLogout();
+            router.push('/play-now/login');
+        }
+    } catch (err) {
+        console.error(err);
+    }
 };
 
 const isSoundSettingsOpen = ref(false);
@@ -153,7 +169,7 @@ watch(isBGMPlaying, (newVal) => {
             >
                 <GenericBtn
                     size="small"
-                    @click="logout"
+                    @click="handleLogout"
                     color="green"
                     text="登出"
                 />

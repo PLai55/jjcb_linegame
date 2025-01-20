@@ -1,34 +1,27 @@
 <script setup>
 import { ref } from 'vue';
-import { AlignJustify, X } from 'lucide-vue-next';
+import { AlignJustify, X, Mail } from 'lucide-vue-next';
 import { RouterLink } from 'vue-router';
 import {
     officialMenuItems,
     officialLoginItem,
     playNowItem
 } from '@/router/index.js';
+import { openPlayNow, getVIPImage } from '@/utils/common';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
-const openPlayNow = () => {
-    const url = '/play-now/login';
-    const windowWidth = 430;
-    const windowHeight = 900;
-    const left = (screen.width - windowWidth) / 2;
-    const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=0,left=${left}`;
-    window.open(url, '_blank', options);
-};
+const uStore = useUserInfoStore();
 
 const props = defineProps(['modelValue']);
 const emit = defineEmits(['update:modelValue']);
 
 const isMenuOpen = ref(props.modelValue);
 const openMenu = () => {
-    console.log('open menu');
     isMenuOpen.value = true;
     emit('update:modelValue', isMenuOpen.value);
 };
 
 const closeMenu = () => {
-    console.log('close menu');
     isMenuOpen.value = false;
     emit('update:modelValue', isMenuOpen.value);
 };
@@ -58,6 +51,7 @@ const closeMenu = () => {
                         v-for="item in officialMenuItems"
                         :key="item.label"
                         :to="item.path"
+                        @click="isMenuOpen = false"
                         class="font-extrabold"
                     >
                         <li
@@ -78,15 +72,34 @@ const closeMenu = () => {
 
             <div class="w-full h-fit top-0 mt-[120px]">
                 <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
-                    <li class="btn-login px-[26px] mt-[12px] font-stretch-90">
-                        <RouterLink
-                            :to="officialLoginItem.path"
-                            class="font-bold"
+                    <li
+                        v-if="!uStore.isLoggin"
+                        class="btn-login px-6 mt-3 font-stretch-90"
+                    >
+                        <a
+                            @click="uStore.dialog.register = true"
+                            class="cursor-pointer font-bold"
                         >
                             {{ officialLoginItem.label }}
+                        </a>
+                    </li>
+                    <li class="px-6 font-stretch-90" v-else>
+                        <RouterLink to="/personal-center">
+                            <div class="flex flex-col">
+                                <img
+                                    class="w-20 h-10"
+                                    :src="
+                                        getVIPImage(uStore.officialProfile.vip)
+                                    "
+                                    alt="VIP Level"
+                                />
+                                <span class="font-bold text-lg text-red-600">
+                                    {{ uStore.officialProfile.nickName }}
+                                </span>
+                            </div>
                         </RouterLink>
                     </li>
-                    <li class="px-[26px] pt-[12px]">
+                    <li class="px-6 pt-3">
                         <button
                             type="button"
                             @click="openPlayNow"
@@ -96,6 +109,40 @@ const closeMenu = () => {
                         </button>
                     </li>
                 </ul>
+            </div>
+            <div class="flex flex-col text-left text-sm pl-7 gap-y-4 mt-4">
+                <a
+                    href="mailto:CS@9453VIP.com"
+                    class="flex items-center gap-x-2 w-fit"
+                >
+                    <Mail :size="32" class="text-white" />
+                    <div class="flex flex-col">
+                        <span class="text-shadow-custom text-yellow-300">
+                            客服信箱
+                        </span>
+                        <span class="text-shadow-custom text-white">
+                            CS@9453vip.com
+                        </span>
+                    </div>
+                </a>
+                <a
+                    href="mailto:CS@9453VIP.com"
+                    class="flex items-center gap-x-2 w-fit"
+                >
+                    <img
+                        src="@/assets/images/official/line.png"
+                        class="w-8 h-8"
+                        alt="LINE"
+                    />
+                    <div class="flex flex-col">
+                        <span class="text-shadow-custom text-yellow-300">
+                            官方LINE@
+                        </span>
+                        <span class="text-shadow-custom text-white">
+                            @9453vip
+                        </span>
+                    </div>
+                </a>
             </div>
         </div>
     </div>

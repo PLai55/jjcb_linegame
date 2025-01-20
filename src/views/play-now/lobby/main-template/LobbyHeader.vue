@@ -141,9 +141,9 @@ const getMyNickname = async () => {
 };
 
 const loadData = async () => {
-    await updateCoins();
-    await getMyVipLevel();
-    await getMyNickname();
+    // await updateCoins();
+    // await getMyVipLevel();
+    // await getMyNickname();
 };
 
 onMounted(async () => {
@@ -169,7 +169,7 @@ watch(
 // =======================================
 const item = shallowRef([
     {
-        content: defineAsyncComponent(() => import('../nav-views/Mine.vue')),
+        content: defineAsyncComponent(() => import('../v1/nav-views/Mine.vue')),
         title: ['個人中心', '遊戲紀錄'],
         defaultActiveIndex: 0
     }

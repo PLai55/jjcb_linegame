@@ -1,0 +1,142 @@
+<script setup>
+import * as api from '@/api/v1/game/game';
+import { Expand } from 'lucide-vue-next';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { computed, onMounted, reactive, ref, useTemplateRef } from 'vue';
+import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
+import { BGMStop } from '@/utils/bgmManager';
+import Loading from '@/components/feedback/Loading.vue';
+const route = useRoute();
+const router = useRouter();
+const uStore = useUserInfoStore();
+
+const gameIframe = useTemplateRef('gameIframe');
+const originalWidth = ref(window.outerWidth);
+const originalHeight = ref(window.outerHeight);
+const isLandscapeScreen = ref(false);
+const isLoading = ref(false);
+const activeGame = reactive({
+    id: '',
+    url: ''
+});
+
+// 判斷直向橫向
+const isPortrait = computed(() => {
+    return window.matchMedia('(orientation: portrait)').matches;
+});
+
+const toggleFullScreen = () => {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+    } else {
+        document.exitFullscreen();
+    }
+};
+
+const restoreWindowSize = () => {
+    if (isLandscapeScreen.value) {
+        window.resizeTo(originalWidth.value, originalHeight.value);
+        isLandscapeScreen.value = false;
+    }
+};
+
+/** 選擇遊戲 */
+const getGameEnterance = async () => {
+    try {
+        const { id } = route.query;
+        router.replace({ path: window.location.pathname, query: {} });
+        const params = {
+            id: id,
+            gameType: uStore.deviceType,
+            locale: 'zh-tw'
+        };
+        const result = await api.getGameTicket(params);
+
+        const { url } = result.data.data;
+
+        if (url) {
+            BGMStop();
+
+            await api.enterGame();
+            activeGame.id = id;
+            activeGame.url = url;
+
+            checkIframeOrientation(url);
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+// step 1. 通知後端離開遊戲
+// step 2. 離開後將遊戲幣轉回平台
+const leaveGame = async () => {
+    try {
+        isLoading.value = true;
+        const params = {
+            id: activeGame.id,
+            gameType: uStore.deviceType,
+            locale: 'zh-tw'
+        };
+
+        restoreWindowSize();
+        await api.exchangeCoin();
+        await api.leaveGame(params);
+    } catch (err) {
+        console.error(err);
+    } finally {
+        isLoading.value = false;
+    }
+};
+
+const checkIframeOrientation = (iframeURL) => {
+    const url = new URL(iframeURL);
+    const viewMode = url.searchParams.get('view_mode');
+
+    if (viewMode === 'landscape') {
+        isLandscapeScreen.value = true;
+        const height =
+            gameIframe.value.contentWindow.document.body.scrollHeight;
+        const width = gameIframe.value.contentWindow.document.body.scrollWidth;
+
+        // 橫向 寬高相反
+        window.resizeTo(height, width);
+    }
+};
+
+onMounted(async () => {
+    await getGameEnterance();
+});
+
+onBeforeRouteLeave(async (to, from, next) => {
+    const confirmLeave = confirm('確定要退出遊戲嗎？');
+    if (confirmLeave) {
+        await leaveGame();
+        next();
+    } else {
+        next(false);
+    }
+});
+</script>
+<template>
+    <div class="flex justify-center items-center h-full">
+        <div
+            class="w-dvw fixed top-0 backdrop-blur bg-white/20 flex justify-between p-2"
+        >
+            <RouterLink to="lobby" class="bg-white rounded-xl px-2">
+                回到大廳
+            </RouterLink>
+            <button type="button" class="bg-white rounded-xl p-1">
+                <Expand class="h-4 w-4" @click="toggleFullScreen" />
+            </button>
+        </div>
+        <iframe
+            ref="gameIframe"
+            :src="activeGame.url"
+            frameborder="0"
+            class="py-2 pb-10 w-dvw h-dvh"
+            :class="{ 'pb-10': !isPortrait }"
+        ></iframe>
+        <Loading v-if="isLoading" />
+    </div>
+</template>

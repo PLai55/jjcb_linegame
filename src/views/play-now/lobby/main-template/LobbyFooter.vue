@@ -5,11 +5,12 @@ import {
     defineAsyncComponent,
     onMounted,
     computed,
-    hydrateOnVisible
+    hydrateOnVisible,
+    markRaw
 } from 'vue';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { Apple, Gift, Store, Mail, User } from 'lucide-vue-next';
-import PopupBox from '@/components/feedback/PopupBox';
+import PopupBox from '@/components/feedback/PopupBox_test';
 import FooterIcon from '../components/footer/FooterIcon';
 import { useLoading } from '@/vue-hooks/useLoading';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
@@ -30,32 +31,35 @@ const menuItems = shallowRef([
     {
         icon: 'gift',
         text: '贈禮',
-        content: defineAsyncComponent(() => import('../nav-views/Gift.vue')),
+        content: defineAsyncComponent(() => import('../v1/nav-views/Gift.vue')),
         title: '贈禮'
     },
     {
         icon: 'shop',
         text: '商城',
-        content: defineAsyncComponent(() => import('../nav-views/Charge.vue')),
+        content: markRaw(
+            defineAsyncComponent(() => import('../v1/nav-views/Charge.vue'))
+        ),
         title: '商城'
     },
     {
         icon: 'chat',
         text: '聊天',
-        content: defineAsyncComponent(() => import('../nav-views/Chat.vue')),
+        content: defineAsyncComponent(() => import('../v1/nav-views/Chat.vue')),
         title: '聊天'
     },
     {
         icon: 'profile',
         text: '我的',
-        content: defineAsyncComponent(() => import('../nav-views/Mine.vue')),
-        title: ['個人中心', '遊戲紀錄'],
+        content: defineAsyncComponent(() => import('../v1/nav-views/Mine.vue')),
+        title: ['個人中心', '遊戲紀錄', '遊戲中心'],
         defaultActiveIndex: 0
     }
 ]);
 
 const currentTitleText = ref(null);
 const currentTitle = ref(null);
+const currentPageData = ref(null);
 const currentContent = shallowRef(null);
 const showPopup = ref(false);
 const setReturnable = ref(false);
@@ -106,6 +110,7 @@ function openPopup(item) {
 
 // 處理 PopupBox 的頁面導航
 function navigateToPage(pageInfo) {
+    console.log(pageInfo);
     const currentLevel =
         pageStack.value.length > 0
             ? pageStack.value[pageStack.value.length - 1].level
@@ -119,6 +124,9 @@ function navigateToPage(pageInfo) {
     currentTitleText.value = pageInfo.titleText;
     currentTitle.value = pageInfo.title;
     currentContent.value = pageInfo.content;
+    if (pageInfo.pageData) {
+        currentPageData.value = pageInfo.pageData;
+    }
 
     if (
         Array.isArray(pageInfo.title) &&
@@ -222,6 +230,7 @@ onMounted(async () => {
         :onBack="handleBack"
         @openPopupMidair="openPopupMidair"
         :setReturnable="setReturnableStatus"
+        :pageData="currentPageData"
     />
 
     <PopupBoxMidair

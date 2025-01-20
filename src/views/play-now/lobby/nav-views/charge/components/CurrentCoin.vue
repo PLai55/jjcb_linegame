@@ -1,13 +1,20 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import coinIcon from '@/assets/images/play-now/icon-coin-01.png';
 import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
 import { myMoney } from '@/api/member/wallet/myMoney';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
 
 const authStore = useAuthStore();
 const token = authStore.token;
+const { updateUserInformation } = useUserInfoStore();
 
+const coin = computed(() => {
+    const { officialProfile } = storeToRefs(useUserInfoStore());
+    return officialProfile.value.amountPay;
+});
 const money = ref(0);
 
 const getMoneyBackFirst = async () => {
@@ -33,8 +40,9 @@ const getMyMoney = async () => {
 
 onMounted(async () => {
     try {
-        await getMoneyBackFirst();
-        await getMyMoney();
+        await updateUserInformation();
+        // await getMoneyBackFirst();
+        // await getMyMoney();
     } catch (error) {
         console.error('Fetching API Error: ', error);
     }
@@ -51,7 +59,7 @@ onMounted(async () => {
             </div>
             <div class="flex flex-col place-items-start leading-4">
                 <div class="text-[#fff]">當前寶幣</div>
-                <div class="coin-text">{{ money }} 點</div>
+                <div class="coin-text">{{ coin }} 點</div>
             </div>
         </div>
     </div>

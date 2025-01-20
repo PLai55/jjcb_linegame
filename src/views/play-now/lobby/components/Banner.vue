@@ -58,7 +58,8 @@ onMounted(() => {
 
 <template>
     <div id="banner" class="w-full h-[177px] mt-[56px]">
-        <Carousel :autoplay="0" :wrap-around="true">
+        <Carousel :autoplay="3000" :wrap-around="true">
+            <!-- 將這裡的數字改為你想要的切換速度 -->
             <Slide v-for="(banner, index) in banners" :key="banner.id">
                 <div
                     class="carousel__item w-full h-full overflow-hidden bg-[#001b3b] m-0 p-0"

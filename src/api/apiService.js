@@ -1,3 +1,4 @@
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import axios from 'axios';
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL;
@@ -6,12 +7,15 @@ const apiService = axios.create({
     baseURL: apiUrl
 });
 
-// const apiService = axios.create({
-//     baseURL: apiUrl,
-//     headers: {
-//         'Content-Type': 'application/json'
-//     }
-// });
+apiService.interceptors.request.use((config) => {
+    const uStore = useUserInfoStore();
+    const token = uStore.officialProfile.token;
+
+    if (token) {
+        config.headers['pToken'] = token;
+    }
+    return config;
+});
 
 /**
  * 通用請求方法
@@ -49,7 +53,8 @@ apiService.request = async function (
                 `${method.toUpperCase()} ${url} API Error 401: Unauthorized`
             );
             // API 401 皆強制登出，導向登入頁
-            window.location.href = '/play-now/login';
+            console.log('loign-error');
+            //window.location.href = '/play-now/login';
         } else if (error.response && error.response.status === 413) {
             console.error(
                 `${method.toUpperCase()} ${url} API Error 413: Payload Too Large`

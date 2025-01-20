@@ -1,30 +1,22 @@
-import BGMPathOne from '@/assets/media/pineapple_music_01.wav';
-import BGMPathTwo from '@/assets/media/pineapple_music_02.wav';
+import BGMPath from '@/assets/media/background.mp3';
 
 let isBGMAlreadyPlaying = false;
 
-const BGMOne = new Audio(BGMPathOne);
-const BGMTwo = new Audio(BGMPathTwo);
-
-BGMOne.loop = false;
-BGMTwo.loop = false;
-
-BGMOne.addEventListener('ended', () => {
-    BGMTwo.play().catch((error) => {
-        console.error('自動播放被阻止：', error);
-    });
-});
-
-BGMTwo.addEventListener('ended', () => {
-    BGMOne.play().catch((error) => {
-        console.error('自動播放被阻止：', error);
-    });
-});
+const BGM = new Audio(BGMPath);
+BGM.loop = false;
 
 export function BGMPlay() {
     if (!isBGMAlreadyPlaying) {
-        BGMOne.play().catch((error) => {
+        BGM.play().catch((error) => {
             console.error('自動播放被阻止：', error);
+            document.addEventListener(
+                'click',
+                () => {
+                    BGM.play();
+                    localStorage.setItem('is_bgm_playing', 'true');
+                },
+                { once: true }
+            );
         });
         isBGMAlreadyPlaying = true;
     }
@@ -32,10 +24,8 @@ export function BGMPlay() {
 
 export function BGMStop() {
     if (isBGMAlreadyPlaying) {
-        BGMOne.pause();
-        BGMTwo.pause();
-        BGMOne.currentTime = 0;
-        BGMTwo.currentTime = 0;
+        BGM.pause();
+        BGM.currentTime = 0;
         isBGMAlreadyPlaying = false;
     }
 }

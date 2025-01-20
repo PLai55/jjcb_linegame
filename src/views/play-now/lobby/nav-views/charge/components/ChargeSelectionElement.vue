@@ -13,20 +13,21 @@ const props = defineProps({
     <div
         class="flex w-full h-20 justify-between place-items-end pb-7 bg-[url('@/assets/images/play-now/store/store-shelf.png')] bg-contain bg-no-repeat bg-center"
     >
-        <div class="h-[40px] w-[75px] cash-coin leading-[35px] text-[14px]">
-            {{ props.cash }}
+        <div
+            class="h-[40px] place-items-center w-[125px] game-coin flex justify-between text-[14px] px-2"
+        >
+            <img :src="gameCoin" />
+            {{ props.coin }}
         </div>
+
         <div class="flex-1 h-[50px]">
             <img
                 :src="props.img"
                 class="w-full h-full object-scale-down origin-bottom"
             />
         </div>
-        <div
-            class="h-[40px] place-items-center w-[125px] game-coin flex justify-between text-[14px] px-2"
-        >
-            <img :src="gameCoin" />
-            {{ props.coin }}
+        <div class="h-[40px] w-[75px] cash-coin leading-[35px] text-[14px]">
+            {{ props.cash }}
         </div>
         <div v-if="!props.hideBuyBtn" class="ml-3">
             <GenericBtn

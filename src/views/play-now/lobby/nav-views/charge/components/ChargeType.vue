@@ -1,7 +1,7 @@
 <script setup>
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
 const props = defineProps({
-    src: String,
+    src: [String, URL],
     text: String
 });
 </script>

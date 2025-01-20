@@ -1,0 +1,302 @@
+[
+    {
+        "id": 1,
+        "name": "孫行者",
+        "type": 1,
+        "image": "sun-wukong.webp"
+    },
+    {
+        "id": 2,
+        "name": "戰神賽特",
+        "type": 1,
+        "image": "storm-of-seth.webp"
+    },
+    {
+        "id": 3,
+        "name": "惡魔血域",
+        "type": 1,
+        "image": "curse-and-rebirth.webp"
+    },
+    {
+        "id": 4,
+        "name": "三星報喜",
+        "type": 1,
+        "image": "the3stars.webp"
+    },
+    {
+        "id": 5,
+        "name": "仙境狂想曲",
+        "type": 1,
+        "image": "crazy-alice.webp"
+    },
+    {
+        "id": 6,
+        "name": "魔龍之戰",
+        "type": 1,
+        "image": "demon-dragon.webp"
+    },
+    {
+        "id": 7,
+        "name": "狐群勾搭",
+        "type": 1,
+        "image": "fox.webp"
+    },
+    {
+        "id": 8,
+        "name": "暴雪獵手",
+        "type": 1,
+        "image": "blizzard-hunter.webp"
+    },
+    {
+        "id": 9,
+        "name": "金蓮三缺一",
+        "type": 1,
+        "image": "jinline-pan.webp"
+    },
+    {
+        "id": 10,
+        "name": "福氣神龍",
+        "type": 1,
+        "image": "lucky-dragon.webp"
+    },
+    {
+        "id": 11,
+        "name": "雄太的壽司",
+        "type": 1,
+        "image": "sushi.webp"
+    },
+    {
+        "id": 12,
+        "name": "原始蛋疼人",
+        "type": 1,
+        "image": "barbarian.webp"
+    },
+    {
+        "id": 13,
+        "name": "天狗祭",
+        "type": 1,
+        "image": "tengu-festival.webp"
+    },
+    {
+        "id": 14,
+        "name": "神龍寶藏",
+        "type": 2,
+        "image": "dragon-teasure.webp"
+    },
+    {
+        "id": 15,
+        "name": "波賽東捕魚",
+        "type": 2,
+        "image": "poseidon-fish.webp"
+    },
+    {
+        "id": 16,
+        "name": "海盜捕魚",
+        "type": 2,
+        "image": "corsair-fish.webp"
+    },
+    {
+        "id": 17,
+        "name": "龍王捕魚",
+        "type": 2,
+        "image": "dragon-fish.webp"
+    },
+    {
+        "id": 18,
+        "name": "3D捕魚",
+        "type": 2,
+        "image": "3d-fish.webp"
+    },
+    {
+        "id": 19,
+        "name": "福神捕魚",
+        "type": 2,
+        "image": "luckygod-fish.webp"
+    },
+    {
+        "id": 20,
+        "name": "搖錢樹捕魚",
+        "type": 2,
+        "image": "moneytree-fish.webp"
+    },
+    {
+        "id": 21,
+        "name": "李逵劈魚",
+        "type": 2,
+        "image": "likui-fish.webp"
+    },
+    {
+        "id": 22,
+        "name": "復古捕魚",
+        "type": 2,
+        "image": "retro-fish.webp"
+    },
+    {
+        "id": 23,
+        "name": "街機捕魚",
+        "type": 2,
+        "image": "arcade-fish.webp"
+    },
+    {
+        "id": 24,
+        "name": "創世捕魚",
+        "type": 2,
+        "image": "creation-fish.webp"
+    },
+    {
+        "id": 25,
+        "name": "台灣麻將",
+        "type": 3,
+        "image": "majong.webp"
+    },
+    {
+        "id": 26,
+        "name": "搶莊妞妞",
+        "type": 3,
+        "image": "banker-niuniu.webp"
+    },
+    {
+        "id": 27,
+        "name": "通比妞妞",
+        "type": 3,
+        "image": "casino-niuniu.webp"
+    },
+    {
+        "id": 28,
+        "name": "搶莊牛牛",
+        "type": 3,
+        "image": "banker-niuniu2.webp"
+    },
+    {
+        "id": 29,
+        "name": "加倍鬥地主",
+        "type": 3,
+        "image": "double-doudizhu.webp"
+    },
+    {
+        "id": 30,
+        "name": "百人牛牛",
+        "type": 3,
+        "image": "hundred-people-bull.webp"
+    },
+    {
+        "id": 31,
+        "name": "新版鬥地主",
+        "type": 3,
+        "image": "new-doudizhu.webp"
+    },
+    {
+        "id": 32,
+        "name": "血戰到底",
+        "type": 3,
+        "image": "blood.webp"
+    },
+    {
+        "id": 33,
+        "name": "十三水",
+        "type": 3,
+        "image": "jack-of-clubs.webp"
+    },
+    {
+        "id": 34,
+        "name": "二十一點",
+        "type": 3,
+        "image": "blackjack.webp"
+    },
+    {
+        "id": 35,
+        "name": "多才多福",
+        "type": 3,
+        "image": "wealth.webp"
+    },
+    {
+        "id": 36,
+        "name": "經典搶莊牛牛",
+        "type": 3,
+        "image": "classic-bankerbull.webp"
+    },
+    {
+        "id": 37,
+        "name": "二人麻將",
+        "type": 3,
+        "image": "mahjong-for-two.webp"
+    },
+    {
+        "id": 38,
+        "name": "二八槓",
+        "type": 3,
+        "image": "28.webp"
+    },
+    {
+        "id": 39,
+        "name": "牛牛大吃小",
+        "type": 3,
+        "image": "tbnncx.webp"
+    },
+    {
+        "id": 40,
+        "name": "推筒子",
+        "type": 3,
+        "image": "push-tube.webp"
+    },
+    {
+        "id": 41,
+        "name": "通比牛牛",
+        "type": 3,
+        "image": "casino-niuniu2.webp"
+    },
+    {
+        "id": 42,
+        "name": "鑽石永恆",
+        "type": 3,
+        "image": "diamond.webp"
+    },
+    {
+        "id": 43,
+        "name": "卡五星麻將",
+        "type": 3,
+        "image": "fivestar-mahjong.webp"
+    },
+    {
+        "id": 44,
+        "name": "激鬥泡泡糖",
+        "type": 4,
+        "image": "bubble-gum.webp"
+    },
+    {
+        "id": 45,
+        "name": "百家樂",
+        "type": 4,
+        "image": "baccarat.webp"
+    },
+    {
+        "id": 46,
+        "name": "龍虎",
+        "type": 4,
+        "image": "dragon-tiger.webp"
+    },
+    {
+        "id": 47,
+        "name": "炸金花",
+        "type": 4,
+        "image": "golden-flower.webp"
+    },
+    {
+        "id": 48,
+        "name": "咪牌百家樂",
+        "type": 4,
+        "image": "mi-baccarat.webp"
+    },
+    {
+        "id": 49,
+        "name": "骰寶",
+        "type": 4,
+        "image": "sic-bo.webp"
+    },
+    {
+        "id": 50,
+        "name": "牛牛",
+        "type": 4,
+        "image": "niuniu01.webp"
+    }
+]

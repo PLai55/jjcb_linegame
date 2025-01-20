@@ -5,15 +5,10 @@ import {
     officialLoginItem,
     playNowItem
 } from '@/router/index.js';
+import { openPlayNow, getVIPImage } from '@/utils/common';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
-const openPlayNow = () => {
-    const url = '/play-now/login';
-    const windowWidth = 430;
-    const windowHeight = 900;
-    const left = (screen.width - windowWidth) / 2;
-    const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=0,left=${left}`;
-    window.open(url, '_blank', options);
-};
+const uStore = useUserInfoStore();
 </script>
 
 <template>
@@ -39,9 +34,32 @@ const openPlayNow = () => {
         </ul>
 
         <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
-            <li class="btn-login px-[26px] mt-[12px] font-stretch-90">
-                <RouterLink :to="officialLoginItem.path" class="font-bold">
+            <li
+                v-if="!uStore.isLoggin"
+                class="btn-login px-6 mt-3 font-stretch-90"
+            >
+                <a
+                    @click="uStore.dialog.register = true"
+                    class="cursor-pointer font-bold"
+                >
                     {{ officialLoginItem.label }}
+                </a>
+            </li>
+            <li class="px-6 font-stretch-90" v-else>
+                <RouterLink to="/personal-center">
+                    <div class="flex flex-col items-center">
+                        <img
+                            class="w-20 h-10"
+                            :src="getVIPImage(uStore.officialProfile.vip)"
+                            alt="VIP Level"
+                        />
+                        <span class="font-bold text-lg text-red-600">
+                            {{
+                                uStore.officialProfile.nickName ||
+                                uStore.lineProfile.displayName
+                            }}
+                        </span>
+                    </div>
                 </RouterLink>
             </li>
             <li class="px-[26px] pt-[12px]">

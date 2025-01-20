@@ -3,6 +3,9 @@ import { ref, provide, shallowRef, defineAsyncComponent, onMounted } from 'vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import LoginBtn from '@/components/data-entry/buttons/LoginBtn';
+import slogan_01 from '@/assets/images/official/slogan_01.png';
+import logo from '@/assets/images/logo.png';
+
 import {
     MessageCircle,
     CircleUserRound,
@@ -19,6 +22,7 @@ import liff from '@line/liff';
 import LineIcon from './login/LineIcon.vue';
 import { useLoading } from '@/vue-hooks/useLoading';
 import LoadingBg from '@/components/feedback/LoadingBg';
+import { lineLogin as v1LineLoign } from '@/api/v1/auth/lineLogin';
 
 const { isLoaded, setLoaded } = useLoading('lineLogin');
 const isLoading = ref(false);
@@ -34,7 +38,7 @@ const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
 
 const authStore = useAuthStore();
-const userInfoStore = useUserInfoStore();
+const uStore = useUserInfoStore();
 const router = useRouter();
 const showAdultAlert = ref(null);
 const currentTitle = ref(null);
@@ -88,8 +92,35 @@ const openByLineApp = async () => {
         });
 };
 
+/* ****@tag-dev**** */
+const openTest = 1;
+const testLoing = async () => {
+    //測試登入到
+    try {
+        const response = await v1LineLoign();
+        console.log('getLineLogin API Response', response.data);
+        uStore.setOfficialProfile(response.data);
+        uStore.isLoggin = true;
+        alert('login id:' + response.data.seq_user_id);
+    } catch (error) {
+        alert('ERROR!');
+        console.error('Fetching API Error:', error);
+    }
+    router.push('/play-now/lobby_test');
+    return;
+};
+/* ****@tag-dev**** */
+
 const lineLogin = async () => {
+    /* ****@tag-dev**** */
+    if (openTest == 1) {
+        testLoing();
+        return;
+    }
+    /* ****@tag-dev**** */
+
     // 假如有代理連結，存入 localStorage
+
     const isAgentLink = checkIsAgentLink();
     if (isAgentLink) {
         // console.log('promotionLink from url: ', isAgentLink);
@@ -294,101 +325,120 @@ onMounted(() => {
 </script>
 
 <template>
-    <div
-        class="login-wrapper max-w-[430px] w-full h-full overflow-hidden bg-[#fff8e4] relative flex flex-col items-center text-center mx-auto my-0"
-    >
-        <div
-            class="w-full h-full flex justify-end mb-[40px] items-center flex-col z-20"
-        >
-            <div class="btns-box mt-0 pt-0">
-                <Transition
-                    enter-active-class="animate__animated animate__bounceIn"
-                >
-                    <LoginBtn
-                        v-show="lineBtnInAnimate"
-                        :size="`medium`"
-                        :text="`Line登入`"
-                        :color="`lineGreen`"
-                        :btnFn="lineLogin"
-                        class="mb-[20px]"
-                        :icon="LineIcon"
-                    />
-                </Transition>
-                <!-- <Transition
-                    enter-active-class="animate__animated animate__bounceIn"
-                >
-                    <LoginBtn
-                        v-show="accountBtnInAnimate"
-                        :size="`medium`"
-                        :text="`已有金金財寶帳號`"
-                        :color="`purple`"
-                        :btnFn="accountLogin"
-                    />
-                </Transition> -->
-
-                <!-- 不同測試帳號用的，上版時請勿開啟 -->
-                <!-- <Transition
-                    enter-active-class="animate__animated animate__bounceIn"
-                >
-                    <LoginBtn
-                        v-show="accountBtnInAnimate"
-                        :size="`medium`"
-                        :text="`已有金金財寶帳號2`"
-                        :color="`purple`"
-                        :btnFn="() => directLogin(2)"
-                    />
-                </Transition> -->
+    <div class="main-page">
+        <div class="main-content">
+            <div class="my-logo">
+                <img :src="slogan_01" alt="slogan_01" />
             </div>
+            <div class="btns-box">
+                <div>
+                    <Transition
+                        enter-active-class="animate__animated animate__bounceIn"
+                    >
+                        <LoginBtn
+                            v-show="lineBtnInAnimate"
+                            :size="`medium`"
+                            :text="`Line登入`"
+                            :color="`lineGreen`"
+                            :btnFn="lineLogin"
+                            class="mb-[20px]"
+                            :icon="LineIcon"
+                        />
+                    </Transition>
+                </div>
+            </div>
+
+            <Headset class="main-head" @click="openCustomerService" />
         </div>
 
-        <Headset
-            class="bottom-6 right-6 absolute text-white cursor-pointer"
-            @click="openCustomerService"
-        />
-
-        <!-- 測試用的，TODO: 正式上線要刪除 -->
-        <div
-            class="w-12 h-12 absolute top-0 left-0 z-50"
-            @click="handleDirectLogin(1)"
-        ></div>
-
-        <!-- Popup: Adult Alert  -->
-        <PopupBoxMidair
-            :isOpen="showAdultAlert"
-            :titleComponent="currentTitle"
-            :contentComponent="currentContent"
-            @close="showAdultAlert = false"
-            :withCloseUI="false"
-        />
-
-        <!-- Popup: Accout Login -->
-        <PopupBox
-            :isOpen="showAccountLogin"
-            :titleComponent="
-                defineAsyncComponent(() => import('./login/GameLogo.vue'))
-            "
-            :contentComponent="currentContent"
-            :openPopup="openPopupBox"
-            @close="showAccountLogin = false"
-        />
+        <LoadingBg v-if="isLoading" />
     </div>
-    <LoadingBg v-if="isLoading" />
 </template>
 
 <style scoped>
-.login-wrapper {
-    background-image: url('@/assets/images/play-now/login-bg.png');
+body {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    background-image: url('@/assets/images/official/bg.jpg');
     background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center center;
+    background-attachment: fixed;
+}
+.main-page {
+    width: 100%;
+    height: 100%;
+    max-width: 430px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: row;
+    background-image: url('@/assets/images/official/bg.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+}
+/*
+.main-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('@/assets/images/official/bg.jpg');
+    background-position: top;
+    background-size: cover;
+}
+*/
+.main-content {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    max-width: 430px;
+    /*background-image: url('@/assets/images/play-now/lobby-background.png');*/
+    margin: 0 auto;
+}
+/*
+.main-page .main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 32px;
+    width: 100vw;
+    height: 100vw;
+}*/
 
-    .btns-box {
-        width: 240px;
-        margin: 16px auto 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-    }
+.main-page .my-logo {
+    top: 40px;
+    position: relative;
+}
+.main-page .btns-box {
+    width: 240px;
+    margin: 16px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.main-head {
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    margin-top: 0;
+    position: absolute;
+    top: 96px;
+    right: 0;
+    cursor: pointer;
 }
 </style>

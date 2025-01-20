@@ -80,6 +80,8 @@ const goToChargeGash = () => {
 //     }
 // };
 
+//支付表
+
 const SuccessComponent = defineAsyncComponent(
     () => import('./charge/components/Success.vue')
 );

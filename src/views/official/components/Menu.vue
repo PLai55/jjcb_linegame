@@ -2,7 +2,6 @@
 import { ref } from 'vue';
 import NavDesktop from './menu/NavDesktop';
 import NavMobile from './menu/NavMobile';
-
 const isMenuOpen = ref(false);
 const handleMenuOpen = (isOpen) => {
     console.log('handleMenuOpen', isOpen);
@@ -13,7 +12,7 @@ const handleMenuOpen = (isOpen) => {
 
 <template>
     <nav
-        class="nav-bar fixed w-[96%] left-[2%] top-[26px] flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-[#fafafa] px-[24px]"
+        class="bg-navBg bg-cover bg-no-repeat fixed w-[96%] left-[2%] top-[26px] z-20 flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-lightGray px-6"
     >
         <NavDesktop class="nav-desktop" />
         <NavMobile
@@ -22,18 +21,18 @@ const handleMenuOpen = (isOpen) => {
             @update:modelValue="handleMenuOpen"
         />
     </nav>
-    <div v-if="!isMenuOpen" class="logo-box h-auto fixed top-0 z-40">
-        <img src="@/assets/images/pineapple-logo.png" alt="" />
+    <div v-if="!isMenuOpen" class="logo-box fixed top-0 z-40">
+        <RouterLink to="/">
+            <img
+                class="w-full hidden lg:block"
+                src="@/assets/images/logoGif.gif"
+                alt=""
+            />
+        </RouterLink>
     </div>
 </template>
 
 <style scoped>
-.nav-bar {
-    background-image: url('@/assets/images/official/nav-bg.jpeg');
-    background-size: cover;
-    background-repeat: no-repeat;
-}
-
 .nav-desktop {
     display: none;
 }
@@ -43,8 +42,9 @@ const handleMenuOpen = (isOpen) => {
 }
 
 .logo-box {
-    width: 200px;
-    top: 0;
+    width: 280px;
+    height: 120px;
+    top: -15px;
     margin-top: 20px;
     left: 90px;
 }
@@ -59,6 +59,9 @@ const handleMenuOpen = (isOpen) => {
     .nav-mobile {
         display: none;
     }
+    .logo-box {
+        display: block;
+    }
 }
 
 /* 最小桌機以下，非平板 */
@@ -72,9 +75,7 @@ const handleMenuOpen = (isOpen) => {
     }
 
     .logo-box {
-        width: 130px;
-        margin-top: 30px;
-        left: 40px;
+        display: none;
     }
 }
 

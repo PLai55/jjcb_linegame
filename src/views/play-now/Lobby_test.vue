@@ -1,0 +1,159 @@
+<script setup>
+import { onMounted, ref, watch } from 'vue';
+import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
+import LobbyHeader from './lobby/main-template/LobbyHeader_test';
+import MainContent from './lobby/main-template/MainContent_test';
+import LobbyFooter from './lobby/main-template/LobbyFooter';
+import Loading from '@/components/feedback/Loading';
+import { useLoading } from '@/vue-hooks/useLoading';
+import { useRouter } from 'vue-router';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
+const uStore = useUserInfoStore();
+const router = useRouter();
+
+registerChild('header');
+registerChild('main');
+registerChild('footer');
+
+const loading = ref(true);
+const gameLoading = ref(false);
+
+const handleLineCallback = async () => {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    if (!code) {
+        return;
+    }
+
+    try {
+        const tokenResult = await fetchLineToken(code);
+        if (tokenResult) {
+            await handleUserProfile(tokenResult);
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const fetchLineToken = async (code) => {
+    const clientId = import.meta.env.VITE_LINE_CLIENT_ID;
+    const clientSecret = import.meta.env.VITE_LINE_CLIENT_SECRET;
+    const redirectUri = window.location.pathname.includes('/play-now')
+        ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
+        : import.meta.env.VITE_LINE_REDIRECT_URI;
+
+    try {
+        const result = await getLineToken({
+            grant_type: 'authorization_code',
+            code: code,
+            redirect_uri: redirectUri,
+            client_id: clientId,
+            client_secret: clientSecret
+        });
+
+        return result.data;
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const handleUserProfile = async (tokenResult) => {
+    const accessToken = tokenResult.access_token;
+    if (!localStorage.getItem('token')) {
+        localStorage.setItem('token', JSON.stringify(tokenResult));
+    }
+
+    try {
+        const response = await getLineUserProfile(accessToken);
+        if (response.data) {
+            uStore.setLineProfile(response.data);
+
+            await handleLineLogin(tokenResult, response.data);
+            // 清除 query string
+            router.replace({ path: window.location.pathname, query: {} });
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const handleLineLogin = async (tokenResult, userProfile) => {
+    const payload = {
+        device_id: '',
+        id_token: tokenResult.id_token,
+        line_user_profile: {
+            displayName: userProfile.displayName,
+            userId: userProfile.userId,
+            pictureUrl: userProfile.pictureUrl,
+            statusMessage: userProfile.statusMessage
+        },
+        platform_code: '00000000-0000-0000-0000-000000000000'
+    };
+
+    try {
+        const res = await lineLogin(payload);
+        uStore.setOfficialProfile(res.data.data);
+        uStore.isLoggin = true;
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+watch(isLoaded, (newValue) => {
+    if (newValue) {
+        // 所有組件都加載完成
+        setTimeout(() => {
+            loading.value = false;
+        }, 700); // 強制顯示 Loading 動畫，至少播放 700 毫秒
+    }
+});
+
+const handleGameLoading = (value) => {
+    gameLoading.value = value;
+};
+
+onMounted(async () => {
+    const token = localStorage.getItem('token');
+    if (token) {
+        sessionStorage.removeItem('isLoggingIn');
+        const parseToken = JSON.parse(token);
+        await handleUserProfile(parseToken);
+    } else {
+        await handleLineCallback();
+    }
+});
+</script>
+
+<template>
+    <div class="lobby-wrapper max-w-[430px]" v-if="uStore.isLoggin">
+        <LobbyHeader @componentLoaded="setChildLoaded('header')" />
+        <MainContent
+            @componentLoaded="setChildLoaded('main')"
+            @gameLoading="handleGameLoading"
+        />
+        <LobbyFooter @componentLoaded="setChildLoaded('footer')" />
+    </div>
+</template>
+
+<style scoped>
+.lobby-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* max-width: 430px; */
+    background-image: url('@/assets/images/play-now/lobby-background.png');
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+body::-webkit-scrollbar {
+    display: none; /* 隱藏滾動條 (僅適用於 Webkit 瀏覽器，如 Chrome、Safari) */
+}
+</style>

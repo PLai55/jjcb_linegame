@@ -1,65 +1,109 @@
 <script setup>
-import { Settings } from 'lucide-vue-next';
-import { MessageCircle } from 'lucide-vue-next';
-import { Facebook } from 'lucide-vue-next';
-import { ContactRound } from 'lucide-vue-next';
+import {
+    Settings,
+    MessageCircle,
+    Mail,
+    Facebook,
+    Instagram
+} from 'lucide-vue-next';
 
 const aboutUsItems = [
     {
         name: '維護時間',
-        info: '每週四 09:30-12:00',
+        info: '每週二 09:00~11:00',
         icon: Settings
     },
     {
+        name: '客服信箱',
+        info: 'CS@9453vip.com',
+        icon: Mail,
+        link: 'mailto:CS@9453VIP.com'
+    },
+    {
         name: '官方LINE@',
-        info: '@金金財寶 >',
-        icon: MessageCircle
+        info: '@9453vip >',
+        icon: MessageCircle,
+        link: 'https://lin.ee/kotW071'
     },
     {
         name: 'Facebook',
-        info: '金金財寶粉絲團',
-        icon: Facebook
+        info: '金金財寶粉絲團 >',
+        icon: Facebook,
+        link: 'https://www.facebook.com/goldent9453/'
     },
     {
-        name: '客服服務時間',
-        info: '09:00-24:00',
-        icon: ContactRound
+        name: 'Instagram',
+        info: '金金財寶粉絲團 >',
+        icon: Instagram,
+        link: 'https://www.instagram.com/goldent9453/'
     }
 ];
-
-const handleClick = () => {
-    console.log('handle');
-};
 </script>
 
 <template>
     <div
-        class="about-us-mobile w-full flex justify-center items-center flex-col mb-[32px] pb-[24px] divider-bottom relative text-left"
+        class="flex lg:hidden justify-center items-center flex-col relative text-left gap-y-6 py-8"
     >
-        <div v-for="(item, index) in aboutUsItems" :key="index" class="item">
-            <div class="icon">
-                <component :is="item.icon" class="text-[#ffffff]" />
+        <div
+            v-for="(item, index) in aboutUsItems"
+            :key="index"
+            class="w-full justify-center flex items-center gap-x-2"
+        >
+            <div class="p-2 rounded-full bg-gray-300/30">
+                <component :is="item.icon" :size="24" class="text-white" />
             </div>
-            <div>
-                <div class="item-name">{{ item.name }}</div>
-                <div class="infotxt">
+            <div v-if="item.link" class="flex-1 text-sm">
+                <a :href="item.link" target="_blank">
+                    <span class="text-yellow-400">{{ item.name }}</span>
+                    <span>
+                        <p>{{ item.info }}</p>
+                    </span>
+                </a>
+            </div>
+            <div v-else class="flex-1 text-sm">
+                <span class="text-yellow-400">{{ item.name }}</span>
+                <span>
                     <p>{{ item.info }}</p>
-                </div>
+                </span>
             </div>
         </div>
     </div>
     <div
-        class="about-us-desktop w-full flex justify-around items-center flex-row mb-[32px] pb-[24px] divider-bottom"
+        class="w-full hidden lg:flex justify-around items-center flex-row py-6"
     >
-        <div v-for="(item, index) in aboutUsItems" :key="index" class="item">
-            <div class="icon">
-                <component :is="item.icon" class="text-[#ffffff]" />
+        <div
+            v-for="(item, index) in aboutUsItems"
+            :key="index"
+            class="item gap-x-2"
+        >
+            <div class="p-2 rounded-full bg-softPurple">
+                <component
+                    :is="item.icon"
+                    :size="24"
+                    class="text-bluishPurple"
+                />
             </div>
-            <div>
-                <div class="item-name">{{ item.name }}</div>
-                <div class="infotxt">
+            <div v-if="item.link">
+                <a :href="item.link" target="_blank">
+                    <span
+                        class="text-customRed text-lg font-semibold font-stretch-90"
+                    >
+                        {{ item.name }}
+                    </span>
+                    <span>
+                        <p>{{ item.info }}</p>
+                    </span>
+                </a>
+            </div>
+            <div v-else>
+                <span
+                    class="text-customRed text-lg font-semibold font-stretch-90"
+                >
+                    {{ item.name }}
+                </span>
+                <span>
                     <p>{{ item.info }}</p>
-                </div>
+                </span>
             </div>
         </div>
     </div>
@@ -67,13 +111,12 @@ const handleClick = () => {
 
 <style scoped>
 .item {
-    width: 25%;
+    /* width: 25%; */
 
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: center;
     flex-direction: row;
-    margin-bottom: 8px;
     text-align: left;
 
     .item-name {
@@ -84,7 +127,7 @@ const handleClick = () => {
         text-shadow: 1px 1px 0 rgba(69, 34, 1, 0.48);
     }
 
-    .icon {
+    /* .icon {
         width: 40px;
         height: 40px;
         background-color: rgba(178, 187, 196, 0.32);
@@ -94,7 +137,7 @@ const handleClick = () => {
         align-items: center;
         flex-direction: row;
         margin-right: 8px;
-    }
+    } */
 
     .infotxt {
         display: flex;
