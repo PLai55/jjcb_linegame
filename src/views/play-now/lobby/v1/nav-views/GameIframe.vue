@@ -118,7 +118,7 @@ onBeforeRouteLeave(async (to, from, next) => {
 <template>
     <div class="flex justify-center items-center h-full">
         <div
-            class="w-dvw fixed top-0 backdrop-blur bg-white/20 flex justify-between p-2"
+            class="w-dvw fixed top-0 backdrop-blur bg-gray-100 flex justify-between p-2"
         >
             <RouterLink to="lobby" class="bg-white rounded-xl px-2">
                 回到大廳
@@ -131,7 +131,7 @@ onBeforeRouteLeave(async (to, from, next) => {
             ref="gameIframe"
             :src="activeGame.url"
             frameborder="0"
-            class="pt-10 w-dvw h-dvh"
+            class="ctrl-game pt-0 pb-10 w-dvw h-dvh bg-gray-100"
         ></iframe>
         <Loading v-if="isLoading" />
     </div>
