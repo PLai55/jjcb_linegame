@@ -115,7 +115,15 @@ onMounted(() => {
                     :class="{ active: index === selectedMenu }"
                     @click="selectMenu(index)"
                 >
-                    <div class="text">{{ item.title }}</div>
+                    <div
+                        class="text"
+                        :class="{
+                            ' text-yellow-400 font-semibold text-shadow-md':
+                                index === selectedMenu
+                        }"
+                    >
+                        {{ item.title }}
+                    </div>
                 </div>
             </div>
             <div
