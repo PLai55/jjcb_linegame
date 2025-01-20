@@ -183,7 +183,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <footer class="max-w-[430px] w-full fixed bottom-0 z-50 p-0 translate-z-0">
+    <footer class=" w-full fixed bottom-0 z-50 p-0 translate-z-0">
         <div class="footer-menu w-full h-[70px] relative bg-top-center">
             <nav class="menu-grid">
                 <div

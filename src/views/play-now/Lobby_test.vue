@@ -8,7 +8,9 @@ import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useOrientation } from '@/vue-hooks/useOrientation';
 
+const { wrapperClass, isPortrait } = useOrientation();
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const uStore = useUserInfoStore();
 const router = useRouter();
@@ -110,6 +112,7 @@ watch(isLoaded, (newValue) => {
     }
 });
 
+
 const handleGameLoading = (value) => {
     gameLoading.value = value;
 };
@@ -127,7 +130,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="lobby-wrapper max-w-[430px]" v-if="uStore.isLoggin">
+    <div class="lobby-wrapper h-dvh" v-if="uStore.isLoggin">
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <MainContent
             @componentLoaded="setChildLoaded('main')"
@@ -140,8 +143,6 @@ onMounted(async () => {
 <style scoped>
 .lobby-wrapper {
     position: relative;
-    width: 100%;
-    height: 100%;
     overflow: hidden;
     /* max-width: 430px; */
     background-image: url('@/assets/images/play-now/lobby-background.png');
@@ -154,6 +155,7 @@ onMounted(async () => {
 }
 
 body::-webkit-scrollbar {
-    display: none; /* 隱藏滾動條 (僅適用於 Webkit 瀏覽器，如 Chrome、Safari) */
+    display: none;
+    /* 隱藏滾動條 (僅適用於 Webkit 瀏覽器，如 Chrome、Safari) */
 }
 </style>

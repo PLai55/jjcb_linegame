@@ -99,9 +99,9 @@ onMounted(() => {
         ref="scrollParent"
     >
         <Banner @componentLoaded="setChildLoaded('banner')" />
-        <div>
+        <div class="px-2">
             <ul
-                class="mx-auto max-w-400 flex justify-around items-center px-1 py-2 my-3 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
+                class="mx-auto flex justify-around items-center px-1 py-2 my-3 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
             >
                 <li
                     v-for="(game, index) in constant.GameTypeList"

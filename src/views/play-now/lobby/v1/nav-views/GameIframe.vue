@@ -1,16 +1,21 @@
 <script setup>
 import * as api from '@/api/v1/game/game';
-import { Expand } from 'lucide-vue-next';
+import { Expand, Undo2 } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { computed, onMounted, reactive, ref, useTemplateRef } from 'vue';
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
+import { useOrientation } from '@/vue-hooks/useOrientation';
 import Loading from '@/components/feedback/Loading.vue';
+
 const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
-
 const gameIframe = useTemplateRef('gameIframe');
+
+const { updateOrientation } = useOrientation();
+
+const isMobile = computed(() => uStore.deviceType === 'mobile');
 const originalWidth = ref(window.outerWidth);
 const originalHeight = ref(window.outerHeight);
 const isLandscapeScreen = ref(false);
@@ -20,10 +25,6 @@ const activeGame = reactive({
     url: ''
 });
 
-// 判斷直向橫向
-const isPortrait = computed(() => {
-    return window.matchMedia('(orientation: portrait)').matches;
-});
 
 const toggleFullScreen = () => {
     if (!document.fullscreenElement) {
@@ -53,7 +54,6 @@ const getGameEnterance = async () => {
         const result = await api.getGameTicket(params);
 
         const { url } = result.data.data;
-
         if (url) {
             BGMStop();
 
@@ -112,6 +112,7 @@ onBeforeRouteLeave(async (to, from, next) => {
     const confirmLeave = confirm('確定要退出遊戲嗎？');
     if (confirmLeave) {
         await leaveGame();
+        window.removeEventListener('resize', updateOrientation);
         next();
     } else {
         next(false);
@@ -119,9 +120,14 @@ onBeforeRouteLeave(async (to, from, next) => {
 });
 </script>
 <template>
-    <div class="flex justify-center items-center h-full">
+    <div class="flex justify-center items-center relative">
+        <div v-if="isMobile" class="absolute left-1 top-2">
+            <RouterLink to="lobby">
+                <Undo2 class="h-8 w-8 text-white bg-black/20 rounded-full p-1"/>
+            </RouterLink>
+        </div>
         <div
-            class="w-dvw fixed top-0 backdrop-blur bg-white/20 flex justify-between p-2"
+             v-else class="w-dvw fixed top-0 backdrop-blur bg-white/20 flex justify-between p-2"
         >
             <RouterLink to="lobby" class="bg-white rounded-xl px-2">
                 回到大廳
@@ -134,8 +140,7 @@ onBeforeRouteLeave(async (to, from, next) => {
             ref="gameIframe"
             :src="activeGame.url"
             frameborder="0"
-            class="py-2 pb-10 w-dvw h-dvh"
-            :class="{ 'pb-10': !isPortrait }"
+            class="w-dvw h-dvh"
         ></iframe>
         <Loading v-if="isLoading" />
     </div>
