@@ -40,7 +40,7 @@ const submitRewardCode = async () => {
         const result = await verifyRewardCode(payload);
 
         const { status } = result.data.data;
-        if (status !== constant.ResponseCode.Success) {
+        if (status !== 'success') {
             alert('兌換失敗！');
             return;
         }
