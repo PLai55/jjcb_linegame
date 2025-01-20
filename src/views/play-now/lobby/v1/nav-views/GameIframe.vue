@@ -131,7 +131,7 @@ onBeforeRouteLeave(async (to, from, next) => {
             ref="gameIframe"
             :src="activeGame.url"
             frameborder="0"
-            class="ctrl-game pt-0 pb-10 w-dvw h-dvh bg-gray-100"
+            class="ctrl-game pt-0 pb-10 w-dvw h-dvh"
         ></iframe>
         <Loading v-if="isLoading" />
     </div>
