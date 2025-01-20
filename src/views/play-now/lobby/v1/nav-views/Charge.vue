@@ -35,11 +35,11 @@ const selections = [
         }
     },
     {
-        coin: '51,000點',
+        coin: '55,000點',
         cash: '$500',
         img: coinsSmall,
         btnFn: () => {
-            handleSelect(500, 51000);
+            handleSelect(500, 55000);
         }
     },
     {
@@ -71,7 +71,7 @@ const selections = [
         cash: '$5,000',
         img: off95percent,
         btnFn: () => {
-            handleSelect(5000, 11000);
+            handleSelect(5000, 550000);
         }
     },
     {
