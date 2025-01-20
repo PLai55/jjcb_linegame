@@ -50,7 +50,7 @@ const openLineShare = () => {
     window.open(lineShareUrl, '_blank', 'width=600,height=500');
 };
 
-const copyNickname = () => {
+const copyString = (copevalue) => {
     const showCopyAlert = () => {
         const alert = document.createElement('div');
         alert.className = 'copy-alert';
@@ -74,7 +74,7 @@ const copyNickname = () => {
         }, 1500);
     };
 
-    const textToCopy = userInfo.nickName;
+    const textToCopy = copevalue;
 
     if (navigator.clipboard) {
         navigator.clipboard
@@ -237,8 +237,8 @@ onMounted(async () => {
                         <div class="user-name font-stretch-90">
                             {{ userInfo.nickName }}
                             <Files
-                                class="inline cursor-pointer ml-2"
-                                @click="copyNickname"
+                                class="inline cursor-pointer ml-3 p-1"
+                                @click="copyString(userInfo.nickName)"
                             />
                         </div>
                     </div>
@@ -254,10 +254,14 @@ onMounted(async () => {
                         </div>
                     </div>
                 </div>
-                <!--
+
                 <div class="text-[#FFFFFF] font-light text-sm">
                     UID: {{ userInfo.uid }}
-                </div>-->
+                    <Files
+                        class="inline cursor-pointer ml-3 p-1"
+                        @click="copyString(userInfo.uid)"
+                    />
+                </div>
                 <!--貢獻度-->
                 <div class="text-[#FFFFFF] font-light text-[14px]">
                     貢獻度: {{ contribution }}
