@@ -30,7 +30,7 @@ export function BGMPlay() {
         // BGMOne.play().catch((error) => {
         //     console.error('自動播放被阻止：', error);
         // });
-        // isBGMAlreadyPlaying = true;
+        isBGMAlreadyPlaying = true;
     }
 }
 

@@ -37,6 +37,7 @@ import { useMyCoins } from '@/vue-hooks/useMyCoins';
 
 import * as api from '@/api/v1/member/member';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
 
 const emit = defineEmits(['componentLoaded']);
 
@@ -84,29 +85,7 @@ const loadData = async () => {
     // await getMyNickname();
 };
 
-const userInfo = reactive({
-    vip: null,
-    uid: null,
-    nickName: '',
-    amountPay: null,
-    amountFree: null
-});
-
-const getUserInfo = async () => {
-    try {
-        const result = await api.information();
-
-        const { data } = result.data;
-        if (data) {
-            userInfo.nickName = data.nickname;
-            userInfo.vip = data.vip;
-            userInfo.amountPay = data.amount_pay;
-            userInfo.amountFree = data.amount_free;
-        }
-    } catch (err) {
-        console.error(err);
-    }
-};
+const { officialProfile } = storeToRefs(useUserInfoStore());
 
 const refreshCoin = async () => {
     try {
@@ -293,12 +272,12 @@ onActivated(() => {
                 <div
                     class="text-[14px] font-extrabold mt-[2px] h-[18px] font-stretch-90"
                 >
-                    {{ userInfo.nickName }}
+                    {{ officialProfile.nickName }}
                 </div>
                 <span
                     class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
                 >
-                    VIP{{ userInfo.vip }}
+                    VIP{{ officialProfile.vip }}
                 </span>
             </div>
         </div>
@@ -318,7 +297,7 @@ onActivated(() => {
                     </div>
                     <div class="money01 min-w-0 truncate">
                         <!-- 修改這裡 -->
-                        {{ userInfo.amountPay }}
+                        {{ officialProfile.amountPay }}
                     </div>
                 </div>
                 <!-- money 02 (Green) -->
@@ -332,7 +311,7 @@ onActivated(() => {
                     </div>
                     <div class="money02 min-w-0 truncate">
                         <!-- 修改這裡 -->
-                        {{ userInfo.amountFree }}
+                        {{ officialProfile.amountFree }}
                     </div>
                 </div>
             </div>
