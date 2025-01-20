@@ -44,8 +44,10 @@ const handleShare = async () => {
 };
 
 const openLineShare = () => {
-    const shareUrl = window.location.href;
-    const shareText = `${userInfo.nickName} 的個人頁面`;
+    //const shareUrl = window.location.href;
+    //const shareText = `${userInfo.nickName} 的個人頁面`;
+    const shareUrl = 'https://linegame.9453vip.com/';
+    const shareText = `金金財寶娛樂城`;
     const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
     window.open(lineShareUrl, '_blank', 'width=600,height=500');
 };
