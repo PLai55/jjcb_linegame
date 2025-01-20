@@ -171,6 +171,14 @@ onMounted(() => {
             <Headset class="main-head" @click="openCustomerService" />
         </div>
 
+        <PopupBoxMidair
+            :isOpen="showAdultAlert"
+            :titleComponent="currentTitle"
+            :contentComponent="currentContent"
+            @close="showAdultAlert = false"
+            :withCloseUI="false"
+        />
+
         <LoadingBg v-if="isLoading" />
     </div>
 </template>
