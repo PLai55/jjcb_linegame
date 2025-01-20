@@ -73,7 +73,7 @@ const testLoing = async () => {
         uStore.setOfficialProfile(response.data);
         uStore.isLoggin = true;
         alert('login id:' + response.data.seq_user_id);
-        router.push('/play-now/lobby_test');
+        router.push('/play-now/lobby');
     } catch (error) {
         alert('ERROR!');
         console.error('Fetching API Error:', error);
@@ -92,7 +92,7 @@ const loginForPlay = async () => {
             return;
         }
 
-        router.push('/play-now/lobby_test');
+        router.push('/play-now/lobby');
     } catch (err) {
         console.error(err);
     }
@@ -138,14 +138,10 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="main-page m-auto">
-        <div class="main-content">
-            <div class="my-logo">
-                <img :src="slogan_01" alt="slogan_01" />
-            </div>
-            <div class="btns-box">
-                <div>
-                    <!-- <Transition
+    <div class="main-page m-auto bg-login bg-cover bg-no-repeat bg-center">
+        <div class="main-content flex justify-center items-end">
+            <div class="absolute bottom-20">
+                <!-- <Transition
                         enter-active-class="animate__animated animate__bounceIn"
                     >
                         <LoginBtn
@@ -158,20 +154,18 @@ onMounted(() => {
                             :icon="LineIcon"
                         />
                     </Transition> -->
-                    <Transition
-                        enter-active-class="animate__animated animate__bounceIn"
-                    >
-                        <LoginBtn
-                            v-show="lineBtnInAnimate"
-                            :size="`medium`"
-                            :text="`馬上玩`"
-                            :color="`lineGreen`"
-                            :btnFn="loginForPlay"
-                            class="mb-[20px]"
-                            :icon="LineIcon"
-                        />
-                    </Transition>
-                </div>
+                <Transition
+                    enter-active-class="animate__animated animate__bounceIn"
+                >
+                    <LoginBtn
+                        v-show="lineBtnInAnimate"
+                        :size="`medium`"
+                        :text="`馬上玩`"
+                        :color="`lineGreen`"
+                        :btnFn="loginForPlay"
+                        :icon="LineIcon"
+                    />
+                </Transition>
             </div>
 
             <Headset class="main-head" @click="openCustomerService" />
@@ -199,6 +193,7 @@ body {
     background-size: cover;
     background-attachment: fixed;
 }
+
 .main-page {
     width: 100%;
     height: 100%;
@@ -207,11 +202,12 @@ body {
     justify-content: center;
     align-items: flex-start;
     flex-direction: row;
-    background-image: url('@/assets/images/official/bg.jpg');
-    background-size: cover;
-    background-attachment: fixed;
+    /* background-image: url('@/assets/images/official/bg.jpg'); */
+    /* background-size: cover;
+    background-attachment: fixed; */
     position: relative;
 }
+
 /*
 .main-page {
     position: fixed;
@@ -232,6 +228,7 @@ body {
     /*background-image: url('@/assets/images/play-now/lobby-background.png');*/
     margin: 0 auto;
 }
+
 /*
 .main-page .main-content {
     display: flex;
@@ -247,12 +244,10 @@ body {
     top: 40px;
     position: relative;
 }
+
 .main-page .btns-box {
     width: 240px;
-    margin: 16px auto 0;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: row;
     flex-wrap: wrap;
 }

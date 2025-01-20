@@ -12,20 +12,20 @@ export default {
             label: '全部'
         },
         {
-            type: 1,
-            label: '老虎機'
-        },
-        {
             type: 2,
-            label: '捕魚機'
+            label: '體驗'
         },
         {
             type: 3,
-            label: '棋牌'
+            label: '電子'
         },
         {
             type: 4,
-            label: '休閒益智'
+            label: ' 棋牌'
+        },
+        {
+            type: 5,
+            label: ' 真人'
         }
     ]
 };

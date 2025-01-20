@@ -4,6 +4,17 @@ import { ref, watch, onMounted, defineAsyncComponent } from 'vue';
 import { announcement } from '@/api/kanban/announcement'; // 公告
 import { promotion } from '@/api/kanban/promotion'; // 活動
 
+const promotionsList = [
+    {
+        image: new URL(
+            '@/assets/images/event/birkin/banner_01.webp',
+            import.meta.url
+        ).href,
+        name: '例行維護時間公告',
+        content: '金金財寶娛樂城例行維護時間：每週二：09:00 ~ 11:00 (UTC+8)'
+    }
+];
+
 const emit = defineEmits(['openPopupMidair']);
 
 const props = defineProps({
@@ -26,7 +37,8 @@ const getAnnouncement = async () => {
 };
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-const promotionsList = ref([]);
+
+// const promotionsList = ref([]);
 const getPromotion = async () => {
     try {
         const res = await promotion();
@@ -79,18 +91,18 @@ onMounted(() => {
                     >
                         <div class="img-wrapper">
                             <img
-                                :src="apiBaseUrl + '/file/' + item.imageH5"
+                                :src="item.image"
                                 :alt="item.name"
                                 @error="$event.target.style.display = 'none'"
                             />
                             <div class="mask"></div>
                         </div>
-                        <div class="promotion-text">
+                        <!-- <div class="promotion-text">
                             <h4 class="title">{{ item.name }}</h4>
                             <p class="time font-stretch-90">
                                 {{ item.startTime }} ~ {{ item.endTime }}
                             </p>
-                        </div>
+                        </div> -->
                     </button>
                 </li>
             </ul>

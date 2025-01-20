@@ -101,8 +101,8 @@ onMounted(() => {
                 class="mx-auto max-w-400 flex justify-around items-center px-1 py-2 my-3 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
             >
                 <li
-                    v-for="game in constant.GameTypeList"
-                    :key="game.type"
+                    v-for="(game, index) in constant.GameTypeList"
+                    :key="`game__${index}`"
                     class="font-semibold px-2 py-1 text-coffee text-sm cursor-pointer w-fit"
                     :class="{
                         'bg-gradient-blue text-white rounded-3xl shadow-2xl text-shadow-sm':
@@ -119,14 +119,23 @@ onMounted(() => {
             >
                 <!-- 特大圖片 -->
                 <div class="col-span-2 row-span-2">
-                    <div class="relative">
-                        <button type="button" @click="goToGame(gameList[0])">
+                    <div class="relative" @click="goToGame(gameList[0])">
+                        <button type="button">
                             <img
                                 :src="gameList[0].image"
                                 alt=""
                                 class="w-60 h-60 cursor-pointer drop-shadow-xl"
                             />
                         </button>
+                        <div
+                            v-if="gameList[0].type === 2"
+                            class="absolute top-0 left-0"
+                        >
+                            <img
+                                src="@/assets/images/play-now/experience.png"
+                                alt=""
+                            />
+                        </div>
                         <div
                             v-if="!isCanPlay(gameList[0])"
                             class="absolute right-2 bottom-0 flex items-center px-2 rounded-md bg-gradient-yellow"
@@ -141,14 +150,23 @@ onMounted(() => {
 
                 <!-- 其他小圖片 -->
                 <div v-for="game in gameList.slice(1)" :key="game.id">
-                    <div class="relative">
-                        <button type="button" @click="goToGame(game)">
+                    <div class="relative" @click="goToGame(game)">
+                        <button type="button">
                             <img
                                 :src="game.image"
                                 alt=""
                                 class="h-28 w-28 cursor-pointer drop-shadow-xl"
                             />
                         </button>
+                        <div
+                            v-if="game.type === 2"
+                            class="absolute top-0 left-0"
+                        >
+                            <img
+                                src="@/assets/images/play-now/experience.png"
+                                alt=""
+                            />
+                        </div>
                         <div
                             v-if="!isCanPlay(game)"
                             class="absolute right-2 bottom-0 flex items-center px-2 rounded-md bg-gradient-yellow"

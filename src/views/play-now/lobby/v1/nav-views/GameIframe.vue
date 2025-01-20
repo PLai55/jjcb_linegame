@@ -120,7 +120,7 @@ onBeforeRouteLeave(async (to, from, next) => {
         <div
             class="w-dvw fixed top-0 backdrop-blur bg-white/20 flex justify-between p-2"
         >
-            <RouterLink to="lobby_test" class="bg-white rounded-xl px-2">
+            <RouterLink to="lobby" class="bg-white rounded-xl px-2">
                 回到大廳
             </RouterLink>
             <button type="button" class="bg-white rounded-xl p-1">

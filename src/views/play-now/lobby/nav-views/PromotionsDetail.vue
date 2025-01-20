@@ -7,19 +7,20 @@ const props = defineProps({
     endTime: String,
     content: String
 });
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 </script>
 
 <template>
     <div class="p-2 relative">
         <div class="card">
             <div class="img-wrapper">
-                <img :src="apiBaseUrl + '/file/' + imageH5" :alt="name" />
+                <img :src="props.image" :alt="name" />
                 <div class="mask"></div>
             </div>
             <div class="promotion-text">
-                <h4 class="title">{{ name }}</h4>
-                <p class="time">{{ startTime }} ~ {{ endTime }}</p>
+                <h4 class="title py-2">{{ name }}</h4>
+                <p class="time" v-if="startTime && endTime">
+                    {{ startTime }} ~ {{ endTime }}
+                </p>
             </div>
         </div>
         <div class="text" v-html="content"></div>

@@ -135,7 +135,7 @@ export const playNowItem = [
     //     label: ''
     // },
     {
-        path: 'lobby_test',
+        path: 'lobby',
         name: 'play-now-lobby2',
         component: PlayNowLobbyTest,
         label: ''
@@ -237,7 +237,7 @@ router.beforeEach((to, from, next) => {
 
     //  `/play-now/lobby_test` 允許訪問 **如果正在登入**
     if (
-        (to.path === '/play-now/lobby_test' &&
+        (to.path === '/play-now/lobby' &&
             sessionStorage.getItem('isLoggingIn')) ||
         isOfficialLogin
     ) {
