@@ -7,7 +7,8 @@ import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import ChargeSelections from '@/views/play-now/lobby/nav-views/charge/components/ChargeSelections.vue';
 import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
 import ChargeMethods from '@/views/play-now/lobby/v1/nav-views/ChargeMethods.vue';
-
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+const uStore = useUserInfoStore();
 const selections = [
     {
         coin: '5,000點',
@@ -102,6 +103,10 @@ const handleSelect = (cash, coin) => {
     selectedTopup.cash = cash;
     selectedTopup.coin = coin;
 
+    if (uStore.officialProfile.vip === 0) {
+        alert('請先完成手機綁定');
+        return;
+    }
     props.navigateToPage({
         content: defineAsyncComponent(() => import('./ChargeMethods.vue')),
         title: '行動支付',
