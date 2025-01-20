@@ -17,7 +17,6 @@ import gear from '@/assets/images/play-now/icon-lobby-gear.png';
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import { useAvatar } from '@/vue-hooks/useAvatar';
-import { useAuthStore } from '@/stores/useAuthStore';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { isBGMPlaying, BGMPlay, BGMStop } from '@/utils/bgmManager';
 import {
@@ -51,7 +50,6 @@ const coinUpdateReminder = ref(null);
 const showPopup = ref(false);
 const currentTitle = ref(null);
 const currentContent = shallowRef(null);
-const showMyProfile = ref(false);
 
 const midairCurrentTitle = ref(null);
 const midairCurrentContent = shallowRef(null);
@@ -180,7 +178,7 @@ const showRefreshToast = () => {
     }, 3000); // 顯示 3 秒
 };
 
-onMounted(() => {
+onMounted(async () => {
     defaultInit(); // 初始化音效設定
     handleBGMPlayingDefault();
 
@@ -196,6 +194,7 @@ onMounted(() => {
         10 * 60 * 1000
     );
 
+    await refreshCoin();
     nextTick(() => {
         emit('componentLoaded');
     });

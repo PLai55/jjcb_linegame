@@ -1,8 +1,5 @@
 <script setup>
 import { ref, watch, onMounted, defineAsyncComponent } from 'vue';
-// import promotionsListMock from '@mock/generator/promotionsListMock.js';
-import { announcement } from '@/api/kanban/announcement'; // 公告
-import { promotion } from '@/api/kanban/promotion'; // 活動
 
 const promotionsList = [
     {
@@ -10,12 +7,17 @@ const promotionsList = [
             '@/assets/images/event/birkin/banner_01.webp',
             import.meta.url
         ).href,
-        link: 'https://lineplaymemberapi.9453vip.com/login',
-        name: '例行維護時間公告',
-        content:
-            '金金財寶娛樂城例行維護時間： <br> 每週二：09:00 ~ 11:00 (UTC+8) <br>如有異動都會在官方LINE@ 中公佈最新消息唷！ <br>遊戲中有任何問題或是建議，請聯繫金金財寶娛樂城LINE官方：@9453VIP<br>金金財寶娛樂城，為您打造最頂級的極致娛樂體驗！'
+        link: 'https://lineplaymemberapi.9453vip.com/login'
     }
 ];
+
+const announcements = ref([
+    {
+        title: '例行維護時間公告',
+        context:
+            '金金財寶娛樂城例行維護時間： <br> 每週二：09:00 ~ 11:00 (UTC+8) <br>如有異動都會在官方LINE@ 中公佈最新消息唷！ <br>遊戲中有任何問題或是建議，請聯繫金金財寶娛樂城LINE官方：@9453VIP<br>金金財寶娛樂城，為您打造最頂級的極致娛樂體驗！'
+    }
+]);
 
 const emit = defineEmits(['openPopupMidair']);
 
@@ -25,14 +27,6 @@ const props = defineProps({
 });
 
 const activeTab = ref(props.activeTabProp);
-
-const announcements = ref([
-    {
-        title: '例行維護時間公告',
-        context:
-            '金金財寶娛樂城例行維護時間： <br> 每週二：09:00 ~ 11:00 (UTC+8) <br>如有異動都會在官方LINE@ 中公佈最新消息唷！ <br>遊戲中有任何問題或是建議，請聯繫金金財寶娛樂城LINE官方：@9453VIP<br>金金財寶娛樂城，為您打造最頂級的極致娛樂體驗！'
-    }
-]);
 
 watch(
     () => props.activeTabProp,
