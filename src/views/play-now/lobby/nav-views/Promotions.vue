@@ -11,7 +11,8 @@ const promotionsList = [
             import.meta.url
         ).href,
         name: '例行維護時間公告',
-        content: '金金財寶娛樂城例行維護時間：每週二：09:00 ~ 11:00 (UTC+8)'
+        content:
+            '金金財寶娛樂城例行維護時間： <br> 每週二：09:00 ~ 11:00 (UTC+8) <br>如有異動都會在官方LINE@ 中公佈最新消息唷！ <br>遊戲中有任何問題或是建議，請聯繫金金財寶娛樂城LINE官方：@9453VIP<br>金金財寶娛樂城，為您打造最頂級的極致娛樂體驗！'
     }
 ];
 
@@ -29,14 +30,15 @@ const getAnnouncement = async () => {
     try {
         const res = await announcement();
         if (res.status === 'ok' && res.data?.list) {
-            announcements.value = res.data.list;
+            announcements.value = res.data.list.map((item) => ({
+                ...item,
+                context: item.context.replace(/\n/g, '<br>')
+            }));
         }
     } catch (error) {
         console.error('error', error);
     }
 };
-
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
 // const promotionsList = ref([]);
 const getPromotion = async () => {
