@@ -1,6 +1,6 @@
 <script setup>
 import * as api from '@/api/v1/game/game';
-import { Expand, Undo2 } from 'lucide-vue-next';
+import { Expand } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { computed, onMounted, reactive, ref, useTemplateRef } from 'vue';
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
@@ -121,9 +121,9 @@ onBeforeRouteLeave(async (to, from, next) => {
 </script>
 <template>
     <div class="flex justify-center items-center relative">
-        <div v-if="isMobile" class="absolute left-1 top-2">
+        <div v-if="isMobile" class="absolute left-2 top-2">
             <RouterLink to="lobby">
-                <Undo2 class="h-8 w-8 text-white bg-black/20 rounded-full p-1"/>
+                <img class="h-10 w-10" src="@/assets/images/game/back.png" alt="">
             </RouterLink>
         </div>
         <div
