@@ -1,10 +1,10 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue';
+import { nextTick, onMounted, ref, watch } from 'vue';
 import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
 import LobbyHeader from './lobby/main-template/LobbyHeader_test';
 import MainContent from './lobby/main-template/MainContent_test';
 import LobbyFooter from './lobby/main-template/LobbyFooter';
-
+import NewBieGfitPopup from '@/components/popup/NewBieGfitPopup.vue';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -18,6 +18,7 @@ registerChild('main');
 registerChild('footer');
 const loading = ref(true);
 const gameLoading = ref(false);
+const newbiePopup = ref(false);
 
 const handleLineCallback = async () => {
     const params = new URLSearchParams(window.location.search);
@@ -123,6 +124,9 @@ onMounted(async () => {
     } else {
         await handleLineCallback();
     }
+    await nextTick(() => {
+        newbiePopup.value = true;
+    });
 });
 </script>
 
@@ -135,6 +139,7 @@ onMounted(async () => {
         />
         <!-- <LobbyFooter @componentLoaded="setChildLoaded('footer')" /> -->
     </div>
+    <NewBieGfitPopup v-model="newbiePopup" />
 </template>
 
 <style scoped>

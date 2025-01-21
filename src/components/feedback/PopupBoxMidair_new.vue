@@ -1,83 +1,111 @@
 <script setup>
-import { ref, computed, watch, useTemplateRef } from 'vue';
 import { X } from 'lucide-vue-next';
+import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
+import { ref, watch, nextTick } from 'vue';
 
 const props = defineProps({
-    title: String
+    title: String,
+    withCloseUI: Boolean
 });
 
-const dialogRef = useTemplateRef('dialogRef');
 const visible = defineModel();
+
+const footerInAnimate = ref(false);
+const closeBtnOutAnimate = ref(false);
+const contentInAnimate = ref(false);
+
+function closePopup() {
+    closeBtnOutAnimate.value = true;
+    setTimeout(() => {
+        if (isSoundsOpen.value) {
+            closeSound.currentTime = 0;
+            closeSound.play();
+        }
+        visible.value = false;
+    }, 300);
+}
 
 watch(
     () => visible.value,
-    () => {
-        if (visible.value) {
-            dialogRef.value.showModal();
+    async (newValue) => {
+        if (newValue) {
+            await nextTick(); // 等待 DOM 渲染完成
+            closeBtnOutAnimate.value = false;
+
+            // 重設 content, footer 動畫初始值
+            contentInAnimate.value = false;
+            footerInAnimate.value = false;
+
+            setTimeout(() => {
+                contentInAnimate.value = true;
+                footerInAnimate.value = true;
+            }, 50);
         } else {
-            dialogRef.value.close();
+            contentInAnimate.value = false;
+            footerInAnimate.value = false;
         }
     }
 );
 </script>
 
 <template>
-    <Transition
-        name="fade"
-        enter-active-class="animate__animated animate__zoomIn"
-    >
-        <dialog
-            v-show="visible"
-            ref="dialogRef"
-            class="popup max-w-430 w-2/3 fixed z-20 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-1/3 drop-shadow-xl"
+    <Teleport to="body">
+        <Transition
+            enter-active-class="animate__animated animate__zoomIn"
+            leave-active-class="animate__animated animate__zoomOut"
         >
-            <div class="relative mb-20">
-                <div
-                    class="popup-header header-box absolute top-0 left-1/2 -translate-x-1/2 w-2/3 flex justify-center items-center"
-                >
-                    <div class="title-wrapper flex items-center justify-center">
-                        <span class="font-black tracking-wider py-2">
-                            {{ title || '測試' }}
-                        </span>
+            <div
+                v-if="visible"
+                class="popup origin-center max-w-430 w-3/4 mx-auto fixed z-20 inset-0 m-auto h-1/3"
+            >
+                <div class="relative mb-20">
+                    <div
+                        class="popup-header absolute top-0 left-1/2 -translate-x-1/2 w-2/3 flex justify-center items-center"
+                    >
+                        <div
+                            class="title-wrapper flex items-center justify-center"
+                        >
+                            <span class="font-black tracking-wider py-2">
+                                {{ title }}
+                            </span>
+                        </div>
                     </div>
                 </div>
+                <div class="content">
+                    <slot name="content"></slot>
+                </div>
             </div>
-            <slot name="content"></slot>
-            <slot name="footer"></slot>
-        </dialog>
-    </Transition>
+        </Transition>
+        <!-- 關閉按鈕 -->
+        <Transition enter-active-class="animate__animated animate__fadeInUp">
+            <div
+                v-if="withCloseUI"
+                v-show="footerInAnimate"
+                class="close-footer w-full h-[80px] fixed bottom-0 left-0 flex justify-center items-center flex-row z-50"
+            >
+                <Transition
+                    leave-active-class="animate__animated animate__bounceOut"
+                >
+                    <div
+                        v-show="!closeBtnOutAnimate"
+                        class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
+                    >
+                        <button type="button" @click="closePopup">
+                            <X
+                                :stroke-width="4"
+                                class="w-[24px] h-[24px] text-[#7f3f02]"
+                            />
+                        </button>
+                    </div>
+                </Transition>
+            </div>
+            <slot v-else name="footer"></slot>
+        </Transition>
+    </Teleport>
 </template>
 
 <style scoped>
 .content {
-    padding-top: 15px;
-    padding-bottom: 15px;
-    mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        black 5%,
-        black 95%,
-        transparent 100%
-    );
-
-    &::-webkit-scrollbar {
-        height: 4px;
-        width: 7px;
-    }
-    &::-webkit-scrollbar-track {
-        background-color: transparent;
-        margin: 20px;
-    }
-    &::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        width: 4px;
-        background-color: #b199a6;
-    }
-}
-
-.content {
-    padding-top: 15px;
-    padding-bottom: 15px;
     mask-image: linear-gradient(
         to bottom,
         transparent 0%,
@@ -102,11 +130,11 @@ watch(
 }
 
 .popup {
-    border-image: url(@/assets/images/play-now/popup-frame.png) 50 fill/38px/8px;
+    border-image: url(@/assets/images/play-now/popup-frame.png) 50
+        fill/38px/11px;
+    background-color: #5c4264;
 }
 .popup-header {
-    background-size: 100% 100%;
-
     .normal {
         flex: 1 1;
         max-width: 120px;
@@ -139,9 +167,6 @@ watch(
 
     .title-wrapper {
         flex: 1 1;
-        /* justify-content: center;
-        align-items: center;
-        flex-direction: row; */
         background-color: #935eaa;
         border-radius: 100px;
         span {
@@ -167,7 +192,6 @@ watch(
 .close-footer {
     background-image: url(@/assets/images/play-now/close-footer.png);
     background-size: 100% 100%;
-    /* animation: fadeInUp 1s; */
 
     .btn-close {
         background-image: linear-gradient(135deg, #fafafa, #e9f0f4);
@@ -177,13 +201,5 @@ watch(
             inset 0 2px 1px 0 #fafafa;
         text-shadow: 1px 1px 0 #fff8e4;
     }
-}
-
-.text-small {
-    font-size: 14px;
-}
-
-.text-medium {
-    font-size: 20px;
 }
 </style>
