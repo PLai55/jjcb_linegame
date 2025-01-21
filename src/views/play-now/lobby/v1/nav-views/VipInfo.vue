@@ -123,7 +123,7 @@ const vipElements = [
         </div>
     </div>
     <Divider :text="'VIP等級禮遇'" />
-    <div class="flex flex-col gap-3 px-0">
+    <div class="flex flex-col gap-3 px-0 overflow-x-auto">
         <VipinfoElement
             v-for="(vipElement, index) in vipElements"
             :active="index === activeIndex"
