@@ -8,7 +8,7 @@ import { useRouter } from 'vue-router';
 const eventList = [
     {
         label: '柏金積分挑戰賽',
-        name: 'event-birkin'
+        name: 'BirkinChallenge'
     },
     {
         label: '喜從天降！週週抽',

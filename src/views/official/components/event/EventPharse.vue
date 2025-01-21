@@ -53,10 +53,10 @@ onMounted(() => {
             :disabled="phase.isLock"
             @click="model = phase.step"
         >
-            <span class="font-bold text-lg">
+            <span class="font-bold text-lg flex-1">
                 {{ phase.name }}
             </span>
-            <Lock v-if="phase.isLock" :size="20" class="ml-auto"></Lock>
+            <Lock v-if="phase.isLock" :size="20"></Lock>
         </button>
     </div>
 </template>
