@@ -1,6 +1,9 @@
 <script setup>
 import { reactive, ref, defineAsyncComponent, onMounted } from 'vue';
-import off95percent from '@/assets/images/play-now/store/store-95off.png';
+import off95percent from '@/assets/images/play-now/store/discount-5.png';
+import off10percent from '@/assets/images/play-now/store/discount-10.png';
+import off11percent from '@/assets/images/play-now/store/discount-11.png';
+
 import coinsLarge from '@/assets/images/play-now/store/store-coins-large.png';
 import coinsMedium from '@/assets/images/play-now/store/store-coins-medium.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
@@ -69,7 +72,7 @@ const selections = [
     {
         coin: '550,000點',
         cash: '$5,000',
-        img: off95percent,
+        img: off10percent,
         btnFn: () => {
             handleSelect(5000, 550000);
         }
@@ -77,7 +80,7 @@ const selections = [
     {
         coin: '1,110,000點',
         cash: '$10,000',
-        img: off95percent,
+        img: off11percent,
         btnFn: () => {
             handleSelect(10000, 1100000);
         }
