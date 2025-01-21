@@ -4,6 +4,7 @@ import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
 import LobbyHeader from './lobby/main-template/LobbyHeader_test';
 import MainContent from './lobby/main-template/MainContent_test';
 import LobbyFooter from './lobby/main-template/LobbyFooter';
+
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -15,7 +16,6 @@ const router = useRouter();
 registerChild('header');
 registerChild('main');
 registerChild('footer');
-
 const loading = ref(true);
 const gameLoading = ref(false);
 
@@ -127,16 +127,13 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div
-        class="lobby-wrapper h-dvh mx-auto"
-        v-if="uStore.isLoggin"
-    >
-        <LobbyHeader @componentLoaded="setChildLoaded('header')" />
+    <div class="lobby-wrapper h-dvh mx-auto" v-if="uStore.isLoggin">
+        <!-- <LobbyHeader @componentLoaded="setChildLoaded('header')" /> -->
         <MainContent
             @componentLoaded="setChildLoaded('main')"
             @gameLoading="handleGameLoading"
         />
-        <LobbyFooter @componentLoaded="setChildLoaded('footer')" />
+        <!-- <LobbyFooter @componentLoaded="setChildLoaded('footer')" /> -->
     </div>
 </template>
 

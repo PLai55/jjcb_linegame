@@ -3,6 +3,9 @@ import { ref, onMounted, nextTick, watch, computed } from 'vue';
 import Banner from '../components/Banner';
 import GameTabs from '../components/games/GameTabs';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
+
+import PopupBoxMidairNew from '@/components/feedback/PopupBoxMidair_new';
+
 import { Lock } from 'lucide-vue-next';
 import {
     isSystemError,
@@ -14,6 +17,7 @@ import * as api from '@/api/v1/game/game';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import router from '@/router';
+const isOpen = ref(false);
 
 // 懸浮球: 先暫時關閉
 // import GoChatBubble from '@/components/data-entry/bubbles/GoChatBubble';
@@ -88,7 +92,7 @@ const isCanPlay = (game) => {
 onMounted(() => {
     nextTick(async () => {
         emit('componentLoaded');
-        await getGameList();
+        // await getGameList();
     });
 });
 </script>
@@ -186,6 +190,9 @@ onMounted(() => {
             </div>
         </div>
 
+        <button @click="isOpen = !isOpen">test</button>
+        <PopupBoxMidairNew v-model="isOpen" :withCloseUI="true" />
+
         <!-- <div class="game-content pb-[150px] px-[16px]">
             <component
                 :is="ActiveGameComponent"
@@ -201,8 +208,8 @@ onMounted(() => {
         <!-- <LineShareBubble /> -->
 
         <PopupBoxMidair
-            :isOpen="isSystemError"
-            :titleComponent="currentTitle"
+            :isOpen="true"
+            :titleComponent="'test'"
             :contentComponent="currentContent"
             @close="isSystemError = false"
             :withCloseUI="true"
