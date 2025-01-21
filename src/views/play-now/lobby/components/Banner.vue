@@ -166,7 +166,7 @@ onMounted(() => {
             display: flex;
             flex-direction: row;
             align-items: center;
-            animation: slide 30s linear infinite;
+            animation: slide 180s linear infinite;
 
             .text {
                 display: inline-block;
