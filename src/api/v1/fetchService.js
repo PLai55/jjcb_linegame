@@ -2,7 +2,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import axios from 'axios';
 
 // 讀取環境變數
-const API_ENV = import.meta.env.VITE_APP_ENV || 'dev'; // 預設為 "dev"
+const API_ENV = import.meta.env.VUE_APP_ENV || 'dev'; // 預設為 "dev"
 
 // 設定不同環境的 API URL
 const BASE_URL_MAP = {
@@ -20,6 +20,9 @@ const fetchService = axios.create({
 fetchService.interceptors.request.use((config) => {
     const uStore = useUserInfoStore();
     const token = uStore.officialProfile.token;
+    // const authStore = useAuthStore();
+    // const token = authStore.token;
+    console.log('token', `${token}`);
     if (token) {
         config.headers['pToken'] = token;
     }

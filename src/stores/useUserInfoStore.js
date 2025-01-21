@@ -21,7 +21,8 @@ export const useUserInfoStore = defineStore('userInfo', {
             userId: '',
             userName: '',
             vip: null,
-            phone: ''
+            phone: '',
+            isFortuneGold: null,
         },
         lineProfile: {
             userId: '',
@@ -54,6 +55,7 @@ export const useUserInfoStore = defineStore('userInfo', {
             this.officialProfile.userName = newProfile.user_name || '';
             this.officialProfile.vip = newProfile.vip ?? null;
             this.officialProfile.phone = newProfile.phone || '';
+            this.officialProfile.isFortuneGold = newProfile.is_fortune_gold ?? null;
         },
         setLineProfile(newProfile) {
             this.lineProfile.userId = newProfile.userId || '';

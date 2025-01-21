@@ -4,13 +4,10 @@ import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
 import LobbyHeader from './lobby/main-template/LobbyHeader_test';
 import MainContent from './lobby/main-template/MainContent_test';
 import LobbyFooter from './lobby/main-template/LobbyFooter';
-import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useOrientation } from '@/vue-hooks/useOrientation';
 
-const { wrapperClass, isPortrait } = useOrientation();
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const uStore = useUserInfoStore();
 const router = useRouter();
@@ -112,7 +109,6 @@ watch(isLoaded, (newValue) => {
     }
 });
 
-
 const handleGameLoading = (value) => {
     gameLoading.value = value;
 };
@@ -130,7 +126,10 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="lobby-wrapper h-dvh" v-if="uStore.isLoggin">
+    <div
+        class="lobby-wrapper h-dvh mx-auto"
+        v-if="uStore.isLoggin"
+    >
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <MainContent
             @componentLoaded="setChildLoaded('main')"
