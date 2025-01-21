@@ -29,6 +29,7 @@ import ChargeFail from '../views/play-now/lobby/nav-views/charge/components/Fail
 
 // Errors
 import NotFound from '../views/errors/NotFound';
+import { storeToRefs } from 'pinia';
 
 // Official 頁面的選單
 export const officialMenuItems = [
@@ -91,10 +92,16 @@ export const officialOthers = [
         component: () => import('@/views/official/Event.vue'),
         children: [
             {
-                path: ':name',
+                path: 'BirkinChallenge',
                 name: 'event-birkin',
                 component: () =>
                     import('@/views/official/event/BirkinChallenge.vue')
+            },
+            {
+                path: 'WeeklyLottery',
+                name: 'weekly-lottery',
+                component: () =>
+                    import('@/views/official/event/WeeklyLottery.vue')
             }
         ]
     }
@@ -227,7 +234,7 @@ const router = createRouter({
 });
 
 // 權限保護: 沒有 token 禁止進入遊戲大廳頁面
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
     const uStore = useUserInfoStore();
     const isOfficialLogin = uStore.isLoggin;
     //  `/play-now/login` 允許訪問
@@ -236,19 +243,14 @@ router.beforeEach((to, from, next) => {
     }
 
     //  `/play-now/lobby_test` 允許訪問 **如果正在登入**
-    if (
-        (to.path === '/play-now/lobby' &&
-            sessionStorage.getItem('isLoggingIn')) ||
-        isOfficialLogin
-    ) {
+    if (to.path === '/play-now/lobby' && isOfficialLogin === 'true') {
         return next();
     }
 
     // `/event/*`、`personal-center` 需要登入
-    const isEventRestricted = to.path.startsWith('/event');
     const isPersonalCenterRestricted = to.name === 'personal-center';
 
-    if (isEventRestricted || (isPersonalCenterRestricted && !isOfficialLogin)) {
+    if (isPersonalCenterRestricted && !isOfficialLogin) {
         return next({ path: '/login' });
     }
     return next();

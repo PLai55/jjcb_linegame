@@ -95,6 +95,8 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         const res = await lineLogin(payload);
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
+
+        localStorage.setItem('isLoggin', true);
     } catch (err) {
         console.error(err);
     }
@@ -116,7 +118,6 @@ const handleGameLoading = (value) => {
 onMounted(async () => {
     const token = localStorage.getItem('token');
     if (token) {
-        sessionStorage.removeItem('isLoggingIn');
         const parseToken = JSON.parse(token);
         await handleUserProfile(parseToken);
     } else {
