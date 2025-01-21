@@ -56,7 +56,7 @@ const vipElements = [
     },
     {
         image: vip3,
-        requireAmount: 1000,
+        requireAmount: formatNumber(1000),
         vipCoin: formatNumber(200000),
         giftAmount: '50萬',
         giftServiceFee: '2%',
@@ -66,7 +66,7 @@ const vipElements = [
     },
     {
         image: vip4,
-        requireAmount: 5000,
+        requireAmount: formatNumber(5000),
         vipCoin: formatNumber(300000),
         giftAmount: '200萬',
         giftServiceFee: '1.5%',
@@ -76,7 +76,7 @@ const vipElements = [
     },
     {
         image: vip5,
-        requireAmount: 10000,
+        requireAmount: formatNumber(10000),
         vipCoin: formatNumber(5000000),
         giftAmount: '無上限',
         giftServiceFee: '1.5%',
@@ -86,7 +86,7 @@ const vipElements = [
     },
     {
         image: vip6,
-        requireAmount: 30000,
+        requireAmount: formatNumber(30000),
         vipCoin: formatNumber(1000000),
         giftAmount: '無上限',
         giftServiceFee: '1%',
@@ -95,67 +95,6 @@ const vipElements = [
         messageFunction: true
     }
 ];
-
-const getUserInfo = async () => {
-    try {
-        const result = await api.information();
-
-        const { data } = result.data;
-        if (data) {
-            userInfo.uid = data.seq_user_id;
-            userInfo.nickName =
-                data.nickname || data.line_user_profile.displayName;
-            userInfo.vip = data.vip;
-            userInfo.amountPay = data.amount_pay;
-            userInfo.phone = data.phone;
-        }
-    } catch (err) {
-        console.error(err);
-    }
-};
-
-const getMyVipLevel = async () => {
-    try {
-        //const response = await myVip(token);
-        //console.log('myVip API Response: ', response);
-        const result = await api.information();
-
-        myCurrentVipLevel.value = data.vip;
-
-        switch (myCurrentVipLevel.value) {
-            case 0:
-                activeIndex.value = 0;
-                break;
-            case 1:
-                activeIndex.value = 1;
-                break;
-            case 2:
-                activeIndex.value = 2;
-                break;
-            case 3:
-                activeIndex.value = 3;
-                break;
-            case 4:
-                activeIndex.value = 4;
-                break;
-            case 5:
-                activeIndex.value = 5;
-                break;
-            case 6:
-                activeIndex.value = 6;
-                break;
-            default:
-                activeIndex.value = 0;
-                break;
-        }
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
-};
-
-onMounted(async () => {
-    await getMyVipLevel();
-});
 </script>
 <template>
     <!-- VIP資訊 -->
@@ -177,7 +116,7 @@ onMounted(async () => {
             </ul>
         </div>
         <div class="qa-item">
-            <span>Q3、VIP等級有什麼禮遇?</span>
+            <span>Q3、VIP升級後有何好處?</span>
             <ul>
                 <li>1、可選擇的遊戲選項更多。</li>
             </ul>

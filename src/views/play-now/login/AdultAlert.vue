@@ -19,6 +19,9 @@ const handleAdultAnswer = (value) => {
         isAdult.value = value;
     }
 
+    if (!value) {
+        window.close();
+    }
     closePopup();
 };
 </script>

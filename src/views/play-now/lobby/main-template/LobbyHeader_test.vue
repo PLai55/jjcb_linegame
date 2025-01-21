@@ -24,6 +24,7 @@ import {
     isSoundsOpen,
     defaultInit
 } from '@/utils/soundsManager';
+import { formatWithCommas } from '@/utils/common';
 
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
@@ -102,6 +103,14 @@ const openSetting = () => {
     midairCurrentTitle.value = '設定';
     midairCurrentContent.value = defineAsyncComponent(
         () => import('@/views/play-now/lobby/v1/nav-views/Setting.vue')
+    );
+    showPopupMidair.value = true;
+};
+
+const openVIP = () => {
+    midairCurrentTitle.value = 'VIP';
+    midairCurrentContent.value = defineAsyncComponent(
+        () => import('@/views/play-now/lobby/v1/nav-views/VipInfo.vue')
     );
     showPopupMidair.value = true;
 };
@@ -229,11 +238,14 @@ onActivated(() => {
                 >
                     {{ officialProfile.nickName }}
                 </div>
-                <span
+
+                <button
                     class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
+                    type="button"
+                    @click="openVIP"
                 >
                     VIP{{ officialProfile.vip }}
-                </span>
+                </button>
             </div>
         </div>
 
@@ -252,7 +264,7 @@ onActivated(() => {
                     </div>
                     <div class="money01 min-w-0 truncate">
                         <!-- 修改這裡 -->
-                        {{ officialProfile.amountPay }}
+                        {{ formatWithCommas(officialProfile.amountPay) }}
                     </div>
                 </div>
                 <!-- money 02 (Green) -->
@@ -266,7 +278,7 @@ onActivated(() => {
                     </div>
                     <div class="money02 min-w-0 truncate">
                         <!-- 修改這裡 -->
-                        {{ officialProfile.amountFree }}
+                        {{ formatWithCommas(officialProfile.amountFree) }}
                     </div>
                 </div>
             </div>
