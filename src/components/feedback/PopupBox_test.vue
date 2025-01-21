@@ -103,15 +103,15 @@ watch(
     >
         <div class="w-full h-full">
             <div
-                class="background w-[90vw] h-[92vh] min-w-[340px] max-w-[400px] rounded-[24px] absolute bottom-0 left-[50%] transform translate-x-[-50%] text-center flex flex-col items-top justify-top"
+                class="background w-[90vw] h-full min-w-[340px] max-w-[400px] rounded-[24px] absolute bottom-0 left-[50%] transform translate-x-[-50%] text-center flex flex-col items-top justify-top"
             >
                 <!-- Popup 標題 -->
                 <div
-                    class="popup-header w-[85%] mx-auto mt-3 z-10 flex justify-center items-center flex-row text-[14px] font-extrabold overflow-hidden mb-2"
+                    class="popup-header w-[85%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-[14px] font-extrabold overflow-hidden mb-2"
                 >
                     <div
                         v-if="!isTitleArray"
-                        class="absolute top-[-20px] w-[70%] flex justify-center items-center flex-row"
+                        class="absolute w-[70%] mt-6 flex justify-center items-center flex-row"
                     >
                         <div
                             v-if="typeof titleComponent === 'string'"
@@ -129,7 +129,7 @@ watch(
 
                     <div
                         v-else-if="title"
-                        class="absolute top-[-20px] w-[70%] flex justify-center items-center flex-row"
+                        class="absolute w-[70%] mt-6 flex justify-center items-center flex-row"
                     >
                         <div class="title-wrapper-single">
                             <span :class="'text-medium'">
@@ -164,23 +164,25 @@ watch(
                     </div>
                 </div>
 
-                <!-- Popup 內容 -->
-                <component
-                    :is="contentComponent"
-                    :activeTabProp="activeIndex"
-                    :updateTitle="props.updateTitle"
-                    :openPopup="openPopup"
-                    :navigateToPage="props.navigateToPage"
-                    @openPopupMidair="openPopupMidair"
-                    @close="handleClose"
-                    @emitParent="
-                        (name, ...args) => {
-                            emits('emitParent', name, args);
-                        }
-                    "
-                    :setReturnable="setReturnable"
-                    :pageData="props.pageData"
-                ></component>
+                <div class="py-4">
+                    <!-- Popup 內容 -->
+                    <component
+                        :is="contentComponent"
+                        :activeTabProp="activeIndex"
+                        :updateTitle="props.updateTitle"
+                        :openPopup="openPopup"
+                        :navigateToPage="props.navigateToPage"
+                        @openPopupMidair="openPopupMidair"
+                        @close="handleClose"
+                        @emitParent="
+                            (name, ...args) => {
+                                emits('emitParent', name, args);
+                            }
+                        "
+                        :setReturnable="setReturnable"
+                        :pageData="props.pageData"
+                    ></component>
+                </div>
             </div>
 
             <!-- 關閉按鈕 -->

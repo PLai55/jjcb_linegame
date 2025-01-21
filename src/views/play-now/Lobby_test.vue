@@ -112,7 +112,6 @@ watch(isLoaded, (newValue) => {
     }
 });
 
-
 const handleGameLoading = (value) => {
     gameLoading.value = value;
 };
@@ -130,7 +129,11 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="lobby-wrapper h-dvh" v-if="uStore.isLoggin">
+    <div
+        class="lobby-wrapper h-dvh mx-auto"
+        :class="wrapperClass"
+        v-if="uStore.isLoggin"
+    >
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <MainContent
             @componentLoaded="setChildLoaded('main')"

@@ -10,11 +10,12 @@ export function useOrientation() {
 
     const uStore = useUserInfoStore();
     const isMobile = computed(() => uStore.deviceType === 'mobile');
-    // ✅ 設定 wrapper 的動態寬度與高度
+    // 設定 wrapper 的動態寬度與高度
     const wrapperClass = computed(() => {
-        return isPortrait.value && !isMobile.value
-            ? 'w-450 max-w-450' // 📱 直向模式，最大寬度 430px
-            : 'w-full'; // 🖥️ 橫向模式，滿版
+        if (!isMobile.value) {
+            return 'max-w-450';
+        }
+        return 'w-full';
     });
 
     const updateBodyStyle = () => {
