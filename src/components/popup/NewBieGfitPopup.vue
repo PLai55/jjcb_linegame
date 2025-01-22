@@ -2,7 +2,6 @@
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '../data-entry/buttons/GenericBtn.vue';
 import { verifyRewardCode } from '@/api/reward/reward';
-import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
@@ -17,11 +16,16 @@ const getNewbieGift = async () => {
 
         const { status } = result.data.data;
         if (status === 'success') {
-            alert('領取成功');
             const { data } = result.data;
-            officialProfile.value.amountFree = data.amount_free_final;
-            officialProfile.value.amountPay = data.amount_pay_finaly;
+            if (data.amount_free_final > 0) {
+                officialProfile.value.amountFree = data.amount_free_final;
+            }
+            if (data.amount_pay_finaly > 0) {
+                officialProfile.value.amountPay = data.amount_pay_finaly;
+            }
+
             officialProfile.value.isFortuneGold = false;
+            alert('領取成功');
             return;
         }
 

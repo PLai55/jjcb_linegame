@@ -15,11 +15,15 @@ const getFortuneGold = async () => {
 
         const { status } = result.data.data;
         if (status === 'success') {
-            alert('領取成功');
             const { data } = result.data;
+
+            if (data.amount_free_final > 0) {
+                officialProfile.value.amountFree = data.amount_free_final;
+            }
             officialProfile.value.amountFree = data.amount_free_final;
-            officialProfile.value.amountPay = data.amount_pay_finaly;
             officialProfile.value.isFortuneGold = false;
+
+            alert('領取成功');
             return;
         }
 
