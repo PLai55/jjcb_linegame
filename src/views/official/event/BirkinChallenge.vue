@@ -9,7 +9,7 @@ import { list } from '@/api/v1/friend';
 import EventPharse from '@/views/official/components/event/EventPharse.vue';
 import EventTimeRange from '../components/event/EventTimeRange.vue';
 import EventNote from './EventNote.vue';
-import { storeToRefs } from 'pinia';
+import { useAvatar } from '@/vue-hooks/useAvatar_new';
 
 const events = [
     {
@@ -40,6 +40,8 @@ const events = [
         style: 'bg-gradient-softPink'
     }
 ];
+
+const { getAvatar } = useAvatar();
 
 const eventPhase = reactive([
     {
@@ -368,7 +370,8 @@ const getFriendList = async () => {
             const list = data.map((f) => {
                 return {
                     vip: f.friend_vip,
-                    nickName: f.friend_nickname
+                    nickName: f.friend_nickname,
+                    avatar: getAvatar(f.friend_user_seq_id) // 暫時用seq_id取得
                 };
             });
 
@@ -546,7 +549,7 @@ onMounted(async () => {
                                 class="flex justify-center items-center gap-x-2 bg-friend bg-cover bg-center bg-no-repeat h-fit px-4 py-2 rounded-2xl"
                             >
                                 <img
-                                    src="@/assets/images/play-now/avatar_01.png"
+                                    :src="friend.avatar"
                                     alt=""
                                     class="w-fit h-16 border border-white rounded-full p-0.5"
                                 />
