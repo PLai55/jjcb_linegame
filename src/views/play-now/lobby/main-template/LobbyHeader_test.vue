@@ -10,12 +10,10 @@ import {
     onActivated,
     onUnmounted
 } from 'vue';
-import iconMoney from '@/assets/images/play-now/icon-coin-01.png';
-import iconMoney02 from '@/assets/images/play-now/icon-coin-02.png';
-import refresh from '@/assets/images/play-now/icon-refresh.png';
-import gear from '@/assets/images/play-now/icon-lobby-gear.png';
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
+import FortuneGoldPopup from '@/components/popup/FortuneGoldPopup.vue';
+
 import { useAvatar } from '@/vue-hooks/useAvatar';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { isBGMPlaying, BGMPlay, BGMStop } from '@/utils/bgmManager';
@@ -25,7 +23,6 @@ import {
     defaultInit
 } from '@/utils/soundsManager';
 import { formatWithCommas } from '@/utils/common';
-
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 
@@ -51,6 +48,8 @@ const coinUpdateReminder = ref(null);
 const showPopup = ref(false);
 const currentTitle = ref(null);
 const currentContent = shallowRef(null);
+
+const isShowFortuneGoldPopup = ref(false);
 
 const midairCurrentTitle = ref(null);
 const midairCurrentContent = shallowRef(null);
@@ -222,28 +221,21 @@ onActivated(() => {
 
 <template>
     <header
-        class="lobby-header w-full max-w-inherit h-[56px] p-2 flex justify-between items-center flex-row sticky top-0 z-50 bg-[#940c0c]"
-    >
+        class="lobby-header w-full max-w-inherit h-[56px] p-2 flex justify-between items-center flex-row sticky top-0 z-50 bg-[#940c0c]">
         <!-- LEFT AREA: 用戶頭像 & 用戶名稱 & VIP等級-->
         <div class="flex justify-start items-center flex-row text-[#fff8e4]">
-            <div
-                class="user-img w-[40px] h-[40px] relative rounded-full border-2 boder-solid border-[#F4B63F] mt-0 mx-[4px] cursor-pointer"
-                @click="openMyProfile"
-            >
+            <div class="user-img w-[40px] h-[40px] relative rounded-full border-2 boder-solid border-[#F4B63F] mt-0 mx-[4px] cursor-pointer"
+                @click="openMyProfile">
                 <img :src="avatar" alt="" class="w-full h-full rounded-full" />
             </div>
             <div class="m-0 p-0 text-left ml-[2px]">
-                <div
-                    class="text-[14px] font-extrabold mt-[2px] h-[18px] font-stretch-90"
-                >
+                <div class="text-[14px] font-extrabold mt-[2px] h-[18px] font-stretch-90">
                     {{ officialProfile.nickName }}
                 </div>
 
                 <button
                     class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
-                    type="button"
-                    @click="openVIP"
-                >
+                    type="button" @click="openVIP">
                     VIP{{ officialProfile.vip }}
                 </button>
             </div>
@@ -251,119 +243,86 @@ onActivated(() => {
 
         <!-- RIGHT AREA: 用戶寶幣 & 設定 -->
         <div class="flex justify-end items-center flex-row text-[#fff8e4]">
-            <div class="flex flex-col w-fit cursor-pointer" @click="openTopup">
-                <!-- 添加 w-fit -->
-                <!-- money 01 (Gold) -->
-                <div
-                    class="user-money h-5 bg-[rgba(69,34,1,0.16)] rounded-full flex items-center pl-[24px] pr-[12px] relative w-full"
-                >
-                    <div
-                        class="icon-money w-[16px] h-[16px] absolute left-[4px]"
-                    >
-                        <img :src="iconMoney" alt="" />
+            <div class="flex flex-col w-fit cursor-pointer relative">
+                <div class="user-money h-5 bg-[rgba(69,34,1,0.16)] rounded-full flex items-center pl-[24px] pr-[12px] relative w-full"
+                    @click="openTopup">
+                    <div class="icon-money w-[16px] h-[16px] absolute left-[4px]">
+                        <img src="@/assets/images/play-now/icon-coin-01.png" alt="" />
                     </div>
                     <div class="money01 min-w-0 truncate">
-                        <!-- 修改這裡 -->
                         {{ formatWithCommas(officialProfile.amountPay) }}
                     </div>
                 </div>
-                <!-- money 02 (Green) -->
-                <div
-                    class="user-money h-5 flex items-center pl-[24px] pr-[12px] relative w-full"
-                >
-                    <div
-                        class="icon-money w-[16px] h-[16px] absolute left-[4px]"
-                    >
-                        <img :src="iconMoney02" alt="" />
+                <div class="user-money h-5 flex items-center pl-[24px] pr-[12px] relative w-full">
+                    <div class="flex items-center" @click="openTopup">
+                        <div class="icon-money w-[16px] h-[16px] absolute left-[4px]">
+                            <img src="@/assets/images/play-now/icon-coin-02.png" alt="" />
+                        </div>
+                        <div class="money02 min-w-0 truncate">
+                            {{ formatWithCommas(officialProfile.amountFree) }}
+                        </div>
                     </div>
-                    <div class="money02 min-w-0 truncate">
-                        <!-- 修改這裡 -->
-                        {{ formatWithCommas(officialProfile.amountFree) }}
+                    <div v-if="officialProfile.isFortuneGold" class="w-full">
+                        <div class="will-change-transform absolute -top-6 -left-24 z-10">
+                            <img src="@/assets/images/play-now/lucky-notice.png"
+                                class="w-20 cursor-pointer animate__animated animate__pulse animate__infinite" alt=""
+                                @click="isShowFortuneGoldPopup = true" />
+                        </div>
+                        <div class="will-change-transform absolute -left-12 -bottom-8 z-10 w-48 gap-x-1 cursor-pointer flex flex-nowrap items-center bg-gray-800 rounded-lg p-0.5 animate__animated animate__pulse animate__infinite"
+                            @click="isShowFortuneGoldPopup = true">
+                            <img src="@/assets/images/play-now/icon-attention.png" class="w-5" alt="">
+                            <p class="text-white text-xs">您有發財金，立即點擊領取！</p>
+                        </div>
                     </div>
                 </div>
+
             </div>
-            <div
-                class="btn-reflash w-[20px] h-[20px] ml-[12px] cursor-pointer"
-                @click="refreshCoin"
-            >
-                <img
-                    :src="refresh"
-                    alt=""
-                    class="w-full h-full pointer-events-none align-middle"
-                />
+            <div class="btn-reflash w-[20px] h-[20px] ml-[12px] cursor-pointer" @click="refreshCoin">
+                <img src="@/assets/images/play-now/icon-refresh.png" alt=""
+                    class="w-full h-full pointer-events-none align-middle" />
             </div>
-            <div
-                class="btn-setting w-[20px] h-[20px] my-0 mr-[4px] ml-[12px] cursor-pointer"
-                @click="openSetting"
-            >
-                <img
-                    :src="gear"
-                    alt=""
-                    class="w-full h-full pointer-events-none align-middle"
-                />
+            <div class="btn-setting w-[20px] h-[20px] my-0 mr-[4px] ml-[12px] cursor-pointer" @click="openSetting">
+                <img src="@/assets/images/play-now/icon-lobby-gear.png" alt=""
+                    class="w-full h-full pointer-events-none align-middle" />
             </div>
         </div>
     </header>
 
     <!-- Refresh Tip Toast -->
     <Transition name="fade">
-        <div
-            v-if="showRefreshTip"
-            class="refresh-tip-toast absolute max-w-[430px] w-full right-4 z-50 mt-2 mx-auto mr-3"
-            style="top: 52px"
-        >
+        <div v-if="showRefreshTip"
+            class="refresh-tip-toast absolute max-w-[430px] w-full right-4 z-50 mt-2 mx-auto mr-3" style="top: 52px">
             <div
-                class="tip-content bg-black/80 text-white px-4 py-2 rounded-full text-sm flex items-center shadow-lg mr-0 ml-auto w-fit"
-            >
+                class="tip-content bg-black/80 text-white px-4 py-2 rounded-full text-sm flex items-center shadow-lg mr-0 ml-auto w-fit">
                 <div class="flex items-center space-x-1">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-4 w-4 text-yellow-500"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                    >
-                        <path
-                            fill-rule="evenodd"
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-500" viewBox="0 0 20 20"
+                        fill="currentColor">
+                        <path fill-rule="evenodd"
                             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
-                            clip-rule="evenodd"
-                        />
+                            clip-rule="evenodd" />
                     </svg>
                     <span>點擊刷新寶幣</span>
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-4 w-4 text-yellow-500 animate-bounce"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M5 10l7-7m0 0l7 7m-7-7v18"
-                        />
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-500 animate-bounce" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M5 10l7-7m0 0l7 7m-7-7v18" />
                     </svg>
                 </div>
             </div>
         </div>
     </Transition>
 
-    <PopupBox
-        :isOpen="showPopup"
-        :titleComponent="currentTitle"
-        :contentComponent="currentContent"
-        :activeTab="activeIndex"
-        @close="showPopup = false"
-        @openPopupMidair="openPopupMidair"
-    />
 
-    <PopupBoxMidair
-        :isOpen="showPopupMidair"
-        :titleComponent="midairCurrentTitle"
-        :contentComponent="midairCurrentContent"
-        @close="showPopupMidair = false"
-        @openPopupMidair="openPopupMidair"
-    />
+
+    <PopupBox :isOpen="showPopup" :titleComponent="currentTitle" :contentComponent="currentContent"
+        :activeTab="activeIndex" @close="showPopup = false" @openPopupMidair="openPopupMidair" />
+
+    <PopupBoxMidair :isOpen="showPopupMidair" :titleComponent="midairCurrentTitle"
+        :contentComponent="midairCurrentContent" @close="showPopupMidair = false" @openPopupMidair="openPopupMidair" />
+
+    <!-- 發財金 -->
+    <FortuneGoldPopup v-model="isShowFortuneGoldPopup" />
+
 </template>
 
 <style scoped>
@@ -437,6 +396,7 @@ onActivated(() => {
 }
 
 @keyframes bounce {
+
     0%,
     100% {
         transform: translateY(0);

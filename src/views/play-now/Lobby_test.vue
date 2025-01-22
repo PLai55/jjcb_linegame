@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue';
+import { nextTick, onMounted, ref, watch } from 'vue';
 import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
 import LobbyHeader from './lobby/main-template/LobbyHeader_test';
 import MainContent from './lobby/main-template/MainContent_test';
@@ -15,9 +15,9 @@ const router = useRouter();
 registerChild('header');
 registerChild('main');
 registerChild('footer');
-
 const loading = ref(true);
 const gameLoading = ref(false);
+const newbiePopup = ref(false);
 
 const handleLineCallback = async () => {
     const params = new URLSearchParams(window.location.search);
@@ -123,14 +123,14 @@ onMounted(async () => {
     } else {
         await handleLineCallback();
     }
+    await nextTick(() => {
+        newbiePopup.value = true;
+    });
 });
 </script>
 
 <template>
-    <div
-        class="lobby-wrapper h-dvh mx-auto"
-        v-if="uStore.isLoggin"
-    >
+    <div class="lobby-wrapper h-dvh mx-auto" v-if="uStore.isLoggin">
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <MainContent
             @componentLoaded="setChildLoaded('main')"

@@ -1,31 +1,28 @@
 <script setup>
-import { ref, onMounted, nextTick, watch, computed } from 'vue';
+import { ref, onMounted, nextTick, watch, computed, shallowRef } from 'vue';
 import Banner from '../components/Banner';
 import GameTabs from '../components/games/GameTabs';
-import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
+import NewbieGfitPopup from '@/components/popup/NewbieGfitPopup.vue';
 import { Lock } from 'lucide-vue-next';
-import {
-    isSystemError,
-    currentTitle,
-    currentContent
-} from '@/vue-hooks/useSystemAlert';
 import { useLoading } from '@/vue-hooks/useLoading';
 import * as api from '@/api/v1/game/game';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import router from '@/router';
-
-// 懸浮球: 先暫時關閉
-// import GoChatBubble from '@/components/data-entry/bubbles/GoChatBubble';
-// import GoShortcutBubble from '@/components/data-entry/bubbles/GoShortcutBubble';
-// import LineShareBubble from '@/components/data-entry/bubbles/LineShareBubble';
+import { storeToRefs } from 'pinia';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
 
+
 const experienceGame = 2;
+
+const { officialProfile } = storeToRefs(useUserInfoStore());
+
+const isNewbiePopup = ref(false);
+
 /** 取得遊戲列表 */
 const currentGame = ref(constant.GameTypeList[0]);
 const gameList = ref([]);
@@ -89,6 +86,10 @@ onMounted(() => {
     nextTick(async () => {
         emit('componentLoaded');
         await getGameList();
+
+        if (officialProfile.value.isNewRegister) {
+            isNewbiePopup.value = true;
+        }
     });
 });
 </script>
@@ -186,6 +187,7 @@ onMounted(() => {
             </div>
         </div>
 
+        <NewbieGfitPopup v-model="isNewbiePopup"/>
         <!-- <div class="game-content pb-[150px] px-[16px]">
             <component
                 :is="ActiveGameComponent"
@@ -195,18 +197,6 @@ onMounted(() => {
                 @gameLoading="(value) => $emit('gameLoading', value)"
             />
         </div> -->
-
-        <!-- <GoChatBubble /> -->
-        <!-- <GoShortcutBubble /> -->
-        <!-- <LineShareBubble /> -->
-
-        <PopupBoxMidair
-            :isOpen="isSystemError"
-            :titleComponent="currentTitle"
-            :contentComponent="currentContent"
-            @close="isSystemError = false"
-            :withCloseUI="true"
-        />
     </div>
 </template>
 
