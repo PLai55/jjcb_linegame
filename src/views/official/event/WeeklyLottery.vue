@@ -43,7 +43,7 @@ const eventPhase = reactive([
         isLock: true,
         isExpired: false,
         name: '第一周',
-        startTime: '2025-01-20 00:00:00',
+        startTime: '2025-01-25 00:00:00',
         endTime: '2025-01-31 23:59:59'
     },
     {
