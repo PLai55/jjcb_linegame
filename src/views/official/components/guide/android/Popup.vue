@@ -43,7 +43,7 @@ const activeGuideTab = defineModel();
                     <p>下拉找尋「網站設定」</p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-blocking-step1.webp"
+                        src="@/assets/images/official/android-blocking-step2.webp"
                         alt="選擇「網站設定」，下拉找尋「網站設定」，在下拉選單中，找到並點選「網站設定」。"
                     />
                     <p>在下拉選單中，找到並點選「網站設定」。</p>
@@ -66,7 +66,7 @@ const activeGuideTab = defineModel();
                     </p>
                     <img
                         class="min-w-[250px] w-1/2 mx-auto"
-                        src="@/assets/images/official/android-blocking-step2.webp"
+                        src="@/assets/images/official/android-blocking-step1.webp"
                         alt="在網站設定頁面，找到「彈出式視窗與重新導向」選項，點擊後將其設為「允許」。"
                     />
                 </div>
