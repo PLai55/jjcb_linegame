@@ -10,7 +10,15 @@ const emit = defineEmits(['componentLoaded']);
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 // console.log('apiBaseUrl', apiBaseUrl);
-const banners = ref([]);
+const banners = ref([
+    {
+        image: new URL(
+            '@/assets/images/event/birkin/banner_01.webp',
+            import.meta.url
+        ),
+        link: `${import.meta.env.VITE_GO_API_BASE_URL}/event/BirkinChallenge`
+    }
+]);
 
 const announcements = ref([]);
 const getAnnouncement = async () => {
@@ -51,8 +59,8 @@ const preloadImages = async (imageUrls) => {
 
 onMounted(() => {
     emit('componentLoaded');
-    getAnnouncement();
-    getBanneers();
+    // getAnnouncement();
+    // getBanneers();
 });
 </script>
 
@@ -60,8 +68,11 @@ onMounted(() => {
     <div id="banner" class="w-full h-[177px]">
         <Carousel :autoplay="3000" :wrap-around="true">
             <!-- 將這裡的數字改為你想要的切換速度 -->
-            <Slide v-for="(banner, index) in banners" :key="banner.id">
-                <div
+            <Slide v-for="(banner, index) in banners" :key="`banner__${index}`">
+                <a :href="banner.link" target="_blank">
+                    <img :src="banner.image" alt="" />
+                </a>
+                <!-- <div
                     class="carousel__item w-full h-full overflow-hidden bg-[#001b3b] m-0 p-0"
                 >
                     <div
@@ -71,7 +82,7 @@ onMounted(() => {
                         }"
                         @load="imageLoaded = true"
                     ></div>
-                </div>
+                </div> -->
             </Slide>
 
             <template #addons>
@@ -186,9 +197,11 @@ onMounted(() => {
     0% {
         transform: translateX(100%);
     }
+
     1% {
         transform: translateX(50%);
     }
+
     100% {
         transform: translateX(-100%);
     }
