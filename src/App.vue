@@ -13,7 +13,7 @@ const inPlayNowPage = computed(() => {
 });
 
 const isEventImageShow = computed(
-    () => uStore.isLoggin && route.name !== 'event-birkin'
+    () => uStore.isLoggin && !route.path.startsWith('/event')
 );
 
 const scrollToTop = () => {
