@@ -1,25 +1,50 @@
 <script setup>
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '../data-entry/buttons/GenericBtn.vue';
+import { verifyRewardCode } from '@/api/reward/reward';
+import constant from '@/utils/constant';
+import { storeToRefs } from 'pinia';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+const { officialProfile } = storeToRefs(useUserInfoStore())
 const isOpen = defineModel();
+
+const getNewbieGift = async () => {
+    try {
+        const result = await verifyRewardCode({
+            code: 'newbiegift888888' // 新手禮包
+        });
+
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            alert('領取成功')
+            const { data } = result.data
+            officialProfile.value.amountFree = data.amount_free_final
+            officialProfile.value.amountPay = data.amount_pay_finaly
+            officialProfile.value.isNewRegister = false
+        }
+    } catch (err) {
+        console.error(err)
+    } finally {
+        isOpen.value = false;
+    }
+}
 </script>
 
 <template>
-    <BasePopup v-model="isOpen" :withCloseUI="false" :title="'您的發財金已準備好'">
+    <BasePopup v-model="isOpen" :withCloseUI="false" :title="'歡迎加入金金財寶'">
         <template #content>
             <div class="flex flex-col items-center gap-y-6">
                 <img class="w-3/4" src="@/assets/images/play-now/fortune-banner.png" alt="" />
-                <p class="text-white font-bold py-4 text-sm">快領取發財金，到遊戲內盡情遊玩吧！</p>
+                <p class="text-white font-bold py-4 text-center leading-8">恭喜成為金金財寶娛樂城會員！<br />
+                    為了感謝您的加入，在此送上 100,000 幸運幣<br />
+                    立即進遊戲享受極致刺激的娛樂體驗吧！</p>
                 <img src="@/assets/images/play-now/gift-icon.png" alt="">
             </div>
         </template>
         <template #footer>
             <div class="flex justify-center py-10">
-                <GenericBtn
-                    size="small"
-                    color="green"
-                    text="領取"
-                />
+                <GenericBtn size="small" color="green" text="領取" :btnFn="getNewbieGift" />
             </div>
         </template>
     </BasePopup>

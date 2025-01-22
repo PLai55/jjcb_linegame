@@ -50,10 +50,11 @@ watch(
 
 <template>
     <Teleport to="body">
-        <Transition enter-active-class="animate__animated animate__zoomIn"
-            leave-active-class="animate__animated animate__zoomOut">
-            <div v-if="visible"
-                class="popup origin-center max-w-430 w-3/4 mx-auto fixed z-20 inset-0 m-auto min-h-60 h-fit">
+        <div v-show="visible" class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20" @click="closePopup">
+        </div>
+        <Transition enter-active-class="animate__animated animate__zoomIn animate__faster"
+            leave-active-class="animate__animated animate__zoomOut animate__faster">
+            <div v-if="visible" class="popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 m-auto h-fit">
                 <div class="relative mb-10">
                     <div
                         class="popup-header absolute -top-6 left-1/2 -translate-x-1/2 w-2/3 flex justify-center items-center">
@@ -82,6 +83,7 @@ watch(
                 </Transition>
             </div>
         </Transition>
+
     </Teleport>
 </template>
 
