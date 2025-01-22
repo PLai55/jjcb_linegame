@@ -1,7 +1,16 @@
 <script setup>
-import { ref, onMounted, nextTick, watch, computed, shallowRef } from 'vue';
+import {
+    ref,
+    onMounted,
+    nextTick,
+    watch,
+    computed,
+    shallowRef,
+    onBeforeMount
+} from 'vue';
 import Banner from '../components/Banner';
 import GameTabs from '../components/games/GameTabs';
+import Loading from '@/components/feedback/Loading.vue';
 import NewbieGfitPopup from '@/components/popup/NewbieGfitPopup.vue';
 import { Lock } from 'lucide-vue-next';
 import { useLoading } from '@/vue-hooks/useLoading';
@@ -16,11 +25,11 @@ const { isLoaded, registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
 
-
 const experienceGame = 2;
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
 
+const isLoading = ref(false);
 const isNewbiePopup = ref(false);
 
 /** 取得遊戲列表 */
@@ -38,7 +47,6 @@ const currentGameList = computed(() => {
 
 const getGameList = async () => {
     try {
-        emit('gameLoading', true);
         const params = {
             type: currentGame.value.type, // 預設類別: 全部
             page: 1,
@@ -55,7 +63,7 @@ const getGameList = async () => {
     } catch (err) {
         console.error(err);
     } finally {
-        emit('gameLoading', false);
+        isLoading.value = false;
     }
 };
 
@@ -83,8 +91,8 @@ const isCanPlay = (game) => {
 };
 
 onMounted(() => {
+    isLoading.value = true;
     nextTick(async () => {
-        emit('componentLoaded');
         await getGameList();
 
         if (officialProfile.value.isNewRegister) {
@@ -186,8 +194,8 @@ onMounted(() => {
                 </div>
             </div>
         </div>
-
-        <NewbieGfitPopup v-model="isNewbiePopup"/>
+        <Loading v-if="isLoading" />
+        <NewbieGfitPopup v-model="isNewbiePopup" />
         <!-- <div class="game-content pb-[150px] px-[16px]">
             <component
                 :is="ActiveGameComponent"

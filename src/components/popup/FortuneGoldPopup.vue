@@ -6,37 +6,57 @@ import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
-const { officialProfile } = storeToRefs(useUserInfoStore())
+const { officialProfile } = storeToRefs(useUserInfoStore());
 const isOpen = defineModel();
 
 const getFortuneGold = async () => {
     try {
         const result = await fortuneGold();
 
-        const { code } = result.data;
-        if (code === constant.ResponseCode.Success) {
-            alert('領取成功')
-            const { data } = result.data
-            officialProfile.value.amountFree = data.amount_free_final
-            officialProfile.value.amountPay = data.amount_pay_finaly
-            officialProfile.value.isFortuneGold = false
+        const { status } = result.data.data;
+        if (status === 'success') {
+            const { data } = result.data;
+
+            if (data.amount_free_final > 0) {
+                officialProfile.value.amountFree = data.amount_free_final;
+            }
+            officialProfile.value.amountFree = data.amount_free_final;
+            officialProfile.value.isFortuneGold = false;
+
+            alert('領取成功');
+            return;
         }
+
+        alert(領取失敗);
     } catch (err) {
-        console.error(err)
+        console.error(err);
     } finally {
         isOpen.value = false;
     }
-
 };
 </script>
 
 <template>
-    <BasePopup v-model="isOpen" :withCloseUI="false" :title="'您的發財金已準備好'">
+    <BasePopup
+        v-model="isOpen"
+        :withCloseUI="false"
+        :title="'您的發財金已準備好'"
+    >
         <template #content>
             <div class="flex flex-col items-center gap-y-6">
-                <img class="w-3/4" src="@/assets/images/play-now/fortune-banner.png" alt="" />
-                <p class="text-white font-bold py-4 text-sm text-center">快領取發財金，到遊戲內盡情遊玩吧！</p>
-                <img src="@/assets/images/play-now/money-bag.png" class="w-1/2" alt="">
+                <img
+                    class="w-3/4"
+                    src="@/assets/images/play-now/fortune-banner.png"
+                    alt=""
+                />
+                <p class="text-white font-bold py-4 text-sm text-center">
+                    快領取發財金，到遊戲內盡情遊玩吧！
+                </p>
+                <img
+                    src="@/assets/images/play-now/money-bag.png"
+                    class="w-1/2"
+                    alt=""
+                />
             </div>
         </template>
         <template #footer>

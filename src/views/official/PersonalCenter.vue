@@ -41,8 +41,8 @@ const submitRewardCode = async () => {
         alert('兌換成功！');
         redeemCode.value = '';
 
-        const { updateUserInformation } = uStore();
-        await updateUserInformation();
+        const { updateCoin } = uStore();
+        await updateCoin();
     } catch (err) {
         console.error(err);
     }
