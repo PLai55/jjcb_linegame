@@ -57,7 +57,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div id="banner" class="w-full h-[177px] mt-[56px]">
+    <div id="banner" class="w-full h-[177px]">
         <Carousel :autoplay="3000" :wrap-around="true">
             <!-- 將這裡的數字改為你想要的切換速度 -->
             <Slide v-for="(banner, index) in banners" :key="banner.id">
@@ -166,7 +166,7 @@ onMounted(() => {
             display: flex;
             flex-direction: row;
             align-items: center;
-            animation: slide 30s linear infinite;
+            animation: slide 180s linear infinite;
 
             .text {
                 display: inline-block;

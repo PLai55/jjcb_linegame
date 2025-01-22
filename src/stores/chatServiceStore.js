@@ -23,7 +23,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
         const chatServiceConnInfo = {
             scheme: window.location.protocol === 'http:' ? 'ws' : 'wss',
-            domain: 'lineplaymemberapi.9453vip.com', // lineplaymemberapi.9453vip.com
+            domain: import.meta.env.VITE_CHAT_SERVICE_DOMAIN,
             wsConnPath: 'chatservice.ws',
             token: officialProfile.value.token
         };

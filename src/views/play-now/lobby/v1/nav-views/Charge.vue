@@ -1,14 +1,11 @@
 <script setup>
-import { reactive, ref, defineAsyncComponent, onMounted } from 'vue';
-import off95percent from '@/assets/images/play-now/store/store-95off.png';
-import coinsLarge from '@/assets/images/play-now/store/store-coins-large.png';
-import coinsMedium from '@/assets/images/play-now/store/store-coins-medium.png';
+import off10percent from '@/assets/images/play-now/store/discount-10.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import ChargeSelections from '@/views/play-now/lobby/nav-views/charge/components/ChargeSelections.vue';
 import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
-import ChargeMethods from '@/views/play-now/lobby/v1/nav-views/ChargeMethods.vue';
+import { reactive, ref, defineAsyncComponent, onMounted } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-const uStore = useUserInfoStore();
+
 const selections = [
     {
         coin: '5,000點',
@@ -21,7 +18,7 @@ const selections = [
     {
         coin: '11,000點',
         cash: '$100',
-        img: coinsSmall,
+        img: off10percent,
         btnFn: () => {
             handleSelect(100, 11000);
         }
@@ -29,23 +26,23 @@ const selections = [
     {
         coin: '33,000點',
         cash: '$300',
-        img: coinsSmall,
+        img: off10percent,
         btnFn: () => {
             handleSelect(300, 33000);
         }
     },
     {
-        coin: '51,000點',
+        coin: '55,000點',
         cash: '$500',
-        img: coinsSmall,
+        img: off10percent,
         btnFn: () => {
-            handleSelect(500, 51000);
+            handleSelect(500, 55000);
         }
     },
     {
         coin: '110,000點',
         cash: '$1,000',
-        img: coinsMedium,
+        img: off10percent,
         btnFn: () => {
             handleSelect(1000, 110000);
         }
@@ -53,7 +50,7 @@ const selections = [
     {
         coin: '220,000點',
         cash: '$2,000',
-        img: coinsLarge,
+        img: off10percent,
         btnFn: () => {
             handleSelect(2000, 220000);
         }
@@ -61,7 +58,7 @@ const selections = [
     {
         coin: '330,000點',
         cash: '$3,000',
-        img: coinsLarge,
+        img: off10percent,
         btnFn: () => {
             handleSelect(3000, 330000);
         }
@@ -69,15 +66,15 @@ const selections = [
     {
         coin: '550,000點',
         cash: '$5,000',
-        img: off95percent,
+        img: off10percent,
         btnFn: () => {
-            handleSelect(5000, 11000);
+            handleSelect(5000, 550000);
         }
     },
     {
-        coin: '1,110,000點',
+        coin: '1,100,000點',
         cash: '$10,000',
-        img: off95percent,
+        img: off10percent,
         btnFn: () => {
             handleSelect(10000, 1100000);
         }
@@ -93,6 +90,8 @@ const props = defineProps({
     activeTabProp: Number,
     pageData: Object || null
 });
+
+const uStore = useUserInfoStore();
 
 const selectedTopup = reactive({
     coin: 0,

@@ -36,8 +36,8 @@ const submitRewardCode = async () => {
         alert('兌換成功！');
         giftCode.value = '';
 
-        const { updateUserInformation } = uStore();
-        await updateUserInformation();
+        const { updateCoin } = useUserInfoStore();
+        await updateCoin();
     } catch (err) {
         console.error(err);
     }

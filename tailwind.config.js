@@ -129,11 +129,14 @@ export default {
             },
             width: {
                 30: '30%',
-                90: '90%'
+                90: '90%',
+                450: '450px'
             },
             maxWidth: {
                 400: '400px',
-                450: '450px'
+                430: '430px',
+                450: '450px',
+                inherit: 'inherit'
             }
         }
     },

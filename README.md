@@ -9,7 +9,7 @@
     [套件] vue3-carousel-3d: https://github.com/Ray93/vue3-carousel-3d#readme
     [套件] vue3-datepicker: https://www.npmjs.com/package/vue3-datepicker
     [套件] date-fns: https://www.npmjs.com/package/date-fns (格式表: https://date-fns.org/docs/format)
-    [Line-LIFF APP] 
+    [Line-LIFF APP]
     open LIFF: https://developers.line.biz/en/docs/liff/opening-liff-app/
     init LIFF: https://developers.line.biz/en/docs/liff/developing-liff-apps/#initializing-liff-app
 
@@ -49,5 +49,7 @@ npm install
 2. 啟動專案
 
 ```bash
-npm run build:prod
+npm run build:dev // for memberapi.9453vip.com
+npm run build:uat // for lineplaymemberapi.9453vip
+npm run build:prod // for linegame.9453vip.com
 ```

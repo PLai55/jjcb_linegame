@@ -6,7 +6,7 @@
         <link rel="icon" href="/favicon.ico" />
         <meta
             name="viewport"
-            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0"
         />
         <meta
             name="description"
@@ -28,27 +28,32 @@
         />
         <meta
             name="copyright"
-            content="© 2024 ALL RIGHTS RESERVED 九爺有限公司 版權所有"
+            content="© 2025 ALL RIGHTS RESERVED 金傳有限公司 版權所有"
         />
+
+        <!-- Android / PWA 支援 -->
+        <link rel="manifest" href="/manifest.json" />
+
         <!-- For Apple -->
         <meta name="apple-mobile-web-app-title" content="金金財寶" />
         <meta name="apple-touch-fullscreen" content="yes" />
-        <!-- Apple hide Safari -->
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <!-- Apple changing the status bar appearance -->
         <meta
             name="apple-mobile-web-app-status-bar-style"
             content="black-translucent"
         />
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/icons/favicon.png"
+        />
+
         <!-- Android add to the home screen -->
         <meta name="mobile-web-app-capable" content="yes" />
+
         <!-- Google Font -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap"
-            rel="stylesheet"
-        />
         <!-- Google tag (gtag.js) -->
         <script
             async
@@ -63,6 +68,7 @@
             gtag('config', 'G-HXYPX1GDM8');
         </script>
     </head>
+
     <body>
         <div id="app"></div>
         <script type="module" src="/src/main.js"></script>

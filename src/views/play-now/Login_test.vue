@@ -1,50 +1,29 @@
 <script setup>
 import { ref, provide, shallowRef, defineAsyncComponent, onMounted } from 'vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
-import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import LoginBtn from '@/components/data-entry/buttons/LoginBtn';
-import slogan_01 from '@/assets/images/official/slogan_01.png';
-import logo from '@/assets/images/logo.png';
-
 import {
-    MessageCircle,
-    CircleUserRound,
-    MessageCircleMore,
     Headset
 } from 'lucide-vue-next';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { useRouter } from 'vue-router';
-import { getLineLoginUrl } from '@/api/auth/line/getLineLoginUrl';
-import { lineCallback } from '@/api/auth/line/lineCallback';
-import { useAuthStore } from '@/stores/useAuthStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import liff from '@line/liff';
 import LineIcon from './login/LineIcon.vue';
-import { useLoading } from '@/vue-hooks/useLoading';
 import LoadingBg from '@/components/feedback/LoadingBg';
 import { lineLogin as v1LineLoign } from '@/api/v1/auth/lineLogin';
 import { lineAuth } from '@/api/login/line';
 
-const { isLoaded, setLoaded } = useLoading('lineLogin');
+const appVersion = import.meta.env.VITE_APP_VERSION;
+
 const isLoading = ref(false);
-
-const isTest = ref(true);
-
-// Demo用的，直接登入
-import { login } from '@/api/auth/login';
-import { BGMPlay } from '@/utils/bgmManager';
-import PopupBox from '@/components/feedback/PopupBox.vue';
-
 const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
 
-const authStore = useAuthStore();
 const uStore = useUserInfoStore();
 const router = useRouter();
 const showAdultAlert = ref(null);
 const currentTitle = ref(null);
 const currentContent = shallowRef(null);
-const showAccountLogin = ref(null);
 
 const { data: isAdult } = useLocalStorage('is_adult', null);
 
@@ -138,7 +117,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="main-page m-auto bg-login bg-cover bg-no-repeat bg-center">
+    <div class="main-page m-auto h-dvh bg-login bg-cover bg-no-repeat bg-center relative">
         <div class="main-content flex justify-center items-end">
             <div class="absolute bottom-20">
                 <!-- <Transition
@@ -154,24 +133,20 @@ onMounted(() => {
                             :icon="LineIcon"
                         />
                     </Transition> -->
-                <Transition
-                    enter-active-class="animate__animated animate__bounceIn"
-                >
-                    <LoginBtn
-                        v-show="lineBtnInAnimate"
-                        :size="`medium`"
-                        :text="`馬上玩`"
-                        :color="`lineGreen`"
-                        :btnFn="loginForPlay"
-                        :icon="LineIcon"
-                    />
+                <Transition enter-active-class="animate__animated animate__bounceIn">
+                    <LoginBtn v-show="lineBtnInAnimate" :size="`medium`" :text="`馬上玩`" :color="`lineGreen`"
+                        :btnFn="loginForPlay" :icon="LineIcon" />
                 </Transition>
             </div>
-
-            <Headset class="main-head" @click="openCustomerService" />
+            <Headset class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"
+                @click="openCustomerService" />
+            <span class="text-gray-700 ml-auto pr-0.5">{{ appVersion }}</span>
         </div>
 
+        <PopupBoxMidair :isOpen="showAdultAlert" :titleComponent="currentTitle" :contentComponent="currentContent"
+            @close="showAdultAlert = false" :withCloseUI="false" />
         <LoadingBg v-if="isLoading" />
+
     </div>
 </template>
 
@@ -194,51 +169,14 @@ body {
     background-attachment: fixed;
 }
 
-.main-page {
-    width: 100%;
-    height: 100%;
-    max-width: 430px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    flex-direction: row;
-    /* background-image: url('@/assets/images/official/bg.jpg'); */
-    /* background-size: cover;
-    background-attachment: fixed; */
-    position: relative;
-}
-
-/*
-.main-page {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url('@/assets/images/official/bg.jpg');
-    background-position: top;
-    background-size: cover;
-}
-*/
 .main-content {
     width: 100%;
     height: 100%;
     overflow: hidden;
     max-width: 430px;
-    /*background-image: url('@/assets/images/play-now/lobby-background.png');*/
     margin: 0 auto;
 }
 
-/*
-.main-page .main-content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    padding: 32px;
-    width: 100vw;
-    height: 100vw;
-}*/
 
 .main-page .my-logo {
     top: 40px;
@@ -259,7 +197,7 @@ body {
     margin-top: 0;
     position: absolute;
     top: 96px;
-    right: 0;
+    right: 4px;
     cursor: pointer;
 }
 </style>

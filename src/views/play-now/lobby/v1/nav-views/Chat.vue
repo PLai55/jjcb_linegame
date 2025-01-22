@@ -86,11 +86,6 @@ const userId = ref(''); // 自己的 UserId
 // 顯示自己的暱稱 & 頭像
 const { avatar, defaultAvatar } = useAvatar();
 
-// 別人的頭像
-const otherAvatar = ref('');
-
-// Agora RTM 客戶端
-// const messages = ref([]);
 const newMessage = ref('');
 const isLoggedIn = ref(false);
 const isError = ref(false);
@@ -204,9 +199,16 @@ const handleFriendRequest = async (target) => {
             return;
         }
         alert('加入成功');
+
+        await getFriendList();
     } catch (error) {
         console.error('發送 UserChannel 加好友，失敗:', error);
     }
+};
+
+// 檢查是否已經是好友
+const isAlreadyFriend = (id) => {
+    return friendsListRef.value.some((f) => f.sender_id === id);
 };
 
 const getFriendList = async () => {
@@ -545,12 +547,8 @@ onMounted(() => {
                                         </button>
                                         <button
                                             v-if="
-                                                !friendsListRef.some(
-                                                    (friend) =>
-                                                        String(
-                                                            friend.userId
-                                                        ) ===
-                                                        String(message.senderId)
+                                                !isAlreadyFriend(
+                                                    message.sender_id
                                                 )
                                             "
                                             class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"

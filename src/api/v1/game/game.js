@@ -30,3 +30,9 @@ export const leaveGame = async (params) => {
 export const exchangeCoin = async () => {
     return fetchService.post(`${path}/exchange`);
 };
+
+export const log = async (params) => {
+    return fetchService.get(
+        `${path}/log?start_time=${params.start_time}&end_time=${params.end_time}`
+    );
+};

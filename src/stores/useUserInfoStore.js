@@ -21,7 +21,8 @@ export const useUserInfoStore = defineStore('userInfo', {
             userId: '',
             userName: '',
             vip: null,
-            phone: ''
+            phone: '',
+            isFortuneGold: null
         },
         lineProfile: {
             userId: '',
@@ -54,6 +55,9 @@ export const useUserInfoStore = defineStore('userInfo', {
             this.officialProfile.userName = newProfile.user_name || '';
             this.officialProfile.vip = newProfile.vip ?? null;
             this.officialProfile.phone = newProfile.phone || '';
+            this.officialProfile.isFortuneGold =
+                newProfile.is_fortune_gold ?? null;
+            this.officialProfile.isNewRegister = newProfile.is_new_register ?? null;
         },
         setLineProfile(newProfile) {
             this.lineProfile.userId = newProfile.userId || '';
@@ -105,9 +109,9 @@ export const useUserInfoStore = defineStore('userInfo', {
                 const { code } = result.data;
 
                 if (code === constant.ResponseCode.Success) {
-                    const { amount_free, amount_pay } = result.data.data;
-                    this.officialProfile.amountFree = amount_free;
-                    this.officialProfile.amountPay = amount_pay;
+                    const { data } = result.data;
+
+                    this.setOfficialProfile(data)
                 }
             } catch (err) {
                 console.error(err);

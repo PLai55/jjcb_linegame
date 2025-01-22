@@ -1,8 +1,9 @@
 <script setup>
-import { ref, watch, onMounted, defineAsyncComponent } from 'vue';
+import { ref, watch, onMounted, defineAsyncComponent, computed } from 'vue';
 import { CalendarFold, ChevronDown, ChevronUp } from 'lucide-vue-next';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import Datepicker from 'vue3-datepicker';
+import { zhTW } from 'date-fns/locale';
 import {
     format,
     startOfYesterday,
@@ -10,31 +11,31 @@ import {
     startOfWeek,
     lastDayOfWeek,
     subWeeks,
+    subMonths,
     set
 } from 'date-fns';
-import { myGameLogBetlistByGame } from '@/api/member/my-game-data/myGameLogBetlistByGame';
 import { useAuthStore } from '@/stores/useAuthStore';
 import DropdownMenu from 'v-dropdown-menu';
 import GameBrandListMenu from './GameBrandListMenu';
-// import { useLoading } from '@/vue-hooks/useLoading';
+import { log } from '@/api/v1/game/game';
+import constant from '@/utils/constant';
+
+const locale = { zhTW };
 
 defineOptions({
     inheritAttrs: false
 });
 
 const emit = defineEmits(['componentLoaded']);
-// const { isLoaded } = useLoading('gameLimit', emit);
-
-const authStore = useAuthStore();
 
 const pickStartDate = ref(new Date());
 const pickEndDate = ref(new Date());
 
+const oneMonthAgo = computed(() => subMonths(new Date(), 1)); // 計算 1 個月前的日期
+
 // pickStartDate &  pickEndDate Format for API
 const startTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 00:00:00`);
 const endTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 23:59:59`);
-
-const gameGroup = ref([]);
 
 // 搜尋條件 (default: 今天)
 // custom: 自訂, today: 今天, yesterday: 昨天, thisWeek: 本週, lastWeek: 上週, lastMonth: 上個月, thisMonth: 本月
@@ -49,20 +50,10 @@ const searchConditionList = ref([
     { label: '上個月', value: 'lastMonth' },
     { label: '自訂', value: 'custom' }
 ]);
-const isConditionDropdownOpen = ref(false);
-
-const handleConditionSelected = (item) => {
-    searchCondition.value = item.value;
-};
 
 // 搜尋結果
 const searchList = ref([]);
 const totalWinAmount = ref(0);
-
-const setMoreContent = (betList) => {
-    // console.log('setMoreContent:', betList);
-    return defineAsyncComponent(() => import('./GameLogDailyContent.vue'));
-};
 
 const setSearchCondition = async (searchCondition) => {
     switch (searchCondition) {
@@ -138,48 +129,40 @@ const onDatePickerChange = () => {
     setSearchCondition('custom');
 };
 
-const searchGameLog = async () => {
-    console.log('gameGroup: ', gameGroup.value);
-    const gameList = gameGroup.value.join(',');
-    console.log('gameList', gameList);
-
+const getGameLog = async () => {
     try {
-        const token = authStore.token;
-        const response = await myGameLogBetlistByGame(
-            gameList,
-            startTime.value,
-            endTime.value,
-            token
-        );
+        const result = await log({
+            start_time: '2025-01-01T00:00:00Z',
+            end_time: ' 2025-01-20T23:59:00Z'
+        });
 
-        console.log('myGameLogBetlistByGame API Response:', response);
+        const { code } = result.data;
 
-        if (response.status === 'ok') {
-            searchList.value = response.data.list;
-            totalWinAmount.value = response.data.totalWinAmount;
+        if (code === constant.ResponseCode.Success) {
+            const { data } = result.data;
+
+            if (data.length) {
+                const list = data.map((log) => {
+                    return {
+                        userId: log.user_id,
+                        nickName: log.nickname,
+                        gameName: log.game_name,
+                        score: log.total_winlose
+                    };
+                });
+                const totalWinLose = list.reduce(
+                    (acc, cur) => acc + cur.score,
+                    0
+                );
+
+                totalWinAmount.value = totalWinLose;
+                searchList.value = list;
+            }
         }
     } catch (error) {
-        console.error('Fetching API Error:', error);
+        console.error(error);
     }
 };
-
-watch(pickStartDate, (newValue) => {
-    startTime.value = `${format(newValue, 'yyyy-MM-dd')} 00:00:00`;
-});
-
-watch(pickEndDate, (newValue) => {
-    endTime.value = `${format(newValue, 'yyyy-MM-dd')} 23:59:59`;
-
-    if (newValue < pickStartDate.value) {
-        alert('結束時間不可早於開始時間');
-        pickEndDate.value = new Date();
-    }
-
-    // 結束日期不可超過今天，皆以今天為限
-    if (newValue > new Date()) {
-        pickEndDate.value = new Date();
-    }
-});
 
 watch(searchCondition, (newValue) => {
     displayCondition.value = searchConditionList.value.find(
@@ -189,12 +172,8 @@ watch(searchCondition, (newValue) => {
     setSearchCondition(newValue);
 });
 
-watch(gameGroup, (newValue) => {
-    console.log('gameGroup: ', newValue);
-});
-
 onMounted(async () => {
-    // searchGameLog();
+    await getGameLog();
     emit('componentLoaded');
 });
 </script>
@@ -209,7 +188,8 @@ onMounted(async () => {
                         v-model="pickStartDate"
                         class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center font-extra-bold"
                         :upper-limit="new Date()"
-                        :disabledTime="new Date()"
+                        :lower-limit="oneMonthAgo"
+                        :locale="zhTW"
                         @update:model-value="onDatePickerChange"
                     />
                     <p class="text-[14px]">00:00:00</p>
@@ -221,6 +201,7 @@ onMounted(async () => {
                         v-model="pickEndDate"
                         class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center"
                         :upper-limit="new Date()"
+                        :lower-limit="oneMonthAgo"
                     />
                     <p class="text-[14px]">23:59:59</p>
                 </div>
@@ -229,15 +210,15 @@ onMounted(async () => {
             </div>
         </li>
 
-        <li class="info-box">
+        <!-- <li class="info-box">
             <div class="content-wrapper dropdown">
                 <GameBrandListMenu v-model:brandList="gameGroup" />
             </div>
-        </li>
+        </li> -->
 
         <li>
-            <div class="flex justify-between items-start flex-row">
-                <div class="info-box">
+            <div class="flex justify-center items-start flex-row">
+                <!-- <div class="info-box">
                     <div class="content-wrapper dropdown">
                         <dropdown-menu
                             class="w-full relative"
@@ -263,9 +244,7 @@ onMounted(async () => {
                                 </button>
                             </template>
 
-                            <!-- <template #header>Dropdown Header</template> -->
-
-                            <template #body>
+<template #body>
                                 <ul class="text-left pt-2 pb-2">
                                     <li
                                         v-for="(
@@ -290,18 +269,16 @@ onMounted(async () => {
                                     </li>
                                 </ul>
                             </template>
-
-                            <!-- <template #footer>Dropdown Footer</template> -->
-                        </dropdown-menu>
-                    </div>
-                </div>
+</dropdown-menu>
+</div>
+</div> -->
 
                 <GenericBtn
-                    class="mt-[6px] hover:cursor-pointer min-h-[40px]"
+                    class="mt-1.5 hover:cursor-pointer min-h-10"
                     :size="`small`"
                     :text="`搜尋`"
                     :color="`green`"
-                    :btnFn="searchGameLog"
+                    :btnFn="getGameLog"
                 />
             </div>
         </li>
@@ -309,48 +286,46 @@ onMounted(async () => {
     <!-- 搜尋結果: 遊戲投注統計 -->
     <div
         v-if="searchList.length !== 0"
-        class="mt-[24px] mb-[24px] px-[8px] py-[8px] rounded-[8px] bg-[#53333a] border-[1px] border-[#ad98a1]"
+        class="my-6 p-2.5 rounded-lg bg-[#53333a] border border-[#ad98a1]"
     >
         <div
-            class="flex flex-row items-center justify-between text-[18px] text- font-bold text-white text-center"
+            class="flex flex-row items-center justify-between text-lg text- font-bold text-white text-center"
         >
             <span class="flex-1 text-center">遊戲</span>
             <span class="flex-1 text-center">勝負</span>
         </div>
-        <div
-            class="w-full h-full bg-[#723e4b] rounded-[8px] py-[12px] mb-[12px]"
-        >
+        <div class="w-full h-full bg-[#723e4b] rounded-lg py-3 mb-3">
             <ul
                 v-for="item in searchList"
-                class="flex flex-row items-center justify-between text-[14px] text-[#452201] font-bold text-center"
+                class="flex flex-row items-center justify-between text-sm text-[#452201] font-bold text-center"
             >
                 <li class="flex-1 text-center text-[#e9d9ab]">
-                    {{ item.displayName }}
+                    {{ item.gameName }}
                 </li>
                 <li
                     class="flex-1 text-center"
-                    :class="
-                        item.winAmount >= 0 ? 'text-white' : 'text-[#ff4040]'
-                    "
+                    :class="item.score >= 0 ? 'text-white' : 'text-[#ff4040]'"
                 >
-                    {{ item.winAmount }}
+                    {{ item.score }}
                 </li>
             </ul>
         </div>
         <div
             class="flex flex-row items-center justify-between text-[13px] text- font-bold text-white text-center"
         >
-            <span class="flex-1 text-center">僅供查詢近30天遊戲記錄</span>
             <span class="flex-1 text-center text-[#e9d9ab] text-[15px]">
                 總勝負：{{ totalWinAmount }}
             </span>
         </div>
     </div>
+    <p v-else class="my-10 text-white text-center">查無資料</p>
+    <span class="text-white text-center mt-auto">僅供查詢近30天遊戲記錄</span>
 </template>
 
 <style scoped>
 .divider {
     position: relative;
+
     &:after {
         content: '';
         display: block;

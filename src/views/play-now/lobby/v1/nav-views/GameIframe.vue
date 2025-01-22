@@ -2,31 +2,47 @@
 import * as api from '@/api/v1/game/game';
 import { Expand } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { onMounted, reactive, ref, useTemplateRef } from 'vue';
+import {
+    computed,
+    onMounted,
+    onUnmounted,
+    reactive,
+    ref,
+    useTemplateRef
+} from 'vue';
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
+import { useOrientation } from '@/vue-hooks/useOrientation';
 import Loading from '@/components/feedback/Loading.vue';
+import constant from '@/utils/constant';
+
 const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
-
 const gameIframe = useTemplateRef('gameIframe');
+
+const { updateOrientation } = useOrientation();
+
+const isMobile = computed(() => uStore.deviceType === 'mobile');
 const originalWidth = ref(window.outerWidth);
 const originalHeight = ref(window.outerHeight);
 const isLandscapeScreen = ref(false);
+const isInGame = ref(false);
+const isRedirecting = ref(false);
+
 const isLoading = ref(false);
 const activeGame = reactive({
     id: '',
     url: ''
 });
 
-function toggleFullScreen() {
+const toggleFullScreen = () => {
     if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen();
     } else {
         document.exitFullscreen();
     }
-}
+};
 
 const restoreWindowSize = () => {
     if (isLandscapeScreen.value) {
@@ -39,7 +55,7 @@ const restoreWindowSize = () => {
 const getGameEnterance = async () => {
     try {
         const { id } = route.query;
-        router.replace({ path: window.location.pathname, query: {} });
+        // router.replace({ path: window.location.pathname, query: {} });
         const params = {
             id: id,
             gameType: uStore.deviceType,
@@ -48,18 +64,24 @@ const getGameEnterance = async () => {
         const result = await api.getGameTicket(params);
 
         const { url } = result.data.data;
-
         if (url) {
             BGMStop();
 
             await api.enterGame();
             activeGame.id = id;
             activeGame.url = url;
-
             checkIframeOrientation(url);
+
+            isInGame.value = true;
         }
     } catch (err) {
-        console.error(err);
+        const { data } = err.response.data;
+        if (data === 'User already in game') {
+            await leaveGame();
+            alert('前一次遊戲未正常退出，請重新進入遊戲');
+        }
+        isRedirecting.value = true;
+        router.push({ name: 'play-now-lobby2' });
     }
 };
 
@@ -75,11 +97,8 @@ const leaveGame = async () => {
         };
 
         restoreWindowSize();
-        // router.push('/play-now/lobby_test');
         await api.exchangeCoin();
         await api.leaveGame(params);
-
-        console.log('已退出遊戲');
     } catch (err) {
         console.error(err);
     } finally {
@@ -90,6 +109,7 @@ const leaveGame = async () => {
 const checkIframeOrientation = (iframeURL) => {
     const url = new URL(iframeURL);
     const viewMode = url.searchParams.get('view_mode');
+
     if (viewMode === 'landscape') {
         isLandscapeScreen.value = true;
         const height =
@@ -105,10 +125,23 @@ onMounted(async () => {
     await getGameEnterance();
 });
 
+onUnmounted(async () => {
+    if (isInGame.value) {
+        await leaveGame();
+        isInGame.value = false;
+    }
+});
+
 onBeforeRouteLeave(async (to, from, next) => {
+    if (isRedirecting.value) {
+        next();
+        return;
+    }
+
     const confirmLeave = confirm('確定要退出遊戲嗎？');
     if (confirmLeave) {
         await leaveGame();
+        window.removeEventListener('resize', updateOrientation);
         next();
     } else {
         next(false);
@@ -116,8 +149,18 @@ onBeforeRouteLeave(async (to, from, next) => {
 });
 </script>
 <template>
-    <div class="flex justify-center items-center h-full">
+    <div class="flex justify-center items-center relative">
+        <div v-if="isMobile" class="absolute left-2 top-2">
+            <RouterLink to="lobby">
+                <img
+                    class="h-10 w-10"
+                    src="@/assets/images/game/back.png"
+                    alt=""
+                />
+            </RouterLink>
+        </div>
         <div
+            v-else
             class="w-dvw fixed top-0 backdrop-blur bg-white/20 flex justify-between p-2"
         >
             <RouterLink to="lobby" class="bg-white rounded-xl px-2">
@@ -131,7 +174,7 @@ onBeforeRouteLeave(async (to, from, next) => {
             ref="gameIframe"
             :src="activeGame.url"
             frameborder="0"
-            class="pt-10 w-dvw h-dvh"
+            class="w-dvw h-dvh"
         ></iframe>
         <Loading v-if="isLoading" />
     </div>

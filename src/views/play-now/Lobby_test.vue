@@ -1,10 +1,9 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue';
+import { nextTick, onMounted, ref, watch } from 'vue';
 import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
 import LobbyHeader from './lobby/main-template/LobbyHeader_test';
 import MainContent from './lobby/main-template/MainContent_test';
 import LobbyFooter from './lobby/main-template/LobbyFooter';
-import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -16,9 +15,9 @@ const router = useRouter();
 registerChild('header');
 registerChild('main');
 registerChild('footer');
-
 const loading = ref(true);
 const gameLoading = ref(false);
+const newbiePopup = ref(false);
 
 const handleLineCallback = async () => {
     const params = new URLSearchParams(window.location.search);
@@ -96,6 +95,8 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         const res = await lineLogin(payload);
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
+
+        localStorage.setItem('isLoggin', true);
     } catch (err) {
         console.error(err);
     }
@@ -117,17 +118,19 @@ const handleGameLoading = (value) => {
 onMounted(async () => {
     const token = localStorage.getItem('token');
     if (token) {
-        sessionStorage.removeItem('isLoggingIn');
         const parseToken = JSON.parse(token);
         await handleUserProfile(parseToken);
     } else {
         await handleLineCallback();
     }
+    await nextTick(() => {
+        newbiePopup.value = true;
+    });
 });
 </script>
 
 <template>
-    <div class="lobby-wrapper max-w-[430px]" v-if="uStore.isLoggin">
+    <div class="lobby-wrapper h-dvh mx-auto" v-if="uStore.isLoggin">
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <MainContent
             @componentLoaded="setChildLoaded('main')"
@@ -140,8 +143,6 @@ onMounted(async () => {
 <style scoped>
 .lobby-wrapper {
     position: relative;
-    width: 100%;
-    height: 100%;
     overflow: hidden;
     /* max-width: 430px; */
     background-image: url('@/assets/images/play-now/lobby-background.png');
@@ -154,6 +155,7 @@ onMounted(async () => {
 }
 
 body::-webkit-scrollbar {
-    display: none; /* 隱藏滾動條 (僅適用於 Webkit 瀏覽器，如 Chrome、Safari) */
+    display: none;
+    /* 隱藏滾動條 (僅適用於 Webkit 瀏覽器，如 Chrome、Safari) */
 }
 </style>
