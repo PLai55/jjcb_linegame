@@ -8,7 +8,7 @@ import { banner } from '@/api/kanban/banner'; // 輪播圖
 
 const emit = defineEmits(['componentLoaded']);
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+// const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 // console.log('apiBaseUrl', apiBaseUrl);
 const banners = ref([
     {
@@ -20,12 +20,15 @@ const banners = ref([
     }
 ]);
 
+// const banners = ref([]);
+
 const announcements = ref([]);
 const getAnnouncement = async () => {
     try {
         const res = await announcement();
         if (res.status === 'ok' && res.data?.list) {
             announcements.value = res.data.list;
+            console.log(announcements.value);
         }
     } catch (error) {
         console.error('error', error);
@@ -59,7 +62,7 @@ const preloadImages = async (imageUrls) => {
 
 onMounted(() => {
     emit('componentLoaded');
-    // getAnnouncement();
+    getAnnouncement();
     // getBanneers();
 });
 </script>
