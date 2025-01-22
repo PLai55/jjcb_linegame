@@ -18,6 +18,8 @@ import giftIcon from '@/assets/images/play-now/gift-icon.png';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { logout } from '@/api/login/line';
 
+const appVersion = import.meta.env.VITE_APP_VERSION;
+
 const logoutBtnOutAnimate = ref(false);
 
 const emit = defineEmits(['openPopupMidair']);
@@ -174,7 +176,7 @@ watch(isBGMPlaying, (newVal) => {
                     text="登出"
                 />
             </Transition>
-            <p class="version-info">版本號: v1.00</p>
+            <p class="version-info">版本號: {{ appVersion }}</p>
         </div>
     </div>
 </template>

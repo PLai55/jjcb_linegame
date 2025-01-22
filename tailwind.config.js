@@ -134,6 +134,7 @@ export default {
             },
             maxWidth: {
                 400: '400px',
+                430: '430px',
                 450: '450px',
                 inherit: 'inherit'
             }

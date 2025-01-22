@@ -8,9 +8,19 @@ import { banner } from '@/api/kanban/banner'; // 輪播圖
 
 const emit = defineEmits(['componentLoaded']);
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+// const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 // console.log('apiBaseUrl', apiBaseUrl);
-const banners = ref([]);
+const banners = ref([
+    {
+        image: new URL(
+            '@/assets/images/event/birkin/banner_01.webp',
+            import.meta.url
+        ),
+        link: `${import.meta.env.VITE_GO_API_BASE_URL}/event/BirkinChallenge`
+    }
+]);
+
+// const banners = ref([]);
 
 const announcements = ref([]);
 const getAnnouncement = async () => {
@@ -18,6 +28,7 @@ const getAnnouncement = async () => {
         const res = await announcement();
         if (res.status === 'ok' && res.data?.list) {
             announcements.value = res.data.list;
+            console.log(announcements.value);
         }
     } catch (error) {
         console.error('error', error);
@@ -52,7 +63,7 @@ const preloadImages = async (imageUrls) => {
 onMounted(() => {
     emit('componentLoaded');
     getAnnouncement();
-    getBanneers();
+    // getBanneers();
 });
 </script>
 
@@ -60,8 +71,11 @@ onMounted(() => {
     <div id="banner" class="w-full h-[177px]">
         <Carousel :autoplay="3000" :wrap-around="true">
             <!-- 將這裡的數字改為你想要的切換速度 -->
-            <Slide v-for="(banner, index) in banners" :key="banner.id">
-                <div
+            <Slide v-for="(banner, index) in banners" :key="`banner__${index}`">
+                <a :href="banner.link" target="_blank">
+                    <img :src="banner.image" alt="" />
+                </a>
+                <!-- <div
                     class="carousel__item w-full h-full overflow-hidden bg-[#001b3b] m-0 p-0"
                 >
                     <div
@@ -71,7 +85,7 @@ onMounted(() => {
                         }"
                         @load="imageLoaded = true"
                     ></div>
-                </div>
+                </div> -->
             </Slide>
 
             <template #addons>
@@ -166,7 +180,7 @@ onMounted(() => {
             display: flex;
             flex-direction: row;
             align-items: center;
-            animation: slide 30s linear infinite;
+            animation: slide 180s linear infinite;
 
             .text {
                 display: inline-block;
@@ -186,9 +200,11 @@ onMounted(() => {
     0% {
         transform: translateX(100%);
     }
+
     1% {
         transform: translateX(50%);
     }
+
     100% {
         transform: translateX(-100%);
     }

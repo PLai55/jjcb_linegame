@@ -1,0 +1,62 @@
+<script setup>
+import { Lock } from 'lucide-vue-next';
+import { onMounted } from 'vue';
+const props = defineProps({
+    pharseList: Array
+});
+
+const model = defineModel();
+
+const updateEventPhases = (phases) => {
+    const now = new Date();
+
+    phases.forEach((phase) => {
+        if (phase.startTime && phase.endTime) {
+            const startTime = new Date(phase.startTime);
+            const endTime = new Date(phase.endTime);
+
+            // 如果未解鎖且當前時間已超過 startTime，則解鎖
+            if (phase.isLock && now >= startTime) {
+                phase.isLock = false; // 保持解鎖狀態
+                model.value = phase.step;
+            }
+            if (now > endTime) {
+                // 如果時間已超過 endTime，設置為過期
+                phase.isExpired = true;
+            }
+        } else {
+            phase.isLock = true; // 如果沒有時間，保持鎖定
+            phase.isExpired = false; // 不設為過期
+        }
+    });
+};
+
+onMounted(() => {
+    updateEventPhases(props.pharseList);
+});
+</script>
+
+<template>
+    <div
+        class="flex items-center flex-col gap-y-4 xl:flex-row xl:gap-y-0 gap-x-4"
+    >
+        <button
+            type="button"
+            v-for="(phase, index) in pharseList"
+            :key="`step__${index}`"
+            class="w-2/3 xl:w-40 flex items-center justify-center px-6 py-2 text-white rounded-xl shadow-xl"
+            :class="{
+                'bg-royalPurple': model === phase.step,
+                'bg-amethyst': !phase.isLock,
+                'bg-mediumGray': phase.isLock
+            }"
+            :disabled="phase.isLock"
+            @click="model = phase.step"
+        >
+            <span class="font-bold text-lg flex-1">
+                {{ phase.name }}
+            </span>
+            <Lock v-if="phase.isLock" :size="20"></Lock>
+        </button>
+    </div>
+</template>

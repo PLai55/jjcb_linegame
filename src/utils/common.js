@@ -21,8 +21,17 @@ export const getVIPImage = (vipLevel) => {
     return vipImageMap[vipLevel];
 };
 
-export const formatWithCommas = (number) => {
-    return number.toLocaleString('en-US');
+export const formatWithCommas = (number, decimalPlaces = 2) => {
+    const parsedNumber = parseFloat(number);
+
+    if (isNaN(parsedNumber)) {
+        return '0'; // 預設回傳 0
+    }
+
+    return parsedNumber.toLocaleString('en-US', {
+        minimumFractionDigits: decimalPlaces,
+        maximumFractionDigits: decimalPlaces
+    });
 };
 
 export const getUserDevice = () => {

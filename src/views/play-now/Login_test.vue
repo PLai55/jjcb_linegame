@@ -2,9 +2,7 @@
 import { ref, provide, shallowRef, defineAsyncComponent, onMounted } from 'vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import LoginBtn from '@/components/data-entry/buttons/LoginBtn';
-import {
-    Headset
-} from 'lucide-vue-next';
+import { Headset } from 'lucide-vue-next';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -117,36 +115,52 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="main-page m-auto h-dvh bg-login bg-cover bg-no-repeat bg-center relative">
+    <div
+        class="main-page m-auto h-dvh bg-login bg-cover bg-no-repeat bg-center relative"
+    >
         <div class="main-content flex justify-center items-end">
             <div class="absolute bottom-20">
                 <!-- <Transition
-                        enter-active-class="animate__animated animate__bounceIn"
-                    >
-                        <LoginBtn
-                            v-show="lineBtnInAnimate"
-                            :size="`medium`"
-                            :text="`LINE登入_dev`"
-                            :color="`lineGreen`"
-                            :btnFn="testLoing"
-                            class="mb-[20px]"
-                            :icon="LineIcon"
-                        />
-                    </Transition> -->
-                <Transition enter-active-class="animate__animated animate__bounceIn">
-                    <LoginBtn v-show="lineBtnInAnimate" :size="`medium`" :text="`馬上玩`" :color="`lineGreen`"
-                        :btnFn="loginForPlay" :icon="LineIcon" />
+                    enter-active-class="animate__animated animate__bounceIn"
+                >
+                    <LoginBtn
+                        v-show="lineBtnInAnimate"
+                        :size="`medium`"
+                        :text="`LINE登入_dev`"
+                        :color="`lineGreen`"
+                        :btnFn="testLoing"
+                        class="mb-[20px]"
+                        :icon="LineIcon"
+                    />
+                </Transition> -->
+                <Transition
+                    enter-active-class="animate__animated animate__bounceIn"
+                >
+                    <LoginBtn
+                        v-show="lineBtnInAnimate"
+                        :size="`medium`"
+                        :text="`馬上玩`"
+                        :color="`lineGreen`"
+                        :btnFn="loginForPlay"
+                        :icon="LineIcon"
+                    />
                 </Transition>
             </div>
-            <Headset class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"
-                @click="openCustomerService" />
+            <Headset
+                class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"
+                @click="openCustomerService"
+            />
             <span class="text-gray-700 ml-auto pr-0.5">{{ appVersion }}</span>
         </div>
 
-        <PopupBoxMidair :isOpen="showAdultAlert" :titleComponent="currentTitle" :contentComponent="currentContent"
-            @close="showAdultAlert = false" :withCloseUI="false" />
+        <PopupBoxMidair
+            :isOpen="showAdultAlert"
+            :titleComponent="currentTitle"
+            :contentComponent="currentContent"
+            @close="showAdultAlert = false"
+            :withCloseUI="false"
+        />
         <LoadingBg v-if="isLoading" />
-
     </div>
 </template>
 
@@ -176,7 +190,6 @@ body {
     max-width: 430px;
     margin: 0 auto;
 }
-
 
 .main-page .my-logo {
     top: 40px;

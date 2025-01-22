@@ -46,10 +46,6 @@ export default defineConfig(({ mode }) => {
             port: 3000,
             cors: true,
             proxy: {
-                '/api': {
-                    target: env.VITE_OFFICIAL_API_URL,
-                    changeOrigin: true
-                },
                 '/goapi': {
                     target: env.VITE_GO_API_BASE_URL,
                     //你的需要请求的服务器地址

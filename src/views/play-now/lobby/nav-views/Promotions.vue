@@ -7,7 +7,7 @@ const promotionsList = [
             '@/assets/images/event/birkin/banner_01.webp',
             import.meta.url
         ).href,
-        link: 'https://lineplaymemberapi.9453vip.com/login'
+        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/BirkinChallenge`
     }
 ];
 

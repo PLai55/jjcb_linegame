@@ -59,8 +59,8 @@ const submitRewardCode = async () => {
                         )
                 )
             );
-            const { updateUserInformation } = uStore;
-            await updateUserInformation();
+            const { updateCoin } = uStore;
+            await updateCoin();
             return;
         } else {
             emit(
