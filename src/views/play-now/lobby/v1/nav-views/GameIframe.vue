@@ -14,7 +14,6 @@ import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
 import { useOrientation } from '@/vue-hooks/useOrientation';
 import Loading from '@/components/feedback/Loading.vue';
-import constant from '@/utils/constant';
 
 const route = useRoute();
 const router = useRouter();
@@ -125,12 +124,12 @@ onMounted(async () => {
     await getGameEnterance();
 });
 
-onUnmounted(async () => {
-    if (isInGame.value) {
-        await leaveGame();
-        isInGame.value = false;
-    }
-});
+// onUnmounted(async () => {
+//     if (isInGame.value) {
+//         await leaveGame();
+//         isInGame.value = false;
+//     }
+// });
 
 onBeforeRouteLeave(async (to, from, next) => {
     if (isRedirecting.value) {
