@@ -54,7 +54,7 @@ const getNewbieGift = async () => {
                 <p class="text-white font-bold py-4 text-center leading-8">
                     恭喜成為金金財寶娛樂城會員！
                     <br />
-                    為了感謝您的加入，在此送上 100,000 幸運幣
+                    為了感謝您的加入，在此送上 888,888 幸運幣
                     <br />
                     立即進遊戲享受極致刺激的娛樂體驗吧！
                 </p>
