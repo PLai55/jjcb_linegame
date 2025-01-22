@@ -10,6 +10,8 @@ import EventPharse from '@/views/official/components/event/EventPharse.vue';
 import EventTimeRange from '../components/event/EventTimeRange.vue';
 import EventNote from './EventNote.vue';
 import { useAvatar } from '@/vue-hooks/useAvatar_new';
+import { invite } from '@/api/v1/event/event';
+import constant from '@/utils/constant';
 
 const events = [
     {
@@ -339,6 +341,7 @@ const uStore = useUserInfoStore();
 
 const activePhase = ref(null);
 const friendList = ref([]);
+const inviteCode = ref('');
 
 const activePhaseContent = computed(() => {
     // 如果沒有階段，找第一個解鎖的階段
@@ -358,6 +361,24 @@ const copyInviteCode = async () => {
             alert('邀請碼已複製！');
         }
     } catch (err) {}
+};
+
+const bindInviteCode = async () => {
+    try {
+        const result = await invite({
+            invite_code: inviteCode.value
+        });
+
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            alert('綁定成功！');
+            return;
+        }
+
+        alert('綁定失敗！');
+    } catch (err) {
+        console.log(err);
+    }
 };
 
 // TODO 好友列表
@@ -515,25 +536,47 @@ onMounted(async () => {
                         class="flex flex-col xl:flex-row xl:items-center justify-between gap-x-4"
                     >
                         <span class="text-left font-bold text-3xl">
-                            好友列表
+                            受邀列表
                         </span>
-                        <div
-                            class="flex flex-col xs:flex-row items-start xs:items-center gap-x-2"
-                        >
-                            <span class="text-3xl font-bold">我的邀請碼</span>
-                            <button
-                                type="button"
-                                class="py-1 px-8 rounded-2xl w-full xs:w-fit text-center text-lg bg-lightLavender text-dustyPurple"
-                                @click="copyInviteCode"
+                        <div class="flex justify-end gap-x-4 items-center">
+                            <div
+                                class="flex flex-col xs:flex-row items-start xs:items-center gap-x-2"
                             >
-                                {{ userProfile.inviteCode }}
-                            </button>
+                                <span class="text-3xl font-bold">
+                                    我的邀請碼
+                                </span>
+                                <button
+                                    type="button"
+                                    class="py-1 px-8 rounded-2xl w-full xs:w-fit text-center text-lg bg-lightLavender text-dustyPurple"
+                                    @click="copyInviteCode"
+                                >
+                                    {{ userProfile.inviteCode }}
+                                </button>
+                            </div>
+                            <div class="flex gap-x-2">
+                                <input
+                                    type="text"
+                                    v-model="inviteCode"
+                                    placeholder="輸入好友邀請碼"
+                                    class="p-1 rounded-lg text-center"
+                                />
+                                <button
+                                    type="button"
+                                    @click="bindInviteCode"
+                                    class="bg-indigo-400 text-white font-bold rounded-lg px-2 py-1"
+                                >
+                                    綁定
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <SectionContent>
                     <template #content>
-                        <div
+                        <div class="text-2xl font-bold">
+                            資料累積中，敬請期待
+                        </div>
+                        <!-- <div
                             v-if="!friendList.length"
                             class="text-2xl font-bold"
                         >
@@ -557,7 +600,7 @@ onMounted(async () => {
                                     {{ friend.nickName }}
                                 </span>
                             </li>
-                        </ul>
+                        </ul> -->
                         <!-- <div class="mt-4">
                             <Pagination />
                         </div> -->
