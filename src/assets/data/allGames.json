@@ -144,12 +144,6 @@
         "image": "creation-fish.webp"
     },
     {
-        "id": 25,
-        "name": "台灣麻將",
-        "type": 3,
-        "image": "majong.webp"
-    },
-    {
         "id": 26,
         "name": "搶莊妞妞",
         "type": 3,

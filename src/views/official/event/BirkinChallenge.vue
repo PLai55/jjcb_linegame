@@ -9,6 +9,7 @@ import { list } from '@/api/v1/friend';
 import EventPharse from '@/views/official/components/event/EventPharse.vue';
 import EventTimeRange from '../components/event/EventTimeRange.vue';
 import EventNote from './EventNote.vue';
+import { useAvatar } from '@/vue-hooks/useAvatar_new';
 
 const events = [
     {
@@ -40,7 +41,7 @@ const events = [
     }
 ];
 
-const uStore = useUserInfoStore();
+const { getAvatar } = useAvatar();
 
 const eventPhase = reactive([
     {
@@ -334,6 +335,8 @@ const eventPhase = reactive([
     }
 ]);
 
+const uStore = useUserInfoStore();
+
 const activePhase = ref(null);
 const friendList = ref([]);
 
@@ -362,14 +365,25 @@ const getFriendList = async () => {
     try {
         const result = await list();
 
-        console.log(result);
+        const { data } = result.data;
+        if (data.length) {
+            const list = data.map((f) => {
+                return {
+                    vip: f.friend_vip,
+                    nickName: f.friend_nickname,
+                    avatar: getAvatar(f.friend_user_seq_id) // 暫時用seq_id取得
+                };
+            });
+
+            friendList.value = list;
+        }
     } catch (err) {
         console.error(err);
     }
 };
 
 onMounted(async () => {
-    // await getFriendList();
+    await getFriendList();
 });
 </script>
 <template>
@@ -394,7 +408,8 @@ onMounted(async () => {
                             總積分：
                         </span>
                         <span class="text-lg text-sunnyYellow text-shadow-lg">
-                            {{ formatWithCommas(99999999) }}
+                            累積中
+                            <!-- {{ formatWithCommas(0) }} -->
                         </span>
                     </div>
                 </div>
@@ -467,9 +482,8 @@ onMounted(async () => {
                                         >
                                             <span>累積積分：</span>
                                             <span>
-                                                {{
-                                                    formatWithCommas(999999999)
-                                                }}
+                                                累積中
+                                                <!-- {{ formatWithCommas(0) }} -->
                                             </span>
                                         </div>
                                         <hr
@@ -519,155 +533,34 @@ onMounted(async () => {
                 </div>
                 <SectionContent>
                     <template #content>
-                        <div class="text-2xl font-bold">尚未有好友資料</div>
-                        <!-- <ul class="p-4 flex flex-wrap gap-y-2 xs:gap-x-5">
-                                <li
-                                    class="flex justify-center items-center gap-x-2 bg-friend bg-cover bg-center bg-no-repeat h-fit w-[320px] p-2 rounded-2xl"
-                                >
-                                    <img
-                                        src="@/assets/images/play-now/avatar_01.png"
-                                        alt=""
-                                        class="w-fit h-16 border border-white rounded-full p-0.5"
-                                    />
-                                    <div class="flex flex-col gap-y-2">
-                                        <div class="flex items-center gap-x-4">
-                                            <img
-                                                class="w-fit h-8"
-                                                src="@/assets/images/play-now/vip/vip-01.png"
-                                                alt=""
-                                            />
-                                            <span class="text-left">
-                                                123123123123
-                                            </span>
-                                        </div>
-                                        <div
-                                            class="flex items-center justify-between"
-                                        >
-                                            <span class="font-semibold">
-                                                註冊時間：
-                                            </span>
-                                            <span>2025-01-09</span>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li
-                                    class="flex justify-center items-center gap-x-2 bg-friend bg-cover bg-center bg-no-repeat h-fit w-[320px] p-2 rounded-2xl"
-                                >
-                                    <img
-                                        src="@/assets/images/play-now/avatar_01.png"
-                                        alt=""
-                                        class="w-fit h-16 border border-white rounded-full p-0.5"
-                                    />
-                                    <div class="flex flex-col gap-y-2">
-                                        <div class="flex items-center gap-x-4">
-                                            <img
-                                                class="w-fit h-8"
-                                                src="@/assets/images/play-now/vip/vip-01.png"
-                                                alt=""
-                                            />
-                                            <span class="text-left">
-                                                123123123123
-                                            </span>
-                                        </div>
-                                        <div
-                                            class="flex items-center justify-between"
-                                        >
-                                            <span class="font-semibold">
-                                                註冊時間：
-                                            </span>
-                                            <span>2025-01-09</span>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li
-                                    class="flex justify-center items-center gap-x-2 bg-friend bg-cover bg-center bg-no-repeat h-fit w-[320px] p-2 rounded-2xl"
-                                >
-                                    <img
-                                        src="@/assets/images/play-now/avatar_01.png"
-                                        alt=""
-                                        class="w-fit h-16 border border-white rounded-full p-0.5"
-                                    />
-                                    <div class="flex flex-col gap-y-2">
-                                        <div class="flex items-center gap-x-4">
-                                            <img
-                                                class="w-fit h-8"
-                                                src="@/assets/images/play-now/vip/vip-01.png"
-                                                alt=""
-                                            />
-                                            <span class="text-left">
-                                                123123123123
-                                            </span>
-                                        </div>
-                                        <div
-                                            class="flex items-center justify-between"
-                                        >
-                                            <span class="font-semibold">
-                                                註冊時間：
-                                            </span>
-                                            <span>2025-01-09</span>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li
-                                    class="flex justify-center items-center gap-x-2 bg-friend bg-cover bg-center bg-no-repeat h-fit w-[320px] p-2 rounded-2xl"
-                                >
-                                    <img
-                                        src="@/assets/images/play-now/avatar_01.png"
-                                        alt=""
-                                        class="w-fit h-16 border border-white rounded-full p-0.5"
-                                    />
-                                    <div class="flex flex-col gap-y-2">
-                                        <div class="flex items-center gap-x-4">
-                                            <img
-                                                class="w-fit h-8"
-                                                src="@/assets/images/play-now/vip/vip-01.png"
-                                                alt=""
-                                            />
-                                            <span class="text-left">
-                                                123123123123
-                                            </span>
-                                        </div>
-                                        <div
-                                            class="flex items-center justify-between"
-                                        >
-                                            <span class="font-semibold">
-                                                註冊時間：
-                                            </span>
-                                            <span>2025-01-09</span>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li
-                                    class="flex justify-center items-center gap-x-2 bg-friend bg-cover bg-center bg-no-repeat h-fit w-[320px] p-2 rounded-2xl"
-                                >
-                                    <img
-                                        src="@/assets/images/play-now/avatar_01.png"
-                                        alt=""
-                                        class="w-fit h-16 border border-white rounded-full p-0.5"
-                                    />
-                                    <div class="flex flex-col gap-y-2">
-                                        <div class="flex items-center gap-x-4">
-                                            <img
-                                                class="w-fit h-8"
-                                                src="@/assets/images/play-now/vip/vip-01.png"
-                                                alt=""
-                                            />
-                                            <span class="text-left">
-                                                123123123123
-                                            </span>
-                                        </div>
-                                        <div
-                                            class="flex items-center justify-between"
-                                        >
-                                            <span class="font-semibold">
-                                                註冊時間：
-                                            </span>
-                                            <span>2025-01-09</span>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
-                            <Pagination /> -->
+                        <div
+                            v-if="!friendList.length"
+                            class="text-2xl font-bold"
+                        >
+                            尚未有好友資料
+                        </div>
+                        <ul
+                            v-else
+                            class="p-4 flex flex-wrap gap-y-2 xs:gap-x-5"
+                        >
+                            <li
+                                v-for="(friend, index) in friendList"
+                                :key="`friend__${index}`"
+                                class="flex justify-center items-center gap-x-2 bg-friend bg-cover bg-center bg-no-repeat h-fit px-4 py-2 rounded-2xl"
+                            >
+                                <img
+                                    :src="friend.avatar"
+                                    alt=""
+                                    class="w-fit h-16 border border-white rounded-full p-0.5"
+                                />
+                                <span class="text-left font-bold">
+                                    {{ friend.nickName }}
+                                </span>
+                            </li>
+                        </ul>
+                        <!-- <div class="mt-4">
+                            <Pagination />
+                        </div> -->
                     </template>
                 </SectionContent>
 
@@ -769,7 +662,7 @@ onMounted(async () => {
                                     >
                                         金金財寶娛樂城官方IG 粉絲團
                                     </a>
-                                    】 按讚及追踪方可獲得領獎資格。
+                                    】 按讚及追蹤方可獲得領獎資格。
                                 </li>
                                 <li>
                                     實體獎勵得獎者應於公布抽獎結果始算，15

@@ -27,7 +27,7 @@ const password = ref('');
             </ul>
             <hr class="my-4" />
 
-            <form action="" class="py-4">
+            <!-- <form action="" class="py-4">
                 <p class="text-2xl font-bold text-center">舊會員登入</p>
 
                 <div
@@ -74,7 +74,7 @@ const password = ref('');
                         會員登入
                     </button>
                 </div>
-            </form>
+            </form> -->
         </template>
     </BaseDialog>
     <ForgetPasswordDialog v-model="forgetPasswordDialogOpen" />
