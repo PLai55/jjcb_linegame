@@ -7,6 +7,7 @@ import LobbyFooter from './lobby/main-template/LobbyFooter';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const uStore = useUserInfoStore();
@@ -117,7 +118,8 @@ const handleGameLoading = (value) => {
 
 onMounted(async () => {
     const token = localStorage.getItem('token');
-    if (token) {
+    const { isLoggin } = storeToRefs(uStore);
+    if (token && !isLoggin.value) {
         const parseToken = JSON.parse(token);
         await handleUserProfile(parseToken);
     } else {
