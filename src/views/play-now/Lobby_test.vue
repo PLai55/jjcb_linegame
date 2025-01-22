@@ -132,14 +132,14 @@ onMounted(async () => {
 
 <template>
     <div class="lobby-wrapper h-dvh mx-auto" v-if="uStore.isLoggin">
-        <!-- <LobbyHeader @componentLoaded="setChildLoaded('header')" /> -->
+        <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <MainContent
             @componentLoaded="setChildLoaded('main')"
             @gameLoading="handleGameLoading"
         />
-        <!-- <LobbyFooter @componentLoaded="setChildLoaded('footer')" /> -->
+        <LobbyFooter @componentLoaded="setChildLoaded('footer')" />
     </div>
-    <NewBieGfitPopup v-model="newbiePopup" />
+    <!-- <NewBieGfitPopup v-model="newbiePopup" /> -->
 </template>
 
 <style scoped>
