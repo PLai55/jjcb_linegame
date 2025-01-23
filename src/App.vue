@@ -46,8 +46,7 @@ const scrollToTop = () => {
             <RouterLink
                 v-show="isEventImageShow"
                 :to="{
-                    name: 'event-birkin',
-                    params: { name: 'BirkinChallenge' }
+                    name: 'event-birkin'
                 }"
             >
                 <img

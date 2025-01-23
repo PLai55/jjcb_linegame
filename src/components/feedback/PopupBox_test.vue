@@ -107,7 +107,7 @@ watch(
             >
                 <!-- Popup 標題 -->
                 <div
-                    class="popup-header w-[85%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-[14px] font-extrabold overflow-hidden mb-2"
+                    class="popup-header w-[85%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-[14px] font-extrabold mb-2"
                 >
                     <div
                         v-if="!isTitleArray"

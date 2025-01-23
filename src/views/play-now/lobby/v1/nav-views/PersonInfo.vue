@@ -20,8 +20,8 @@ const contribution = ref(60);
 
 const handleShare = async () => {
     const shareUrl = window.location.href; // 目前網頁網址
-    const shareTitle = `${userInfo.nickName} 的個人頁面`; // 分享標題
-    const shareText = `快來看看 ${userInfo.nickName} 的個人頁面！`; // 分享文字
+    const shareTitle = '金金財寶娛樂城'; // 分享標題
+    const shareText = `快來看看 金金財寶娛樂城！`; // 分享文字
 
     // 檢查是否支援 Web Share API
     if (navigator.share) {
@@ -201,12 +201,8 @@ onMounted(async () => {
 <template>
     <div class="person-info-block">
         <div class="user-box">
-            <div class="user-img relative">
+            <div class="user-img">
                 <img :src="avatar" alt="" />
-                <!-- <div
-                    class="change-img w-[30px] h-[30px] absolute right-0 bottom-0 cursor-pointer"
-                    @click="changeAvatar"
-                ></div> -->
             </div>
             <div class="name-box-wrapper">
                 <!--暱稱-->
@@ -290,10 +286,6 @@ onMounted(async () => {
                 </div>
             </div>
         </div>
-        <!--
-        <div class="info-footer">
-            <div>今日贏分: {{ winPoints }}</div>
-        </div>-->
     </div>
 </template>
 
