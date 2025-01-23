@@ -142,7 +142,7 @@ onMounted(() => {
     z-index: 0;
 }
 
-.news-ticker {
+/* .news-ticker {
     width: 100%;
     height: 48px;
     display: flex;
@@ -194,17 +194,67 @@ onMounted(() => {
             }
         }
     }
+} */
+
+/* 跑馬燈容器 */
+.news-ticker {
+    width: 100%;
+    overflow: hidden;
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    z-index: 8;
+    color: #fafafa;
 }
 
-@keyframes slide {
+/* 整個跑馬燈的進場動畫 */
+.marquee-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+
+    /* 進場動畫：從右邊滑入 */
+    animation: slide-in 1s ease-out;
+}
+
+/* 文字內容的滾動 */
+.marquee {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    white-space: nowrap;
+    position: relative;
+    min-width: 100%;
+    animation: marquee-scroll 20s linear infinite; /* 控制滾動速度 */
+}
+
+/* 單個文字區塊 */
+.text {
+    display: inline-block;
+    margin-left: 20px;
+    font-size: 14px;
+    color: #fff8e4;
+    text-shadow: 1px 1px 0 rgba(69, 34, 1, 0.48);
+}
+
+/* 第一段：整個跑馬燈容器進場 */
+@keyframes slide-in {
     0% {
-        transform: translateX(100%);
+        transform: translateX(100%); /* 初始時完全在畫面外 */
     }
-
-    1% {
-        transform: translateX(50%);
+    100% {
+        transform: translateX(99%); /* 移動到畫面內 */
     }
+}
 
+/* 第二段：文字內容開始滾動 */
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(99%);
+    }
     100% {
         transform: translateX(-100%);
     }
