@@ -61,8 +61,6 @@ const currentGameList = computed(() => {
         return gameList.value.filter((game) => game.type === electronicGame);
     }
 
-    console.log(gameList.value);
-
     return gameList.value.filter(
         (game) => game.type === currentGame.value.type
     );
