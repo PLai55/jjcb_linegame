@@ -1,12 +1,14 @@
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
 import axios from 'axios';
+import { storeToRefs } from 'pinia';
 
 // 讀取環境變數
 const API_ENV = import.meta.env.VUE_APP_ENV || 'dev'; // 預設為 "dev"
 
 // 設定不同環境的 API URL
 const BASE_URL_MAP = {
-    dev: import.meta.env.VITE_GO_API_BASE_URL,
+    dev: import.meta.env.VUE_APP_ENV,
     uat: import.meta.env.VITE_GO_API_BASE_URL,
     production: import.meta.env.VITE_GO_API_BASE_URL
 };
@@ -20,14 +22,28 @@ const fetchService = axios.create({
 fetchService.interceptors.request.use((config) => {
     const uStore = useUserInfoStore();
     const token = uStore.officialProfile.token;
-    // const authStore = useAuthStore();
-    // const token = authStore.token;
     console.log('token', `${token}`);
     if (token) {
         config.headers['pToken'] = token;
     }
     return config;
 });
+
+fetchService.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        const uStore = useUserInfoStore();
+        // 重複登入
+        if (
+            error.response &&
+            error.response.data.code === constant.ResponseCode.ErrorJWT
+        ) {
+            uStore.isDuplicateLogin = true;
+            console.error('重複登入');
+        }
+        return Promise.reject(error);
+    }
+);
 
 /**
  * 通用請求方法

@@ -6,8 +6,6 @@ import { lineAuth } from '@/api/login/line';
 
 const isOpen = defineModel();
 const forgetPasswordDialogOpen = ref(false);
-const account = ref('');
-const password = ref('');
 </script>
 <template>
     <BaseDialog v-model="isOpen">

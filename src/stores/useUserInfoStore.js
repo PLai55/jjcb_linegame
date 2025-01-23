@@ -33,7 +33,8 @@ export const useUserInfoStore = defineStore('userInfo', {
         dialog: {
             register: false
         },
-        isLoggin: false
+        isLoggin: false,
+        isDuplicateLogin: false
     }),
     actions: {
         setUserId(newUserId) {
@@ -57,7 +58,8 @@ export const useUserInfoStore = defineStore('userInfo', {
             this.officialProfile.phone = newProfile.phone || '';
             this.officialProfile.isFortuneGold =
                 newProfile.is_fortune_gold ?? null;
-            this.officialProfile.isNewRegister = newProfile.is_new_register ?? null;
+            this.officialProfile.isNewRegister =
+                newProfile.is_new_register ?? null;
         },
         setLineProfile(newProfile) {
             this.lineProfile.userId = newProfile.userId || '';
@@ -111,7 +113,7 @@ export const useUserInfoStore = defineStore('userInfo', {
                 if (code === constant.ResponseCode.Success) {
                     const { data } = result.data;
 
-                    this.setOfficialProfile(data)
+                    this.setOfficialProfile(data);
                 }
             } catch (err) {
                 console.error(err);
