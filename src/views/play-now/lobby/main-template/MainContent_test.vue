@@ -68,7 +68,7 @@ const getGameList = async () => {
 const goToGame = (game) => {
     if (game.vip > myVIPLevel.value) {
         alert(
-            `此遊戲VIP等級為${game.vip}，您的VIP等級為${myVIPLevel}\n請提升VIP等級`
+            `此遊戲VIP等級為${game.vip}，您的VIP等級為${myVIPLevel.value}\n請提升VIP等級`
         );
         return;
     }

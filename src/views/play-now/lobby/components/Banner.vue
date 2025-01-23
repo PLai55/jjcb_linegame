@@ -28,7 +28,6 @@ const getAnnouncement = async () => {
         const res = await announcement();
         if (res.status === 'ok' && res.data?.list) {
             announcements.value = res.data.list;
-            console.log(announcements.value);
         }
     } catch (error) {
         console.error('error', error);
@@ -68,7 +67,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div id="banner" class="w-full h-[170px]">
+    <div id="banner" class="w-full mt-14 h-fit">
         <Carousel :autoplay="3000" :wrap-around="true">
             <!-- 將這裡的數字改為你想要的切換速度 -->
             <Slide v-for="(banner, index) in banners" :key="`banner__${index}`">
@@ -90,10 +89,10 @@ onMounted(() => {
 
             <template #addons>
                 <div
-                    class="left-shadow w-[58px] h-[170px] absolute top-0 left-0"
+                    class="left-shadow w-[58px] h-full absolute top-0 left-0"
                 ></div>
                 <div
-                    class="right-shadow w-[58px] h-[170px] absolute top-0 right-0"
+                    class="right-shadow w-[58px] h-full absolute top-0 right-0"
                 ></div>
                 <Navigation class="text-[#ffffff]" />
 

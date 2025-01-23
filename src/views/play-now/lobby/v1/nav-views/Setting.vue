@@ -1,47 +1,50 @@
 <script setup>
-import { ref, watch, inject, defineAsyncComponent } from 'vue';
+import {
+    ref,
+    watch,
+    onMounted,
+    onUnmounted,
+    inject,
+    defineAsyncComponent
+} from 'vue';
 import { useRouter } from 'vue-router';
 import { ChevronRight, ChevronDown } from 'lucide-vue-next';
-import { useLogout } from '@/vue-hooks/useLogout';
+import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { BGMPlay, BGMStop } from '@/utils/bgmManager';
 import { isSoundsOpen } from '@/utils/soundsManager';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
 import giftIcon from '@/assets/images/play-now/gift-icon.png';
-import { logout } from '@/api/login/line';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { logout } from '@/api/login/line';
+
+const appVersion = import.meta.env.VITE_APP_VERSION;
+
 const logoutBtnOutAnimate = ref(false);
-const uStore = useUserInfoStore();
+
 const emit = defineEmits(['openPopupMidair']);
+const uStore = useUserInfoStore();
 
 // 登出並導航至登入頁
 const router = useRouter();
-/*
-const logout = async () => {
-    // 觸發動畫
-    logoutBtnOutAnimate.value = true;
-
-    setTimeout(async () => {
-        await useLogout();
-        router.push('/play-now/login');
-    }, 300);
-};*/
-
-const userLogout = async () => {
+// 觸發動畫
+const handleLogout = async () => {
     try {
-        const { token } = uStore.officialProfile;
-        const params = {
-            amount_free: 0,
-            amount_pay: 0,
-            token: token,
-            trace_id: ''
-        };
-
         const reuslt = confirm('確定要登出嗎？');
+
         if (reuslt) {
+            logoutBtnOutAnimate.value = true;
+
+            const { amountFree, amountPay, token } = uStore.officialProfile;
+            const params = {
+                amount_free: amountFree,
+                amount_pay: amountPay,
+                token: token,
+                trace_id: ''
+            };
             await logout(params);
             uStore.userLogout();
-            router.push('/play-now');
+            router.push('/play-now/login');
         }
     } catch (err) {
         console.error(err);
@@ -54,24 +57,20 @@ const toggleSoundSettings = () => {
 };
 
 const openTermsOfService = () => {
-    // 使用者條款
-    //const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
-    const url = 'https://linegame.9453vip.com/service?tab=Terms';
-
+    // 服務條款
+    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
     window.open(url, '_blank');
 };
 
 const openPrivacyPolicy = () => {
-    // 隱私權政策service?tab=Privacy
-    //const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
-    const url = 'https://linegame.9453vip.com/service?tab=Privacy';
+    // 隱私條款
+    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
     window.open(url, '_blank');
 };
 
 const openGameRule = () => {
-    // 遊戲使用規章
-    const url = 'https://linegame.9453vip.com/service?tab=Rules';
-    //const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
+    // 遊戲規章
+    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
     window.open(url, '_blank');
 };
 
@@ -154,15 +153,15 @@ watch(isBGMPlaying, (newVal) => {
             </ul>
 
             <li class="btn-slide-toggle" @click="openTermsOfService">
-                <div class="item-name">使用者條款</div>
+                <div class="item-name">服務條款</div>
                 <ChevronRight class="text-[#fff]" />
             </li>
             <li class="btn-slide-toggle" @click="openPrivacyPolicy">
-                <div class="item-name">隱私權政策</div>
+                <div class="item-name">隱私條款</div>
                 <ChevronRight class="text-[#fff]" />
             </li>
             <li class="btn-slide-toggle" @click="openGameRule">
-                <div class="item-name">遊戲使用規章</div>
+                <div class="item-name">遊戲規章</div>
                 <ChevronRight class="text-[#fff]" />
             </li>
         </ul>
@@ -172,12 +171,12 @@ watch(isBGMPlaying, (newVal) => {
             >
                 <GenericBtn
                     size="small"
-                    @click="userLogout"
+                    @click="handleLogout"
                     color="green"
                     text="登出"
                 />
             </Transition>
-            <p class="version-info">版本號: v1.00</p>
+            <p class="version-info">版本號: {{ appVersion }}</p>
         </div>
     </div>
 </template>
