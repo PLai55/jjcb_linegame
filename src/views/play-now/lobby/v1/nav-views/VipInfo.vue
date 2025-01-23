@@ -134,27 +134,6 @@ const vipElements = [
                 </li>
             </ul>
         </div>
-        <!-- <div class="qa-item">
-            <span>Q1、如何獲得VIP點數?</span>
-            <ul>
-                <li>1、儲值取得：儲值1NT即贈1點VIP點數。</li>
-                <li>2、押分取得：累積押滿1萬寶幣，即獲得1點VIP點數</li>
-                <li>3、累積押注不包含棋牌遊戲、真人視訊遊戲。</li>
-            </ul>
-        </div>
-        <div class="qa-item">
-            <span>Q2、VIP等級有期限嗎?</span>
-            <ul>
-                <li>1、VIP0~2為永久。</li>
-                <li>2、VIP3以上升級後會保留至次月月底。</li>
-            </ul>
-        </div>
-        <div class="qa-item">
-            <span>Q3、VIP升級後有何好處?</span>
-            <ul>
-                <li>1、可選擇的遊戲選項更多。</li>
-            </ul>
-        </div> -->
     </div>
     <Divider :text="'VIP等級禮遇'" />
     <div class="flex flex-col gap-3 px-0 overflow-x-auto">

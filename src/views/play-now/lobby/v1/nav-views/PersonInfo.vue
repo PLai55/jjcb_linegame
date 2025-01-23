@@ -20,8 +20,8 @@ const contribution = ref(60);
 
 const handleShare = async () => {
     const shareUrl = window.location.href; // 目前網頁網址
-    const shareTitle = `${userInfo.nickName} 的個人頁面`; // 分享標題
-    const shareText = `快來看看 ${userInfo.nickName} 的個人頁面！`; // 分享文字
+    const shareTitle = '金金財寶娛樂城'; // 分享標題
+    const shareText = `快來看看 金金財寶娛樂城！`; // 分享文字
 
     // 檢查是否支援 Web Share API
     if (navigator.share) {
