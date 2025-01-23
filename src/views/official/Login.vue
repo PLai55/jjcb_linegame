@@ -10,7 +10,6 @@ import {
     lineAuth
 } from '@/api/login/line';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useAuthStore } from '@/stores/useAuthStore';
 import { useRouter } from 'vue-router';
 import { openPlayNow } from '@/utils/common';
 
@@ -20,15 +19,6 @@ const images = [
 ];
 
 const features = [
-    // {
-    //     title: 'LINE 官方認證，金金財寶正統保證',
-    //     content:
-    //         '金金財寶娛樂城深受玩家喜愛，品牌口碑迅速擴散，然而市場上開始出現各種仿冒平台，嚴重損害消費者的權益。金金財寶是獲得 LINE 官方認證的娛樂城，綠盾標章是正派經營的最佳證明，請認明LINE 綠盾認證，選擇真正值得信賴的金金財寶娛樂城！',
-    //     images: new URL(
-    //         '@/assets/images/features/features_09.png',
-    //         import.meta.url
-    //     ).href
-    // },
     {
         title: '用 LINE 就能玩，輕鬆開啟遊戲新體驗！',
         content:
@@ -146,7 +136,6 @@ const games = [
 ];
 
 const uStore = useUserInfoStore();
-const aStore = useAuthStore();
 const router = useRouter();
 
 const showEventDialog = ref(false);
@@ -200,11 +189,6 @@ const fetchLineToken = async (code) => {
 
 const handleUserProfile = async (tokenResult) => {
     const accessToken = tokenResult.access_token;
-    aStore.setLineAuthToken(tokenResult);
-
-    if (!localStorage.getItem('token')) {
-        localStorage.setItem('token', JSON.stringify(tokenResult));
-    }
 
     try {
         const response = await getLineUserProfile(accessToken);
@@ -254,17 +238,10 @@ const isShowReminderDialog = () => {
 };
 
 onMounted(async () => {
+    await handleLineCallback();
     AOS.init();
     startImageRotation();
     isShowReminderDialog();
-
-    const token = localStorage.getItem('token');
-    if (token) {
-        const parseToken = JSON.parse(token);
-        await handleUserProfile(parseToken);
-    } else {
-        await handleLineCallback();
-    }
 });
 </script>
 
