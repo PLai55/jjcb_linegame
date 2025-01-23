@@ -82,6 +82,11 @@ body {
     font-stretch: 100%;
     color: #452201;
 
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+
     /* vue3-datepicker 樣式 */
     --vdp-selected-bg-color: rgb(244 182 63);
     --vdp-current-date-outline-color: rgba(69, 34, 1, 0.8);

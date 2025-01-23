@@ -2,7 +2,6 @@
 import { ref, computed, watch, onMounted } from 'vue';
 import { ChevronLeftIcon, X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
-import background from '@/assets/images/play-now/login-board.png';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
@@ -98,7 +97,7 @@ watch(
     <!-- Mask -->
     <div
         v-if="isOpen"
-        class="w-full h-full z-100 absolute bottom-0 flex flex-col items-center justify-center text-center left-[50%] translate-x-[-50%] bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
+        class="w-full h-full z-30 absolute bottom-0 flex flex-col items-center justify-center text-center left-[50%] translate-x-[-50%] bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
         <div class="w-full h-full">
             <div
@@ -187,7 +186,7 @@ watch(
             >
                 <div
                     v-show="footerInAnimate"
-                    class="close-footer w-full h-[80px] absolute bottom-0 left-0 flex justify-center items-center flex-row"
+                    class="close-footer w-full z-30 h-[80px] absolute bottom-0 left-0 flex justify-center items-center flex-row"
                 >
                     <Transition
                         leave-active-class="animate__animated animate__bounceOut"

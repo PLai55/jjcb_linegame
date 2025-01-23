@@ -52,9 +52,10 @@ const handlePhoneInput = (event) => {
         countdown.value = 0;
     }
 
-    // 更新 newPhone
-    if (numericValue.length >= 10) {
-        // 確保手機號碼長度足夠
+    // 驗證是否為台灣的手機號碼（09 開頭且共 10 碼）
+    const taiwanPhoneRegex = /^09\d{8}$/;
+
+    if (taiwanPhoneRegex.test(numericValue)) {
         newPhone.value = numericValue;
         isPhoneValid.value = true;
     } else {
@@ -71,11 +72,9 @@ const getPhoneSMS = async () => {
     try {
         startCountdown();
 
-        const result = await api.sendSMS({
+        await api.sendSMS({
             phone: phoneInput.value
         });
-
-        console.log(result);
     } catch (error) {
         console.error('Fetching changePhone API failed:', error);
     }
@@ -97,8 +96,6 @@ const verifyPhoneHandler = async () => {
 
         if (status === sussess_msg) {
             alert('綁定成功');
-            //todo Ian
-            //uStore.officialProfile.vip = 1;
             const { updateUserInformation } = uStore;
             await updateUserInformation();
         } else {
@@ -152,8 +149,8 @@ onMounted(async () => {
                     "
                 />
                 <InputSideLabel
-                    v-if="!isBindPhone"
-                    :placeholder="`請輸入手機號碼`"
+                    v-if="isBindPhone"
+                    :placeholder="`請輸入完整手機號碼 ex:0912345678`"
                     :hideLabel="true"
                     @input="handlePhoneInput"
                     type="tel"
@@ -173,7 +170,7 @@ onMounted(async () => {
                     disabled
                 />
             </div>
-            <div v-if="!isBindPhone">
+            <div v-if="isBindPhone">
                 <div class="w-[100%] h-[39px] flex flex-row gap-2">
                     <InputSideLabel
                         v-model="verifyCode"
@@ -185,7 +182,6 @@ onMounted(async () => {
                         :color="'purple'"
                         :text="btnText"
                         :btnFn="getPhoneSMS"
-                        :disabled="!isPhoneValid || countdown > 0"
                     />
                 </div>
                 <GenericBtn

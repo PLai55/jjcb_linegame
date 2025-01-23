@@ -7,6 +7,7 @@ const props = defineProps({
     title: String,
     withCloseUI: Boolean
 });
+const emit = defineEmits(['close']);
 
 const visible = defineModel();
 
@@ -22,6 +23,7 @@ function closePopup() {
             closeSound.play();
         }
         visible.value = false;
+        emit('close');
     }, 300);
 }
 
@@ -50,15 +52,26 @@ watch(
 
 <template>
     <Teleport to="body">
-        <div v-show="visible" class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20" @click="closePopup">
-        </div>
-        <Transition enter-active-class="animate__animated animate__zoomIn animate__faster"
-            leave-active-class="animate__animated animate__zoomOut animate__faster">
-            <div v-if="visible" class="popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 m-auto h-fit">
+        <div
+            v-show="visible"
+            class="fixed inset-0 z-30 backdrop-blur-sm bg-gray-200/20"
+            @click="closePopup"
+        ></div>
+        <Transition
+            enter-active-class="animate__animated animate__zoomIn animate__faster"
+            leave-active-class="animate__animated animate__zoomOut animate__faster"
+        >
+            <div
+                v-if="visible"
+                class="popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 m-auto h-fit"
+            >
                 <div class="relative mb-10">
                     <div
-                        class="popup-header absolute -top-6 left-1/2 -translate-x-1/2 w-2/3 flex justify-center items-center">
-                        <div class="title-wrapper flex items-center justify-center">
+                        class="popup-header absolute -top-6 left-1/2 -translate-x-1/2 w-2/3 flex justify-center items-center"
+                    >
+                        <div
+                            class="title-wrapper flex items-center justify-center"
+                        >
                             <span class="font-black tracking-wider py-2">
                                 {{ title }}
                             </span>
@@ -71,29 +84,40 @@ watch(
         </Transition>
         <!-- 關閉按鈕 -->
         <Transition enter-active-class="animate__animated animate__fadeInUp">
-            <div v-if="withCloseUI" v-show="footerInAnimate"
-                class="close-footer w-full h-[80px] fixed bottom-0 left-0 flex justify-center items-center flex-row z-50">
-                <Transition leave-active-class="animate__animated animate__bounceOut">
-                    <div v-show="!closeBtnOutAnimate"
-                        class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#f2f1f3] rounded-full">
+            <div
+                v-if="withCloseUI"
+                v-show="footerInAnimate"
+                class="close-footer w-full h-[80px] fixed bottom-0 left-0 flex justify-center items-center flex-row z-50"
+            >
+                <Transition
+                    leave-active-class="animate__animated animate__bounceOut"
+                >
+                    <div
+                        v-show="!closeBtnOutAnimate"
+                        class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
+                    >
                         <button type="button" @click="closePopup">
-                            <X :stroke-width="4" class="w-[24px] h-[24px] text-[#7f3f02]" />
+                            <X
+                                :stroke-width="4"
+                                class="w-[24px] h-[24px] text-[#7f3f02]"
+                            />
                         </button>
                     </div>
                 </Transition>
             </div>
         </Transition>
-
     </Teleport>
 </template>
 
 <style scoped>
 .content {
-    mask-image: linear-gradient(to bottom,
-            transparent 0%,
-            black 5%,
-            black 95%,
-            transparent 100%);
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
 
     &::-webkit-scrollbar {
         height: 4px;
@@ -113,7 +137,8 @@ watch(
 }
 
 .popup {
-    border-image: url(@/assets/images/play-now/popup-frame.png) 50 fill/38px/11px;
+    border-image: url(@/assets/images/play-now/popup-frame.png) 50
+        fill/38px/11px;
     background-color: #5c4264;
 }
 
