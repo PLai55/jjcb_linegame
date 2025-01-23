@@ -54,7 +54,7 @@ watch(
     <Teleport to="body">
         <div
             v-show="visible"
-            class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
+            class="fixed inset-0 z-30 backdrop-blur-sm bg-gray-200/20"
             @click="closePopup"
         ></div>
         <Transition

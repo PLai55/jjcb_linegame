@@ -86,6 +86,7 @@ const isCanPlay = (game) => {
 watch(
     () => isDuplicateLogin.value,
     (newValue) => {
+        console.log('isDuplicateLogin', newValue);
         if (newValue) {
             isDuplicateLoginPopup.value = true;
         }

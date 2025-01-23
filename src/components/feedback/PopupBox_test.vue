@@ -99,7 +99,7 @@ watch(
     <!-- Mask -->
     <div
         v-if="isOpen"
-        class="w-full h-full z-100 absolute bottom-0 flex flex-col items-center justify-center text-center left-[50%] translate-x-[-50%] bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
+        class="w-full h-full z-20 absolute bottom-0 flex flex-col items-center justify-center text-center left-[50%] translate-x-[-50%] bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
         <div class="w-full h-full">
             <div
