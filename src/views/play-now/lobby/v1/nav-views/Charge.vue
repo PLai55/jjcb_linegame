@@ -3,7 +3,7 @@ import off10percent from '@/assets/images/play-now/store/discount-10.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import ChargeSelections from '@/views/play-now/lobby/nav-views/charge/components/ChargeSelections.vue';
 import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
-import { reactive, ref, defineAsyncComponent, onMounted } from 'vue';
+import { reactive, defineAsyncComponent } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const selections = [
@@ -113,32 +113,20 @@ const handleSelect = (cash, coin) => {
     });
     props.setReturnable(true);
 };
-const showConfirm = ref(false);
-const showSelections = ref(false);
-
-onMounted(() => {
-    console.log(props.pageData);
-});
 </script>
 
 <template>
-    <!-- <template v-if="selectedTopup.coin && selectedTopup.cash">
-        <ChargeMethods :topup="selectedTopup" />
-    </template>
-    <template v-else>
+    <div class="h-dvh flex flex-col">
         <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
             <ChargeSelections :data="selections" :class="'mt-5'" />
         </div>
-    </template> -->
-    <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
-        <ChargeSelections :data="selections" :class="'mt-5'" />
+        <CurrentCoin />
     </div>
-    <CurrentCoin />
 </template>
 
 <style scoped>
 .scroll-bar {
-    height: calc(100% - 200px);
+    max-height: calc(100% - 200px);
     padding-top: 15px;
     padding-bottom: 15px;
     padding-right: 5px;
