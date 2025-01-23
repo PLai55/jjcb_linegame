@@ -190,6 +190,10 @@ const fetchLineToken = async (code) => {
 const handleUserProfile = async (tokenResult) => {
     const accessToken = tokenResult.access_token;
 
+    if (!sessionStorage.getItem('token')) {
+        sessionStorage.setItem('token', JSON.stringify(tokenResult));
+    }
+
     try {
         const response = await getLineUserProfile(accessToken);
         // 如果登入成功
@@ -238,7 +242,14 @@ const isShowReminderDialog = () => {
 };
 
 onMounted(async () => {
-    await handleLineCallback();
+    const token = sessionStorage.getItem('token');
+    if (token) {
+        const parseToken = JSON.parse(token);
+        await handleUserProfile(parseToken);
+    } else {
+        await handleLineCallback();
+    }
+
     AOS.init();
     startImageRotation();
     isShowReminderDialog();
