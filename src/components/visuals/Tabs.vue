@@ -12,16 +12,14 @@ const model = defineModel();
         <li
             v-for="(tab, index) in tabList"
             :key="`tabIndex__${index}`"
-            class="relative will-change-transform after:absolute after:content-[''] after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:bg-gradient-pinkRose after:w-20 after:h-2 after:rounded-t-xl after:hover:block"
-            :class="{ 'after:hidden': model.label !== tab.label }"
+            class="relative p-4 after:absolute after:content-[''] after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:bg-gradient-pinkRose after:w-20 after:h-2 after:rounded-t-xl after:hover:block text-shadow-subtitle text-coffee font-extrabold cursor-pointer"
+            :class="{
+                'after:hidden': model.label !== tab.label,
+                'after:block': model.label === tab.label
+            }"
+            @click="model = tab"
         >
-            <button
-                type="button"
-                class="block p-4 text-shadow-subtitle text-coffee font-extrabold"
-                @click="model = tab"
-            >
-                {{ tab.label }}
-            </button>
+            {{ tab.label }}
         </li>
     </ul>
 </template>

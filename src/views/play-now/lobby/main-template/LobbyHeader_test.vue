@@ -336,6 +336,7 @@ onActivated(() => {
     <!-- Refresh Tip Toast -->
     <Transition name="fade">
         <div
+            v-if="showRefreshTip"
             class="absolute max-w-[430px] w-full right-4 top-12 z-20 mt-2 mx-auto mr-3 cursor-pointer"
             @click="refreshCoin"
         >

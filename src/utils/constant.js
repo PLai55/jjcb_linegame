@@ -6,6 +6,13 @@ export default {
         ErrorPermission: 3,
         ErrorJWT: 4
     },
+    GameType: {
+        All: 0,
+        Experience: 2,
+        Electronic: 3,
+        Chess: 4,
+        Real: 5
+    },
     GameTypeList: [
         {
             type: 0,

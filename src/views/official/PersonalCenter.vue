@@ -41,8 +41,7 @@ const submitRewardCode = async () => {
         alert('兌換成功！');
         redeemCode.value = '';
 
-        const { updateCoin } = uStore();
-        await updateCoin();
+        await uStore.updateCoin();
     } catch (err) {
         console.error(err);
     }
@@ -61,11 +60,12 @@ const handleLogout = async () => {
         const reuslt = confirm('確定要登出嗎？');
         if (reuslt) {
             await logout(params);
-            uStore.userLogout();
-            router.push('/');
         }
     } catch (err) {
         console.error(err);
+        // API失敗表示可能有重複登入，還是清掉重登
+        uStore.userLogout();
+        router.push('/');
     }
 };
 </script>
@@ -92,7 +92,7 @@ const handleLogout = async () => {
                     {{ activeTab.label }}
                 </span>
                 <hr class="my-4" />
-                <div v-if="activeTab.label === '個人資訊'">
+                <div v-if="activeTab.key === 'personal-info'">
                     <ul class="flex flex-col justify-between gap-y-8">
                         <li
                             class="flex flex-wrap xs:flex-nowrap flex-col xs:flex-row items-center gap-2"
