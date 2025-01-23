@@ -201,12 +201,8 @@ onMounted(async () => {
 <template>
     <div class="person-info-block">
         <div class="user-box">
-            <div class="user-img relative">
+            <div class="user-img">
                 <img :src="avatar" alt="" />
-                <!-- <div
-                    class="change-img w-[30px] h-[30px] absolute right-0 bottom-0 cursor-pointer"
-                    @click="changeAvatar"
-                ></div> -->
             </div>
             <div class="name-box-wrapper">
                 <!--暱稱-->
@@ -290,10 +286,6 @@ onMounted(async () => {
                 </div>
             </div>
         </div>
-        <!--
-        <div class="info-footer">
-            <div>今日贏分: {{ winPoints }}</div>
-        </div>-->
     </div>
 </template>
 
