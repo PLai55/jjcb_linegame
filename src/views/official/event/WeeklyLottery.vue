@@ -87,7 +87,7 @@ const activePhase = ref(null);
         <div class="w-full flex flex-col gap-y-4">
             <EventTimeRange
                 :start-time="'2025/01/25 00:00:00'"
-                :end-time="'2025/02/288 23:59:59'"
+                :end-time="'2025/02/28 23:59:59'"
             />
             <EventPharse :pharseList="eventPhase" v-model="activePhase" />
             <div
@@ -129,71 +129,6 @@ const activePhase = ref(null);
                                     />
                                 </div>
                             </div>
-                            <!--
-                            <p class="text-lg pl-8 leading-loose mb-2">
-                                活動分為五個階段，每階段將公佈專屬積分獲取條件，期間內完成條件即可累積積分。
-                                <br />
-                                積分在每個階段結束後不會清空，而是帶入下個階段繼續計算，最終於活動結束時依總積分進行排行結算並發放獎勵。
-                            </p>
-
-                            <div
-                                v-for="(event, index) in events"
-                                :key="`event__${index}`"
-                                class="flex flex-col gap-y-2"
-                            >
-                                <span class="text-2xl font-bold pl-4">
-                                    {{ event.name }}
-                                </span>
-                                <p
-                                    v-for="(
-                                        description, index
-                                    ) in event.descriptions"
-                                    :key="`description__${index}`"
-                                    class="pl-8 text-lg"
-                                >
-                                    {{ description }}
-                                </p>
-                                <div
-                                    class="w-full xs:w-2/5 border mx-auto rounded-2xl overflow-hidden mb-10"
-                                >
-                                    <table
-                                        class="table-auto w-full text-center text-white"
-                                        :class="event.style"
-                                    >
-                                        <thead>
-                                            <tr>
-                                                <th
-                                                    class="border-r border-white py-3 font-bold text-xl"
-                                                >
-                                                    名次範圍
-                                                </th>
-                                                <th class="font-bold text-xl">
-                                                    獎勵
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr
-                                                v-for="(
-                                                    reward, rIndex
-                                                ) in event.rewards"
-                                                :key="`reward__${rIndex}`"
-                                            >
-                                                <td
-                                                    class="border-r border-t border-white py-3 text-lg text-shadow-md"
-                                                >
-                                                    {{ reward.rankRange }}
-                                                </td>
-                                                <td
-                                                    class="border-t border-white text-lg text-shadow-md"
-                                                >
-                                                    {{ reward.reward }}
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>-->
                         </template>
                     </SectionContent>
                 </div>
