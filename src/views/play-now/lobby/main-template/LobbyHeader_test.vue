@@ -221,7 +221,7 @@ onActivated(() => {
 
 <template>
     <header
-        class="lobby-header w-full max-w-inherit h-[56px] p-2 flex justify-between items-center flex-row sticky top-0 z-50 bg-[#940c0c]"
+        class="lobby-header w-full max-w-450 h-[56px] p-2 flex justify-between items-center flex-row fixed top-0 z-20 bg-[#940c0c]"
     >
         <!-- LEFT AREA: 用戶頭像 & 用戶名稱 & VIP等級-->
         <div class="flex justify-start items-center flex-row text-[#fff8e4]">
@@ -334,9 +334,9 @@ onActivated(() => {
     </header>
 
     <!-- Refresh Tip Toast -->
-    <Transition name="fade" @after-enter="onEnter">
+    <Transition name="fade">
         <div
-            class="absolute max-w-[430px] w-full right-4 top-12 z-50 mt-2 mx-auto mr-3 cursor-pointer"
+            class="absolute max-w-[430px] w-full right-4 top-12 z-20 mt-2 mx-auto mr-3 cursor-pointer"
             @click="refreshCoin"
         >
             <div

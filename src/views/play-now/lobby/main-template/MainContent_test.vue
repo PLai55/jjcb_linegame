@@ -68,7 +68,7 @@ const getGameList = async () => {
 const goToGame = (game) => {
     if (game.vip > myVIPLevel.value) {
         alert(
-            `此遊戲VIP等級為${game.vip}，您的VIP等級為${myVIPLevel}\n請提升VIP等級`
+            `此遊戲VIP等級為${game.vip}，您的VIP等級為${myVIPLevel.value}\n請提升VIP等級`
         );
         return;
     }
@@ -86,6 +86,7 @@ const isCanPlay = (game) => {
 watch(
     () => isDuplicateLogin.value,
     (newValue) => {
+        console.log('isDuplicateLogin', newValue);
         if (newValue) {
             isDuplicateLoginPopup.value = true;
         }
@@ -112,7 +113,7 @@ onMounted(() => {
         <Banner @componentLoaded="setChildLoaded('banner')" />
         <div class="px-2">
             <ul
-                class="mx-auto flex justify-around items-center px-1 py-2 mb-3 sticky top-0 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
+                class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-0 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
             >
                 <li
                     v-for="(game, index) in constant.GameTypeList"

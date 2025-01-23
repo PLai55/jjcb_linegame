@@ -45,7 +45,7 @@ const getNewbieGift = async () => {
         :title="'歡迎加入金金財寶'"
     >
         <template #content>
-            <div class="flex flex-col items-center gap-y-6">
+            <div class="flex flex-col items-center gap-y-6 px-4">
                 <img
                     class="w-3/4"
                     src="@/assets/images/play-now/fortune-banner.png"
