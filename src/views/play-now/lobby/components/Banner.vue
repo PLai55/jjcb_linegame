@@ -8,19 +8,22 @@ import { banner } from '@/api/kanban/banner'; // 輪播圖
 
 const emit = defineEmits(['componentLoaded']);
 
-// const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-// console.log('apiBaseUrl', apiBaseUrl);
 const banners = ref([
     {
         image: new URL(
-            '@/assets/images/event/birkin/banner_01.webp',
+            '@/assets/images/play-now/banner/banner_1.png',
+            import.meta.url
+        ),
+        link: `${import.meta.env.VITE_OFFICIAL_URL}/`
+    },
+    {
+        image: new URL(
+            '@/assets/images/play-now/banner/banner_2.png',
             import.meta.url
         ),
         link: `${import.meta.env.VITE_OFFICIAL_URL}/`
     }
 ]);
-
-// const banners = ref([]);
 
 const announcements = ref([]);
 const getAnnouncement = async () => {
@@ -74,17 +77,6 @@ onMounted(() => {
                 <a :href="banner.link" target="_blank">
                     <img :src="banner.image" alt="" />
                 </a>
-                <!-- <div
-                    class="carousel__item w-full h-full overflow-hidden bg-[#001b3b] m-0 p-0"
-                >
-                    <div
-                        class="carousel_item-fill-bg w-full h-full bg-center bg-cover relative"
-                        :style="{
-                            backgroundImage: `url(${apiBaseUrl}/file/${banner.imageH5})`
-                        }"
-                        @load="imageLoaded = true"
-                    ></div>
-                </div> -->
             </Slide>
 
             <template #addons>
