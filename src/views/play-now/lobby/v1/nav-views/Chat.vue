@@ -18,6 +18,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { add, del, list } from '@/api/v1/friend';
 import constant from '@/utils/constant';
+import { format, fromUnixTime } from 'date-fns';
 
 const channelMap = {
     0: 'publicChannel',
@@ -106,7 +107,6 @@ const privateMessage = ref('');
 
 const getNameToAvatar = (name) => {
     const firstChar = name.charAt(0);
-    console.log(firstChar);
     return firstChar;
 };
 
@@ -337,15 +337,15 @@ const openPrivateChat = (chat) => {
 
 // 關閉私聊，返回列表
 const closePrivateChat = () => {
-    const msgData = {
-        id: 'CWCT_LEAVETO',
-        payload: JSON.stringify({
-            channel_id: currentPrivateChat.value.channel_id
-        })
-    };
-    cStore.sendMessage(msgData);
-    privateMessage.value = ''; // 清空輸入框
-    currentPrivateChat.value = null;
+    // const msgData = {
+    //     id: 'CWCT_LEAVETO',
+    //     payload: JSON.stringify({
+    //         channel_id: currentPrivateChat.value.channel_id
+    //     })
+    // };
+    // cStore.sendMessage(msgData);
+    // privateMessage.value = ''; // 清空輸入框
+    // currentPrivateChat.value = null;
     getPrivateChatList();
 };
 
@@ -512,9 +512,28 @@ onMounted(async () => {
                                     ' flex-row-reverse': !message.isSelf
                                 }"
                             >
-                                <div class="message">
-                                    <div class="message-content">
-                                        {{ message.m }}
+                                <div
+                                    class="flex flex-col w-full"
+                                    :class="[
+                                        message.isSelf
+                                            ? 'items-end'
+                                            : 'items-start'
+                                    ]"
+                                >
+                                    <span class="text-xs text-white font-bold">
+                                        {{ message.sender_name }}
+                                    </span>
+                                    <div
+                                        class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5"
+                                        :class="[
+                                            message.isSelf
+                                                ? 'text-right'
+                                                : 'text-left'
+                                        ]"
+                                    >
+                                        <span>
+                                            {{ message.m }}
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="relative">
@@ -522,8 +541,8 @@ onMounted(async () => {
                                         class="bg-gray-400 rounded-full text-coffee font-bold flex justify-center items-center w-12 h-12"
                                         :class="[
                                             message.isSelf
-                                                ? 'ml-2'
-                                                : 'mr-2 cursor-pointer'
+                                                ? 'ml-1'
+                                                : 'mr-1 cursor-pointer'
                                         ]"
                                         @click.stop="
                                             showUserOptions(message, index)
@@ -583,7 +602,12 @@ onMounted(async () => {
                                 </div>
                             </div>
 
-                            <div class="message-time-me">
+                            <div
+                                class="text-[10px] mt-1 text-gray-400"
+                                :class="[
+                                    message.isSelf ? 'text-right' : 'text-left'
+                                ]"
+                            >
                                 {{
                                     new Date(message.timstamp).toLocaleString()
                                 }}
@@ -599,22 +623,29 @@ onMounted(async () => {
             <div class="current-box">
                 <!-- 私訊列表 -->
                 <div v-if="!currentPrivateChat" class="w-full h-full">
+                    <!-- 新的陌生訊息 -->
                     <div
-                        class="messages-container"
+                        class="messages-container border-b border-gray-200"
                         ref="privateMessageContainer"
                     >
                         <div
+                            v-if="unknownMessagesList.length"
+                            class="text-white"
+                        >
+                            新的陌生訊息
+                        </div>
+                        <div
                             v-for="(unknownMsg, index) in unknownMessagesList"
                             :key="`unknownMsg__${index}`"
-                            class="p-2 border-b cursor-pointer"
+                            class="p-2 border-b cursor-pointer hover:bg-white text-white hover:text-coffee"
                             @click="confirmNewMessage(unknownMsg)"
                         >
                             <div class="flex items-center">
-                                <img
+                                <!-- <img
                                     :src="defaultAvatar"
                                     alt="avatar"
                                     class="w-12 h-12 rounded-full mr-3"
-                                />
+                                /> -->
                                 <div class="flex-1">
                                     <div
                                         class="flex justify-between items-center"
@@ -624,10 +655,18 @@ onMounted(async () => {
                                         </span>
                                         <span class="text-sm text-gray-500">
                                             {{
+                                                format(
+                                                    fromUnixTime(
+                                                        unknownMsg.timstamp
+                                                    ),
+                                                    'yyyy-MM-dd HH:mm:ss'
+                                                )
+                                            }}
+                                            <!-- {{
                                                 new Date(
                                                     unknownMsg.timstamp
                                                 ).toLocaleString()
-                                            }}
+                                            }} -->
                                         </span>
                                     </div>
                                 </div>
@@ -676,10 +715,10 @@ onMounted(async () => {
                         <!-- 私訊頭部 -->
                         <!-- {{ currentPrivateChat }} -->
                         <div
-                            class="private-chat-header sticky top-0 z-10 mt-[-20px] px-4 py-3 flex items-center bg-[#ca6c90] mb-6"
+                            class="private-chat-header sticky top-0 z-10 mt-[-20px] px-4 py-3 flex justify-center items-center bg-[#ca6c90] mb-6"
                         >
                             <button
-                                class="mr-2 text-white hover:text-gray-800 flex flex-row items-left"
+                                class="text-white hover:text-gray-800 flex flex-row items-left"
                                 @click="closePrivateChat"
                             >
                                 <CircleChevronLeft class="ml-1" />
@@ -690,8 +729,8 @@ onMounted(async () => {
                                 alt="avatar"
                                 class="w-8 h-8 rounded-full mr-2 ml-4"
                             /> -->
-                            <span class="font-medium">
-                                {{ currentPrivateChat.sender_name }}
+                            <span class="font-bold text-coffee flex-1">
+                                {{ currentPrivateChat }}
                             </span>
                         </div>
 
@@ -708,6 +747,42 @@ onMounted(async () => {
                                 :class="{ 'ml-auto': message.isSelf }"
                             >
                                 <div
+                                    class="flex flex-col w-full"
+                                    :class="[
+                                        message.isSelf
+                                            ? 'items-end'
+                                            : 'items-start'
+                                    ]"
+                                >
+                                    <div
+                                        class="bg-gray-400 rounded-full text-coffee font-bold flex justify-center items-center w-12 h-12"
+                                        :class="[
+                                            message.isSelf
+                                                ? 'ml-1'
+                                                : 'mr-1 cursor-pointer'
+                                        ]"
+                                    >
+                                        {{
+                                            getNameToAvatar(message.sender_name)
+                                        }}
+                                    </div>
+                                    <span class="text-xs text-white font-bold">
+                                        {{ message.sender_name }}
+                                    </span>
+                                    <div
+                                        class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5"
+                                        :class="[
+                                            message.isSelf
+                                                ? 'text-right'
+                                                : 'text-left'
+                                        ]"
+                                    >
+                                        <span>
+                                            {{ message.m }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <!-- <div
                                     class="flex flex-row"
                                     :class="{
                                         ' flex-row-reverse': !message.isSelf
@@ -726,7 +801,7 @@ onMounted(async () => {
                                             message.isSelf ? 'ml-2' : 'mr-2'
                                         ]"
                                     />
-                                </div>
+                                </div> -->
                                 <div class="message-time-me">
                                     {{
                                         new Date(
