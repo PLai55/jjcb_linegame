@@ -237,15 +237,6 @@ onMounted(() => {
         <Loading v-if="isLoading" />
         <NewbieGfitPopup v-model="isNewbiePopup" />
         <DuplicateLoginPopup v-model="isDuplicateLoginPopup" />
-        <!-- <div class="game-content pb-[150px] px-[16px]">
-            <component
-                :is="ActiveGameComponent"
-                class="pt-[8px]"
-                :typeID="currComponentID"
-                @componentLoaded="setChildLoaded('activeGameComponent')"
-                @gameLoading="(value) => $emit('gameLoading', value)"
-            />
-        </div> -->
     </div>
 </template>
 
