@@ -89,10 +89,10 @@ export const useChatServiceStore = defineStore('chatService', () => {
     function processMessage(data) {
         const msg = JSON.parse(data);
 
-        if (msg.payload) {
+        if (msg.payload !== 'null') {
             const parsePayload = JSON.parse(msg.payload);
-
             const channelId = parsePayload.channel_id;
+
             switch (msg.id) {
                 case 'cwct_privatechatlist':
                     messages.privateChannel = parsePayload.reduce(
