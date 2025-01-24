@@ -32,6 +32,9 @@ const btnText = ref('發送驗證碼');
 const isBindPhone = computed(() => {
     const { officialProfile } = storeToRefs(uStore);
 
+    console.log(
+        officialProfile.value.phone !== '' && officialProfile.value.vip !== 0
+    );
     return (
         officialProfile.value.phone !== '' && officialProfile.value.vip !== 0
     );
@@ -150,7 +153,7 @@ onMounted(async () => {
                     "
                 />
                 <InputSideLabel
-                    v-if="isBindPhone"
+                    v-if="!isBindPhone"
                     :placeholder="`請輸入完整手機號碼 ex:0912345678`"
                     :hideLabel="true"
                     @input="handlePhoneInput"
@@ -171,7 +174,7 @@ onMounted(async () => {
                     disabled
                 />
             </div>
-            <div v-if="isBindPhone">
+            <div v-if="!isBindPhone">
                 <div class="w-[100%] h-[39px] flex flex-row gap-2">
                     <InputSideLabel
                         v-model="verifyCode"
