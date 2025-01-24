@@ -23,7 +23,7 @@ const handleReminderCheck = () => {
 <template>
     <BaseDialog v-model="isOpen">
         <template #title>
-            <span class="text-2xl">全新 WEB 版重磅登場！帳號合併服務開跑</span>
+            <span class="text-center text-2xl">全新 WEB 版重磅登場！帳號合併服務開跑</span>
         </template>
         <template #content>
             <div class="text-left p-4 leading-7">

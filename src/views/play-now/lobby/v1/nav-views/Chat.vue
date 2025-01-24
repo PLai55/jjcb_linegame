@@ -8,7 +8,7 @@ import {
     watch
 } from 'vue';
 import { useAuthStore } from '@/stores/useAuthStore';
-import { useAvatar } from '@/vue-hooks/useAvatar';
+import { useAvatar } from '@/vue-hooks/useAvatar_new';
 import { RotateCcw, CircleChevronLeft } from 'lucide-vue-next';
 import { memberMe } from '@/api/member/memberMe';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
@@ -84,7 +84,7 @@ const activeTab = ref(0);
 const userId = ref(''); // 自己的 UserId
 
 // 顯示自己的暱稱 & 頭像
-const { avatar, defaultAvatar } = useAvatar();
+const { getAvatar } = useAvatar();
 
 const newMessage = ref('');
 const isLoggedIn = ref(false);
@@ -103,6 +103,12 @@ const showFriendPopup = ref(false); // 控制好友選項彈窗的顯示
 const selectedUser = ref(null); // 當前選中的用戶（用於加好友）
 const currentPrivateChat = ref(null); // 當前私聊對象
 const privateMessage = ref('');
+
+const getNameToAvatar = (name) => {
+    const firstChar = name.charAt(0);
+    console.log(firstChar);
+    return firstChar;
+};
 
 const sendPublicMessage = async () => {
     try {
@@ -442,9 +448,9 @@ watch(
         });
     }
 );
-onMounted(() => {
+onMounted(async () => {
     cStore.start();
-
+    await getFriendList();
     nextTick(() => {
         scrollToBottom();
     });
@@ -501,18 +507,33 @@ onMounted(() => {
                             :class="{ 'ml-auto': message.isSelf }"
                         >
                             <div
-                                class="flex flex-row"
+                                class="flex flex-row justify-around items-center"
                                 :class="{
                                     ' flex-row-reverse': !message.isSelf
                                 }"
                             >
                                 <div class="message">
                                     <div class="message-content">
-                                        {{ message.m }}
+                                        {{ message.t }}
                                     </div>
                                 </div>
                                 <div class="relative">
-                                    <img
+                                    <div
+                                        class="bg-gray-400 rounded-full text-coffee font-bold flex justify-center items-center w-12 h-12"
+                                        :class="[
+                                            message.isSelf
+                                                ? 'ml-2'
+                                                : 'mr-2 cursor-pointer'
+                                        ]"
+                                        @click.stop="
+                                            showUserOptions(message, index)
+                                        "
+                                    >
+                                        {{
+                                            getNameToAvatar(message.sender_name)
+                                        }}
+                                    </div>
+                                    <!-- <img
                                         :src="
                                             message.isSelf
                                                 ? avatar
@@ -528,7 +549,7 @@ onMounted(() => {
                                         @click.stop="
                                             showUserOptions(message, index)
                                         "
-                                    />
+                                    /> -->
                                     <div
                                         v-show="
                                             !message.isSelf &&
@@ -585,7 +606,7 @@ onMounted(() => {
                         <div
                             v-for="(unknownMsg, index) in unknownMessagesList"
                             :key="`unknownMsg__${index}`"
-                            class="private-chat-item p-2 border-b cursor-pointer hover:bg-gray-50"
+                            class="p-2 border-b cursor-pointer"
                             @click="confirmNewMessage(unknownMsg)"
                         >
                             <div class="flex items-center">
@@ -598,9 +619,7 @@ onMounted(() => {
                                     <div
                                         class="flex justify-between items-center"
                                     >
-                                        <span
-                                            class="font-medium text-white hover:text-black"
-                                        >
+                                        <span class="font-medium">
                                             {{ unknownMsg.sender_name }}
                                         </span>
                                         <span class="text-sm text-gray-500">
@@ -617,22 +636,20 @@ onMounted(() => {
                         <div
                             v-for="(pMsg, index) in privateChannelList"
                             :key="`pMessage__${index}`"
-                            class="private-chat-item p-2 border-b cursor-pointer hover:bg-gray-50"
+                            class="private-chat-item p-2 border-b cursor-pointer text-white hover:bg-gray-100 hover:text-coffee"
                             @click="openPrivateChat(pMsg)"
                         >
                             <div class="flex items-center">
-                                <img
+                                <!-- <img
                                     :src="defaultAvatar"
                                     alt="avatar"
                                     class="w-12 h-12 rounded-full mr-3"
-                                />
+                                /> -->
                                 <div class="flex-1">
                                     <div
                                         class="flex justify-between items-center"
                                     >
-                                        <span
-                                            class="font-medium text-white hover:text-black"
-                                        >
+                                        <span class="font-medium">
                                             {{ pMsg.sender_name }}
                                         </span>
                                         <span class="text-sm text-gray-500">
@@ -657,6 +674,7 @@ onMounted(() => {
                         class="messages-container-private"
                     >
                         <!-- 私訊頭部 -->
+                        <!-- {{ currentPrivateChat }} -->
                         <div
                             class="private-chat-header sticky top-0 z-10 mt-[-20px] px-4 py-3 flex items-center bg-[#ca6c90] mb-6"
                         >
@@ -667,11 +685,11 @@ onMounted(() => {
                                 <CircleChevronLeft class="ml-1" />
                                 <span class="ml-1">返回</span>
                             </button>
-                            <img
-                                :src="defaultAvatar"
+                            <!-- <img
+                                :src="getAvatar(currentPrivateChat.user_seq_id)"
                                 alt="avatar"
                                 class="w-8 h-8 rounded-full mr-2 ml-4"
-                            />
+                            /> -->
                             <span class="font-medium">
                                 {{ currentPrivateChat.sender_name }}
                             </span>
@@ -748,12 +766,12 @@ onMounted(() => {
                         <div
                             class="flex flex-row w-full justify-around px-2 items-center gap-4"
                         >
-                            <!-- <img
-                                :src="defaultAvatar"
+                            <img
+                                :src="getAvatar(f.friend_user_seq_id)"
                                 :alt="f.avatar"
                                 class="w-16 h-16 rounded-full mr-2 object-cover border-[#d7a762] border-solid border-2"
                                 @error="handleImageError"
-                            /> -->
+                            />
                             <div class="flex-1">
                                 <div class="flex flex-row items-start gap-2">
                                     <span
@@ -779,23 +797,11 @@ onMounted(() => {
                             </div>
                             <button
                                 type="button"
-                                class="rounded-lg bg-red-400 px-2 py-1"
+                                class="rounded-lg bg-red-400 text-white px-2 py-1"
                                 @click.stop="removeFriend(f)"
                             >
                                 刪除
                             </button>
-                            <!-- <span
-                                class="text-sm text-[#a3a3a3]"
-                                :class="
-                                    'text-[' +
-                                    (checkIsOnline(friend.userId)
-                                        ? '#28a745'
-                                        : '#dc3545') +
-                                    ']'
-                                "
-                            >
-                                {{ checkIsOnline() ? '在線' : '離線' }}
-                            </span> -->
                         </div>
                         <Divider />
                     </div>

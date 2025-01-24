@@ -9,6 +9,7 @@ const closeDialog = () => {
 };
 
 const handleBackdropClick = (event) => {
+    console.log(dialogRef.value);
     if (dialogRef.value && event.target === dialogRef.value) {
         closeDialog();
     }
@@ -18,44 +19,40 @@ watch(
     () => visible.value,
     () => {
         if (visible.value) {
-            dialogRef.value.showModal();
+            // dialogRef.value.show();
+            document.body.style.overflowY = 'hidden';
         } else {
-            dialogRef.value.close();
+            // dialogRef.value.close();
+            document.body.style.overflowY = 'auto';
         }
     }
 );
 </script>
 <template>
-    <Transition name="fade">
-        <dialog
+    <Teleport to="body">
+        <div
             v-show="visible"
             ref="dialogRef"
-            class="fixed z-20 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 xl:w-1/3 p-4 rounded-xl drop-shadow-xl"
+            class="fixed inset-0 z-30 drop-shadow-xl backdrop-blur-sm bg-gray-200/20"
             @click="handleBackdropClick"
+        ></div>
+        <Transition
+            enter-active-class="animate__animated animate__fadeIn"
+            leave-active-class="animate__animated animate__fadeOut"
         >
-            <div class="sticky top-0 right-0 flex justify-end">
-                <button @click.stop="closeDialog">
-                    <CircleX class="w-6 h-6" />
-                </button>
+            <div
+                v-if="visible"
+                class="w-3/4 xl:w-1/3 max-h-4/5 h-fit overflow-auto rounded-xl p-4 fixed z-30 inset-0 m-auto bg-white"
+            >
+                <div class="sticky top-0 right-0 flex justify-end">
+                    <button @click.stop="closeDialog">
+                        <CircleX class="w-6 h-6" />
+                    </button>
+                </div>
+                <slot name="title"></slot>
+                <slot name="content"></slot>
+                <slot name="footer"></slot>
             </div>
-            <slot name="title"></slot>
-            <slot name="content"></slot>
-            <slot name="footer"></slot>
-        </dialog>
-    </Transition>
+        </Transition>
+    </Teleport>
 </template>
-
-<style scoped>
-.fade-enter-active,
-.fade-leave-active {
-    transition: opacity 0.25s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-    opacity: 0;
-}
-.fade-enter-to,
-.fade-leave-from {
-    opacity: 1;
-}
-</style>
