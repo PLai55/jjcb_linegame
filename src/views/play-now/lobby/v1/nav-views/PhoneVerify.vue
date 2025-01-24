@@ -15,15 +15,12 @@ const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('personInfo', emit);
 
 const uStore = useUserInfoStore();
-const authStore = useAuthStore();
-const token = authStore.token;
 
 const countdownTimer = ref(null);
 
 // 傳送綁定的資料
 const newPhone = ref('');
 const verifyCode = ref('');
-const secret = ref('');
 
 // 手機號碼輸入
 const phoneInput = ref('');
@@ -81,7 +78,11 @@ const getPhoneSMS = async () => {
 };
 
 const verifyPhoneHandler = async () => {
-    if (!newPhone.value || !verifyCode.value) {
+    if (!isPhoneValid.value) {
+        alert('請輸入有效的手機號碼');
+        return;
+    }
+    if (!verifyCode.value) {
         alert('請輸入驗證碼');
         return;
     }
