@@ -514,7 +514,7 @@ onMounted(async () => {
                             >
                                 <div class="message">
                                     <div class="message-content">
-                                        {{ message.t }}
+                                        {{ message.m }}
                                     </div>
                                 </div>
                                 <div class="relative">

@@ -15,15 +15,12 @@ const emit = defineEmits(['componentLoaded']);
 const { isLoaded } = useLoading('personInfo', emit);
 
 const uStore = useUserInfoStore();
-const authStore = useAuthStore();
-const token = authStore.token;
 
 const countdownTimer = ref(null);
 
 // 傳送綁定的資料
 const newPhone = ref('');
 const verifyCode = ref('');
-const secret = ref('');
 
 // 手機號碼輸入
 const phoneInput = ref('');
@@ -35,6 +32,9 @@ const btnText = ref('發送驗證碼');
 const isBindPhone = computed(() => {
     const { officialProfile } = storeToRefs(uStore);
 
+    console.log(
+        officialProfile.value.phone !== '' && officialProfile.value.vip !== 0
+    );
     return (
         officialProfile.value.phone !== '' && officialProfile.value.vip !== 0
     );
@@ -81,7 +81,11 @@ const getPhoneSMS = async () => {
 };
 
 const verifyPhoneHandler = async () => {
-    if (!newPhone.value || !verifyCode.value) {
+    if (!isPhoneValid.value) {
+        alert('請輸入有效的手機號碼');
+        return;
+    }
+    if (!verifyCode.value) {
         alert('請輸入驗證碼');
         return;
     }
@@ -149,7 +153,7 @@ onMounted(async () => {
                     "
                 />
                 <InputSideLabel
-                    v-if="isBindPhone"
+                    v-if="!isBindPhone"
                     :placeholder="`請輸入完整手機號碼 ex:0912345678`"
                     :hideLabel="true"
                     @input="handlePhoneInput"
@@ -170,7 +174,7 @@ onMounted(async () => {
                     disabled
                 />
             </div>
-            <div v-if="isBindPhone">
+            <div v-if="!isBindPhone">
                 <div class="w-[100%] h-[39px] flex flex-row gap-2">
                     <InputSideLabel
                         v-model="verifyCode"
