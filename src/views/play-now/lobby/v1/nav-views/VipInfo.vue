@@ -99,7 +99,7 @@ const vipElements = [
     {
         image: vip5,
         requireAmount: formatNumber(10000),
-        vipCoin: formatNumber(5000000),
+        vipCoin: formatNumber(500000),
         giftAmount: '無上限',
         giftServiceFee: '1.5%',
         openGame: '所有遊戲',
