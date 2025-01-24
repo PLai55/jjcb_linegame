@@ -44,7 +44,6 @@ export function useAvatar() {
     const getAvatar = (id) => {
         const key = id % 17; // 目前有17張 /17取餘數
 
-        console.log(key);
         return avatarMap[key] || avatar_default;
     };
 

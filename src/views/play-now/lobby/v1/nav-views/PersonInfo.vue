@@ -1,27 +1,23 @@
 <script setup>
-import { defineAsyncComponent, onMounted, ref, nextTick, reactive } from 'vue';
+import { defineAsyncComponent, onMounted, ref, reactive } from 'vue';
 import { Share2, Files, Info, RefreshCcw } from 'lucide-vue-next';
-import { useNickname } from '@/vue-hooks/useNickname';
-import { useAvatar } from '@/vue-hooks/useAvatar';
-// import { useLoading } from '@/vue-hooks/useLoading';
-import { memberMe } from '@/api/member/memberMe';
-import { useAuthStore } from '@/stores/useAuthStore';
+import { useAvatar } from '@/vue-hooks/useAvatar_new';
+
 import * as api from '@/api/v1/member/member';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
-const authStore = useAuthStore();
-const token = authStore.token;
 const { updateCoin } = useUserInfoStore();
 
-const { avatar, avatarKey } = useAvatar();
+const { getAvatar } = useAvatar();
 
 // 顯示ID、貢獻度及VIP等級
 const contribution = ref(60);
 
 const handleShare = async () => {
     const shareUrl = window.location.href; // 目前網頁網址
-    const shareTitle = `${userInfo.nickName} 的個人頁面`; // 分享標題
-    const shareText = `快來看看 ${userInfo.nickName} 的個人頁面！`; // 分享文字
+    const shareTitle = '金金財寶娛樂城'; // 分享標題
+    const shareText = `快來看看 金金財寶娛樂城！`; // 分享文字
 
     // 檢查是否支援 Web Share API
     if (navigator.share) {
@@ -46,10 +42,10 @@ const handleShare = async () => {
 const openLineShare = () => {
     //const shareUrl = window.location.href;
     //const shareText = `${userInfo.nickName} 的個人頁面`;
-    const shareUrl = 'https://linegame.9453vip.com/';
-    const shareText = `金金財寶娛樂城`;
-    const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
-    window.open(lineShareUrl, '_blank', 'width=600,height=500');
+    // const shareUrl = 'https://linegame.9453vip.com/';
+    // const shareText = `金金財寶娛樂城`;
+    // const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+    // window.open(lineShareUrl, '_blank', 'width=600,height=500');
 };
 
 const copyString = (copevalue) => {
@@ -109,30 +105,6 @@ const copyString = (copevalue) => {
     }
 };
 
-const refreshAvatar = () => {
-    console.log('Refresh Avatar Called');
-    console.log('Before update:', avatar.value);
-    avatarKey.value = avatarKey.value;
-    console.log('After update:', avatar.value);
-};
-
-const changeAvatar = () => {
-    emit(
-        'openPopupMidair',
-        '選擇頭像',
-        defineAsyncComponent(
-            () =>
-                import(
-                    '@/views/play-now/lobby/nav-views/mine/my-profile/ChangeUserAvatar.vue'
-                )
-        ),
-        // defineAsyncComponent(() => import('./ChangeUserAvatar.vue')),
-        {
-            onClose: () => refreshAvatar()
-        }
-    );
-};
-
 const openContributionInfo = () => {
     emit(
         'openPopupMidair',
@@ -180,6 +152,8 @@ const getMyMoney = async () => {
         const refreshIcon = document.querySelector('.refresh svg');
         if (refreshIcon) {
             refreshIcon.classList.add('rotate-animation');
+
+            await updateCoin();
         }
         setTimeout(() => {
             if (refreshIcon) {
@@ -201,12 +175,8 @@ onMounted(async () => {
 <template>
     <div class="person-info-block">
         <div class="user-box">
-            <div class="user-img relative">
-                <img :src="avatar" alt="" />
-                <!-- <div
-                    class="change-img w-[30px] h-[30px] absolute right-0 bottom-0 cursor-pointer"
-                    @click="changeAvatar"
-                ></div> -->
+            <div class="user-img">
+                <img :src="getAvatar(userInfo.uid)" alt="" />
             </div>
             <div class="name-box-wrapper">
                 <!--暱稱-->
@@ -285,15 +255,11 @@ onMounted(async () => {
         <div class="info-content">
             <div class="my-money font-stretch-90">
                 {{ userInfo.amountPay }}
-                <div class="refresh hover:cursor-pointer" @click="updateCoin">
+                <div class="refresh hover:cursor-pointer" @click="getMyMoney">
                     <RefreshCcw />
                 </div>
             </div>
         </div>
-        <!--
-        <div class="info-footer">
-            <div>今日贏分: {{ winPoints }}</div>
-        </div>-->
     </div>
 </template>
 
@@ -544,7 +510,7 @@ onMounted(async () => {
         transform: rotate(0deg);
     }
     to {
-        transform: rotate(360deg);
+        transform: rotate(-360deg);
     }
 }
 

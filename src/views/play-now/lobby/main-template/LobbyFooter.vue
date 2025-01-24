@@ -5,11 +5,9 @@ import {
     defineAsyncComponent,
     onMounted,
     computed,
-    hydrateOnVisible,
     markRaw
 } from 'vue';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
-import { Apple, Gift, Store, Mail, User } from 'lucide-vue-next';
 import PopupBox from '@/components/feedback/PopupBox_test';
 import FooterIcon from '../components/footer/FooterIcon';
 import { useLoading } from '@/vue-hooks/useLoading';

@@ -190,6 +190,10 @@ const fetchLineToken = async (code) => {
 const handleUserProfile = async (tokenResult) => {
     const accessToken = tokenResult.access_token;
 
+    if (!sessionStorage.getItem('token')) {
+        sessionStorage.setItem('token', JSON.stringify(tokenResult));
+    }
+
     try {
         const response = await getLineUserProfile(accessToken);
         // 如果登入成功
@@ -238,7 +242,14 @@ const isShowReminderDialog = () => {
 };
 
 onMounted(async () => {
-    await handleLineCallback();
+    const token = sessionStorage.getItem('token');
+    if (token) {
+        const parseToken = JSON.parse(token);
+        await handleUserProfile(parseToken);
+    } else {
+        await handleLineCallback();
+    }
+
     AOS.init();
     startImageRotation();
     isShowReminderDialog();
@@ -447,45 +458,6 @@ onMounted(async () => {
                 </ul>
             </div>
         </section>
-        <!-- <div
-            class="hidden xl:flex flex-col fixed z-20"
-            :class="[uStore.isLoggin ? 'bottom-4' : 'bottom-36']"
-        >
-            <RouterLink to="/topup-points">
-                <img
-                    class="h-36"
-                    src="@/assets/images/official/150a.png"
-                    alt=""
-                />
-            </RouterLink>
-            <RouterLink
-                v-if="uStore.isLoggin"
-                :to="{
-                    name: 'event-birkin',
-                    params: { name: 'BirkinChallenge' }
-                }"
-            >
-                <img
-                    class="h-fit w-fit"
-                    src="@/assets/images/event/birkin/event.png"
-                    alt=""
-                />
-            </RouterLink>
-        </div>
-        <div class="hidden xl:block fixed z-20 bottom-36 right-10">
-            <div class="flex flex-col items-center">
-                <div
-                    class="bg-jackpot01 bg-contain bg-bottom p-4 bg-no-repeat text-white flex justify-center items-center text-sm h-12"
-                >
-                    掃描QR code直接體驗
-                </div>
-                <img
-                    class="w-40 p-2 bg-white rounded-2xl shadow-2xl"
-                    src="@/assets/images/official/u2xymtx_B.png"
-                    alt=""
-                />
-            </div>
-        </div> -->
     </main>
     <EventDialog v-model="showEventDialog" />
 </template>

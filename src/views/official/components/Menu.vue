@@ -21,7 +21,7 @@ const handleMenuOpen = (isOpen) => {
             @update:modelValue="handleMenuOpen"
         />
     </nav>
-    <div v-if="!isMenuOpen" class="logo-box fixed top-0 z-40">
+    <div v-if="!isMenuOpen" class="logo-box fixed top-0 z-20">
         <RouterLink to="/">
             <img
                 class="w-full hidden lg:block"

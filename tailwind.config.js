@@ -137,6 +137,9 @@ export default {
                 430: '430px',
                 450: '450px',
                 inherit: 'inherit'
+            },
+            maxHeight: {
+                '4/5': '80%'
             }
         }
     },

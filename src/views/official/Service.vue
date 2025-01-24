@@ -86,7 +86,7 @@ function syncActiveTabWithRoute() {
             <DividerMini />
             <div class="flex mx-auto w-full overflow-x-auto">
                 <div
-                    class="flex whitespace-nowrap justify-center min-w-max overflow-auto"
+                    class="flex whitespace-nowrap justify-center min-w-max mx-auto overflow-auto"
                 >
                     <Tabs :tab-list="serviceList" v-model="activeTab" />
                 </div>

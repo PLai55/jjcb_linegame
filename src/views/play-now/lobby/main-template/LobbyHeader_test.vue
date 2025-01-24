@@ -14,7 +14,7 @@ import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import FortuneGoldPopup from '@/components/popup/FortuneGoldPopup.vue';
 
-import { useAvatar } from '@/vue-hooks/useAvatar';
+import { useAvatar } from '@/vue-hooks/useAvatar_new';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { isBGMPlaying, BGMPlay, BGMStop } from '@/utils/bgmManager';
 import {
@@ -43,7 +43,7 @@ const item = shallowRef([
 const emit = defineEmits(['componentLoaded']);
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
-const { avatar } = useAvatar();
+const { getAvatar } = useAvatar();
 const coinUpdateReminder = ref(null);
 const showPopup = ref(false);
 const currentTitle = ref(null);
@@ -229,7 +229,11 @@ onActivated(() => {
                 class="user-img w-[40px] h-[40px] relative rounded-full border-2 boder-solid border-[#F4B63F] mt-0 mx-[4px] cursor-pointer"
                 @click="openMyProfile"
             >
-                <img :src="avatar" alt="" class="w-full h-full rounded-full" />
+                <img
+                    :src="getAvatar(officialProfile.seqUserId)"
+                    alt=""
+                    class="w-full h-full rounded-full"
+                />
             </div>
             <div class="m-0 p-0 text-left ml-[2px]">
                 <div
@@ -336,6 +340,7 @@ onActivated(() => {
     <!-- Refresh Tip Toast -->
     <Transition name="fade">
         <div
+            v-if="showRefreshTip"
             class="absolute max-w-[430px] w-full right-4 top-12 z-20 mt-2 mx-auto mr-3 cursor-pointer"
             @click="refreshCoin"
         >

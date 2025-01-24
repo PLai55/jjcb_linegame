@@ -1,23 +1,36 @@
 <script setup>
 import { ref, onMounted, nextTick, computed, watch } from 'vue';
+import { Lock } from 'lucide-vue-next';
+import DuplicateLoginPopup from '@/components/popup/DuplicateLoginPopup.vue';
 import Banner from '../components/Banner';
 import Loading from '@/components/feedback/Loading.vue';
 import NewbieGfitPopup from '@/components/popup/NewbieGfitPopup.vue';
-import { Lock } from 'lucide-vue-next';
-import { useLoading } from '@/vue-hooks/useLoading';
-import * as api from '@/api/v1/game/game';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import constant from '@/utils/constant';
 import router from '@/router';
+import { useLoading } from '@/vue-hooks/useLoading';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
-import DuplicateLoginPopup from '@/components/popup/DuplicateLoginPopup.vue';
+import * as api from '@/api/v1/game/game';
+import constant from '@/utils/constant';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
-
-const experienceGame = 2;
+const experienceGame = constant.GameType.Experience;
+const newGameImages = [
+    {
+        image: new URL(
+            '@/assets/images/play-now/game/zeus.webp',
+            import.meta.url
+        )
+    },
+    {
+        image: new URL(
+            '@/assets/images/play-now/game/mahjong.webp',
+            import.meta.url
+        )
+    }
+];
 
 const { officialProfile, isDuplicateLogin } = storeToRefs(useUserInfoStore());
 
@@ -35,9 +48,19 @@ const myVIPLevel = computed(() => {
 });
 
 const currentGameList = computed(() => {
-    if (currentGame.value.type === 0) {
+    if (currentGame.value.type === constant.GameType.All) {
         return gameList.value;
     }
+
+    if (currentGame.value.type === experienceGame) {
+        return gameList.value.filter((game) => game.type === experienceGame);
+    }
+
+    const electronicGame = constant.GameType.Electronic;
+    if (currentGame.value.type === electronicGame) {
+        return gameList.value.filter((game) => game.type === electronicGame);
+    }
+
     return gameList.value.filter(
         (game) => game.type === currentGame.value.type
     );
@@ -195,6 +218,20 @@ onMounted(() => {
                         </div>
                     </div>
                 </div>
+                <template
+                    v-if="currentGame.type === constant.GameType.Electronic"
+                >
+                    <div
+                        v-for="(newGame, index) in newGameImages"
+                        :key="`newGame__${index}`"
+                    >
+                        <img
+                            :src="newGame.image"
+                            alt=""
+                            class="h-28 w-28 cursor-pointer drop-shadow-xl"
+                        />
+                    </div>
+                </template>
             </div>
         </div>
         <Loading v-if="isLoading" />
