@@ -47,8 +47,8 @@ onMounted(() => {
                                     掃描行動條碼，即可立即開啟金金財寶商城頁面。
                                 </p>
                                 <img
-                                    class="min-w-[250px] w-1/2 mx-auto"
-                                    src="@/assets/images/official/qr-pwa-login.png"
+                                    class="min-w-[250px] w-1/2 mx-auto rounded-2xl p-2 bg-white"
+                                    src="@/assets/images/official/u2xymtx_B.png"
                                     alt=""
                                 />
                                 <p>
