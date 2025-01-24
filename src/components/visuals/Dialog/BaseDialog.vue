@@ -20,10 +20,10 @@ watch(
     () => {
         if (visible.value) {
             // dialogRef.value.show();
-            document.body.style.overflow = 'hidden';
+            document.body.style.overflowY = 'hidden';
         } else {
             // dialogRef.value.close();
-            document.body.style.overflow = 'auto';
+            document.body.style.overflowY = 'auto';
         }
     }
 );
