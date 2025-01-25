@@ -6,8 +6,9 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import { verifyRewardCode } from '@/api/v1/member/reward/reward';
 import constant from '@/utils/constant';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
 
-const uStore = useUserInfoStore();
+const { officialProfile } = storeToRefs(useUserInfoStore());
 const emit = defineEmits(['openPopupMidair']);
 const giftCode = defineModel('giftCode');
 
@@ -59,8 +60,9 @@ const submitRewardCode = async () => {
                         )
                 )
             );
-            const { updateCoin } = uStore;
-            await updateCoin();
+            const { data } = result.data;
+            officialProfile.value.amountFree = data.amount_free_final;
+            officialProfile.value.amountPay = data.amount_pay_final;
             return;
         } else {
             emit(
