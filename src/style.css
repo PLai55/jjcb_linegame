@@ -1,3 +1,100 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    .tabs {
+        .tab_button {
+            -webkit-backdrop-filter: blur(1px);
+            backdrop-filter: blur(1px);
+            box-shadow:
+                inset 2px 2px 1px 0 rgba(255, 255, 255, 0.147),
+                inset -2px -2px 1px 0 #68343f;
+            background-color: #a55365;
+            border-radius: 40px;
+            @apply flex-1 w-3/4 p-2 border-none text-white cursor-pointer;
+        }
+        & .active {
+            box-shadow:
+                inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
+                inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
+            background-color: #4b2b31;
+            @apply text-white;
+        }
+    }
+    .public-content {
+        max-height: calc(100dvh - 320px);
+        @apply w-full mx-auto h-dvh;
+    }
+    .content {
+        max-height: calc(100dvh - 250px);
+        @apply w-full mx-auto h-dvh;
+    }
+    .private-content {
+        max-height: calc(100dvh - 280px);
+        @apply w-full mx-auto h-dvh;
+    }
+
+    .chat-container {
+        background-color: #522b33;
+        border-radius: 10px;
+        border: solid 1px #94639d;
+        scroll-behavior: smooth;
+        /* 隱藏滾動條但保持滾動功能 */
+        scrollbar-width: none;
+        /* Firefox */
+        -ms-overflow-style: none;
+
+        /* IE and Edge */
+        &::-webkit-scrollbar {
+            display: none;
+            /* Chrome, Safari and Opera */
+        }
+        @apply overflow-y-auto flex flex-1 flex-col gap-y-1.5 h-full;
+    }
+    .input-box {
+        height: 140px;
+        padding: 0px 16px 0 16px;
+        background-image: linear-gradient(135deg, #ca6c90, #ca6c90);
+        box-shadow:
+            inset -3px -3px 7px rgba(0, 0, 0, 0.4),
+            inset 3px 3px 7px rgba(255, 255, 255, 0.4);
+        border-radius: 24px 24px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-direction: row;
+        position: fixed;
+        bottom: 0;
+        left: -8px;
+        right: -8px;
+        z-index: 10;
+    }
+    .input-area {
+        @apply mx-auto pt-4 flex gap-x-2;
+        /* padding: 16px 20px 52px 20px; */
+
+        input {
+            border: 1px solid #ca6c90;
+            color: #ca6c90;
+            border-radius: 20px;
+            background-color: #522b33;
+            @apply p-2 outline-none w-60 flex-1;
+
+            &::placeholder {
+                color: #ca6c90;
+            }
+        }
+
+        button {
+            background-image: linear-gradient(135deg, #02ae82, #00d49d);
+            border-radius: 20px;
+            @apply text-white px-4 py-2 border-none;
+
+            &:disabled {
+                background: #ccc;
+                @apply cursor-not-allowed;
+            }
+        }
+    }
+}
