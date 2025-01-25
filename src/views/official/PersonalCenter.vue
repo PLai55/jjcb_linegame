@@ -63,8 +63,9 @@ const handleLogout = async () => {
         }
     } catch (err) {
         console.error(err);
-        // API失敗表示可能有重複登入，還是清掉重登
+    } finally {
         uStore.userLogout();
+        sessionStorage.removeItem('token');
         router.push('/');
     }
 };
