@@ -23,11 +23,7 @@ const handleMenuOpen = (isOpen) => {
     </nav>
     <div v-if="!isMenuOpen" class="logo-box fixed top-0 z-20">
         <RouterLink to="/">
-            <img
-                class="w-full hidden lg:block"
-                src="@/assets/images/logoGif.gif"
-                alt=""
-            />
+            <img class="w-full" src="@/assets/images/logoGif.gif" alt="" />
         </RouterLink>
     </div>
 </template>
@@ -73,10 +69,6 @@ const handleMenuOpen = (isOpen) => {
     .nav-mobile {
         display: block;
     }
-
-    .logo-box {
-        display: none;
-    }
 }
 
 /* 平板以下 */
@@ -88,11 +80,8 @@ const handleMenuOpen = (isOpen) => {
     .nav-mobile {
         display: block;
     }
-
     .logo-box {
-        width: 130px;
-        margin-top: 30px;
-        left: 40px;
+        left: 20px;
     }
 }
 
@@ -113,11 +102,8 @@ const handleMenuOpen = (isOpen) => {
     .nav-mobile {
         display: block;
     }
-
     .logo-box {
-        width: 130px;
-        margin-top: 30px;
-        left: 20px;
+        left: 10px;
     }
 }
 </style>
