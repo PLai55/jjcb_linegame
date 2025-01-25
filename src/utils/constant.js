@@ -34,5 +34,9 @@ export default {
             type: 5,
             label: ' 真人'
         }
-    ]
+    ],
+    FriendState: {
+        Pending: 0,
+        Approved: 1
+    }
 };
