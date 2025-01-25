@@ -33,12 +33,12 @@ const scrollToTop = () => {
         </div>
         <div
             v-if="!inPlayNowPage"
-            class="hidden xl:flex flex-col fixed z-20"
+            class="flex flex-col fixed z-20"
             :class="[isEventImageShow ? 'bottom-4' : 'bottom-36']"
         >
             <RouterLink to="/topup-points">
                 <img
-                    class="h-36"
+                    class="h-24 xl:h-32"
                     src="@/assets/images/official/150a.png"
                     alt=""
                 />
@@ -50,7 +50,7 @@ const scrollToTop = () => {
                 }"
             >
                 <img
-                    class="h-fit w-fit"
+                    class="h-44 w-44 xl:h-fit xl:w-fit"
                     src="@/assets/images/event/birkin/event.png"
                     alt=""
                 />
