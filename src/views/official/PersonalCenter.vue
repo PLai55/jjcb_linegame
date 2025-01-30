@@ -1,16 +1,20 @@
 <script setup>
+import { computed, onMounted, ref } from 'vue';
+import BaseList from '@/components/visuals/BaseList.vue';
+import router from '@/router';
 import { Share2, Copy } from 'lucide-vue-next';
-import { computed, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getVIPImage, formatWithCommas } from '@/utils/common';
 import { verifyRewardCode } from '@/api/reward/reward';
 import { logout } from '@/api/login/line';
-import BaseList from '@/components/visuals/BaseList.vue';
-import router from '@/router';
 import { useClipboard } from '@/vue-hooks/useClipboard';
+import { useRoute, onBeforeRouteUpdate } from 'vue-router';
+import { useLineLogin } from '@/composables/useLineLogin';
 
+const route = useRoute();
 const uStore = useUserInfoStore();
 const { copyToClipboard } = useClipboard();
+const { handleUserProfile } = useLineLogin();
 
 const userProfile = computed(() => uStore.officialProfile);
 const menuItems = [
@@ -49,10 +53,10 @@ const submitRewardCode = async () => {
 
 const handleLogout = async () => {
     try {
-        const { amountFree, amountPay, token } = uStore.officialProfile;
+        const { token } = uStore.officialProfile;
         const params = {
-            amount_free: amountFree,
-            amount_pay: amountPay,
+            amount_free: 0,
+            amount_pay: 0,
             token: token,
             trace_id: ''
         };
@@ -69,6 +73,24 @@ const handleLogout = async () => {
         router.push('/');
     }
 };
+
+onMounted(async () => {
+    const token = sessionStorage.getItem('token');
+    if (token) {
+        const parseToken = JSON.parse(token);
+        await handleUserProfile(parseToken);
+    }
+
+    if (!uStore.isLoggin) {
+        uStore.dialog.register = true;
+        router.push({ path: '/login' });
+    }
+
+    const queryTab = route.query.tab;
+    if (queryTab) {
+        activeTab.value = menuItems.find((item) => item.key === queryTab);
+    }
+});
 </script>
 <template>
     <section

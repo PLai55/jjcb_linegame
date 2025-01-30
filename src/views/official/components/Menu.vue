@@ -12,7 +12,7 @@ const handleMenuOpen = (isOpen) => {
 
 <template>
     <nav
-        class="bg-navBg bg-cover bg-no-repeat fixed w-[96%] left-[2%] top-[26px] z-20 flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-lightGray px-6"
+        class="bg-navBg bg-cover bg-no-repeat fixed z-30 w-[96%] left-[2%] top-[26px] flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-lightGray px-6"
     >
         <NavDesktop class="nav-desktop" />
         <NavMobile
@@ -21,7 +21,7 @@ const handleMenuOpen = (isOpen) => {
             @update:modelValue="handleMenuOpen"
         />
     </nav>
-    <div v-if="!isMenuOpen" class="logo-box fixed top-0 z-20">
+    <div v-if="!isMenuOpen" class="logo-box fixed top-0 z-30">
         <RouterLink to="/">
             <img class="w-full" src="@/assets/images/logoGif.gif" alt="" />
         </RouterLink>
