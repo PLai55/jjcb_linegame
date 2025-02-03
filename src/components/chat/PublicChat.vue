@@ -7,6 +7,7 @@ import { useChatUtils } from '@/composables/useChatUtils';
 import constant from '@/utils/constant';
 
 const chatStore = useChatServiceStore();
+const uStore = useUserInfoStore();
 
 const emit = defineEmits(['startPrivateChat']);
 
@@ -20,6 +21,12 @@ const activeIndex = ref(null);
 // 取得公頻訊息
 const publicMessages = computed(() => {
     return chatStore.messages.publicChannel;
+});
+
+const isEnabledPrivateMessage = computed(() => {
+    const myVipLevel = uStore.getVIPLevel();
+
+    return myVipLevel >= 2;
 });
 
 // 發送公頻訊息
@@ -167,7 +174,10 @@ onMounted(async () => {
                                     私訊
                                 </button>
                                 <button
-                                    v-if="!isAlreadyFriend(message.sender_id)"
+                                    v-if="
+                                        !isAlreadyFriend(message.sender_id) &&
+                                        isEnabledPrivateMessage
+                                    "
                                     class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
                                     @click="addFriend(message)"
                                 >
