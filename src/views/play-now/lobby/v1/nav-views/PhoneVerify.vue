@@ -3,42 +3,39 @@ import { ref, onMounted, nextTick, computed } from 'vue';
 import { useLoading } from '@/vue-hooks/useLoading';
 import InputSideLabel from '@/components/data-entry/InputSideLabel';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { changePhone } from '@/api/member/phone/changePhone';
-import { verifyPhone } from '@/api/member/phone/verifyPhone';
-import { useAuthStore } from '@/stores/useAuthStore';
 import * as api from '@/api/v1/member/member';
-import constant from '@/utils/constant';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useCountdownStore } from '@/stores/useCountdownStore';
 import { storeToRefs } from 'pinia';
 
 const emit = defineEmits(['componentLoaded']);
-const { isLoaded } = useLoading('personInfo', emit);
-
 const uStore = useUserInfoStore();
-const authStore = useAuthStore();
-const token = authStore.token;
+const countdownStore = useCountdownStore();
+const { countdown, countdownTimer } = storeToRefs(countdownStore)
 
-const countdownTimer = ref(null);
 
 // 傳送綁定的資料
 const newPhone = ref('');
 const verifyCode = ref('');
-const secret = ref('');
 
 // 手機號碼輸入
 const phoneInput = ref('');
 const isPhoneValid = ref(false);
 
-const countdown = ref(0);
-const btnText = ref('發送驗證碼');
+const btnText = computed(() => {
+      return countdownStore.countdown > 0
+        ? `重新發送(${countdownStore.countdown}s)`
+        : '發送驗證碼';
+    });
 
 const isBindPhone = computed(() => {
     const { officialProfile } = storeToRefs(uStore);
-
     return (
         officialProfile.value.phone !== '' && officialProfile.value.vip !== 0
     );
 });
+
+const isCountdownStart = computed(() => countdown.value !== 0 )
 
 const handlePhoneInput = (event) => {
     // 移除所有非數字字符
@@ -47,14 +44,13 @@ const handlePhoneInput = (event) => {
 
     // 清除倒數計時器
     if (!numericValue) {
-        clearInterval(countdownTimer.value);
-        btnText.value = '發送驗證碼';
-        countdown.value = 0;
+        countdownStore.resetCountdown()
     }
 
-    // 更新 newPhone
-    if (numericValue.length >= 10) {
-        // 確保手機號碼長度足夠
+    // 驗證是否為台灣的手機號碼（09 開頭且共 10 碼）
+    const taiwanPhoneRegex = /^09\d{8}$/;
+
+    if (taiwanPhoneRegex.test(numericValue)) {
         newPhone.value = numericValue;
         isPhoneValid.value = true;
     } else {
@@ -63,6 +59,11 @@ const handlePhoneInput = (event) => {
 };
 
 const getPhoneSMS = async () => {
+    if (!phoneInput.value || phoneInput.value === '') {
+        alert('請輸入手機號碼');
+        return;
+    }
+
     if (!isPhoneValid.value) {
         alert('請輸入有效的手機號碼');
         return;
@@ -70,19 +71,20 @@ const getPhoneSMS = async () => {
 
     try {
         startCountdown();
-
-        const result = await api.sendSMS({
+        await api.sendSMS({
             phone: phoneInput.value
         });
-
-        console.log(result);
     } catch (error) {
         console.error('Fetching changePhone API failed:', error);
     }
 };
 
 const verifyPhoneHandler = async () => {
-    if (!newPhone.value || !verifyCode.value) {
+    if (!isPhoneValid.value) {
+        alert('請輸入有效的手機號碼');
+        return;
+    }
+    if (!verifyCode.value) {
         alert('請輸入驗證碼');
         return;
     }
@@ -97,8 +99,6 @@ const verifyPhoneHandler = async () => {
 
         if (status === sussess_msg) {
             alert('綁定成功');
-            //todo Ian
-            //uStore.officialProfile.vip = 1;
             const { updateUserInformation } = uStore;
             await updateUserInformation();
         } else {
@@ -118,15 +118,13 @@ const validateNumber = (event) => {
 };
 
 const startCountdown = () => {
-    countdown.value = 60;
-    countdownTimer.value = setInterval(() => {
-        countdown.value--;
-        btnText.value = `重新發送(${countdown.value}s)`;
-        if (countdown.value <= 0) {
-            clearInterval(countdownTimer.value);
-            btnText.value = '發送驗證碼';
-        }
-    }, 1000);
+  if (!countdownTimer.value) {
+    countdownStore.startCountdown();
+    return;
+  }
+  if (countdown.value <= 0) {
+    countdownStore.resetCountdown();
+  }
 };
 
 onMounted(async () => {
@@ -140,61 +138,23 @@ onMounted(async () => {
     <div class="account-info-box">
         <div class="flex flex-col gap-2">
             <div class="w-[100%] h-[39px] relative flex flex-row gap-2">
-                <InputSideLabel
-                    :placeholder="`台灣(+886)`"
-                    :hideLabel="true"
-                    class="basis-[40%]"
-                    :disabled="true"
-                    style="
+                <InputSideLabel :placeholder="`台灣(+886)`" :hideLabel="true" class="basis-[40%]" :disabled="true" style="
                         pointer-events: none;
                         background-color: rgba(239, 239, 239, 0.3);
                         opacity: 0.7;
-                    "
-                />
-                <InputSideLabel
-                    v-if="!isBindPhone"
-                    :placeholder="`請輸入手機號碼`"
-                    :hideLabel="true"
-                    @input="handlePhoneInput"
-                    type="tel"
-                    pattern="[0-9]*"
-                    :maxlength="10"
-                    inputmode="numeric"
-                    @keypress="validateNumber"
-                />
-                <InputSideLabel
-                    v-else
-                    :hideLabel="true"
-                    type="tel"
-                    pattern="[0-9]*"
-                    :maxlength="10"
-                    inputmode="numeric"
-                    v-model="uStore.officialProfile.phone"
-                    disabled
-                />
+                    " />
+                <InputSideLabel v-if="!isBindPhone" :placeholder="`請輸入完整手機號碼 ex:0912345678`" :hideLabel="true"
+                    @input="handlePhoneInput" type="tel" pattern="[0-9]*" :maxlength="10" inputmode="numeric"
+                    @keypress="validateNumber" />
+                <InputSideLabel v-else :hideLabel="true" type="tel" pattern="[0-9]*" :maxlength="10" inputmode="numeric"
+                    v-model="uStore.officialProfile.phone" disabled />
             </div>
             <div v-if="!isBindPhone">
                 <div class="w-[100%] h-[39px] flex flex-row gap-2">
-                    <InputSideLabel
-                        v-model="verifyCode"
-                        :placeholder="`請輸入驗證碼`"
-                        :hideLabel="true"
-                    />
-                    <GenericBtn
-                        :size="'small'"
-                        :color="'purple'"
-                        :text="btnText"
-                        :btnFn="getPhoneSMS"
-                        :disabled="!isPhoneValid || countdown > 0"
-                    />
+                    <InputSideLabel v-model="verifyCode" :placeholder="`請輸入驗證碼`" :hideLabel="true" />
+                    <GenericBtn :size="'small'" :color="'purple'" :text="btnText" :btnFn="getPhoneSMS" :disabled="isCountdownStart" />
                 </div>
-                <GenericBtn
-                    :size="'small'"
-                    :color="'green'"
-                    text="綁定"
-                    class="mt-4"
-                    :btnFn="verifyPhoneHandler"
-                />
+                <GenericBtn :size="'small'" :color="'green'" text="綁定" class="mt-4" :btnFn="verifyPhoneHandler" />
             </div>
         </div>
     </div>

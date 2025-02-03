@@ -1,6 +1,6 @@
 <script setup>
-import { ref, watch, onMounted, defineAsyncComponent, computed } from 'vue';
-import { CalendarFold, ChevronDown, ChevronUp } from 'lucide-vue-next';
+import { ref, watch, onMounted, computed } from 'vue';
+import { CalendarFold } from 'lucide-vue-next';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import Datepicker from 'vue3-datepicker';
 import { zhTW } from 'date-fns/locale';
@@ -12,13 +12,13 @@ import {
     lastDayOfWeek,
     subWeeks,
     subMonths,
-    set
+    startOfDay,
+    endOfDay
 } from 'date-fns';
-import { useAuthStore } from '@/stores/useAuthStore';
-import DropdownMenu from 'v-dropdown-menu';
-import GameBrandListMenu from './GameBrandListMenu';
+import Loading from '@/components/feedback/Loading.vue';
 import { log } from '@/api/v1/game/game';
 import constant from '@/utils/constant';
+import { formatWithCommas } from '@/utils/common';
 
 const locale = { zhTW };
 
@@ -30,6 +30,7 @@ const emit = defineEmits(['componentLoaded']);
 
 const pickStartDate = ref(new Date());
 const pickEndDate = ref(new Date());
+const isLoading = ref(false);
 
 const oneMonthAgo = computed(() => subMonths(new Date(), 1)); // 計算 1 個月前的日期
 
@@ -131,9 +132,21 @@ const onDatePickerChange = () => {
 
 const getGameLog = async () => {
     try {
+        isLoading.value = true;
+
+        const startTime = format(
+            startOfDay(pickStartDate.value),
+            "yyyy-MM-dd'T'HH:mm:ss'Z'"
+        );
+
+        const endTime = format(
+            endOfDay(pickEndDate.value),
+            "yyyy-MM-dd'T'HH:mm:ss'Z'"
+        );
+
         const result = await log({
-            start_time: '2025-01-01T00:00:00Z',
-            end_time: ' 2025-01-20T23:59:00Z'
+            start_time: startTime,
+            end_time: endTime
         });
 
         const { code } = result.data;
@@ -147,9 +160,10 @@ const getGameLog = async () => {
                         userId: log.user_id,
                         nickName: log.nickname,
                         gameName: log.game_name,
-                        score: log.total_winlose
+                        score: Number(log.total_winlose)
                     };
                 });
+
                 const totalWinLose = list.reduce(
                     (acc, cur) => acc + cur.score,
                     0
@@ -161,6 +175,8 @@ const getGameLog = async () => {
         }
     } catch (error) {
         console.error(error);
+    } finally {
+        isLoading.value = false;
     }
 };
 
@@ -306,7 +322,7 @@ onMounted(async () => {
                     class="flex-1 text-center"
                     :class="item.score >= 0 ? 'text-white' : 'text-[#ff4040]'"
                 >
-                    {{ item.score }}
+                    {{ formatWithCommas(item.score, 0) }}
                 </li>
             </ul>
         </div>
@@ -314,12 +330,13 @@ onMounted(async () => {
             class="flex flex-row items-center justify-between text-[13px] text- font-bold text-white text-center"
         >
             <span class="flex-1 text-center text-[#e9d9ab] text-[15px]">
-                總勝負：{{ totalWinAmount }}
+                總勝負：{{ formatWithCommas(totalWinAmount, 0) }}
             </span>
         </div>
     </div>
     <p v-else class="my-10 text-white text-center">查無資料</p>
     <span class="text-white text-center mt-auto">僅供查詢近30天遊戲記錄</span>
+    <Loading v-if="isLoading" />
 </template>
 
 <style scoped>

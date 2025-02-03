@@ -23,7 +23,7 @@ onMounted(() => {
 
 <template>
     <div class="max-w-[430px] w-full h-full content-wrapper">
-        <div class="content">
+        <div class="content text-center">
             <h3>支付失敗</h3>
             <div class="mt-[24px] text-center">
                 <p>{{ countdown }} 秒後自動返回大廳</p>

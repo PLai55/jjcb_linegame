@@ -1,38 +1,28 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { useAuthStore } from '@/stores/useAuthStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 // Layout
-// import HomeLayout from '../views/home/layout/HomeLayout';
 import OfficialLayout from '../views/official/layout/OfficialLayout';
 import PlayNowLayout from '../views/play-now/layout/PlayNowLayout';
-
-// Pages (Views)
-// Home: 首頁宣傳頁面
-// import Home from '../views/home/Home';
-
-// Official: 靜態資訊頁面
-// import AboutGame from '../views/official/AboutGame';
-// import Topic from '../views/official/Topic';
-// import Operate from '../views/official/Operate';
-// import TopupPoints from '../views/official/TopupPoints';
-// import HomescreenGuide from '../views/official/HomescreenGuide';
-// import Service from '../views/official/Service';
 import Login from '../views/official/Login';
 
 // Play Now: 遊戲頁面
 import PlayNowLogin from '../views/play-now/Login_test';
 import PlayNowLobbyTest from '../views/play-now/Lobby_test';
-// import PlayNowLobby from '../views/play-now/Lobby';
 import ChargeSuccess from '../views/play-now/lobby/nav-views/charge/components/Success';
 import ChargeFail from '../views/play-now/lobby/nav-views/charge/components/Fail';
 
 // Errors
 import NotFound from '../views/errors/NotFound';
-import { storeToRefs } from 'pinia';
 
 // Official 頁面的選單
 export const officialMenuItems = [
+    {
+        path: '/personal-center',
+        name: 'personal-center',
+        component: () => import('@/views/official/PersonalCenter.vue'),
+        label: '序號兌換'
+    },
     {
         path: '/about-game',
         name: 'about-game',
@@ -106,26 +96,6 @@ export const officialOthers = [
         ]
     }
 ];
-// export const officialOthers = [
-//     {
-//         path: '/terms-of-service',
-//         name: 'terms-of-service',
-//         component: TermsOfService,
-//         label: '服務條款'
-//     },
-//     {
-//         path: '/privacy-policy',
-//         name: 'privacy-policy',
-//         component: PrivacyPolicy,
-//         label: '隱私權政策'
-//     },
-//     {
-//         path: '/game-rule',
-//         name: 'game-rule',
-//         component: GameRule,
-//         label: '遊戲規章'
-//     }
-// ];
 
 // 遊戲大廳的登入頁
 export const playNowItem = [
@@ -237,6 +207,7 @@ const router = createRouter({
 router.beforeEach(async (to, from, next) => {
     const uStore = useUserInfoStore();
     const isOfficialLogin = uStore.isLoggin;
+
     //  `/play-now/login` 允許訪問
     if (to.path === '/play-now/login') {
         return next();
@@ -248,11 +219,12 @@ router.beforeEach(async (to, from, next) => {
     }
 
     // `/event/*`、`personal-center` 需要登入
-    const isPersonalCenterRestricted = to.name === 'personal-center';
+    // const isPersonalCenterRestricted = to.name === 'personal-center';
 
-    if (isPersonalCenterRestricted && !isOfficialLogin) {
-        return next({ path: '/login' });
-    }
+    // if (isPersonalCenterRestricted && isOfficialLogin === false) {
+    //     uStore.dialog.register = true;
+    //     return next({ path: '/login' });
+    // }
     return next();
 });
 

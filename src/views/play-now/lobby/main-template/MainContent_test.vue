@@ -1,36 +1,66 @@
 <script setup>
-import { ref, onMounted, nextTick, watch, computed, shallowRef } from 'vue';
-import Banner from '../components/Banner';
-import GameTabs from '../components/games/GameTabs';
-import NewbieGfitPopup from '@/components/popup/NewbieGfitPopup.vue';
+import { ref, onMounted, nextTick, computed, watch } from 'vue';
 import { Lock } from 'lucide-vue-next';
-import { useLoading } from '@/vue-hooks/useLoading';
-import * as api from '@/api/v1/game/game';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import constant from '@/utils/constant';
+import DuplicateLoginPopup from '@/components/popup/DuplicateLoginPopup.vue';
+import Banner from '../components/Banner';
+import Loading from '@/components/feedback/Loading.vue';
+import NewbieGfitPopup from '@/components/popup/NewbieGfitPopup.vue';
 import router from '@/router';
+import { useLoading } from '@/vue-hooks/useLoading';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
+import * as api from '@/api/v1/game/game';
+import constant from '@/utils/constant';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
+const experienceGame = constant.GameType.Experience;
+const newGameImages = [
+    {
+        image: new URL(
+            '@/assets/images/play-now/game/zeus.webp',
+            import.meta.url
+        )
+    },
+    {
+        image: new URL(
+            '@/assets/images/play-now/game/mahjong.webp',
+            import.meta.url
+        )
+    }
+];
 
+const { officialProfile, isDuplicateLogin } = storeToRefs(useUserInfoStore());
 
-const experienceGame = 2;
-
-const { officialProfile } = storeToRefs(useUserInfoStore());
-
+const isLoading = ref(false);
 const isNewbiePopup = ref(false);
+const isDuplicateLoginPopup = ref(false);
 
 /** 取得遊戲列表 */
 const currentGame = ref(constant.GameTypeList[0]);
 const gameList = ref([]);
 
+const myVIPLevel = computed(() => {
+    const { getVIPLevel } = useUserInfoStore();
+    return getVIPLevel();
+});
+
 const currentGameList = computed(() => {
-    if (currentGame.value.type === 0) {
+    if (currentGame.value.type === constant.GameType.All) {
         return gameList.value;
     }
+
+    if (currentGame.value.type === experienceGame) {
+        return gameList.value.filter((game) => game.type === experienceGame);
+    }
+
+    const electronicGame = constant.GameType.Electronic;
+    if (currentGame.value.type === electronicGame) {
+        return gameList.value.filter((game) => game.type === electronicGame);
+    }
+
     return gameList.value.filter(
         (game) => game.type === currentGame.value.type
     );
@@ -38,7 +68,6 @@ const currentGameList = computed(() => {
 
 const getGameList = async () => {
     try {
-        emit('gameLoading', true);
         const params = {
             type: currentGame.value.type, // 預設類別: 全部
             page: 1,
@@ -55,17 +84,14 @@ const getGameList = async () => {
     } catch (err) {
         console.error(err);
     } finally {
-        emit('gameLoading', false);
+        isLoading.value = false;
     }
 };
 
 const goToGame = (game) => {
-    const { getVIPLevel } = useUserInfoStore();
-    const myVIPLevel = getVIPLevel();
-
-    if (game.vip > myVIPLevel) {
+    if (game.vip > myVIPLevel.value) {
         alert(
-            `此遊戲VIP等級為${game.vip}，您的VIP等級為${myVIPLevel}\n請提升VIP等級`
+            `此遊戲VIP等級為${game.vip}，您的VIP等級為${myVIPLevel.value}\n請提升VIP等級`
         );
         return;
     }
@@ -76,15 +102,23 @@ const goToGame = (game) => {
 };
 
 const isCanPlay = (game) => {
-    const { getVIPLevel } = useUserInfoStore();
-    const myVIPLevel = getVIPLevel();
-
-    return myVIPLevel >= game.vip;
+    return myVIPLevel.value >= game.vip;
 };
 
+// 是否有重複登入
+watch(
+    () => isDuplicateLogin.value,
+    (newValue) => {
+        console.log('isDuplicateLogin', newValue);
+        if (newValue) {
+            isDuplicateLoginPopup.value = true;
+        }
+    }
+);
+
 onMounted(() => {
+    isLoading.value = true;
     nextTick(async () => {
-        emit('componentLoaded');
         await getGameList();
 
         if (officialProfile.value.isNewRegister) {
@@ -102,7 +136,7 @@ onMounted(() => {
         <Banner @componentLoaded="setChildLoaded('banner')" />
         <div class="px-2">
             <ul
-                class="mx-auto flex justify-around items-center px-1 py-2 my-3 sticky top-0 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
+                class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
             >
                 <li
                     v-for="(game, index) in constant.GameTypeList"
@@ -184,19 +218,25 @@ onMounted(() => {
                         </div>
                     </div>
                 </div>
+                <template
+                    v-if="currentGame.type === constant.GameType.Electronic"
+                >
+                    <div
+                        v-for="(newGame, index) in newGameImages"
+                        :key="`newGame__${index}`"
+                    >
+                        <img
+                            :src="newGame.image"
+                            alt=""
+                            class="h-28 w-28 cursor-pointer drop-shadow-xl"
+                        />
+                    </div>
+                </template>
             </div>
         </div>
-
-        <NewbieGfitPopup v-model="isNewbiePopup"/>
-        <!-- <div class="game-content pb-[150px] px-[16px]">
-            <component
-                :is="ActiveGameComponent"
-                class="pt-[8px]"
-                :typeID="currComponentID"
-                @componentLoaded="setChildLoaded('activeGameComponent')"
-                @gameLoading="(value) => $emit('gameLoading', value)"
-            />
-        </div> -->
+        <Loading v-if="isLoading" />
+        <NewbieGfitPopup v-model="isNewbiePopup" />
+        <DuplicateLoginPopup v-model="isDuplicateLoginPopup" />
     </div>
 </template>
 

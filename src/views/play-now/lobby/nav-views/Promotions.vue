@@ -4,10 +4,17 @@ import { ref, watch, onMounted, defineAsyncComponent } from 'vue';
 const promotionsList = [
     {
         image: new URL(
-            '@/assets/images/event/birkin/banner_01.webp',
+            '@/assets/images/play-now/banner/banner_1.png',
             import.meta.url
-        ).href,
-        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/BirkinChallenge`
+        ),
+        link: `${import.meta.env.VITE_OFFICIAL_URL}/`
+    },
+    {
+        image: new URL(
+            '@/assets/images/play-now/banner/banner_2.png',
+            import.meta.url
+        ),
+        link: `${import.meta.env.VITE_OFFICIAL_URL}/`
     }
 ];
 

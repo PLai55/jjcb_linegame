@@ -1,22 +1,30 @@
 <script setup>
+import { defineAsyncComponent } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { closeGiftPassword } from '@/api/member/gift/password/closeGiftPassword';
-import { useAuthStore } from '@/stores/useAuthStore';
-
-const authStore = useAuthStore();
-const token = authStore.token;
+import { modifyPasswordstatus } from '@/api/v1/gift';
+import constant from '@/utils/constant';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const emit = defineEmits(['openPopupMidair']);
 const password = defineModel('password');
 
+const uStore = useUserInfoStore()
+
 const confirm = async () => {
-    console.log('confirm');
-
     try {
-        const response = await closeGiftPassword(password.value, token);
-        console.log('closeGiftPassword API Response: ', response);
+        if (!password.value) {
+            alert('請輸入贈禮密碼')
+            return
+        }
+        
+        const result = await modifyPasswordstatus({
+            password: password.value,
+            passwordStatus: constant.GiftStatus.disabled
+        })
 
-        if (response.status === 'ok') {
+        const { code } = result.data
+        
+        if (code === constant.ResponseCode.Success) {
             emit(
                 'openPopupMidair',
                 null,
@@ -25,8 +33,9 @@ const confirm = async () => {
                     msg: '贈禮密碼已關閉'
                 }
             );
+            uStore.officialProfile.giftStatus = constant.GiftStatus.disabled
         } else {
-            alert(response.msg);
+            alert('操作失敗');
         }
     } catch (error) {
         console.error('Fetching API  Error: ', error);
@@ -63,7 +72,7 @@ const confirm = async () => {
 }
 
 input {
-    flex: 1 1 60%;
+    /* flex: 1 1 60%; */
     background-color: #d5c1e4;
     border-radius: 5px;
     padding: 10px 20px;

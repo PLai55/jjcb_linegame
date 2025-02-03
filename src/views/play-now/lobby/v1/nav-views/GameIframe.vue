@@ -14,7 +14,6 @@ import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
 import { useOrientation } from '@/vue-hooks/useOrientation';
 import Loading from '@/components/feedback/Loading.vue';
-import constant from '@/utils/constant';
 
 const route = useRoute();
 const router = useRouter();
@@ -29,8 +28,9 @@ const originalHeight = ref(window.outerHeight);
 const isLandscapeScreen = ref(false);
 const isInGame = ref(false);
 const isRedirecting = ref(false);
-
 const isLoading = ref(false);
+const wakeLock = ref(null); // 螢幕長亮
+
 const activeGame = reactive({
     id: '',
     url: ''
@@ -121,15 +121,48 @@ const checkIframeOrientation = (iframeURL) => {
     }
 };
 
+// 啟用 Wake Lock
+const requestWakeLock = async () => {
+    if ('wakeLock' in navigator) {
+        try {
+            wakeLock.value = await navigator.wakeLock.request('screen');
+
+            // 監聽釋放事件
+            wakeLock.value.addEventListener('release', () => {
+                requestWakeLock();
+            });
+        } catch (err) {
+            console.error(err);
+        }
+    } else {
+        console.warn('No Support Wake Lock API');
+    }
+};
+
+const handleVisibilityChange = () => {
+    if (!document.hidden) {
+        requestWakeLock();
+    }
+};
+
+// 釋放 Wake Lock
+const releaseWakeLock = async () => {
+    if (wakeLock.value) {
+        await wakeLock.value.release();
+        wakeLock.value = null;
+    }
+};
+
 onMounted(async () => {
     await getGameEnterance();
+
+    requestWakeLock();
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 });
 
-onUnmounted(async () => {
-    if (isInGame.value) {
-        await leaveGame();
-        isInGame.value = false;
-    }
+onUnmounted(() => {
+    releaseWakeLock();
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
 });
 
 onBeforeRouteLeave(async (to, from, next) => {

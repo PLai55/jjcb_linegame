@@ -1,157 +1,195 @@
-import { defineStore, storeToRefs } from 'pinia';
+import { defineStore } from 'pinia';
+import { ref, reactive } from 'vue';
 import { useUserInfoStore } from './useUserInfoStore';
-import { reactive, ref } from 'vue';
 
 export const useChatServiceStore = defineStore('chatService', () => {
-    const { officialProfile } = storeToRefs(useUserInfoStore());
+    const uStore = useUserInfoStore();
 
-    let chatServiceWS;
-
+    let chatServiceWS = null;
     const isConnected = ref(false);
+
+    // 私訊：當前私訊頻道 & 訊息
     const currentPrivateId = ref(null);
-    const currentPrivateMessages = ref([]);
+    const currentPrivateMessage = reactive({
+        channelId: null,
+        isConfirm: false, //接受私訊
+        isLeave: false, // 離開私訊
+        isHistory: false, // 是否是歷史訊息
+        messages: []
+    });
+
+    // 聊天訊息總集
     const messages = reactive({
+        // 公頻
         publicChannel: [],
+        // 私頻
         privateChannel: [],
+        // 陌生訊息
         unknownMessages: []
     });
-    /** 與chat service server進行ws連線 */
-    function start() {
-        if (chatServiceWS) {
-            return;
-        }
 
-        const chatServiceConnInfo = {
-            scheme: window.location.protocol === 'http:' ? 'ws' : 'wss',
-            domain: import.meta.env.VITE_CHAT_SERVICE_DOMAIN,
-            wsConnPath: 'chatservice.ws',
-            token: officialProfile.value.token
-        };
+    /** 與後端 websocket 建立連線 */
+    function start() {
+        if (chatServiceWS) return;
+
+        const token = uStore.officialProfile.token;
+        const scheme = window.location.protocol === 'http:' ? 'ws' : 'wss';
+        const domain = import.meta.env.VITE_CHAT_SERVICE_DOMAIN;
+        const wsConnPath = 'chatservice.ws';
 
         chatServiceWS = new WebSocket(
-            `${chatServiceConnInfo.scheme}://${chatServiceConnInfo.domain}/${chatServiceConnInfo.wsConnPath}?token=${chatServiceConnInfo.token}`
+            `${scheme}://${domain}/${wsConnPath}?token=${token}`
         );
+
         // 開啟連線
         chatServiceWS.onopen = () => {
             console.info('[ChatService]: ws connected.');
             isConnected.value = true;
         };
-        // 新訊息通知
+
+        // 收到訊息
         chatServiceWS.onmessage = (event) => {
-            console.info(
-                `[ChatService]: ws receive new message. msg: ${event.data}`
-            );
+            console.info('[ChatService]: ws receive new message:', event.data);
             processMessage(event.data);
         };
-        // 連線關閉時
-        chatServiceWS.onclose = async () => {
+
+        // 關閉
+        chatServiceWS.onclose = () => {
             console.info('[ChatService]: ws closed.');
-            // await restart();
+            isConnected.value = false;
+            chatServiceWS = null;
         };
-        // 連線發生錯誤
+
+        // 錯誤
         chatServiceWS.onerror = (event) => {
-            console.info(
-                `[ChatService]: ws occur error. err: ${JSON.stringify(event)}`
-            );
+            console.error('[ChatService]: ws occur error.', event);
         };
     }
 
-    /** 與chat service server ws中斷連線 */
+    /** 中斷連線 */
     function stop() {
-        if (!chatServiceWS) {
-            return;
-        }
-
+        if (!chatServiceWS) return;
         if (
             chatServiceWS.readyState === WebSocket.CLOSING ||
             chatServiceWS.readyState === WebSocket.CLOSED
         ) {
-            chatServiceWS.close();
-        }
-
-        chatServiceWS = null;
-    }
-
-    /** 與chat service serve重新進行ws連線 */
-    async function restart() {
-        // 每1秒重試一次
-        do {
-            stop();
-            // await init();
-            // setTimeout(() => {
-            //     start();
-            // }, 1000);
-            // await time.delay(1000);
-        } while (!chatServiceWS || chatServiceWS.readyState !== WebSocket.OPEN);
-    }
-
-    /** 解析chat service server發送ws的新資訊 */
-    function processMessage(data) {
-        const msg = JSON.parse(data);
-
-        if (msg.payload) {
-            const parsePayload = JSON.parse(msg.payload);
-
-            const channelId = parsePayload.channel_id;
-            switch (msg.id) {
-                case 'cwct_privatechatlist':
-                    messages.privateChannel = parsePayload.reduce(
-                        (acc, item) => {
-                            acc[item.channel_id] = item;
-                            return acc;
-                        },
-                        {}
-                    );
-                    break;
-                case 'ctwc_saytochannel':
-                    if (channelId === 'publicChannel') {
-                        messages.publicChannel.push(parsePayload);
-                    } else {
-                        if (channelId === currentPrivateId.value) {
-                            currentPrivateMessages.value.push(parsePayload);
-                        }
-                        // messages.privateChannel[channelId].push(parsePayload);
-                    }
-                    break;
-                case 'cwct_sayto':
-                    if (channelId === 'publicChannel') {
-                        messages.publicChannel.push(parsePayload);
-                    }
-                    break;
-                case 'cwct_inviteto':
-                    currentPrivateId.value = channelId;
-                    break;
-                case 'ctwc_invitetochannel':
-                    messages.unknownMessages.push(parsePayload);
-                    break;
-                case 'ctwc_confirmtothechannel':
-                    currentPrivateId.value = channelId;
-                    break;
-                case 'cwct_privatechatcontent':
-                    currentPrivateMessages.value = [...parsePayload];
-                    break;
-                case 'cwct_leaveto':
-                    currentPrivateMessages.value = [];
-                    break;
-            }
-        }
-    }
-    /** 發送特定的聊天訊息 */
-    async function sendMessage(message) {
-        if (!message) {
             return;
         }
+        chatServiceWS.close();
+        chatServiceWS = null;
+        isConnected.value = false;
+    }
 
-        chatServiceWS.send(JSON.stringify(message));
+    /** 處理收到的訊息 */
+    function processMessage(data) {
+        const msg = JSON.parse(data);
+        if (!msg.payload || msg.payload === 'null') return;
+
+        const parsePayload = JSON.parse(msg.payload);
+        const channelId = parsePayload.channel_id;
+
+        switch (msg.id) {
+            // 私訊列表
+            case 'cwct_privatechatlist':
+                messages.privateChannel = parsePayload;
+                break;
+
+            // 公頻 or 私頻訊息
+            case 'ctwc_saytochannel':
+                if (channelId === 'publicChannel') {
+                    messages.publicChannel.push(parsePayload);
+                } else {
+                    if (channelId === currentPrivateMessage.channelId) {
+                        currentPrivateMessage.messages.push(parsePayload);
+                    }
+                }
+                break;
+
+            // 公頻發話
+            case 'cwct_sayto':
+                if (channelId === 'publicChannel') {
+                    messages.publicChannel.push(parsePayload);
+                }
+                break;
+
+            // 邀請私訊
+            case 'cwct_inviteto':
+                currentPrivateMessage.channelId = channelId;
+                currentPrivateMessage.isConfirm = false;
+                currentPrivateMessage.isLeave = false;
+                currentPrivateMessage.messages = [];
+                break;
+
+            // 收到私訊邀請
+            case 'ctwc_invitetochannel':
+                messages.unknownMessages.push(parsePayload);
+                break;
+
+            // 確認接收私訊
+            case 'ctwc_confirmtothechannel':
+                currentPrivateMessage.channelId = channelId;
+                currentPrivateMessage.isConfirm = true;
+                currentPrivateMessage.isLeave = false;
+                messages.unknownMessages = [];
+                break;
+
+            // 私訊歷史訊息
+            case 'cwct_privatechatcontent':
+                currentPrivateMessage.messages = parsePayload.map((msg) => {
+                    return {
+                        ...JSON.parse(msg.content)
+                    };
+                });
+                currentPrivateMessage.isHistory = true;
+                break;
+
+            // 自己離開私訊
+            case 'cwct_leaveto':
+                currentPrivateMessage.isLeave = true;
+                currentPrivateMessage.isConfirm = false;
+                currentPrivateMessage.messages = [];
+                break;
+            // 對方離開私聊
+            case 'ctwc_leavetochannel':
+                if (channelId === currentPrivateMessage.channelId) {
+                    currentPrivateMessage.isLeave = true;
+                }
+                break;
+            default:
+                console.warn(
+                    `[ChatService]: 未知的事件: ${msg.id}`,
+                    parsePayload
+                );
+                break;
+        }
+    }
+
+    /** 送出訊息給後端 */
+    function sendMessage(payload) {
+        if (!chatServiceWS || chatServiceWS.readyState !== WebSocket.OPEN) {
+            console.warn('[ChatService]: WebSocket 未連線，無法發送訊息');
+            return;
+        }
+        chatServiceWS.send(JSON.stringify(payload));
+    }
+
+    /** 設定當前私訊對象(例如對象資訊) */
+    function setCurrentPriavteChat(data) {
+        currentPrivateMessage.userId = data.sender_id;
+        currentPrivateMessage.userName = data.sender_name;
     }
 
     return {
+        // state
         isConnected,
         messages,
         currentPrivateId,
-        currentPrivateMessages,
-        sendMessage,
+        currentPrivateMessage,
+
+        // actions
         start,
-        stop
+        stop,
+        sendMessage,
+        setCurrentPriavteChat
     };
 });

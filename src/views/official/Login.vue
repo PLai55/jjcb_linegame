@@ -10,7 +10,6 @@ import {
     lineAuth
 } from '@/api/login/line';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useAuthStore } from '@/stores/useAuthStore';
 import { useRouter } from 'vue-router';
 import { openPlayNow } from '@/utils/common';
 
@@ -20,15 +19,6 @@ const images = [
 ];
 
 const features = [
-    // {
-    //     title: 'LINE 官方認證，金金財寶正統保證',
-    //     content:
-    //         '金金財寶娛樂城深受玩家喜愛，品牌口碑迅速擴散，然而市場上開始出現各種仿冒平台，嚴重損害消費者的權益。金金財寶是獲得 LINE 官方認證的娛樂城，綠盾標章是正派經營的最佳證明，請認明LINE 綠盾認證，選擇真正值得信賴的金金財寶娛樂城！',
-    //     images: new URL(
-    //         '@/assets/images/features/features_09.png',
-    //         import.meta.url
-    //     ).href
-    // },
     {
         title: '用 LINE 就能玩，輕鬆開啟遊戲新體驗！',
         content:
@@ -146,7 +136,6 @@ const games = [
 ];
 
 const uStore = useUserInfoStore();
-const aStore = useAuthStore();
 const router = useRouter();
 
 const showEventDialog = ref(false);
@@ -200,10 +189,9 @@ const fetchLineToken = async (code) => {
 
 const handleUserProfile = async (tokenResult) => {
     const accessToken = tokenResult.access_token;
-    aStore.setLineAuthToken(tokenResult);
 
-    if (!localStorage.getItem('token')) {
-        localStorage.setItem('token', JSON.stringify(tokenResult));
+    if (!sessionStorage.getItem('token')) {
+        sessionStorage.setItem('token', JSON.stringify(tokenResult));
     }
 
     try {
@@ -254,17 +242,17 @@ const isShowReminderDialog = () => {
 };
 
 onMounted(async () => {
-    AOS.init();
-    startImageRotation();
-    isShowReminderDialog();
-
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem('token');
     if (token) {
         const parseToken = JSON.parse(token);
         await handleUserProfile(parseToken);
     } else {
         await handleLineCallback();
     }
+
+    AOS.init();
+    startImageRotation();
+    isShowReminderDialog();
 });
 </script>
 
@@ -470,45 +458,6 @@ onMounted(async () => {
                 </ul>
             </div>
         </section>
-        <!-- <div
-            class="hidden xl:flex flex-col fixed z-20"
-            :class="[uStore.isLoggin ? 'bottom-4' : 'bottom-36']"
-        >
-            <RouterLink to="/topup-points">
-                <img
-                    class="h-36"
-                    src="@/assets/images/official/150a.png"
-                    alt=""
-                />
-            </RouterLink>
-            <RouterLink
-                v-if="uStore.isLoggin"
-                :to="{
-                    name: 'event-birkin',
-                    params: { name: 'BirkinChallenge' }
-                }"
-            >
-                <img
-                    class="h-fit w-fit"
-                    src="@/assets/images/event/birkin/event.png"
-                    alt=""
-                />
-            </RouterLink>
-        </div>
-        <div class="hidden xl:block fixed z-20 bottom-36 right-10">
-            <div class="flex flex-col items-center">
-                <div
-                    class="bg-jackpot01 bg-contain bg-bottom p-4 bg-no-repeat text-white flex justify-center items-center text-sm h-12"
-                >
-                    掃描QR code直接體驗
-                </div>
-                <img
-                    class="w-40 p-2 bg-white rounded-2xl shadow-2xl"
-                    src="@/assets/images/official/u2xymtx_B.png"
-                    alt=""
-                />
-            </div>
-        </div> -->
     </main>
     <EventDialog v-model="showEventDialog" />
 </template>

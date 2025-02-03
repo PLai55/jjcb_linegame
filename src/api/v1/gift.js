@@ -19,13 +19,13 @@ export const receive = async (params) => {
 
 // 設定贈禮密碼
 export const setPassword = async (params) => {
-    return fetchService.post(`${path}/setassword`, params);
+    return fetchService.post(`${path}/setpassword`, params);
 };
 
 // 修改贈禮密碼
-export const sendverifyicationCode = async (params) => {
-    return fetchService.post(`${path}/sendverifyicationCode`, params);
-};
+export const sendverificationCode = async (params) => {
+    return fetchService.post(`${path}/sendverificationCode`, params);
+}
 
 // 關閉贈禮密碼
 export const modifyPasswordstatus = async (params) => {

@@ -25,7 +25,6 @@ const props = defineProps({
         type: Number,
         default: 1
     },
-    pageData: Object || null
 });
 
 const textClass = computed(() => {
@@ -99,7 +98,7 @@ watch(
     <!-- Mask -->
     <div
         v-if="isOpen"
-        class="w-full h-full z-100 absolute bottom-0 flex flex-col items-center justify-center text-center left-[50%] translate-x-[-50%] bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
+        class="w-full h-dvh fixed inset-0 z-20 flex flex-col items-center justify-center text-center left-[50%] translate-x-[-50%] bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
         <div class="w-full h-full">
             <div
@@ -107,7 +106,7 @@ watch(
             >
                 <!-- Popup 標題 -->
                 <div
-                    class="popup-header w-[85%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-[14px] font-extrabold overflow-hidden mb-2"
+                    class="popup-header w-[85%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-[14px] font-extrabold mb-2"
                 >
                     <div
                         v-if="!isTitleArray"
@@ -180,7 +179,6 @@ watch(
                             }
                         "
                         :setReturnable="setReturnable"
-                        :pageData="props.pageData"
                     ></component>
                 </div>
             </div>

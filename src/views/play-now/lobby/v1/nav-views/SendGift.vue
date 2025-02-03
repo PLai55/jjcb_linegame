@@ -1,19 +1,21 @@
 <script setup>
 import { ref, defineAsyncComponent, onMounted } from 'vue';
-import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { giftInfo } from '@/api/member/gift/giftInfo';
-import { useAuthStore } from '@/stores/useAuthStore';
-import { requestSendGift } from '@/api/member/gift/requestSendGift';
 import { give } from '@/api/v1/gift';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
+import constant from '@/utils/constant';
 
-const authStore = useAuthStore();
-const token = authStore.token;
+const props = defineProps({
+    navigateToPage: Function
+})
 
 const emit = defineEmits(['openPopupMidair', 'close']);
 
 const sendTarget = defineModel('sendTarget');
 const sendPoint = defineModel('sendPoint');
+
+const uStore = useUserInfoStore()
 
 // 設置 Gift Info
 // 從 API 取得自己的贈禮額度跟次數/跟密碼是否設定過,跟現有點數與凍結點數
@@ -37,7 +39,7 @@ const openGiftDescription = () => {
 
 // 贈禮密碼設定
 const openGiftPwdView = () => {
-    if (accountHasGiftPassword.value) {
+    if (uStore.officialProfile.giftStatus === constant.GiftStatus.enabled) {
         // 有設定過贈禮密碼
         openResetGiftPassword();
     } else {
@@ -63,7 +65,8 @@ const openSetGiftPassword = () => {
         '設定贈禮密碼',
         defineAsyncComponent(() => import('./SetGiftPassword.vue')),
         {
-            accountCanSendGift: accountCanSendGift.value
+            accountCanSendGift: accountCanSendGift.value,
+            navigateToPage: props.navigateToPage
         }
     );
 };
@@ -84,39 +87,13 @@ const send = async () => {
     }
 };
 
-const getGiftInfo = async () => {
-    try {
-        const response = await giftInfo(token);
-        console.log('giftInfo API Response: ', response);
-
-        if (response.status === 'ok') {
-            feePercent.value = response.data.feePercent;
-            money.value = response.data.money;
-            vipLimitAmount.value = response.data.vipLimitAmount;
-            lockMoney.value = response.data.lockMoney;
-            todayBonusTimes.value = response.data.todayBonusTimes;
-            todayBonusAmount.value = response.data.todayBonusAmount;
-            if (response.data.canBonus === 1) {
-                accountCanSendGift.value = true;
-            }
-
-            if (response.data.password === 1) {
-                accountHasGiftPassword.value = true;
-            }
-        }
-    } catch (error) {
-        console.error('Fetching API Error: ', error);
-    }
-};
-
 onMounted(() => {
-    getGiftInfo();
 });
 </script>
 
 <template>
     <div
-        class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px] flex flex-col gap-1"
+        class="w-full h-full text-white text-[13px] flex flex-col gap-1"
     >
         <div class="element">
             <div>收禮玩家暱稱：</div>
@@ -171,7 +148,6 @@ onMounted(() => {
             />
         </div>
     </div>
-    <CurrentCoin />
 </template>
 
 <style scoped>

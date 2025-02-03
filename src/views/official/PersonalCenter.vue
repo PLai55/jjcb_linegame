@@ -1,16 +1,20 @@
 <script setup>
+import { computed, onMounted, ref } from 'vue';
+import BaseList from '@/components/visuals/BaseList.vue';
+import router from '@/router';
 import { Share2, Copy } from 'lucide-vue-next';
-import { computed, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getVIPImage, formatWithCommas } from '@/utils/common';
 import { verifyRewardCode } from '@/api/reward/reward';
 import { logout } from '@/api/login/line';
-import BaseList from '@/components/visuals/BaseList.vue';
-import router from '@/router';
 import { useClipboard } from '@/vue-hooks/useClipboard';
+import { useRoute, onBeforeRouteUpdate } from 'vue-router';
+import { useLineLogin } from '@/composables/useLineLogin';
 
+const route = useRoute();
 const uStore = useUserInfoStore();
 const { copyToClipboard } = useClipboard();
+const { handleUserProfile } = useLineLogin();
 
 const userProfile = computed(() => uStore.officialProfile);
 const menuItems = [
@@ -41,8 +45,7 @@ const submitRewardCode = async () => {
         alert('兌換成功！');
         redeemCode.value = '';
 
-        const { updateCoin } = uStore();
-        await updateCoin();
+        await uStore.updateCoin();
     } catch (err) {
         console.error(err);
     }
@@ -50,10 +53,10 @@ const submitRewardCode = async () => {
 
 const handleLogout = async () => {
     try {
-        const { amountFree, amountPay, token } = uStore.officialProfile;
+        const { token } = uStore.officialProfile;
         const params = {
-            amount_free: amountFree,
-            amount_pay: amountPay,
+            amount_free: 0,
+            amount_pay: 0,
             token: token,
             trace_id: ''
         };
@@ -61,13 +64,35 @@ const handleLogout = async () => {
         const reuslt = confirm('確定要登出嗎？');
         if (reuslt) {
             await logout(params);
-            uStore.userLogout();
-            router.push('/');
         }
     } catch (err) {
         console.error(err);
+    } finally {
+        uStore.userLogout();
+        sessionStorage.removeItem('token');
+        router.push('/');
     }
 };
+
+onMounted(async () => {
+    const token = sessionStorage.getItem('token');
+    if (token) {
+        const parseToken = JSON.parse(token);
+        await handleUserProfile(parseToken);
+    }
+
+    if (!uStore.isLoggin) {
+        alert('請先登入');
+        uStore.dialog.register = true;
+        router.push({ path: '/login' });
+        return;
+    }
+
+    const queryTab = route.query.tab;
+    if (queryTab) {
+        activeTab.value = menuItems.find((item) => item.key === queryTab);
+    }
+});
 </script>
 <template>
     <section
@@ -92,7 +117,7 @@ const handleLogout = async () => {
                     {{ activeTab.label }}
                 </span>
                 <hr class="my-4" />
-                <div v-if="activeTab.label === '個人資訊'">
+                <div v-if="activeTab.key === 'personal-info'">
                     <ul class="flex flex-col justify-between gap-y-8">
                         <li
                             class="flex flex-wrap xs:flex-nowrap flex-col xs:flex-row items-center gap-2"

@@ -1,0 +1,71 @@
+import { ref, nextTick, onMounted } from 'vue';
+import { list } from '@/api/v1/friend';
+import constant from '@/utils/constant';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+export function useChatUtils() {
+    const userStore = useUserInfoStore();
+    const friendList = ref([]);
+
+    const scrollToBottom = (el) => {
+        setTimeout(() => {
+            nextTick(() => {
+                if (el) {
+                    el.scrollTop = el.scrollHeight - el.clientHeight;
+                }
+            });
+        }, 100);
+    };
+
+    const getNameToAvatar = (name) => {
+        const firstChar = name.charAt(0);
+        return firstChar;
+    };
+
+    // 檢查是否已經是好友
+    const isAlreadyFriend = (id) => {
+        return friendList.value.some((f) => f.sender_id === id);
+    };
+
+    // 判斷是否為自己
+    const isSelf = (msg) => {
+        return msg.sender_name === userStore.officialProfile.nickName;
+    };
+
+    const getFriendList = async () => {
+        try {
+            const params = {
+                page: 1, //預設從第1頁
+                size: 10 //每頁10筆
+            };
+            const result = await list(params);
+
+            const { code } = result.data;
+            if (code === constant.ResponseCode.Success) {
+                const list = result.data.data.map((f) => {
+                    return {
+                        sender_id: f.friend_user_id,
+                        sender_name: f.friend_nickname,
+                        ...f
+                    };
+                });
+                friendList.value = list;
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    onMounted(async () => {
+        await getFriendList();
+    });
+
+    return {
+        friendList,
+        isSelf,
+        scrollToBottom,
+        getNameToAvatar,
+        isAlreadyFriend,
+        getFriendList
+    };
+}

@@ -120,7 +120,7 @@ onMounted(() => {
     >
         <div class="main-content flex justify-center items-end">
             <div class="absolute bottom-20">
-                <!-- <Transition
+                <Transition
                     enter-active-class="animate__animated animate__bounceIn"
                 >
                     <LoginBtn
@@ -132,7 +132,7 @@ onMounted(() => {
                         class="mb-[20px]"
                         :icon="LineIcon"
                     />
-                </Transition> -->
+                </Transition>
                 <Transition
                     enter-active-class="animate__animated animate__bounceIn"
                 >

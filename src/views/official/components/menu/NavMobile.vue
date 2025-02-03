@@ -25,6 +25,13 @@ const closeMenu = () => {
     isMenuOpen.value = false;
     emit('update:modelValue', isMenuOpen.value);
 };
+
+const getRouteLink = (item) => {
+    if (item.name === 'personal-center') {
+        return { name: item.name, query: { tab: 'redeem-code' } };
+    }
+    return { path: item.path };
+};
 </script>
 
 <template>
@@ -50,7 +57,7 @@ const closeMenu = () => {
                     <RouterLink
                         v-for="item in officialMenuItems"
                         :key="item.label"
-                        :to="item.path"
+                        :to="getRouteLink(item)"
                         @click="isMenuOpen = false"
                         class="font-extrabold"
                     >
@@ -114,6 +121,7 @@ const closeMenu = () => {
                 <a
                     href="mailto:CS@9453VIP.com"
                     class="flex items-center gap-x-2 w-fit"
+                    target="_blank"
                 >
                     <Mail :size="32" class="text-white" />
                     <div class="flex flex-col">
@@ -126,8 +134,9 @@ const closeMenu = () => {
                     </div>
                 </a>
                 <a
-                    href="mailto:CS@9453VIP.com"
+                    href="https://lin.ee/kotW071"
                     class="flex items-center gap-x-2 w-fit"
+                    target="_blank"
                 >
                     <img
                         src="@/assets/images/official/line.png"

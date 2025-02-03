@@ -5,11 +5,9 @@ import {
     defineAsyncComponent,
     onMounted,
     computed,
-    hydrateOnVisible,
     markRaw
 } from 'vue';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
-import { Apple, Gift, Store, Mail, User } from 'lucide-vue-next';
 import PopupBox from '@/components/feedback/PopupBox_test';
 import FooterIcon from '../components/footer/FooterIcon';
 import { useLoading } from '@/vue-hooks/useLoading';
@@ -45,7 +43,9 @@ const menuItems = shallowRef([
     {
         icon: 'chat',
         text: '聊天',
-        content: defineAsyncComponent(() => import('../v1/nav-views/Chat.vue')),
+        content: defineAsyncComponent(
+            () => import('@/components/chat/Chat.vue')
+        ),
         title: '聊天'
     },
     {
@@ -183,7 +183,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <footer class="w-full max-w-inherit fixed bottom-0 z-50 p-0 translate-z-0">
+    <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
         <div class="footer-menu w-full h-[70px] relative bg-top-center">
             <nav class="menu-grid">
                 <div

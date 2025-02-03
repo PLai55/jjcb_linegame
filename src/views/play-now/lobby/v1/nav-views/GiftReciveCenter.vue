@@ -1,6 +1,5 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
 
 const myReceivedGiftList = ref([]);
 
@@ -53,7 +52,6 @@ onMounted(async () => {
             <span class="mb-20">目前尚未有紀錄</span>
         </div>
     </div>
-    <CurrentCoin />
 </template>
 
 <style scoped>
