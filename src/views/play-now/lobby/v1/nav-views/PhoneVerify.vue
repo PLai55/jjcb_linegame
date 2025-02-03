@@ -3,15 +3,20 @@ import { ref, onMounted, nextTick, computed } from 'vue';
 import { useLoading } from '@/vue-hooks/useLoading';
 import InputSideLabel from '@/components/data-entry/InputSideLabel';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import { changePhone } from '@/api/member/phone/changePhone';
+import { verifyPhone } from '@/api/member/phone/verifyPhone';
+import { useAuthStore } from '@/stores/useAuthStore';
 import * as api from '@/api/v1/member/member';
+import constant from '@/utils/constant';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useCountdownStore } from '@/stores/useCountdownStore';
 import { storeToRefs } from 'pinia';
 
 const emit = defineEmits(['componentLoaded']);
+const { isLoaded } = useLoading('personInfo', emit);
+
 const uStore = useUserInfoStore();
-const countdownStore = useCountdownStore();
-const { countdown, countdownTimer } = storeToRefs(countdownStore);
+
+const countdownTimer = ref(null);
 
 // 傳送綁定的資料
 const newPhone = ref('');
@@ -21,20 +26,19 @@ const verifyCode = ref('');
 const phoneInput = ref('');
 const isPhoneValid = ref(false);
 
-const btnText = computed(() => {
-    return countdownStore.countdown > 0
-        ? `重新發送(${countdownStore.countdown}s)`
-        : '發送驗證碼';
-});
+const countdown = ref(0);
+const btnText = ref('發送驗證碼');
 
 const isBindPhone = computed(() => {
     const { officialProfile } = storeToRefs(uStore);
+
+    console.log(
+        officialProfile.value.phone !== '' && officialProfile.value.vip !== 0
+    );
     return (
         officialProfile.value.phone !== '' && officialProfile.value.vip !== 0
     );
 });
-
-const isCountdownStart = computed(() => countdown.value !== 0);
 
 const handlePhoneInput = (event) => {
     // 移除所有非數字字符
@@ -43,7 +47,9 @@ const handlePhoneInput = (event) => {
 
     // 清除倒數計時器
     if (!numericValue) {
-        countdownStore.resetCountdown();
+        clearInterval(countdownTimer.value);
+        btnText.value = '發送驗證碼';
+        countdown.value = 0;
     }
 
     // 驗證是否為台灣的手機號碼（09 開頭且共 10 碼）
@@ -58,11 +64,6 @@ const handlePhoneInput = (event) => {
 };
 
 const getPhoneSMS = async () => {
-    if (!phoneInput.value || phoneInput.value === '') {
-        alert('請輸入手機號碼');
-        return;
-    }
-
     if (!isPhoneValid.value) {
         alert('請輸入有效的手機號碼');
         return;
@@ -70,6 +71,7 @@ const getPhoneSMS = async () => {
 
     try {
         startCountdown();
+
         await api.sendSMS({
             phone: phoneInput.value
         });
@@ -117,15 +119,15 @@ const validateNumber = (event) => {
 };
 
 const startCountdown = () => {
-    if (!countdownTimer.value) {
-        countdownStore.startCountdown();
-    } else {
+    countdown.value = 60;
+    countdownTimer.value = setInterval(() => {
+        countdown.value--;
         btnText.value = `重新發送(${countdown.value}s)`;
         if (countdown.value <= 0) {
+            clearInterval(countdownTimer.value);
             btnText.value = '發送驗證碼';
-            countdownStore.resetCountdown();
         }
-    }
+    }, 1000);
 };
 
 onMounted(async () => {
@@ -184,7 +186,6 @@ onMounted(async () => {
                         :color="'purple'"
                         :text="btnText"
                         :btnFn="getPhoneSMS"
-                        :disabled="isCountdownStart"
                     />
                 </div>
                 <GenericBtn
