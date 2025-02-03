@@ -140,7 +140,7 @@ watch(
 
                         <div
                             v-if="isTitleArray"
-                            class="relative header-box w-[90%] mx-auto flex justify-center items-center flex-row gap-2 py-2"
+                            class="relative header-box mx-auto flex justify-center items-center flex-row gap-2 py-2"
                             :class="`${hasTitle ? 'pt-4' : ''}`"
                         >
                             <div
