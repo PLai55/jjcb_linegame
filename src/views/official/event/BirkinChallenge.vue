@@ -538,7 +538,9 @@ onMounted(async () => {
                         <span class="text-left font-bold text-3xl">
                             受邀列表
                         </span>
-                        <div class="flex justify-end gap-x-4 items-center">
+                        <div
+                            class="flex flex-col gap-y-2 xs:flex-row justify-end gap-x-4 items-center"
+                        >
                             <div
                                 class="flex flex-col xs:flex-row items-start xs:items-center gap-x-2"
                             >
@@ -553,7 +555,7 @@ onMounted(async () => {
                                     {{ userProfile.inviteCode }}
                                 </button>
                             </div>
-                            <div class="flex gap-x-2">
+                            <div class="flex flex-col xs:flex-row gap-2">
                                 <input
                                     type="text"
                                     v-model="inviteCode"
