@@ -1,8 +1,9 @@
 <script setup>
-import { ref, watch, onMounted, defineAsyncComponent } from 'vue';
-import { CalendarFold, ChevronDown, ChevronUp } from 'lucide-vue-next';
+import { ref, watch, onMounted, computed } from 'vue';
+import { CalendarFold } from 'lucide-vue-next';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import Datepicker from 'vue3-datepicker';
+import { zhTW } from 'date-fns/locale';
 import {
     format,
     startOfYesterday,
@@ -10,20 +11,19 @@ import {
     startOfWeek,
     lastDayOfWeek,
     subWeeks,
-    set
+    set,
+    subMonths,
+    isAfter
 } from 'date-fns';
 import { paymentLog } from '@/api/v1/member/log/userlog';
-import { useAuthStore } from '@/stores/useAuthStore';
-import DropdownMenu from 'v-dropdown-menu';
-import GameBrandListMenu from './GameBrandListMenu';
-// import { useLoading } from '@/vue-hooks/useLoading';
+import { showReminder } from '@/components/popup/popupService';
 
+const locale = { zhTW };
 defineOptions({
     inheritAttrs: false
 });
 
 const emit = defineEmits(['componentLoaded']);
-// const { isLoaded } = useLoading('gameLimit', emit);
 
 const pickStartDate = ref(new Date());
 const pickEndDate = ref(new Date());
@@ -32,104 +32,16 @@ const pickEndDate = ref(new Date());
 const startTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 00:00:00`);
 const endTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 23:59:59`);
 
-// 搜尋條件 (default: 今天)
-// custom: 自訂, today: 今天, yesterday: 昨天, thisWeek: 本週, lastWeek: 上週, lastMonth: 上個月, thisMonth: 本月
-const searchCondition = ref('today');
-const displayCondition = ref('今天');
-const searchConditionList = ref([
-    { label: '今天', value: 'today' },
-    { label: '昨天', value: 'yesterday' },
-    { label: '本週', value: 'thisWeek' },
-    { label: '上週', value: 'lastWeek' },
-    { label: '本月', value: 'thisMonth' },
-    { label: '上個月', value: 'lastMonth' },
-    { label: '自訂', value: 'custom' }
-]);
-const isConditionDropdownOpen = ref(false);
-
-const handleConditionSelected = (item) => {
-    searchCondition.value = item.value;
-};
-
 // 搜尋結果
 const searchList = ref([]);
 const totalWinAmount = ref(0);
 
-const setSearchCondition = async (searchCondition) => {
-    switch (searchCondition) {
-        case 'today':
-            pickStartDate.value = new Date();
-            pickEndDate.value = new Date();
-            return `setSuccess`;
-
-        case 'yesterday':
-            pickStartDate.value = startOfYesterday(new Date());
-            pickEndDate.value = endOfYesterday(new Date());
-            return `setSuccess`;
-
-        case 'thisWeek':
-            // 取得 本週第一天
-            pickStartDate.value = startOfWeek(new Date());
-            // 取得 本週最後一天
-            pickEndDate.value = lastDayOfWeek(new Date());
-            return `setSuccess`;
-
-        case 'lastWeek':
-            // 取得 七天前的日期
-            // subWeeks 傳參: 從給定的日期，減去指定的週數
-            const lastSevenDay = subWeeks(new Date(), 1);
-            // 取得 上週最後一天
-            pickStartDate.value = startOfWeek(lastSevenDay);
-            // 取得 上週最後一天
-            pickEndDate.value = lastDayOfWeek(lastSevenDay);
-            return `setSuccess`;
-
-        case 'thisMonth':
-            // 取得 本月第一天
-            pickStartDate.value = new Date(
-                new Date().getFullYear(),
-                new Date().getMonth(),
-                1
-            );
-            // 取得 本月最後一天
-            pickEndDate.value = new Date(
-                new Date().getFullYear(),
-                new Date().getMonth() + 1,
-                0
-            );
-            return `setSuccess`;
-
-        case 'lastMonth':
-            // 取得 上個月第一天
-            pickStartDate.value = new Date(
-                new Date().getFullYear(),
-                new Date().getMonth() - 1,
-                1
-            );
-            // 取得 上個月最後一天
-            pickEndDate.value = new Date(
-                new Date().getFullYear(),
-                new Date().getMonth(),
-                0
-            );
-            return `setSuccess`;
-
-        case 'custom':
-            break;
-
-        default:
-            // console.log('default');
-            break;
-    }
-};
-
-const onDatePickerChange = () => {
-    // console.log('手動點擊日期選擇器: onDatePickerChange');
-    searchCondition.value = 'custom';
-    setSearchCondition('custom');
-};
+const oneMonthAgo = computed(() => subMonths(new Date(), 1)); // 計算 1 個月前的日期
 
 const searchPaymentLog = async () => {
+    if (!checkDate()) {
+        return;
+    }
     try {
         const response = await paymentLog({
             startTime: startTime.value,
@@ -145,38 +57,16 @@ const searchPaymentLog = async () => {
     }
 };
 
-watch(pickStartDate, (newValue) => {
-    startTime.value = `${format(newValue, 'yyyy-MM-dd')} 00:00:00`;
-});
-
-watch(pickEndDate, (newValue) => {
-    endTime.value = `${format(newValue, 'yyyy-MM-dd')} 23:59:59`;
-
-    if (newValue < pickStartDate.value) {
-        alert('結束時間不可早於開始時間');
-        pickEndDate.value = new Date();
+const checkDate = () => {
+    if (isAfter(pickStartDate.value, pickEndDate.value)) {
+        showReminder('開始時間不可晚於結束時間');
+        return false;
     }
+    return true;
+};
 
-    // 結束日期不可超過今天，皆以今天為限
-    if (newValue > new Date()) {
-        pickEndDate.value = new Date();
-    }
-});
-
-watch(searchCondition, (newValue) => {
-    displayCondition.value = searchConditionList.value.find(
-        (item) => item.value === newValue
-    ).label;
-
-    setSearchCondition(newValue);
-});
-/*
-watch(gameGroup, (newValue) => {
-    console.log('gameGroup: ', newValue);
-});
-*/
 onMounted(async () => {
-    searchPaymentLog();
+    await searchPaymentLog();
     emit('componentLoaded');
 });
 </script>
@@ -191,8 +81,8 @@ onMounted(async () => {
                         v-model="pickStartDate"
                         class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center font-extra-bold"
                         :upper-limit="new Date()"
-                        :disabledTime="new Date()"
-                        @update:model-value="onDatePickerChange"
+                        :lower-limit="oneMonthAgo"
+                        :locale="zhTW"
                     />
                     <p class="text-[14px]">00:00:00</p>
                 </div>
@@ -203,6 +93,8 @@ onMounted(async () => {
                         v-model="pickEndDate"
                         class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center"
                         :upper-limit="new Date()"
+                        :lower-limit="oneMonthAgo"
+                        :locale="zhTW"
                     />
                     <p class="text-[14px]">23:59:59</p>
                 </div>
@@ -212,8 +104,8 @@ onMounted(async () => {
         </li>
 
         <li>
-            <div class="flex justify-between items-start flex-row">
-                <div class="info-box">
+            <div class="flex justify-center items-start">
+                <!-- <div class="info-box">
                     <div class="content-wrapper dropdown">
                         <dropdown-menu
                             class="w-full relative"
@@ -238,9 +130,6 @@ onMounted(async () => {
                                     />
                                 </button>
                             </template>
-
-                            <!-- <template #header>Dropdown Header</template> -->
-
                             <template #body>
                                 <ul class="text-left pt-2 pb-2">
                                     <li
@@ -266,11 +155,9 @@ onMounted(async () => {
                                     </li>
                                 </ul>
                             </template>
-
-                            <!-- <template #footer>Dropdown Footer</template> -->
                         </dropdown-menu>
                     </div>
-                </div>
+                </div> -->
 
                 <GenericBtn
                     class="mt-[6px] hover:cursor-pointer min-h-[40px]"
