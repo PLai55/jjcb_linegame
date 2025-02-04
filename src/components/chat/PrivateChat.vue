@@ -21,6 +21,9 @@ const { messages, currentPrivateMessage } = storeToRefs(chatStore);
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
 
+const page = ref(1);
+const pageSize = ref(10);
+
 const currentPrivateChat = computed({
     get() {
         return props.selectedUser;
@@ -110,12 +113,17 @@ const sendMessage = () => {
     newMessage.value = '';
 };
 
+const getPageData = (num) => {
+    page.value = page.value + num;
+    getChatList();
+};
+
 const getChatList = () => {
     const payload = {
         id: 'CWCT_PRIVATECHATLIST',
         payload: JSON.stringify({
-            page: 1,
-            page_size: 10
+            page: page.value,
+            page_size: pageSize.value
         })
     };
     chatStore.sendMessage(payload);
@@ -128,8 +136,8 @@ watch(
     }
 );
 
-onMounted(async () => {
-    await getChatList();
+onMounted(() => {
+    getChatList();
     scrollToBottom(messagesContainerRef.value);
 });
 </script>
@@ -222,22 +230,24 @@ onMounted(async () => {
                                 >
                                     {{ getNameToAvatar(message.sender_name) }}
                                 </div>
-                                <!-- <div
-                                 v-show="
-                                     showFriendPopup &&
-                                     !isSelf(message) &&
-                                     activeIndex === index
-                                 "
-                                 class="friend-popup flex flex-col items-center w-20 bg-white absolute left-0 top-14 rounded shadow-lg z-50"
-                             >
-                                 <button
-                                     v-if="!isAlreadyFriend(message.sender_id)"
-                                     class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
-                                     @click="addFriend(message)"
-                                 >
-                                     加好友
-                                 </button>
-                             </div> -->
+                                <div
+                                    v-show="
+                                        showFriendPopup &&
+                                        !isSelf(message) &&
+                                        activeIndex === index
+                                    "
+                                    class="friend-popup flex flex-col items-center w-20 bg-white absolute left-0 top-14 rounded shadow-lg z-50"
+                                >
+                                    <button
+                                        v-if="
+                                            !isAlreadyFriend(message.sender_id)
+                                        "
+                                        class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                        @click="addFriend(message)"
+                                    >
+                                        加好友
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
@@ -357,6 +367,26 @@ onMounted(async () => {
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div
+                        v-if="privateChannelList.length > 10"
+                        class="flex justify-center items-center gap-x-2"
+                    >
+                        <button
+                            class="bg-gray-400 rounded-full w-6 h-6 text-coffee"
+                            type="button"
+                            @click="getPageData(-1)"
+                            :disabled="page === 1"
+                        >
+                            <
+                        </button>
+                        <button
+                            class="bg-gray-400 rounded-full w-6 h-6 text-coffee"
+                            type="button"
+                            @click="getPageData(1)"
+                        >
+                            >
+                        </button>
                     </div>
                 </div>
             </div>
