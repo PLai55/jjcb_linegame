@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref, reactive } from 'vue';
 import { useUserInfoStore } from './useUserInfoStore';
+import constant from '@/utils/constant';
 
 export const useChatServiceStore = defineStore('chatService', () => {
     const uStore = useUserInfoStore();
@@ -80,9 +81,29 @@ export const useChatServiceStore = defineStore('chatService', () => {
         isConnected.value = false;
     }
 
+    /** 與chat service serve重新進行ws連線 */
+    async function restart() {
+        // 每1秒重試一次
+        do {
+            stop();
+
+            await new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve();
+                }, 1000);
+            });
+
+            start();
+        } while (!chatServiceWS || chatServiceWS.readyState !== WebSocket.OPEN);
+    }
+
     /** 處理收到的訊息 */
     function processMessage(data) {
         const msg = JSON.parse(data);
+        if (msg.code !== constant.ResponseCode.Success) {
+            alert(constant.ErrorCodeMessage[msg.code]);
+            return;
+        }
         if (!msg.payload || msg.payload === 'null') return;
 
         const parsePayload = JSON.parse(msg.payload);
@@ -189,6 +210,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
         // actions
         start,
         stop,
+        restart,
         sendMessage,
         setCurrentPriavteChat
     };

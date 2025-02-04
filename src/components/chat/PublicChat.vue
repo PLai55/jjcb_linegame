@@ -4,14 +4,18 @@ import { add } from '@/api/v1/friend';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useChatUtils } from '@/composables/useChatUtils';
+import { useAvatar } from '@/vue-hooks/useAvatar_new';
+
 import constant from '@/utils/constant';
 
 const chatStore = useChatServiceStore();
+const uStore = useUserInfoStore();
 
 const emit = defineEmits(['startPrivateChat']);
 
 const { scrollToBottom, getNameToAvatar, isAlreadyFriend, isSelf } =
     useChatUtils();
+const { getAvatar } = useAvatar();
 
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
@@ -20,6 +24,12 @@ const activeIndex = ref(null);
 // 取得公頻訊息
 const publicMessages = computed(() => {
     return chatStore.messages.publicChannel;
+});
+
+const isEnabledPrivateMessage = computed(() => {
+    const myVipLevel = uStore.getVIPLevel();
+
+    return myVipLevel >= 2;
 });
 
 // 發送公頻訊息
@@ -150,7 +160,11 @@ onMounted(async () => {
                                 ]"
                                 @click.stop="showUserOptions(message, index)"
                             >
-                                {{ getNameToAvatar(message.sender_name) }}
+                                <img
+                                    :src="getAvatar(message.sender_seq_id)"
+                                    alt="avatar"
+                                    class="w-12 h-12 rounded-full object-cover"
+                                />
                             </div>
                             <div
                                 v-show="
@@ -167,7 +181,10 @@ onMounted(async () => {
                                     私訊
                                 </button>
                                 <button
-                                    v-if="!isAlreadyFriend(message.sender_id)"
+                                    v-if="
+                                        !isAlreadyFriend(message.sender_id) &&
+                                        isEnabledPrivateMessage
+                                    "
                                     class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
                                     @click="addFriend(message)"
                                 >
