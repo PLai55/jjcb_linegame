@@ -71,7 +71,8 @@ export default {
         }
     ],
     FriendState: {
-        Pending: 0,
-        Approved: 1
+        Pending: 0, // 邀請人等待被確認
+        WaitConfirm: 1, // 被邀請人等待確認
+        Approved: 2
     }
 };

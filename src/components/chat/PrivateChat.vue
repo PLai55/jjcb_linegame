@@ -5,11 +5,13 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format, fromUnixTime, parseISO } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import { useChatUtils } from '@/composables/useChatUtils';
+import { useAvatar } from '@/vue-hooks/useAvatar_new';
 import { add } from '@/api/v1/friend';
 import constant from '@/utils/constant';
 
 const { isSelf, getNameToAvatar, scrollToBottom, isAlreadyFriend } =
     useChatUtils();
+const { getAvatar } = useAvatar();
 
 const emit = defineEmits(['startPrivateChat']);
 const props = defineProps({
@@ -123,6 +125,11 @@ const showUserOptions = (message, index) => {
     activeIndex.value = index;
 };
 
+const closeUserOptions = () => {
+    showFriendPopup.value = false;
+    activeIndex.value = null;
+};
+
 const getPageData = (num) => {
     page.value = page.value + num;
     getChatList();
@@ -179,6 +186,7 @@ onMounted(() => {
             v-if="currentPrivateChat"
             ref="messagesContainerRef"
             class="chat-container text-white rounded overflow-y-auto"
+            @click="closeUserOptions"
         >
             <!-- 標題 / 返回按鈕 -->
             <div
@@ -259,7 +267,11 @@ onMounted(() => {
                                         showUserOptions(message, index)
                                     "
                                 >
-                                    {{ getNameToAvatar(message.sender_name) }}
+                                    <img
+                                        :src="getAvatar(message.sender_seq_id)"
+                                        alt="avatar"
+                                        class="w-12 h-12 rounded-full object-cover"
+                                    />
                                 </div>
                                 <div
                                     v-show="
@@ -322,7 +334,8 @@ onMounted(() => {
                         class="flex-1 px-2 py-1 rounded border"
                         :disabled="
                             !chatStore.isConnected &&
-                            currentPrivateMessage.isHistory
+                            (currentPrivateMessage.isHistory ||
+                                currentPrivateMessage.isLeave)
                         "
                     />
                     <button

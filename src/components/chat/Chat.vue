@@ -39,7 +39,7 @@ onMounted(() => {
         </div>
 
         <div
-            v-if="chatStore.isConnected"
+            v-if="chatStore.isConnected && activeTab !== 2"
             class="w-full py-2 text-coffee flex justify-center bg-white rounded-lg"
         >
             {{ chatStore.isConnected ? '已連線' : '連接中...' }}
