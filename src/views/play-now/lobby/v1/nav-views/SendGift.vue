@@ -1,21 +1,20 @@
 <script setup>
-import { ref, defineAsyncComponent, onMounted } from 'vue';
+import { ref, defineAsyncComponent } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { give } from '@/api/v1/gift';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { storeToRefs } from 'pinia';
 import constant from '@/utils/constant';
 
 const props = defineProps({
     navigateToPage: Function
-})
+});
 
 const emit = defineEmits(['openPopupMidair', 'close']);
 
 const sendTarget = defineModel('sendTarget');
 const sendPoint = defineModel('sendPoint');
 
-const uStore = useUserInfoStore()
+const uStore = useUserInfoStore();
 
 // 設置 Gift Info
 // 從 API 取得自己的贈禮額度跟次數/跟密碼是否設定過,跟現有點數與凍結點數
@@ -52,7 +51,7 @@ const openGiftPwdView = () => {
 const openResetGiftPassword = () => {
     emit(
         'openPopupMidair',
-        ['贈禮密碼設定', '變更密碼', '忘記密碼', '關閉密碼'],
+        ['贈禮密碼設定', '忘記密碼', '關閉密碼'],
         defineAsyncComponent(() => import('./ResetGiftPassword.vue')),
         null
     );
@@ -86,15 +85,10 @@ const send = async () => {
         console.error('Fetching API Error: ', error);
     }
 };
-
-onMounted(() => {
-});
 </script>
 
 <template>
-    <div
-        class="w-full h-full text-white text-[13px] flex flex-col gap-1"
-    >
+    <div class="w-full h-full text-white text-[13px] flex flex-col gap-1">
         <div class="element">
             <div>收禮玩家暱稱：</div>
             <input placeholder="別的玩家暱稱" v-model="sendTarget" />
@@ -114,10 +108,10 @@ onMounted(() => {
             <div>可贈分數總數：</div>
             <div>{{ vipLimitAmount }}</div>
         </div>
-        <div class="element">
+        <!-- <div class="element">
             <div>凍結分數總數：</div>
             <div>{{ lockMoney }}</div>
-        </div>
+        </div> -->
         <div class="element">
             <div>今日贈禮次數：</div>
             <div>{{ todayBonusTimes }}</div>
