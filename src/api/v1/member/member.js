@@ -17,3 +17,7 @@ export const information = async () => {
 export const nowCoin = async () => {
     return fetchService.post(`${path}/nowcoin`);
 };
+
+export const search = async (params) => {
+    return fetchService.post(`${path}/search`, params);
+};

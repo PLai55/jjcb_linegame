@@ -4,7 +4,7 @@ import { Lock } from 'lucide-vue-next';
 import DuplicateLoginPopup from '@/components/popup/DuplicateLoginPopup.vue';
 import Banner from '../components/Banner';
 import Loading from '@/components/feedback/Loading.vue';
-import NewbieGfitPopup from '@/components/popup/NewbieGfitPopup.vue';
+import NewbieGiftPopup from '@/components/popup/NewbieGiftPopup.vue';
 import router from '@/router';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -235,7 +235,7 @@ onMounted(() => {
             </div>
         </div>
         <Loading v-if="isLoading" />
-        <NewbieGfitPopup v-model="isNewbiePopup" />
+        <NewbieGiftPopup v-model="isNewbiePopup" />
         <DuplicateLoginPopup v-model="isDuplicateLoginPopup" />
     </div>
 </template>

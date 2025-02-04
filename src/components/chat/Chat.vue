@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, nextTick, provide } from 'vue';
+import { ref } from 'vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import PublicChat from '@/components/chat/PublicChat.vue';
 import PrivateChat from '@/components/chat/PrivateChat.vue';
@@ -16,10 +16,6 @@ const startPrivateChat = (user) => {
     selectedPrivateChat.value = user;
     activeTab.value = 1; // 切換到私訊頁
 };
-
-onMounted(() => {
-    chatStore.start();
-});
 </script>
 <template>
     <div

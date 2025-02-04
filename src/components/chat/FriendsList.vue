@@ -1,16 +1,22 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { del, confrim } from '@/api/v1/friend';
+import { add, del, confrim } from '@/api/v1/friend';
+import { search } from '@/api/v1/member/member';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useAvatar } from '@/vue-hooks/useAvatar_new';
 import constant from '@/utils/constant';
 import GenericBtn from '../data-entry/buttons/GenericBtn.vue';
 import BasePopup from '../popup/BasePopup.vue';
-
+import { showReminder } from '../popup/popupService';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 const { getAvatar } = useAvatar();
-const { getFriendList, friendList } = useChatUtils();
+const { getFriendList, friendList, isAlreadyFriend } = useChatUtils();
 
 const isAddNewFriendShow = ref(false);
+const searchExecuted = ref(false);
+const searchName = ref('');
+const searchList = ref([]);
+const errorMsg = ref('');
 
 const newFriendList = computed(() => {
     return friendList.value.filter(
@@ -58,19 +64,65 @@ const removeFriend = async (friend) => {
     }
 };
 
-const openAddFriend = () => {
-    isAddNewFriendShow.value = true;
-    // console.log('openAddFriend');
-    // emit(
-    //     'openPopupMidair',
-    //     '新增好友',
-    //     defineAsyncComponent(
-    //         () => import('@/views/play-now/lobby/nav-views/chat/AddFriend.vue')
-    //     ),
-    //     {
-    //         onFriendAdded: () => refreshFriendsList()
-    //     }
-    // );
+const searchUser = async () => {
+    if (!searchName.value) {
+        errorMsg.value = '請輸入暱稱';
+        return;
+    }
+    try {
+        errorMsg.value = '';
+        const result = await search({
+            nickname: searchName.value
+        });
+
+        const { code, data } = result.data;
+        if (code !== constant.ResponseCode.Success) {
+            showReminder('搜尋失敗');
+            return;
+        }
+
+        if (data.length) {
+            const { officialProfile } = useUserInfoStore();
+            const list = data.map((d) => {
+                return {
+                    ...d,
+                    isSelf: officialProfile.userId === d.user_id
+                };
+            });
+            searchList.value = list;
+        }
+
+        searchExecuted.value = true;
+    } catch (err) {
+        showReminder('搜尋失敗');
+    } finally {
+        searchName.value = '';
+    }
+};
+
+const addFriend = async (traget) => {
+    try {
+        const result = await add({
+            target_nickname: traget.nickname,
+            target_user_id: traget.user_id
+        });
+
+        const { code } = result.data;
+        if (code !== constant.ResponseCode.Success) {
+            alert('加入失敗');
+            return;
+        }
+        alert('加入成功');
+    } catch (error) {
+        console.error('加入好友失敗:', error);
+    }
+};
+
+const closeAddFriendPop = () => {
+    searchList.value = [];
+    searchExecuted.value = false;
+    errorMsg.value = '';
+    isAddNewFriendShow.value = false;
 };
 </script>
 
@@ -81,7 +133,7 @@ const openAddFriend = () => {
                 size="small"
                 color="green"
                 text="加好友"
-                @click="openAddFriend"
+                :btn-fn="() => (isAddNewFriendShow = true)"
             />
         </div>
 
@@ -180,25 +232,82 @@ const openAddFriend = () => {
         </div>
         <div v-else class="text-white">目前沒有好友</div>
     </div>
-    <BasePopup :title="'新增好友'" v-model="isAddNewFriendShow">
+    <BasePopup
+        :title="'新增好友'"
+        v-model="isAddNewFriendShow"
+        @close="closeAddFriendPop"
+    >
         <template #content>
-            <div class="flex flex-col items-center gap-y-4 mb-8">
-                <input
-                    type="text"
-                    class="text-center px-4 py-2 rounded-md text-[#877191] bg-[#d5c1e4]"
-                    placeholder="請輸入暱稱搜尋"
-                />
-                <GenericBtn
-                    size="small"
-                    color="green"
-                    text="確定"
-                    @click="openAddFriend"
-                />
+            <div class="py-4">
+                <div class="flex flex-col items-center gap-y-4 mb-8">
+                    <div class="flex flex-col items-center">
+                        <input
+                            type="text"
+                            class="text-center px-4 py-2 rounded-md text-[#877191] bg-[#d5c1e4]"
+                            placeholder="請輸入暱稱搜尋"
+                            v-model.trim="searchName"
+                        />
+                        <span
+                            v-if="errorMsg"
+                            class="text-red-500 font-bold text-sm"
+                        >
+                            {{ errorMsg }}
+                        </span>
+                    </div>
+                    <GenericBtn
+                        size="small"
+                        color="green"
+                        text="確定"
+                        :btn-fn="searchUser"
+                    />
+                </div>
+                <div
+                    v-if="searchList.length"
+                    class="flex flex-col gap-y-2 w-3/4 mx-auto"
+                >
+                    <div v-for="u in searchList" :key="u.user_seq_id" class="">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-white">
+                                {{ u.nickname }}
+                            </span>
+                            <!-- <GenericBtn
+                                v-if="!isAlreadyFriend(u.user_id) && !u.isSelf"
+                                size="small"
+                                color="green"
+                                text="加入好友"
+                                @click="addFriend(u)"
+                                :btn-fn="() => {}"
+                            /> -->
+                            <span
+                                v-if="isAlreadyFriend(u.user_id)"
+                                class="text-white text-sm"
+                            >
+                                已是好友
+                            </span>
+                            <span
+                                v-else-if="u.isSelf"
+                                class="text-white text-sm"
+                            >
+                                自己
+                            </span>
+                            <GenericBtn
+                                v-else
+                                size="small"
+                                color="green"
+                                text="加入好友"
+                                @click="addFriend(u)"
+                                :btn-fn="() => {}"
+                            />
+                        </div>
+                    </div>
+                </div>
+                <div
+                    v-if="searchExecuted && !searchList.length"
+                    class="flex justify-center text-white"
+                >
+                    找不到玩家
+                </div>
             </div>
         </template>
     </BasePopup>
 </template>
-
-<style scoped>
-/* 同樣可以用 Tailwind */
-</style>
