@@ -1,5 +1,5 @@
 <script setup>
-import { computed, defineAsyncComponent, ref } from 'vue';
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import { add, del, confrim } from '@/api/v1/friend';
 import { search } from '@/api/v1/member/member';
 import { useChatUtils } from '@/composables/useChatUtils';
@@ -10,6 +10,7 @@ import BasePopup from '../popup/BasePopup.vue';
 import { showReminder } from '../popup/popupService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { showLoading, hideLoading } from '../feedback/loadingService';
 const { getAvatar } = useAvatar();
 const { getFriendList, friendList, isAlreadyFriend } = useChatUtils();
 
@@ -64,6 +65,7 @@ const removeFriend = async (friend) => {
         showCancel: true
     }).then(async () => {
         try {
+            showLoading();
             const result = await del({
                 target_nickname: friend.friend_nickname,
                 target_user_id: friend.friend_user_id
@@ -73,6 +75,8 @@ const removeFriend = async (friend) => {
             }
         } catch (err) {
             console.error(err);
+        } finally {
+            hideLoading();
         }
     });
 };
@@ -83,6 +87,7 @@ const searchUser = async () => {
         return;
     }
     try {
+        showLoading();
         errorMsg.value = '';
         const result = await search({
             nickname: searchName.value
@@ -110,11 +115,13 @@ const searchUser = async () => {
         showReminder('搜尋失敗');
     } finally {
         searchName.value = '';
+        hideLoading();
     }
 };
 
 const addFriend = async (traget) => {
     try {
+        showLoading();
         const result = await add({
             target_nickname: traget.nickname,
             target_user_id: traget.user_id
@@ -129,6 +136,8 @@ const addFriend = async (traget) => {
         await getFriendList();
     } catch (error) {
         console.error('加入好友失敗:', error);
+    } finally {
+        hideLoading();
     }
 };
 
