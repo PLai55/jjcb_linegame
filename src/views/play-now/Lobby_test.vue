@@ -8,9 +8,11 @@ import { useLoading } from '@/vue-hooks/useLoading';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const uStore = useUserInfoStore();
+const chatStore = useChatServiceStore();
 const router = useRouter();
 
 registerChild('header');
@@ -128,6 +130,8 @@ onMounted(async () => {
     await nextTick(() => {
         newbiePopup.value = true;
     });
+
+    chatStore.start();
 });
 </script>
 

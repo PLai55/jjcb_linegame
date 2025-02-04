@@ -13,8 +13,7 @@ const uStore = useUserInfoStore();
 
 const emit = defineEmits(['startPrivateChat']);
 
-const { scrollToBottom, getNameToAvatar, isAlreadyFriend, isSelf } =
-    useChatUtils();
+const { scrollToBottom, isAlreadyFriend, isSelf } = useChatUtils();
 const { getAvatar } = useAvatar();
 
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
@@ -46,7 +45,7 @@ const sendPublicMessage = () => {
     newMessage.value = '';
 };
 
-const showUserOptions = (message, index) => {
+const showUserOptions = (index) => {
     showFriendPopup.value = !showFriendPopup.value;
     activeIndex.value = index;
 };
@@ -158,7 +157,7 @@ onMounted(async () => {
                                         ? 'ml-1'
                                         : 'mr-1 cursor-pointer'
                                 ]"
-                                @click.stop="showUserOptions(message, index)"
+                                @click.stop="showUserOptions(index)"
                             >
                                 <img
                                     :src="getAvatar(message.sender_seq_id)"
