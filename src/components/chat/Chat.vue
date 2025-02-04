@@ -5,6 +5,10 @@ import PublicChat from '@/components/chat/PublicChat.vue';
 import PrivateChat from '@/components/chat/PrivateChat.vue';
 import FriendsList from '@/components/chat/FriendsList.vue';
 
+const props = defineProps({
+    navigateToPage: Function
+});
+
 const tabs = ['公頻', '私訊', '好友'];
 // 啟動聊天 WebSocket
 const chatStore = useChatServiceStore();
@@ -51,6 +55,10 @@ const startPrivateChat = (user) => {
             @startPrivateChat="startPrivateChat"
             :selectedUser="selectedPrivateChat"
         />
-        <FriendsList v-else-if="activeTab === 2" />
+        <FriendsList
+            v-else-if="activeTab === 2"
+            :navigateToPage="props.navigateToPage"
+            @startPrivateChat="startPrivateChat"
+        />
     </div>
 </template>

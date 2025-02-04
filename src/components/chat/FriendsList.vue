@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, defineAsyncComponent, ref } from 'vue';
 import { add, del, confrim } from '@/api/v1/friend';
 import { search } from '@/api/v1/member/member';
 import { useChatUtils } from '@/composables/useChatUtils';
@@ -9,8 +9,17 @@ import GenericBtn from '../data-entry/buttons/GenericBtn.vue';
 import BasePopup from '../popup/BasePopup.vue';
 import { showReminder } from '../popup/popupService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
 const { getAvatar } = useAvatar();
 const { getFriendList, friendList, isAlreadyFriend } = useChatUtils();
+
+const props = defineProps({
+    navigateToPage: Function
+});
+
+const emit = defineEmits(['startPrivateChat']);
+
+const chatStore = useChatServiceStore();
 
 const isAddNewFriendShow = ref(false);
 const searchExecuted = ref(false);
@@ -120,6 +129,34 @@ const addFriend = async (traget) => {
     }
 };
 
+// 開始私聊
+const startPrivateChat = (friend) => {
+    try {
+        const msgData = {
+            id: 'cwct_inviteto',
+            payload: JSON.stringify({
+                receiver_id: friend.sender_id
+            })
+        };
+
+        chatStore.sendMessage(msgData);
+        emit('startPrivateChat', friend);
+    } catch (error) {
+        console.log('發送訊息 錯誤：', error);
+    }
+};
+
+const goSendGiftPage = () => {
+    props.navigateToPage({
+        icon: 'gift',
+        text: '贈禮',
+        content: defineAsyncComponent(
+            () => import('@/views/play-now/lobby/v1/nav-views/Gift.vue')
+        ),
+        title: '贈禮'
+    });
+};
+
 const closeAddFriendPop = () => {
     searchList.value = [];
     searchExecuted.value = false;
@@ -196,19 +233,39 @@ const closeAddFriendPop = () => {
                         :key="friend.friend_user_id"
                         class="flex items-center justify-between mb-3 p-1 rounded"
                     >
-                        <div class="flex items-center">
-                            <img
-                                :src="getAvatar(friend.friend_user_seq_id)"
-                                alt="avatar"
-                                class="w-12 h-12 rounded-full mr-2 object-cover"
-                            />
-                            <div class="">
-                                <div class="font-bold">
-                                    {{ friend.friend_nickname || '暱稱' }}
+                        <div class="relative">
+                            <div class="flex items-center">
+                                <img
+                                    :src="getAvatar(friend.friend_user_seq_id)"
+                                    alt="avatar"
+                                    class="w-12 h-12 rounded-full mr-2 object-cover"
+                                />
+                                <div class="">
+                                    <div class="font-bold">
+                                        {{ friend.friend_nickname }}
+                                    </div>
+                                    <div class="text-xs text-gray-400">
+                                        VIP {{ friend.friend_vip }}
+                                    </div>
                                 </div>
-                                <div class="text-xs text-gray-400">
-                                    VIP {{ friend.friend_vip || 0 }}
-                                </div>
+                            </div>
+                            <div
+                                class="flex flex-col items-center w-20 bg-white absolute left-0 top-14 rounded shadow-lg z-20"
+                            >
+                                <button
+                                    class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                    type="button"
+                                    @click="startPrivateChat(friend)"
+                                >
+                                    私訊
+                                </button>
+                                <button
+                                    class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                    type="button"
+                                    @click="goSendGiftPage"
+                                >
+                                    贈禮
+                                </button>
                             </div>
                         </div>
                         <div class="flex items-center gap-x-2">
