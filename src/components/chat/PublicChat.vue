@@ -4,6 +4,8 @@ import { add } from '@/api/v1/friend';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useChatUtils } from '@/composables/useChatUtils';
+import { useAvatar } from '@/vue-hooks/useAvatar_new';
+
 import constant from '@/utils/constant';
 
 const chatStore = useChatServiceStore();
@@ -13,6 +15,7 @@ const emit = defineEmits(['startPrivateChat']);
 
 const { scrollToBottom, getNameToAvatar, isAlreadyFriend, isSelf } =
     useChatUtils();
+const { getAvatar } = useAvatar();
 
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
@@ -157,7 +160,11 @@ onMounted(async () => {
                                 ]"
                                 @click.stop="showUserOptions(message, index)"
                             >
-                                {{ getNameToAvatar(message.sender_name) }}
+                                <img
+                                    :src="getAvatar(message.sender_seq_id)"
+                                    alt="avatar"
+                                    class="w-12 h-12 rounded-full object-cover"
+                                />
                             </div>
                             <div
                                 v-show="

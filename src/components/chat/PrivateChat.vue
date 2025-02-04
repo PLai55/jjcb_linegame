@@ -5,8 +5,13 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format, fromUnixTime, parseISO } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import { useChatUtils } from '@/composables/useChatUtils';
+import { useAvatar } from '@/vue-hooks/useAvatar_new';
+import { add } from '@/api/v1/friend';
+import constant from '@/utils/constant';
 
-const { isSelf, getNameToAvatar, scrollToBottom } = useChatUtils();
+const { isSelf, getNameToAvatar, scrollToBottom, isAlreadyFriend } =
+    useChatUtils();
+const { getAvatar } = useAvatar();
 
 const emit = defineEmits(['startPrivateChat']);
 const props = defineProps({
@@ -20,6 +25,11 @@ const { messages, currentPrivateMessage } = storeToRefs(chatStore);
 
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
+const showFriendPopup = ref(false);
+const activeIndex = ref(null);
+
+const page = ref(1);
+const pageSize = ref(10);
 
 const currentPrivateChat = computed({
     get() {
@@ -110,15 +120,51 @@ const sendMessage = () => {
     newMessage.value = '';
 };
 
+const showUserOptions = (message, index) => {
+    showFriendPopup.value = !showFriendPopup.value;
+    activeIndex.value = index;
+};
+
+const closeUserOptions = () => {
+    showFriendPopup.value = false;
+    activeIndex.value = null;
+};
+
+const getPageData = (num) => {
+    page.value = page.value + num;
+    getChatList();
+};
+
 const getChatList = () => {
     const payload = {
         id: 'CWCT_PRIVATECHATLIST',
         payload: JSON.stringify({
-            page: 1,
-            page_size: 10
+            page: page.value,
+            page_size: pageSize.value
         })
     };
     chatStore.sendMessage(payload);
+};
+
+// 發送好友邀請
+const addFriend = async (target) => {
+    try {
+        const { sender_name, sender_id } = target;
+        const result = await add({
+            target_nickname: sender_name,
+            target_user_id: sender_id
+        });
+
+        const { code } = result.data;
+        if (code !== constant.ResponseCode.Success) {
+            alert('加入失敗');
+            return;
+        }
+        alert('加入成功');
+        showFriendPopup.value = false;
+    } catch (error) {
+        console.error('加入好友失敗:', error);
+    }
 };
 
 watch(
@@ -128,8 +174,8 @@ watch(
     }
 );
 
-onMounted(async () => {
-    await getChatList();
+onMounted(() => {
+    getChatList();
     scrollToBottom(messagesContainerRef.value);
 });
 </script>
@@ -140,6 +186,7 @@ onMounted(async () => {
             v-if="currentPrivateChat"
             ref="messagesContainerRef"
             class="chat-container text-white rounded overflow-y-auto"
+            @click="closeUserOptions"
         >
             <!-- 標題 / 返回按鈕 -->
             <div
@@ -220,24 +267,30 @@ onMounted(async () => {
                                         showUserOptions(message, index)
                                     "
                                 >
-                                    {{ getNameToAvatar(message.sender_name) }}
+                                    <img
+                                        :src="getAvatar(message.sender_seq_id)"
+                                        alt="avatar"
+                                        class="w-12 h-12 rounded-full object-cover"
+                                    />
                                 </div>
-                                <!-- <div
-                                 v-show="
-                                     showFriendPopup &&
-                                     !isSelf(message) &&
-                                     activeIndex === index
-                                 "
-                                 class="friend-popup flex flex-col items-center w-20 bg-white absolute left-0 top-14 rounded shadow-lg z-50"
-                             >
-                                 <button
-                                     v-if="!isAlreadyFriend(message.sender_id)"
-                                     class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
-                                     @click="addFriend(message)"
-                                 >
-                                     加好友
-                                 </button>
-                             </div> -->
+                                <div
+                                    v-show="
+                                        showFriendPopup &&
+                                        !isSelf(message) &&
+                                        activeIndex === index
+                                    "
+                                    class="friend-popup flex flex-col items-center w-20 bg-white absolute left-0 top-14 rounded shadow-lg z-50"
+                                >
+                                    <button
+                                        v-if="
+                                            !isAlreadyFriend(message.sender_id)
+                                        "
+                                        class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                        @click="addFriend(message)"
+                                    >
+                                        加好友
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
@@ -260,7 +313,10 @@ onMounted(async () => {
                 >
                     對方已離開聊天室，對方不會再收到新訊息
                 </p>
-                <p v-else class="text-sm text-gray-400 pb-1">
+                <p
+                    v-else-if="currentPrivateMessage.isHistory"
+                    class="text-sm text-gray-400 pb-1"
+                >
                     此為歷史訊息，無法繼續傳送新訊息
                 </p>
             </div>
@@ -278,7 +334,8 @@ onMounted(async () => {
                         class="flex-1 px-2 py-1 rounded border"
                         :disabled="
                             !chatStore.isConnected &&
-                            currentPrivateMessage.isHistory
+                            (currentPrivateMessage.isHistory ||
+                                currentPrivateMessage.isLeave)
                         "
                     />
                     <button
@@ -357,6 +414,26 @@ onMounted(async () => {
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div
+                        v-if="privateChannelList.length > 10"
+                        class="flex justify-center items-center gap-x-2"
+                    >
+                        <button
+                            class="bg-gray-400 rounded-full w-6 h-6 text-coffee"
+                            type="button"
+                            @click="getPageData(-1)"
+                            :disabled="page === 1"
+                        >
+                            <
+                        </button>
+                        <button
+                            class="bg-gray-400 rounded-full w-6 h-6 text-coffee"
+                            type="button"
+                            @click="getPageData(1)"
+                        >
+                            >
+                        </button>
                     </div>
                 </div>
             </div>
