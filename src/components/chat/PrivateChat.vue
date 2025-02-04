@@ -5,8 +5,11 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format, fromUnixTime, parseISO } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import { useChatUtils } from '@/composables/useChatUtils';
+import { add } from '@/api/v1/friend';
+import constant from '@/utils/constant';
 
-const { isSelf, getNameToAvatar, scrollToBottom } = useChatUtils();
+const { isSelf, getNameToAvatar, scrollToBottom, isAlreadyFriend } =
+    useChatUtils();
 
 const emit = defineEmits(['startPrivateChat']);
 const props = defineProps({
@@ -20,6 +23,8 @@ const { messages, currentPrivateMessage } = storeToRefs(chatStore);
 
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
+const showFriendPopup = ref(false);
+const activeIndex = ref(null);
 
 const page = ref(1);
 const pageSize = ref(10);
@@ -113,6 +118,11 @@ const sendMessage = () => {
     newMessage.value = '';
 };
 
+const showUserOptions = (message, index) => {
+    showFriendPopup.value = !showFriendPopup.value;
+    activeIndex.value = index;
+};
+
 const getPageData = (num) => {
     page.value = page.value + num;
     getChatList();
@@ -127,6 +137,27 @@ const getChatList = () => {
         })
     };
     chatStore.sendMessage(payload);
+};
+
+// 發送好友邀請
+const addFriend = async (target) => {
+    try {
+        const { sender_name, sender_id } = target;
+        const result = await add({
+            target_nickname: sender_name,
+            target_user_id: sender_id
+        });
+
+        const { code } = result.data;
+        if (code !== constant.ResponseCode.Success) {
+            alert('加入失敗');
+            return;
+        }
+        alert('加入成功');
+        showFriendPopup.value = false;
+    } catch (error) {
+        console.error('加入好友失敗:', error);
+    }
 };
 
 watch(
@@ -270,7 +301,10 @@ onMounted(() => {
                 >
                     對方已離開聊天室，對方不會再收到新訊息
                 </p>
-                <p v-else class="text-sm text-gray-400 pb-1">
+                <p
+                    v-else-if="currentPrivateMessage.isHistory"
+                    class="text-sm text-gray-400 pb-1"
+                >
                     此為歷史訊息，無法繼續傳送新訊息
                 </p>
             </div>
