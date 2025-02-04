@@ -109,10 +109,10 @@ const addFriend = async (traget) => {
 
         const { code } = result.data;
         if (code !== constant.ResponseCode.Success) {
-            alert('加入失敗');
+            showReminder('加入失敗');
             return;
         }
-        alert('加入成功');
+        showReminder('加入成功');
     } catch (error) {
         console.error('加入好友失敗:', error);
     }
@@ -270,14 +270,6 @@ const closeAddFriendPop = () => {
                             <span class="font-bold text-white">
                                 {{ u.nickname }}
                             </span>
-                            <!-- <GenericBtn
-                                v-if="!isAlreadyFriend(u.user_id) && !u.isSelf"
-                                size="small"
-                                color="green"
-                                text="加入好友"
-                                @click="addFriend(u)"
-                                :btn-fn="() => {}"
-                            /> -->
                             <span
                                 v-if="isAlreadyFriend(u.user_id)"
                                 class="text-white text-sm"
