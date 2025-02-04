@@ -66,10 +66,6 @@ const removeFriend = async (friend) => {
     });
 };
 
-const test = () => {
-    console.log('test');
-};
-
 const searchUser = async () => {
     if (!searchName.value) {
         errorMsg.value = '請輸入暱稱';
