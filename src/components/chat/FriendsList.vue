@@ -26,6 +26,8 @@ const searchExecuted = ref(false);
 const searchName = ref('');
 const searchList = ref([]);
 const errorMsg = ref('');
+const activeIndex = ref(null);
+const showPopupMenu = ref(false);
 
 const newFriendList = computed(() => {
     return friendList.value.filter(
@@ -124,6 +126,7 @@ const addFriend = async (traget) => {
             return;
         }
         showReminder('加入成功');
+        await getFriendList();
     } catch (error) {
         console.error('加入好友失敗:', error);
     }
@@ -144,6 +147,16 @@ const startPrivateChat = (friend) => {
     } catch (error) {
         console.log('發送訊息 錯誤：', error);
     }
+};
+
+const showUserOptions = (id) => {
+    activeIndex.value = id;
+    showPopupMenu.value = true;
+};
+
+const closeUserOptions = () => {
+    activeIndex.value = null;
+    showPopupMenu.value = false;
 };
 
 const goSendGiftPage = () => {
@@ -179,6 +192,7 @@ const closeAddFriendPop = () => {
         <div
             v-if="friendList.length"
             class="chat-container text-white rounded overflow-y-auto"
+            @click="closeUserOptions"
         >
             <template v-if="newFriendList.length">
                 <p class="font-bold py-1 text-stone-800 bg-gray-400">
@@ -230,11 +244,16 @@ const closeAddFriendPop = () => {
                 <div class="px-1">
                     <div
                         v-for="friend in approvedFriendList"
-                        :key="friend.friend_user_id"
+                        :key="friend.friend_user_seq_id"
                         class="flex items-center justify-between mb-3 p-1 rounded"
                     >
                         <div class="relative">
-                            <div class="flex items-center">
+                            <div
+                                class="flex items-center cursor-pointer"
+                                @click.stop="
+                                    showUserOptions(friend.friend_user_seq_id)
+                                "
+                            >
                                 <img
                                     :src="getAvatar(friend.friend_user_seq_id)"
                                     alt="avatar"
@@ -250,6 +269,10 @@ const closeAddFriendPop = () => {
                                 </div>
                             </div>
                             <div
+                                v-show="
+                                    showPopupMenu &&
+                                    activeIndex === friend.friend_user_seq_id
+                                "
                                 class="flex flex-col items-center w-20 bg-white absolute left-0 top-14 rounded shadow-lg z-20"
                             >
                                 <button
@@ -259,7 +282,15 @@ const closeAddFriendPop = () => {
                                 >
                                     私訊
                                 </button>
+                                <!-- 需為好友，且有同意加入後才可以贈禮 -->
                                 <button
+                                    v-if="
+                                        isAlreadyFriend(
+                                            friend.friend_user_id
+                                        ) &&
+                                        friend.state ===
+                                            constant.FriendState.Approved
+                                    "
                                     class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
                                     type="button"
                                     @click="goSendGiftPage"
