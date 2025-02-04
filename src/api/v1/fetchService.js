@@ -1,7 +1,6 @@
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import axios from 'axios';
-import { storeToRefs } from 'pinia';
 
 // 讀取環境變數
 const API_ENV = import.meta.env.VUE_APP_ENV || 'dev'; // 預設為 "dev"

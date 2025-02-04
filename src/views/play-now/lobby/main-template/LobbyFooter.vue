@@ -43,14 +43,16 @@ const menuItems = shallowRef([
     {
         icon: 'chat',
         text: '聊天',
-        content: defineAsyncComponent(() => import('../v1/nav-views/Chat.vue')),
+        content: defineAsyncComponent(
+            () => import('@/components/chat/Chat.vue')
+        ),
         title: '聊天'
     },
     {
         icon: 'profile',
         text: '我的',
         content: defineAsyncComponent(() => import('../v1/nav-views/Mine.vue')),
-        title: ['個人中心', '遊戲紀錄', '遊戲中心'],
+        title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
         defaultActiveIndex: 0
     }
 ]);

@@ -25,6 +25,13 @@ const closeMenu = () => {
     isMenuOpen.value = false;
     emit('update:modelValue', isMenuOpen.value);
 };
+
+const getRouteLink = (item) => {
+    if (item.name === 'personal-center') {
+        return { name: item.name, query: { tab: 'redeem-code' } };
+    }
+    return { path: item.path };
+};
 </script>
 
 <template>
@@ -45,12 +52,12 @@ const closeMenu = () => {
                 @click="closeMenu"
             />
 
-            <div class="w-full h-fit top-0 mt-[120px]">
+            <div class="w-full h-fit top-0 mt-20">
                 <ul class="flex-col flex justify-center text-left pl-[28px]">
                     <RouterLink
                         v-for="item in officialMenuItems"
                         :key="item.label"
-                        :to="item.path"
+                        :to="getRouteLink(item)"
                         @click="isMenuOpen = false"
                         class="font-extrabold"
                     >
