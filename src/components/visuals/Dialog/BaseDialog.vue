@@ -9,7 +9,6 @@ const closeDialog = () => {
 };
 
 const handleBackdropClick = (event) => {
-    console.log(dialogRef.value);
     if (dialogRef.value && event.target === dialogRef.value) {
         closeDialog();
     }

@@ -38,12 +38,12 @@ onMounted(() => {
             </button>
         </div>
 
-        <!-- <div
+        <div
             v-if="chatStore.isConnected"
             class="w-full py-2 text-coffee flex justify-center bg-white rounded-lg"
         >
             {{ chatStore.isConnected ? '已連線' : '連接中...' }}
-        </div> -->
+        </div>
 
         <!-- 根據 activeTab 切換對應元件 -->
         <PublicChat

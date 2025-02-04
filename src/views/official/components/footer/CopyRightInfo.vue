@@ -34,10 +34,10 @@ const footerMneuItem = [
 
 <template>
     <div
-        class="text-cream w-full flex justify-center items-center flex-row py-6"
+        class="text-cream w-full flex flex-col xl:flex-row gap-y-3 items-center py-6"
     >
         <ul
-            class="flex-wrap text-sm lg:text-base lg:4/5 flex justify-center items-center mx-auto gap-y-2"
+            class="flex-wrap w-fit text-sm lg:text-base flex justify-center items-center mx-auto gap-y-2"
         >
             <li
                 v-for="(item, index) in footerMneuItem"
@@ -50,12 +50,15 @@ const footerMneuItem = [
                     {{ item.label }}
                 </RouterLink>
             </li>
+            <li class="w-full lg:w-fit flex justify-center">
+                <img src="@/assets/images/18.jpg" alt="" class="w-16 h-16" />
+            </li>
         </ul>
-        <div class="hidden lg:flex justify-end items-center flex-col">
+        <!-- <div class="">
             <img src="@/assets/images/18.jpg" alt="" class="w-16 h-16" />
-        </div>
+        </div> -->
     </div>
-    <div class="flex justify-start items-center flex-col mb-6">
+    <div class="flex justify-start items-center mb-6">
         <p class="text-sm">
             Copyright © {{ currentYear }} All right reserved
             <br class="block lg:hidden" />

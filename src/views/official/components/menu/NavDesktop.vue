@@ -9,6 +9,13 @@ import { openPlayNow, getVIPImage } from '@/utils/common';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const uStore = useUserInfoStore();
+
+const getRouteLink = (item) => {
+    if (item.name === 'personal-center') {
+        return { name: item.name, query: { tab: 'redeem-code' } };
+    }
+    return { path: item.path };
+};
 </script>
 
 <template>
@@ -17,7 +24,7 @@ const uStore = useUserInfoStore();
             <RouterLink
                 v-for="item in officialMenuItems"
                 :key="item.label"
-                :to="item.path"
+                :to="getRouteLink(item)"
                 class="font-extrabold"
             >
                 <li

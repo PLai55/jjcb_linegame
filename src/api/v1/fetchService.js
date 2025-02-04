@@ -7,7 +7,7 @@ const API_ENV = import.meta.env.VUE_APP_ENV || 'dev'; // 預設為 "dev"
 
 // 設定不同環境的 API URL
 const BASE_URL_MAP = {
-    dev: '/goapi',
+    dev: import.meta.env.VITE_GO_API_BASE_URL,
     uat: import.meta.env.VITE_GO_API_BASE_URL,
     production: import.meta.env.VITE_GO_API_BASE_URL
 };
