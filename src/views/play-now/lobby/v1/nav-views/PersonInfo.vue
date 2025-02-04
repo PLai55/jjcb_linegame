@@ -5,6 +5,7 @@ import { useAvatar } from '@/vue-hooks/useAvatar_new';
 
 import * as api from '@/api/v1/member/member';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { formatWithCommas } from '@/utils/common';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { updateCoin } = useUserInfoStore();
@@ -254,7 +255,7 @@ onMounted(async () => {
         </div>
         <div class="info-content">
             <div class="my-money font-stretch-90">
-                {{ userInfo.amountPay }}
+                {{ formatWithCommas(userInfo.amountPay, 0) }}
                 <div class="refresh hover:cursor-pointer" @click="getMyMoney">
                     <RefreshCcw />
                 </div>

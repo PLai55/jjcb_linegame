@@ -14,13 +14,15 @@ const isAddNewFriendShow = ref(false);
 
 const newFriendList = computed(() => {
     return friendList.value.filter(
-        (friend) => friend.state === constant.FriendState.Pending
+        (friend) => friend.state === constant.FriendState.WaitConfirm
     );
 });
 
 const approvedFriendList = computed(() => {
     return friendList.value.filter(
-        (friend) => friend.state === constant.FriendState.Approved
+        (friend) =>
+            friend.state === constant.FriendState.Approved ||
+            friend.state === constant.FriendState.Pending
     );
 });
 
@@ -74,14 +76,14 @@ const openAddFriend = () => {
 
 <template>
     <div class="content">
-        <!-- <div class="flex justify-end py-2">
+        <div class="flex justify-end py-2">
             <GenericBtn
                 size="small"
                 color="green"
                 text="加好友"
                 @click="openAddFriend"
             />
-        </div> -->
+        </div>
 
         <div
             v-if="friendList.length"
@@ -94,22 +96,24 @@ const openAddFriend = () => {
                 <div class="px-3">
                     <div
                         v-for="friend in newFriendList"
-                        class="flex items-center"
+                        class="flex items-center justify-between"
                     >
-                        <img
-                            :src="getAvatar(friend.friend_user_seq_id)"
-                            alt="avatar"
-                            class="w-12 h-12 rounded-full mr-2 object-cover"
-                        />
-                        <div class="">
-                            <div class="font-bold">
-                                {{ friend.friend_nickname || '暱稱' }}
-                            </div>
-                            <div class="text-xs text-gray-400">
-                                VIP {{ friend.friend_vip || 0 }}
+                        <div class="flex items-center">
+                            <img
+                                :src="getAvatar(friend.friend_user_seq_id)"
+                                alt="avatar"
+                                class="w-12 h-12 rounded-full mr-2 object-cover"
+                            />
+                            <div class="">
+                                <div class="font-bold">
+                                    {{ friend.friend_nickname || '暱稱' }}
+                                </div>
+                                <div class="text-xs text-gray-400">
+                                    VIP {{ friend.friend_vip || 0 }}
+                                </div>
                             </div>
                         </div>
-                        <div class="ml-auto flex gap-x-4">
+                        <div class="ml-auto flex gap-x-2">
                             <button
                                 type="button"
                                 class="bg-green-500 text-white px-3 py-1 rounded-lg"
@@ -132,37 +136,44 @@ const openAddFriend = () => {
                 <p class="font-bold py-1 text-stone-800 bg-gray-400">
                     好友列表
                 </p>
-                <div class="px-3">
+                <div class="px-1">
                     <div
                         v-for="friend in approvedFriendList"
                         :key="friend.friend_user_id"
-                        class="flex items-center mb-3 p-2 rounded"
+                        class="flex items-center justify-between mb-3 p-1 rounded"
                     >
-                        <img
-                            :src="getAvatar(friend.friend_user_seq_id)"
-                            alt="avatar"
-                            class="w-12 h-12 rounded-full mr-2 object-cover"
-                        />
-                        <div class="">
-                            <div class="font-bold">
-                                {{ friend.friend_nickname || '暱稱' }}
-                            </div>
-                            <div class="text-xs text-gray-400">
-                                VIP {{ friend.friend_vip || 0 }}
+                        <div class="flex items-center">
+                            <img
+                                :src="getAvatar(friend.friend_user_seq_id)"
+                                alt="avatar"
+                                class="w-12 h-12 rounded-full mr-2 object-cover"
+                            />
+                            <div class="">
+                                <div class="font-bold">
+                                    {{ friend.friend_nickname || '暱稱' }}
+                                </div>
+                                <div class="text-xs text-gray-400">
+                                    VIP {{ friend.friend_vip || 0 }}
+                                </div>
                             </div>
                         </div>
-                        <span
-                            v-if="friend.state === constant.FriendState.Pending"
-                            class="text-sm text-gray-400 ml-auto"
-                        >
-                            等待對方確認
-                        </span>
-                        <button
-                            class="ml-auto bg-red-500 text-white px-2 py-1 rounded"
-                            @click.stop="removeFriend(friend)"
-                        >
-                            刪除
-                        </button>
+                        <div class="flex items-center gap-x-2">
+                            <span
+                                v-if="
+                                    friend.state ===
+                                    constant.FriendState.Pending
+                                "
+                                class="text-sm text-gray-400 ml-auto"
+                            >
+                                等待對方確認
+                            </span>
+                            <button
+                                class="ml-auto bg-red-500 text-white px-2 py-1 rounded"
+                                @click.stop="removeFriend(friend)"
+                            >
+                                刪除
+                            </button>
+                        </div>
                     </div>
                 </div>
             </template>

@@ -153,8 +153,8 @@ const FailComponent = defineAsyncComponent(
 
 <template>
     <div class="max-w-[430px] w-full h-full content-wrapper">
+        <Divider :text="'儲值方式'" />
         <div class="content">
-            <Divider :text="'儲值方式'" />
             <div class="flex flex-wrap gap-4 px-8">
                 <ChargeType
                     v-for="(payment, index) in paymentData.item"
@@ -252,8 +252,8 @@ const FailComponent = defineAsyncComponent(
 
     .content {
         width: 100%;
-        height: calc(100% - 100px);
-        padding-bottom: 50px;
+        height: 100%;
+        padding-bottom: 12px;
         overflow-y: auto;
 
         /* 隱藏滾動條 */

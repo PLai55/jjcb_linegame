@@ -52,7 +52,7 @@ const getRouteLink = (item) => {
                 @click="closeMenu"
             />
 
-            <div class="w-full h-fit top-0 mt-[120px]">
+            <div class="w-full h-fit top-0 mt-20">
                 <ul class="flex-col flex justify-center text-left pl-[28px]">
                     <RouterLink
                         v-for="item in officialMenuItems"

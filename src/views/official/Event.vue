@@ -2,22 +2,25 @@
 import BaseList from '@/components/visuals/BaseList.vue';
 import { lineLogin, getLineUserProfile } from '@/api/login/line';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { onBeforeMount, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import { onBeforeMount, onMounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
 const eventList = [
     {
         label: '柏金積分挑戰賽',
-        name: 'BirkinChallenge'
+        name: 'BirkinChallenge',
+        path: '/event/BirkinChallenge'
     },
     {
         label: '喜從天降！週週抽',
-        name: 'WeeklyLottery'
+        name: 'WeeklyLottery',
+        path: '/event/WeeklyLottery'
     }
 ];
 
 /** 時程關係，跨頁面連進來 先登入取資料後才可以瀏覽 */
 const router = useRouter();
+const route = useRoute();
 const uStore = useUserInfoStore();
 
 const activeEvent = ref(eventList[0]);
@@ -67,7 +70,7 @@ watch(
     () => activeEvent.value,
     () => {
         router.push({
-            path: `/event/${activeEvent.value.name}`
+            path: activeEvent.value.path
         });
     }
 );
@@ -80,6 +83,10 @@ onBeforeMount(async () => {
     } else {
         router.push({ path: '/login' });
     }
+});
+
+onMounted(() => {
+    activeEvent.value = eventList.find((event) => event.path === route.path);
 });
 </script>
 <template>
