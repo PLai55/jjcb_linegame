@@ -49,19 +49,25 @@ const confrimFriend = async (friend) => {
 
 // 刪除好友
 const removeFriend = async (friend) => {
-    const sure = confirm(`確定要刪除好友 ${friend.friend_nickname} 嗎？`);
-    if (!sure) return;
-    try {
-        const result = await del({
-            target_nickname: friend.friend_nickname,
-            target_user_id: friend.friend_user_id
-        });
-        if (result.data.code === constant.ResponseCode.Success) {
-            getFriendList();
+    showReminder(`確定要刪除好友 ${friend.friend_nickname} 嗎？`, {
+        showCancel: true
+    }).then(async () => {
+        try {
+            const result = await del({
+                target_nickname: friend.friend_nickname,
+                target_user_id: friend.friend_user_id
+            });
+            if (result.data.code === constant.ResponseCode.Success) {
+                getFriendList();
+            }
+        } catch (err) {
+            console.error(err);
         }
-    } catch (err) {
-        console.error(err);
-    }
+    });
+};
+
+const test = () => {
+    console.log('test');
 };
 
 const searchUser = async () => {
@@ -221,6 +227,7 @@ const closeAddFriendPop = () => {
                             </span>
                             <button
                                 class="ml-auto bg-red-500 text-white px-2 py-1 rounded"
+                                type="button"
                                 @click.stop="removeFriend(friend)"
                             >
                                 刪除
