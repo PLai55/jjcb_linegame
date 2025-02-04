@@ -74,14 +74,14 @@ const openAddFriend = () => {
 
 <template>
     <div class="content">
-        <!-- <div class="flex justify-end py-2">
+        <div class="flex justify-end py-2">
             <GenericBtn
                 size="small"
                 color="green"
                 text="加好友"
                 @click="openAddFriend"
             />
-        </div> -->
+        </div>
 
         <div
             v-if="friendList.length"
