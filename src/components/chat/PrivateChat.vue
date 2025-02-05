@@ -2,15 +2,15 @@
 import { ref, computed, onMounted, useTemplateRef, watch } from 'vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { format, fromUnixTime, parseISO } from 'date-fns';
+import { format, fromUnixTime, getTime, parseISO } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useAvatar } from '@/vue-hooks/useAvatar_new';
 import { add } from '@/api/v1/friend';
 import constant from '@/utils/constant';
+import { showReminder } from '../popup/popupService';
 
-const { isSelf, getNameToAvatar, scrollToBottom, isAlreadyFriend } =
-    useChatUtils();
+const { isSelf, scrollToBottom, isAlreadyFriend } = useChatUtils();
 const { getAvatar } = useAvatar();
 
 const emit = defineEmits(['startPrivateChat']);
@@ -43,14 +43,16 @@ const currentPrivateChat = computed({
 // 取出「未知訊息」與「私頻列表」
 const unknownMessagesList = computed(() => messages.value.unknownMessages);
 const privateChannelList = computed(() => {
-    const pc = messages.value.privateChannel.map((item) => {
-        const m = JSON.parse(item.last_msg);
-        return {
-            channel_id: item.channel_id,
-            ...m
-        };
-    });
-    return pc;
+    return messages.value.privateChannel
+        .map((item) => {
+            const m = JSON.parse(item.last_msg);
+            return {
+                channel_id: item.channel_id,
+                timestamp: getTime(parseISO(m.timstamp)), // 轉換為 Unix timestamp（毫秒）
+                ...m
+            };
+        })
+        .sort((a, b) => b.timestamp - a.timestamp);
 });
 
 // 私訊訊息
@@ -157,11 +159,12 @@ const addFriend = async (target) => {
 
         const { code } = result.data;
         if (code !== constant.ResponseCode.Success) {
-            alert('加入失敗');
+            await showReminder(`${constant.ErrorCodeMessage[code]}`);
             return;
         }
-        alert('加入成功');
-        showFriendPopup.value = false;
+        await showReminder('加入成功').then(() => {
+            showFriendPopup.value = false;
+        });
     } catch (error) {
         console.error('加入好友失敗:', error);
     }
@@ -243,12 +246,7 @@ onMounted(() => {
                                     {{ message.sender_name }}
                                 </span>
                                 <div
-                                    class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5"
-                                    :class="[
-                                        isSelf(message)
-                                            ? 'text-right'
-                                            : 'text-left'
-                                    ]"
+                                    class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
                                 >
                                     <span>
                                         {{ message.m }}
@@ -329,6 +327,7 @@ onMounted(() => {
                 <div class="input-area">
                     <input
                         v-model="newMessage"
+                        maxlength="50"
                         type="text"
                         placeholder="輸入訊息..."
                         class="flex-1 px-2 py-1 rounded border"
@@ -352,8 +351,8 @@ onMounted(() => {
         <template v-else>
             <div class="chat-container text-white rounded overflow-y-auto">
                 <div v-if="unknownMessagesList.length">
-                    <div class="font-bold py-1 text-stone-800 bg-gray-400">
-                        新的陌生訊息
+                    <div class="font-bold py-1 text-white bg-green-400">
+                        未讀訊息
                     </div>
                     <div
                         v-for="(unknownMsg, index) in unknownMessagesList"
@@ -407,7 +406,7 @@ onMounted(() => {
                                         {{
                                             format(
                                                 parseISO(channelObj.timstamp),
-                                                'yyyy-MM-dd hh:mm:ss'
+                                                'yyyy-MM-dd HH:mm:ss'
                                             )
                                         }}
                                     </span>

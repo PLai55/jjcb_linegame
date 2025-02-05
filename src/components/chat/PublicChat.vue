@@ -7,14 +7,14 @@ import { useChatUtils } from '@/composables/useChatUtils';
 import { useAvatar } from '@/vue-hooks/useAvatar_new';
 
 import constant from '@/utils/constant';
+import { showReminder } from '../popup/popupService';
 
 const chatStore = useChatServiceStore();
 const uStore = useUserInfoStore();
 
 const emit = defineEmits(['startPrivateChat']);
 
-const { scrollToBottom, getNameToAvatar, isAlreadyFriend, isSelf } =
-    useChatUtils();
+const { scrollToBottom, isAlreadyFriend, isSelf } = useChatUtils();
 const { getAvatar } = useAvatar();
 
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
@@ -46,7 +46,7 @@ const sendPublicMessage = () => {
     newMessage.value = '';
 };
 
-const showUserOptions = (message, index) => {
+const showUserOptions = (index) => {
     showFriendPopup.value = !showFriendPopup.value;
     activeIndex.value = index;
 };
@@ -67,10 +67,10 @@ const addFriend = async (target) => {
 
         const { code } = result.data;
         if (code !== constant.ResponseCode.Success) {
-            alert('加入失敗');
+            await showReminder(`${constant.ErrorCodeMessage[code]}`);
             return;
         }
-        alert('加入成功');
+        showReminder('加入成功');
     } catch (error) {
         console.error('加入好友失敗:', error);
     }
@@ -140,12 +140,9 @@ onMounted(async () => {
                                 {{ message.sender_name }}
                             </span>
                             <div
-                                class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5"
-                                :class="[
-                                    isSelf(message) ? 'text-right' : 'text-left'
-                                ]"
+                                class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
                             >
-                                <span>
+                                <span class="">
                                     {{ message.m }}
                                 </span>
                             </div>
@@ -158,7 +155,7 @@ onMounted(async () => {
                                         ? 'ml-1'
                                         : 'mr-1 cursor-pointer'
                                 ]"
-                                @click.stop="showUserOptions(message, index)"
+                                @click.stop="showUserOptions(index)"
                             >
                                 <img
                                     :src="getAvatar(message.sender_seq_id)"
@@ -212,6 +209,7 @@ onMounted(async () => {
                     type="text"
                     placeholder="輸入訊息..."
                     class="flex-1 px-2 py-1 rounded border"
+                    maxlength="50"
                     :disabled="!chatStore.isConnected"
                 />
                 <button

@@ -24,7 +24,7 @@ const props = defineProps({
     currentLevel: {
         type: Number,
         default: 1
-    },
+    }
 });
 
 const textClass = computed(() => {
