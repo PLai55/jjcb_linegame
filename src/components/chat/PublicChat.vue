@@ -140,10 +140,7 @@ onMounted(async () => {
                                 {{ message.sender_name }}
                             </span>
                             <div
-                                class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5 max-w-60 break-all"
-                                :class="[
-                                    isSelf(message) ? 'text-right' : 'text-left'
-                                ]"
+                                class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
                             >
                                 <span class="">
                                     {{ message.m }}
