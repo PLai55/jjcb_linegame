@@ -25,9 +25,14 @@ export const setPassword = async (params) => {
 // 修改贈禮密碼
 export const sendverificationCode = async (params) => {
     return fetchService.post(`${path}/sendverificationCode`, params);
-}
+};
 
 // 關閉贈禮密碼
 export const modifyPasswordstatus = async (params) => {
     return fetchService.post(`${path}/modifypasswordstatus`, params);
+};
+
+// 贈禮資訊
+export const info = async () => {
+    return fetchService.post(`${path}/info`);
 };

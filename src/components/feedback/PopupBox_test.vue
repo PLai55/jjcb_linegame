@@ -2,7 +2,6 @@
 import { ref, computed, watch, onMounted } from 'vue';
 import { ChevronLeftIcon, X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
-import background from '@/assets/images/play-now/login-board.png';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
@@ -24,7 +23,8 @@ const props = defineProps({
     currentLevel: {
         type: Number,
         default: 1
-    }
+    },
+    pageData: Object || null
 });
 
 const textClass = computed(() => {
@@ -179,6 +179,7 @@ watch(
                             }
                         "
                         :setReturnable="setReturnable"
+                        :pageData="props.pageData"
                     ></component>
                 </div>
             </div>

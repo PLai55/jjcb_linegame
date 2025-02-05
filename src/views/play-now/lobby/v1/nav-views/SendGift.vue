@@ -1,31 +1,28 @@
 <script setup>
-import { ref, defineAsyncComponent } from 'vue';
+import { ref, defineAsyncComponent, onMounted, reactive } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { give } from '@/api/v1/gift';
+import { give, info } from '@/api/v1/gift';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
+import { showReminder } from '@/components/popup/popupService';
+import { formatWithCommas } from '@/utils/common';
 
 const props = defineProps({
-    navigateToPage: Function
+    navigateToPage: Function,
+    pageData: Object || null
 });
 
 const emit = defineEmits(['openPopupMidair', 'close']);
-
-const sendTarget = defineModel('sendTarget');
-const sendPoint = defineModel('sendPoint');
-
 const uStore = useUserInfoStore();
 
-// 設置 Gift Info
-// 從 API 取得自己的贈禮額度跟次數/跟密碼是否設定過,跟現有點數與凍結點數
-const feePercent = ref(0);
-const money = ref(0);
-const vipLimitAmount = ref(0);
-const lockMoney = ref(0);
-const todayBonusTimes = ref(0);
-const todayBonusAmount = ref(0);
-const accountCanSendGift = ref(true); // 此帳號是否可以贈禮（0: 不可贈禮，需要先綁定手機號）
-const accountHasGiftPassword = ref(false); // 此帳號是否有設定過贈禮密碼
+const sendGiftInfo = reactive({
+    fee: 0,
+    amount: 0,
+    giftAmountLimit: 0,
+    todayCount: 0,
+    todayLimit: 0,
+    blockAmount: 0
+});
 
 const openGiftDescription = () => {
     emit(
@@ -64,7 +61,6 @@ const openSetGiftPassword = () => {
         '設定贈禮密碼',
         defineAsyncComponent(() => import('./SetGiftPassword.vue')),
         {
-            accountCanSendGift: accountCanSendGift.value,
             navigateToPage: props.navigateToPage
         }
     );
@@ -72,53 +68,80 @@ const openSetGiftPassword = () => {
 
 // 贈禮 未完成
 const send = async () => {
-    console.log('send gift', sendTarget, sendPoint);
+    console.log('send gift');
 
+    // try {
+    //     const result = await give({
+    //         amount_apy: sendPoint.value * 1,
+    //         receiver_id: sendTarget.value
+    //     });
+
+    //     console.log(result);
+    // } catch (error) {
+    //     console.error('Fetching API Error: ', error);
+    // }
+};
+
+const getInfo = async () => {
     try {
-        const result = await give({
-            amount_apy: sendPoint.value * 1,
-            receiver_id: sendTarget.value
-        });
+        const result = await info();
 
-        console.log(result);
-    } catch (error) {
-        console.error('Fetching API Error: ', error);
+        const { code, data } = result.data;
+        if (code !== constant.ResponseCode.Success) {
+            showReminder(`${constant.ErrorCodeMessage[code]}`);
+            return;
+        }
+
+        sendGiftInfo.fee = data.fee_percent * 100;
+        sendGiftInfo.amount = data.amount_pay;
+        sendGiftInfo.giftAmountLimit = data.gift_amount_limit;
+        sendGiftInfo.todayCount = data.gift_count_today;
+        sendGiftInfo.todayLimit = data.gift_limit_today;
+        sendGiftInfo.blockAmount = data.blocked_amount_limit;
+    } catch (err) {
+        console.error(err);
     }
 };
+
+onMounted(async () => {
+    await getInfo();
+});
 </script>
 
 <template>
     <div class="w-full h-full text-white text-[13px] flex flex-col gap-1">
         <div class="element">
             <div>收禮玩家暱稱：</div>
-            <input placeholder="別的玩家暱稱" v-model="sendTarget" />
+            <input placeholder="別的玩家暱稱" />
         </div>
         <div class="element">
             <div class="mb-5">贈禮分數：</div>
             <div class="flex flex-col place-items-start">
-                <input placeholder="" v-model="sendPoint" />
-                <div class="text-[#ec8a0c]">贈禮手續費：{{ feePercent }} %</div>
+                <input placeholder="" />
+                <div class="text-[#ec8a0c]">
+                    贈禮手續費：{{ sendGiftInfo.fee }} %
+                </div>
             </div>
         </div>
         <div class="element">
             <div>持有分數總數：</div>
-            <div>{{ money }}</div>
+            <div>{{ formatWithCommas(sendGiftInfo.amount, 0) }}</div>
         </div>
         <div class="element">
             <div>可贈分數總數：</div>
-            <div>{{ vipLimitAmount }}</div>
+            <div>{{ formatWithCommas(sendGiftInfo.giftAmountLimit, 0) }}</div>
         </div>
-        <!-- <div class="element">
+        <div class="element">
             <div>凍結分數總數：</div>
-            <div>{{ lockMoney }}</div>
-        </div> -->
+            <div>{{ formatWithCommas(sendGiftInfo.blockAmount, 0) }}</div>
+        </div>
         <div class="element">
             <div>今日贈禮次數：</div>
-            <div>{{ todayBonusTimes }}</div>
+            <div>{{ sendGiftInfo.todayCount }}</div>
         </div>
         <div class="element">
             <div>今日贈禮額度：</div>
-            <div>{{ todayBonusAmount }}</div>
+            <div>{{ formatWithCommas(sendGiftInfo.todayLimit, 0) }}</div>
         </div>
         <div class="flex w-full px-8 justify-between mt-2">
             <GenericBtn
@@ -138,7 +161,6 @@ const send = async () => {
                 :color="'green'"
                 :text="'贈禮'"
                 :btn-fn="send"
-                :disabled="!accountCanSendGift"
             />
         </div>
     </div>

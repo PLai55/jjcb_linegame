@@ -70,6 +70,10 @@ export default {
             label: ' 真人'
         }
     ],
+    GiftStatus: {
+        enabled: 1,
+        disabled: 2
+    },
     FriendState: {
         Pending: 0, // 邀請人等待被確認
         WaitConfirm: 1, // 被邀請人等待確認

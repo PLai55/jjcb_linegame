@@ -4,15 +4,18 @@ import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/Curr
 
 import SendGift from './SendGift.vue';
 
-const emit = defineEmits(['openPopupMidair', 'close']);
-
-const activeTab = ref(0);
-
 const props = defineProps({
     activeTabProp: Number,
-    navigateToPage: Function
+    navigateToPage: Function,
+    updateTitle: Function,
+    openPopup: Function,
+    setReturnable: Function,
+    pageData: Object || null
 });
 
+const emit = defineEmits(['openPopupMidair', 'close', 'emitParent']);
+
+const activeTab = ref(props.activeTabProp);
 const GiftReciveCenter = defineAsyncComponent(
     () => import('./GiftReciveCenter.vue')
 );
@@ -36,18 +39,19 @@ const GiftGiveCenter = defineAsyncComponent(
         <div class="w-full h-full">
             <SendGift
                 v-if="activeTab === 0"
+                :navigateToPage="props.navigateToPage"
+                :pageData="props.pageData"
                 @openPopupMidair="
                     (title, content, props) =>
                         emit('openPopupMidair', title, content, props)
                 "
                 @close="emit('close')"
-                :navigateToPage="props.navigateToPage"
             />
             <GiftGiveCenter v-else-if="activeTab === 1" />
             <GiftReciveCenter v-else-if="activeTab === 2" />
         </div>
     </div>
-    <CurrentCoin/>
+    <CurrentCoin />
 </template>
 
 <style scoped>

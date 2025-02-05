@@ -10,11 +10,9 @@ import {
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import PopupBox from '@/components/feedback/PopupBox_test';
 import FooterIcon from '../components/footer/FooterIcon';
-import { useLoading } from '@/vue-hooks/useLoading';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 
 const emit = defineEmits(['componentLoaded']);
-const { isLoaded } = useLoading('banner', emit);
 const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
 
 const menuItems = shallowRef([
@@ -110,7 +108,6 @@ function openPopup(item) {
 
 // 處理 PopupBox 的頁面導航
 function navigateToPage(pageInfo) {
-    console.log(pageInfo);
     const currentLevel =
         pageStack.value.length > 0
             ? pageStack.value[pageStack.value.length - 1].level
