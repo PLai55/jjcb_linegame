@@ -1,4 +1,6 @@
 <script setup>
+const appVersion = import.meta.env.VITE_APP_VERSION;
+
 const currentYear = new Date().getFullYear();
 const footerMneuItem = [
     {
@@ -54,16 +56,14 @@ const footerMneuItem = [
                 <img src="@/assets/images/18.jpg" alt="" class="w-16 h-16" />
             </li>
         </ul>
-        <!-- <div class="">
-            <img src="@/assets/images/18.jpg" alt="" class="w-16 h-16" />
-        </div> -->
     </div>
-    <div class="flex justify-start items-center mb-6">
-        <p class="text-sm">
+    <div class="w-full flex justify-center items-center mb-6">
+        <p class="text-sm flex-1">
             Copyright © {{ currentYear }} All right reserved
             <br class="block lg:hidden" />
             金傳科技有限公司 版權所有
         </p>
+        <span class="text-xs">{{ appVersion }}</span>
     </div>
 </template>
 
