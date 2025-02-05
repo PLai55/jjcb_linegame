@@ -170,7 +170,7 @@ onMounted(async () => {
         <div class="element">
             <div>收禮玩家暱稱：</div>
             <div
-                class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-rosewood"
+                class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
                 @click.stop="isShowFriendList = true"
             >
                 <span class="text-gray-300 flex-1">
@@ -181,7 +181,7 @@ onMounted(async () => {
 
                 <ul
                     v-show="isShowFriendList"
-                    class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-rosewood"
+                    class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-1 outline-rosewood"
                     style="outline: 1px solid #80496a"
                 >
                     <li

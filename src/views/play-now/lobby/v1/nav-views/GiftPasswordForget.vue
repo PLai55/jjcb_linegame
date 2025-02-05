@@ -8,7 +8,7 @@ import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
-const emit = defineEmits(['openPopupMidair']);
+const emit = defineEmits(['openPopupMidair', 'close']);
 
 const verificationCode = defineModel('verificationCode', {
     default: ''
@@ -74,10 +74,14 @@ const confirm = async () => {
             verificationCode: verificationCode.value
         });
 
-        console.log(result);
-
-        const uStore = useUserInfoStore();
-        uStore.officialProfile.giftStatus = constant.GiftStatus.enabled;
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('贈禮密碼已重新設定').then(() => {
+                const uStore = useUserInfoStore();
+                uStore.officialProfile.giftStatus = constant.GiftStatus.enabled;
+                emit('close');
+            });
+        }
     } catch (error) {
         showReminder('驗證碼錯誤，請重新操作');
         console.error(error);
