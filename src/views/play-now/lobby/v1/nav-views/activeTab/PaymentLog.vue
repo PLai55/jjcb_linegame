@@ -4,17 +4,7 @@ import { CalendarFold } from 'lucide-vue-next';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import Datepicker from 'vue3-datepicker';
 import { zhTW } from 'date-fns/locale';
-import {
-    format,
-    startOfYesterday,
-    endOfYesterday,
-    startOfWeek,
-    lastDayOfWeek,
-    subWeeks,
-    set,
-    subMonths,
-    isAfter
-} from 'date-fns';
+import { format, startOfDay, endOfDay, subMonths, isAfter } from 'date-fns';
 import { paymentLog } from '@/api/v1/member/log/userlog';
 import { showReminder } from '@/components/popup/popupService';
 
@@ -43,9 +33,18 @@ const searchPaymentLog = async () => {
         return;
     }
     try {
+        const startTime = format(
+            startOfDay(pickStartDate.value),
+            'yyyy-MM-dd HH:mm:ss'
+        );
+        const endTime = format(
+            endOfDay(pickEndDate.value),
+            'yyyy-MM-dd HH:mm:ss'
+        );
+
         const response = await paymentLog({
-            startTime: startTime.value,
-            endTime: endTime.value
+            startTime: startTime,
+            endTime: endTime
         });
 
         if (response.data.code === 0) {

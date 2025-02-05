@@ -46,7 +46,9 @@ export default {
         Experience: 2,
         Electronic: 3,
         Chess: 4,
-        Real: 5
+        Real: 5,
+        Fish: 6,
+        Max: 7
     },
     GameTypeList: [
         {
@@ -65,9 +67,13 @@ export default {
             type: 4,
             label: ' 棋牌'
         },
+        // {
+        //     type: 5,
+        //     label: ' 真人'
+        // },
         {
-            type: 5,
-            label: ' 真人'
+            type: 6,
+            label: '捕魚'
         }
     ],
     GiftStatus: {
@@ -78,5 +84,11 @@ export default {
         Pending: 0, // 邀請人等待被確認
         WaitConfirm: 1, // 被邀請人等待確認
         Approved: 2
+    },
+    GameState: {
+        All: -1,
+        Offline: 0,
+        Online: 1,
+        MainTain: 2
     }
 };
