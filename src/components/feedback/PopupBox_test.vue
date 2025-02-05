@@ -24,8 +24,7 @@ const props = defineProps({
     currentLevel: {
         type: Number,
         default: 1
-    },
-    pageData: Object || null
+    }
 });
 
 const textClass = computed(() => {
@@ -180,7 +179,6 @@ watch(
                             }
                         "
                         :setReturnable="setReturnable"
-                        :pageData="props.pageData"
                     ></component>
                 </div>
             </div>

@@ -3,12 +3,12 @@ import { computed } from 'vue';
 
 const props = defineProps({
     image: String,
-    requireAmount: Number,
-    vipCoin: Number,
-    giftAmount: Number,
-    giftServiceFee: Number,
-    openGame: Number,
-    memberPeriod: Number,
+    requireAmount: String,
+    vipCoin: String,
+    giftAmount: String,
+    giftServiceFee: String,
+    openGame: String,
+    memberPeriod: String,
     messageFunction: Boolean,
     active: Boolean
 });

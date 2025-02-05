@@ -1,11 +1,18 @@
-import { ref, nextTick, onMounted } from 'vue';
+import { ref, nextTick, onMounted, computed } from 'vue';
 import { list } from '@/api/v1/friend';
 import constant from '@/utils/constant';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
 
 export function useChatUtils() {
     const userStore = useUserInfoStore();
     const friendList = ref([]);
+
+    // 是否可使用私訊功能 VIP最少需要2
+    const isPrivateChatEnabled = computed(() => {
+        const { officialProfile } = storeToRefs(userStore);
+        return officialProfile.value.vip >= 2;
+    });
 
     const scrollToBottom = (el) => {
         setTimeout(() => {
@@ -61,6 +68,7 @@ export function useChatUtils() {
     });
 
     return {
+        isPrivateChatEnabled,
         friendList,
         isSelf,
         scrollToBottom,

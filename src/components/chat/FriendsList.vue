@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import { add, del, confrim } from '@/api/v1/friend';
 import { search } from '@/api/v1/member/member';
 import { useChatUtils } from '@/composables/useChatUtils';
@@ -9,14 +9,27 @@ import GenericBtn from '../data-entry/buttons/GenericBtn.vue';
 import BasePopup from '../popup/BasePopup.vue';
 import { showReminder } from '../popup/popupService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { showLoading, hideLoading } from '../feedback/loadingService';
 const { getAvatar } = useAvatar();
-const { getFriendList, friendList, isAlreadyFriend } = useChatUtils();
+const { getFriendList, friendList, isAlreadyFriend, isPrivateChatEnabled } =
+    useChatUtils();
+
+const props = defineProps({
+    navigateToPage: Function
+});
+
+const emit = defineEmits(['startPrivateChat', 'openPopupMidair']);
+
+const chatStore = useChatServiceStore();
 
 const isAddNewFriendShow = ref(false);
 const searchExecuted = ref(false);
 const searchName = ref('');
 const searchList = ref([]);
 const errorMsg = ref('');
+const activeIndex = ref(null);
+const showPopupMenu = ref(false);
 
 const newFriendList = computed(() => {
     return friendList.value.filter(
@@ -53,6 +66,7 @@ const removeFriend = async (friend) => {
         showCancel: true
     }).then(async () => {
         try {
+            showLoading();
             const result = await del({
                 target_nickname: friend.friend_nickname,
                 target_user_id: friend.friend_user_id
@@ -62,6 +76,8 @@ const removeFriend = async (friend) => {
             }
         } catch (err) {
             console.error(err);
+        } finally {
+            hideLoading();
         }
     });
 };
@@ -72,6 +88,7 @@ const searchUser = async () => {
         return;
     }
     try {
+        showLoading();
         errorMsg.value = '';
         const result = await search({
             nickname: searchName.value
@@ -99,11 +116,13 @@ const searchUser = async () => {
         showReminder('搜尋失敗');
     } finally {
         searchName.value = '';
+        hideLoading();
     }
 };
 
 const addFriend = async (traget) => {
     try {
+        showLoading();
         const result = await add({
             target_nickname: traget.nickname,
             target_user_id: traget.user_id
@@ -115,9 +134,56 @@ const addFriend = async (traget) => {
             return;
         }
         showReminder('加入成功');
+        await getFriendList();
     } catch (error) {
         console.error('加入好友失敗:', error);
+    } finally {
+        hideLoading();
     }
+};
+
+// 開始私聊
+const startPrivateChat = async (friend) => {
+    if (!isPrivateChatEnabled.value) {
+        await showReminder('VIP等級不足').then(() => {
+            emit('openPopupMidair');
+        });
+        return;
+    }
+    try {
+        const msgData = {
+            id: 'cwct_inviteto',
+            payload: JSON.stringify({
+                receiver_id: friend.sender_id
+            })
+        };
+
+        chatStore.sendMessage(msgData);
+        emit('startPrivateChat', friend);
+    } catch (error) {
+        console.log('發送訊息 錯誤：', error);
+    }
+};
+
+const showUserOptions = (id) => {
+    activeIndex.value = id;
+    showPopupMenu.value = true;
+};
+
+const closeUserOptions = () => {
+    activeIndex.value = null;
+    showPopupMenu.value = false;
+};
+
+const goSendGiftPage = () => {
+    props.navigateToPage({
+        icon: 'gift',
+        text: '贈禮',
+        content: defineAsyncComponent(
+            () => import('@/views/play-now/lobby/v1/nav-views/Gift.vue')
+        ),
+        title: '贈禮'
+    });
 };
 
 const closeAddFriendPop = () => {
@@ -142,6 +208,7 @@ const closeAddFriendPop = () => {
         <div
             v-if="friendList.length"
             class="chat-container text-white rounded overflow-y-auto"
+            @click="closeUserOptions"
         >
             <template v-if="newFriendList.length">
                 <p class="font-bold py-1 text-stone-800 bg-gray-400">
@@ -193,22 +260,59 @@ const closeAddFriendPop = () => {
                 <div class="px-1">
                     <div
                         v-for="friend in approvedFriendList"
-                        :key="friend.friend_user_id"
+                        :key="friend.friend_user_seq_id"
                         class="flex items-center justify-between mb-3 p-1 rounded"
                     >
-                        <div class="flex items-center">
-                            <img
-                                :src="getAvatar(friend.friend_user_seq_id)"
-                                alt="avatar"
-                                class="w-12 h-12 rounded-full mr-2 object-cover"
-                            />
-                            <div class="">
-                                <div class="font-bold">
-                                    {{ friend.friend_nickname || '暱稱' }}
+                        <div class="relative">
+                            <div
+                                class="flex items-center cursor-pointer"
+                                @click.stop="
+                                    showUserOptions(friend.friend_user_seq_id)
+                                "
+                            >
+                                <img
+                                    :src="getAvatar(friend.friend_user_seq_id)"
+                                    alt="avatar"
+                                    class="w-12 h-12 rounded-full mr-2 object-cover"
+                                />
+                                <div class="">
+                                    <div class="font-bold">
+                                        {{ friend.friend_nickname }}
+                                    </div>
+                                    <div class="text-xs text-gray-400">
+                                        VIP {{ friend.friend_vip }}
+                                    </div>
                                 </div>
-                                <div class="text-xs text-gray-400">
-                                    VIP {{ friend.friend_vip || 0 }}
-                                </div>
+                            </div>
+                            <div
+                                v-show="
+                                    showPopupMenu &&
+                                    activeIndex === friend.friend_user_seq_id
+                                "
+                                class="flex flex-col items-center w-20 bg-white absolute left-0 top-14 rounded shadow-lg z-20"
+                            >
+                                <button
+                                    class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                    type="button"
+                                    @click="startPrivateChat(friend)"
+                                >
+                                    私訊
+                                </button>
+                                <!-- 需為好友，且有同意加入後才可以贈禮 -->
+                                <button
+                                    v-if="
+                                        isAlreadyFriend(
+                                            friend.friend_user_id
+                                        ) &&
+                                        friend.state ===
+                                            constant.FriendState.Approved
+                                    "
+                                    class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                    type="button"
+                                    @click="goSendGiftPage"
+                                >
+                                    贈禮
+                                </button>
                             </div>
                         </div>
                         <div class="flex items-center gap-x-2">

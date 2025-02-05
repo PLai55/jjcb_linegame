@@ -1,9 +1,15 @@
 <script setup>
-import { ref } from 'vue';
+import { defineAsyncComponent, ref } from 'vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import PublicChat from '@/components/chat/PublicChat.vue';
 import PrivateChat from '@/components/chat/PrivateChat.vue';
 import FriendsList from '@/components/chat/FriendsList.vue';
+
+const props = defineProps({
+    navigateToPage: Function
+});
+
+const emit = defineEmits(['openPopupMidair']);
 
 const tabs = ['公頻', '私訊', '好友'];
 // 啟動聊天 WebSocket
@@ -16,10 +22,20 @@ const startPrivateChat = (user) => {
     selectedPrivateChat.value = user;
     activeTab.value = 1; // 切換到私訊頁
 };
+
+const showVIPInfo = () => {
+    emit(
+        'openPopupMidair',
+        'VIP',
+        defineAsyncComponent(
+            () => import('@/views/play-now/lobby/v1/nav-views/VipInfo.vue')
+        )
+    );
+};
 </script>
 <template>
     <div
-        class="max-w-430 w-4/5 mx-auto flex flex-col items-center gap-y-2 h-full"
+        class="max-w-430 w-10/12 mx-auto flex flex-col items-center gap-y-2 h-full"
     >
         <!-- 分頁切換按鈕 -->
         <div class="tabs w-full flex mx-auto gap-3 text-sm mt-8">
@@ -51,6 +67,11 @@ const startPrivateChat = (user) => {
             @startPrivateChat="startPrivateChat"
             :selectedUser="selectedPrivateChat"
         />
-        <FriendsList v-else-if="activeTab === 2" />
+        <FriendsList
+            v-else-if="activeTab === 2"
+            :navigateToPage="props.navigateToPage"
+            @startPrivateChat="startPrivateChat"
+            @openPopupMidair="showVIPInfo"
+        />
     </div>
 </template>
