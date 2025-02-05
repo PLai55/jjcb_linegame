@@ -8,9 +8,11 @@ import {
     provide,
     nextTick,
     onActivated,
-    onUnmounted
+    onUnmounted,
+    computed,
+    markRaw
 } from 'vue';
-import PopupBox from '@/components/feedback/PopupBox';
+import PopupBox from '@/components/feedback/PopupBox_test';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import FortuneGoldPopup from '@/components/popup/FortuneGoldPopup.vue';
 
@@ -33,8 +35,10 @@ const item = shallowRef([
         defaultActiveIndex: 0
     },
     {
-        content: defineAsyncComponent(
-            () => import('../v1/nav-views/Charge.vue')
+        icon: 'shop',
+        text: '商城',
+        content: markRaw(
+            defineAsyncComponent(() => import('../v1/nav-views/Charge.vue'))
         ),
         title: '商城'
     }
@@ -47,7 +51,12 @@ const { getAvatar } = useAvatar();
 const coinUpdateReminder = ref(null);
 const showPopup = ref(false);
 const currentTitle = ref(null);
+const currentTitleText = ref(null);
+const setReturnable = ref(false);
+
 const currentContent = shallowRef(null);
+const currentPageData = ref(null);
+const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
 
 const isShowFortuneGoldPopup = ref(false);
 
@@ -55,6 +64,19 @@ const midairCurrentTitle = ref(null);
 const midairCurrentContent = shallowRef(null);
 const showPopupMidair = ref(false);
 const activeIndex = ref(0);
+
+const currentLevel = computed(() => {
+    if (pageStack.value.length === 0) return 1;
+    return pageStack.value[pageStack.value.length - 1].level;
+});
+
+function updateTitle(newTitle) {
+    currentTitle.value = newTitle;
+}
+
+function setReturnableStatus(bool) {
+    setReturnable.value = bool;
+}
 
 function openMyProfile() {
     if (isSoundsOpen.value) {
@@ -83,6 +105,17 @@ function openTopup() {
         normalBtnSound.play();
     }
 
+    pageStack.value = [
+        {
+            title: item.value[1].title,
+            titleText: item.value[1].titleText,
+            content: item.value[1].content,
+            defaultActiveIndex: item.value[1].defaultActiveIndex,
+            level: 1 // 第一層 (PopupBox 第一頁)
+        }
+    ];
+
+    currentTitleText.value = item.value[1].titleText;
     currentTitle.value = item.value[1].title;
     currentContent.value = item.value[1].content;
 
@@ -119,6 +152,92 @@ const openPopupMidair = (title, content) => {
     midairCurrentContent.value = content;
     showPopupMidair.value = true;
 };
+
+// 處理 PopupBox 的頁面導航
+function navigateToPage(pageInfo) {
+    const currentLevel =
+        pageStack.value.length > 0
+            ? pageStack.value[pageStack.value.length - 1].level
+            : 0;
+
+    pageStack.value.push({
+        ...pageInfo,
+        level: currentLevel + 1 // 新頁面的層級為當前層級 + 1
+    });
+
+    currentTitleText.value = pageInfo.titleText;
+    currentTitle.value = pageInfo.title;
+    currentContent.value = pageInfo.content;
+    if (pageInfo.pageData) {
+        currentPageData.value = pageInfo.pageData;
+    }
+
+    if (
+        Array.isArray(pageInfo.title) &&
+        pageInfo.defaultActiveIndex !== undefined
+    ) {
+        activeIndex.value = pageInfo.defaultActiveIndex;
+    } else {
+        activeIndex.value = 0;
+    }
+}
+
+function handleBack() {
+    // 如果堆疊中有多於一頁
+    if (pageStack.value.length > 1) {
+        // 移除當前頁面
+        pageStack.value.pop();
+        // 獲取上一頁的信息
+        const previousPage = pageStack.value[pageStack.value.length - 1];
+
+        // 更新顯示內容
+        currentTitleText.value = previousPage.titleText;
+        currentTitle.value = previousPage.title;
+        currentContent.value = previousPage.content;
+
+        if (
+            Array.isArray(previousPage.title) &&
+            previousPage.defaultActiveIndex !== undefined
+        ) {
+            activeIndex.value = previousPage.defaultActiveIndex;
+        } else {
+            activeIndex.value = 0;
+        }
+    } else {
+        // 如果只有一頁，則關閉整個 PopupBox
+        showPopup.value = false;
+    }
+}
+
+function openPopup(item) {
+    if (isSoundsOpen.value) {
+        menuBtnSound.currentTime = 0;
+        menuBtnSound.play();
+    }
+
+    // 清空 PopupBox 的頁面堆疊並加入第一頁
+    pageStack.value = [
+        {
+            title: item.title,
+            titleText: item.titleText,
+            content: item.content,
+            defaultActiveIndex: item.defaultActiveIndex,
+            level: 1 // 第一層 (PopupBox 第一頁)
+        }
+    ];
+
+    currentTitleText.value = item.titleText;
+    currentTitle.value = item.title;
+    currentContent.value = item.content;
+
+    if (Array.isArray(item.title) && item.defaultActiveIndex !== undefined) {
+        activeIndex.value = item.defaultActiveIndex;
+    } else {
+        activeIndex.value = 0;
+    }
+
+    showPopup.value = true;
+}
 
 const isBGMPlayingRef = ref(null);
 
@@ -384,9 +503,18 @@ onActivated(() => {
         :isOpen="showPopup"
         :titleComponent="currentTitle"
         :contentComponent="currentContent"
+        :title="currentTitleText"
+        :returnable="setReturnable"
         :activeTab="activeIndex"
+        :currentLevel="currentLevel"
         @close="showPopup = false"
+        :updateTitle="updateTitle"
+        :openPopup="openPopup"
+        :navigateToPage="navigateToPage"
+        :onBack="handleBack"
         @openPopupMidair="openPopupMidair"
+        :setReturnable="setReturnableStatus"
+        :pageData="currentPageData"
     />
 
     <PopupBoxMidair
