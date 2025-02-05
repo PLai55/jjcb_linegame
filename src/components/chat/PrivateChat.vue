@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, useTemplateRef, watch } from 'vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { format, fromUnixTime, parseISO } from 'date-fns';
+import { format, fromUnixTime, getTime, parseISO } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useAvatar } from '@/vue-hooks/useAvatar_new';
@@ -43,14 +43,16 @@ const currentPrivateChat = computed({
 // 取出「未知訊息」與「私頻列表」
 const unknownMessagesList = computed(() => messages.value.unknownMessages);
 const privateChannelList = computed(() => {
-    const pc = messages.value.privateChannel.map((item) => {
-        const m = JSON.parse(item.last_msg);
-        return {
-            channel_id: item.channel_id,
-            ...m
-        };
-    });
-    return pc;
+    return messages.value.privateChannel
+        .map((item) => {
+            const m = JSON.parse(item.last_msg);
+            return {
+                channel_id: item.channel_id,
+                timestamp: getTime(parseISO(m.timstamp)), // 轉換為 Unix timestamp（毫秒）
+                ...m
+            };
+        })
+        .sort((a, b) => b.timestamp - a.timestamp);
 });
 
 // 私訊訊息
@@ -407,7 +409,7 @@ onMounted(() => {
                                         {{
                                             format(
                                                 parseISO(channelObj.timstamp),
-                                                'yyyy-MM-dd hh:mm:ss'
+                                                'yyyy-MM-dd HH:mm:ss'
                                             )
                                         }}
                                     </span>

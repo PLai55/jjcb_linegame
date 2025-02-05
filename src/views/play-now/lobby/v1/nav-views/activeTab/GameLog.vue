@@ -1,24 +1,15 @@
 <script setup>
-import { ref, watch, onMounted, computed } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { CalendarFold } from 'lucide-vue-next';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import Datepicker from 'vue3-datepicker';
 import { zhTW } from 'date-fns/locale';
-import {
-    format,
-    startOfYesterday,
-    endOfYesterday,
-    startOfWeek,
-    lastDayOfWeek,
-    subWeeks,
-    subMonths,
-    startOfDay,
-    endOfDay
-} from 'date-fns';
+import { format, subMonths, startOfDay, endOfDay, isAfter } from 'date-fns';
 import Loading from '@/components/feedback/Loading.vue';
 import { log } from '@/api/v1/game/game';
 import constant from '@/utils/constant';
 import { formatWithCommas } from '@/utils/common';
+import { showReminder } from '@/components/popup/popupService';
 
 const locale = { zhTW };
 
@@ -34,103 +25,15 @@ const isLoading = ref(false);
 
 const oneMonthAgo = computed(() => subMonths(new Date(), 1)); // 計算 1 個月前的日期
 
-// pickStartDate &  pickEndDate Format for API
-const startTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 00:00:00`);
-const endTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 23:59:59`);
-
-// 搜尋條件 (default: 今天)
-// custom: 自訂, today: 今天, yesterday: 昨天, thisWeek: 本週, lastWeek: 上週, lastMonth: 上個月, thisMonth: 本月
-const searchCondition = ref('today');
-const displayCondition = ref('今天');
-const searchConditionList = ref([
-    { label: '今天', value: 'today' },
-    { label: '昨天', value: 'yesterday' },
-    { label: '本週', value: 'thisWeek' },
-    { label: '上週', value: 'lastWeek' },
-    { label: '本月', value: 'thisMonth' },
-    { label: '上個月', value: 'lastMonth' },
-    { label: '自訂', value: 'custom' }
-]);
-
 // 搜尋結果
 const searchList = ref([]);
 const totalWinAmount = ref(0);
 
-const setSearchCondition = async (searchCondition) => {
-    switch (searchCondition) {
-        case 'today':
-            pickStartDate.value = new Date();
-            pickEndDate.value = new Date();
-            return `setSuccess`;
-
-        case 'yesterday':
-            pickStartDate.value = startOfYesterday(new Date());
-            pickEndDate.value = endOfYesterday(new Date());
-            return `setSuccess`;
-
-        case 'thisWeek':
-            // 取得 本週第一天
-            pickStartDate.value = startOfWeek(new Date());
-            // 取得 本週最後一天
-            pickEndDate.value = lastDayOfWeek(new Date());
-            return `setSuccess`;
-
-        case 'lastWeek':
-            // 取得 七天前的日期
-            // subWeeks 傳參: 從給定的日期，減去指定的週數
-            const lastSevenDay = subWeeks(new Date(), 1);
-            // 取得 上週最後一天
-            pickStartDate.value = startOfWeek(lastSevenDay);
-            // 取得 上週最後一天
-            pickEndDate.value = lastDayOfWeek(lastSevenDay);
-            return `setSuccess`;
-
-        case 'thisMonth':
-            // 取得 本月第一天
-            pickStartDate.value = new Date(
-                new Date().getFullYear(),
-                new Date().getMonth(),
-                1
-            );
-            // 取得 本月最後一天
-            pickEndDate.value = new Date(
-                new Date().getFullYear(),
-                new Date().getMonth() + 1,
-                0
-            );
-            return `setSuccess`;
-
-        case 'lastMonth':
-            // 取得 上個月第一天
-            pickStartDate.value = new Date(
-                new Date().getFullYear(),
-                new Date().getMonth() - 1,
-                1
-            );
-            // 取得 上個月最後一天
-            pickEndDate.value = new Date(
-                new Date().getFullYear(),
-                new Date().getMonth(),
-                0
-            );
-            return `setSuccess`;
-
-        case 'custom':
-            break;
-
-        default:
-            // console.log('default');
-            break;
-    }
-};
-
-const onDatePickerChange = () => {
-    // console.log('手動點擊日期選擇器: onDatePickerChange');
-    searchCondition.value = 'custom';
-    setSearchCondition('custom');
-};
-
 const getGameLog = async () => {
+    if (!checkDate()) {
+        return;
+    }
+
     try {
         isLoading.value = true;
 
@@ -154,24 +57,19 @@ const getGameLog = async () => {
         if (code === constant.ResponseCode.Success) {
             const { data } = result.data;
 
-            if (data.length) {
-                const list = data.map((log) => {
-                    return {
-                        userId: log.user_id,
-                        nickName: log.nickname,
-                        gameName: log.game_name,
-                        score: Number(log.total_winlose)
-                    };
-                });
+            const list = data.map((log) => {
+                return {
+                    userId: log.user_id,
+                    nickName: log.nickname,
+                    gameName: log.game_name,
+                    score: Number(log.total_winlose)
+                };
+            });
 
-                const totalWinLose = list.reduce(
-                    (acc, cur) => acc + cur.score,
-                    0
-                );
+            const totalWinLose = list.reduce((acc, cur) => acc + cur.score, 0);
 
-                totalWinAmount.value = totalWinLose;
-                searchList.value = list;
-            }
+            totalWinAmount.value = totalWinLose;
+            searchList.value = list;
         }
     } catch (error) {
         console.error(error);
@@ -180,13 +78,13 @@ const getGameLog = async () => {
     }
 };
 
-watch(searchCondition, (newValue) => {
-    displayCondition.value = searchConditionList.value.find(
-        (item) => item.value === newValue
-    ).label;
-
-    setSearchCondition(newValue);
-});
+const checkDate = () => {
+    if (isAfter(pickStartDate.value, pickEndDate.value)) {
+        showReminder('開始時間不可晚於結束時間');
+        return false;
+    }
+    return true;
+};
 
 onMounted(async () => {
     await getGameLog();
@@ -206,7 +104,6 @@ onMounted(async () => {
                         :upper-limit="new Date()"
                         :lower-limit="oneMonthAgo"
                         :locale="zhTW"
-                        @update:model-value="onDatePickerChange"
                     />
                     <p class="text-[14px]">00:00:00</p>
                 </div>
@@ -218,6 +115,7 @@ onMounted(async () => {
                         class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center"
                         :upper-limit="new Date()"
                         :lower-limit="oneMonthAgo"
+                        :locale="zhTW"
                     />
                     <p class="text-[14px]">23:59:59</p>
                 </div>
