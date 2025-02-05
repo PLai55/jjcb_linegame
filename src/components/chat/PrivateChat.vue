@@ -351,8 +351,8 @@ onMounted(() => {
         <template v-else>
             <div class="chat-container text-white rounded overflow-y-auto">
                 <div v-if="unknownMessagesList.length">
-                    <div class="font-bold py-1 text-stone-800 bg-gray-400">
-                        新的陌生訊息
+                    <div class="font-bold py-1 text-white bg-green-400">
+                        未讀訊息
                     </div>
                     <div
                         v-for="(unknownMsg, index) in unknownMessagesList"
