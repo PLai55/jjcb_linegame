@@ -3,7 +3,7 @@ import off10percent from '@/assets/images/play-now/store/discount-10.png';
 import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import ChargeSelections from '@/views/play-now/lobby/nav-views/charge/components/ChargeSelections.vue';
 import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
-import { reactive, defineAsyncComponent } from 'vue';
+import { reactive, defineAsyncComponent, markRaw } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const selections = [
@@ -106,8 +106,11 @@ const handleSelect = (cash, coin) => {
         alert('請先完成手機綁定');
         return;
     }
+
     props.navigateToPage({
-        content: defineAsyncComponent(() => import('./ChargeMethods.vue')),
+        content: markRaw(
+            defineAsyncComponent(() => import('./ChargeMethods.vue'))
+        ),
         title: '行動支付',
         pageData: selectedTopup
     });
