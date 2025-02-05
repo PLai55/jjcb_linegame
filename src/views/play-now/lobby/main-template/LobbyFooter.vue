@@ -110,7 +110,6 @@ function openPopup(item) {
 
 // 處理 PopupBox 的頁面導航
 function navigateToPage(pageInfo) {
-    console.log(pageInfo);
     const currentLevel =
         pageStack.value.length > 0
             ? pageStack.value[pageStack.value.length - 1].level
