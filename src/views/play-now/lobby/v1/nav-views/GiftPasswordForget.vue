@@ -1,16 +1,59 @@
 <script setup>
+import { ref, watch, defineAsyncComponent, computed } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { ref, watch, defineAsyncComponent } from 'vue';
-import { resetGiftPassword } from '@/api/member/gift/password/resetGiftPassword';
-import { useAuthStore } from '@/stores/useAuthStore';
-
-const authStore = useAuthStore();
-const token = authStore.token;
+import { sendVerifyCode } from '@/api/member/gift/password/sendVerifyCode';
+import { setGiftPassword } from '@/api/member/gift/password/setGiftPassword';
+import { useCountdownStore } from '@/stores/useCountdownStore';
+import { setPassword, sendverificationCode } from '@/api/v1/gift';
+import { showReminder } from '@/components/popup/popupService';
+import constant from '@/utils/constant';
 
 const emit = defineEmits(['openPopupMidair']);
-const password = defineModel('password');
-const newPassword = defineModel('newPassword');
-const newPasswordConfirm = defineModel('newPasswordConfirm');
+
+const verificationCode = defineModel('verificationCode', {
+    default: ''
+});
+const newPassword = defineModel('newPassword', {
+    default: ''
+});
+const newPasswordConfirm = defineModel('newPasswordConfirm', {
+    default: ''
+});
+
+const countdownStore = useCountdownStore();
+const { countdown, countdownTimer } = storeToRefs(countdownStore);
+
+const btnText = computed(() => {
+    return countdownStore.countdown > 0
+        ? `重新發送(${countdownStore.countdown}s)`
+        : '發送驗證碼';
+});
+
+const startCountdown = () => {
+    if (!countdownTimer.value) {
+        countdownStore.startCountdown();
+        return;
+    }
+    if (countdown.value <= 0) {
+        countdownStore.resetCountdown();
+    }
+};
+
+const sendVerificationCode = async () => {
+    try {
+        startCountdown();
+
+        const result = await sendverificationCode();
+        const { code } = result.data;
+        if (code !== constant.ResponseCode.Success) {
+            await showReminder(constant.ErrorCodeMessage[code]);
+            return;
+        }
+        await showReminder('驗證碼已發送');
+    } catch (error) {
+        console.error('Fetching API  Error: ', error);
+    }
+};
 
 // input 輸入錯誤
 const passwordError = ref('');
@@ -30,60 +73,38 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
 });
 
 const confirm = async () => {
-    if (passwordError.value) {
-        return;
-    }
-
-    console.log(
-        'confirm, password:',
-        password.value,
-        'newPassword:',
-        newPassword.value,
-        'newPasswordConfirm:',
-        newPasswordConfirm.value
-    );
-
     try {
-        const response = await resetGiftPassword(
-            password.value,
-            newPassword.value,
-            newPasswordConfirm.value,
-            token
+        const result = await setPassword({
+            newPassword: newPassword.value,
+            newPasswordConfirm: newPasswordConfirm.value,
+            verificationCode: verificationCode.value
+        });
+
+        const { code } = result.data;
+
+        if (code !== constant.ResponseCode.Success) {
+            emit(
+                'openPopupMidair',
+                null,
+                defineAsyncComponent(() => import('./GiftPwdFail.vue')),
+                {
+                    errorMsg: response.msg
+                }
+            );
+            return;
+        }
+
+        emit(
+            'openPopupMidair',
+            null,
+            defineAsyncComponent(() => import('./GiftPwdSuccess.vue')),
+            {
+                msg: '贈禮密碼已完成'
+            }
         );
-        console.log('resetGiftPassword Response: ', response);
-
-        if (response.status === 'ok') {
-            emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdSuccess.vue')),
-                {
-                    msg: '贈禮密碼已完成'
-                }
-            );
-        } else {
-            emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdFail.vue')),
-                {
-                    errorMsg: response.msg
-                }
-            );
-        }
-
-        if (response.status === 'alert') {
-            emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdFail.vue')),
-                {
-                    errorMsg: response.msg
-                }
-            );
-        }
+        uStore.officialProfile.giftStatus = constant.GiftStatus.enabled;
     } catch (error) {
-        console.error('Fetching API Error:', error);
+        console.error('Fetching API Error: ', error);
     }
 };
 </script>
@@ -91,15 +112,18 @@ const confirm = async () => {
     <div
         class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px] flex flex-col gap-1"
     >
-        <div class="element">
-            <div>原贈禮密碼：</div>
-            <input
-                type="password"
-                v-model="password"
-                placeholder="請輸入原贈禮密碼"
+        <div class="text-[16px]">請輸入簡訊驗證碼</div>
+        <div class="flex px-5 mt-5 gap-4 justify-end">
+            <input v-model="verificationCode" placeholder="請輸入驗證碼" />
+            <GenericBtn
+                color="purple"
+                size="mini"
+                :text="btnText"
+                :btn-fn="sendVerificationCode"
+                :disabled="countdown > 0"
             />
         </div>
-        <div class="element">
+        <div class="element mt-8">
             <div>設定新密碼：</div>
 
             <input
@@ -125,12 +149,12 @@ const confirm = async () => {
             </div>
         </div>
         <GenericBtn
-            class="mt-2"
+            class="mt-10"
             color="green"
             size="mini"
             text="確定"
             :btn-fn="confirm"
-            :disabled="!!passwordError"
+            :disabled="!!passwordError || verificationCode === ''"
         />
     </div>
 </template>

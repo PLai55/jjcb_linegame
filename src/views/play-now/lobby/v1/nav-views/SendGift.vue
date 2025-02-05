@@ -1,11 +1,12 @@
 <script setup>
-import { ref, defineAsyncComponent, onMounted, reactive } from 'vue';
+import { ref, defineAsyncComponent, onMounted, reactive, watch } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { give, info } from '@/api/v1/gift';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/popup/popupService';
 import { formatWithCommas } from '@/utils/common';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const props = defineProps({
     navigateToPage: Function,
@@ -21,8 +22,18 @@ const sendGiftInfo = reactive({
     giftAmountLimit: 0,
     todayCount: 0,
     todayLimit: 0,
-    blockAmount: 0
+    blockAmount: 0,
+    baseGiftAmount: 0
 });
+
+const reciverName = ref('');
+const giftAmount = ref(0);
+
+const handleGiftAmount = () => {
+    if (giftAmount.value < sendGiftInfo.baseGiftAmount) {
+        giftAmount.value = sendGiftInfo.baseGiftAmount;
+    }
+};
 
 const openGiftDescription = () => {
     emit(
@@ -54,7 +65,7 @@ const openResetGiftPassword = () => {
     );
 };
 
-// 第一次設定贈禮密碼
+// 設定贈禮密碼
 const openSetGiftPassword = () => {
     emit(
         'openPopupMidair',
@@ -66,9 +77,24 @@ const openSetGiftPassword = () => {
     );
 };
 
+const validSendGift = async () => {
+    if (giftAmount.value > sendGiftInfo.amount) {
+        await showReminder('持有分數不足於最低贈禮分數20,000');
+        return false;
+    }
+    if (giftAmount.value > sendGiftInfo.giftAmountLimit) {
+        await showReminder('贈禮分數不可大於可贈分數總數');
+        return false;
+    }
+
+    return true;
+};
+
 // 贈禮 未完成
 const send = async () => {
-    console.log('send gift');
+    if (!validSendGift()) {
+        return;
+    }
 
     // try {
     //     const result = await give({
@@ -84,6 +110,7 @@ const send = async () => {
 
 const getInfo = async () => {
     try {
+        showLoading();
         const result = await info();
 
         const { code, data } = result.data;
@@ -98,13 +125,22 @@ const getInfo = async () => {
         sendGiftInfo.todayCount = data.gift_count_today;
         sendGiftInfo.todayLimit = data.gift_limit_today;
         sendGiftInfo.blockAmount = data.blocked_amount_limit;
+        sendGiftInfo.baseGiftAmount = data.base_gift_limit;
+
+        giftAmount.value = data.base_gift_limit;
     } catch (err) {
         console.error(err);
+    } finally {
+        hideLoading();
     }
 };
 
 onMounted(async () => {
     await getInfo();
+
+    if (props?.pageData?.sender_name) {
+        reciverName.value = props.pageData.sender_name;
+    }
 });
 </script>
 
@@ -112,12 +148,18 @@ onMounted(async () => {
     <div class="w-full h-full text-white text-[13px] flex flex-col gap-1">
         <div class="element">
             <div>收禮玩家暱稱：</div>
-            <input placeholder="別的玩家暱稱" />
+            <input placeholder="別的玩家暱稱" v-model="reciverName" />
         </div>
         <div class="element">
             <div class="mb-5">贈禮分數：</div>
             <div class="flex flex-col place-items-start">
-                <input placeholder="" />
+                <input
+                    type="number"
+                    v-model="giftAmount"
+                    :max="sendGiftInfo.giftAmountLimit"
+                    :min="sendGiftInfo.baseGiftAmount"
+                    @change="handleGiftAmount"
+                />
                 <div class="text-[#ec8a0c]">
                     贈禮手續費：{{ sendGiftInfo.fee }} %
                 </div>

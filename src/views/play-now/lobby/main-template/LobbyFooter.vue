@@ -41,8 +41,8 @@ const menuItems = shallowRef([
     {
         icon: 'chat',
         text: '聊天',
-        content: defineAsyncComponent(
-            () => import('@/components/chat/Chat.vue')
+        content: markRaw(
+            defineAsyncComponent(() => import('@/components/chat/Chat.vue'))
         ),
         title: '聊天'
     },
