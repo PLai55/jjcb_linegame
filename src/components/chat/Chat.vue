@@ -35,7 +35,7 @@ const showVIPInfo = () => {
 </script>
 <template>
     <div
-        class="max-w-430 w-4/5 mx-auto flex flex-col items-center gap-y-2 h-full"
+        class="max-w-430 w-10/12 mx-auto flex flex-col items-center gap-y-2 h-full"
     >
         <!-- 分頁切換按鈕 -->
         <div class="tabs w-full flex mx-auto gap-3 text-sm mt-8">
