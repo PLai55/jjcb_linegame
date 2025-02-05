@@ -80,67 +80,67 @@
     {
         "id": 14,
         "name": "神龍寶藏",
-        "type": 2,
+        "type": 6,
         "image": "dragon-teasure.webp"
     },
     {
         "id": 15,
         "name": "波賽東捕魚",
-        "type": 2,
+        "type": 6,
         "image": "poseidon-fish.webp"
     },
     {
         "id": 16,
         "name": "海盜捕魚",
-        "type": 2,
+        "type": 6,
         "image": "corsair-fish.webp"
     },
     {
         "id": 17,
         "name": "龍王捕魚",
-        "type": 2,
+        "type": 6,
         "image": "dragon-fish.webp"
     },
     {
         "id": 18,
         "name": "3D捕魚",
-        "type": 2,
+        "type": 6,
         "image": "3d-fish.webp"
     },
     {
         "id": 19,
         "name": "福神捕魚",
-        "type": 2,
+        "type": 6,
         "image": "luckygod-fish.webp"
     },
     {
         "id": 20,
         "name": "搖錢樹捕魚",
-        "type": 2,
+        "type": 6,
         "image": "moneytree-fish.webp"
     },
     {
         "id": 21,
         "name": "李逵劈魚",
-        "type": 2,
+        "type": 6,
         "image": "likui-fish.webp"
     },
     {
         "id": 22,
         "name": "復古捕魚",
-        "type": 2,
+        "type": 6,
         "image": "retro-fish.webp"
     },
     {
         "id": 23,
         "name": "街機捕魚",
-        "type": 2,
+        "type": 6,
         "image": "arcade-fish.webp"
     },
     {
         "id": 24,
         "name": "創世捕魚",
-        "type": 2,
+        "type": 6,
         "image": "creation-fish.webp"
     },
     {
@@ -292,5 +292,17 @@
         "name": "牛牛",
         "type": 4,
         "image": "niuniu01.webp"
+    },
+    {
+        "id": 51,
+        "name": "金金麻將",
+        "type": 2,
+        "image": "jinjin-mahjong.webp"
+    },
+    {
+        "id": 52,
+        "name": "金金宙斯",
+        "type": 2,
+        "image": "jinjin-zeus.webp"
     }
 ]
