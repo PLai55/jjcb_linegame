@@ -1,86 +1,34 @@
 <script setup>
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { ref, watch, defineAsyncComponent } from 'vue';
-import { resetGiftPassword } from '@/api/member/gift/password/resetGiftPassword';
-import { useAuthStore } from '@/stores/useAuthStore';
+import { modifyPasswordstatus } from '@/api/v1/gift';
+import constant from '@/utils/constant';
+import { showReminder } from '@/components/popup/popupService';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
-const authStore = useAuthStore();
-const token = authStore.token;
-
-const emit = defineEmits(['openPopupMidair']);
+const emit = defineEmits(['openPopupMidair', 'close']);
 const password = defineModel('password');
-const newPassword = defineModel('newPassword');
-const newPasswordConfirm = defineModel('newPasswordConfirm');
-
-// input 輸入錯誤
-const passwordError = ref('');
-
-// 檢查新密碼輸入是否一致
-watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
-    // 檢查兩個欄位都有值時才進行比對
-    if (newPwd && newPwdConfirm) {
-        if (newPwd !== newPwdConfirm) {
-            passwordError.value = '密碼不一致';
-        } else {
-            passwordError.value = '';
-        }
-    } else {
-        passwordError.value = '';
-    }
-});
 
 const confirm = async () => {
-    if (passwordError.value) {
+    if (!password.value) {
+        showReminder('請輸入贈禮密碼');
         return;
     }
 
-    console.log(
-        'confirm, password:',
-        password.value,
-        'newPassword:',
-        newPassword.value,
-        'newPasswordConfirm:',
-        newPasswordConfirm.value
-    );
-
     try {
-        const response = await resetGiftPassword(
-            password.value,
-            newPassword.value,
-            newPasswordConfirm.value,
-            token
-        );
-        console.log('resetGiftPassword Response: ', response);
+        const result = await modifyPasswordstatus({
+            password: password.value,
+            passwordStatus: constant.GiftStatus.disabled
+        });
 
-        if (response.status === 'ok') {
-            emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdSuccess.vue')),
-                {
-                    msg: '贈禮密碼已完成'
-                }
-            );
-        } else {
-            emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdFail.vue')),
-                {
-                    errorMsg: response.msg
-                }
-            );
-        }
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            showReminder('贈禮密碼已關閉').then(() => {
+                const uStore = useUserInfoStore();
+                uStore.officialProfile.giftStatus =
+                    constant.GiftStatus.disabled;
 
-        if (response.status === 'alert') {
-            emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdFail.vue')),
-                {
-                    errorMsg: response.msg
-                }
-            );
+                emit('close');
+            });
         }
     } catch (error) {
         console.error('Fetching API Error:', error);
@@ -88,41 +36,14 @@ const confirm = async () => {
 };
 </script>
 <template>
-    <div
-        class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px] flex flex-col gap-1"
-    >
-        <div class="element">
-            <div>原贈禮密碼：</div>
+    <div class="flex flex-col gap-1">
+        <div class="my-5 w-2/3 mx-auto">
+            <p class="pb-2">請輸入贈禮密碼</p>
             <input
                 type="password"
                 v-model="password"
-                placeholder="請輸入原贈禮密碼"
+                placeholder="請輸入贈禮密碼"
             />
-        </div>
-        <div class="element">
-            <div>設定新密碼：</div>
-
-            <input
-                type="password"
-                v-model="newPassword"
-                placeholder="請輸入英文或數字4~8碼"
-            />
-        </div>
-        <div class="element">
-            <div>確認新密碼：</div>
-            <div class="flex flex-col">
-                <input
-                    type="password"
-                    v-model="newPasswordConfirm"
-                    placeholder="請再次輸入新密碼"
-                />
-                <span
-                    v-if="passwordError"
-                    class="text-red-500 text-xs mt-1 text-left"
-                >
-                    {{ passwordError }}
-                </span>
-            </div>
         </div>
         <GenericBtn
             class="mt-2"
@@ -130,7 +51,6 @@ const confirm = async () => {
             size="mini"
             text="確定"
             :btn-fn="confirm"
-            :disabled="!!passwordError"
         />
     </div>
 </template>

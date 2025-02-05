@@ -6,12 +6,9 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { setPassword, sendverificationCode } from '@/api/v1/gift';
 import constant from '@/utils/constant';
+import { showReminder } from '@/components/popup/popupService';
 
 const props = defineProps({
-    accountCanSendGift: {
-        type: Boolean,
-        required: true
-    },
     navigateToPage: Function
 });
 
@@ -28,11 +25,10 @@ const newPasswordConfirm = defineModel('newPasswordConfirm', {
     default: ''
 });
 
-const countdownStore = useCountdownStore()
-const { countdown, countdownTimer } = storeToRefs(countdownStore)
+const countdownStore = useCountdownStore();
+const { countdown, countdownTimer } = storeToRefs(countdownStore);
 
-const uStore = useUserInfoStore()
-
+const uStore = useUserInfoStore();
 
 // input 輸入錯誤
 const passwordError = ref('');
@@ -44,45 +40,47 @@ const btnText = computed(() => {
 });
 
 const startCountdown = () => {
-  if (!countdownTimer.value) {
-    countdownStore.startCountdown();
-    return;
-  }
-  if (countdown.value <= 0) {
-    countdownStore.resetCountdown();
-  }
+    if (!countdownTimer.value) {
+        countdownStore.startCountdown();
+        return;
+    }
+    if (countdown.value <= 0) {
+        countdownStore.resetCountdown();
+    }
 };
 const isValid = () => {
-    const { officialProfile } = storeToRefs(useUserInfoStore())
+    const { officialProfile } = storeToRefs(useUserInfoStore());
 
     if (!officialProfile.value.phone && officialProfile.value.vip === 0) {
-        alert('尚未完成手機驗證，請先完成手機驗證')
-        emit('close')
+        showReminder('尚未完成手機驗證，請先完成手機驗證');
+        emit('close');
         props.navigateToPage({
-            content: defineAsyncComponent(
-                () => import('./Mine.vue')
-            ),
+            content: defineAsyncComponent(() => import('./Mine.vue'))
         });
-        return false
+        return false;
     }
 
-    if (passwordError.value !== '' || !newPassword.value || !newPasswordConfirm.value) {
-        alert('請確認贈禮密碼')
-        return false
+    if (
+        passwordError.value !== '' ||
+        !newPassword.value ||
+        !newPasswordConfirm.value
+    ) {
+        showReminder('請確認贈禮密碼');
+        return false;
     }
 
-    return true
-}
+    return true;
+};
 
 const sendVerificationCode = async () => {
     try {
         if (isValid()) {
-            startCountdown()
-           
-            const result = await sendverificationCode() 
-            const { code } = result.data
+            startCountdown();
+
+            const result = await sendverificationCode();
+            const { code } = result.data;
             if (code === constant.ResponseCode.Success) {
-                alert('驗證碼已發送')
+                showReminder('驗證碼已發送');
             }
         }
     } catch (error) {
@@ -98,31 +96,15 @@ const confirm = async () => {
             verificationCode: verificationCode.value
         });
 
-        const { code } = result.data
-
-        if (code !== constant.ResponseCode.Success) {
-            emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdFail.vue')),
-                {
-                    errorMsg: response.msg
-                }
-            );
-            return
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('贈禮密碼已設定完成').then(() => {
+                uStore.officialProfile.giftStatus = constant.GiftStatus.enabled;
+                emit('close');
+            });
         }
-
-        emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdSuccess.vue')),
-                {
-                    msg: '贈禮密碼已完成'
-                }
-            );
-        uStore.officialProfile.giftStatus = constant.GiftStatus.enabled
     } catch (error) {
-        console.error('Fetching API Error: ', error);
+        showReminder('驗證碼錯誤，請重新操作');
     }
 };
 
@@ -139,30 +121,52 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
         passwordError.value = '';
     }
 });
-
 </script>
 <template>
-    <div class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px] flex flex-col gap-1">
+    <form class="text-sm flex flex-col gap-1">
         <div class="element mt-8">
             <div>設定贈禮密碼：</div>
-            <input type="password" v-model="newPassword" placeholder="請輸入英文或數字4~8碼" />
+            <input
+                type="password"
+                v-model="newPassword"
+                placeholder="請輸入英文或數字4~8碼"
+                autocomplete="new-password"
+            />
         </div>
         <div class="element">
             <div>再次確認密碼：</div>
             <div class="flex flex-col">
-                <input type="password" v-model="newPasswordConfirm" placeholder="請再次輸入新密碼" />
-                <span v-if="passwordError" class="text-red-500 text-xs mt-1 text-left">
+                <input
+                    type="password"
+                    v-model="newPasswordConfirm"
+                    placeholder="請再次輸入新密碼"
+                    autocomplete="current-password"
+                />
+                <span
+                    v-if="passwordError"
+                    class="text-red-500 text-xs mt-1 text-left"
+                >
                     {{ passwordError }}
                 </span>
             </div>
         </div>
         <div class="element">
             <div>請輸入驗證碼：</div>
-            <input v-model="verificationCode" placeholder="請輸入驗證碼" :disabled="!props.accountCanSendGift" />
+            <input
+                v-model="verificationCode"
+                placeholder="請輸入驗證碼"
+                autocomplete="one-time-code"
+                inputmode="numeric"
+            />
         </div>
         <div class="flex px-2 justify-end">
-            <GenericBtn color="purple" size="mini" :text="btnText" :btn-fn="sendVerificationCode"
-                :disabled="!props.accountCanSendGift || countdown > 0" />
+            <GenericBtn
+                color="purple"
+                size="mini"
+                :text="btnText"
+                :btn-fn="sendVerificationCode"
+                :disabled="countdown > 0"
+            />
         </div>
         <ul class="flex flex-col mt-2 text-left list-decimal px-10">
             <li>設定贈禮密碼須先完成手機驗證</li>
@@ -170,11 +174,15 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
             <li>設定密碼驗證安全有保障</li>
             <li>可隨時輸入贈禮密碼解除設定</li>
         </ul>
-        <GenericBtn class="mt-2" color="green" size="mini" text="確定" :btn-fn="confirm" :disabled="!props.accountCanSendGift ||
-            !!passwordError ||
-            verificationCode === ''
-            " />
-    </div>
+        <GenericBtn
+            class="mt-2"
+            color="green"
+            size="mini"
+            text="確定"
+            :btn-fn="confirm"
+            :disabled="!!passwordError || verificationCode === ''"
+        />
+    </form>
 </template>
 <style scoped>
 .title {
@@ -213,20 +221,20 @@ input {
     align-items: center;
 
     /* 第一個div靠左 */
-    &>div:nth-child(1) {
+    & > div:nth-child(1) {
         flex: 1 1 20%;
         text-align: left;
     }
 
     /* 第二個div（底下沒有子物件的話）直接做成框 */
-    &>div:nth-child(2):not(:has(*)) {
+    & > div:nth-child(2):not(:has(*)) {
         background-color: #522b33;
         border-radius: 5px;
         padding: 10px 20px;
     }
 
     /* 第二個div */
-    &>div:nth-child(2) {
+    & > div:nth-child(2) {
         flex: 1 1 60%;
     }
 }

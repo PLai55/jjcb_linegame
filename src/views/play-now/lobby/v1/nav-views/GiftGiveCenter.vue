@@ -1,25 +1,34 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { list } from '@/api/v1/gift';
-import constant from '@/utils/constant';
+import { formatWithCommas } from '@/utils/common';
+import { format } from 'date-fns';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const myGivenGiftList = ref([]);
 
 const getGiftList = async () => {
     try {
+        showLoading();
         const result = await list({
             type: 'sent'
         });
 
-        const { code } = result.data;
-        if (code === constant.ResponseCode.Success) {
-            const list = result.data.data;
-            if (list) {
-                myGivenGiftList.value = list;
-            }
-        }
+        const { data } = result.data;
+        const sendList = data.map((d) => {
+            return {
+                time: d.send_time,
+                reciverName: d.receiver_nickname,
+                amount: d.gift_content.amount_apy,
+                status: d.status
+            };
+        });
+
+        myGivenGiftList.value = sendList;
     } catch (err) {
         console.error(err);
+    } finally {
+        hideLoading();
     }
 };
 onMounted(async () => {
@@ -42,17 +51,19 @@ onMounted(async () => {
             </div>
             <div
                 v-for="item in myGivenGiftList"
-                class="mb-1 w-[90%] text-center mx-auto flex justify-between"
+                class="mb-1 text-center mx-auto flex justify-between items-center px-2"
             >
                 <div class="flex-1 basis-5">
-                    {{ item.createdAt }}
+                    {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
                 </div>
-                <div class="flex-1 basis-10">{{ item.name }}</div>
-                <div class="flex-1 basis-10">{{ item.money }}</div>
-                <div class="flex-1">{{ item.statusDesc }}</div>
+                <div class="flex-1 basis-10">{{ item.reciverName }}</div>
+                <div class="flex-1 basis-10">
+                    {{ formatWithCommas(item.amount, 0) }}
+                </div>
+                <div class="flex-1">{{ item.status }}</div>
             </div>
         </div>
-        <div class="h-full flex justify-center items-center" v-else>
+        <div v-else class="h-full flex justify-center items-center">
             <span class="mb-20">目前尚未有紀錄</span>
         </div>
     </div>

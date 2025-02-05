@@ -1,26 +1,31 @@
-import { defineStore } from "pinia";
-import { ref } from "vue";
+import { defineStore } from 'pinia';
+import { ref } from 'vue';
 
 export const useCountdownStore = defineStore('countdown', () => {
     const countdownTimer = ref(null);
     const countdown = ref(0);
 
     function startCountdown() {
+        if (countdownTimer.value) return;
+
         countdown.value = 60;
         countdownTimer.value = setInterval(() => {
-            countdown.value --;
+            countdown.value--;
 
             if (countdown.value <= 0) {
-                clearInterval(countdownTimer.value)
+                clearInterval(countdownTimer.value);
+                countdownTimer.value = null;
             }
-        }, 1000)
+        }, 1000);
     }
 
     function resetCountdown() {
-        countdown.value = 0;
         if (countdownTimer.value) {
-            clearInterval(countdownTimer.value)
+            clearInterval(countdownTimer.value);
+            countdown.value = 0;
+            countdownTimer.value = null;
         }
+        startCountdown();
     }
 
     return {
@@ -28,5 +33,5 @@ export const useCountdownStore = defineStore('countdown', () => {
         countdown,
         startCountdown,
         resetCountdown
-    }
-})
+    };
+});

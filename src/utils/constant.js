@@ -2,9 +2,9 @@ export default {
     ResponseCode: {
         Success: 0,
         Fail: 1,
-        ErrorLocal: 2,
-        ErrorPermission: 3,
-        ErrorJWT: 4,
+        ErrorCodeRequestData: 2,
+        ErrorCodePermission: 6,
+        ErrorCodeUserNotExist: 34,
         /** Web Sokcet Error Code */
         ErrCodeCommonFailed: 813, // 通用錯誤碼
         ErrCodeParseFailed: 814, // 參數解析錯誤
@@ -24,6 +24,7 @@ export default {
         ErrCodeUserVipNotEnough: 828 // 用戶VIP等級不夠
     },
     ErrorCodeMessage: {
+        34: '玩家不存在',
         813: '操作錯誤',
         814: '參數解析錯誤',
         815: '連線關閉',

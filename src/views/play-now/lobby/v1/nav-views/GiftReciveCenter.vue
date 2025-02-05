@@ -1,23 +1,30 @@
 <script setup>
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { ref, onMounted } from 'vue';
 
 const myReceivedGiftList = ref([]);
-
 const getGiftList = async () => {
     try {
+        showLoading();
         const result = await list({
             type: 'received'
         });
 
-        const { code } = result.data;
-        if (code === constant.ResponseCode.Success) {
-            const list = result.data.data;
-            if (list) {
-                myReceivedGiftList.value = list;
-            }
-        }
+        const { data } = result.data;
+        const recivedList = data.map((d) => {
+            return {
+                time: d.send_time,
+                reciverName: d.receiver_nickname,
+                amount: d.gift_content.amount_apy,
+                status: d.status
+            };
+        });
+
+        myReceivedGiftList.value = recivedList;
     } catch (err) {
         console.error(err);
+    } finally {
+        hideLoading();
     }
 };
 

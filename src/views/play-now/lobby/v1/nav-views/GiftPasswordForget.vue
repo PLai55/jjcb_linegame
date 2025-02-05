@@ -1,12 +1,12 @@
 <script setup>
 import { ref, watch, defineAsyncComponent, computed } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { sendVerifyCode } from '@/api/member/gift/password/sendVerifyCode';
-import { setGiftPassword } from '@/api/member/gift/password/setGiftPassword';
 import { useCountdownStore } from '@/stores/useCountdownStore';
 import { setPassword, sendverificationCode } from '@/api/v1/gift';
 import { showReminder } from '@/components/popup/popupService';
 import constant from '@/utils/constant';
+import { storeToRefs } from 'pinia';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const emit = defineEmits(['openPopupMidair']);
 
@@ -42,14 +42,8 @@ const startCountdown = () => {
 const sendVerificationCode = async () => {
     try {
         startCountdown();
-
-        const result = await sendverificationCode();
-        const { code } = result.data;
-        if (code !== constant.ResponseCode.Success) {
-            await showReminder(constant.ErrorCodeMessage[code]);
-            return;
-        }
-        await showReminder('驗證碼已發送');
+        showReminder('驗證碼已發送');
+        await sendverificationCode();
     } catch (error) {
         console.error('Fetching API  Error: ', error);
     }
@@ -80,74 +74,63 @@ const confirm = async () => {
             verificationCode: verificationCode.value
         });
 
-        const { code } = result.data;
+        console.log(result);
 
-        if (code !== constant.ResponseCode.Success) {
-            emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdFail.vue')),
-                {
-                    errorMsg: response.msg
-                }
-            );
-            return;
-        }
-
-        emit(
-            'openPopupMidair',
-            null,
-            defineAsyncComponent(() => import('./GiftPwdSuccess.vue')),
-            {
-                msg: '贈禮密碼已完成'
-            }
-        );
+        const uStore = useUserInfoStore();
         uStore.officialProfile.giftStatus = constant.GiftStatus.enabled;
     } catch (error) {
-        console.error('Fetching API Error: ', error);
+        showReminder('驗證碼錯誤，請重新操作');
+        console.error(error);
     }
 };
 </script>
 <template>
-    <div
-        class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px] flex flex-col gap-1"
-    >
-        <div class="text-[16px]">請輸入簡訊驗證碼</div>
-        <div class="flex px-5 mt-5 gap-4 justify-end">
-            <input v-model="verificationCode" placeholder="請輸入驗證碼" />
-            <GenericBtn
-                color="purple"
-                size="mini"
-                :text="btnText"
-                :btn-fn="sendVerificationCode"
-                :disabled="countdown > 0"
-            />
-        </div>
-        <div class="element mt-8">
-            <div>設定新密碼：</div>
-
-            <input
-                type="password"
-                v-model="newPassword"
-                placeholder="請輸入英文或數字4~8碼"
-            />
-        </div>
-        <div class="element">
-            <div>確認新密碼：</div>
-            <div class="flex flex-col">
+    <div class="text-sm">
+        <form action="" class="content-wrapper flex flex-col gap-y-2">
+            <div class="text-base">請輸入簡訊驗證碼</div>
+            <div class="flex px-5 mt-5 gap-4 justify-end">
+                <input
+                    inputmode="numeric"
+                    type="text"
+                    autocomplete="one-time-code"
+                    v-model="verificationCode"
+                    placeholder="請輸入驗證碼"
+                />
+                <GenericBtn
+                    color="purple"
+                    size="mini"
+                    :text="btnText"
+                    :btn-fn="sendVerificationCode"
+                    :disabled="countdown > 0"
+                />
+            </div>
+            <div class="element">
+                <div>設定新密碼：</div>
                 <input
                     type="password"
-                    v-model="newPasswordConfirm"
-                    placeholder="請再次輸入新密碼"
+                    v-model="newPassword"
+                    placeholder="請輸入英文或數字4~8碼"
+                    autocomplete="new-password"
                 />
-                <span
-                    v-if="passwordError"
-                    class="text-red-500 text-xs mt-1 text-left"
-                >
-                    {{ passwordError }}
-                </span>
             </div>
-        </div>
+            <div class="element">
+                <div>確認新密碼：</div>
+                <div class="flex flex-col">
+                    <input
+                        type="password"
+                        v-model="newPasswordConfirm"
+                        placeholder="請再次輸入新密碼"
+                        autocomplete="current-password"
+                    />
+                    <span
+                        v-if="passwordError"
+                        class="text-red-500 text-xs mt-1 text-left"
+                    >
+                        {{ passwordError }}
+                    </span>
+                </div>
+            </div>
+        </form>
         <GenericBtn
             class="mt-10"
             color="green"

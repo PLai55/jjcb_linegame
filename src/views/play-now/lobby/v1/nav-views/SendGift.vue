@@ -7,6 +7,10 @@ import constant from '@/utils/constant';
 import { showReminder } from '@/components/popup/popupService';
 import { formatWithCommas } from '@/utils/common';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { useChatUtils } from '@/composables/useChatUtils';
+import { ChevronDown, ChevronUp } from 'lucide-vue-next';
+
+const { friendList } = useChatUtils();
 
 const props = defineProps({
     navigateToPage: Function,
@@ -26,7 +30,8 @@ const sendGiftInfo = reactive({
     baseGiftAmount: 0
 });
 
-const reciverName = ref('');
+const isShowFriendList = ref(false);
+const reciver = ref(null);
 const giftAmount = ref(0);
 
 const handleGiftAmount = () => {
@@ -77,7 +82,16 @@ const openSetGiftPassword = () => {
     );
 };
 
+const handleSelectFriend = (friend) => {
+    reciver.value = friend;
+    isShowFriendList.value = false;
+};
+
 const validSendGift = async () => {
+    if (!reciver.value) {
+        await showReminder('請輸入收禮玩家暱稱');
+        return false;
+    }
     if (giftAmount.value > sendGiftInfo.amount) {
         await showReminder('持有分數不足於最低贈禮分數20,000');
         return false;
@@ -93,19 +107,23 @@ const validSendGift = async () => {
 // 贈禮 未完成
 const send = async () => {
     if (!validSendGift()) {
+        console.log('flase');
         return;
     }
+    try {
+        const result = await give({
+            amount_pay: giftAmount.value * 1,
+            nickname: reciver.value.friend_nickname
+        });
 
-    // try {
-    //     const result = await give({
-    //         amount_apy: sendPoint.value * 1,
-    //         receiver_id: sendTarget.value
-    //     });
-
-    //     console.log(result);
-    // } catch (error) {
-    //     console.error('Fetching API Error: ', error);
-    // }
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('贈禮成功！');
+        }
+    } catch (error) {
+        await showReminder('贈送失敗');
+        console.error('Fetching API Error: ', error);
+    }
 };
 
 const getInfo = async () => {
@@ -139,23 +157,51 @@ onMounted(async () => {
     await getInfo();
 
     if (props?.pageData?.sender_name) {
-        reciverName.value = props.pageData.sender_name;
+        reciver.value = props.pageData;
     }
 });
 </script>
 
 <template>
-    <div class="w-full h-full text-white text-[13px] flex flex-col gap-1">
+    <div
+        class="w-full h-full text-white text-[13px] flex flex-col gap-1"
+        @click="isShowFriendList = false"
+    >
         <div class="element">
             <div>收禮玩家暱稱：</div>
-            <input placeholder="別的玩家暱稱" v-model="reciverName" />
+            <div
+                class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-rosewood"
+                @click.stop="isShowFriendList = true"
+            >
+                <span class="text-gray-300 flex-1">
+                    {{ !reciver ? '請選擇好友' : reciver.friend_nickname }}
+                </span>
+                <ChevronDown v-show="!isShowFriendList" class="w-6 h-6" />
+                <ChevronUp v-show="isShowFriendList" class="w-6 h-6" />
+
+                <ul
+                    v-show="isShowFriendList"
+                    class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-rosewood"
+                    style="outline: 1px solid #80496a"
+                >
+                    <li
+                        v-for="f in friendList"
+                        :key="f.user_seq_id"
+                        class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
+                        @click.stop="handleSelectFriend(f)"
+                    >
+                        {{ f.friend_nickname }}
+                    </li>
+                </ul>
+            </div>
+            <!-- <input placeholder="別的玩家暱稱" v-model="reciverName" /> -->
         </div>
         <div class="element">
             <div class="mb-5">贈禮分數：</div>
             <div class="flex flex-col place-items-start">
                 <input
                     type="number"
-                    v-model="giftAmount"
+                    v-model.trim="giftAmount"
                     :max="sendGiftInfo.giftAmountLimit"
                     :min="sendGiftInfo.baseGiftAmount"
                     @change="handleGiftAmount"
