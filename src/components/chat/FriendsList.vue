@@ -12,13 +12,14 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { showLoading, hideLoading } from '../feedback/loadingService';
 const { getAvatar } = useAvatar();
-const { getFriendList, friendList, isAlreadyFriend } = useChatUtils();
+const { getFriendList, friendList, isAlreadyFriend, isPrivateChatEnabled } =
+    useChatUtils();
 
 const props = defineProps({
     navigateToPage: Function
 });
 
-const emit = defineEmits(['startPrivateChat']);
+const emit = defineEmits(['startPrivateChat', 'openPopupMidair']);
 
 const chatStore = useChatServiceStore();
 
@@ -142,7 +143,13 @@ const addFriend = async (traget) => {
 };
 
 // 開始私聊
-const startPrivateChat = (friend) => {
+const startPrivateChat = async (friend) => {
+    if (!isPrivateChatEnabled.value) {
+        await showReminder('VIP等級不足').then(() => {
+            emit('openPopupMidair');
+        });
+        return;
+    }
     try {
         const msgData = {
             id: 'cwct_inviteto',

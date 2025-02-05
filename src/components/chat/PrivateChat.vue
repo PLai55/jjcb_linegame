@@ -8,9 +8,9 @@ import { useChatUtils } from '@/composables/useChatUtils';
 import { useAvatar } from '@/vue-hooks/useAvatar_new';
 import { add } from '@/api/v1/friend';
 import constant from '@/utils/constant';
+import { showReminder } from '../popup/popupService';
 
-const { isSelf, getNameToAvatar, scrollToBottom, isAlreadyFriend } =
-    useChatUtils();
+const { isSelf, scrollToBottom, isAlreadyFriend } = useChatUtils();
 const { getAvatar } = useAvatar();
 
 const emit = defineEmits(['startPrivateChat']);
@@ -159,11 +159,12 @@ const addFriend = async (target) => {
 
         const { code } = result.data;
         if (code !== constant.ResponseCode.Success) {
-            alert('加入失敗');
+            await showReminder(`${constant.ErrorCodeMessage[code]}`);
             return;
         }
-        alert('加入成功');
-        showFriendPopup.value = false;
+        await showReminder('加入成功').then(() => {
+            showFriendPopup.value = false;
+        });
     } catch (error) {
         console.error('加入好友失敗:', error);
     }
@@ -245,7 +246,7 @@ onMounted(() => {
                                     {{ message.sender_name }}
                                 </span>
                                 <div
-                                    class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5"
+                                    class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5 max-w-60 break-all"
                                     :class="[
                                         isSelf(message)
                                             ? 'text-right'
@@ -331,6 +332,7 @@ onMounted(() => {
                 <div class="input-area">
                     <input
                         v-model="newMessage"
+                        maxlength="50"
                         type="text"
                         placeholder="輸入訊息..."
                         class="flex-1 px-2 py-1 rounded border"

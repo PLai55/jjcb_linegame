@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import { ref, reactive } from 'vue';
 import { useUserInfoStore } from './useUserInfoStore';
 import constant from '@/utils/constant';
+import { showReminder } from '@/components/popup/popupService';
 
 export const useChatServiceStore = defineStore('chatService', () => {
     const uStore = useUserInfoStore();
@@ -100,10 +101,6 @@ export const useChatServiceStore = defineStore('chatService', () => {
     /** 處理收到的訊息 */
     function processMessage(data) {
         const msg = JSON.parse(data);
-        if (msg.code !== constant.ResponseCode.Success) {
-            alert(constant.ErrorCodeMessage[msg.code]);
-            return;
-        }
         if (!msg.payload || msg.payload === 'null') return;
 
         const parsePayload = JSON.parse(msg.payload);

@@ -179,7 +179,6 @@ watch(
                             }
                         "
                         :setReturnable="setReturnable"
-                        :pageData="props.pageData"
                     ></component>
                 </div>
             </div>
