@@ -1,31 +1,23 @@
 <script setup>
 import Tabs from '@/components/visuals/Tabs.vue';
-import allGames from '@/assets/data/allGames.json';
 import constant from '@/utils/constant';
 import { computed, nextTick, onMounted, ref } from 'vue';
 import AOS from 'aos';
 import { useRoute } from 'vue-router';
-
+import { getGameList } from '@/api/v1/game/game';
 const route = useRoute();
 
-const images = import.meta.glob('/src/assets/images/game/icons/*', {
-    eager: true,
-    import: 'default'
-});
-
-const games = allGames.map((game) => {
-    const resolvedImage = images[`/src/assets/images/game/icons/${game.image}`];
-    return { ...game, resolvedImage };
-});
-
 const activeTab = ref(constant.GameTypeList[0]);
+const allGameList = ref([]);
 
 const gameList = computed(() => {
     if (activeTab.value.type === 0) {
-        return games;
+        return allGameList.value;
     }
 
-    return games.filter((game) => game.type === activeTab.value.type);
+    return allGameList.value.filter(
+        (game) => game.type === activeTab.value.type
+    );
 });
 
 const scrollTo = () => {
@@ -43,7 +35,24 @@ const scrollTo = () => {
     });
 };
 
-onMounted(() => {
+const handleGameList = async () => {
+    try {
+        const params = {
+            type: constant.GameType.All, // 預設類別: 全部
+            page: 1,
+            size: 100
+        };
+        const result = await getGameList(params);
+
+        const { data } = result.data;
+        allGameList.value = data;
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+onMounted(async () => {
+    await handleGameList();
     AOS.init();
 
     setTimeout(() => {
@@ -184,7 +193,7 @@ onMounted(() => {
                         <img
                             class="w-36 h-36 rounded-2xl hover:drop-shadow-xl"
                             loading="lazy"
-                            :src="game.resolvedImage"
+                            :src="game.image"
                             :alt="game.name"
                         />
                     </li>
