@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import BaseList from '@/components/visuals/BaseList.vue';
 import router from '@/router';
 import { Share2, Copy } from 'lucide-vue-next';
@@ -8,7 +8,7 @@ import { getVIPImage, formatWithCommas } from '@/utils/common';
 import { verifyRewardCode } from '@/api/reward/reward';
 import { logout } from '@/api/login/line';
 import { useClipboard } from '@/vue-hooks/useClipboard';
-import { useRoute, onBeforeRouteUpdate } from 'vue-router';
+import { useRoute } from 'vue-router';
 import { useLineLogin } from '@/composables/useLineLogin';
 
 const route = useRoute();
@@ -38,7 +38,7 @@ const submitRewardCode = async () => {
 
         const { status } = result.data.data;
         if (status !== 'success') {
-            alert('兌換失敗！');
+            show('兌換失敗！');
             return;
         }
 
@@ -93,6 +93,13 @@ onMounted(async () => {
         activeTab.value = menuItems.find((item) => item.key === queryTab);
     }
 });
+
+watch(
+    () => activeTab.value,
+    (newTab) => {
+        router.replace({ query: { tab: newTab.key } });
+    }
+);
 </script>
 <template>
     <section
