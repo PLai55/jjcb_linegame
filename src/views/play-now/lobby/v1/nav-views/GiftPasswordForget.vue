@@ -61,7 +61,7 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
     }
 
     // 先檢查密碼格式是否正確
-    if (!validateGiftPassword.test(newPwd)) {
+    if (!validateGiftPassword(newPwd)) {
         passwordError.value = '密碼格式錯誤，請輸入 4~8 碼英數字';
         return;
     }
