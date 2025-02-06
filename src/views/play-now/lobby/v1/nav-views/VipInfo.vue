@@ -10,7 +10,11 @@ import vip4 from '@/assets/images/play-now/vip/vip-04.png';
 import vip5 from '@/assets/images/play-now/vip/vip-05.png';
 import vip6 from '@/assets/images/play-now/vip/vip-06.png';
 
-const activeIndex = ref(0);
+const props = defineProps({
+    activeTabProp: Number
+});
+
+const emit = defineEmits(['openPopupMidair', 'close']);
 
 // 處理千分號的函數
 const formatNumber = (num) => {
@@ -139,7 +143,7 @@ const vipElements = [
     <div class="flex flex-col gap-3 px-0 overflow-x-auto">
         <VipinfoElement
             v-for="(vipElement, index) in vipElements"
-            :active="index === activeIndex"
+            :active="index === activeTabProp"
             :image="vipElement.image"
             :require-amount="vipElement.requireAmount"
             :vip-coin="vipElement.vipCoin"

@@ -7,6 +7,7 @@ import { storeToRefs } from 'pinia';
 import { setPassword, sendverificationCode } from '@/api/v1/gift';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/popup/popupService';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const props = defineProps({
     navigateToPage: Function
@@ -48,14 +49,15 @@ const startCountdown = () => {
         countdownStore.resetCountdown();
     }
 };
-const isValid = () => {
+const validateUserStatus = async () => {
     const { officialProfile } = storeToRefs(useUserInfoStore());
 
-    if (!officialProfile.value.phone && officialProfile.value.vip === 0) {
-        showReminder('尚未完成手機驗證，請先完成手機驗證');
-        emit('close');
-        props.navigateToPage({
-            content: defineAsyncComponent(() => import('./Mine.vue'))
+    if (!officialProfile.value.phone && officialProfile.value.vip < 1) {
+        await showReminder('尚未完成手機驗證，請先完成手機驗證').then(() => {
+            emit('close');
+            props.navigateToPage({
+                content: defineAsyncComponent(() => import('./Mine.vue'))
+            });
         });
         return false;
     }
@@ -65,7 +67,7 @@ const isValid = () => {
         !newPassword.value ||
         !newPasswordConfirm.value
     ) {
-        showReminder('請確認贈禮密碼');
+        await showReminder('請確認贈禮密碼');
         return false;
     }
 
@@ -73,18 +75,24 @@ const isValid = () => {
 };
 
 const sendVerificationCode = async () => {
-    try {
-        if (isValid()) {
-            startCountdown();
+    const isValid = await validateUserStatus();
+    if (!isValid) {
+        return;
+    }
 
-            const result = await sendverificationCode();
-            const { code } = result.data;
-            if (code === constant.ResponseCode.Success) {
-                showReminder('驗證碼已發送');
-            }
+    try {
+        showLoading();
+        startCountdown();
+
+        const result = await sendverificationCode();
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('驗證碼已發送');
         }
     } catch (error) {
         console.error('Fetching API  Error: ', error);
+    } finally {
+        hideLoading();
     }
 };
 

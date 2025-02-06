@@ -169,7 +169,6 @@ watch(
                             :activeTabProp="activeIndex"
                             @openPopupMidair="openPopupMidair"
                             @close="closePopup"
-                            class="text-[#faf9fa]"
                         />
                     </div>
                 </div>

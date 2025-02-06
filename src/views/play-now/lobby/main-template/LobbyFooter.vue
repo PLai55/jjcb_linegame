@@ -11,9 +11,9 @@ import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import PopupBox from '@/components/feedback/PopupBox_test';
 import FooterIcon from '../components/footer/FooterIcon';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
-
-const emit = defineEmits(['componentLoaded']);
-const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
+import { Lock } from 'lucide-vue-next';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { showReminder } from '@/components/popup/popupService';
 
 const menuItems = shallowRef([
     {
@@ -22,13 +22,15 @@ const menuItems = shallowRef([
         content: defineAsyncComponent(
             () => import('../nav-views/Promotions.vue')
         ),
-        title: ['活動', '公告']
+        title: ['活動', '公告'],
+        vip: 0
     },
     {
         icon: 'gift',
         text: '贈禮',
         content: defineAsyncComponent(() => import('../v1/nav-views/Gift.vue')),
-        title: '贈禮'
+        title: '贈禮',
+        vip: 2
     },
     {
         icon: 'shop',
@@ -36,7 +38,8 @@ const menuItems = shallowRef([
         content: markRaw(
             defineAsyncComponent(() => import('../v1/nav-views/Charge.vue'))
         ),
-        title: '商城'
+        title: '商城',
+        vip: 0
     },
     {
         icon: 'chat',
@@ -44,16 +47,25 @@ const menuItems = shallowRef([
         content: markRaw(
             defineAsyncComponent(() => import('@/components/chat/Chat.vue'))
         ),
-        title: '聊天'
+        title: '聊天',
+        vip: 0
     },
     {
         icon: 'profile',
         text: '我的',
         content: defineAsyncComponent(() => import('../v1/nav-views/Mine.vue')),
         title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
-        defaultActiveIndex: 0
+        defaultActiveIndex: 0,
+        vip: 0
     }
 ]);
+
+const emit = defineEmits(['componentLoaded']);
+
+const { getVIPLevel } = useUserInfoStore();
+const myVipLevel = computed(() => {
+    return getVIPLevel();
+});
 
 const currentTitleText = ref(null);
 const currentTitle = ref(null);
@@ -62,6 +74,7 @@ const currentContent = shallowRef(null);
 const showPopup = ref(false);
 const setReturnable = ref(false);
 const activeIndex = ref(0);
+const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
 
 const showPopupMidair = ref(false);
 const midairCurrentTitle = ref(null);
@@ -76,7 +89,21 @@ function setReturnableStatus(bool) {
     setReturnable.value = bool;
 }
 
-function openPopup(item) {
+async function openPopup(item) {
+    if (item.vip > myVipLevel.value) {
+        await showReminder('VIP等級不足，無法使用該功能').then(() => {
+            openPopupMidair(
+                'VIP',
+                defineAsyncComponent(
+                    () =>
+                        import(
+                            '@/views/play-now/lobby/v1/nav-views/VipInfo.vue'
+                        )
+                )
+            );
+        });
+        return;
+    }
     if (isSoundsOpen.value) {
         menuBtnSound.currentTime = 0;
         menuBtnSound.play();
@@ -174,6 +201,11 @@ const currentLevel = computed(() => {
     return pageStack.value[pageStack.value.length - 1].level;
 });
 
+const isEnabled = (item) => {
+    const myVipLevel = getVIPLevel();
+    return myVipLevel >= item.vip;
+};
+
 onMounted(async () => {
     emit('componentLoaded');
 });
@@ -187,7 +219,7 @@ onMounted(async () => {
                     v-for="item in menuItems"
                     :key="item.text"
                     @click="openPopup(item)"
-                    class="menu-item"
+                    class="menu-item relative"
                 >
                     <component
                         :is="FooterIcon"
@@ -206,6 +238,13 @@ onMounted(async () => {
                         class="text relative font-bold text-[#a5937e] text-[12px] font-stretch-90"
                     >
                         {{ item.text }}
+                    </div>
+                    <div
+                        v-if="!isEnabled(item)"
+                        class="absolute flex items-center px-2 rounded-md bg-gradient-yellow"
+                    >
+                        <Lock class="w-3 h-3 mr-0.5" />
+                        <span class="text-xs font-bold">VIP{{ item.vip }}</span>
                     </div>
                 </div>
             </nav>
