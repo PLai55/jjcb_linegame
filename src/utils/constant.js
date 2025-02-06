@@ -103,6 +103,6 @@ export default {
         Pending: 'pending',
         Received: 'received',
         Expired: 'expired',
-        Recycle: 'recycle'
+        Recycled: 'recycled'
     }
 };
