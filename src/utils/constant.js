@@ -3,6 +3,7 @@ export default {
         Success: 0,
         Fail: 1,
         ErrorCodeRequestData: 2,
+        ErrorCodeErrorJWT: 4,
         ErrorCodePermission: 6,
         ErrorCodeUserNotExist: 34,
         ErrorCodeErrorPassword: 39,
@@ -97,5 +98,11 @@ export default {
         Offline: 0,
         Online: 1,
         MainTain: 2
+    },
+    GiftState: {
+        Pending: 'pending',
+        Received: 'received',
+        Expired: 'expired',
+        Recycle: 'recycle'
     }
 };

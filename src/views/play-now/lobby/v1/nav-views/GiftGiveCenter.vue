@@ -1,9 +1,10 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import { list } from '@/api/v1/gift';
+import { list, recycle } from '@/api/v1/gift';
 import { formatWithCommas } from '@/utils/common';
 import { format } from 'date-fns';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import constant from '@/utils/constant';
 
 const myGivenGiftList = ref([]);
 
@@ -17,6 +18,7 @@ const getGiftList = async () => {
         const { data } = result.data;
         const sendList = data.map((d) => {
             return {
+                id: d.id,
                 time: d.send_time,
                 reciverName: d.receiver_nickname,
                 amount: d.gift_content.amount_apy,
@@ -31,15 +33,34 @@ const getGiftList = async () => {
         hideLoading();
     }
 };
+
+const confirmRecover = async (id) => {
+    try {
+        showLoading();
+        const result = await recycle({
+            gift_id: id
+        });
+
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('收回成功').then(async () => {
+                await getGiftList();
+            });
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+    }
+};
+
 onMounted(async () => {
     await getGiftList();
 });
 </script>
 
 <template>
-    <div
-        class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px]"
-    >
+    <div class="w-full h-full px-1.5 text-gray-200 text-[13px]">
         <div v-if="myGivenGiftList.length">
             <div
                 class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
@@ -60,7 +81,19 @@ onMounted(async () => {
                 <div class="flex-1 basis-10">
                     {{ formatWithCommas(item.amount, 0) }}
                 </div>
-                <div class="flex-1">{{ item.status }}</div>
+                <div class="flex-1">
+                    <span v-if="item.status === constant.GiftState.Pending">
+                        待玩家接收
+                    </span>
+                    <button
+                        v-else-if="item.status === constant.GiftState.Expired"
+                        type="button"
+                        @click="confirmRecover(item.id)"
+                    >
+                        收回
+                    </button>
+                    <span v-else>已送出</span>
+                </div>
             </div>
         </div>
         <div v-else class="h-full flex justify-center items-center">
