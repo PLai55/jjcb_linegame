@@ -32,10 +32,12 @@ fetchService.interceptors.response.use(
     (response) => response,
     (error) => {
         const uStore = useUserInfoStore();
+
+        console.log('error>>>', error);
         // 重複登入
         if (
             error.response &&
-            error.response.data.code === constant.ResponseCode.ErrorJWT
+            error.response.data.code === constant.ResponseCode.ErrorCodeErrorJWT
         ) {
             uStore.isDuplicateLogin = true;
             console.error('重複登入');

@@ -3,6 +3,7 @@ export default {
         Success: 0,
         Fail: 1,
         ErrorCodeRequestData: 2,
+        ErrorCodeErrorJWT: 4,
         ErrorCodePermission: 6,
         ErrorCodeUserNotExist: 34,
         ErrorCodeErrorPassword: 39,
