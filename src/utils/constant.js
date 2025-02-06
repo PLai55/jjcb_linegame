@@ -2,9 +2,13 @@ export default {
     ResponseCode: {
         Success: 0,
         Fail: 1,
-        ErrorLocal: 2,
-        ErrorPermission: 3,
-        ErrorJWT: 4,
+        ErrorCodeRequestData: 2,
+        ErrorCodeErrorJWT: 4,
+        ErrorCodePermission: 6,
+        ErrorCodeUserNotExist: 34,
+        ErrorCodeErrorPassword: 39,
+        ErrorCodeUserVipNotEnough: 55,
+        ErrorCodeUserAmountNotEnough: 72,
         /** Web Sokcet Error Code */
         ErrCodeCommonFailed: 813, // 通用錯誤碼
         ErrCodeParseFailed: 814, // 參數解析錯誤
@@ -24,6 +28,10 @@ export default {
         ErrCodeUserVipNotEnough: 828 // 用戶VIP等級不夠
     },
     ErrorCodeMessage: {
+        34: '玩家不存在',
+        39: '密碼錯誤',
+        55: 'VIP等級不足',
+        72: '餘額不足',
         813: '操作錯誤',
         814: '參數解析錯誤',
         815: '連線關閉',
@@ -76,6 +84,10 @@ export default {
             label: '捕魚'
         }
     ],
+    GiftStatus: {
+        enabled: 1,
+        disabled: 2
+    },
     FriendState: {
         Pending: 0, // 邀請人等待被確認
         WaitConfirm: 1, // 被邀請人等待確認
@@ -86,5 +98,11 @@ export default {
         Offline: 0,
         Online: 1,
         MainTain: 2
+    },
+    GiftState: {
+        Pending: 'pending',
+        Received: 'received',
+        Expired: 'expired',
+        Recycled: 'recycled'
     }
 };

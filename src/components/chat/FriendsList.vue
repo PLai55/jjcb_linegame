@@ -1,5 +1,5 @@
 <script setup>
-import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
+import { computed, defineAsyncComponent, markRaw, onMounted, ref } from 'vue';
 import { add, del, confrim } from '@/api/v1/friend';
 import { search } from '@/api/v1/member/member';
 import { useChatUtils } from '@/composables/useChatUtils';
@@ -16,7 +16,8 @@ const { getFriendList, friendList, isAlreadyFriend, isPrivateChatEnabled } =
     useChatUtils();
 
 const props = defineProps({
-    navigateToPage: Function
+    navigateToPage: Function,
+    setReturnable: Function
 });
 
 const emit = defineEmits(['startPrivateChat', 'openPopupMidair']);
@@ -175,15 +176,15 @@ const closeUserOptions = () => {
     showPopupMenu.value = false;
 };
 
-const goSendGiftPage = () => {
+const goSendGiftPage = (friend) => {
     props.navigateToPage({
-        icon: 'gift',
-        text: '贈禮',
+        title: '贈禮',
         content: defineAsyncComponent(
             () => import('@/views/play-now/lobby/v1/nav-views/Gift.vue')
         ),
-        title: '贈禮'
+        pageData: friend
     });
+    props.setReturnable(true);
 };
 
 const closeAddFriendPop = () => {
@@ -309,7 +310,7 @@ const closeAddFriendPop = () => {
                                     "
                                     class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
                                     type="button"
-                                    @click="goSendGiftPage"
+                                    @click="goSendGiftPage(friend)"
                                 >
                                     贈禮
                                 </button>

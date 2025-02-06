@@ -19,15 +19,25 @@ export const receive = async (params) => {
 
 // 設定贈禮密碼
 export const setPassword = async (params) => {
-    return fetchService.post(`${path}/setassword`, params);
+    return fetchService.post(`${path}/setpassword`, params);
 };
 
 // 修改贈禮密碼
-export const sendverifyicationCode = async (params) => {
-    return fetchService.post(`${path}/sendverifyicationCode`, params);
+export const sendverificationCode = async (params) => {
+    return fetchService.post(`${path}/sendverificationCode`, params);
 };
 
 // 關閉贈禮密碼
 export const modifyPasswordstatus = async (params) => {
     return fetchService.post(`${path}/modifypasswordstatus`, params);
+};
+
+// 贈禮資訊
+export const info = async () => {
+    return fetchService.post(`${path}/info`);
+};
+
+// 收回過期禮物
+export const recycle = async (params) => {
+    return fetchService.post(`${path}/recycle`, params);
 };

@@ -2,8 +2,9 @@ import fetchService from '@/api/v1/fetchService';
 const path = 'api/v1/account';
 
 export const lineAuth = async () => {
+    const currentUrl = encodeURIComponent(window.location.href);
     const clientId = import.meta.env.VITE_LINE_CLIENT_ID;
-    const state = 'noCSRF';
+    const state = encodeURIComponent(currentUrl);
     const scope = 'profile openid email';
     const redirectUri = window.location.pathname.includes('/play-now')
         ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI

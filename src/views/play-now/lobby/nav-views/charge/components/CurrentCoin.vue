@@ -1,48 +1,20 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted } from 'vue';
 import coinIcon from '@/assets/images/play-now/icon-coin-01.png';
-import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
-import { myMoney } from '@/api/member/wallet/myMoney';
-import { useAuthStore } from '@/stores/useAuthStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
+import { formatWithCommas } from '@/utils/common';
 
-const authStore = useAuthStore();
-const token = authStore.token;
-const { updateUserInformation } = useUserInfoStore();
+const { updateCoin } = useUserInfoStore();
 
 const coin = computed(() => {
     const { officialProfile } = storeToRefs(useUserInfoStore());
     return officialProfile.value.amountPay;
 });
-const money = ref(0);
-
-const getMoneyBackFirst = async () => {
-    try {
-        await requestGameMoneyBack(token);
-    } catch (error) {
-        console.error('Fetching API Error: ', error);
-    }
-};
-
-const getMyMoney = async () => {
-    try {
-        const response = await myMoney(token);
-        // console.log('myMoney API response:', response);
-
-        if (response.status === 'ok') {
-            money.value = response.data.money;
-        }
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
-};
 
 onMounted(async () => {
     try {
-        await updateUserInformation();
-        // await getMoneyBackFirst();
-        // await getMyMoney();
+        await updateCoin();
     } catch (error) {
         console.error('Fetching API Error: ', error);
     }
@@ -59,7 +31,7 @@ onMounted(async () => {
             </div>
             <div class="flex flex-col place-items-start leading-4">
                 <div class="text-[#fff]">當前寶幣</div>
-                <div class="coin-text">{{ coin }} 點</div>
+                <div class="coin-text">{{ formatWithCommas(coin, 0) }} 點</div>
             </div>
         </div>
     </div>

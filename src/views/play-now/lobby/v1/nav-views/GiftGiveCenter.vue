@@ -1,37 +1,71 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
-import { list } from '@/api/v1/gift';
+import { list, recycle } from '@/api/v1/gift';
+import { formatWithCommas } from '@/utils/common';
+import { format } from 'date-fns';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { showReminder } from '@/components/popup/popupService';
 
+const { updateCoin } = useUserInfoStore();
 const myGivenGiftList = ref([]);
 
 const getGiftList = async () => {
     try {
+        showLoading();
         const result = await list({
             type: 'sent'
         });
 
+        const { data } = result.data;
+        const sendList = data.map((d) => {
+            return {
+                id: d.id,
+                time: d.send_time,
+                reciverName: d.receiver_nickname,
+                amount: d.gift_content.amount_apy,
+                status: d.status,
+                isExpired: d.is_expired
+            };
+        });
+
+        myGivenGiftList.value = sendList;
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+    }
+};
+
+const confirmRecover = async (id) => {
+    try {
+        showLoading();
+        const result = await recycle({
+            gift_id: id
+        });
+
         const { code } = result.data;
         if (code === constant.ResponseCode.Success) {
-            const list = result.data.data;
-            if (list) {
-                myGivenGiftList.value = list;
-            }
+            await showReminder('收回成功').then(async () => {
+                await updateCoin();
+                await getGiftList();
+            });
         }
     } catch (err) {
         console.error(err);
+    } finally {
+        hideLoading();
     }
 };
+
 onMounted(async () => {
     await getGiftList();
 });
 </script>
 
 <template>
-    <div
-        class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px]"
-    >
+    <div class="w-full h-full px-1.5 text-gray-200 text-[13px]">
         <div v-if="myGivenGiftList.length">
             <div
                 class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
@@ -43,21 +77,46 @@ onMounted(async () => {
             </div>
             <div
                 v-for="item in myGivenGiftList"
-                class="mb-1 w-[90%] text-center mx-auto flex justify-between"
+                class="mb-1 text-center mx-auto flex justify-between items-center px-2"
             >
                 <div class="flex-1 basis-5">
-                    {{ item.createdAt }}
+                    {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
                 </div>
-                <div class="flex-1 basis-10">{{ item.name }}</div>
-                <div class="flex-1 basis-10">{{ item.money }}</div>
-                <div class="flex-1">{{ item.statusDesc }}</div>
+                <div class="flex-1 basis-10">{{ item.reciverName }}</div>
+                <div class="flex-1 basis-10">
+                    {{ formatWithCommas(item.amount, 0) }}
+                </div>
+                <div class="flex-1">
+                    <span v-if="item.status === constant.GiftState.Pending">
+                        待玩家接收
+                    </span>
+                    <button
+                        v-else-if="
+                            item.isExpired &&
+                            item.status === constant.GiftState.Expired
+                        "
+                        type="button"
+                        class="text-sm bg-gradient-yellow px-2 py-1 text-coffee rounded-full"
+                        @click="confirmRecover(item.id)"
+                    >
+                        收回
+                    </button>
+                    <span
+                        v-else-if="
+                            item.isExpired &&
+                            item.status === constant.GiftState.Recycled
+                        "
+                    >
+                        已收回
+                    </span>
+                    <span v-else>已送出</span>
+                </div>
             </div>
         </div>
-        <div class="h-full flex justify-center items-center" v-else>
+        <div v-else class="h-full flex justify-center items-center">
             <span class="mb-20">目前尚未有紀錄</span>
         </div>
     </div>
-    <CurrentCoin />
 </template>
 
 <style scoped>
