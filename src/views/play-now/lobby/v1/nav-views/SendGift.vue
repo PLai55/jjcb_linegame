@@ -17,6 +17,7 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import BasePopup from '@/components/popup/BasePopup.vue';
+import { nowCoin } from '@/api/v1/member/member';
 
 const { friendList } = useChatUtils();
 
@@ -25,7 +26,7 @@ const props = defineProps({
     pageData: Object || null
 });
 
-const emit = defineEmits(['openPopupMidair', 'close']);
+const emit = defineEmits(['openPopupMidair', 'close', 'refreshCoin']);
 const uStore = useUserInfoStore();
 
 const sendGiftInfo = reactive({
@@ -145,7 +146,10 @@ const send = async () => {
 
         const { code } = result.data;
         if (code === constant.ResponseCode.Success) {
-            await showReminder('贈禮成功！');
+            await showReminder('贈禮成功！').then(async () => {
+                await uStore.updateCoin();
+                await getInfo();
+            });
         }
     } catch (error) {
         await showReminder('贈送失敗');
@@ -182,6 +186,11 @@ const getInfo = async () => {
     }
 };
 
+const closeSendGiftPasswordPopup = () => {
+    isShowGiftPwd.value = false;
+    giftPassword.value = '';
+};
+
 onMounted(async () => {
     await getInfo();
 
@@ -193,7 +202,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full h-full text-white text-[13px] flex flex-col gap-1"
+        class="w-11/12 mx-auto h-full text-white text-[13px] flex flex-col gap-1"
         @click="isShowFriendList = false"
     >
         <div class="element">
@@ -284,7 +293,7 @@ onMounted(async () => {
     <BasePopup
         v-model="isShowGiftPwd"
         title="請輸入贈禮密碼"
-        @close="isShowGiftPwd = false"
+        @close="closeSendGiftPasswordPopup"
     >
         <template #content>
             <form class="flex justify-center items-center px-10 my-4">
@@ -303,7 +312,6 @@ onMounted(async () => {
                     placeholder="請輸入贈禮密碼"
                     maxlength="8"
                     minlength="4"
-                    required
                 />
             </form>
         </template>
@@ -345,8 +353,6 @@ input {
 
 .element {
     display: flex;
-    padding-left: 30px;
-    padding-right: 30px;
     align-items: center;
     /* 第一個div靠左 */
     & > div:nth-child(1) {
