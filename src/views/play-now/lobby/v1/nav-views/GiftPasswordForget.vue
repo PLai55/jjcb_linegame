@@ -7,6 +7,7 @@ import { showReminder } from '@/components/popup/popupService';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { validateGiftPassword } from '@/utils/common';
 
 const emit = defineEmits(['openPopupMidair', 'close']);
 
@@ -54,15 +55,22 @@ const passwordError = ref('');
 
 // 檢查新密碼輸入是否一致
 watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
-    // 檢查兩個欄位都有值時才進行比對
-    if (newPwd && newPwdConfirm) {
-        if (newPwd !== newPwdConfirm) {
-            passwordError.value = '密碼不一致';
-        } else {
-            passwordError.value = '';
-        }
-    } else {
+    if (!newPwd || !newPwdConfirm) {
         passwordError.value = '';
+        return;
+    }
+
+    // 先檢查密碼格式是否正確
+    if (!validateGiftPassword.test(newPwd)) {
+        passwordError.value = '密碼格式錯誤，請輸入 4~8 碼英數字';
+        return;
+    }
+
+    // 檢查新密碼與確認密碼是否一致
+    if (newPwd !== newPwdConfirm) {
+        passwordError.value = '密碼不一致';
+    } else {
+        passwordError.value = ''; // 驗證通過
     }
 });
 
@@ -113,7 +121,9 @@ const confirm = async () => {
                 <input
                     type="password"
                     v-model="newPassword"
-                    placeholder="請輸入英文或數字4~8碼"
+                    minlength="4"
+                    maxlength="8"
+                    placeholder="請設定英文或數字共4~8碼"
                     autocomplete="new-password"
                 />
             </div>

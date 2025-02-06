@@ -28,30 +28,30 @@ const handleAdultAnswer = (value) => {
 
 <template>
     <div
-        class="max-w-[430px] w-full h-full flex justify-center items-center flex-col pt-[32px] pb-[16px] px-[24px]"
+        class="w-full h-full flex justify-center items-center flex-col pt-8 pb-4 px-6 text-white"
     >
-        <img src="@/assets/images/18.jpg" alt="" class="w-[64px] h-[64px]" />
-        <p class="mt-[24px]">
+        <img src="@/assets/images/18.jpg" alt="" class="w-16 h-16" />
+        <p class="mt-6 text-white">
             提醒 :
             本網站服務於遊戲軟體分級為限制級，使用本服務前請確認您已滿18歲。
         </p>
-        <div class="w-full flex justify-center items-center flex-row mt-[24px]">
+        <div class="w-full flex justify-center items-center flex-row mt-6">
             <GenericBtn
                 :size="`small`"
                 :text="`未滿18歲`"
                 :color="`purple`"
                 :btnFn="() => handleAdultAnswer(false)"
-                class="mt-[4px] ml-[12px]"
+                class="mt-1 ml-3"
             />
             <GenericBtn
                 :size="`small`"
                 :text="`已滿18歲`"
                 :color="`green`"
                 :btnFn="() => handleAdultAnswer(true)"
-                class="mt-[4px] ml-[12px]"
+                class="mt-1 ml-3"
             />
         </div>
-        <div class="flex justify-center items-center flex-row mt-[24px]">
+        <div class="flex justify-center items-center flex-row mt-6">
             <div class="btn-check">
                 <label for="no-show" class="checkbox-item">
                     <input
