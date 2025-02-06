@@ -6,6 +6,9 @@ import { format } from 'date-fns';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/popup/popupService';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+const { updateCoin } = useUserInfoStore();
 
 const myReceivedGiftList = ref([]);
 const getGiftList = async () => {
@@ -44,6 +47,7 @@ const confirmReceive = async (id) => {
         const { code } = result.data;
         if (code === constant.ResponseCode.Success) {
             await showReminder('領取成功').then(async () => {
+                await updateCoin();
                 await getGiftList();
             });
         }
