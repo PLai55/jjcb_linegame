@@ -232,7 +232,6 @@ onMounted(async () => {
                     </li>
                 </ul>
             </div>
-            <!-- <input placeholder="別的玩家暱稱" v-model="reciverName" /> -->
         </div>
         <div class="element">
             <div class="mb-5">贈禮分數：</div>

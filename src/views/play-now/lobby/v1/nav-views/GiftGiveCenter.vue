@@ -6,6 +6,7 @@ import { format } from 'date-fns';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { showReminder } from '@/components/popup/popupService';
 
 const { updateCoin } = useUserInfoStore();
 const myGivenGiftList = ref([]);
@@ -24,7 +25,8 @@ const getGiftList = async () => {
                 time: d.send_time,
                 reciverName: d.receiver_nickname,
                 amount: d.gift_content.amount_apy,
-                status: d.status
+                status: d.status,
+                isExpired: d.is_expired
             };
         });
 
@@ -89,12 +91,24 @@ onMounted(async () => {
                         待玩家接收
                     </span>
                     <button
-                        v-else-if="item.status === constant.GiftState.Expired"
+                        v-else-if="
+                            item.isExpired &&
+                            item.status === constant.GiftState.Expired
+                        "
                         type="button"
+                        class="text-sm bg-gradient-yellow px-2 py-1 text-coffee rounded-full"
                         @click="confirmRecover(item.id)"
                     >
                         收回
                     </button>
+                    <span
+                        v-else-if="
+                            item.isExpired &&
+                            item.status === constant.GiftState.Recycled
+                        "
+                    >
+                        已收回
+                    </span>
                     <span v-else>已送出</span>
                 </div>
             </div>

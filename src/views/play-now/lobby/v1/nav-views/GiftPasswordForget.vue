@@ -135,6 +135,8 @@ const confirm = async () => {
                         v-model="newPasswordConfirm"
                         placeholder="請再次輸入新密碼"
                         autocomplete="current-password"
+                        minlength="4"
+                        maxlength="8"
                     />
                     <span
                         v-if="passwordError"
