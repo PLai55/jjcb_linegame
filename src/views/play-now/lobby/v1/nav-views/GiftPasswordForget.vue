@@ -61,7 +61,7 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
     }
 
     // 先檢查密碼格式是否正確
-    if (!validateGiftPassword.test(newPwd)) {
+    if (!validateGiftPassword(newPwd)) {
         passwordError.value = '密碼格式錯誤，請輸入 4~8 碼英數字';
         return;
     }
@@ -135,6 +135,8 @@ const confirm = async () => {
                         v-model="newPasswordConfirm"
                         placeholder="請再次輸入新密碼"
                         autocomplete="current-password"
+                        minlength="4"
+                        maxlength="8"
                     />
                     <span
                         v-if="passwordError"

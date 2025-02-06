@@ -25,7 +25,8 @@ const getGiftList = async () => {
                 time: d.send_time,
                 giverName: d.giver_nickname,
                 amount: d.gift_content.amount_apy,
-                status: d.status
+                status: d.status,
+                isExpired: d.is_expired
             };
         });
 
@@ -94,6 +95,7 @@ onMounted(async () => {
                     >
                         待接收
                     </button>
+                    <span v-else-if="item.isExpired">已過期</span>
                     <span v-else>已接收</span>
                 </div>
             </div>
