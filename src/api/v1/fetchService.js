@@ -21,7 +21,6 @@ const fetchService = axios.create({
 fetchService.interceptors.request.use((config) => {
     const uStore = useUserInfoStore();
     const token = uStore.officialProfile.token;
-    console.log('token', `${token}`);
     if (token) {
         config.headers['pToken'] = token;
     }

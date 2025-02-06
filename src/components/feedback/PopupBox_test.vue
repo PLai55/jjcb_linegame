@@ -2,7 +2,6 @@
 import { ref, computed, watch, onMounted } from 'vue';
 import { ChevronLeftIcon, X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
-import background from '@/assets/images/play-now/login-board.png';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
@@ -201,7 +200,7 @@ watch(
                             v-show="!backBtnOutAnimate"
                             class="btn-close font-extrabold w-[120px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
-                            <button @click="handleBack" class="">
+                            <button @click="handleBack">
                                 <ChevronLeftIcon
                                     :class="'inline -ml-2 mb-[4px]'"
                                 />

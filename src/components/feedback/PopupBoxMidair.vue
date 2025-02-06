@@ -101,7 +101,7 @@ watch(
     <!-- Mask -->
     <div
         v-if="isOpen"
-        class="max-w-inherit w-full h-full z-100 fixed top-0 left-0 right-0 bottom-0 m-auto flex flex-col items-center justify-center text-center backdrop-blur-[5px] bg-[rgba(69,34,1,0.16)]"
+        class="max-w-inherit w-full h-full z-30 fixed top-0 left-0 right-0 bottom-0 m-auto flex flex-col items-center justify-center text-center backdrop-blur-[5px] bg-[rgba(69,34,1,0.16)]"
     >
         <div class="w-full h-full m-auto relative">
             <Transition enter-active-class="animate__animated animate__zoomIn">
@@ -140,7 +140,7 @@ watch(
 
                         <div
                             v-if="isTitleArray"
-                            class="relative header-box w-[90%] mx-auto flex justify-center items-center flex-row gap-2 py-2"
+                            class="relative header-box mx-auto flex justify-center items-center flex-row gap-2 py-2"
                             :class="`${hasTitle ? 'pt-4' : ''}`"
                         >
                             <div

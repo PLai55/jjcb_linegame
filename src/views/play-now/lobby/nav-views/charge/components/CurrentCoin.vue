@@ -6,6 +6,7 @@ import { myMoney } from '@/api/member/wallet/myMoney';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
+import { formatWithCommas } from '@/utils/common';
 
 const authStore = useAuthStore();
 const token = authStore.token;
@@ -59,7 +60,7 @@ onMounted(async () => {
             </div>
             <div class="flex flex-col place-items-start leading-4">
                 <div class="text-[#fff]">當前寶幣</div>
-                <div class="coin-text">{{ coin }} 點</div>
+                <div class="coin-text">{{  formatWithCommas(coin, 0) }} 點</div>
             </div>
         </div>
     </div>

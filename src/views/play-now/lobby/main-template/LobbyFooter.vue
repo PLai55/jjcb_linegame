@@ -10,11 +10,9 @@ import {
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import PopupBox from '@/components/feedback/PopupBox_test';
 import FooterIcon from '../components/footer/FooterIcon';
-import { useLoading } from '@/vue-hooks/useLoading';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 
 const emit = defineEmits(['componentLoaded']);
-const { isLoaded } = useLoading('banner', emit);
 const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
 
 const menuItems = shallowRef([
@@ -43,8 +41,8 @@ const menuItems = shallowRef([
     {
         icon: 'chat',
         text: '聊天',
-        content: defineAsyncComponent(
-            () => import('@/components/chat/Chat.vue')
+        content: markRaw(
+            defineAsyncComponent(() => import('@/components/chat/Chat.vue'))
         ),
         title: '聊天'
     },
