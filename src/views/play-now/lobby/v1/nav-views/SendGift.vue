@@ -111,12 +111,17 @@ const validSendGift = async () => {
         return false;
     }
 
-    if (giftAmount.value > sendGiftInfo.amount) {
+    if (giftAmount.value > sendGiftInfo.baseGiftAmount) {
         await showReminder('持有分數不足於最低贈禮分數20,000');
         return false;
     }
     if (giftAmount.value > sendGiftInfo.giftAmountLimit) {
         await showReminder('贈禮分數不可大於可贈分數總數');
+        return false;
+    }
+
+    if (sendGiftInfo.amount < sendGiftInfo.blockAmount) {
+        await showReminder('餘額不足');
         return false;
     }
 

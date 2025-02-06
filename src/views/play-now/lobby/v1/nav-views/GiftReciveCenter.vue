@@ -1,6 +1,11 @@
 <script setup>
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { ref, onMounted } from 'vue';
+import { list, receive } from '@/api/v1/gift';
+import { format } from 'date-fns';
+import { formatWithCommas } from '@/utils/common';
+import constant from '@/utils/constant';
+import { showReminder } from '@/components/popup/popupService';
 
 const myReceivedGiftList = ref([]);
 const getGiftList = async () => {
@@ -13,8 +18,9 @@ const getGiftList = async () => {
         const { data } = result.data;
         const recivedList = data.map((d) => {
             return {
+                id: d.id,
                 time: d.send_time,
-                reciverName: d.receiver_nickname,
+                giverName: d.giver_nickname,
                 amount: d.gift_content.amount_apy,
                 status: d.status
             };
@@ -28,15 +34,33 @@ const getGiftList = async () => {
     }
 };
 
+const confirmReceive = async (id) => {
+    try {
+        showLoading();
+        const result = await receive({
+            gift_id: id
+        });
+
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('領取成功').then(async () => {
+                await getGiftList();
+            });
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+    }
+};
+
 onMounted(async () => {
     await getGiftList();
 });
 </script>
 
 <template>
-    <div
-        class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px]"
-    >
+    <div class="w-full h-full text-gray-200 text-[13px]">
         <div v-if="myReceivedGiftList.length">
             <div
                 class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
@@ -48,11 +72,26 @@ onMounted(async () => {
             </div>
             <div
                 v-for="item in myReceivedGiftList"
-                class="mb-1 w-[90%] text-center mx-auto flex justify-between"
+                class="mb-1 w-[90%] text-center mx-auto flex items-center justify-between"
             >
-                <div class="flex-1 basis-10">{{ item.name }}</div>
-                <div class="flex-1 basis-10">{{ item.money }}</div>
-                <div class="flex-1">{{ item.statusDesc }}</div>
+                <div class="flex-1 basis-5">
+                    {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
+                </div>
+                <div class="flex-1 basis-10">{{ item.giverName }}</div>
+                <div class="flex-1 basis-10">
+                    {{ formatWithCommas(item.amount, 0) }}
+                </div>
+                <div class="flex-1">
+                    <button
+                        v-if="item.status === 'pending'"
+                        type="button"
+                        class="text-sm bg-gradient-yellow p-1 text-coffee rounded-full"
+                        @click="confirmReceive(item.id)"
+                    >
+                        待接收
+                    </button>
+                    <span v-else>已接收</span>
+                </div>
             </div>
         </div>
         <div class="h-full flex justify-center items-center" v-else>

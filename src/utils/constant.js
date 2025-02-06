@@ -98,5 +98,11 @@ export default {
         Offline: 0,
         Online: 1,
         MainTain: 2
+    },
+    GiftState: {
+        Pending: 'pending',
+        Received: 'received',
+        Expired: 'expired',
+        Recycle: 'recycle'
     }
 };
