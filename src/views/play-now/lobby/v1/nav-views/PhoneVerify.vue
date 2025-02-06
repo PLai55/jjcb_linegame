@@ -8,6 +8,8 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useCountdownStore } from '@/stores/useCountdownStore';
 import { storeToRefs } from 'pinia';
 import { showReminder } from '@/components/popup/popupService';
+import constant from '@/utils/constant';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const emit = defineEmits(['componentLoaded']);
 const uStore = useUserInfoStore();
@@ -78,9 +80,15 @@ const getPhoneSMS = async () => {
 
     try {
         startCountdown();
-        await api.sendSMS({
+
+        const result = await api.sendSMS({
             phone: phoneInput.value
         });
+
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('驗證碼已發送');
+        }
     } catch (error) {
         console.error('Fetching changePhone API failed:', error);
     }
@@ -97,6 +105,7 @@ const verifyPhoneHandler = async () => {
     }
 
     try {
+        showLoading();
         const result = await api.verifySMS({
             code: verifyCode.value,
             phone: phoneInput.value
@@ -111,8 +120,10 @@ const verifyPhoneHandler = async () => {
             });
         }
     } catch (error) {
-        showReminder('綁定失敗');
+        showReminder('驗證碼錯誤，請重新操作');
         console.error('Fetching verifyPhone API failed:', error);
+    } finally {
+        hideLoading();
     }
 };
 
