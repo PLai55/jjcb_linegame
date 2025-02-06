@@ -61,7 +61,8 @@ export const useUserInfoStore = defineStore('userInfo', {
                 newProfile.is_fortune_gold ?? null;
             this.officialProfile.isNewRegister =
                 newProfile.is_new_register ?? null;
-            this.officialProfile.giftStatus = newProfile.gift_password_status || null
+            this.officialProfile.giftStatus =
+                newProfile.gift_password_status || null;
         },
         setLineProfile(newProfile) {
             this.lineProfile.userId = newProfile.userId || '';
@@ -109,13 +110,14 @@ export const useUserInfoStore = defineStore('userInfo', {
         // 更新錢包
         async updateCoin() {
             try {
-                const result = await exchangeCoin();
+                const result = await nowCoin();
                 const { code } = result.data;
 
                 if (code === constant.ResponseCode.Success) {
                     const { data } = result.data;
 
-                    this.setOfficialProfile(data);
+                    this.officialProfile.amountFree = data.amount_free;
+                    this.officialProfile.amountPay = data.amount_pay;
                 }
             } catch (err) {
                 console.error(err);
