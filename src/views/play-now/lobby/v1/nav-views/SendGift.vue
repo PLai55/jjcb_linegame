@@ -16,6 +16,7 @@ import { formatWithCommas } from '@/utils/common';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
+import BasePopup from '@/components/popup/BasePopup.vue';
 
 const { friendList } = useChatUtils();
 
@@ -38,8 +39,10 @@ const sendGiftInfo = reactive({
 });
 
 const isShowFriendList = ref(false);
+const isShowGiftPwd = ref(false);
 const reciver = ref(null);
 const giftAmount = ref(0);
+const giftPassword = ref('');
 
 const handleGiftAmount = () => {
     if (giftAmount.value < sendGiftInfo.baseGiftAmount) {
@@ -89,24 +92,25 @@ const openSetGiftPassword = () => {
     );
 };
 
+const openGiftPwdPopup = async () => {
+    if (!reciver.value) {
+        await showReminder('請選擇收禮玩家');
+        return;
+    }
+    isShowGiftPwd.value = true;
+};
+
 const handleSelectFriend = (friend) => {
     reciver.value = friend;
     isShowFriendList.value = false;
 };
 
 const validSendGift = async () => {
-    const uStore = useUserInfoStore();
-    if (uStore.officialProfile.giftStatus !== constant.GiftStatus.enabled) {
-        await showReminder('請先設定贈禮密碼').then(() => {
-            openSetGiftPassword();
-        });
+    if (!giftPassword.value) {
+        await showReminder('請輸入贈禮密碼');
         return false;
     }
 
-    if (!reciver.value) {
-        await showReminder('請輸入收禮玩家暱稱');
-        return false;
-    }
     if (giftAmount.value > sendGiftInfo.amount) {
         await showReminder('持有分數不足於最低贈禮分數20,000');
         return false;
@@ -126,9 +130,12 @@ const send = async () => {
     }
 
     try {
+        isShowGiftPwd.value = false;
+        showLoading();
         const result = await give({
             amount_pay: giftAmount.value * 1,
-            nickname: reciver.value.friend_nickname
+            nickname: reciver.value.friend_nickname,
+            password: giftPassword.value
         });
 
         const { code } = result.data;
@@ -138,6 +145,8 @@ const send = async () => {
     } catch (error) {
         await showReminder('贈送失敗');
         console.error('Fetching API Error: ', error);
+    } finally {
+        hideLoading();
     }
 };
 
@@ -186,7 +195,7 @@ onMounted(async () => {
             <div>收禮玩家暱稱：</div>
             <div
                 class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
-                @click.stop="isShowFriendList = true"
+                @click.stop="isShowFriendList = !isShowFriendList"
             >
                 <span class="text-gray-300 flex-1">
                     {{ !reciver ? '請選擇好友' : reciver.friend_nickname }}
@@ -246,7 +255,7 @@ onMounted(async () => {
             <div>今日贈禮額度：</div>
             <div>{{ formatWithCommas(sendGiftInfo.todayLimit, 0) }}</div>
         </div>
-        <div class="flex w-full px-8 justify-between mt-2">
+        <div class="flex w-full mx-auto px-8 justify-center mt-2 gap-x-2">
             <GenericBtn
                 :size="'mini'"
                 :color="'blue'"
@@ -263,10 +272,42 @@ onMounted(async () => {
                 :size="'mini'"
                 :color="'green'"
                 :text="'贈禮'"
-                :btn-fn="send"
+                :btn-fn="openGiftPwdPopup"
             />
         </div>
     </div>
+    <BasePopup
+        v-model="isShowGiftPwd"
+        title="請輸入贈禮密碼"
+        @close="isShowGiftPwd = false"
+    >
+        <template #content>
+            <form class="flex justify-center items-center px-10 my-4">
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    autocomplete="username"
+                    aria-hidden="true"
+                    class="hidden"
+                />
+                <input
+                    type="password"
+                    v-model="giftPassword"
+                    autocomplete="new-password"
+                    placeholder="請輸入贈禮密碼"
+                    maxlength="8"
+                    minlength="4"
+                    required
+                />
+            </form>
+        </template>
+        <template #footer>
+            <div class="flex justify-center items-center my-4">
+                <GenericBtn :color="'green'" size="mini" :btn-fn="send" />
+            </div>
+        </template>
+    </BasePopup>
 </template>
 
 <style scoped>

@@ -8,6 +8,7 @@ import { setPassword, sendverificationCode } from '@/api/v1/gift';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { validateGiftPassword } from '@/utils/common';
 
 const props = defineProps({
     navigateToPage: Function
@@ -116,17 +117,23 @@ const confirm = async () => {
     }
 };
 
-// 檢查新密碼輸入是否一致
 watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
-    // 檢查兩個欄位都有值時才進行比對
-    if (newPwd && newPwdConfirm) {
-        if (newPwd !== newPwdConfirm) {
-            passwordError.value = '密碼不一致';
-        } else {
-            passwordError.value = '';
-        }
-    } else {
+    if (!newPwd || !newPwdConfirm) {
         passwordError.value = '';
+        return;
+    }
+
+    // 先檢查密碼格式是否正確
+    if (!validateGiftPassword(newPwd)) {
+        passwordError.value = '密碼格式錯誤，請輸入 4~8 碼英數字';
+        return;
+    }
+
+    // 檢查新密碼與確認密碼是否一致
+    if (newPwd !== newPwdConfirm) {
+        passwordError.value = '密碼不一致';
+    } else {
+        passwordError.value = ''; // 驗證通過
     }
 });
 </script>
@@ -137,7 +144,9 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
             <input
                 type="password"
                 v-model="newPassword"
-                placeholder="請輸入英文或數字4~8碼"
+                placeholder="請設定英文或數字共4~8碼"
+                minlength="4"
+                maxlength="8"
                 autocomplete="new-password"
             />
         </div>
@@ -148,6 +157,8 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
                     type="password"
                     v-model="newPasswordConfirm"
                     placeholder="請再次輸入新密碼"
+                    minlength="4"
+                    maxlength="8"
                     autocomplete="current-password"
                 />
                 <span
