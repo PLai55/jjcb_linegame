@@ -1,5 +1,12 @@
 <script setup>
-import { ref, defineAsyncComponent, onMounted, reactive, watch } from 'vue';
+import {
+    ref,
+    defineAsyncComponent,
+    onMounted,
+    reactive,
+    watch,
+    computed
+} from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { give, info } from '@/api/v1/gift';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -88,6 +95,14 @@ const handleSelectFriend = (friend) => {
 };
 
 const validSendGift = async () => {
+    const uStore = useUserInfoStore();
+    if (uStore.officialProfile.giftStatus !== constant.GiftStatus.enabled) {
+        await showReminder('請先設定贈禮密碼').then(() => {
+            openSetGiftPassword();
+        });
+        return false;
+    }
+
     if (!reciver.value) {
         await showReminder('請輸入收禮玩家暱稱');
         return false;
@@ -104,12 +119,12 @@ const validSendGift = async () => {
     return true;
 };
 
-// 贈禮 未完成
 const send = async () => {
-    if (!validSendGift()) {
-        console.log('flase');
+    const isValid = await validSendGift();
+    if (!isValid) {
         return;
     }
+
     try {
         const result = await give({
             amount_pay: giftAmount.value * 1,
