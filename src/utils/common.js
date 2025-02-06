@@ -43,3 +43,8 @@ export const getUserDevice = () => {
 
     return 'desktop'; // 電腦
 };
+
+export const validateGiftPassword = (password) => {
+    const passwordRegex = /^[A-Za-z0-9]{4,8}$/;
+    return passwordRegex.test(password);
+};

@@ -31,7 +31,7 @@ const confirm = async () => {
             });
         }
     } catch (error) {
-        console.error('Fetching API Error:', error);
+        showReminder(`${constant.ErrorCodeMessage[error.response.data.code]}`);
     }
 };
 </script>
