@@ -193,7 +193,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full h-full text-white text-[13px] flex flex-col gap-1"
+        class="w-11/12 mx-auto h-full text-white text-[13px] flex flex-col gap-1"
         @click="isShowFriendList = false"
     >
         <div class="element">
@@ -345,8 +345,6 @@ input {
 
 .element {
     display: flex;
-    padding-left: 30px;
-    padding-right: 30px;
     align-items: center;
     /* 第一個div靠左 */
     & > div:nth-child(1) {

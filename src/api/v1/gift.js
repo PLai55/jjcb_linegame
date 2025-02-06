@@ -36,3 +36,8 @@ export const modifyPasswordstatus = async (params) => {
 export const info = async () => {
     return fetchService.post(`${path}/info`);
 };
+
+// 收回過期禮物
+export const recycle = async (params) => {
+    return fetchService.post(`${path}/recycle`, params);
+};
