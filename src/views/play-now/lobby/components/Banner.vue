@@ -1,14 +1,12 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { onMounted } from 'vue';
 import { Volume2 } from 'lucide-vue-next';
 import { Carousel, Navigation, Slide } from 'vue3-carousel';
 import 'vue3-carousel/dist/carousel.css';
-import { announcement } from '@/api/kanban/announcement'; // 公告(跑馬燈)
-import { banner } from '@/api/kanban/banner'; // 輪播圖
 
 const emit = defineEmits(['componentLoaded']);
 
-const banners = ref([
+const banners = [
     {
         image: new URL(
             '@/assets/images/play-now/banner/banner_1.png',
@@ -23,56 +21,20 @@ const banners = ref([
         ),
         link: `${import.meta.env.VITE_OFFICIAL_URL}/`
     }
-]);
+];
 
-const announcements = ref([]);
-const getAnnouncement = async () => {
-    try {
-        const res = await announcement();
-        if (res.status === 'ok' && res.data?.list) {
-            announcements.value = res.data.list;
-        }
-    } catch (error) {
-        console.error('error', error);
-    }
-};
-
-const getBanneers = async () => {
-    try {
-        const res = await banner();
-        if (res.status === 'ok' && res.data?.list) {
-            banners.value = res.data.list;
-            // 預家載圖片
-            await preloadImages(res.data.list.map((banner) => banner.imageH5));
-        }
-    } catch (error) {
-        console.error('error', error);
-    }
-};
-
-const preloadImages = async (imageUrls) => {
-    const promises = imageUrls.map((url) => {
-        return new Promise((resolve, reject) => {
-            const img = new Image();
-            img.onload = resolve;
-            img.onerror = reject;
-            img.src = `${apiBaseUrl}/file/${url}`;
-        });
-    });
-    await Promise.all(promises);
-};
+const announcements = [
+    '金金財寶娛樂城例行性維護於每周二 10:00 ~ 12:00 柏金包活動開始囉，詳情請於金金財寶官網 linegame.9453vip.com 查閱 喜從天降! 天天玩，週週送高額寶幣!'
+];
 
 onMounted(() => {
     emit('componentLoaded');
-    getAnnouncement();
-    // getBanneers();
 });
 </script>
 
 <template>
     <div id="banner" class="w-full mt-14 h-fit">
         <Carousel :autoplay="3000" :wrap-around="true">
-            <!-- 將這裡的數字改為你想要的切換速度 -->
             <Slide v-for="(banner, index) in banners" :key="`banner__${index}`">
                 <a :href="banner.link" target="_blank">
                     <img :src="banner.image" alt="" />
@@ -100,7 +62,7 @@ onMounted(() => {
                                     :key="item.id"
                                     class="text"
                                 >
-                                    ✤ {{ item.title }} ✤
+                                    ✤ {{ item }} ✤
                                 </div>
                             </div>
                         </div>
@@ -132,60 +94,6 @@ onMounted(() => {
     left: 0;
     z-index: 0;
 }
-
-/* .news-ticker {
-    width: 100%;
-    height: 48px;
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-end;
-    flex-direction: row;
-    padding: 0 12px;
-    position: absolute;
-    bottom: 2px;
-    left: 0;
-    z-index: 8;
-    color: #fafafa;
-
-    .news {
-        width: 100%;
-        height: 24px;
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        flex-direction: row;
-
-        .marquee-container {
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: row;
-            position: relative;
-            width: 100%;
-        }
-
-        .marquee {
-            visibility: visible;
-            flex: 0 0 auto;
-            min-width: 100%;
-            z-index: 1;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            animation: slide 180s linear infinite;
-
-            .text {
-                display: inline-block;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-                font-size: 12px;
-                color: #fff8e4;
-                text-shadow: 1px 1px 0 rgba(69, 34, 1, 0.48);
-                margin-left: 8px;
-            }
-        }
-    }
-} */
 
 /* 跑馬燈容器 */
 .news-ticker {
@@ -219,7 +127,7 @@ onMounted(() => {
     white-space: nowrap;
     position: relative;
     min-width: 100%;
-    animation: marquee-scroll 20s linear infinite; /* 控制滾動速度 */
+    animation: marquee-scroll 25s linear infinite; /* 控制滾動速度 */
 }
 
 /* 單個文字區塊 */
@@ -247,7 +155,7 @@ onMounted(() => {
         transform: translateX(99%);
     }
     100% {
-        transform: translateX(-100%);
+        transform: translateX(-250%);
     }
 }
 
