@@ -6,7 +6,8 @@ import PrivateChat from '@/components/chat/PrivateChat.vue';
 import FriendsList from '@/components/chat/FriendsList.vue';
 
 const props = defineProps({
-    navigateToPage: Function
+    navigateToPage: Function,
+    setReturnable: Function
 });
 
 const emit = defineEmits(['openPopupMidair']);
@@ -70,6 +71,7 @@ const showVIPInfo = () => {
         <FriendsList
             v-else-if="activeTab === 2"
             :navigateToPage="props.navigateToPage"
+            :setReturnable="props.setReturnable"
             @startPrivateChat="startPrivateChat"
             @openPopupMidair="showVIPInfo"
         />

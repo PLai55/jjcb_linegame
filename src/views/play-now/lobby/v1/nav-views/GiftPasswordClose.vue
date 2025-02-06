@@ -1,46 +1,52 @@
 <script setup>
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { closeGiftPassword } from '@/api/member/gift/password/closeGiftPassword';
-import { useAuthStore } from '@/stores/useAuthStore';
+import { modifyPasswordstatus } from '@/api/v1/gift';
+import constant from '@/utils/constant';
+import { showReminder } from '@/components/popup/popupService';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
-const authStore = useAuthStore();
-const token = authStore.token;
-
-const emit = defineEmits(['openPopupMidair']);
+const emit = defineEmits(['openPopupMidair', 'close']);
 const password = defineModel('password');
 
 const confirm = async () => {
-    console.log('confirm');
+    if (!password.value) {
+        showReminder('請輸入贈禮密碼');
+        return;
+    }
 
     try {
-        const response = await closeGiftPassword(password.value, token);
-        console.log('closeGiftPassword API Response: ', response);
+        const result = await modifyPasswordstatus({
+            password: password.value,
+            passwordStatus: constant.GiftStatus.disabled
+        });
 
-        if (response.status === 'ok') {
-            emit(
-                'openPopupMidair',
-                null,
-                defineAsyncComponent(() => import('./GiftPwdSuccess.vue')),
-                {
-                    msg: '贈禮密碼已關閉'
-                }
-            );
-        } else {
-            alert(response.msg);
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            showReminder('贈禮密碼已關閉').then(() => {
+                const uStore = useUserInfoStore();
+                uStore.officialProfile.giftStatus =
+                    constant.GiftStatus.disabled;
+
+                emit('close');
+            });
         }
     } catch (error) {
-        console.error('Fetching API  Error: ', error);
+        console.error('Fetching API Error:', error);
     }
 };
 </script>
 <template>
-    <div
-        class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px] flex flex-col gap-1 px-24"
-    >
-        <div class="text-[16px]">輸入贈禮密碼</div>
-        <input class="mt-5" v-model="password" placeholder="請輸入贈禮密碼" />
+    <div class="flex flex-col gap-1">
+        <div class="my-5 w-2/3 mx-auto">
+            <p class="pb-2">請輸入贈禮密碼</p>
+            <input
+                type="password"
+                v-model="password"
+                placeholder="請輸入贈禮密碼"
+            />
+        </div>
         <GenericBtn
-            class="mt-10"
+            class="mt-2"
             color="green"
             size="mini"
             text="確定"

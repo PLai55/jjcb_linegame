@@ -45,7 +45,9 @@ export default {
                 lavenderBlush: '#cfb2fb',
                 royalPurple: '#764d8d',
                 amethyst: '#a96dca',
-                mediumGray: '#9b9b9b'
+                mediumGray: '#9b9b9b',
+                rosewood: '#80496a',
+                chocolateWine: '#522b33'
             },
             backgroundImage: {
                 official: "url('../src/assets/images/official/bg.jpg')",

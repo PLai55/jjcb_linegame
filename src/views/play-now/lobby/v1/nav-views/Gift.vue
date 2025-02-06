@@ -1,15 +1,21 @@
 <script setup>
 import { ref, defineAsyncComponent } from 'vue';
+import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
+
 import SendGift from './SendGift.vue';
 
-const emit = defineEmits(['openPopupMidair', 'close']);
-
-const activeTab = ref(0);
-
 const props = defineProps({
-    activeTabProp: Number
+    activeTabProp: Number,
+    navigateToPage: Function,
+    updateTitle: Function,
+    openPopup: Function,
+    setReturnable: Function,
+    pageData: Object || null
 });
 
+const emit = defineEmits(['openPopupMidair', 'close', 'emitParent']);
+
+const activeTab = ref(props.activeTabProp);
 const GiftReciveCenter = defineAsyncComponent(
     () => import('./GiftReciveCenter.vue')
 );
@@ -19,9 +25,7 @@ const GiftGiveCenter = defineAsyncComponent(
 </script>
 <template>
     <div class="max-w-[430px] w-full h-full content-wrapper">
-        <div class="text-lg text-white font-bold">即將開放，敬請期待</div>
-        <!-- API尚未完成 -->
-        <!-- <div class="tabs mt-8">
+        <div class="tabs w-4/5 text-sm flex gap-x-3 mb-4 mx-auto">
             <button
                 v-for="(tab, index) in ['贈禮', '贈禮中心', '收禮中心']"
                 :key="index"
@@ -32,9 +36,11 @@ const GiftGiveCenter = defineAsyncComponent(
             </button>
         </div>
 
-        <div class="w-full mt-[72px]">
+        <div class="w-full h-full">
             <SendGift
                 v-if="activeTab === 0"
+                :navigateToPage="props.navigateToPage"
+                :pageData="props.pageData"
                 @openPopupMidair="
                     (title, content, props) =>
                         emit('openPopupMidair', title, content, props)
@@ -43,8 +49,9 @@ const GiftGiveCenter = defineAsyncComponent(
             />
             <GiftGiveCenter v-else-if="activeTab === 1" />
             <GiftReciveCenter v-else-if="activeTab === 2" />
-        </div> -->
+        </div>
     </div>
+    <CurrentCoin />
 </template>
 
 <style scoped>
@@ -54,7 +61,7 @@ const GiftGiveCenter = defineAsyncComponent(
     position: relative;
     padding: 24px 0 32px 0;
 
-    .tabs {
+    /* .tabs {
         width: 100%;
         display: flex;
         gap: 12px;
@@ -64,7 +71,7 @@ const GiftGiveCenter = defineAsyncComponent(
         left: 10%;
         width: 80%;
         font-size: 14px;
-    }
+    } */
 
     .tabs button {
         flex: 1;
