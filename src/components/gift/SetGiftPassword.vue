@@ -57,7 +57,9 @@ const validateUserStatus = async () => {
         await showReminder('尚未完成手機驗證，請先完成手機驗證').then(() => {
             emit('close');
             props.navigateToPage({
-                content: defineAsyncComponent(() => import('./Mine.vue'))
+                content: defineAsyncComponent(
+                    () => import('@/views/play-now/lobby/v1/nav-views/Mine.vue')
+                )
             });
         });
         return false;

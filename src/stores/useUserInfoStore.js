@@ -2,7 +2,6 @@ import { getUserDevice } from '@/utils/common';
 import { information, nowCoin } from '@/api/v1/member/member';
 import { defineStore } from 'pinia';
 import constant from '@/utils/constant';
-import { exchangeCoin } from '@/api/v1/game/game';
 
 export const useUserInfoStore = defineStore('userInfo', {
     state: () => ({
@@ -90,7 +89,6 @@ export const useUserInfoStore = defineStore('userInfo', {
 
             localStorage.removeItem('token');
         },
-        /** 時程關係，先把個人資料相關的API都放在store */
         // 取個人資料快取
         async updateUserInformation() {
             try {
