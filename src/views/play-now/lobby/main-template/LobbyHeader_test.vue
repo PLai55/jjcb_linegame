@@ -27,6 +27,7 @@ import {
 import { formatWithCommas } from '@/utils/common';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
+import { exchangeCoin } from '@/api/v1/game/game';
 
 const item = shallowRef([
     {
@@ -267,9 +268,12 @@ const refreshCoin = async () => {
         if (refreshBtn) {
             refreshBtn.classList.add('rotate-animation');
         }
-        const { updateCoin } = useUserInfoStore();
-        await updateCoin();
 
+        const result = await exchangeCoin();
+
+        const { data } = result.data;
+
+        useUserInfoStore().setOfficialProfile(data);
         // 延遲移除動畫
         setTimeout(() => {
             if (refreshBtn) {
