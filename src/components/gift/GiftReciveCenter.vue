@@ -1,10 +1,8 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useGiftStore } from '@/stores/useGiftStore';
-import { storeToRefs } from 'pinia';
 import { format } from 'date-fns';
-import { receive } from '@/api/v1/gift';
+import { list, receive } from '@/api/v1/gift';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/popup/popupService';
@@ -12,16 +10,26 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const { updateCoin } = useUserInfoStore();
 
-const giftStore = useGiftStore();
-const { giftList } = storeToRefs(giftStore);
-
 const myReceivedGiftList = ref([]);
 const getGiftList = async () => {
     try {
         showLoading();
+        const result = await list({
+            type: 'received'
+        });
 
-        await giftStore.getGiftList('received');
-        myReceivedGiftList.value = giftList.value;
+        const { data } = result.data;
+        const recivedList = data.map((d) => {
+            return {
+                id: d.id,
+                time: d.send_time,
+                giverName: d.giver_nickname,
+                amount: d.gift_content.amount_apy,
+                status: d.status
+            };
+        });
+
+        myReceivedGiftList.value = recivedList;
     } catch (err) {
         console.error(err);
     } finally {
