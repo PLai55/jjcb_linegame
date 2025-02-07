@@ -208,8 +208,7 @@ onBeforeRouteLeave(async (to, from, next) => {
             ref="gameIframe"
             :src="activeGame.url"
             frameborder="0"
-            class="w-dvw h-dvh"
-            :class="{ 'pt-10': isLandscapeScreen }"
+            class="w-dvw h-dvh portrait:pt-10"
         ></iframe>
         <Loading v-if="isLoading" />
     </div>
