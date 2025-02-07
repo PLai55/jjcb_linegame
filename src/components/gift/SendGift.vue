@@ -1,5 +1,5 @@
 <script setup>
-import { ref, defineAsyncComponent, onMounted, reactive } from 'vue';
+import { ref, defineAsyncComponent, onMounted, reactive, computed } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { give, info } from '@/api/v1/gift';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -36,6 +36,10 @@ const isShowGiftPwd = ref(false);
 const reciver = ref(null);
 const giftAmount = ref(0);
 const giftPassword = ref('');
+
+const giftAmountFee = computed(() => {
+    return giftAmount.value * (sendGiftInfo.fee / 100);
+});
 
 const handleGiftAmount = () => {
     if (giftAmount.value < sendGiftInfo.baseGiftAmount) {
@@ -247,7 +251,7 @@ onMounted(async () => {
         </div>
         <div class="element">
             <div class="mb-5">贈禮分數：</div>
-            <div class="flex flex-col place-items-start">
+            <div class="flex flex-col">
                 <input
                     type="number"
                     v-model.trim="giftAmount"
@@ -256,7 +260,8 @@ onMounted(async () => {
                     @change="handleGiftAmount"
                 />
                 <div class="text-[#ec8a0c]">
-                    贈禮手續費：{{ sendGiftInfo.fee }} %
+                    贈禮手續費：
+                    {{ formatWithCommas(giftAmountFee, 0) }}
                 </div>
             </div>
         </div>
