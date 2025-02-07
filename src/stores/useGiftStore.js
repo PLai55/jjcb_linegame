@@ -14,7 +14,10 @@ export const useGiftStore = defineStore('gift', () => {
     });
 
     const hasExpiredGift = computed(() => {
-        return giftList.value.some((gift) => gift.isExpired);
+        return giftList.value.some(
+            (gift) =>
+                gift.isExpired && gift.status !== constant.GiftState.Recycled
+        );
     });
 
     const getGiftList = async (type) => {
