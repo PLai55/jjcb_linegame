@@ -24,9 +24,7 @@ export function showLoading() {
 export function hideLoading() {
     if (appInstance) {
         isVisible.value = false;
-        setTimeout(() => {
-            appInstance.unmount();
-            appInstance = null;
-        }, 300);
+        appInstance.unmount();
+        appInstance = null;
     }
 }

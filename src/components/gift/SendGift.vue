@@ -1,12 +1,5 @@
 <script setup>
-import {
-    ref,
-    defineAsyncComponent,
-    onMounted,
-    reactive,
-    watch,
-    computed
-} from 'vue';
+import { ref, defineAsyncComponent, onMounted, reactive, computed } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { give, info } from '@/api/v1/gift';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -17,7 +10,6 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import BasePopup from '@/components/popup/BasePopup.vue';
-import { nowCoin } from '@/api/v1/member/member';
 
 const { friendList } = useChatUtils();
 
@@ -44,6 +36,10 @@ const isShowGiftPwd = ref(false);
 const reciver = ref(null);
 const giftAmount = ref(0);
 const giftPassword = ref('');
+
+const giftAmountFee = computed(() => {
+    return giftAmount.value * (sendGiftInfo.fee / 100);
+});
 
 const handleGiftAmount = () => {
     if (giftAmount.value < sendGiftInfo.baseGiftAmount) {
@@ -94,6 +90,20 @@ const openSetGiftPassword = () => {
 };
 
 const openGiftPwdPopup = async () => {
+    if (uStore.officialProfile.giftStatus !== constant.GiftStatus.enabled) {
+        await showReminder('請先設定贈禮密碼').then(() => {
+            openSetGiftPassword();
+        });
+        return;
+    }
+    if (
+        sendGiftInfo.giftAmountLimit === 0 ||
+        sendGiftInfo.giftAmountLimit < sendGiftInfo.baseGiftAmount
+    ) {
+        await showReminder('當日可贈寶幣額度已達上限，請於明日重置後進行贈禮');
+        return;
+    }
+
     if (!reciver.value) {
         await showReminder('請選擇收禮玩家');
         return;
@@ -112,17 +122,15 @@ const validSendGift = async () => {
         return false;
     }
 
-    if (giftAmount.value > sendGiftInfo.baseGiftAmount) {
-        await showReminder('持有分數不足於最低贈禮分數20,000');
-        return false;
-    }
     if (giftAmount.value > sendGiftInfo.giftAmountLimit) {
-        await showReminder('贈禮分數不可大於可贈分數總數');
-        return false;
+        await showReminder(
+            '贈送的寶幣數量大於今日可贈禮的寶幣剩餘額度，請重新輸入'
+        );
+        return;
     }
 
-    if (sendGiftInfo.amount < sendGiftInfo.blockAmount) {
-        await showReminder('餘額不足');
+    if (giftAmount.value > sendGiftInfo.giftAmountLimit) {
+        await showReminder('贈禮分數不可大於可贈分數總數');
         return false;
     }
 
@@ -152,8 +160,22 @@ const send = async () => {
             });
         }
     } catch (error) {
-        await showReminder('贈送失敗');
-        console.error('Fetching API Error: ', error);
+        console.error(error);
+        if (
+            error.response.data.code ===
+            constant.ResponseCode.ErrorCodeErrorPassword
+        ) {
+            await showReminder('驗證碼錯誤，請重新操作');
+            return;
+        }
+
+        if (
+            error.response.data.code ===
+            constant.ResponseCode.ErrorCodeUserAmountNotEnough
+        ) {
+            await showReminder('持有分數不足');
+            return;
+        }
     } finally {
         hideLoading();
     }
@@ -235,7 +257,7 @@ onMounted(async () => {
         </div>
         <div class="element">
             <div class="mb-5">贈禮分數：</div>
-            <div class="flex flex-col place-items-start">
+            <div class="flex flex-col items-start">
                 <input
                     type="number"
                     v-model.trim="giftAmount"
@@ -244,7 +266,8 @@ onMounted(async () => {
                     @change="handleGiftAmount"
                 />
                 <div class="text-[#ec8a0c]">
-                    贈禮手續費：{{ sendGiftInfo.fee }} %
+                    贈禮手續費：
+                    {{ formatWithCommas(giftAmountFee, 0) }}
                 </div>
             </div>
         </div>

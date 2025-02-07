@@ -2,7 +2,6 @@ import { getUserDevice } from '@/utils/common';
 import { information, nowCoin } from '@/api/v1/member/member';
 import { defineStore } from 'pinia';
 import constant from '@/utils/constant';
-import { exchangeCoin } from '@/api/v1/game/game';
 
 export const useUserInfoStore = defineStore('userInfo', {
     state: () => ({
@@ -23,7 +22,9 @@ export const useUserInfoStore = defineStore('userInfo', {
             vip: null,
             phone: '',
             isFortuneGold: null,
-            giftStatus: null
+            giftStatus: null,
+            isExpiredGift: null,
+            isReceviedGift: null
         },
         lineProfile: {
             userId: '',
@@ -63,6 +64,10 @@ export const useUserInfoStore = defineStore('userInfo', {
                 newProfile.is_new_register ?? null;
             this.officialProfile.giftStatus =
                 newProfile.gift_password_status || null;
+            this.officialProfile.isExpiredGift =
+                newProfile.is_expired_gift ?? null;
+            this.officialProfile.isReceviedGift =
+                newProfile.is_recevied_gift ?? null;
         },
         setLineProfile(newProfile) {
             this.lineProfile.userId = newProfile.userId || '';
@@ -90,7 +95,6 @@ export const useUserInfoStore = defineStore('userInfo', {
 
             localStorage.removeItem('token');
         },
-        /** 時程關係，先把個人資料相關的API都放在store */
         // 取個人資料快取
         async updateUserInformation() {
             try {
@@ -125,6 +129,12 @@ export const useUserInfoStore = defineStore('userInfo', {
         },
         getVIPLevel() {
             return this.officialProfile.vip;
+        },
+        hasNewGfit() {
+            return (
+                this.officialProfile.isReceviedGift ||
+                this.officialProfile.isExpiredGift
+            );
         }
     },
     getters: {

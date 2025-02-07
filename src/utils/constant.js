@@ -10,22 +10,22 @@ export default {
         ErrorCodeUserVipNotEnough: 55,
         ErrorCodeUserAmountNotEnough: 72,
         /** Web Sokcet Error Code */
-        ErrCodeCommonFailed: 813, // 通用錯誤碼
-        ErrCodeParseFailed: 814, // 參數解析錯誤
-        ErrCodeConnectClose: 815, // 連線關閉
-        ErrCodeHandleError: 816, // 服務內部錯誤
-        ErrCodeDidNotInsert: 817, // 無法新增資料
-        ErrCodeDatabaseFailed: 818, // 資料庫錯誤
-        ErrCodeIMHandleError: 819, // 第三方報警錯誤
-        ErrCodeParamIlledge: 820, // 參數不合法
-        ErrCodeUnknowRPC: 821, // 沒有定義的命令
-        ErrCodeNoUser: 822, // 找不到這個用戶
-        ErrCodeUserOffLine: 823, // 用戶不在線上
-        ErrCodeUserNotInChannel: 824, // 用戶不在頻道內
-        ErrCodeUserNoData: 825, // 沒有資料
-        ErrCodeDatabaseParseRowsFailed: 826, // 資料庫資料解析錯誤
-        ErrCodeDidNotUpdate: 827, // 無法更新資料
-        ErrCodeUserVipNotEnough: 828 // 用戶VIP等級不夠
+        ErrorCodeCommonFailed: 813, // 通用錯誤碼
+        ErrorCodeParseFailed: 814, // 參數解析錯誤
+        ErrorCodeConnectClose: 815, // 連線關閉
+        ErrorCodeHandleError: 816, // 服務內部錯誤
+        ErrorCodeDidNotInsert: 817, // 無法新增資料
+        ErrorCodeDatabaseFailed: 818, // 資料庫錯誤
+        ErrorCodeIMHandleError: 819, // 第三方報警錯誤
+        ErrorCodeParamIlledge: 820, // 參數不合法
+        ErrorCodeUnknowRPC: 821, // 沒有定義的命令
+        ErrorCodeNoUser: 822, // 找不到這個用戶
+        ErrorCodeUserOffLine: 823, // 用戶不在線上
+        ErrorCodeUserNotInChannel: 824, // 用戶不在頻道內
+        ErrorCodeUserNoData: 825, // 沒有資料
+        ErrorCodeDatabaseParseRowsFailed: 826, // 資料庫資料解析錯誤
+        ErrorCodeDidNotUpdate: 827, // 無法更新資料
+        ErrorCodeUserVipNotEnough: 828 // 用戶VIP等級不夠
     },
     ErrorCodeMessage: {
         34: '玩家不存在',
@@ -104,5 +104,9 @@ export default {
         Received: 'received',
         Expired: 'expired',
         Recycled: 'recycled'
+    },
+    ScreenType: {
+        Protrait: 0,
+        Landscape: 1
     }
 };

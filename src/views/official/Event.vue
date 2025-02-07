@@ -76,7 +76,7 @@ watch(
 );
 
 onBeforeMount(async () => {
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem('token');
     if (token) {
         const parseToken = JSON.parse(token);
         await handleUserProfile(parseToken);
