@@ -12,10 +12,6 @@ const inPlayNowPage = computed(() => {
     return route.path.startsWith('/play-now');
 });
 
-const isEventImageShow = computed(
-    () => uStore.isLoggin && !route.path.startsWith('/event')
-);
-
 const scrollToTop = () => {
     window.scrollTo({
         top: 0,
@@ -31,11 +27,7 @@ const scrollToTop = () => {
             <!-- HomeLayout and Home -->
             <RouterView />
         </div>
-        <div
-            v-if="!inPlayNowPage"
-            class="flex flex-col fixed z-20"
-            :class="[isEventImageShow ? 'bottom-4' : 'bottom-36']"
-        >
+        <div v-if="!inPlayNowPage" class="flex flex-col fixed z-20 bottom-4">
             <RouterLink to="/topup-points">
                 <img
                     class="h-24 xl:h-32"
@@ -44,7 +36,6 @@ const scrollToTop = () => {
                 />
             </RouterLink>
             <RouterLink
-                v-show="isEventImageShow"
                 :to="{
                     name: 'event-birkin'
                 }"

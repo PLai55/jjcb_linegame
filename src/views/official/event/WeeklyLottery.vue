@@ -1,8 +1,6 @@
 <script setup>
-import { Lock } from 'lucide-vue-next';
 import SectionContent from '../components/event/SectionContent.vue';
-import { computed, reactive, ref } from 'vue';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { reactive, ref } from 'vue';
 import EventPharse from '@/views/official/components/event/EventPharse.vue';
 import EventTimeRange from '../components/event/EventTimeRange.vue';
 import EventNote from './EventNote.vue';

@@ -30,12 +30,6 @@ export const officialMenuItems = [
         label: '遊戲介紹'
     },
     {
-        path: '/topic',
-        name: 'topic',
-        component: () => import('@/views/official/Topic.vue'),
-        label: '主題介紹'
-    },
-    {
         path: '/operate',
         name: 'operate',
         component: () => import('@/views/official/Operate.vue'),

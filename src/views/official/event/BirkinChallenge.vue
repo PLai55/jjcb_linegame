@@ -12,6 +12,7 @@ import EventNote from './EventNote.vue';
 import { useAvatar } from '@/vue-hooks/useAvatar_new';
 import { invite } from '@/api/v1/event/event';
 import constant from '@/utils/constant';
+import { storeToRefs } from 'pinia';
 
 const events = [
     {
@@ -338,7 +339,7 @@ const eventPhase = reactive([
 ]);
 
 const uStore = useUserInfoStore();
-
+const { isLoggin } = storeToRefs(uStore);
 const activePhase = ref(null);
 const friendList = ref([]);
 const inviteCode = ref('');
@@ -415,199 +416,212 @@ onMounted(async () => {
                 :end-time="'2025/06/19 23:59:59'"
             />
             <EventPharse :pharseList="eventPhase" v-model="activePhase" />
+
             <div
                 class="bg-gradient-purpleBlush border-2 border-lavenderBlush rounded-xl p-4 flex flex-col gap-y-2"
             >
-                <div class="flex justify-between items-center px-8">
-                    <span class="flex items-center text-3xl font-bold gap-x-2">
-                        階段任務
-                    </span>
-                    <div class="flex items-center">
+                <template v-if="isLoggin">
+                    <div class="flex justify-between items-center px-8">
                         <span
-                            class="text-xl text-white font-bold text-shadow-lg"
+                            class="flex items-center text-3xl font-bold gap-x-2"
                         >
-                            總積分：
+                            階段任務
                         </span>
-                        <span class="text-lg text-sunnyYellow text-shadow-lg">
-                            累積中
-                            <!-- {{ formatWithCommas(0) }} -->
-                        </span>
+                        <div class="flex items-center">
+                            <span
+                                class="text-xl text-white font-bold text-shadow-lg"
+                            >
+                                總積分：
+                            </span>
+                            <span
+                                class="text-lg text-sunnyYellow text-shadow-lg"
+                            >
+                                累積中
+                                <!-- {{ formatWithCommas(0) }} -->
+                            </span>
+                        </div>
                     </div>
-                </div>
-                <SectionContent>
-                    <template #content>
-                        <div
-                            class="w-full flex flex-col xl:flex-row items-center gap-x-2 relative"
-                        >
-                            <template v-if="activePhaseContent">
-                                <img
-                                    class="w-fit h-fit mb-2"
-                                    :src="
-                                        getVIPImage(uStore.officialProfile.vip)
-                                    "
-                                    alt=""
-                                />
-                                <ul
-                                    class="w-full flex flex-col items-start gap-y-4"
-                                >
-                                    <li
-                                        v-for="(
-                                            mission, index
-                                        ) in activePhaseContent.missionList"
-                                        :key="`mission__${index}`"
-                                        class="w-full flex flex-col xs:flex-row items-center border-b border-b-gray-200 pb-4 xs:border-b-0"
-                                    >
-                                        <div
-                                            class="w-fit flex flex-col xs:flex-row xs:flex-1 items-center"
-                                        >
-                                            <p
-                                                class="flex items-center gap-x-1 xs:w-2/3 font-bold text-shadow-sm text-xl"
-                                                :class="{
-                                                    'text-gray-600':
-                                                        mission.isHighlight,
-                                                    'text-gray-300':
-                                                        !mission.isHighlight
-                                                }"
-                                            >
-                                                {{ `${mission.description}` }}
-                                                <Flame
-                                                    v-if="mission.isHighlight"
-                                                    :stroke-width="4"
-                                                    class="text-red-500 min-w-5 min-h-5"
-                                                />
-                                            </p>
-                                            <span
-                                                class="mx-1 my-2 xs:my-0 font-bold text-xl text-shadow-sm"
-                                                :class="{
-                                                    'text-gray-600':
-                                                        mission.isHighlight,
-                                                    'text-gray-300':
-                                                        !mission.isHighlight
-                                                }"
-                                            >
-                                                積分：{{
-                                                    formatWithCommas(
-                                                        mission.score[0]
-                                                    )
-                                                }}
-                                            </span>
-                                        </div>
-                                        <div
-                                            class="flex items-center w-fit text-shadow-sm font-bold text-lg"
-                                            :class="{
-                                                'text-gray-600':
-                                                    mission.isHighlight,
-                                                'text-gray-300':
-                                                    !mission.isHighlight
-                                            }"
-                                        >
-                                            <span>累積積分：</span>
-                                            <span>
-                                                累積中
-                                                <!-- {{ formatWithCommas(0) }} -->
-                                            </span>
-                                        </div>
-                                        <hr
-                                            class="block border-gray-200 xs:hidden"
-                                        />
-                                    </li>
-                                </ul>
-                                <div
-                                    v-if="activePhaseContent.isExpired"
-                                    class="absolute w-full h-full top-1/2 left-1/2 rounded-xl -translate-x-1/2 -translate-y-1/2 flex justify-center items-center"
-                                >
+                    <SectionContent>
+                        <template #content>
+                            <div
+                                class="w-full flex flex-col xl:flex-row items-center gap-x-2 relative"
+                            >
+                                <template v-if="activePhaseContent">
                                     <img
-                                        src="@/assets/images/event/birkin/Finish.png"
+                                        class="w-fit h-fit mb-2"
+                                        :src="
+                                            getVIPImage(
+                                                uStore.officialProfile.vip
+                                            )
+                                        "
                                         alt=""
                                     />
-                                </div>
-                            </template>
-                            <template v-else>
-                                <div class="font-bold text-2xl mx-auto">
-                                    活動尚未開始
-                                </div>
-                            </template>
-                        </div>
-                    </template>
-                </SectionContent>
-
-                <div class="flex flex-col gap-y-2 px-8">
-                    <div
-                        class="flex flex-col xl:flex-row xl:items-center justify-between gap-x-4"
-                    >
-                        <span class="text-left font-bold text-3xl">
-                            受邀列表
-                        </span>
-                        <div
-                            class="flex flex-col gap-y-2 xs:flex-row justify-end gap-x-4 items-center"
-                        >
-                            <div
-                                class="flex flex-col xs:flex-row items-start xs:items-center gap-x-2"
-                            >
-                                <span class="text-3xl font-bold">
-                                    我的邀請碼
-                                </span>
-                                <button
-                                    type="button"
-                                    class="py-1 px-8 rounded-2xl w-full xs:w-fit text-center text-lg bg-lightLavender text-dustyPurple"
-                                    @click="copyInviteCode"
-                                >
-                                    {{ userProfile.inviteCode }}
-                                </button>
+                                    <ul
+                                        class="w-full flex flex-col items-start gap-y-4"
+                                    >
+                                        <li
+                                            v-for="(
+                                                mission, index
+                                            ) in activePhaseContent.missionList"
+                                            :key="`mission__${index}`"
+                                            class="w-full flex flex-col xs:flex-row items-center border-b border-b-gray-200 pb-4 xs:border-b-0"
+                                        >
+                                            <div
+                                                class="w-fit flex flex-col xs:flex-row xs:flex-1 items-center"
+                                            >
+                                                <p
+                                                    class="flex items-center gap-x-1 xs:w-2/3 font-bold text-shadow-sm text-xl"
+                                                    :class="{
+                                                        'text-gray-600':
+                                                            mission.isHighlight,
+                                                        'text-gray-300':
+                                                            !mission.isHighlight
+                                                    }"
+                                                >
+                                                    {{
+                                                        `${mission.description}`
+                                                    }}
+                                                    <Flame
+                                                        v-if="
+                                                            mission.isHighlight
+                                                        "
+                                                        :stroke-width="4"
+                                                        class="text-red-500 min-w-5 min-h-5"
+                                                    />
+                                                </p>
+                                                <span
+                                                    class="mx-1 my-2 xs:my-0 font-bold text-xl text-shadow-sm"
+                                                    :class="{
+                                                        'text-gray-600':
+                                                            mission.isHighlight,
+                                                        'text-gray-300':
+                                                            !mission.isHighlight
+                                                    }"
+                                                >
+                                                    積分：{{
+                                                        formatWithCommas(
+                                                            mission.score[0]
+                                                        )
+                                                    }}
+                                                </span>
+                                            </div>
+                                            <div
+                                                class="flex items-center w-fit text-shadow-sm font-bold text-lg"
+                                                :class="{
+                                                    'text-gray-600':
+                                                        mission.isHighlight,
+                                                    'text-gray-300':
+                                                        !mission.isHighlight
+                                                }"
+                                            >
+                                                <span>累積積分：</span>
+                                                <span>
+                                                    累積中
+                                                    <!-- {{ formatWithCommas(0) }} -->
+                                                </span>
+                                            </div>
+                                            <hr
+                                                class="block border-gray-200 xs:hidden"
+                                            />
+                                        </li>
+                                    </ul>
+                                    <div
+                                        v-if="activePhaseContent.isExpired"
+                                        class="absolute w-full h-full top-1/2 left-1/2 rounded-xl -translate-x-1/2 -translate-y-1/2 flex justify-center items-center"
+                                    >
+                                        <img
+                                            src="@/assets/images/event/birkin/Finish.png"
+                                            alt=""
+                                        />
+                                    </div>
+                                </template>
+                                <template v-else>
+                                    <div class="font-bold text-2xl mx-auto">
+                                        活動尚未開始
+                                    </div>
+                                </template>
                             </div>
-                            <div class="flex flex-col xs:flex-row gap-2">
-                                <input
-                                    type="text"
-                                    v-model="inviteCode"
-                                    placeholder="輸入好友邀請碼"
-                                    class="p-1 rounded-lg text-center"
-                                />
-                                <button
-                                    type="button"
-                                    @click="bindInviteCode"
-                                    class="bg-indigo-400 text-white font-bold rounded-lg px-2 py-1"
+                        </template>
+                    </SectionContent>
+
+                    <div class="flex flex-col gap-y-2 px-8">
+                        <div
+                            class="flex flex-col xl:flex-row xl:items-center justify-between gap-x-4"
+                        >
+                            <span class="text-left font-bold text-3xl">
+                                受邀列表
+                            </span>
+                            <div
+                                class="flex flex-col gap-y-2 xs:flex-row justify-end gap-x-4 items-center"
+                            >
+                                <div
+                                    class="flex flex-col xs:flex-row items-start xs:items-center gap-x-2"
                                 >
-                                    綁定
-                                </button>
+                                    <span class="text-3xl font-bold">
+                                        我的邀請碼
+                                    </span>
+                                    <button
+                                        type="button"
+                                        class="py-1 px-8 rounded-2xl w-full xs:w-fit text-center text-lg bg-lightLavender text-dustyPurple"
+                                        @click="copyInviteCode"
+                                    >
+                                        {{ userProfile.inviteCode }}
+                                    </button>
+                                </div>
+                                <div class="flex flex-col xs:flex-row gap-2">
+                                    <input
+                                        type="text"
+                                        v-model="inviteCode"
+                                        placeholder="輸入好友邀請碼"
+                                        class="p-1 rounded-lg text-center"
+                                    />
+                                    <button
+                                        type="button"
+                                        @click="bindInviteCode"
+                                        class="bg-indigo-400 text-white font-bold rounded-lg px-2 py-1"
+                                    >
+                                        綁定
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <SectionContent>
-                    <template #content>
-                        <div class="text-2xl font-bold">
-                            資料累積中，敬請期待
-                        </div>
-                        <!-- <div
-                            v-if="!friendList.length"
-                            class="text-2xl font-bold"
-                        >
-                            尚未有好友資料
-                        </div>
-                        <ul
-                            v-else
-                            class="p-4 flex flex-wrap gap-y-2 xs:gap-x-5"
-                        >
-                            <li
-                                v-for="(friend, index) in friendList"
-                                :key="`friend__${index}`"
-                                class="flex justify-center items-center gap-x-2 bg-friend bg-cover bg-center bg-no-repeat h-fit px-4 py-2 rounded-2xl"
+                    <SectionContent>
+                        <template #content>
+                            <div class="text-2xl font-bold">
+                                資料累積中，敬請期待
+                            </div>
+                            <!-- <div
+                                v-if="!friendList.length"
+                                class="text-2xl font-bold"
                             >
-                                <img
-                                    :src="friend.avatar"
-                                    alt=""
-                                    class="w-fit h-16 border border-white rounded-full p-0.5"
-                                />
-                                <span class="text-left font-bold">
-                                    {{ friend.nickName }}
-                                </span>
-                            </li>
-                        </ul> -->
-                        <!-- <div class="mt-4">
-                            <Pagination />
-                        </div> -->
-                    </template>
-                </SectionContent>
+                                尚未有好友資料
+                            </div>
+                            <ul
+                                v-else
+                                class="p-4 flex flex-wrap gap-y-2 xs:gap-x-5"
+                            >
+                                <li
+                                    v-for="(friend, index) in friendList"
+                                    :key="`friend__${index}`"
+                                    class="flex justify-center items-center gap-x-2 bg-friend bg-cover bg-center bg-no-repeat h-fit px-4 py-2 rounded-2xl"
+                                >
+                                    <img
+                                        :src="friend.avatar"
+                                        alt=""
+                                        class="w-fit h-16 border border-white rounded-full p-0.5"
+                                    />
+                                    <span class="text-left font-bold">
+                                        {{ friend.nickName }}
+                                    </span>
+                                </li>
+                            </ul> -->
+                            <!-- <div class="mt-4">
+                                <Pagination />
+                            </div> -->
+                        </template>
+                    </SectionContent>
+                </template>
 
                 <div class="flex flex-col gap-y-2 text-left pb-4">
                     <div>
