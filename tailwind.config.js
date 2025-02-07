@@ -126,9 +126,6 @@ export default {
                 custom: '2px 2px 0 rgba(69, 34, 1, 0.48)',
                 subtle: '1px 1px 0 rgba(69, 34, 1, 0.48)'
             },
-            objectPosition: {
-                'topic-image-center': 'center 12%'
-            },
             width: {
                 30: '30%',
                 90: '90%',

@@ -149,12 +149,6 @@ const routes = [
                 name: 'official-default',
                 redirect: '/login'
             },
-            {
-                path: '/topic/:id',
-                name: 'topic-detail',
-                component: () => import('@/components/topic/TopicDetail.vue'),
-                props: true
-            },
             ...officialMenuItems, // 用於 official nav bar 選單的群組
             officialLoginItem, // 獨立按鈕
             ...officialOthers // 其他頁面
