@@ -11,9 +11,12 @@ import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import PopupBox from '@/components/feedback/PopupBox_test';
 import FooterIcon from '../components/footer/FooterIcon';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
+import NotificationDot from '@/components/visuals/NotificationDot.vue';
 import { Lock } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useGiftStore } from '@/stores/useGiftStore';
 import { showReminder } from '@/components/popup/popupService';
+import { storeToRefs } from 'pinia';
 
 const menuItems = shallowRef([
     {
@@ -28,7 +31,9 @@ const menuItems = shallowRef([
     {
         icon: 'gift',
         text: '贈禮',
-        content: defineAsyncComponent(() => import('../v1/nav-views/Gift.vue')),
+        content: defineAsyncComponent(
+            () => import('@/components/gift/Gift.vue')
+        ),
         title: '贈禮',
         vip: 2
     },
@@ -61,6 +66,9 @@ const menuItems = shallowRef([
 ]);
 
 const emit = defineEmits(['componentLoaded']);
+
+const giftStore = useGiftStore();
+const { hasNewGift } = storeToRefs(giftStore);
 
 const { getVIPLevel } = useUserInfoStore();
 const myVipLevel = computed(() => {
@@ -207,6 +215,7 @@ const isEnabled = (item) => {
 };
 
 onMounted(async () => {
+    await giftStore.getGiftList('received');
     emit('componentLoaded');
 });
 </script>
@@ -246,6 +255,10 @@ onMounted(async () => {
                         <Lock class="w-3 h-3 mr-0.5" />
                         <span class="text-xs font-bold">VIP{{ item.vip }}</span>
                     </div>
+                    <NotificationDot
+                        v-if="item.text === '贈禮' && hasNewGift"
+                        class="top-1 right-5"
+                    />
                 </div>
             </nav>
         </div>
