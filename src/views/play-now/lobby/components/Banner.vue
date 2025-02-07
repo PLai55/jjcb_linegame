@@ -33,7 +33,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div id="banner" class="w-full mt-14 h-fit">
+    <div id="banner" class="max-w-inherit w-full mt-14 h-fit">
         <Carousel :autoplay="3000" :wrap-around="true">
             <Slide v-for="(banner, index) in banners" :key="`banner__${index}`">
                 <a :href="banner.link" target="_blank">
