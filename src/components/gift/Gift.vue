@@ -38,11 +38,7 @@ const GiftGiveCenter = defineAsyncComponent(
             >
                 {{ tab }}
                 <NotificationDot
-                    v-if="tab === '贈禮中心' && hasExpiredGift"
-                    class="top-0 right-0"
-                />
-                <NotificationDot
-                    v-if="tab === '收禮中心' && hasNewGift"
+                    v-if="tab !== '贈禮' && (hasNewGift || hasExpiredGift)"
                     class="top-0 right-0"
                 />
             </button>

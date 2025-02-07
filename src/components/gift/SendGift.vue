@@ -90,6 +90,12 @@ const openSetGiftPassword = () => {
 };
 
 const openGiftPwdPopup = async () => {
+    if (uStore.officialProfile.giftStatus !== constant.GiftStatus.enabled) {
+        await showReminder('請先設定贈禮密碼').then(() => {
+            openSetGiftPassword();
+        });
+        return;
+    }
     if (
         sendGiftInfo.giftAmountLimit === 0 ||
         sendGiftInfo.giftAmountLimit < sendGiftInfo.baseGiftAmount
@@ -251,7 +257,7 @@ onMounted(async () => {
         </div>
         <div class="element">
             <div class="mb-5">贈禮分數：</div>
-            <div class="flex flex-col">
+            <div class="flex flex-col items-start">
                 <input
                     type="number"
                     v-model.trim="giftAmount"
