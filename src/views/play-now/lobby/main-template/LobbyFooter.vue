@@ -14,9 +14,7 @@ import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import NotificationDot from '@/components/visuals/NotificationDot.vue';
 import { Lock } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useGiftStore } from '@/stores/useGiftStore';
 import { showReminder } from '@/components/popup/popupService';
-import { storeToRefs } from 'pinia';
 
 const menuItems = shallowRef([
     {
@@ -66,11 +64,8 @@ const menuItems = shallowRef([
 ]);
 
 const emit = defineEmits(['componentLoaded']);
-
-const giftStore = useGiftStore();
-const { hasNewGift } = storeToRefs(giftStore);
-
-const { getVIPLevel } = useUserInfoStore();
+const { getVIPLevel, hasNewGfit, updateGiftStatus } = useUserInfoStore();
+const uStore = useUserInfoStore();
 const myVipLevel = computed(() => {
     return getVIPLevel();
 });
@@ -215,7 +210,6 @@ const isEnabled = (item) => {
 };
 
 onMounted(async () => {
-    await giftStore.getGiftList('received');
     emit('componentLoaded');
 });
 </script>
@@ -256,7 +250,7 @@ onMounted(async () => {
                         <span class="text-xs font-bold">VIP{{ item.vip }}</span>
                     </div>
                     <NotificationDot
-                        v-if="item.text === '贈禮' && hasNewGift"
+                        v-if="item.text === '贈禮' && hasNewGfit()"
                         class="top-1 right-5"
                     />
                 </div>

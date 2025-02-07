@@ -122,7 +122,7 @@ const validSendGift = async () => {
         return false;
     }
 
-    if (giftAmount.value > sendGiftInfo.todayLimit) {
+    if (giftAmount.value > sendGiftInfo.giftAmountLimit) {
         await showReminder(
             '贈送的寶幣數量大於今日可贈禮的寶幣剩餘額度，請重新輸入'
         );

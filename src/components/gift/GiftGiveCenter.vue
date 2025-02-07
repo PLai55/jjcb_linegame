@@ -7,19 +7,30 @@ import { list, recycle } from '@/api/v1/gift';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '@/components/popup/popupService';
 import constant from '@/utils/constant';
-import { useGiftStore } from '@/stores/useGiftStore';
-import { storeToRefs } from 'pinia';
 
 const { updateCoin } = useUserInfoStore();
-const giftStore = useGiftStore();
-const { giftList } = storeToRefs(giftStore);
 const myGivenGiftList = ref([]);
 
 const getGiftList = async () => {
     try {
         showLoading();
-        await giftStore.getGiftList('sent');
-        myGivenGiftList.value = giftList.value;
+        const result = await list({
+            type: 'sent'
+        });
+
+        const { data } = result.data;
+        const sendList = data.map((d) => {
+            return {
+                id: d.id,
+                time: d.send_time,
+                reciverName: d.receiver_nickname,
+                amount: d.gift_content.amount_apy,
+                status: d.status,
+                isExpired: d.is_expired
+            };
+        });
+
+        myGivenGiftList.value = sendList;
     } catch (err) {
         console.error(err);
     } finally {
