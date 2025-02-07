@@ -14,6 +14,7 @@ import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
 import { useOrientation } from '@/vue-hooks/useOrientation';
 import Loading from '@/components/feedback/Loading.vue';
+import constant from '@/utils/constant';
 
 const route = useRoute();
 const router = useRouter();
@@ -54,7 +55,7 @@ const restoreWindowSize = () => {
 /** 選擇遊戲 */
 const getGameEnterance = async () => {
     try {
-        const { id } = route.query;
+        const { id, screen } = route.query;
         // router.replace({ path: window.location.pathname, query: {} });
         const params = {
             id: id,
@@ -70,7 +71,7 @@ const getGameEnterance = async () => {
             await api.enterGame();
             activeGame.id = id;
             activeGame.url = url;
-            checkIframeOrientation(url);
+            checkIframeOrientation(screen);
 
             isInGame.value = true;
         }
@@ -106,11 +107,8 @@ const leaveGame = async () => {
     }
 };
 
-const checkIframeOrientation = (iframeURL) => {
-    const url = new URL(iframeURL);
-    const viewMode = url.searchParams.get('view_mode');
-
-    if (viewMode === 'landscape') {
+const checkIframeOrientation = (screen) => {
+    if (Number(screen) === constant.ScreenType.Landscape) {
         isLandscapeScreen.value = true;
         const height =
             gameIframe.value.contentWindow.document.body.scrollHeight;
@@ -183,7 +181,10 @@ onBeforeRouteLeave(async (to, from, next) => {
 </script>
 <template>
     <div class="flex justify-center items-center relative">
-        <div v-if="isMobile" class="absolute left-2 top-2">
+        <div
+            v-if="isMobile"
+            class="absolute portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
+        >
             <RouterLink to="lobby">
                 <img
                     class="h-10 w-10"
@@ -208,6 +209,7 @@ onBeforeRouteLeave(async (to, from, next) => {
             :src="activeGame.url"
             frameborder="0"
             class="w-dvw h-dvh"
+            :class="{ 'pt-10': isLandscapeScreen }"
         ></iframe>
         <Loading v-if="isLoading" />
     </div>
