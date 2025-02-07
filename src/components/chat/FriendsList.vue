@@ -180,7 +180,7 @@ const goSendGiftPage = (friend) => {
     props.navigateToPage({
         title: '贈禮',
         content: defineAsyncComponent(
-            () => import('@/views/play-now/lobby/v1/nav-views/Gift.vue')
+            () => import('@/components/gift/Gift.vue')
         ),
         pageData: friend
     });

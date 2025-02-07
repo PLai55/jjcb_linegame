@@ -31,7 +31,9 @@ const menuItems = shallowRef([
     {
         icon: 'gift',
         text: '贈禮',
-        content: defineAsyncComponent(() => import('../v1/nav-views/Gift.vue')),
+        content: defineAsyncComponent(
+            () => import('@/components/gift/Gift.vue')
+        ),
         title: '贈禮',
         vip: 2
     },
@@ -213,7 +215,7 @@ const isEnabled = (item) => {
 };
 
 onMounted(async () => {
-    await giftStore.getGiftList();
+    await giftStore.getGiftList('received');
     emit('componentLoaded');
 });
 </script>

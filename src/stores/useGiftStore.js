@@ -13,12 +13,15 @@ export const useGiftStore = defineStore('gift', () => {
         );
     });
 
-    const getGiftList = async () => {
+    const hasExpiredGift = computed(() => {
+        return giftList.value.some((gift) => gift.isExpired);
+    });
+
+    const getGiftList = async (type) => {
         try {
             const result = await list({
-                type: 'received'
+                type: type
             });
-
             const { data } = result.data;
             const recivedList = data.map((d) => {
                 return {
@@ -30,7 +33,6 @@ export const useGiftStore = defineStore('gift', () => {
                     isExpired: d.is_expired
                 };
             });
-
             giftList.value = recivedList;
         } catch (err) {
             console.error(err);
@@ -40,6 +42,7 @@ export const useGiftStore = defineStore('gift', () => {
     return {
         giftList,
         hasNewGift,
+        hasExpiredGift,
         getGiftList
     };
 });

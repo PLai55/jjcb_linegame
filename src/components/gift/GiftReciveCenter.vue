@@ -20,7 +20,7 @@ const getGiftList = async () => {
     try {
         showLoading();
 
-        await giftStore.getGiftList();
+        await giftStore.getGiftList('received');
         myReceivedGiftList.value = giftList.value;
     } catch (err) {
         console.error(err);

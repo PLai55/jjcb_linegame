@@ -17,7 +17,7 @@ const props = defineProps({
 
 const emit = defineEmits(['openPopupMidair', 'close', 'emitParent']);
 
-const { hasNewGift } = storeToRefs(useGiftStore());
+const { hasNewGift, hasExpiredGift } = storeToRefs(useGiftStore());
 
 const activeTab = ref(props.activeTabProp);
 const GiftReciveCenter = defineAsyncComponent(
@@ -37,6 +37,10 @@ const GiftGiveCenter = defineAsyncComponent(
                 @click="activeTab = index"
             >
                 {{ tab }}
+                <NotificationDot
+                    v-if="tab === '贈禮中心' && hasExpiredGift"
+                    class="top-0 right-0"
+                />
                 <NotificationDot
                     v-if="tab === '收禮中心' && hasNewGift"
                     class="top-0 right-0"
