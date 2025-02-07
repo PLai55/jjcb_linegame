@@ -65,9 +65,9 @@ export const useUserInfoStore = defineStore('userInfo', {
             this.officialProfile.giftStatus =
                 newProfile.gift_password_status || null;
             this.officialProfile.isExpiredGift =
-                newProfile.is_expired_gift || null;
+                newProfile.is_expired_gift ?? null;
             this.officialProfile.isReceviedGift =
-                newProfile.is_recevied_gift || null;
+                newProfile.is_recevied_gift ?? null;
         },
         setLineProfile(newProfile) {
             this.lineProfile.userId = newProfile.userId || '';

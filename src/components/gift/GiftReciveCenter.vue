@@ -7,6 +7,7 @@ import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { is } from 'date-fns/locale';
 
 const { updateCoin } = useUserInfoStore();
 
@@ -25,7 +26,8 @@ const getGiftList = async () => {
                 time: d.send_time,
                 giverName: d.giver_nickname,
                 amount: d.gift_content.amount_apy,
-                status: d.status
+                status: d.status,
+                isExpired: d.is_expired
             };
         });
 

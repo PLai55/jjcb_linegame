@@ -1,10 +1,17 @@
 <script setup>
-import { ref, defineAsyncComponent } from 'vue';
+import { ref, defineAsyncComponent, watch } from 'vue';
 import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
 import NotificationDot from '@/components/visuals/NotificationDot.vue';
 import SendGift from './SendGift.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
+
+const GiftReciveCenter = defineAsyncComponent(
+    () => import('./GiftReciveCenter.vue')
+);
+const GiftGiveCenter = defineAsyncComponent(
+    () => import('./GiftGiveCenter.vue')
+);
 
 const props = defineProps({
     activeTabProp: Number,
@@ -20,11 +27,17 @@ const emit = defineEmits(['openPopupMidair', 'close', 'emitParent']);
 const { officialProfile } = storeToRefs(useUserInfoStore());
 
 const activeTab = ref(props.activeTabProp);
-const GiftReciveCenter = defineAsyncComponent(
-    () => import('./GiftReciveCenter.vue')
-);
-const GiftGiveCenter = defineAsyncComponent(
-    () => import('./GiftGiveCenter.vue')
+
+watch(
+    () => activeTab.value,
+    () => {
+        if (activeTab.value === 1) {
+            officialProfile.value.isExpiredGift = false;
+        }
+        if (activeTab.value === 2) {
+            officialProfile.value.isReceviedGift = false;
+        }
+    }
 );
 </script>
 <template>
