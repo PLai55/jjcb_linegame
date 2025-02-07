@@ -1,8 +1,10 @@
 <script setup>
 import { ref, defineAsyncComponent } from 'vue';
 import CurrentCoin from '@/views/play-now/lobby/nav-views/charge/components/CurrentCoin.vue';
-
+import NotificationDot from '@/components/visuals/NotificationDot.vue';
 import SendGift from './SendGift.vue';
+import { useGiftStore } from '@/stores/useGiftStore';
+import { storeToRefs } from 'pinia';
 
 const props = defineProps({
     activeTabProp: Number,
@@ -14,6 +16,8 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['openPopupMidair', 'close', 'emitParent']);
+
+const { hasNewGift } = storeToRefs(useGiftStore());
 
 const activeTab = ref(props.activeTabProp);
 const GiftReciveCenter = defineAsyncComponent(
@@ -33,6 +37,10 @@ const GiftGiveCenter = defineAsyncComponent(
                 @click="activeTab = index"
             >
                 {{ tab }}
+                <NotificationDot
+                    v-if="tab === '收禮中心' && hasNewGift"
+                    class="top-0 right-0"
+                />
             </button>
         </div>
 
