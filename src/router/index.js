@@ -21,7 +21,22 @@ export const officialMenuItems = [
         path: '/event',
         name: 'event',
         component: () => import('@/views/official/Event.vue'),
-        label: '最新活動'
+        label: '最新活動',
+        redirect: '/event/BirkinChallenge',
+        children: [
+            {
+                path: 'BirkinChallenge',
+                name: 'event-birkin',
+                component: () =>
+                    import('@/views/official/event/BirkinChallenge.vue')
+            },
+            {
+                path: 'WeeklyLottery',
+                name: 'weekly-lottery',
+                component: () =>
+                    import('@/views/official/event/WeeklyLottery.vue')
+            }
+        ]
     },
     {
         path: '/about-game',
@@ -69,26 +84,26 @@ export const officialOthers = [
         path: '/personal-center',
         name: 'personal-center',
         component: () => import('@/views/official/PersonalCenter.vue')
-    },
-    {
-        path: '/event',
-        name: 'event',
-        component: () => import('@/views/official/Event.vue'),
-        children: [
-            {
-                path: 'BirkinChallenge',
-                name: 'event-birkin',
-                component: () =>
-                    import('@/views/official/event/BirkinChallenge.vue')
-            },
-            {
-                path: 'WeeklyLottery',
-                name: 'weekly-lottery',
-                component: () =>
-                    import('@/views/official/event/WeeklyLottery.vue')
-            }
-        ]
     }
+    // {
+    //     path: '/event',
+    //     name: 'event',
+    //     component: () => import('@/views/official/Event.vue'),
+    //     children: [
+    //         {
+    //             path: 'BirkinChallenge',
+    //             name: 'event-birkin',
+    //             component: () =>
+    //                 import('@/views/official/event/BirkinChallenge.vue')
+    //         },
+    //         {
+    //             path: 'WeeklyLottery',
+    //             name: 'weekly-lottery',
+    //             component: () =>
+    //                 import('@/views/official/event/WeeklyLottery.vue')
+    //         }
+    //     ]
+    // }
 ];
 
 // 遊戲大廳的登入頁
