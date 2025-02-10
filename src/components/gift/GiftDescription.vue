@@ -11,7 +11,7 @@ const props = defineProps({
         <ul class="flex flex-col text-left gap-2 px-5 pl-10 list-decimal">
             <li>需完成手機綁定才可使用收禮與贈禮功能。</li>
             <li>每日贈禮額度於凌晨 00 : 00 : 00 重置。</li>
-            <li>單筆贈禮最低數量為 20 , 000 寶幣。</li>
+            <li>單筆贈禮最低數量為 20,000 寶幣。</li>
             <li>任何贈禮須在 72 小時內完成,否則系統將自動取消贈禮歸還。</li>
             <li>贈送寶幣贈禮方面須額外支付服務費。</li>
             <li>不管任何原因,只要贈禮失敗就不收取服務費。</li>
