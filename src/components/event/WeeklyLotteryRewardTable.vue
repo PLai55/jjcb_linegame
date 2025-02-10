@@ -7,14 +7,18 @@ const props = defineProps({
 </script>
 
 <template>
-    <div class="max-h-[400px] overflow-auto">
+    <div class="max-h-[400px] overflow-auto rounded-md">
         <table
             class="table-auto border-collapse border border-gray-400 w-full text-center"
         >
             <thead>
                 <tr class="bg-orange-200 sticky top-0">
-                    <th class="border border-gray-400 px-4 py-2">玩家暱稱</th>
-                    <th class="border border-gray-400 px-4 py-2">獎勵</th>
+                    <th class="border border-gray-400 px-4 py-2 font-bold">
+                        玩家暱稱
+                    </th>
+                    <th class="border border-gray-400 px-4 py-2 font-bold">
+                        獎勵
+                    </th>
                 </tr>
             </thead>
             <tbody>

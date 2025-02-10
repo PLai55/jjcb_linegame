@@ -93,7 +93,10 @@ const rewardTableData = computed(() => {
                             <div
                                 class="flex justify-center items-center flex-col py-2"
                             >
-                                <div v-if="rewardTableData.length">
+                                <div
+                                    v-if="rewardTableData.length"
+                                    class="w-full lg:w-1/2"
+                                >
                                     <WeeklyLotteryRewardTable
                                         :table-data="rewardTableData"
                                     />
