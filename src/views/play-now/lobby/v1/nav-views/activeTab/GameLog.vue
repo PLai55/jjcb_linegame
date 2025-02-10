@@ -79,7 +79,6 @@ const getGameLog = async () => {
 };
 
 const checkDate = () => {
-    console.log(pickStartDate.value, pickEndDate.value);
     if (isAfter(pickStartDate.value, pickEndDate.value)) {
         showReminder('開始時間不可晚於結束時間');
         return false;
