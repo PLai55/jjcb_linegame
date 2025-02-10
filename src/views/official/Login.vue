@@ -302,7 +302,7 @@ onMounted(async () => {
                 <div class="flex flex-col w-fit items-center gap-y-2">
                     <img
                         class="w-28 h-28"
-                        src="@/assets/images/official/u2xymtx.png"
+                        src="@/assets/images/official/qrcode.png"
                         alt=""
                     />
                     <span class="text-lightYellow text-lg">掃描LINE登入</span>

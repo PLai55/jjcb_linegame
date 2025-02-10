@@ -60,7 +60,7 @@ const scrollToTop = () => {
                 </div>
                 <img
                     class="w-40 p-2 bg-white rounded-2xl shadow-2xl"
-                    src="@/assets/images/official/u2xymtx_B.png"
+                    src="@/assets/images/official/qrcode.png"
                     alt=""
                 />
             </div>
