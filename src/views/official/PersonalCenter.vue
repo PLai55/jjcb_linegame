@@ -84,7 +84,7 @@ onMounted(async () => {
     if (!uStore.isLoggin) {
         alert('請先登入');
         uStore.dialog.register = true;
-        router.push({ path: '/login' });
+        router.go(-1);
         return;
     }
 
