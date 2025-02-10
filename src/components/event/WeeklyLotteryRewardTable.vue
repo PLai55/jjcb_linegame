@@ -7,7 +7,7 @@ const props = defineProps({
 </script>
 
 <template>
-    <div class="h-[400px] overflow-auto">
+    <div class="max-h-[400px] overflow-auto">
         <table
             class="table-auto border-collapse border border-gray-400 w-full text-center"
         >
