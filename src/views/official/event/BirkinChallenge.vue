@@ -1,14 +1,13 @@
 <script setup>
 import { Lock, Flame } from 'lucide-vue-next';
-import SectionContent from '../components/event/SectionContent.vue';
+import SectionContent from '@/components/event/SectionContent.vue';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import Pagination from '@/components/visuals/Pagination.vue';
 import { list } from '@/api/v1/friend';
-import EventPharse from '@/views/official/components/event/EventPharse.vue';
-import EventTimeRange from '../components/event/EventTimeRange.vue';
-import EventNote from './EventNote.vue';
+import EventPharse from '@/components/event/EventPharse.vue';
+import EventTimeRange from '@/components/event/EventTimeRange.vue';
+import EventNote from '@/components/event/EventNote.vue';
 import { useAvatar } from '@/vue-hooks/useAvatar_new';
 import { invite } from '@/api/v1/event/event';
 import constant from '@/utils/constant';
