@@ -220,7 +220,7 @@ onMounted(async () => {
                     class="flex-1 text-center"
                     :class="item.score >= 0 ? 'text-white' : 'text-[#ff4040]'"
                 >
-                    {{ formatWithCommas(item.score, 0) }}
+                    {{ formatWithCommas(item.score, 2) }}
                 </li>
             </ul>
         </div>
