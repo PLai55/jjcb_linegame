@@ -31,7 +31,7 @@ const handleGameLoading = (value) => {
 
 <template>
     <div
-        class="lobby-wrapper max-w-[430px] w-full h-full overflow-hidden relative flex flex-col items-center text-center mx-auto my-0"
+        class="lobby-wrapper max-w-450 w-full h-full overflow-hidden relative flex flex-col items-center text-center mx-auto my-0"
     >
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
 

@@ -187,7 +187,7 @@ onBeforeRouteLeave(async (to, from, next) => {
     <div class="flex justify-center items-center relative">
         <div
             v-if="isMobile"
-            class="absolute portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
+            class="absolute z-10 portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
         >
             <RouterLink to="lobby">
                 <img
