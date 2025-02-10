@@ -255,7 +255,7 @@ onMounted(async () => {
         </div>
         <div class="info-content">
             <div class="my-money font-stretch-90">
-                {{ formatWithCommas(userInfo.amountPay, 0) }}
+                {{ formatWithCommas(userInfo.amountPay, 2) }}
                 <div class="refresh hover:cursor-pointer" @click="getMyMoney">
                     <RefreshCcw />
                 </div>

@@ -30,7 +30,7 @@ const getRouteLink = (item) => {
                 <li
                     class="nav-item"
                     :class="{
-                        'active-underline': $route.path === item.path
+                        'active-underline': $route.path.startsWith(item.path)
                     }"
                 >
                     <p class="font-extrabold text-[#001b3b] font-stretch-90">

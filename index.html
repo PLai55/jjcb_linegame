@@ -42,10 +42,7 @@
             name="apple-mobile-web-app-status-bar-style"
             content="black-translucent"
         />
-        <link
-            rel="apple-touch-icon"
-            href="/favicon.ico?v=2"
-        />
+        <link rel="apple-touch-icon" href="/favicon.ico?v=2" />
 
         <!-- Android add to the home screen -->
         <meta name="mobile-web-app-capable" content="yes" />
@@ -95,6 +92,45 @@
             fbq('track', 'PageView');
         </script>
         <!-- End Meta Pixel Code -->
+
+        <!-- LINE Tag Base Code -->
+        <!-- Do Not Modify -->
+        <script>
+            (function (g, d, o) {
+                g._ltq = g._ltq || [];
+                g._lt =
+                    g._lt ||
+                    function () {
+                        g._ltq.push(arguments);
+                    };
+                var h =
+                    location.protocol === 'https:'
+                        ? 'https://d.line-scdn.net'
+                        : 'http://d.line-cdn.net';
+                var s = d.createElement('script');
+                s.async = 1;
+                s.src = o || h + '/n/line_tag/public/release/v1/lt.js';
+                var t = d.getElementsByTagName('script')[0];
+                t.parentNode.insertBefore(s, t);
+            })(window, document);
+            _lt('init', {
+                customerType: 'account',
+                tagId: '4a8cca11-b803-4093-bd56-9904685b06bc'
+            });
+            _lt('send', 'pv', ['4a8cca11-b803-4093-bd56-9904685b06bc']);
+        </script>
+
+        <!-- End LINE Tag Base Code -->
+        <script>
+            _lt(
+                'send',
+                'cv',
+                {
+                    type: 'NewRegister'
+                },
+                ['c5130273-2a55-42fe-acbc-4d049006ded3']
+            );
+        </script>
     </head>
 
     <body>
@@ -106,6 +142,14 @@
                 width="1"
                 style="display: none"
                 src="https://www.facebook.com/tr?id=1272289984060609&ev=PageView&noscript=1"
+            />
+        </noscript>
+        <noscript>
+            <img
+                height="1"
+                width="1"
+                style="display: none"
+                src="https://tr.line.me/tag.gif?c_t=lap&t_id=4a8cca11-b803-4093-bd56-9904685b06bc&e=pv&noscript=1"
             />
         </noscript>
     </body>

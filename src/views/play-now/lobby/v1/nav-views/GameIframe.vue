@@ -13,8 +13,9 @@ import {
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
 import { useOrientation } from '@/vue-hooks/useOrientation';
-import Loading from '@/components/feedback/Loading.vue';
 import constant from '@/utils/constant';
+import { showReminder } from '@/components/popup/popupService';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const route = useRoute();
 const router = useRouter();
@@ -29,7 +30,6 @@ const originalHeight = ref(window.outerHeight);
 const isLandscapeScreen = ref(false);
 const isInGame = ref(false);
 const isRedirecting = ref(false);
-const isLoading = ref(false);
 const wakeLock = ref(null); // 螢幕長亮
 
 const activeGame = reactive({
@@ -55,15 +55,17 @@ const restoreWindowSize = () => {
 /** 選擇遊戲 */
 const getGameEnterance = async () => {
     try {
+        showLoading();
         const { id, screen } = route.query;
-        // router.replace({ path: window.location.pathname, query: {} });
+        checkIframeOrientation(screen);
+
         const params = {
             id: id,
             gameType: uStore.deviceType,
             locale: 'zh-tw'
         };
-        const result = await api.getGameTicket(params);
 
+        const result = await api.getGameTicket(params);
         const { url } = result.data.data;
         if (url) {
             BGMStop();
@@ -71,7 +73,6 @@ const getGameEnterance = async () => {
             await api.enterGame();
             activeGame.id = id;
             activeGame.url = url;
-            checkIframeOrientation(screen);
 
             isInGame.value = true;
         }
@@ -79,10 +80,12 @@ const getGameEnterance = async () => {
         const { data } = err.response.data;
         if (data === 'User already in game') {
             await leaveGame();
-            alert('前一次遊戲未正常退出，請重新進入遊戲');
+            await showReminder('前一次遊戲未正常退出，請重新進入遊戲');
         }
         isRedirecting.value = true;
         router.push({ name: 'play-now-lobby2' });
+    } finally {
+        hideLoading();
     }
 };
 
@@ -90,7 +93,7 @@ const getGameEnterance = async () => {
 // step 2. 離開後將遊戲幣轉回平台
 const leaveGame = async () => {
     try {
-        isLoading.value = true;
+        showLoading();
         const params = {
             id: activeGame.id,
             gameType: uStore.deviceType,
@@ -103,7 +106,7 @@ const leaveGame = async () => {
     } catch (err) {
         console.error(err);
     } finally {
-        isLoading.value = false;
+        hideLoading();
     }
 };
 
@@ -116,6 +119,9 @@ const checkIframeOrientation = (screen) => {
 
         // 橫向 寬高相反
         window.resizeTo(height, width);
+        if (!isMobile.value && isLandscapeScreen.value) {
+            toggleFullScreen();
+        }
     }
 };
 
@@ -169,21 +175,20 @@ onBeforeRouteLeave(async (to, from, next) => {
         return;
     }
 
-    const confirmLeave = confirm('確定要退出遊戲嗎？');
-    if (confirmLeave) {
+    await showReminder('確定要退出遊戲嗎？', {
+        showCancel: true
+    }).then(async () => {
         await leaveGame();
         window.removeEventListener('resize', updateOrientation);
         next();
-    } else {
-        next(false);
-    }
+    });
 });
 </script>
 <template>
     <div class="flex justify-center items-center relative">
         <div
             v-if="isMobile"
-            class="absolute portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
+            class="absolute z-10 portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
         >
             <RouterLink to="lobby">
                 <img
@@ -195,7 +200,7 @@ onBeforeRouteLeave(async (to, from, next) => {
         </div>
         <div
             v-else
-            class="w-dvw fixed top-0 backdrop-blur bg-white/20 flex justify-between p-2"
+            class="w-dvw fixed top-0 z-10 backdrop-blur bg-white/20 flex justify-between p-2"
         >
             <RouterLink to="lobby" class="bg-white rounded-xl px-2">
                 回到大廳
@@ -204,13 +209,14 @@ onBeforeRouteLeave(async (to, from, next) => {
                 <Expand class="h-4 w-4" @click="toggleFullScreen" />
             </button>
         </div>
-        <iframe
-            ref="gameIframe"
-            :src="activeGame.url"
-            frameborder="0"
-            class="w-dvw h-dvh"
-            :class="{ 'pt-10': !isMobile }"
-        ></iframe>
-        <Loading v-if="isLoading" />
+        <div class="w-dvw h-dvh fixed top-0 left-0">
+            <iframe
+                ref="gameIframe"
+                :src="activeGame.url"
+                frameborder="0"
+                class="w-full h-full"
+                :class="{ 'pt-10': !isMobile }"
+            ></iframe>
+        </div>
     </div>
 </template>

@@ -54,7 +54,7 @@ html {
         font-weight: 800;
     }
 
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
 }
 
 *,
@@ -119,4 +119,7 @@ body {
     &:has(dialog[open]) {
         overflow: hidden;
     }
+
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
 }

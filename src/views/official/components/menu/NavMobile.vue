@@ -16,14 +16,34 @@ const props = defineProps(['modelValue']);
 const emit = defineEmits(['update:modelValue']);
 
 const isMenuOpen = ref(props.modelValue);
+const scrollY = ref(0); // 儲存滾動位置
+
 const openMenu = () => {
+    scrollY.value = window.scrollY; // 取得當前滾動位置
     isMenuOpen.value = true;
-    emit('update:modelValue', isMenuOpen.value);
+
+    document.body.style.overflow = "hidden"; // 禁止滾動
+    document.body.style.position = "fixed"; // 防止畫面回彈
+    document.body.style.width = "100%";
+    document.body.style.top = `-${scrollY.value}px`; // 鎖定畫面在當前滾動位置
+
+    emit("update:modelValue", isMenuOpen.value);
 };
 
 const closeMenu = () => {
     isMenuOpen.value = false;
-    emit('update:modelValue', isMenuOpen.value);
+
+    document.body.style.overflow = ""; // 恢復滾動
+    document.body.style.position = "";
+    document.body.style.width = "";
+    document.body.style.top = "";
+
+    // 立即回到原本滾動位置，無動畫
+    requestAnimationFrame(() => {
+        window.scrollTo(0, scrollY.value);
+    });
+
+    emit("update:modelValue", isMenuOpen.value);
 };
 
 const getRouteLink = (item) => {
@@ -42,118 +62,120 @@ const getRouteLink = (item) => {
             @click="openMenu"
         />
 
-        <div
-            v-if="isMenuOpen"
-            class="w-[100vw] h-[100vh] fixed top-0 left-0 z-50 backdrop-blur-[10px]"
-        >
-            <X
+        <Teleport to="body">
+            <div
                 v-if="isMenuOpen"
-                class="w-[46px] h-[46px] top-0 right-0 absolute mr-[28px] mt-[38px]"
-                @click="closeMenu"
-            />
-
-            <div class="w-full h-fit top-0 mt-20">
-                <ul class="flex-col flex justify-center text-left pl-[28px]">
-                    <RouterLink
-                        v-for="item in officialMenuItems"
-                        :key="item.label"
-                        :to="getRouteLink(item)"
-                        @click="isMenuOpen = false"
-                        class="font-extrabold"
-                    >
-                        <li
-                            class="nav-item"
-                            :class="{
-                                'active-underline': $route.path === item.path
-                            }"
+                class="w-dvw h-dvh fixed top-0 left-0 z-50 backdrop-blur-[10px]"
+            >
+                <X
+                    v-if="isMenuOpen"
+                    class="w-[46px] h-[46px] top-0 right-0 absolute mr-[28px] mt-[38px]"
+                    @click="closeMenu"
+                />
+    
+                <div class="w-full h-fit top-0 mt-20">
+                    <ul class="flex-col flex justify-center text-left pl-[28px]">
+                        <RouterLink
+                            v-for="item in officialMenuItems"
+                            :key="item.label"
+                            :to="getRouteLink(item)"
+                            @click="isMenuOpen = false"
+                            class="font-extrabold"
                         >
-                            <h3
-                                class="font-extrabold text-[#001b3b] font-stretch-90"
+                            <li
+                                class="nav-item"
+                                :class="{
+                                    'active-underline': $route.path === item.path
+                                }"
                             >
-                                {{ item.label }}
-                            </h3>
-                        </li>
-                    </RouterLink>
-                </ul>
-            </div>
-
-            <div class="w-full h-fit top-0 mt-[120px]">
-                <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
-                    <li
-                        v-if="!uStore.isLoggin"
-                        class="btn-login px-6 mt-3 font-stretch-90"
-                    >
-                        <a
-                            @click="uStore.dialog.register = true"
-                            class="cursor-pointer font-bold"
-                        >
-                            {{ officialLoginItem.label }}
-                        </a>
-                    </li>
-                    <li class="px-6 font-stretch-90" v-else>
-                        <RouterLink to="/personal-center">
-                            <div class="flex flex-col">
-                                <img
-                                    class="w-20 h-10"
-                                    :src="
-                                        getVIPImage(uStore.officialProfile.vip)
-                                    "
-                                    alt="VIP Level"
-                                />
-                                <span class="font-bold text-lg text-red-600">
-                                    {{ uStore.officialProfile.nickName }}
-                                </span>
-                            </div>
+                                <h3
+                                    class="font-extrabold text-[#001b3b] font-stretch-90"
+                                >
+                                    {{ item.label }}
+                                </h3>
+                            </li>
                         </RouterLink>
-                    </li>
-                    <li class="px-6 pt-3">
-                        <button
-                            type="button"
-                            @click="openPlayNow"
-                            class="btn-play-now font-bold font-stretch-90"
+                    </ul>
+                </div>
+    
+                <div class="w-full h-fit top-0 mt-[120px]">
+                    <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
+                        <li
+                            v-if="!uStore.isLoggin"
+                            class="btn-login px-6 mt-3 font-stretch-90"
                         >
-                            {{ playNowItem[0].label }}
-                        </button>
-                    </li>
-                </ul>
+                            <a
+                                @click="uStore.dialog.register = true"
+                                class="cursor-pointer font-bold"
+                            >
+                                {{ officialLoginItem.label }}
+                            </a>
+                        </li>
+                        <li class="px-6 font-stretch-90" v-else>
+                            <RouterLink to="/personal-center">
+                                <div class="flex flex-col">
+                                    <img
+                                        class="w-20 h-10"
+                                        :src="
+                                            getVIPImage(uStore.officialProfile.vip)
+                                        "
+                                        alt="VIP Level"
+                                    />
+                                    <span class="font-bold text-lg text-red-600">
+                                        {{ uStore.officialProfile.nickName }}
+                                    </span>
+                                </div>
+                            </RouterLink>
+                        </li>
+                        <li class="px-6 pt-3">
+                            <button
+                                type="button"
+                                @click="openPlayNow"
+                                class="btn-play-now font-bold font-stretch-90"
+                            >
+                                {{ playNowItem[0].label }}
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex flex-col text-left text-sm pl-7 gap-y-4 mt-4">
+                    <a
+                        href="mailto:CS@9453VIP.com"
+                        class="flex items-center gap-x-2 w-fit"
+                        target="_blank"
+                    >
+                        <Mail :size="32" class="text-white" />
+                        <div class="flex flex-col">
+                            <span class="text-shadow-custom text-yellow-300">
+                                客服信箱
+                            </span>
+                            <span class="text-shadow-custom text-white">
+                                CS@9453vip.com
+                            </span>
+                        </div>
+                    </a>
+                    <a
+                        href="https://lin.ee/kotW071"
+                        class="flex items-center gap-x-2 w-fit"
+                        target="_blank"
+                    >
+                        <img
+                            src="@/assets/images/official/line.png"
+                            class="w-8 h-8"
+                            alt="LINE"
+                        />
+                        <div class="flex flex-col">
+                            <span class="text-shadow-custom text-yellow-300">
+                                官方LINE@
+                            </span>
+                            <span class="text-shadow-custom text-white">
+                                @9453vip
+                            </span>
+                        </div>
+                    </a>
+                </div>
             </div>
-            <div class="flex flex-col text-left text-sm pl-7 gap-y-4 mt-4">
-                <a
-                    href="mailto:CS@9453VIP.com"
-                    class="flex items-center gap-x-2 w-fit"
-                    target="_blank"
-                >
-                    <Mail :size="32" class="text-white" />
-                    <div class="flex flex-col">
-                        <span class="text-shadow-custom text-yellow-300">
-                            客服信箱
-                        </span>
-                        <span class="text-shadow-custom text-white">
-                            CS@9453vip.com
-                        </span>
-                    </div>
-                </a>
-                <a
-                    href="https://lin.ee/kotW071"
-                    class="flex items-center gap-x-2 w-fit"
-                    target="_blank"
-                >
-                    <img
-                        src="@/assets/images/official/line.png"
-                        class="w-8 h-8"
-                        alt="LINE"
-                    />
-                    <div class="flex flex-col">
-                        <span class="text-shadow-custom text-yellow-300">
-                            官方LINE@
-                        </span>
-                        <span class="text-shadow-custom text-white">
-                            @9453vip
-                        </span>
-                    </div>
-                </a>
-            </div>
-        </div>
+        </Teleport>
     </div>
 </template>
 
