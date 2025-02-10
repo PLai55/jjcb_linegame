@@ -1,0 +1,25 @@
+{
+    "1": [{ "seq_id": 10000007, "nickname": "軟軟的賀湖光", "reward": 30000 }],
+    "2": [
+        { "seq_id": 10000001, "nickname": "高高的洪壯志", "reward": 30000 },
+        { "seq_id": 2, "nickname": "香香的黎文君", "reward": 30000 },
+        { "seq_id": 10000003, "nickname": "薄薄的趙夢想", "reward": 30000 },
+        { "seq_id": 4, "nickname": "慢慢的錢日月", "reward": 30000 },
+        { "seq_id": 5, "nickname": "厚厚的姜風景", "reward": 30000 },
+        { "seq_id": 10000008, "nickname": "快快的呂蒼穹", "reward": 30000 },
+        { "seq_id": 10000009, "nickname": "平平的毛春夏", "reward": 30000 },
+        { "seq_id": 10000013, "nickname": "濕濕的熊紫霞", "reward": 30000 },
+        { "seq_id": 10000015, "nickname": "亮亮的謝青山", "reward": 30000 },
+        { "seq_id": 10000022, "nickname": "小小的郁南山", "reward": 30000 },
+        { "seq_id": 10000027, "nickname": "矮矮的李春夏", "reward": 30000 },
+        { "seq_id": 10000037, "nickname": "舊舊的施宏志", "reward": 30000 },
+        { "seq_id": 10000023, "nickname": "紅紅的李日月", "reward": 30000 },
+        { "seq_id": 10000007, "nickname": "軟軟的賀湖光", "reward": 30000 },
+        { "seq_id": 10000005, "nickname": "亮亮的唐季布", "reward": 30000 },
+        { "seq_id": 10000017, "nickname": "小小的夏湖海", "reward": 30000 },
+        { "seq_id": 10000014, "nickname": "高高的孫黃河", "reward": 30000 },
+        { "seq_id": 10000019, "nickname": "高高的熊東方", "reward": 30000 },
+        { "seq_id": 10000039, "nickname": "毛毛的康天穹", "reward": 30000 },
+        { "seq_id": 10000002, "nickname": "暖暖的萬文君", "reward": 30000 }
+    ]
+}

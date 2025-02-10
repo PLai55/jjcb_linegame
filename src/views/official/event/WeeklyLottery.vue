@@ -1,39 +1,11 @@
 <script setup>
-import SectionContent from '../components/event/SectionContent.vue';
-import { reactive, ref } from 'vue';
-import EventPharse from '@/views/official/components/event/EventPharse.vue';
-import EventTimeRange from '../components/event/EventTimeRange.vue';
-import EventNote from './EventNote.vue';
-
-const events = [
-    {
-        name: '活動一. 階段積分挑戰賽',
-        descriptions: [
-            '每階段於 19 日 23:59 結束排行並結算積分，依名次派發獎勵，並於下一階段開始時更新條件。',
-            '每階段積分獎勵如下：'
-        ],
-        rewards: [
-            { rankRange: '第 1 ~ 20 名', reward: '1,000,000 寶幣' },
-            { rankRange: '第 21 ~ 50 名', reward: '500,000 寶幣' },
-            { rankRange: '第 51 ~ 100 名', reward: '200,000 寶幣' }
-        ],
-        style: 'bg-gradient-softPurple'
-    },
-    {
-        name: '活動二. 總積分王者賽',
-        descriptions: [
-            '活動結束時，將五個階段的積分進行累計，根據總積分排行發放豐厚獎勵。',
-            '總排行獎勵如下：'
-        ],
-        rewards: [
-            { rankRange: '第 1 名', reward: '柏金包' },
-            { rankRange: '第 2 ~ 20 名', reward: '1,000,000 寶幣' },
-            { rankRange: '第 21 ~ 50 名', reward: '600,000 寶幣' },
-            { rankRange: '第 51 ~ 100 名', reward: '300,000 寶幣' }
-        ],
-        style: 'bg-gradient-softPink'
-    }
-];
+import SectionContent from '@/components/event/SectionContent.vue';
+import { computed, onMounted, reactive, ref } from 'vue';
+import EventPharse from '@/components/event/EventPharse.vue';
+import EventTimeRange from '@/components/event/EventTimeRange.vue';
+import EventNote from '@/components/event/EventNote.vue';
+import WeeklyLotteryRewardTable from '@/components/event/WeeklyLotteryRewardTable.vue';
+import weeklyReward from '@/assets/data/weeklyRward.json';
 
 const eventPhase = reactive([
     {
@@ -79,6 +51,10 @@ const eventPhase = reactive([
 ]);
 
 const activePhase = ref(null);
+
+const rewardTableData = computed(() => {
+    return weeklyReward[activePhase.value] || [];
+});
 </script>
 <template>
     <section class="2xl:w-4/5 flex flex-col xl:flex-row mx-auto gap-x-4 px-4">
@@ -117,7 +93,15 @@ const activePhase = ref(null);
                             <div
                                 class="flex justify-center items-center flex-col py-2"
                             >
-                                <div>
+                                <div
+                                    v-if="rewardTableData.length"
+                                    class="w-full lg:w-1/2"
+                                >
+                                    <WeeklyLotteryRewardTable
+                                        :table-data="rewardTableData"
+                                    />
+                                </div>
+                                <div v-else>
                                     <img
                                         alt="not ready"
                                         class="m-auto block"
