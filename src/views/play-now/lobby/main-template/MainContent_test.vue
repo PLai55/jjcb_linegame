@@ -97,7 +97,7 @@ const goToGame = (game) => {
     }
     router.push({
         name: 'game-iframe',
-        query: { id: game.id }
+        query: { id: game.id, screen: game.screen }
     });
 };
 
@@ -109,7 +109,6 @@ const isCanPlay = (game) => {
 watch(
     () => isDuplicateLogin.value,
     (newValue) => {
-        console.log('isDuplicateLogin', newValue);
         if (newValue) {
             isDuplicateLoginPopup.value = true;
         }

@@ -104,5 +104,9 @@ export default {
         Received: 'received',
         Expired: 'expired',
         Recycled: 'recycled'
+    },
+    ScreenType: {
+        Protrait: 0,
+        Landscape: 1
     }
 };

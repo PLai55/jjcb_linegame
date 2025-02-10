@@ -13,7 +13,7 @@ import router from './router';
 import './style.css';
 
 // 手機用開發者工具 for dev環境
-if (!import.meta.env.PROD && import.meta.env.VITE_APP_ENV === 'dev') {
+if (!import.meta.env.PROD && import.meta.env.VITE_APP_ENV === 'devlocal') {
     import('eruda').then((eruda) => {
         eruda.default.init();
     });
