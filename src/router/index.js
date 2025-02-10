@@ -202,7 +202,7 @@ const router = createRouter({
         if (to.query.link) {
             return false; // 禁止自動滾動
         }
-        return { top: 0 };
+        return { top: 0, behavior: 'smooth' };
     }
 });
 
