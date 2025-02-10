@@ -4,9 +4,7 @@ import NavDesktop from './menu/NavDesktop';
 import NavMobile from './menu/NavMobile';
 const isMenuOpen = ref(false);
 const handleMenuOpen = (isOpen) => {
-    console.log('handleMenuOpen', isOpen);
     isMenuOpen.value = isOpen;
-    console.log('isMenuOpen', isMenuOpen.value);
 };
 </script>
 
@@ -21,7 +19,7 @@ const handleMenuOpen = (isOpen) => {
             @update:modelValue="handleMenuOpen"
         />
     </nav>
-    <div v-if="!isMenuOpen" class="logo-box fixed top-0 z-30">
+    <div v-show="!isMenuOpen" class="logo-box fixed top-0 z-30">
         <RouterLink to="/">
             <img class="w-full" src="@/assets/images/logoGif.gif" alt="" />
         </RouterLink>
@@ -68,6 +66,7 @@ const handleMenuOpen = (isOpen) => {
 
     .nav-mobile {
         display: block;
+        z-index: 50;
     }
 }
 
@@ -79,6 +78,7 @@ const handleMenuOpen = (isOpen) => {
 
     .nav-mobile {
         display: block;
+        z-index: 50;
     }
     .logo-box {
         left: 20px;
@@ -101,6 +101,7 @@ const handleMenuOpen = (isOpen) => {
 
     .nav-mobile {
         display: block;
+        z-index: 50;
     }
     .logo-box {
         left: 10px;

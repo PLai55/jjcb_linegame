@@ -16,33 +16,34 @@ const props = defineProps(['modelValue']);
 const emit = defineEmits(['update:modelValue']);
 
 const isMenuOpen = ref(props.modelValue);
-const scrollY = ref(0);
+const scrollY = ref(0); // 儲存滾動位置
 
 const openMenu = () => {
-    scrollY.value = window.scrollY;
+    scrollY.value = window.scrollY; // 取得當前滾動位置
     isMenuOpen.value = true;
 
-    document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.width = '100%';
-    document.body.style.top = `-${scrollY.value}px`;
+    document.body.style.overflow = "hidden"; // 禁止滾動
+    document.body.style.position = "fixed"; // 防止畫面回彈
+    document.body.style.width = "100%";
+    document.body.style.top = `-${scrollY.value}px`; // 鎖定畫面在當前滾動位置
 
-    emit('update:modelValue', isMenuOpen.value);
+    emit("update:modelValue", isMenuOpen.value);
 };
 
 const closeMenu = () => {
     isMenuOpen.value = false;
 
-    document.body.style.overflow = '';
-    document.body.style.position = '';
-    document.body.style.width = '';
-    document.body.style.top = '';
+    document.body.style.overflow = ""; // 恢復滾動
+    document.body.style.position = "";
+    document.body.style.width = "";
+    document.body.style.top = "";
 
+    // 立即回到原本滾動位置，無動畫
     requestAnimationFrame(() => {
         window.scrollTo(0, scrollY.value);
     });
 
-    emit('update:modelValue', isMenuOpen.value);
+    emit("update:modelValue", isMenuOpen.value);
 };
 
 const getRouteLink = (item) => {
@@ -54,7 +55,7 @@ const getRouteLink = (item) => {
 </script>
 
 <template>
-    <div class="w-fit absolute z-30 top-0 right-0 mr-[20px]">
+    <div class="w-fit absolute top-0 right-0 mr-[20px]">
         <AlignJustify
             v-if="!isMenuOpen"
             class="w-[46px] h-[46px] mt-[12px]"
@@ -64,18 +65,16 @@ const getRouteLink = (item) => {
         <Teleport to="body">
             <div
                 v-if="isMenuOpen"
-                class="w-dvw h-dvh fixed top-0 left-0 backdrop-blur-[10px]"
+                class="w-dvw h-dvh fixed top-0 left-0 z-50 backdrop-blur-[10px]"
             >
                 <X
                     v-if="isMenuOpen"
                     class="w-[46px] h-[46px] top-0 right-0 absolute mr-[28px] mt-[38px]"
                     @click="closeMenu"
                 />
-
+    
                 <div class="w-full h-fit top-0 mt-20">
-                    <ul
-                        class="flex-col flex justify-center text-left pl-[28px]"
-                    >
+                    <ul class="flex-col flex justify-center text-left pl-[28px]">
                         <RouterLink
                             v-for="item in officialMenuItems"
                             :key="item.label"
@@ -86,8 +85,7 @@ const getRouteLink = (item) => {
                             <li
                                 class="nav-item"
                                 :class="{
-                                    'active-underline':
-                                        $route.path === item.path
+                                    'active-underline': $route.path === item.path
                                 }"
                             >
                                 <h3
@@ -99,7 +97,7 @@ const getRouteLink = (item) => {
                         </RouterLink>
                     </ul>
                 </div>
-
+    
                 <div class="w-full h-fit top-0 mt-[120px]">
                     <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
                         <li
@@ -119,15 +117,11 @@ const getRouteLink = (item) => {
                                     <img
                                         class="w-20 h-10"
                                         :src="
-                                            getVIPImage(
-                                                uStore.officialProfile.vip
-                                            )
+                                            getVIPImage(uStore.officialProfile.vip)
                                         "
                                         alt="VIP Level"
                                     />
-                                    <span
-                                        class="font-bold text-lg text-red-600"
-                                    >
+                                    <span class="font-bold text-lg text-red-600">
                                         {{ uStore.officialProfile.nickName }}
                                     </span>
                                 </div>
