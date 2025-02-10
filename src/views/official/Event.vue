@@ -1,8 +1,6 @@
 <script setup>
 import BaseList from '@/components/visuals/BaseList.vue';
-import { lineLogin, getLineUserProfile } from '@/api/login/line';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { onBeforeMount, onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 const eventList = [
@@ -18,75 +16,33 @@ const eventList = [
     }
 ];
 
-/** 時程關係，跨頁面連進來 先登入取資料後才可以瀏覽 */
 const router = useRouter();
 const route = useRoute();
-const uStore = useUserInfoStore();
 
 const activeEvent = ref(eventList[0]);
-
-const handleUserProfile = async (tokenResult) => {
-    const accessToken = tokenResult.access_token;
-    if (!localStorage.getItem('token')) {
-        localStorage.setItem('token', JSON.stringify(tokenResult));
-    }
-
-    try {
-        const response = await getLineUserProfile(accessToken);
-        if (response.data) {
-            uStore.setLineProfile(response.data);
-            await handleLineLogin(tokenResult, response.data);
-        }
-    } catch (err) {
-        console.error(err);
-    }
-};
-
-const handleLineLogin = async (tokenResult, userProfile) => {
-    const payload = {
-        device_id: '',
-        id_token: tokenResult.id_token,
-        line_user_profile: {
-            displayName: userProfile.displayName,
-            userId: userProfile.userId,
-            pictureUrl: userProfile.pictureUrl,
-            statusMessage: userProfile.statusMessage
-        },
-        platform_code: '00000000-0000-0000-0000-000000000000'
-    };
-
-    try {
-        const res = await lineLogin(payload);
-        uStore.setOfficialProfile(res.data.data);
-        uStore.isLoggin = true;
-
-        localStorage.setItem('isLoggin', true);
-    } catch (err) {
-        console.error(err);
-    }
-};
 
 watch(
     () => activeEvent.value,
     () => {
-        router.push({
+        router.replace({
             path: activeEvent.value.path
         });
-    }
+    },
+    { immediate: true }
 );
-
-onBeforeMount(async () => {
-    const token = sessionStorage.getItem('token');
-    if (token) {
-        const parseToken = JSON.parse(token);
-        await handleUserProfile(parseToken);
-    } else {
-        router.push({ path: '/login' });
-    }
-});
-
 onMounted(() => {
-    activeEvent.value = eventList.find((event) => event.path === route.path);
+    const pathSegments = route.path.split('/');
+
+    if (pathSegments.length > 2) {
+        const eventName = pathSegments[2];
+        const event = eventList.find((event) => event.name === eventName);
+
+        if (event) {
+            activeEvent.value = event;
+            return;
+        }
+        activeEvent.value = eventList[0];
+    }
 });
 </script>
 <template>

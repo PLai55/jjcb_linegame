@@ -18,10 +18,10 @@ import NotFound from '../views/errors/NotFound';
 // Official 頁面的選單
 export const officialMenuItems = [
     {
-        path: '/personal-center',
-        name: 'personal-center',
-        component: () => import('@/views/official/PersonalCenter.vue'),
-        label: '序號兌換'
+        path: '/event',
+        name: 'event',
+        component: () => import('@/views/official/Event.vue'),
+        label: '最新活動'
     },
     {
         path: '/about-game',
@@ -30,28 +30,22 @@ export const officialMenuItems = [
         label: '遊戲介紹'
     },
     {
-        path: '/topic',
-        name: 'topic',
-        component: () => import('@/views/official/Topic.vue'),
-        label: '主題介紹'
-    },
-    {
-        path: '/operate',
-        name: 'operate',
-        component: () => import('@/views/official/Operate.vue'),
-        label: '操作說明'
-    },
-    {
         path: '/topup-points',
         name: 'topup-points',
         component: () => import('@/views/official/TopupPoints.vue'),
         label: '儲值點數'
     },
     {
-        path: '/homescreen-guide',
-        name: 'homescreen-guide',
-        component: () => import('@/views/official/HomescreenGuide.vue'),
-        label: '建立捷徑教學'
+        path: '/VIP',
+        name: 'VIP',
+        component: () => import('@/views/official/VIP.vue'),
+        label: 'VIP說明'
+    },
+    {
+        path: '/personal-center',
+        name: 'personal-center',
+        component: () => import('@/views/official/PersonalCenter.vue'),
+        label: '序號兌換'
     }
 ];
 
@@ -154,12 +148,6 @@ const routes = [
                 path: '',
                 name: 'official-default',
                 redirect: '/login'
-            },
-            {
-                path: '/topic/:id',
-                name: 'topic-detail',
-                component: () => import('@/components/topic/TopicDetail.vue'),
-                props: true
             },
             ...officialMenuItems, // 用於 official nav bar 選單的群組
             officialLoginItem, // 獨立按鈕

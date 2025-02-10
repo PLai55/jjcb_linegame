@@ -1,16 +1,10 @@
 <script setup>
-import Tabs from '@/components/visuals/Tabs.vue';
-import DividerMini from '@/components/visuals/DividerMini';
 import AOS from 'aos';
 import OperateRecursiveList from '@/views/official/components/operate/OperateRecursiveList.vue';
 import operate from '@/assets/data/operate.json';
-import { computed, ref, onMounted } from 'vue';
+import { onMounted } from 'vue';
 
 const operateList = [
-    {
-        type: 0,
-        label: '介面說明'
-    },
     {
         type: 1,
         label: 'VIP說明'
@@ -91,12 +85,6 @@ const VIPTable = {
     ]
 };
 
-const activeTab = ref(operateList[0]);
-
-const activeTabTitle = computed(() => {
-    return operateList[activeTab.value.type].label;
-});
-
 onMounted(() => {
     AOS.init();
 });
@@ -110,21 +98,15 @@ onMounted(() => {
     >
         <section class="w-2/3 mx-auto">
             <span class="text-5xl text-shadow-title font-bold xs:text-6xl">
-                操作說明
+                VIP說明
             </span>
-            <DividerMini />
-            <div class="lg:w-1/3 flex justify-center mx-auto">
-                <Tabs :tab-list="operateList" v-model="activeTab" />
-            </div>
-            <hr class="border-softGreen" />
         </section>
         <section
             data-aos="fade-up"
             data-aos-duration="1000"
             class="pt-10 pb-20"
-            :key="activeTabTitle"
         >
-            <div
+            <!-- <div
                 v-if="activeTabTitle === '介面說明'"
                 class="lg:w-3/4 flex flex-col items-center lg:items-start lg:flex-row justify-between gap-y-10 lg:gap-y-0 lg:gap-x-10 lg:px-20 mx-auto"
             >
@@ -134,12 +116,11 @@ onMounted(() => {
                     alt=""
                 />
                 <OperateRecursiveList :items="operate[activeTabTitle]" />
-            </div>
+            </div> -->
             <div
-                v-else
                 class="lg:w-3/4 mx-auto flex flex-col px-10 lg:text-left lg:px-20"
             >
-                <OperateRecursiveList :items="operate[activeTabTitle]" />
+                <OperateRecursiveList :items="operate['VIP說明']" />
                 <p
                     class="text-coffee text-2xl text-shadow-subtitle font-bold mt-4 mb-2"
                 >
