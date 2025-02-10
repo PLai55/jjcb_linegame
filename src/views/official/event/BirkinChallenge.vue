@@ -405,7 +405,9 @@ const getFriendList = async () => {
 };
 
 onMounted(async () => {
-    await getFriendList();
+    if (isLoggin.value) {
+        await getFriendList();
+    }
 });
 </script>
 <template>

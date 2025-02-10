@@ -16,7 +16,6 @@ const eventList = [
     }
 ];
 
-/** 時程關係，跨頁面連進來 先登入取資料後才可以瀏覽 */
 const router = useRouter();
 const route = useRoute();
 
@@ -25,13 +24,25 @@ const activeEvent = ref(eventList[0]);
 watch(
     () => activeEvent.value,
     () => {
-        router.push({
+        router.replace({
             path: activeEvent.value.path
         });
-    }
+    },
+    { immediate: true }
 );
 onMounted(() => {
-    activeEvent.value = eventList.find((event) => event.path === route.path);
+    const pathSegments = route.path.split('/');
+
+    if (pathSegments.length > 2) {
+        const eventName = pathSegments[2];
+        const event = eventList.find((event) => event.name === eventName);
+
+        if (event) {
+            activeEvent.value = event;
+            return;
+        }
+        activeEvent.value = eventList[0];
+    }
 });
 </script>
 <template>

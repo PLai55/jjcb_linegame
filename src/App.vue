@@ -4,6 +4,7 @@ import { ChevronUp } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { RouterView, useRoute } from 'vue-router';
 import { computed } from 'vue';
+import { openPlayNow } from './utils/common';
 
 const route = useRoute();
 const uStore = useUserInfoStore();
@@ -28,13 +29,13 @@ const scrollToTop = () => {
             <RouterView />
         </div>
         <div v-if="!inPlayNowPage" class="flex flex-col fixed z-20 bottom-4">
-            <RouterLink to="/topup-points">
+            <a class="cursor-pointer" @click="openPlayNow()">
                 <img
                     class="h-24 xl:h-32"
                     src="@/assets/images/official/150a.png"
                     alt=""
                 />
-            </RouterLink>
+            </a>
             <RouterLink
                 :to="{
                     name: 'event-birkin'
