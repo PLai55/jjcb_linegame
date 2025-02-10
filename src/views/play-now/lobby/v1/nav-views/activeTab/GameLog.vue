@@ -19,8 +19,8 @@ defineOptions({
 
 const emit = defineEmits(['componentLoaded']);
 
-const pickStartDate = ref(new Date());
-const pickEndDate = ref(new Date());
+const pickStartDate = ref(startOfDay(new Date()));
+const pickEndDate = ref(endOfDay(new Date()));
 const isLoading = ref(false);
 
 const oneMonthAgo = computed(() => subMonths(new Date(), 1)); // 計算 1 個月前的日期
@@ -79,6 +79,7 @@ const getGameLog = async () => {
 };
 
 const checkDate = () => {
+    console.log(pickStartDate.value, pickEndDate.value);
     if (isAfter(pickStartDate.value, pickEndDate.value)) {
         showReminder('開始時間不可晚於結束時間');
         return false;
@@ -99,11 +100,14 @@ onMounted(async () => {
             <div class="content-wrapper">
                 <div class="date-picker-wrapper">
                     <Datepicker
-                        v-model="pickStartDate"
+                        :model-value="pickStartDate"
                         class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center font-extra-bold"
                         :upper-limit="new Date()"
                         :lower-limit="oneMonthAgo"
                         :locale="zhTW"
+                        @update:model-value="
+                            (val) => (pickStartDate = startOfDay(val))
+                        "
                     />
                     <p class="text-[14px]">00:00:00</p>
                 </div>
@@ -111,11 +115,14 @@ onMounted(async () => {
                 <p>～</p>
                 <div class="date-picker-wrapper">
                     <Datepicker
-                        v-model="pickEndDate"
+                        :model-value="pickEndDate"
                         class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center"
                         :upper-limit="new Date()"
                         :lower-limit="oneMonthAgo"
                         :locale="zhTW"
+                        @update:model-value="
+                            (val) => (pickEndDate = endOfDay(val))
+                        "
                     />
                     <p class="text-[14px]">23:59:59</p>
                 </div>
