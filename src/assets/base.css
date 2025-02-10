@@ -119,4 +119,7 @@ body {
     &:has(dialog[open]) {
         overflow: hidden;
     }
+
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
 }

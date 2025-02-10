@@ -58,24 +58,23 @@ const toggleSoundSettings = () => {
 
 const openTermsOfService = () => {
     // 服務條款
-    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
-    window.open(url, '_blank');
+    const url = `${import.meta.env.VITE_OFFICIAL_URL}/service?tab=Terms`;
+    window.open(url, 'name=official-website');
 };
 
 const openPrivacyPolicy = () => {
     // 隱私條款
-    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
-    window.open(url, '_blank');
+    const url = `${import.meta.env.VITE_OFFICIAL_URL}/service?tab=Privacy`;
+    window.open(url, 'name=official-website');
 };
 
 const openGameRule = () => {
     // 遊戲規章
-    const url = 'https://www.9453vip.com/Frame/Main?Page=SERVICE';
-    window.open(url, '_blank');
+    const url = `${import.meta.env.VITE_OFFICIAL_URL}/service?tab=Rules`;
+    window.open(url, 'name=official-website');
 };
 
 const openGiftCode = () => {
-    console.log('openGiftCode');
     emit(
         'openPopupMidair',
         '兌換活動碼',

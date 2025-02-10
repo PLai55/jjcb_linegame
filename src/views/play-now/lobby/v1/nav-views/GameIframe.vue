@@ -4,7 +4,6 @@ import { Expand } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import {
     computed,
-    onBeforeMount,
     onMounted,
     onUnmounted,
     reactive,
@@ -14,9 +13,9 @@ import {
 import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
 import { useOrientation } from '@/vue-hooks/useOrientation';
-import Loading from '@/components/feedback/Loading.vue';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/popup/popupService';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const route = useRoute();
 const router = useRouter();
@@ -31,7 +30,6 @@ const originalHeight = ref(window.outerHeight);
 const isLandscapeScreen = ref(false);
 const isInGame = ref(false);
 const isRedirecting = ref(false);
-const isLoading = ref(false);
 const wakeLock = ref(null); // 螢幕長亮
 
 const activeGame = reactive({
@@ -57,6 +55,7 @@ const restoreWindowSize = () => {
 /** 選擇遊戲 */
 const getGameEnterance = async () => {
     try {
+        showLoading();
         const { id, screen } = route.query;
         checkIframeOrientation(screen);
 
@@ -85,6 +84,8 @@ const getGameEnterance = async () => {
         }
         isRedirecting.value = true;
         router.push({ name: 'play-now-lobby2' });
+    } finally {
+        hideLoading();
     }
 };
 
@@ -92,7 +93,7 @@ const getGameEnterance = async () => {
 // step 2. 離開後將遊戲幣轉回平台
 const leaveGame = async () => {
     try {
-        isLoading.value = true;
+        showLoading();
         const params = {
             id: activeGame.id,
             gameType: uStore.deviceType,
@@ -105,7 +106,7 @@ const leaveGame = async () => {
     } catch (err) {
         console.error(err);
     } finally {
-        isLoading.value = false;
+        hideLoading();
     }
 };
 

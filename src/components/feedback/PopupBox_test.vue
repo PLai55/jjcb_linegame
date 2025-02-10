@@ -86,9 +86,17 @@ watch(
                 // 觸發 entry 動畫，footer 滑入
                 footerInAnimate.value = true;
             }, 30);
+
+            document.body.style.overflow = 'hidden'; // 禁止背景滾動
+            document.body.style.position = 'fixed'; // 防止彈回滾動
+            document.body.style.width = '100%'; // 避免滾動時造成頁面寬度變化
         } else {
             // 重設動畫初始值
             footerInAnimate.value = false;
+
+            document.body.style.overflow = ''; // 恢復背景滾動
+            document.body.style.position = '';
+            document.body.style.width = '';
         }
     }
 );
