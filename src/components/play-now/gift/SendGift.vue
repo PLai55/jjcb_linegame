@@ -1,7 +1,7 @@
 <script setup>
 import { ref, defineAsyncComponent, onMounted, reactive, computed } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { give, info } from '@/api/v1/gift';
+import { give, info } from '@/api/gift';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/play-now/popup/popupService';

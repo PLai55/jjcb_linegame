@@ -3,7 +3,7 @@ import {
     getLineUserProfile,
     lineAuth,
     lineLogin
-} from '@/api/login/line';
+} from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 export function useLineLogin() {

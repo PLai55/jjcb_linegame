@@ -1,4 +1,4 @@
-import fetchService from '../fetchService';
+import fetchService from './fetchService';
 
 const path = 'api/v1/member';
 
@@ -20,4 +20,8 @@ export const nowCoin = async () => {
 
 export const search = async (params) => {
     return fetchService.post(`${path}/search`, params);
+};
+
+export const paymentLog = async (params) => {
+    return fetchService.post(`${path}/paymentlog`, params);
 };

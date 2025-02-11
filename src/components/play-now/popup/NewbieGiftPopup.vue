@@ -1,7 +1,7 @@
 <script setup>
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { verifyRewardCode } from '@/api/reward/reward';
+import { verifyRewardCode } from '@/api/reward';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 

@@ -8,7 +8,7 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
 import giftIcon from '@/assets/images/play-now/gift-icon.png';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { logout } from '@/api/login/line';
+import { logout } from '@/api/account';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 

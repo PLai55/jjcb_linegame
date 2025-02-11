@@ -1,7 +1,6 @@
-import fetchService from '@/api/v1/fetchService';
+import fetchService from '@/api/fetchService';
 
 export const deposit = async (code) => {
-    console.log('deposit', code);
     const url = '/api/v1/payment/gash/deposit';
     const data = {
         code: code

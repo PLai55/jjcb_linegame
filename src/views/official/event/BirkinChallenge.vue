@@ -4,12 +4,12 @@ import SectionContent from '@/components/event/SectionContent.vue';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { list } from '@/api/v1/friend';
+import { list } from '@/api/friend';
 import EventPharse from '@/components/event/EventPharse.vue';
 import EventTimeRange from '@/components/event/EventTimeRange.vue';
 import EventNote from '@/components/event/EventNote.vue';
 import { useAvatar } from '@/vue-hooks/useAvatar';
-import { invite } from '@/api/v1/event/event';
+import { invite } from '@/api/event';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 

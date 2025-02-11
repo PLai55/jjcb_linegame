@@ -3,7 +3,7 @@ import { defineAsyncComponent, onMounted, ref, reactive } from 'vue';
 import { Share2, Files, Info, RefreshCcw } from 'lucide-vue-next';
 import { useAvatar } from '@/vue-hooks/useAvatar';
 
-import * as api from '@/api/v1/member/member';
+import * as api from '@/api/member';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 

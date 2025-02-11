@@ -1,4 +1,4 @@
-import fetchService from '@/api/v1/fetchService';
+import fetchService from '@/api/fetchService';
 const path = 'api/v1/account';
 
 export const lineAuth = async () => {

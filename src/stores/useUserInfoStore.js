@@ -1,5 +1,5 @@
 import { getUserDevice } from '@/utils/common';
-import { information, nowCoin } from '@/api/v1/member/member';
+import { information, nowCoin } from '@/api/member';
 import { defineStore } from 'pinia';
 import constant from '@/utils/constant';
 

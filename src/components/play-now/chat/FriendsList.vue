@@ -1,7 +1,7 @@
 <script setup>
 import { computed, defineAsyncComponent, ref } from 'vue';
-import { add, del, confrim } from '@/api/v1/friend';
-import { search } from '@/api/v1/member/member';
+import { add, del, confrim } from '@/api/friend';
+import { search } from '@/api/member';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useAvatar } from '@/vue-hooks/useAvatar';
 import constant from '@/utils/constant';

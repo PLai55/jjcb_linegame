@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, useTemplateRef, watch } from 'vue';
-import { add } from '@/api/v1/friend';
+import { add } from '@/api/friend';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useChatUtils } from '@/composables/useChatUtils';

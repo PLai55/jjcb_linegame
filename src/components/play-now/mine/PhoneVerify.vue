@@ -3,7 +3,7 @@ import { ref, onMounted, nextTick, computed } from 'vue';
 import { useLoading } from '@/vue-hooks/useLoading';
 import InputSideLabel from '@/components/data-entry/InputSideLabel';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import * as api from '@/api/v1/member/member';
+import * as api from '@/api/member';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useCountdownStore } from '@/stores/useCountdownStore';
 import { storeToRefs } from 'pinia';

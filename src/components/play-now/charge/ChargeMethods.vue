@@ -1,9 +1,9 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import { deposit } from '@/api/v1/member/charge/deposit';
+import { deposit } from '@/api/payment';
 import Divider from '@/components/play-now/Divider.vue';
 import ChargeType from '@/components/play-now/charge/ChargeType.vue';
-import { gashItemList } from '@/api/v1/data/gashItem';
+import { gashItemList } from '@/api/data/gashItem';
 
 const props = defineProps({
     openPopup: Function,

@@ -9,7 +9,7 @@ import router from '@/router';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
-import * as api from '@/api/v1/game/game';
+import * as api from '@/api/game';
 import constant from '@/utils/constant';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);

@@ -5,7 +5,7 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import Datepicker from 'vue3-datepicker';
 import { zhTW } from 'date-fns/locale';
 import { format, startOfDay, endOfDay, subMonths, isAfter } from 'date-fns';
-import { paymentLog } from '@/api/v1/member/log/userlog';
+import { paymentLog } from '@/api/member';
 import { showReminder } from '@/components/play-now/popup/popupService';
 
 const locale = { zhTW };

@@ -1,10 +1,7 @@
 <script setup>
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { defineAsyncComponent } from 'vue';
-import { giftExchange } from '@/api/member/exchange/giftExchange';
-import { useAuthStore } from '@/stores/useAuthStore';
-import { verifyRewardCode } from '@/api/v1/member/reward/reward';
-import constant from '@/utils/constant';
+import { verifyRewardCode } from '@/api/reward';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 

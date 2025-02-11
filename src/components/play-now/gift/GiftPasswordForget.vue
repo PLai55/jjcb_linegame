@@ -2,7 +2,7 @@
 import { ref, watch, defineAsyncComponent, computed } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { useCountdownStore } from '@/stores/useCountdownStore';
-import { setPassword, sendverificationCode } from '@/api/v1/gift';
+import { setPassword, sendverificationCode } from '@/api/gift';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';

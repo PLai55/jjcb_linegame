@@ -6,7 +6,7 @@ import Datepicker from 'vue3-datepicker';
 import { zhTW } from 'date-fns/locale';
 import { format, subMonths, startOfDay, endOfDay, isAfter } from 'date-fns';
 import Loading from '@/components/feedback/Loading.vue';
-import { log } from '@/api/v1/game/game';
+import { log } from '@/api/game';
 import constant from '@/utils/constant';
 import { formatWithCommas } from '@/utils/common';
 import { showReminder } from '@/components/play-now/popup/popupService';

@@ -27,7 +27,7 @@ import {
 import { formatWithCommas } from '@/utils/common';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
-import { exchangeCoin } from '@/api/v1/game/game';
+import { exchangeCoin } from '@/api/game';
 
 const item = shallowRef([
     {

@@ -20,7 +20,7 @@ import GameLog from '@/components/play-now/mine/GameLog';
 import { useLoading } from '@/vue-hooks/useLoading';
 import Loading from '@/components/feedback/Loading';
 
-import { logout } from '@/api/login/line';
+import { logout } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);

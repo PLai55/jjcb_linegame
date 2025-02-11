@@ -1,7 +1,7 @@
 <script setup>
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { fortuneGold } from '@/api/reward/reward';
+import { fortuneGold } from '@/api/reward';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';

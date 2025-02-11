@@ -1,5 +1,5 @@
 <script setup>
-import * as api from '@/api/v1/game/game';
+import * as api from '@/api/game';
 import { Expand } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import {

@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import { format } from 'date-fns';
-import { list, recycle } from '@/api/v1/gift';
+import { list, recycle } from '@/api/gift';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import constant from '@/utils/constant';

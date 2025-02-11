@@ -4,7 +4,7 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { useCountdownStore } from '@/stores/useCountdownStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
-import { setPassword, sendverificationCode } from '@/api/v1/gift';
+import { setPassword, sendverificationCode } from '@/api/gift';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';

@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, onMounted, ref, watch } from 'vue';
-import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
+import { lineLogin, getLineToken, getLineUserProfile } from '@/api/account';
 import LobbyHeader from '@/components/play-now/main-template/LobbyHeader';
 import MainContent from '@/components/play-now/main-template/MainContent';
 import LobbyFooter from '@/components/play-now/main-template/LobbyFooter';

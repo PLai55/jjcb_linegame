@@ -2,7 +2,7 @@
 import { ref, onMounted } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format } from 'date-fns';
-import { list, receive } from '@/api/v1/gift';
+import { list, receive } from '@/api/gift';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/play-now/popup/popupService';

@@ -1,6 +1,6 @@
 <script setup>
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { modifyPasswordstatus } from '@/api/v1/gift';
+import { modifyPasswordstatus } from '@/api/gift';
 import constant from '@/utils/constant';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';

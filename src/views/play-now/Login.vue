@@ -8,8 +8,8 @@ import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import LineIcon from '@/components/play-now/LineIcon.vue';
 import LoadingBg from '@/components/feedback/LoadingBg';
-import { lineLogin as v1LineLoign } from '@/api/v1/auth/lineLogin';
-import { lineAuth } from '@/api/login/line';
+import { lineLogin as v1LineLoign } from '@/api/account';
+import { lineAuth } from '@/api/account';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 
