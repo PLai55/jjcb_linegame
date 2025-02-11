@@ -12,14 +12,14 @@ const banners = [
             '@/assets/images/play-now/banner/banner_1.png',
             import.meta.url
         ),
-        link: `${import.meta.env.VITE_OFFICIAL_URL}/`
+        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/BirkinChallenge`
     },
     {
         image: new URL(
             '@/assets/images/play-now/banner/banner_2.png',
             import.meta.url
         ),
-        link: `${import.meta.env.VITE_OFFICIAL_URL}/`
+        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/WeeklyLottery`
     }
 ];
 
