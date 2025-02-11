@@ -98,8 +98,7 @@ export const playNowItem = [
     {
         path: 'lobby',
         name: 'play-now-lobby',
-        component: PlayNowLobby,
-        label: ''
+        component: PlayNowLobby
     },
     {
         path: 'game-iframe',
@@ -109,14 +108,17 @@ export const playNowItem = [
     {
         path: 'charge/success',
         name: 'charge-success',
-        component: ChargeSuccess,
-        label: ''
+        component: ChargeSuccess
     },
     {
         path: 'charge/fail',
         name: 'charge-fail',
-        component: ChargeFail,
-        label: ''
+        component: ChargeFail
+    },
+    {
+        path: 'charge/wait-credit',
+        name: 'charge-wait-credit',
+        component: () => import('@/views/play-now/WaitCredit.vue')
     }
 ];
 
