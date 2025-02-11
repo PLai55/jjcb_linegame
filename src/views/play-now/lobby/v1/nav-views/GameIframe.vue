@@ -14,7 +14,7 @@ import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
 import { BGMStop } from '@/utils/bgmManager';
 import { useOrientation } from '@/vue-hooks/useOrientation';
 import constant from '@/utils/constant';
-import { showReminder } from '@/components/popup/popupService';
+import { showReminder } from '@/components/play-now/popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const route = useRoute();

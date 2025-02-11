@@ -9,18 +9,14 @@ import {
     nextTick,
     onActivated,
     onUnmounted,
-    computed
+    computed,
+    markRaw
 } from 'vue';
-import iconMoney from '@/assets/images/play-now/icon-coin-01.png';
-import iconMoney02 from '@/assets/images/play-now/icon-coin-02.png';
-import refresh from '@/assets/images/play-now/icon-refresh.png';
-import gear from '@/assets/images/play-now/icon-lobby-gear.png';
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
-import { myVip } from '@/api/member/myVip';
-import { useNickname } from '@/vue-hooks/useNickname';
-import { useAvatar } from '@/vue-hooks/useAvatar';
-import { useAuthStore } from '@/stores/useAuthStore';
+import FortuneGoldPopup from '@/components/play-now/popup/FortuneGoldPopup.vue';
+
+import { useAvatar } from '@/vue-hooks/useAvatar_new';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { isBGMPlaying, BGMPlay, BGMStop } from '@/utils/bgmManager';
 import {
@@ -28,163 +24,64 @@ import {
     isSoundsOpen,
     defaultInit
 } from '@/utils/soundsManager';
-import { useLoading } from '@/vue-hooks/useLoading';
-import { myMoney } from '@/api/member/wallet/myMoney';
-import { memberMe } from '@/api/member/memberMe';
-import { requestGameMoneyBack } from '@/api/member/wallet/requestGameMoneyBack';
-import { useMyCoins } from '@/vue-hooks/useMyCoins';
+import { formatWithCommas } from '@/utils/common';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
+import { exchangeCoin } from '@/api/v1/game/game';
 
-const emit = defineEmits(['componentLoaded']);
-
-const authStore = useAuthStore();
-const token = authStore.token;
-
-const { money, fortuneMoney, updateCoins } = useMyCoins();
-
-const vipLevel = ref(0);
-const { nickname } = useNickname();
-const { avatar } = useAvatar();
-const coinUpdateReminder = ref(null);
-
-// ====================
-// 顯示用戶資訊：寶幣 & VIP等級 & 暱稱
-// ====================
-// const getMoneyValue = async () => {
-//     try {
-//         const response = await myMoney(token);
-//         // console.log('myMoney API Response: ', response);
-
-//         if (response.status === 'ok') {
-//             money.value = response.data.money;
-//             fortuneMoney.value = response.data.fortuneMoney;
-//             // console.log('money -> ', money.value);
-//         }
-//     } catch (error) {
-//         console.error('Fetching API Error: ', error);
-//     }
-// };
-
-// const getMoneyBackFirst = async () => {
-//     try {
-//         await requestGameMoneyBack(token);
-//     } catch (error) {
-//         console.error('Fetching API Error: ', error);
-//     }
-// };
-
-// const getMyMoney = async () => {
-//     try {
-//         const refreshBtn = document.querySelector('.btn-reflash img');
-//         if (refreshBtn) {
-//             refreshBtn.classList.add('rotate-animation');
-//         }
-
-//         await updateCoins(); // 更新金幣(在 hooks 內 Fetch API)
-
-//         setTimeout(() => {
-//             if (refreshBtn) {
-//                 refreshBtn.classList.remove('rotate-animation');
-//             }
-//         }, 1000);
-//     } catch (error) {
-//         console.error('更新金幣失敗:', error);
-//     }
-// };
-
-const refreshMoney = async () => {
-    try {
-        // 加入旋轉動畫
-        const refreshBtn = document.querySelector('.btn-reflash img');
-        if (refreshBtn) {
-            refreshBtn.classList.add('rotate-animation');
-        }
-
-        await updateCoins();
-
-        // 延遲移除動畫
-        setTimeout(() => {
-            if (refreshBtn) {
-                refreshBtn.classList.remove('rotate-animation');
-            }
-        }, 1000);
-    } catch (error) {
-        console.error('刷新金幣失敗:', error);
-    }
-};
-
-const getMyVipLevel = async () => {
-    try {
-        const response = await myVip(token);
-        // console.log('myVip API Response: ', response);
-
-        if (response.status === 'ok') {
-            vipLevel.value = response.data.level;
-        }
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
-};
-
-const getMyNickname = async () => {
-    try {
-        const response = await memberMe(token);
-        // console.log('mamberMe API Response: ', response);
-        if (response.status === 'ok') {
-            nickname.value = response.data.name;
-            if (response.data.name === '') {
-                nickname.value = '我沒暱稱';
-            }
-        }
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
-};
-
-const loadData = async () => {
-    // await updateCoins();
-    // await getMyVipLevel();
-    // await getMyNickname();
-};
-
-onMounted(async () => {
-    await loadData();
-    nextTick(() => {
-        emit('componentLoaded');
-    });
-});
-
-watch(
-    [money, fortuneMoney],
-    ([newMoney, newFortune], [oldMoney, oldFortune]) => {
-        console.log('Header 金額更新:', {
-            money: { old: oldMoney, new: newMoney },
-            fortune: { old: oldFortune, new: newFortune }
-        });
-    }
-);
-
-// =======================================
-// 點擊頭像: 顯示彈窗, 個人中心的分頁、標題、內容
-// 點擊設定: 顯示彈窗，設定的標題、內容
-// =======================================
 const item = shallowRef([
     {
-        content: defineAsyncComponent(() => import('../v1/nav-views/Mine.vue')),
-        title: ['個人中心', '遊戲紀錄'],
+        content: defineAsyncComponent(
+            () => import('@/components/play-now/mine/Mine.vue')
+        ),
+        title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
         defaultActiveIndex: 0
+    },
+    {
+        icon: 'shop',
+        text: '商城',
+        content: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/play-now/charge/Charge.vue')
+            )
+        ),
+        title: '商城'
     }
 ]);
 
+const emit = defineEmits(['componentLoaded']);
+
+const { officialProfile } = storeToRefs(useUserInfoStore());
+const { getAvatar } = useAvatar();
+const coinUpdateReminder = ref(null);
+const showPopup = ref(false);
 const currentTitle = ref(null);
+const currentTitleText = ref(null);
+const setReturnable = ref(false);
+
 const currentContent = shallowRef(null);
-const showMyProfile = ref(false);
+const currentPageData = ref(null);
+const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
+
+const isShowFortuneGoldPopup = ref(false);
 
 const midairCurrentTitle = ref(null);
 const midairCurrentContent = shallowRef(null);
 const showPopupMidair = ref(false);
-
-const showSetting = ref(false);
 const activeIndex = ref(0);
+
+const currentLevel = computed(() => {
+    if (pageStack.value.length === 0) return 1;
+    return pageStack.value[pageStack.value.length - 1].level;
+});
+
+function updateTitle(newTitle) {
+    currentTitle.value = newTitle;
+}
+
+function setReturnableStatus(bool) {
+    setReturnable.value = bool;
+}
 
 function openMyProfile() {
     if (isSoundsOpen.value) {
@@ -195,19 +92,62 @@ function openMyProfile() {
     currentTitle.value = item.value[0].title;
     currentContent.value = item.value[0].content;
 
-    if (Array.isArray(item.title) && item.defaultActiveIndex !== undefined) {
-        activeIndex.value = item.defaultActiveIndex;
+    if (
+        Array.isArray(item.value[0].title) &&
+        item.value[0].defaultActiveIndex !== undefined
+    ) {
+        activeIndex.value = item.value[0].defaultActiveIndex;
     } else {
         activeIndex.value = 0;
     }
 
-    showMyProfile.value = true;
+    showPopup.value = true;
+}
+
+function openTopup() {
+    if (isSoundsOpen.value) {
+        normalBtnSound.currentTime = 0;
+        normalBtnSound.play();
+    }
+
+    pageStack.value = [
+        {
+            title: item.value[1].title,
+            titleText: item.value[1].titleText,
+            content: item.value[1].content,
+            defaultActiveIndex: item.value[1].defaultActiveIndex,
+            level: 1 // 第一層 (PopupBox 第一頁)
+        }
+    ];
+
+    currentTitleText.value = item.value[1].titleText;
+    currentTitle.value = item.value[1].title;
+    currentContent.value = item.value[1].content;
+
+    if (
+        Array.isArray(item.value[1].title) &&
+        item.value[1].defaultActiveIndex !== undefined
+    ) {
+        activeIndex.value = item.value[1].defaultActiveIndex;
+    } else {
+        activeIndex.value = 0;
+    }
+
+    showPopup.value = true;
 }
 
 const openSetting = () => {
     midairCurrentTitle.value = '設定';
     midairCurrentContent.value = defineAsyncComponent(
-        () => import('../components/Setting.vue')
+        () => import('@/components/play-now/Setting.vue')
+    );
+    showPopupMidair.value = true;
+};
+
+const openVIP = () => {
+    midairCurrentTitle.value = 'VIP';
+    midairCurrentContent.value = defineAsyncComponent(
+        () => import('@/components/play-now/vip/VipInfo.vue')
     );
     showPopupMidair.value = true;
 };
@@ -217,6 +157,92 @@ const openPopupMidair = (title, content) => {
     midairCurrentContent.value = content;
     showPopupMidair.value = true;
 };
+
+// 處理 PopupBox 的頁面導航
+function navigateToPage(pageInfo) {
+    const currentLevel =
+        pageStack.value.length > 0
+            ? pageStack.value[pageStack.value.length - 1].level
+            : 0;
+
+    pageStack.value.push({
+        ...pageInfo,
+        level: currentLevel + 1 // 新頁面的層級為當前層級 + 1
+    });
+
+    currentTitleText.value = pageInfo.titleText;
+    currentTitle.value = pageInfo.title;
+    currentContent.value = pageInfo.content;
+    if (pageInfo.pageData) {
+        currentPageData.value = pageInfo.pageData;
+    }
+
+    if (
+        Array.isArray(pageInfo.title) &&
+        pageInfo.defaultActiveIndex !== undefined
+    ) {
+        activeIndex.value = pageInfo.defaultActiveIndex;
+    } else {
+        activeIndex.value = 0;
+    }
+}
+
+function handleBack() {
+    // 如果堆疊中有多於一頁
+    if (pageStack.value.length > 1) {
+        // 移除當前頁面
+        pageStack.value.pop();
+        // 獲取上一頁的信息
+        const previousPage = pageStack.value[pageStack.value.length - 1];
+
+        // 更新顯示內容
+        currentTitleText.value = previousPage.titleText;
+        currentTitle.value = previousPage.title;
+        currentContent.value = previousPage.content;
+
+        if (
+            Array.isArray(previousPage.title) &&
+            previousPage.defaultActiveIndex !== undefined
+        ) {
+            activeIndex.value = previousPage.defaultActiveIndex;
+        } else {
+            activeIndex.value = 0;
+        }
+    } else {
+        // 如果只有一頁，則關閉整個 PopupBox
+        showPopup.value = false;
+    }
+}
+
+function openPopup(item) {
+    if (isSoundsOpen.value) {
+        menuBtnSound.currentTime = 0;
+        menuBtnSound.play();
+    }
+
+    // 清空 PopupBox 的頁面堆疊並加入第一頁
+    pageStack.value = [
+        {
+            title: item.title,
+            titleText: item.titleText,
+            content: item.content,
+            defaultActiveIndex: item.defaultActiveIndex,
+            level: 1 // 第一層 (PopupBox 第一頁)
+        }
+    ];
+
+    currentTitleText.value = item.titleText;
+    currentTitle.value = item.title;
+    currentContent.value = item.content;
+
+    if (Array.isArray(item.title) && item.defaultActiveIndex !== undefined) {
+        activeIndex.value = item.defaultActiveIndex;
+    } else {
+        activeIndex.value = 0;
+    }
+
+    showPopup.value = true;
+}
 
 const isBGMPlayingRef = ref(null);
 
@@ -228,16 +254,8 @@ const handleBGMPlayingDefault = () => {
     if (localStorage.getItem('is_bgm_playing') === null) {
         const { data: defaultVal } = useLocalStorage('is_bgm_playing', true); // 默認設置為 true
         isBGMPlayingRef.value = defaultVal.value;
-        // console.log(
-        //     'localStorage 沒有值，視同第一次登入，替用戶預設開啟背景音樂: ',
-        //     isBGMPlayingRef.value
-        // );
     } else {
         isBGMPlayingRef.value = useLocalStorage.read('is_bgm_playing');
-        // console.log(
-        //     'localStorage 有值 is_bgm_playing: ',
-        //     isBGMPlayingRef.value
-        // );
     }
 
     // 設置背景音樂播放狀態
@@ -245,6 +263,29 @@ const handleBGMPlayingDefault = () => {
         BGMPlay();
     } else if (!isBGMPlayingRef.value && isBGMPlaying()) {
         BGMStop();
+    }
+};
+
+const refreshCoin = async () => {
+    try {
+        const refreshBtn = document.querySelector('.btn-reflash img');
+        if (refreshBtn) {
+            refreshBtn.classList.add('rotate-animation');
+        }
+
+        const result = await exchangeCoin();
+
+        const { data } = result.data;
+
+        useUserInfoStore().setOfficialProfile(data);
+        // 延遲移除動畫
+        setTimeout(() => {
+            if (refreshBtn) {
+                refreshBtn.classList.remove('rotate-animation');
+            }
+        }, 1000);
+    } catch (err) {
+        console.error(err);
     }
 };
 
@@ -272,7 +313,7 @@ const showRefreshToast = () => {
     }, 3000); // 顯示 3 秒
 };
 
-onMounted(() => {
+onMounted(async () => {
     defaultInit(); // 初始化音效設定
     handleBGMPlayingDefault();
 
@@ -287,6 +328,11 @@ onMounted(() => {
         },
         10 * 60 * 1000
     );
+
+    await refreshCoin();
+    nextTick(() => {
+        emit('componentLoaded');
+    });
 });
 
 onUnmounted(() => {
@@ -302,7 +348,7 @@ onActivated(() => {
 
 <template>
     <header
-        class="lobby-header max-w-[430px] w-full h-[56px] px-[8px] py-[8px] flex justify-between items-center flex-row fixed top-0 z-50 bg-[#940c0c]"
+        class="lobby-header w-full max-w-450 h-[56px] p-2 flex justify-between items-center flex-row fixed top-0 z-20 bg-[#940c0c]"
     >
         <!-- LEFT AREA: 用戶頭像 & 用戶名稱 & VIP等級-->
         <div class="flex justify-start items-center flex-row text-[#fff8e4]">
@@ -310,64 +356,97 @@ onActivated(() => {
                 class="user-img w-[40px] h-[40px] relative rounded-full border-2 boder-solid border-[#F4B63F] mt-0 mx-[4px] cursor-pointer"
                 @click="openMyProfile"
             >
-                <img :src="avatar" alt="" class="w-full h-full rounded-full" />
-                <div
-                    class="w-[10px] h-[10px] rounded-full bg-[#fb5723] absolute top-0 left-0 mt-[-2px] ml-[-2px] border border-solid border-[#fff8e4]"
-                ></div>
+                <img
+                    :src="getAvatar(officialProfile.seqUserId)"
+                    alt=""
+                    class="w-full h-full rounded-full"
+                />
             </div>
             <div class="m-0 p-0 text-left ml-[2px]">
                 <div
                     class="text-[14px] font-extrabold mt-[2px] h-[18px] font-stretch-90"
                 >
-                    {{ nickname }}
+                    {{ officialProfile.nickName }}
                 </div>
-                <span
+
+                <button
                     class="user-level h-[18px] text-[#452201] text-[12px] font-extrabold pt-0 px-[8px] rounded-[4px]"
+                    type="button"
+                    @click="openVIP"
                 >
-                    VIP{{ vipLevel }}
-                </span>
+                    VIP{{ officialProfile.vip }}
+                </button>
             </div>
         </div>
 
         <!-- RIGHT AREA: 用戶寶幣 & 設定 -->
         <div class="flex justify-end items-center flex-row text-[#fff8e4]">
-            <div class="flex flex-col w-fit">
-                <!-- 添加 w-fit -->
-                <!-- money 01 (Gold) -->
+            <div class="flex flex-col w-fit cursor-pointer relative">
                 <div
                     class="user-money h-5 bg-[rgba(69,34,1,0.16)] rounded-full flex items-center pl-[24px] pr-[12px] relative w-full"
+                    @click="openTopup"
                 >
                     <div
                         class="icon-money w-[16px] h-[16px] absolute left-[4px]"
                     >
-                        <img :src="iconMoney" alt="" />
+                        <img
+                            src="@/assets/images/play-now/icon-coin-01.png"
+                            alt=""
+                        />
                     </div>
                     <div class="money01 min-w-0 truncate">
-                        <!-- 修改這裡 -->
-                        {{ money }}
+                        {{ formatWithCommas(officialProfile.amountPay) }}
                     </div>
                 </div>
-                <!-- money 02 (Green) -->
                 <div
                     class="user-money h-5 flex items-center pl-[24px] pr-[12px] relative w-full"
                 >
-                    <div
-                        class="icon-money w-[16px] h-[16px] absolute left-[4px]"
-                    >
-                        <img :src="iconMoney02" alt="" />
+                    <div class="flex items-center" @click="openTopup">
+                        <div
+                            class="icon-money w-[16px] h-[16px] absolute left-[4px]"
+                        >
+                            <img
+                                src="@/assets/images/play-now/icon-coin-02.png"
+                                alt=""
+                            />
+                        </div>
+                        <div class="money02 min-w-0 truncate">
+                            {{ formatWithCommas(officialProfile.amountFree) }}
+                        </div>
                     </div>
-                    <div class="money02 min-w-0 truncate">
-                        <!-- 修改這裡 -->
-                        {{ fortuneMoney }}
+                    <div v-if="officialProfile.isFortuneGold" class="w-full">
+                        <div
+                            class="will-change-transform absolute -top-6 -left-24 z-10"
+                        >
+                            <img
+                                src="@/assets/images/play-now/lucky-notice.png"
+                                class="w-20 cursor-pointer animate__animated animate__pulse animate__infinite"
+                                alt=""
+                                @click="isShowFortuneGoldPopup = true"
+                            />
+                        </div>
+                        <div
+                            class="will-change-transform absolute -left-12 -bottom-8 z-10 w-48 gap-x-1 cursor-pointer flex flex-nowrap items-center bg-gray-800 rounded-lg p-0.5 animate__animated animate__pulse animate__infinite"
+                            @click="isShowFortuneGoldPopup = true"
+                        >
+                            <img
+                                src="@/assets/images/play-now/icon-attention.png"
+                                class="w-5"
+                                alt=""
+                            />
+                            <p class="text-white text-xs">
+                                您有發財金，立即點擊領取！
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
             <div
                 class="btn-reflash w-[20px] h-[20px] ml-[12px] cursor-pointer"
-                @click="refreshMoney"
+                @click="refreshCoin"
             >
                 <img
-                    :src="refresh"
+                    src="@/assets/images/play-now/icon-refresh.png"
                     alt=""
                     class="w-full h-full pointer-events-none align-middle"
                 />
@@ -377,7 +456,7 @@ onActivated(() => {
                 @click="openSetting"
             >
                 <img
-                    :src="gear"
+                    src="@/assets/images/play-now/icon-lobby-gear.png"
                     alt=""
                     class="w-full h-full pointer-events-none align-middle"
                 />
@@ -389,8 +468,8 @@ onActivated(() => {
     <Transition name="fade">
         <div
             v-if="showRefreshTip"
-            class="refresh-tip-toast absolute max-w-[430px] w-full right-4 z-50 mt-2 mx-auto mr-3"
-            style="top: 52px"
+            class="absolute max-w-[430px] w-full right-4 top-12 z-20 mt-2 mx-auto mr-3 cursor-pointer"
+            @click="refreshCoin"
         >
             <div
                 class="tip-content bg-black/80 text-white px-4 py-2 rounded-full text-sm flex items-center shadow-lg mr-0 ml-auto w-fit"
@@ -429,12 +508,21 @@ onActivated(() => {
     </Transition>
 
     <PopupBox
-        :isOpen="showMyProfile"
+        :isOpen="showPopup"
         :titleComponent="currentTitle"
         :contentComponent="currentContent"
+        :title="currentTitleText"
+        :returnable="setReturnable"
         :activeTab="activeIndex"
-        @close="showMyProfile = false"
+        :currentLevel="currentLevel"
+        @close="showPopup = false"
+        :updateTitle="updateTitle"
+        :openPopup="openPopup"
+        :navigateToPage="navigateToPage"
+        :onBack="handleBack"
         @openPopupMidair="openPopupMidair"
+        :setReturnable="setReturnableStatus"
+        :pageData="currentPageData"
     />
 
     <PopupBoxMidair
@@ -444,6 +532,9 @@ onActivated(() => {
         @close="showPopupMidair = false"
         @openPopupMidair="openPopupMidair"
     />
+
+    <!-- 發財金 -->
+    <FortuneGoldPopup v-model="isShowFortuneGoldPopup" />
 </template>
 
 <style scoped>
@@ -490,8 +581,9 @@ onActivated(() => {
     from {
         transform: rotate(0deg);
     }
+
     to {
-        transform: rotate(360deg);
+        transform: rotate(-360deg);
     }
 }
 
@@ -506,10 +598,6 @@ onActivated(() => {
     transform: translateY(-10px);
 }
 
-.refresh-tip-toast {
-    pointer-events: none;
-}
-
 .tip-content {
     border: 1px solid rgba(255, 214, 127, 0.3);
     backdrop-filter: blur(4px);
@@ -520,6 +608,7 @@ onActivated(() => {
     100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(4px);
     }

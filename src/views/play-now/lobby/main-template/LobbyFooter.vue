@@ -8,20 +8,20 @@ import {
     markRaw
 } from 'vue';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
-import PopupBox from '@/components/feedback/PopupBox_test';
+import PopupBox from '@/components/feedback/PopupBox';
 import FooterIcon from '../components/footer/FooterIcon';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
-import NotificationDot from '@/components/visuals/NotificationDot.vue';
+import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { Lock } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { showReminder } from '@/components/popup/popupService';
+import { showReminder } from '@/components/play-now/popup/popupService';
 
 const menuItems = shallowRef([
     {
         icon: 'activities',
         text: '活動',
         content: defineAsyncComponent(
-            () => import('../nav-views/Promotions.vue')
+            () => import('@/components/play-now/promotions/Promotions.vue')
         ),
         title: ['活動', '公告'],
         vip: 0
@@ -30,7 +30,7 @@ const menuItems = shallowRef([
         icon: 'gift',
         text: '贈禮',
         content: defineAsyncComponent(
-            () => import('@/components/gift/Gift.vue')
+            () => import('@/components/play-now/gift/Gift.vue')
         ),
         title: '贈禮',
         vip: 2
@@ -39,7 +39,9 @@ const menuItems = shallowRef([
         icon: 'shop',
         text: '商城',
         content: markRaw(
-            defineAsyncComponent(() => import('../v1/nav-views/Charge.vue'))
+            defineAsyncComponent(
+                () => import('@/components/play-now/charge/Charge.vue')
+            )
         ),
         title: '商城',
         vip: 0
@@ -48,7 +50,9 @@ const menuItems = shallowRef([
         icon: 'chat',
         text: '聊天',
         content: markRaw(
-            defineAsyncComponent(() => import('@/components/chat/Chat.vue'))
+            defineAsyncComponent(
+                () => import('@/components/play-now/chat/Chat.vue')
+            )
         ),
         title: '聊天',
         vip: 0
@@ -56,7 +60,9 @@ const menuItems = shallowRef([
     {
         icon: 'profile',
         text: '我的',
-        content: defineAsyncComponent(() => import('../v1/nav-views/Mine.vue')),
+        content: defineAsyncComponent(
+            () => import('@/components/play-now/mine/Mine.vue')
+        ),
         title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
         defaultActiveIndex: 0,
         vip: 0
@@ -98,10 +104,7 @@ async function openPopup(item) {
             openPopupMidair(
                 'VIP',
                 defineAsyncComponent(
-                    () =>
-                        import(
-                            '@/views/play-now/lobby/v1/nav-views/VipInfo.vue'
-                        )
+                    () => import('@/components/play-now/vip/VipInfo.vue')
                 )
             );
         });
