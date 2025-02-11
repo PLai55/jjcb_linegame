@@ -1,7 +1,7 @@
 <script setup>
 import { RouterView } from 'vue-router';
-import Menu from '../components/Menu';
-import Footer from '../components/Footer';
+import Menu from '@/components/official/Menu';
+import Footer from '@/components/official/Footer';
 </script>
 
 <template>

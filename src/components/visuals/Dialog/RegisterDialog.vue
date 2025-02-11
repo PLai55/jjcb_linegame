@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import BaseDialog from './BaseDialog.vue';
 import ForgetPasswordDialog from './ForgetPasswordDialog.vue';
-import { lineAuth } from '@/api/login/line';
+import { lineAuth } from '@/api/account';
 
 const isOpen = defineModel();
 const forgetPasswordDialogOpen = ref(false);

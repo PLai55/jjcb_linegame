@@ -1,5 +1,5 @@
 import { ref, nextTick, onMounted, computed } from 'vue';
-import { list } from '@/api/v1/friend';
+import { list } from '@/api/friend';
 import constant from '@/utils/constant';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
