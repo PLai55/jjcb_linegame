@@ -1,6 +1,6 @@
 import fetchService from '../utils/fetchService';
 
-const path = 'api/v1/member';
+const path = 'member';
 
 export const sendSMS = async (params) => {
     return fetchService.post(`${path}/sendsms`, params);

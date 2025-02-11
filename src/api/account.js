@@ -1,5 +1,5 @@
 import fetchService from '@/utils/fetchService';
-const path = 'api/v1/account';
+const path = 'account';
 
 export const lineAuth = async () => {
     const currentUrl = encodeURIComponent(window.location.href);

@@ -1,6 +1,6 @@
 import fetchService from '../utils/fetchService';
 
-const path = 'api/v1/friend';
+const path = 'friend';
 
 export const add = async (params) => {
     return fetchService.post(`${path}/add`, params);

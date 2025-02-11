@@ -48,8 +48,7 @@ export default defineConfig(({ mode }) => {
                     target: env.VITE_API_BASE_URL,
                     //你的需要请求的服务器地址
                     changeOrigin: true,
-                    secure: false,
-                    rewrite: (path) => path.replace(/^\/api/, '')
+                    secure: false
                 }
             }
         },

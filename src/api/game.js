@@ -1,6 +1,6 @@
 import fetchService from '@/utils/fetchService';
 
-const path = 'api/v1/game';
+const path = 'game';
 
 /** 取得遊戲列表 */
 export const getGameList = async (params) => {

@@ -1,6 +1,6 @@
 import fetchService from '../utils/fetchService';
 
-const path = 'api/v1/gift';
+const path = 'gift';
 
 // 禮物列表
 export const list = async (params) => {

@@ -1,6 +1,6 @@
 import fetchService from '@/utils/fetchService';
 
-const path = 'api/v1/reward';
+const path = 'reward';
 
 export const verifyRewardCode = async (data) => {
     return fetchService.post(`${path}/verifyrewardcode`, data);

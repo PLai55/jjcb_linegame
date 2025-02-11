@@ -2,21 +2,8 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import axios from 'axios';
 
-// 讀取環境變數
-const API_ENV = import.meta.env.VITE_APP_ENV || 'dev'; // 預設為 "dev"
-
-// 設定不同環境的 API URL
-const BASE_URL_MAP = {
-    devlocal: '/api',
-    dev: import.meta.env.VITE_API_BASE_URL,
-    uat: import.meta.env.VITE_API_BASE_URL,
-    production: import.meta.env.VITE_API_BASE_URL
-};
-
-const BASE_URL = BASE_URL_MAP[API_ENV] || '/api';
-
 const fetchService = axios.create({
-    baseURL: BASE_URL
+    baseURL: '/api/v1'
 });
 
 fetchService.interceptors.request.use((config) => {
@@ -32,8 +19,6 @@ fetchService.interceptors.response.use(
     (response) => response,
     (error) => {
         const uStore = useUserInfoStore();
-
-        console.log('error>>>', error);
         // 重複登入
         if (
             error.response &&
