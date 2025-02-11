@@ -16,8 +16,6 @@ import vue from '@vitejs/plugin-vue';
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd());
-    // console.log('current mode', mode);
-    // console.log('current env', env);
 
     return {
         plugins: [
@@ -46,12 +44,12 @@ export default defineConfig(({ mode }) => {
             port: 3000,
             cors: true,
             proxy: {
-                '/goapi': {
-                    target: env.VITE_GO_API_BASE_URL,
+                '/api': {
+                    target: env.VITE_API_BASE_URL,
                     //你的需要请求的服务器地址
                     changeOrigin: true,
                     secure: false,
-                    rewrite: (path) => path.replace(/^\/goapi/, '')
+                    rewrite: (path) => path.replace(/^\/api/, '')
                 }
             }
         },

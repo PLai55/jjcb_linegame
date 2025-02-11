@@ -7,13 +7,13 @@ const API_ENV = import.meta.env.VITE_APP_ENV || 'dev'; // 預設為 "dev"
 
 // 設定不同環境的 API URL
 const BASE_URL_MAP = {
-    devlocal: '/goapi',
-    dev: import.meta.env.VITE_GO_API_BASE_URL,
-    uat: import.meta.env.VITE_GO_API_BASE_URL,
-    production: import.meta.env.VITE_GO_API_BASE_URL
+    devlocal: '/api',
+    dev: import.meta.env.VITE_API_BASE_URL,
+    uat: import.meta.env.VITE_API_BASE_URL,
+    production: import.meta.env.VITE_API_BASE_URL
 };
 
-const BASE_URL = BASE_URL_MAP[API_ENV] || '/goapi';
+const BASE_URL = BASE_URL_MAP[API_ENV] || '/api';
 
 const fetchService = axios.create({
     baseURL: BASE_URL
