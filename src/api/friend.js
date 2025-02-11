@@ -1,4 +1,4 @@
-import fetchService from './fetchService';
+import fetchService from '../utils/fetchService';
 
 const path = 'api/v1/friend';
 
