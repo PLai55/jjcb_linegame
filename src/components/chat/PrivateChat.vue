@@ -336,6 +336,7 @@ onMounted(() => {
                             (currentPrivateMessage.isHistory ||
                                 currentPrivateMessage.isLeave)
                         "
+                        @keyup.enter="sendMessage"
                     />
                     <button
                         @click="sendMessage"

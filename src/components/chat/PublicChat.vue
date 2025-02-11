@@ -211,6 +211,7 @@ onMounted(async () => {
                     class="flex-1 px-2 py-1 rounded border"
                     maxlength="50"
                     :disabled="!chatStore.isConnected"
+                    @keyup.enter="sendPublicMessage"
                 />
                 <button
                     @click="sendPublicMessage"
