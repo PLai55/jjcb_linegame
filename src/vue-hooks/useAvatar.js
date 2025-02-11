@@ -1,5 +1,4 @@
 import { ref, computed } from 'vue';
-import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import avatar_img_01 from '@/assets/images/play-now/avatar_01.png';
 import avatar_img_02 from '@/assets/images/play-now/avatar_02.png';
 import avatar_img_03 from '@/assets/images/play-now/avatar_03.png';
@@ -21,77 +20,34 @@ import avatar_img_17 from '@/assets/images/play-now/avatar_17.png';
 import avatar_default from '@/assets/images/play-now/avatar-default.png';
 
 export function useAvatar() {
-    const { data: avatarKey } = useLocalStorage('avatar', '');
-    const avatarName = ref('');
-    const avatarKeyList = [
-        'avatar_01',
-        'avatar_02',
-        'avatar_03',
-        'avatar_04',
-        'avatar_05',
-        'avatar_06',
-        'avatar_07',
-        'avatar_08',
-        'avatar_09',
-        'avatar_10',
-        'avatar_11',
-        'avatar_12',
-        'avatar_13',
-        'avatar_14',
-        'avatar_15',
-        'avatar_16',
-        'avatar_17'
-    ];
-
     const avatarMap = {
-        avatar_01: avatar_img_01,
-        avatar_02: avatar_img_02,
-        avatar_03: avatar_img_03,
-        avatar_04: avatar_img_04,
-        avatar_05: avatar_img_05,
-        avatar_06: avatar_img_06,
-        avatar_07: avatar_img_07,
-        avatar_08: avatar_img_08,
-        avatar_09: avatar_img_09,
-        avatar_10: avatar_img_10,
-        avatar_11: avatar_img_11,
-        avatar_12: avatar_img_12,
-        avatar_13: avatar_img_13,
-        avatar_14: avatar_img_14,
-        avatar_15: avatar_img_15,
-        avatar_16: avatar_img_16,
-        avatar_17: avatar_img_17
+        1: avatar_img_01,
+        2: avatar_img_02,
+        3: avatar_img_03,
+        4: avatar_img_04,
+        5: avatar_img_05,
+        6: avatar_img_06,
+        7: avatar_img_07,
+        8: avatar_img_08,
+        9: avatar_img_09,
+        10: avatar_img_10,
+        11: avatar_img_11,
+        12: avatar_img_12,
+        13: avatar_img_13,
+        14: avatar_img_14,
+        15: avatar_img_15,
+        16: avatar_img_16,
+        17: avatar_img_17
     };
 
-    const randomName =
-        avatarKeyList[Math.floor(Math.random() * avatarKeyList.length)];
+    // 暫時用seq_id 取得頭像
+    const getAvatar = (id) => {
+        const key = id % 17; // 目前有17張 /17取餘數
 
-    if (avatarKey.value) {
-        avatarName.value = avatarKey.value;
-    } else {
-        avatarName.value = randomName;
-        avatarKey.value = randomName;
-    }
-
-    const avatar = computed(() => {
-        return avatarMap[avatarKey.value || avatarName.value];
-    });
-
-    const defaultAvatar = ref(avatar_default);
-
-    const updateAvatar = (newAvatarName) => {
-        if (avatarMap[newAvatarName]) {
-            avatarKey.value = newAvatarName;
-            avatarName.value = newAvatarName;
-        }
+        return avatarMap[key] || avatar_default;
     };
 
     return {
-        avatar,
-        defaultAvatar,
-        avatarKey,
-        avatarKeyList,
-        avatarMap,
-        updateAvatar
+        getAvatar
     };
 }

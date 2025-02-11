@@ -1,9 +1,9 @@
 <script setup>
 import { nextTick, onMounted, ref, watch } from 'vue';
 import { lineLogin, getLineToken, getLineUserProfile } from '@/api/login/line';
-import LobbyHeader from '@/views/play-now/lobby/main-template/LobbyHeader';
-import MainContent from '@/views/play-now/lobby/main-template/MainContent';
-import LobbyFooter from '@/views/play-now/lobby/main-template/LobbyFooter';
+import LobbyHeader from '@/components/play-now/main-template/LobbyHeader';
+import MainContent from '@/components/play-now/main-template/MainContent';
+import LobbyFooter from '@/components/play-now/main-template/LobbyFooter';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';

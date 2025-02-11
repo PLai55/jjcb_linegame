@@ -5,7 +5,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format, fromUnixTime, getTime, parseISO } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import { useChatUtils } from '@/composables/useChatUtils';
-import { useAvatar } from '@/vue-hooks/useAvatar_new';
+import { useAvatar } from '@/vue-hooks/useAvatar';
 import { add } from '@/api/v1/friend';
 import constant from '@/utils/constant';
 import { showReminder } from '../popup/popupService';

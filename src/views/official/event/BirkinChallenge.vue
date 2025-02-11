@@ -8,7 +8,7 @@ import { list } from '@/api/v1/friend';
 import EventPharse from '@/components/event/EventPharse.vue';
 import EventTimeRange from '@/components/event/EventTimeRange.vue';
 import EventNote from '@/components/event/EventNote.vue';
-import { useAvatar } from '@/vue-hooks/useAvatar_new';
+import { useAvatar } from '@/vue-hooks/useAvatar';
 import { invite } from '@/api/v1/event/event';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';

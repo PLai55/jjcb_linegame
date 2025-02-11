@@ -4,7 +4,7 @@ import { add } from '@/api/v1/friend';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useChatUtils } from '@/composables/useChatUtils';
-import { useAvatar } from '@/vue-hooks/useAvatar_new';
+import { useAvatar } from '@/vue-hooks/useAvatar';
 
 import constant from '@/utils/constant';
 import { showReminder } from '../popup/popupService';

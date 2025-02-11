@@ -104,8 +104,7 @@ export const playNowItem = [
     {
         path: 'game-iframe',
         name: 'game-iframe',
-        component: () =>
-            import('@/views/play-now/lobby/v1/nav-views/GameIframe.vue')
+        component: () => import('@/views/play-now/GameIframe.vue')
     },
     {
         path: 'charge/success',
@@ -151,13 +150,7 @@ const routes = [
             ...playNowItem
         ]
     },
-    { path: '/:catchAll(.*)*', name: 'not-found', component: NotFound },
-    {
-        path: '/maintain',
-        name: 'maintain',
-        component: () => import('@/views/play-now/Maintain.vue'),
-        props: true
-    }
+    { path: '/:catchAll(.*)*', name: 'not-found', component: NotFound }
 ];
 
 // 路由配置

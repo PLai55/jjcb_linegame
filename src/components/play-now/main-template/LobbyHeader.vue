@@ -16,7 +16,7 @@ import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import FortuneGoldPopup from '@/components/play-now/popup/FortuneGoldPopup.vue';
 
-import { useAvatar } from '@/vue-hooks/useAvatar_new';
+import { useAvatar } from '@/vue-hooks/useAvatar';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { isBGMPlaying, BGMPlay, BGMStop } from '@/utils/bgmManager';
 import {

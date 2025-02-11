@@ -3,7 +3,7 @@ import { computed, defineAsyncComponent, ref } from 'vue';
 import { add, del, confrim } from '@/api/v1/friend';
 import { search } from '@/api/v1/member/member';
 import { useChatUtils } from '@/composables/useChatUtils';
-import { useAvatar } from '@/vue-hooks/useAvatar_new';
+import { useAvatar } from '@/vue-hooks/useAvatar';
 import constant from '@/utils/constant';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';

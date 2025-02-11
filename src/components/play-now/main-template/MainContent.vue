@@ -2,7 +2,7 @@
 import { ref, onMounted, nextTick, computed, watch } from 'vue';
 import { Lock } from 'lucide-vue-next';
 import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
-import Banner from '../components/Banner';
+import Banner from '@/components/play-now/Banner';
 import Loading from '@/components/feedback/Loading.vue';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import router from '@/router';

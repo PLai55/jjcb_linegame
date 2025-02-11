@@ -9,7 +9,7 @@ import {
 } from 'vue';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import PopupBox from '@/components/feedback/PopupBox';
-import FooterIcon from '../components/footer/FooterIcon';
+import FooterIcon from '@/components/play-now/FooterIcon';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { Lock } from 'lucide-vue-next';
@@ -70,7 +70,7 @@ const menuItems = shallowRef([
 ]);
 
 const emit = defineEmits(['componentLoaded']);
-const { getVIPLevel, hasNewGfit, updateGiftStatus } = useUserInfoStore();
+const { getVIPLevel, hasNewGfit } = useUserInfoStore();
 const uStore = useUserInfoStore();
 const myVipLevel = computed(() => {
     return getVIPLevel();
