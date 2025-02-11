@@ -79,17 +79,17 @@ const getPhoneSMS = async () => {
     }
 
     try {
-        startCountdown();
-
         const result = await api.sendSMS({
             phone: phoneInput.value
         });
 
         const { code } = result.data;
         if (code === constant.ResponseCode.Success) {
-            await showReminder('驗證碼已發送');
+            startCountdown();
+            showReminder('驗證碼已發送');
         }
     } catch (error) {
+        await showReminder('該手機號碼已被綁定，請重新輸入');
         console.error('Fetching changePhone API failed:', error);
     }
 };
