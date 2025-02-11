@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, onMounted, defineAsyncComponent } from 'vue';
+import { ref, watch, defineAsyncComponent } from 'vue';
 
 const promotionsList = [
     {
@@ -63,11 +63,6 @@ const openDetail = (props) => {
         props
     );
 };
-
-onMounted(() => {
-    // getAnnouncement();
-    // getPromotion();
-});
 </script>
 
 <template>
@@ -92,12 +87,6 @@ onMounted(() => {
                             <div class="img-wrapper">
                                 <div class="mask"></div>
                             </div>
-                            <!-- <div class="promotion-text">
-                                <h4 class="title">{{ item.name }}</h4>
-                                <p class="time font-stretch-90">
-                                    {{ item.startTime }} ~ {{ item.endTime }}
-                                </p>
-                            </div> -->
                         </button>
                     </div>
                 </li>
@@ -128,7 +117,7 @@ onMounted(() => {
                 </div>
             </div>
             <div
-                class="flex-1 content-right"
+                class="flex-1 text-white text-left px-2 overflow-y-auto h-full"
                 v-if="announcements.length && announcements[selectedMenu]"
             >
                 <div
@@ -145,8 +134,6 @@ onMounted(() => {
     height: 100%;
     padding-left: 16px;
     padding-right: 16px;
-    overflow-y: auto;
-    scrollbar-width: none;
 
     .promotions-list {
         width: 100%;
@@ -289,5 +276,24 @@ onMounted(() => {
         word-break: break-word;
         text-shadow: none;
     }
+}
+/* 滾動條 */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-track:hover {
+    background: rgba(0, 0, 0, 0.2);
 }
 </style>
