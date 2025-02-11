@@ -234,7 +234,7 @@ onMounted(async () => {
             class="flex flex-row items-center justify-between text-[13px] text- font-bold text-white text-center"
         >
             <span class="flex-1 text-center text-[#e9d9ab] text-[15px]">
-                總勝負：{{ formatWithCommas(totalWinAmount, 0) }}
+                總勝負：{{ formatWithCommas(totalWinAmount, 2) }}
             </span>
         </div>
     </div>

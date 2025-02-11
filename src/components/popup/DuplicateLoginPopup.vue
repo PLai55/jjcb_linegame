@@ -29,9 +29,9 @@ const confirmModal = () => {
                     alt=""
                 />
                 <p class="text-white font-bold py-4 text-sm text-center">
-                    帳號已經被其他裝置登入！因此已將您登出！
+                    與伺服器連線中斷，請重新登入
                     <br />
-                    若這非您本人操作，請聯繫客服！
+                    如有任何登入問題，請與客服聯繫，謝謝。
                 </p>
             </div>
         </template>
