@@ -13,7 +13,7 @@ import ChargeSuccess from '@/views/play-now/Success';
 import ChargeFail from '@/views/play-now/Fail';
 
 // Errors
-import NotFound from '@/views/errors/NotFound';
+import NotFound from '@/views/NotFound';
 
 // Official 頁面的選單
 export const officialMenuItems = [
@@ -97,7 +97,7 @@ export const playNowItem = [
     },
     {
         path: 'lobby',
-        name: 'play-now-lobby2',
+        name: 'play-now-lobby',
         component: PlayNowLobby,
         label: ''
     },
@@ -178,18 +178,10 @@ router.beforeEach(async (to, from, next) => {
         return next();
     }
 
-    //  `/play-now/lobby_test` 允許訪問 **如果正在登入**
     if (to.path === '/play-now/lobby' && isOfficialLogin === 'true') {
         return next();
     }
 
-    // `/event/*`、`personal-center` 需要登入
-    // const isPersonalCenterRestricted = to.name === 'personal-center';
-
-    // if (isPersonalCenterRestricted && isOfficialLogin === false) {
-    //     uStore.dialog.register = true;
-    //     return next({ path: '/login' });
-    // }
     return next();
 });
 

@@ -1,4 +1,3 @@
-import { ref, computed } from 'vue';
 import avatar_img_01 from '@/assets/images/play-now/avatar_01.png';
 import avatar_img_02 from '@/assets/images/play-now/avatar_02.png';
 import avatar_img_03 from '@/assets/images/play-now/avatar_03.png';

@@ -83,7 +83,7 @@ const getGameEnterance = async () => {
             await showReminder('前一次遊戲未正常退出，請重新進入遊戲');
         }
         isRedirecting.value = true;
-        router.push({ name: 'play-now-lobby2' });
+        router.push({ name: 'play-now-lobby' });
     } finally {
         hideLoading();
     }

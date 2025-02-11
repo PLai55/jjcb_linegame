@@ -6,7 +6,7 @@ const router = useRouter();
 const countdown = ref(15);
 
 const backToLobby = () => {
-    router.push({ name: 'play-now-lobby2' });
+    router.push({ name: 'play-now-lobby' });
 };
 
 // 設置自動倒數返回大廳
