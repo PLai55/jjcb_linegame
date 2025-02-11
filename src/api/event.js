@@ -7,5 +7,5 @@ export const invite = async (params) => {
 };
 
 export const list = async () => {
-    return fetchService.get(`${path}/list`);
+    return fetchService.get(`${path}/invite/list`);
 };

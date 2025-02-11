@@ -4,12 +4,11 @@ import SectionContent from '@/components/event/SectionContent.vue';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { list } from '@/api/friend';
 import EventPharse from '@/components/event/EventPharse.vue';
 import EventTimeRange from '@/components/event/EventTimeRange.vue';
 import EventNote from '@/components/event/EventNote.vue';
 import { useAvatar } from '@/vue-hooks/useAvatar';
-import { invite } from '@/api/event';
+import { invite, list } from '@/api/event';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 
@@ -372,12 +371,10 @@ const bindInviteCode = async () => {
         const { code } = result.data;
         if (code === constant.ResponseCode.Success) {
             alert('綁定成功！');
-            return;
         }
-
-        alert('綁定失敗！');
     } catch (err) {
-        console.log(err);
+        alert('已有綁定好友');
+        console.error(err);
     }
 };
 
