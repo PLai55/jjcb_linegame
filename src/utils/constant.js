@@ -9,6 +9,7 @@ export default {
         ErrorCodeErrorPassword: 39,
         ErrorCodeUserVipNotEnough: 55,
         ErrorCodeUserAmountNotEnough: 72,
+        ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
         ErrorCodeCommonFailed: 813, // 通用錯誤碼
         ErrorCodeParseFailed: 814, // 參數解析錯誤
@@ -32,6 +33,7 @@ export default {
         39: '密碼錯誤',
         55: 'VIP等級不足',
         72: '餘額不足',
+        429: '操作過於頻繁，請稍後再試',
         813: '操作錯誤',
         814: '參數解析錯誤',
         815: '連線關閉',
@@ -89,7 +91,7 @@ export default {
         disabled: 2
     },
     FriendState: {
-        Pending: 0, // 邀請人等待被確認
+        WaitToBeConfirm: 0, // 邀請人等待被確認
         WaitConfirm: 1, // 被邀請人等待確認
         Approved: 2
     },

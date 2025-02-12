@@ -1,13 +1,13 @@
 <script setup>
 import DividerMini from '@/components/visuals/DividerMini';
 import Tabs from '@/components/visuals/Tabs.vue';
-import Terms from '@/views/official/components/service/Terms.vue';
-import Privacy from '@/views/official/components/service/Privacy.vue';
-import Rules from '@/views/official/components/service/Rules.vue';
-import AntiFraud from '@/views/official/components/service/AntiFraud.vue';
-import BanList from '@/views/official/components/service/BanList.vue';
-import Downloads from '@/views/official/components/service/Downloads.vue';
-import Documents from '@/views/official/components/service/Documents.vue';
+import Terms from '@/components/official/service/Terms.vue';
+import Privacy from '@/components/official/service/Privacy.vue';
+import Rules from '@/components/official/service/Rules.vue';
+import AntiFraud from '@/components/official/service/AntiFraud.vue';
+import BanList from '@/components/official/service/BanList.vue';
+import Downloads from '@/components/official/service/Downloads.vue';
+import Documents from '@/components/official/service/Documents.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import router from '@/router';

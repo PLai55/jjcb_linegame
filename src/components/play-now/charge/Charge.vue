@@ -1,0 +1,157 @@
+<script setup>
+import off10percent from '@/assets/images/play-now/store/discount-10.png';
+import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
+import ChargeSelections from '@/components/play-now/charge/ChargeSelections.vue';
+import CurrentCoin from '@/components/play-now/charge/CurrentCoin.vue';
+import { reactive, defineAsyncComponent, markRaw } from 'vue';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+const selections = [
+    {
+        coin: '5,000點',
+        cash: '$50',
+        img: coinsSmall,
+        btnFn: () => {
+            handleSelect(50, 50000);
+        }
+    },
+    {
+        coin: '11,000點',
+        cash: '$100',
+        img: off10percent,
+        btnFn: () => {
+            handleSelect(100, 11000);
+        }
+    },
+    {
+        coin: '33,000點',
+        cash: '$300',
+        img: off10percent,
+        btnFn: () => {
+            handleSelect(300, 33000);
+        }
+    },
+    {
+        coin: '55,000點',
+        cash: '$500',
+        img: off10percent,
+        btnFn: () => {
+            handleSelect(500, 55000);
+        }
+    },
+    {
+        coin: '110,000點',
+        cash: '$1,000',
+        img: off10percent,
+        btnFn: () => {
+            handleSelect(1000, 110000);
+        }
+    },
+    {
+        coin: '220,000點',
+        cash: '$2,000',
+        img: off10percent,
+        btnFn: () => {
+            handleSelect(2000, 220000);
+        }
+    },
+    {
+        coin: '330,000點',
+        cash: '$3,000',
+        img: off10percent,
+        btnFn: () => {
+            handleSelect(3000, 330000);
+        }
+    },
+    {
+        coin: '550,000點',
+        cash: '$5,000',
+        img: off10percent,
+        btnFn: () => {
+            handleSelect(5000, 550000);
+        }
+    },
+    {
+        coin: '1,100,000點',
+        cash: '$10,000',
+        img: off10percent,
+        btnFn: () => {
+            handleSelect(10000, 1100000);
+        }
+    }
+];
+
+const emits = defineEmits(['openPopupMidair', 'close', 'emitParent']);
+const props = defineProps({
+    openPopup: Function,
+    setReturnable: Function,
+    navigateToPage: Function,
+    updateTitle: Function,
+    activeTabProp: Number,
+    pageData: Object || null
+});
+
+const uStore = useUserInfoStore();
+
+const selectedTopup = reactive({
+    coin: 0,
+    cash: 0
+});
+
+const handleSelect = (cash, coin) => {
+    selectedTopup.cash = cash;
+    selectedTopup.coin = coin;
+
+    if (uStore.officialProfile.vip === 0) {
+        alert('請先完成手機綁定');
+        return;
+    }
+
+    props.navigateToPage({
+        content: markRaw(
+            defineAsyncComponent(() => import('./ChargeMethods.vue'))
+        ),
+        title: '行動支付',
+        pageData: selectedTopup
+    });
+    props.setReturnable(true);
+};
+</script>
+
+<template>
+    <div class="h-dvh flex flex-col">
+        <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
+            <ChargeSelections :data="selections" :class="'mt-5'" />
+        </div>
+        <CurrentCoin />
+    </div>
+</template>
+
+<style scoped>
+.scroll-bar {
+    max-height: calc(100% - 200px);
+    padding-top: 15px;
+    padding-bottom: 15px;
+    padding-right: 5px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
+    &::-webkit-scrollbar {
+        height: 4px;
+        width: 5px;
+    }
+    &::-webkit-scrollbar-track {
+        background-color: transparent;
+        margin: 20px;
+    }
+    &::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        width: 4px;
+        background-color: #aa5364;
+    }
+}
+</style>

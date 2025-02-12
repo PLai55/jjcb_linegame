@@ -2,18 +2,18 @@ import { createRouter, createWebHistory } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 // Layout
-import OfficialLayout from '../views/official/layout/OfficialLayout';
-import PlayNowLayout from '../views/play-now/layout/PlayNowLayout';
-import Login from '../views/official/Login';
+import OfficialLayout from '@/views/official/layout/OfficialLayout';
+import PlayNowLayout from '@/views/play-now/layout/PlayNowLayout';
+import Login from '@/views/official/Login';
 
 // Play Now: 遊戲頁面
-import PlayNowLogin from '../views/play-now/Login_test';
-import PlayNowLobbyTest from '../views/play-now/Lobby_test';
-import ChargeSuccess from '../views/play-now/lobby/nav-views/charge/components/Success';
-import ChargeFail from '../views/play-now/lobby/nav-views/charge/components/Fail';
+import PlayNowLogin from '@/views/play-now/Login';
+import PlayNowLobby from '@/views/play-now/Lobby';
+import ChargeSuccess from '@/views/play-now/Success';
+import ChargeFail from '@/views/play-now/Fail';
 
 // Errors
-import NotFound from '../views/errors/NotFound';
+import NotFound from '@/views/NotFound';
 
 // Official 頁面的選單
 export const officialMenuItems = [
@@ -85,25 +85,6 @@ export const officialOthers = [
         name: 'personal-center',
         component: () => import('@/views/official/PersonalCenter.vue')
     }
-    // {
-    //     path: '/event',
-    //     name: 'event',
-    //     component: () => import('@/views/official/Event.vue'),
-    //     children: [
-    //         {
-    //             path: 'BirkinChallenge',
-    //             name: 'event-birkin',
-    //             component: () =>
-    //                 import('@/views/official/event/BirkinChallenge.vue')
-    //         },
-    //         {
-    //             path: 'WeeklyLottery',
-    //             name: 'weekly-lottery',
-    //             component: () =>
-    //                 import('@/views/official/event/WeeklyLottery.vue')
-    //         }
-    //     ]
-    // }
 ];
 
 // 遊戲大廳的登入頁
@@ -114,46 +95,35 @@ export const playNowItem = [
         component: PlayNowLogin,
         label: '網頁版立即玩'
     },
-    // {
-    //     path: 'lobby',
-    //     name: 'play-now-lobby',
-    //     component: PlayNowLobby,
-    //     label: ''
-    // },
     {
         path: 'lobby',
-        name: 'play-now-lobby2',
-        component: PlayNowLobbyTest,
-        label: ''
+        name: 'play-now-lobby',
+        component: PlayNowLobby
     },
     {
         path: 'game-iframe',
         name: 'game-iframe',
-        component: () =>
-            import('@/views/play-now/lobby/v1/nav-views/GameIframe.vue')
+        component: () => import('@/views/play-now/GameIframe.vue')
     },
     {
         path: 'charge/success',
         name: 'charge-success',
-        component: ChargeSuccess,
-        label: ''
+        component: ChargeSuccess
     },
     {
         path: 'charge/fail',
         name: 'charge-fail',
-        component: ChargeFail,
-        label: ''
+        component: ChargeFail
+    },
+    {
+        path: 'charge/wait-credit',
+        name: 'charge-wait-credit',
+        component: () => import('@/views/play-now/WaitCredit.vue')
     }
 ];
 
 // 設定路由
 const routes = [
-    // {
-    //     path: '/',
-    //     name: 'home-layout',
-    //     component: HomeLayout,
-    //     children: [{ path: '', name: 'home', component: Home }]
-    // },
     {
         path: '/',
         name: 'official',
@@ -182,13 +152,7 @@ const routes = [
             ...playNowItem
         ]
     },
-    { path: '/:catchAll(.*)*', name: 'not-found', component: NotFound },
-    {
-        path: '/maintain',
-        name: 'maintain',
-        component: () => import('@/views/play-now/Maintain.vue'),
-        props: true
-    }
+    { path: '/:catchAll(.*)*', name: 'not-found', component: NotFound }
 ];
 
 // 路由配置
@@ -216,18 +180,10 @@ router.beforeEach(async (to, from, next) => {
         return next();
     }
 
-    //  `/play-now/lobby_test` 允許訪問 **如果正在登入**
     if (to.path === '/play-now/lobby' && isOfficialLogin === 'true') {
         return next();
     }
 
-    // `/event/*`、`personal-center` 需要登入
-    // const isPersonalCenterRestricted = to.name === 'personal-center';
-
-    // if (isPersonalCenterRestricted && isOfficialLogin === false) {
-    //     uStore.dialog.register = true;
-    //     return next({ path: '/login' });
-    // }
     return next();
 });
 
