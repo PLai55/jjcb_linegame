@@ -48,3 +48,16 @@ export const validateGiftPassword = (password) => {
     const passwordRegex = /^[A-Za-z0-9]{4,8}$/;
     return passwordRegex.test(password);
 };
+
+export const validateNickName = (nickName) => {
+    // 檢查是否符合 2~6 個中文 或 2~12 個英數字
+    const chineseRegex = /^[\u4e00-\u9fa5]{2,6}$/; // 2~6 個中文
+    const alphanumericRegex = /^[a-zA-Z0-9]{2,12}$/; // 2~12 個英數字
+    const mixedRegex = /^[\u4e00-\u9fa5a-zA-Z0-9]{2,12}$/; // 2~12 個中文或英數字
+
+    return (
+        chineseRegex.test(nickName) ||
+        alphanumericRegex.test(nickName) ||
+        mixedRegex.test(nickName)
+    );
+};
