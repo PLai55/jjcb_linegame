@@ -1,19 +1,21 @@
 <script setup>
-import { defineAsyncComponent, onMounted, ref, reactive } from 'vue';
-import { Share2, Files, Info, RefreshCcw } from 'lucide-vue-next';
+import { defineAsyncComponent, onMounted, ref } from 'vue';
+import { Share2, Files, Info, RefreshCcw, SquarePen } from 'lucide-vue-next';
 import { useAvatar } from '@/vue-hooks/useAvatar';
-
-import * as api from '@/api/member';
+import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
+import { storeToRefs } from 'pinia';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
-const { updateCoin } = useUserInfoStore();
-
 const { getAvatar } = useAvatar();
+
+const { updateCoin } = useUserInfoStore();
+const { officialProfile } = storeToRefs(useUserInfoStore());
 
 // 顯示ID、貢獻度及VIP等級
 const contribution = ref(60);
+const isShowEditNickNamePopup = ref(false);
 
 const handleShare = async () => {
     const shareUrl = window.location.href; // 目前網頁網址
@@ -119,32 +121,6 @@ const openContributionInfo = () => {
     );
 };
 
-const userInfo = reactive({
-    vip: null,
-    uid: null,
-    nickName: '',
-    phone: '',
-    amountPay: null
-});
-
-const getUserInfo = async () => {
-    try {
-        const result = await api.information();
-
-        const { data } = result.data;
-        if (data) {
-            userInfo.uid = data.seq_user_id;
-            userInfo.nickName =
-                data.nickname || data.line_user_profile.displayName;
-            userInfo.vip = data.vip;
-            userInfo.amountPay = data.amount_pay;
-            userInfo.phone = data.phone;
-        }
-    } catch (err) {
-        console.error(err);
-    }
-};
-
 const getMyMoney = async () => {
     try {
         const refreshIcon = document.querySelector('.refresh svg');
@@ -165,8 +141,6 @@ const getMyMoney = async () => {
 
 onMounted(async () => {
     emit('componentLoaded');
-
-    await getUserInfo();
 });
 </script>
 
@@ -174,12 +148,12 @@ onMounted(async () => {
     <div class="person-info-block">
         <div class="user-box">
             <div class="user-img">
-                <img :src="getAvatar(userInfo.uid)" alt="" />
+                <img :src="getAvatar(officialProfile.seqUserId)" alt="" />
             </div>
-            <div class="name-box-wrapper">
+            <div class="name-box-wrapper flex flex-col gap-y-1">
                 <!--暱稱-->
                 <div class="name-box">
-                    <div class="flex flex-col items-start">
+                    <div class="w-full flex flex-col items-start">
                         <button
                             class="user-level h-[24px] text-[#452201] text-sm font-extrabold pt-0 px-[8px] rounded-[4px]"
                             :onclick="
@@ -197,19 +171,25 @@ onMounted(async () => {
                                 }
                             "
                         >
-                            VIP{{ userInfo.vip }}
+                            VIP{{ officialProfile.vip }}
                         </button>
-                        <!--
-                        <div class="flex flex-row items-start">
-                            <p>暱稱</p>
-                        </div>-->
-
-                        <div class="user-name font-stretch-90">
-                            {{ userInfo.nickName }}
-                            <Files
-                                class="inline cursor-pointer ml-3 p-1"
-                                @click="copyString(userInfo.nickName)"
-                            />
+                        <div class="text-white flex font-stretch-90 w-3/4">
+                            {{ officialProfile.nickName }}
+                            <div class="flex items-center gap-x-4 ml-auto">
+                                <Files
+                                    class="inline cursor-pointer"
+                                    :size="16"
+                                    @click="
+                                        copyString(officialProfile.nickName)
+                                    "
+                                />
+                                <SquarePen
+                                    v-if="officialProfile.modifyCount === 0"
+                                    :size="16"
+                                    class="cursor-pointer"
+                                    @click="isShowEditNickNamePopup = true"
+                                />
+                            </div>
                         </div>
                     </div>
                     <div
@@ -225,15 +205,20 @@ onMounted(async () => {
                     </div>
                 </div>
 
-                <div class="text-[#FFFFFF] font-light text-sm">
-                    UID: {{ userInfo.uid }}
+                <div
+                    class="text-white flex items-center w-1/2 font-light text-sm"
+                >
+                    UID: {{ officialProfile.seqUserId }}
                     <Files
-                        class="inline cursor-pointer ml-3 p-1"
-                        @click="copyString(userInfo.uid)"
+                        class="inline cursor-pointer ml-auto mr-2"
+                        :size="16"
+                        @click="copyString(officialProfile.seqUserId)"
                     />
                 </div>
                 <!--貢獻度-->
-                <div class="text-[#FFFFFF] font-light text-[14px]">
+                <div
+                    class="text-white font-light text-sm flex gap-x-2 items-center"
+                >
                     貢獻度: {{ contribution }}
                     <button @click="openContributionInfo">
                         <Info
@@ -252,13 +237,15 @@ onMounted(async () => {
         </div>
         <div class="info-content">
             <div class="my-money font-stretch-90">
-                {{ formatWithCommas(userInfo.amountPay, 2) }}
+                {{ formatWithCommas(officialProfile.amountPay, 2) }}
                 <div class="refresh hover:cursor-pointer" @click="getMyMoney">
                     <RefreshCcw />
                 </div>
             </div>
         </div>
     </div>
+
+    <EditNickNamePopup v-model="isShowEditNickNamePopup" />
 </template>
 
 <style scoped>

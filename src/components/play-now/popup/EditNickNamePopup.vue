@@ -1,0 +1,92 @@
+<script setup>
+import { ref } from 'vue';
+import { X } from 'lucide-vue-next';
+import BasePopup from './BasePopup.vue';
+import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import { modify } from '@/api/member';
+import { showReminder } from './popupService';
+import constant from '@/utils/constant';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { validateNickName } from '@/utils/common';
+
+const isOpen = defineModel();
+const newNickName = ref('');
+
+async function isValidNickName(nickname) {
+    if (!nickname) {
+        await showReminder('請確認輸入暱稱為 2-6 個中文字、2-12 的英數字組合');
+        return false;
+    }
+
+    return validateNickName(nickname);
+}
+async function modifyNickName() {
+    const isVaild = await isValidNickName(newNickName.value);
+    if (!isVaild) {
+        return;
+    }
+    try {
+        const result = await modify({ new_nickname: newNickName.value });
+
+        const { code } = result.data;
+
+        if (code === constant.ResponseCode.Success) {
+            const { updateUserInformation } = useUserInfoStore();
+            await showReminder('暱稱修改成功！').then(async () => {
+                const uStore = useUserInfoStore();
+                await updateUserInformation();
+                uStore.officialProfile.modifyCount++;
+                isOpen.value = false;
+            });
+        }
+    } catch (err) {
+        showReminder(constant.ErrorCodeMessage[err.response.data.code]);
+        console.error(err);
+    }
+}
+</script>
+
+<template>
+    <BasePopup
+        v-model="isOpen"
+        :withCloseUI="false"
+        :title="'修改暱稱'"
+        @close="isOpen = false"
+    >
+        <template #content>
+            <div class="flex flex-col items-center">
+                <div class="relative flex items-center">
+                    <input
+                        type="text"
+                        v-model.trim="newNickName"
+                        class="p-1 rounded-md text-center w-full"
+                        minlength="2"
+                        maxlength="12"
+                        placeholder="請輸入新暱稱"
+                    />
+                    <X
+                        :size="24"
+                        class="absolute right-1 text-white bg-gray-500 p-1 rounded-full cursor-pointer"
+                        @click="newNickName = ''"
+                    />
+                </div>
+                <p class="text-white font-bold py-4 text-center">
+                    暱稱可免費修改一次
+                    <br />
+                    限2~6字中文、或2~12位英數字
+                </p>
+            </div>
+        </template>
+        <template #footer>
+            <div class="flex justify-center py-4">
+                <GenericBtn
+                    size="small"
+                    color="green"
+                    text="確定"
+                    @click="modifyNickName"
+                    :btn-fn="() => {}"
+                />
+            </div>
+        </template>
+    </BasePopup>
+</template>
