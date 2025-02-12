@@ -11,9 +11,10 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import * as api from '@/api/game';
 import constant from '@/utils/constant';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
-const { isLoaded, registerChild, setChildLoaded } = useLoading('main', emit);
+const { registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
 const experienceGame = constant.GameType.Experience;
@@ -68,6 +69,7 @@ const currentGameList = computed(() => {
 
 const getGameList = async () => {
     try {
+        showLoading();
         const params = {
             type: currentGame.value.type, // 預設類別: 全部
             page: 1,
@@ -78,13 +80,22 @@ const getGameList = async () => {
         const { data } = result.data;
 
         if (data.length) {
-            const sortList = data.sort((a, b) => a.vip - b.vip);
+            const sortList = data.sort((a, b) => {
+                if (a.is_free !== b.is_free) {
+                    return b.is_free - a.is_free;
+                }
+
+                if (a.vip !== b.vip) {
+                    return a.vip - b.vip;
+                }
+                return a.id.localeCompare(b.id);
+            });
             gameList.value = sortList;
         }
     } catch (err) {
         console.error(err);
     } finally {
-        isLoading.value = false;
+        hideLoading();
     }
 };
 
@@ -233,7 +244,6 @@ onMounted(() => {
                 </template>
             </div>
         </div>
-        <Loading v-if="isLoading" />
         <NewbieGiftPopup v-model="isNewbiePopup" />
         <DuplicateLoginPopup v-model="isDuplicateLoginPopup" />
     </div>
