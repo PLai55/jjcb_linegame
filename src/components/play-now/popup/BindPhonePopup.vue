@@ -34,6 +34,7 @@ function closePopup() {
         v-model="isOpen"
         :withCloseUI="false"
         :title="'綁定手機門號拿好禮'"
+        @close="closePopup"
     >
         <template #content>
             <div class="flex flex-col items-center gap-y-6 px-4">
