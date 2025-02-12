@@ -46,6 +46,14 @@ export function useChatUtils() {
         );
     };
 
+    const isWaitConfirmFriend = (id) => {
+        return friendList.value.some(
+            (f) =>
+                f.sender_id === id &&
+                f.state === constant.FriendState.WaitConfirm
+        );
+    };
+
     // 判斷是否為自己
     const isSelf = (msg) => {
         return msg.sender_name === userStore.officialProfile.nickName;
@@ -90,6 +98,7 @@ export function useChatUtils() {
         getNameToAvatar,
         isAlreadyFriend,
         isWaitToBeConfirmFriend,
+        isWaitConfirmFriend,
         getFriendList
     };
 }

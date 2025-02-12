@@ -10,6 +10,7 @@ import { logout } from '@/api/account';
 import { useClipboard } from '@/vue-hooks/useClipboard';
 import { useRoute } from 'vue-router';
 import { useLineLogin } from '@/composables/useLineLogin';
+import { showReminder } from '@/components/play-now/popup/popupService';
 
 const route = useRoute();
 const uStore = useUserInfoStore();
@@ -38,7 +39,9 @@ const submitRewardCode = async () => {
 
         const { status } = result.data.data;
         if (status !== 'success') {
-            show('兌換失敗！');
+            alert(
+                '兌換失敗，帳號已兌換過此組序號或此序號已被使用過，請重新確認。'
+            );
             return;
         }
 

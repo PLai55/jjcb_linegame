@@ -17,6 +17,7 @@ const {
     friendList,
     isAlreadyFriend,
     isWaitToBeConfirmFriend,
+    isWaitConfirmFriend,
     isPrivateChatEnabled
 } = useChatUtils();
 
@@ -399,6 +400,12 @@ const closeAddFriendPop = () => {
                                 class="text-white text-sm"
                             >
                                 等待對方確認
+                            </span>
+                            <span
+                                v-else-if="isWaitConfirmFriend(u.user_id)"
+                                class="text-white text-sm"
+                            >
+                                對方已發送邀請
                             </span>
                             <GenericBtn
                                 v-else
