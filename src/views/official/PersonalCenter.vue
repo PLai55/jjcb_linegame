@@ -108,25 +108,35 @@ const cancelModifyNickName = () => {
     nickName.value = officialProfile.value.nickName;
 };
 
-const validate = (nickname) => {
+const validate = async (nickname) => {
+    if (nickname === officialProfile.value.nickName) {
+        alert('請確認輸入暱稱與原暱稱不同');
+        return false;
+    }
     if (!nickname) {
         alert('請確認輸入暱稱為 2-6 個中文字、2-12 的英數字組合');
         return false;
     }
-    return validateNickName(nickname);
+
+    if (!validateNickName(nickname)) {
+        return false;
+    }
+
+    return true;
 };
 
 const submitModifyNickName = async () => {
+    const isVaild = await validate(nickName.value);
+    if (!isVaild) {
+        return;
+    }
+
     const isConfirm = confirm(`確定要修改暱稱為「${nickName.value}」嗎？`);
     if (!isConfirm) {
         cancelModifyNickName();
         return;
     }
 
-    const isVaild = validate(nickName.value);
-    if (!isVaild) {
-        return;
-    }
     try {
         const result = await modify({ new_nickname: nickName.value });
 
