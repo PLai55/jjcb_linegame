@@ -75,6 +75,10 @@ const currentLevel = computed(() => {
     return pageStack.value[pageStack.value.length - 1].level;
 });
 
+const isUnboundPhone = computed(
+    () => officialProfile.value.phone === '' && officialProfile.value.vip === 0
+);
+
 function updateTitle(newTitle) {
     currentTitle.value = newTitle;
 }
@@ -324,11 +328,11 @@ onMounted(async () => {
     await refreshCoin();
     nextTick(() => {
         emit('componentLoaded');
-    });
 
-    setTimeout(() => {
-        isShowBindPhonePopup.value = true;
-    }, 1000);
+        if (isUnboundPhone.value) {
+            isShowBindPhonePopup.value = true;
+        }
+    });
 });
 
 onActivated(() => {
