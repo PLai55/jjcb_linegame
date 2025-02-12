@@ -6,9 +6,11 @@ export default {
         ErrorCodeErrorJWT: 4,
         ErrorCodePermission: 6,
         ErrorCodeUserNotExist: 34,
+        ErrorCdoeAnalyzeFailed: 36,
         ErrorCodeErrorPassword: 39,
         ErrorCodeUserVipNotEnough: 55,
         ErrorCodeUserAmountNotEnough: 72,
+        ErrorCodeAlreadyUserByAnotherUser: 76,
         ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
         ErrorCodeCommonFailed: 813, // 通用錯誤碼
@@ -30,9 +32,11 @@ export default {
     },
     ErrorCodeMessage: {
         34: '玩家不存在',
+        36: '資料錯誤',
         39: '密碼錯誤',
         55: 'VIP等級不足',
         72: '餘額不足',
+        76: '暱稱已被使用，請重新輸入',
         429: '操作過於頻繁，請稍後再試',
         813: '操作錯誤',
         814: '參數解析錯誤',
