@@ -132,7 +132,7 @@ const openLoginDialog = () => {
                                         alt="VIP Level"
                                     />
                                     <span
-                                        class="font-bold text-lg text-red-600"
+                                        class="font-bold text-lg text-center text-red-600"
                                     >
                                         {{ uStore.officialProfile.nickName }}
                                     </span>
