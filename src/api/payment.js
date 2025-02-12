@@ -5,5 +5,5 @@ export const deposit = async (code) => {
     const data = {
         code: code
     };
-    return fetchService.POST(`${url}`, data);
+    return fetchService.post(`${url}`, data);
 };
