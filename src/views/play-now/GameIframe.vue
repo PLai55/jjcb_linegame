@@ -101,7 +101,7 @@ const leaveGame = async () => {
         };
 
         restoreWindowSize();
-        await api.exchangeCoin();
+        // await api.exchangeCoin();
         await api.leaveGame(params);
     } catch (err) {
         console.error(err);

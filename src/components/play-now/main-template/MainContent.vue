@@ -11,6 +11,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import * as api from '@/api/game';
 import constant from '@/utils/constant';
+import { showReminder } from '../popup/popupService';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('main', emit);
@@ -90,7 +91,7 @@ const getGameList = async () => {
 
 const goToGame = (game) => {
     if (game.vip > myVIPLevel.value) {
-        alert(
+        showReminder(
             `此遊戲VIP等級為${game.vip}，您的VIP等級為${myVIPLevel.value}\n請提升VIP等級`
         );
         return;
