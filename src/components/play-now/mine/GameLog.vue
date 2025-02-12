@@ -10,6 +10,7 @@ import { log } from '@/api/game';
 import constant from '@/utils/constant';
 import { formatWithCommas } from '@/utils/common';
 import { showReminder } from '@/components/play-now/popup/popupService';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const locale = { zhTW };
 
@@ -28,6 +29,7 @@ const oneMonthAgo = computed(() => subMonths(new Date(), 1)); // 計算 1 個月
 // 搜尋結果
 const searchList = ref([]);
 const totalWinAmount = ref(0);
+const totalFreeWinAmount = ref(0);
 
 const getGameLog = async () => {
     if (!checkDate()) {
@@ -35,8 +37,7 @@ const getGameLog = async () => {
     }
 
     try {
-        isLoading.value = true;
-
+        showLoading();
         const startTime = format(
             startOfDay(pickStartDate.value),
             "yyyy-MM-dd'T'HH:mm:ss'Z'"
@@ -57,24 +58,38 @@ const getGameLog = async () => {
         if (code === constant.ResponseCode.Success) {
             const { data } = result.data;
 
-            const list = data.map((log) => {
-                return {
-                    userId: log.user_id,
-                    nickName: log.nickname,
-                    gameName: log.game_name,
-                    score: Number(log.total_winlose)
-                };
-            });
+            const { totalWinLose, totalFreeWinLose, list } = data.reduce(
+                (acc, log) => {
+                    const score = Number(log.total_winlose);
+                    const entry = {
+                        userId: log.user_id,
+                        nickName: log.nickname,
+                        gameName: log.game_name,
+                        score,
+                        isFree: log.is_free
+                    };
 
-            const totalWinLose = list.reduce((acc, cur) => acc + cur.score, 0);
+                    acc.list.push(entry);
+
+                    if (log.is_free) {
+                        acc.totalFreeWinLose += score;
+                    } else {
+                        acc.totalWinLose += score;
+                    }
+
+                    return acc;
+                },
+                { totalWinLose: 0, totalFreeWinLose: 0, list: [] }
+            );
 
             totalWinAmount.value = totalWinLose;
+            totalFreeWinAmount.value = totalFreeWinLose;
             searchList.value = list;
         }
     } catch (error) {
         console.error(error);
     } finally {
-        isLoading.value = false;
+        hideLoading();
     }
 };
 
@@ -226,16 +241,38 @@ onMounted(async () => {
                     class="flex-1 text-center"
                     :class="item.score >= 0 ? 'text-white' : 'text-[#ff4040]'"
                 >
-                    {{ formatWithCommas(item.score, 2) }}
+                    {{
+                        item.isFree
+                            ? `${formatWithCommas(item.score, 2)} 幸運幣`
+                            : `${formatWithCommas(item.score, 2)} 寶幣`
+                    }}
                 </li>
             </ul>
         </div>
         <div
-            class="flex flex-row items-center justify-between text-[13px] text- font-bold text-white text-center"
+            class="flex items-center justify-between text-[13px] text- font-bold text-white text-center"
         >
             <span class="flex-1 text-center text-[#e9d9ab] text-[15px]">
-                總勝負：{{ formatWithCommas(totalWinAmount, 2) }}
+                總勝負：
             </span>
+            <div class="flex flex-1 flex-col">
+                <span
+                    :class="
+                        totalWinAmount >= 0 ? 'text-white' : 'text-[#ff4040]'
+                    "
+                >
+                    {{ `${formatWithCommas(totalWinAmount, 2)} 寶幣` }}
+                </span>
+                <span
+                    :class="
+                        totalFreeWinAmount >= 0
+                            ? 'text-white'
+                            : 'text-[#ff4040]'
+                    "
+                >
+                    {{ `${formatWithCommas(totalFreeWinAmount, 2)} 幸運幣` }}
+                </span>
+            </div>
         </div>
     </div>
     <p v-else class="my-10 text-white text-center">查無資料</p>
