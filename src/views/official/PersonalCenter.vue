@@ -87,6 +87,10 @@ const handleLogout = async () => {
 };
 
 const confirmModifyNickName = () => {
+    if (isEditable.value) {
+        return;
+    }
+
     const result = confirm('暱稱可免費修改一次，是否要修改暱稱？');
 
     if (result) {
