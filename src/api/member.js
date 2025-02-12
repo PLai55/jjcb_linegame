@@ -25,3 +25,7 @@ export const search = async (params) => {
 export const paymentLog = async (params) => {
     return fetchService.post(`${path}/paymentlog`, params);
 };
+
+export const modify = async (params) => {
+    return fetchService.post(`${path}/modify`, params);
+};
