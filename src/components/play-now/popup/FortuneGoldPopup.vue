@@ -2,9 +2,9 @@
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { fortuneGold } from '@/api/reward';
-import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { showReminder } from './popupService';
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const isOpen = defineModel();
@@ -23,11 +23,11 @@ const getFortuneGold = async () => {
             officialProfile.value.amountFree = data.amount_free_final;
             officialProfile.value.isFortuneGold = false;
 
-            alert('領取成功');
+            await showReminder('領取成功');
             return;
         }
 
-        alert(領取失敗);
+        await showReminder('領取失敗');
     } catch (err) {
         console.error(err);
     } finally {

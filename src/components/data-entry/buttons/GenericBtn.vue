@@ -138,6 +138,12 @@ const btnColor = computed(() => {
             backgroundImage: `linear-gradient(90deg, #fbc938, #fde191)`,
             '--border-color': '#f7bda3',
             color: '#723440'
+        },
+        gray: {
+            backgroundImage: `linear-gradient(135deg, #7d7d7d, #525252)`,
+            boxShadow: `0 8px 16px 0 rgba(125, 125, 125, .48), inset -2px -4px 2px 0 rgba(82, 82, 82, .72), inset 0 2px 1px 0 rgba(255, 255, 255, .32)`,
+            color: '#f5f5f5',
+            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
         }
     };
 

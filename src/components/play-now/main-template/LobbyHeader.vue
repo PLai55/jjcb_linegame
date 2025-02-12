@@ -15,7 +15,7 @@ import {
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import FortuneGoldPopup from '@/components/play-now/popup/FortuneGoldPopup.vue';
-
+import BindPhonePopup from '@/components/play-now/popup/BindPhonePopup.vue';
 import { useAvatar } from '@/vue-hooks/useAvatar';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { isBGMPlaying, BGMPlay, BGMStop } from '@/utils/bgmManager';
@@ -53,7 +53,6 @@ const emit = defineEmits(['componentLoaded']);
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { getAvatar } = useAvatar();
-const coinUpdateReminder = ref(null);
 const showPopup = ref(false);
 const currentTitle = ref(null);
 const currentTitleText = ref(null);
@@ -64,6 +63,7 @@ const currentPageData = ref(null);
 const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
 
 const isShowFortuneGoldPopup = ref(false);
+const isShowBindPhonePopup = ref(false);
 
 const midairCurrentTitle = ref(null);
 const midairCurrentContent = shallowRef(null);
@@ -74,6 +74,10 @@ const currentLevel = computed(() => {
     if (pageStack.value.length === 0) return 1;
     return pageStack.value[pageStack.value.length - 1].level;
 });
+
+const isUnboundPhone = computed(
+    () => officialProfile.value.phone === '' && officialProfile.value.vip === 0
+);
 
 function updateTitle(newTitle) {
     currentTitle.value = newTitle;
@@ -321,24 +325,14 @@ onMounted(async () => {
         showRefreshToast();
     }, 1000);
 
-    // 設定定時提醒更新寶幣
-    coinUpdateReminder.value = setInterval(
-        () => {
-            showRefreshToast();
-        },
-        10 * 60 * 1000
-    );
-
     await refreshCoin();
     nextTick(() => {
         emit('componentLoaded');
-    });
-});
 
-onUnmounted(() => {
-    if (coinUpdateReminder.value) {
-        clearInterval(coinUpdateReminder.value);
-    }
+        if (isUnboundPhone.value) {
+            isShowBindPhonePopup.value = true;
+        }
+    });
 });
 
 onActivated(() => {
@@ -535,6 +529,8 @@ onActivated(() => {
 
     <!-- 發財金 -->
     <FortuneGoldPopup v-model="isShowFortuneGoldPopup" />
+    <!-- 綁定手機 -->
+    <BindPhonePopup v-model="isShowBindPhonePopup" @open-mine="openMyProfile" />
 </template>
 
 <style scoped>
