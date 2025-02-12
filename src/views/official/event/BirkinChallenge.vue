@@ -378,7 +378,6 @@ const bindInviteCode = async () => {
     }
 };
 
-// TODO 好友列表
 const getFriendList = async () => {
     try {
         const result = await list();

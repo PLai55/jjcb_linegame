@@ -5,6 +5,7 @@
     "start_url": "/play-now/login",
     "display": "standalone",
     "background_color": "#ffffff",
+    "scope": "/play-now/",
     "icons": [
       {
         "src": "/icons/favicon.png",
