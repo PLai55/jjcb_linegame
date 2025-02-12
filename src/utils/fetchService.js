@@ -1,3 +1,4 @@
+import { showReminder } from '@/components/play-now/popup/popupService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import axios from 'axios';
@@ -26,6 +27,14 @@ fetchService.interceptors.response.use(
         ) {
             uStore.isDuplicateLogin = true;
             console.error('重複登入');
+        }
+
+        if (error.status === constant.ResponseCode.ErrorCodeManyRequest) {
+            showReminder(
+                constant.ErrorCodeMessage[
+                    constant.ResponseCode.ErrorCodeManyRequest
+                ]
+            );
         }
         return Promise.reject(error);
     }

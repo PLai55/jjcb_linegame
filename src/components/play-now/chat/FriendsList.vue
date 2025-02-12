@@ -12,8 +12,13 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { showLoading, hideLoading } from '@/components/feedback/loadingService';
 const { getAvatar } = useAvatar();
-const { getFriendList, friendList, isAlreadyFriend, isPrivateChatEnabled } =
-    useChatUtils();
+const {
+    getFriendList,
+    friendList,
+    isAlreadyFriend,
+    isWaitToBeConfirmFriend,
+    isPrivateChatEnabled
+} = useChatUtils();
 
 const props = defineProps({
     navigateToPage: Function,
@@ -42,7 +47,7 @@ const approvedFriendList = computed(() => {
     return friendList.value.filter(
         (friend) =>
             friend.state === constant.FriendState.Approved ||
-            friend.state === constant.FriendState.Pending
+            friend.state === constant.FriendState.WaitToBeConfirm
     );
 });
 
@@ -63,18 +68,16 @@ const confrimFriend = async (friend) => {
 
 // 刪除好友
 const removeFriend = async (friend) => {
-    showReminder(`確定要刪除好友 ${friend.friend_nickname} 嗎？`, {
+    await showReminder(`確定要刪除好友 ${friend.friend_nickname} 嗎？`, {
         showCancel: true
     }).then(async () => {
         try {
             showLoading();
-            const result = await del({
+            await del({
                 target_nickname: friend.friend_nickname,
                 target_user_id: friend.friend_user_id
             });
-            if (result.data.code === constant.ResponseCode.Success) {
-                getFriendList();
-            }
+            await getFriendList();
         } catch (err) {
             console.error(err);
         } finally {
@@ -320,7 +323,7 @@ const closeAddFriendPop = () => {
                             <span
                                 v-if="
                                     friend.state ===
-                                    constant.FriendState.Pending
+                                    constant.FriendState.WaitToBeConfirm
                                 "
                                 class="text-sm text-gray-400 ml-auto"
                             >
@@ -384,11 +387,18 @@ const closeAddFriendPop = () => {
                             >
                                 已是好友
                             </span>
+
                             <span
                                 v-else-if="u.isSelf"
                                 class="text-white text-sm"
                             >
                                 自己
+                            </span>
+                            <span
+                                v-else-if="isWaitToBeConfirmFriend(u.user_id)"
+                                class="text-white text-sm"
+                            >
+                                等待對方確認
                             </span>
                             <GenericBtn
                                 v-else

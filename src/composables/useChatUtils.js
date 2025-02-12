@@ -3,6 +3,7 @@ import { list } from '@/api/friend';
 import constant from '@/utils/constant';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 export function useChatUtils() {
     const userStore = useUserInfoStore();
@@ -31,7 +32,18 @@ export function useChatUtils() {
 
     // 檢查是否已經是好友
     const isAlreadyFriend = (id) => {
-        return friendList.value.some((f) => f.sender_id === id);
+        return friendList.value.some(
+            (f) =>
+                f.sender_id === id && f.state === constant.FriendState.Approved
+        );
+    };
+
+    const isWaitToBeConfirmFriend = (id) => {
+        return friendList.value.some(
+            (f) =>
+                f.sender_id === id &&
+                f.state === constant.FriendState.WaitToBeConfirm
+        );
     };
 
     // 判斷是否為自己
@@ -41,6 +53,7 @@ export function useChatUtils() {
 
     const getFriendList = async () => {
         try {
+            showLoading();
             const params = {
                 page: 1, //預設從第1頁
                 size: 10 //每頁10筆
@@ -60,6 +73,8 @@ export function useChatUtils() {
             }
         } catch (err) {
             console.error(err);
+        } finally {
+            hideLoading();
         }
     };
 
@@ -74,6 +89,7 @@ export function useChatUtils() {
         scrollToBottom,
         getNameToAvatar,
         isAlreadyFriend,
+        isWaitToBeConfirmFriend,
         getFriendList
     };
 }
