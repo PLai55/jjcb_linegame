@@ -1,6 +1,6 @@
 <script setup>
 import BaseList from '@/components/visuals/BaseList.vue';
-import { onMounted, ref, watch } from 'vue';
+import { ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 const eventList = [
@@ -23,27 +23,29 @@ const activeEvent = ref(eventList[0]);
 
 watch(
     () => activeEvent.value,
-    () => {
-        router.replace({
-            path: activeEvent.value.path
-        });
+    (newEvent, oldEvent) => {
+        if (!newEvent || newEvent.path === route.path) return;
+        router.replace({ path: newEvent.path });
     },
     { immediate: true }
 );
-onMounted(() => {
-    const pathSegments = route.path.split('/');
 
-    if (pathSegments.length > 2) {
-        const eventName = pathSegments[2];
-        const event = eventList.find((event) => event.name === eventName);
+watch(
+    () => route.path,
+    (newPath, oldPath) => {
+        const pathSegments = newPath.split('/');
 
-        if (event) {
-            activeEvent.value = event;
-            return;
+        if (pathSegments.length > 2) {
+            const eventName = pathSegments[2];
+            const event = eventList.find((event) => event.name === eventName);
+
+            if (event && event !== activeEvent.value) {
+                activeEvent.value = event;
+            }
         }
-        activeEvent.value = eventList[0];
-    }
-});
+    },
+    { immediate: true }
+);
 </script>
 <template>
     <section class="flex flex-col gap-y-4">
