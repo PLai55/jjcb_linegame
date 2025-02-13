@@ -50,18 +50,22 @@ function closePopup() {
                     <br />
                     綁定手機門號成功後，還可以領取以下好禮！
                 </p>
-                <div class="flex justify-center items-center gap-x-4">
-                    <div class="relative">
+                <div class="flex justify-center items-center gap-x-8">
+                    <div class="w-8 h-8 flex flex-col items-center">
                         <img
                             src="@/assets/images/play-now/icon-coin-01.png"
                             alt=""
+                            class="w-full h-full"
                         />
+                        <span class="text-sm text-white font-bold">5,000</span>
                     </div>
-                    <div class="relative">
+                    <div class="w-8 h-8 flex flex-col items-center">
                         <img
                             src="@/assets/images/play-now/icon-coin-02.png"
                             alt=""
+                            class="w-full h-full"
                         />
+                        <span class="text-sm font-bold text-white">10,000</span>
                     </div>
                 </div>
             </div>
