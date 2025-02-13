@@ -41,6 +41,10 @@ const giftAmountFee = computed(() => {
     return giftAmount.value * (sendGiftInfo.fee / 100);
 });
 
+const filterFriendList = computed(() => {
+    friendList.value.filter((f) => f.state === constant.FriendState.Approved);
+});
+
 const handleGiftAmount = () => {
     if (giftAmount.value < sendGiftInfo.baseGiftAmount) {
         giftAmount.value = sendGiftInfo.baseGiftAmount;
@@ -230,6 +234,7 @@ onMounted(async () => {
         <div class="element">
             <div>收禮玩家暱稱：</div>
             <div
+                v-if="filterFriendList && filterFriendList.length > 0"
                 class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
                 @click.stop="isShowFriendList = !isShowFriendList"
             >
@@ -239,21 +244,24 @@ onMounted(async () => {
                 <ChevronDown v-show="!isShowFriendList" class="w-6 h-6" />
                 <ChevronUp v-show="isShowFriendList" class="w-6 h-6" />
 
-                <ul
-                    v-show="isShowFriendList"
-                    class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-1 outline-rosewood"
-                    style="outline: 1px solid #80496a"
-                >
-                    <li
-                        v-for="f in friendList"
-                        :key="f.user_seq_id"
-                        class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
-                        @click.stop="handleSelectFriend(f)"
+                <div>
+                    <ul
+                        v-show="isShowFriendList"
+                        class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-1 outline-rosewood"
+                        style="outline: 1px solid #80496a"
                     >
-                        {{ f.friend_nickname }}
-                    </li>
-                </ul>
+                        <li
+                            v-for="f in filterFriendList"
+                            :key="f.user_seq_id"
+                            class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
+                            @click.stop="handleSelectFriend(f)"
+                        >
+                            {{ f.friend_nickname }}
+                        </li>
+                    </ul>
+                </div>
             </div>
+            <div v-else>目前沒有好友</div>
         </div>
         <div class="element">
             <div class="mb-5">贈禮分數：</div>

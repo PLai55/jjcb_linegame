@@ -11,6 +11,7 @@ export default {
         ErrorCodeUserVipNotEnough: 55,
         ErrorCodeUserAmountNotEnough: 72,
         ErrorCodeAlreadyUserByAnotherUser: 76,
+        ErrorCodeTooManyWords: 77,
         ErrorCodeErrorSensitiveWords: 78,
         ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
@@ -38,7 +39,8 @@ export default {
         55: 'VIP等級不足',
         72: '餘額不足',
         76: '暱稱已被使用，請重新輸入',
-        78: '修改資料內含有敏感字詞',
+        77: '字數超過上限，請重新輸入',
+        78: '修改資料內含有敏感字詞，請重新輸入',
         429: '操作過於頻繁，請稍後再試',
         813: '操作錯誤',
         814: '參數解析錯誤',

@@ -19,7 +19,7 @@ const eventList = [
 const router = useRouter();
 const route = useRoute();
 
-const activeEvent = ref(eventList[0]);
+const activeEvent = ref(null);
 
 watch(
     () => activeEvent.value,
