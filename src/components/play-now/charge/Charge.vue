@@ -1,6 +1,4 @@
 <script setup>
-import off10percent from '@/assets/images/play-now/store/discount-10.png';
-import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import ChargeSelections from '@/components/play-now/charge/ChargeSelections.vue';
 import CurrentCoin from '@/components/play-now/charge/CurrentCoin.vue';
 import { reactive, defineAsyncComponent, markRaw } from 'vue';
@@ -8,75 +6,102 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const selections = [
     {
-        coin: '5,000點',
+        coin: '5,025點',
         cash: '$50',
-        img: coinsSmall,
+        img: new URL(
+            '@/assets/images/play-now/store/discount-05.png',
+            import.meta.url
+        ).href,
         btnFn: () => {
-            handleSelect(50, 50000);
+            handleSelect(50, 5025);
         }
     },
     {
-        coin: '11,000點',
+        coin: '10,100點',
         cash: '$100',
-        img: off10percent,
+        img: new URL(
+            '@/assets/images/play-now/store/discount-1.png',
+            import.meta.url
+        ).href,
         btnFn: () => {
-            handleSelect(100, 11000);
+            handleSelect(100, 10100);
         }
     },
     {
-        coin: '33,000點',
+        coin: '30,600點',
         cash: '$300',
-        img: off10percent,
+        img: new URL(
+            '@/assets/images/play-now/store/discount-2.png',
+            import.meta.url
+        ).href,
         btnFn: () => {
-            handleSelect(300, 33000);
+            handleSelect(300, 30600);
         }
     },
     {
-        coin: '55,000點',
+        coin: '52,000點',
         cash: '$500',
-        img: off10percent,
+        img: new URL(
+            '@/assets/images/play-now/store/discount-4.png',
+            import.meta.url
+        ).href,
         btnFn: () => {
-            handleSelect(500, 55000);
+            handleSelect(500, 52000);
         }
     },
     {
         coin: '110,000點',
         cash: '$1,000',
-        img: off10percent,
+        img: new URL(
+            '@/assets/images/play-now/store/discount-10.png',
+            import.meta.url
+        ).href,
         btnFn: () => {
             handleSelect(1000, 110000);
         }
     },
     {
-        coin: '220,000點',
+        coin: '230,000點',
         cash: '$2,000',
-        img: off10percent,
+        img: new URL(
+            '@/assets/images/play-now/store/discount-15.png',
+            import.meta.url
+        ).href,
         btnFn: () => {
-            handleSelect(2000, 220000);
+            handleSelect(2000, 230000);
         }
     },
     {
-        coin: '330,000點',
+        coin: '360,000點',
         cash: '$3,000',
-        img: off10percent,
+        img: new URL(
+            '@/assets/images/play-now/store/discount-20.png',
+            import.meta.url
+        ).href,
         btnFn: () => {
-            handleSelect(3000, 330000);
+            handleSelect(3000, 360000);
         }
     },
     {
-        coin: '550,000點',
+        coin: '640,000點',
         cash: '$5,000',
-        img: off10percent,
+        img: new URL(
+            '@/assets/images/play-now/store/discount-28.png',
+            import.meta.url
+        ).href,
         btnFn: () => {
-            handleSelect(5000, 550000);
+            handleSelect(5000, 640000);
         }
     },
     {
-        coin: '1,100,000點',
+        coin: '1,350,000點',
         cash: '$10,000',
-        img: off10percent,
+        img: new URL(
+            '@/assets/images/play-now/store/discount-35.png',
+            import.meta.url
+        ).href,
         btnFn: () => {
-            handleSelect(10000, 1100000);
+            handleSelect(10000, 1350000);
         }
     }
 ];
