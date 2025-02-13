@@ -50,6 +50,7 @@ const getRouteLink = (item) => {
     if (item.name === 'personal-center') {
         return { name: item.name, query: { tab: 'redeem-code' } };
     }
+
     return { path: item.path };
 };
 
@@ -75,7 +76,7 @@ const openLoginDialog = () => {
                 <X
                     v-if="isMenuOpen"
                     class="w-[46px] h-[46px] top-0 right-0 absolute mr-[28px] mt-[38px]"
-                    @click="closeMenu"
+                    @click.stop="closeMenu"
                 />
 
                 <div class="w-full h-fit top-0 mt-20">
@@ -86,7 +87,7 @@ const openLoginDialog = () => {
                             v-for="item in officialMenuItems"
                             :key="item.label"
                             :to="getRouteLink(item)"
-                            @click="isMenuOpen = false"
+                            @click="closeMenu"
                             class="font-extrabold"
                         >
                             <li

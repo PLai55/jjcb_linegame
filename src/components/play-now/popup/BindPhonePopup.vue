@@ -57,7 +57,7 @@ function closePopup() {
                             alt=""
                             class="w-full h-full"
                         />
-                        <span class="text-sm text-white font-bold">5,000</span>
+                        <span class="text-sm text-white font-bold">1,000</span>
                     </div>
                     <div class="w-8 h-8 flex flex-col items-center">
                         <img
@@ -65,7 +65,7 @@ function closePopup() {
                             alt=""
                             class="w-full h-full"
                         />
-                        <span class="text-sm font-bold text-white">10,000</span>
+                        <span class="text-sm font-bold text-white">50,000</span>
                     </div>
                 </div>
             </div>
