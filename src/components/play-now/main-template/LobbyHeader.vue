@@ -317,6 +317,24 @@ const showRefreshToast = () => {
     }, 3000); // 顯示 3 秒
 };
 
+const checkBindPhoneReminder = () => {
+    const reminderData = JSON.parse(localStorage.getItem('bindPhoneReminder'));
+    if (!reminderData) return;
+
+    const { value, expiry } = reminderData;
+    const now = Date.now();
+
+    if (value && now < expiry) {
+        return;
+    }
+
+    if (now > expiry) {
+        localStorage.removeItem('bindPhoneReminder');
+        isShowBindPhonePopup.value = true;
+        return;
+    }
+};
+
 onMounted(async () => {
     defaultInit(); // 初始化音效設定
     handleBGMPlayingDefault();
@@ -327,11 +345,8 @@ onMounted(async () => {
 
     await refreshCoin();
     nextTick(() => {
+        checkBindPhoneReminder();
         emit('componentLoaded');
-
-        if (isUnboundPhone.value) {
-            isShowBindPhonePopup.value = true;
-        }
     });
 });
 
