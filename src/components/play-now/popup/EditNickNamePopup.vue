@@ -45,8 +45,17 @@ async function modifyNickName() {
             });
         }
     } catch (err) {
-        showReminder(constant.ErrorCodeMessage[err.response.data.code]);
         console.error(err);
+
+        if (constant.ErrorCodeMessage[err.response.data.code]) {
+            showReminder(constant.ErrorCodeMessage[err.response.data.code]);
+        }
+        // if (
+        //     err.response.data.code === constant.ResponseCode.ErrorCodeErrorJWT
+        // ) {
+        //     await showReminder('請確認您的網路連線是否正常，請重新操作');
+        //     return;
+        // }
     }
 }
 </script>

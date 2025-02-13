@@ -147,9 +147,13 @@ const submitModifyNickName = async () => {
             isEditable.value = false;
         }
     } catch (err) {
+        if (
+            err.response.data.code === constant.ResponseCode.ErrorCodeErrorJWT
+        ) {
+            alert('請確認您的網路連線是否正常，請重新操作');
+            return;
+        }
         alert(constant.ErrorCodeMessage[err.response.data.code]);
-        nickNameInputRef.value.focus();
-        console.error(err);
     }
 };
 
