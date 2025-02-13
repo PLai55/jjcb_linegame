@@ -12,7 +12,7 @@ const selections = [
         cash: '$50',
         img: coinsSmall,
         btnFn: () => {
-            handleSelect(50, 50000);
+            handleSelect(50, 5000);
         }
     },
     {
