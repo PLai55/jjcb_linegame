@@ -11,7 +11,7 @@ import { useChatUtils } from '@/composables/useChatUtils';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 
-const { friendList } = useChatUtils();
+const chatUtils = useChatUtils();
 
 const props = defineProps({
     navigateToPage: Function,
@@ -37,12 +37,16 @@ const reciver = ref(null);
 const giftAmount = ref(0);
 const giftPassword = ref('');
 
+const filterFriendList = ref([]);
+
 const giftAmountFee = computed(() => {
     return giftAmount.value * (sendGiftInfo.fee / 100);
 });
 
-const filterFriendList = computed(() => {
-    friendList.value.filter((f) => f.state === constant.FriendState.Approved);
+const approvedFriendList = computed(() => {
+    return chatUtils.friendList.value.filter(
+        (f) => f.state === constant.FriendState.Approved
+    );
 });
 
 const handleGiftAmount = () => {
@@ -234,7 +238,7 @@ onMounted(async () => {
         <div class="element">
             <div>收禮玩家暱稱：</div>
             <div
-                v-if="filterFriendList && filterFriendList.length > 0"
+                v-if="approvedFriendList && approvedFriendList.length > 0"
                 class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
                 @click.stop="isShowFriendList = !isShowFriendList"
             >
@@ -251,7 +255,7 @@ onMounted(async () => {
                         style="outline: 1px solid #80496a"
                     >
                         <li
-                            v-for="f in filterFriendList"
+                            v-for="f in approvedFriendList"
                             :key="f.user_seq_id"
                             class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
                             @click.stop="handleSelectFriend(f)"
