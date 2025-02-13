@@ -221,7 +221,7 @@ onBeforeRouteLeave(async (to, from, next) => {
     </div>
 </template>
 <style scoped>
-@media (orientation: landscape) {
+@media (max-width: 768px) and (orientation: landscape) {
     iframe {
         padding-top: env(safe-area-inset-top);
         padding-bottom: env(safe-area-inset-bottom);

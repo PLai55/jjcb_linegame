@@ -13,6 +13,10 @@ export default {
         ErrorCodeAlreadyUserByAnotherUser: 76,
         ErrorCodeTooManyWords: 77,
         ErrorCodeErrorSensitiveWords: 78,
+        ErrorCodeInviteCodeBeUsed: 79,
+        ErrorCodeInviteCodeNotFound: 80,
+        ErrorCodeCantBindSelf: 81,
+        ErrorCodeTargetNotFriend: 82,
         ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
         ErrorCodeCommonFailed: 813, // 通用錯誤碼
@@ -41,6 +45,10 @@ export default {
         76: '暱稱已被使用，請重新輸入',
         77: '字數超過上限，請重新輸入',
         78: '修改資料內含有敏感字詞，請重新輸入',
+        79: '已有綁定好友',
+        80: '邀請碼不存在，請重新輸入',
+        81: '不能綁定自己，請重新輸入',
+        82: '對方不是好友',
         429: '操作過於頻繁，請稍後再試',
         813: '操作錯誤',
         814: '參數解析錯誤',

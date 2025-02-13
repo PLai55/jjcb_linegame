@@ -25,8 +25,10 @@ export function hideLoading() {
     if (appInstance) {
         setTimeout(() => {
             isVisible.value = false;
-            appInstance.unmount();
-            appInstance = null;
+            if (appInstance) {
+                appInstance.unmount();
+                appInstance = null;
+            }
         }, 500);
     }
 }
