@@ -113,12 +113,9 @@ const validate = async (nickname) => {
         alert('請確認輸入暱稱與原暱稱不同');
         return false;
     }
-    if (!nickname) {
-        alert('請確認輸入暱稱為 2-6 個中文字、2-12 的英數字組合');
-        return false;
-    }
 
     if (!validateNickName(nickname)) {
+        alert('請確認輸入暱稱為 2-6 個中文字、2-12 的英數字組合');
         return false;
     }
 
@@ -151,6 +148,7 @@ const submitModifyNickName = async () => {
         }
     } catch (err) {
         alert(constant.ErrorCodeMessage[err.response.data.code]);
+        nickNameInputRef.value.focus();
         console.error(err);
     }
 };
@@ -275,57 +273,64 @@ onMounted(async () => {
                             />
                         </li>
                         <li
-                            class="flex flex-col xs:flex-row gap-2 items-center"
+                            class="flex flex-col xs:flex-row xs:flex-wrap gap-2 items-center"
                         >
-                            <span class="inline-block xs:w-28">暱稱：</span>
-                            <div
-                                class="relative w-full flex flex-col lg:flex-row items-center"
-                            >
-                                <div class="flex items-center w-full">
-                                    <input
-                                        type="text"
-                                        ref="nickNameInputRef"
-                                        :disabled="!isEditable"
-                                        class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                        v-model="nickName"
-                                        minlength="2"
-                                        maxlength="12"
-                                    />
-                                    <button
-                                        v-if="isEditable"
-                                        type="button"
-                                        class="absolute right-2 text-white bg-blue-500 rounded-lg text-lg font-bold px-6"
-                                        @click="submitModifyNickName"
-                                    >
-                                        確定
-                                    </button>
-                                </div>
-                                <p
-                                    v-if="isEditable"
-                                    class="xl:absolute xl:translate-y-full text-red-500 font-bold py-0.5"
+                            <div class="flex w-full">
+                                <span class="inline-block xs:w-28">暱稱：</span>
+                                <div
+                                    class="w-full flex flex-col gap-2 lg:flex-row items-center"
                                 >
-                                    暱稱可免費修改一次，中文限2 ~ 6字、或2 ~
-                                    12位英數，不可重複。輸入後請點選確定完成修改
-                                </p>
+                                    <div
+                                        class="relative flex items-center w-full"
+                                    >
+                                        <input
+                                            type="text"
+                                            ref="nickNameInputRef"
+                                            :disabled="!isEditable"
+                                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                            v-model="nickName"
+                                            minlength="2"
+                                            maxlength="12"
+                                        />
+                                        <button
+                                            v-if="isEditable"
+                                            type="button"
+                                            class="absolute right-2 text-white bg-blue-500 rounded-lg text-lg font-bold px-6"
+                                            @click="submitModifyNickName"
+                                        >
+                                            確定
+                                        </button>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <Copy
+                                            :size="32"
+                                            class="cursor-pointer border rounded-md p-1"
+                                            @click="
+                                                copyToClipboard(
+                                                    nickName,
+                                                    '暱稱已複製！'
+                                                )
+                                            "
+                                        ></Copy>
+                                        <SquarePen
+                                            v-if="
+                                                officialProfile.modifyCount ===
+                                                0
+                                            "
+                                            :size="32"
+                                            class="cursor-pointer border rounded-md p-1"
+                                            @click="confirmModifyNickName"
+                                        />
+                                    </div>
+                                </div>
                             </div>
-                            <div class="flex gap-x-2">
-                                <Copy
-                                    :size="32"
-                                    class="cursor-pointer border rounded-md p-1"
-                                    @click="
-                                        copyToClipboard(
-                                            nickName,
-                                            '暱稱已複製！'
-                                        )
-                                    "
-                                ></Copy>
-                                <SquarePen
-                                    v-if="officialProfile.modifyCount === 0"
-                                    :size="32"
-                                    class="cursor-pointer border rounded-md p-1"
-                                    @click="confirmModifyNickName"
-                                />
-                            </div>
+                            <p
+                                v-show="isEditable"
+                                class="text-red-500 font-bold py-0.5 w-full text-center"
+                            >
+                                暱稱可免費修改一次，中文限2 ~ 6字、或2 ~
+                                12位英數，不可重複。輸入後請點選確定完成修改
+                            </p>
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">寶幣餘額：</span>

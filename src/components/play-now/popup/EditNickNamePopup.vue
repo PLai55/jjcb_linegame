@@ -9,16 +9,23 @@ import constant from '@/utils/constant';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { validateNickName } from '@/utils/common';
 
+const uStore = useUserInfoStore();
+
 const isOpen = defineModel();
 const newNickName = ref('');
 
 async function isValidNickName(nickname) {
-    if (!nickname) {
+    if (nickname === uStore.officialProfile.nickName) {
+        await showReminder('請確認輸入暱稱與原暱稱不同');
+        return false;
+    }
+
+    if (!validateNickName(nickname)) {
         await showReminder('請確認輸入暱稱為 2-6 個中文字、2-12 的英數字組合');
         return false;
     }
 
-    return validateNickName(nickname);
+    return true;
 }
 async function modifyNickName() {
     const isVaild = await isValidNickName(newNickName.value);
@@ -31,10 +38,8 @@ async function modifyNickName() {
         const { code } = result.data;
 
         if (code === constant.ResponseCode.Success) {
-            const { updateUserInformation } = useUserInfoStore();
             await showReminder('暱稱修改成功！').then(async () => {
-                const uStore = useUserInfoStore();
-                await updateUserInformation();
+                await uStore.updateUserInformation();
                 uStore.officialProfile.modifyCount++;
                 isOpen.value = false;
             });
