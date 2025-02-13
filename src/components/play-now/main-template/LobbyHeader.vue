@@ -28,6 +28,7 @@ import { formatWithCommas } from '@/utils/common';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { exchangeCoin } from '@/api/game';
+import { is } from 'date-fns/locale';
 
 const item = shallowRef([
     {
@@ -318,12 +319,21 @@ const showRefreshToast = () => {
 };
 
 const checkBindPhoneReminder = () => {
+    // 如果已經綁定過手機，則不顯示
+    if (!isUnboundPhone.value) {
+        return;
+    }
+
     const reminderData = JSON.parse(localStorage.getItem('bindPhoneReminder'));
-    if (!reminderData) return;
+    if (!reminderData) {
+        isShowBindPhonePopup.value = true;
+        return;
+    }
 
     const { value, expiry } = reminderData;
     const now = Date.now();
 
+    // 如果有勾選今日不再顯示並且還在提醒期限內，則不顯示
     if (value && now < expiry) {
         return;
     }
