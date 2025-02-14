@@ -6,6 +6,7 @@ import EventTimeRange from '@/components/event/EventTimeRange.vue';
 import EventNote from '@/components/event/EventNote.vue';
 import WeeklyLotteryRewardTable from '@/components/event/WeeklyLotteryRewardTable.vue';
 import weeklyReward from '@/assets/data/weeklyRward.json';
+import { addDays, getWeekOfMonth, isAfter, set, startOfWeek } from 'date-fns';
 
 const eventPhase = reactive([
     {
@@ -50,10 +51,28 @@ const eventPhase = reactive([
     }
 ]);
 
-const activePhase = ref(null);
+const activePhase = ref(getWeekOfMonth(new Date()));
 
 const rewardTableData = computed(() => {
-    return weeklyReward[activePhase.value] || [];
+    const currentWeek = activePhase.value - 1;
+
+    if (eventPhase[currentWeek].isExpired) {
+        return weeklyReward[activePhase.value];
+    }
+
+    const now = new Date();
+    const thisWeekFirstDay = startOfWeek(now, { weekStartsOn: 0 });
+    const thisSaturday = addDays(thisWeekFirstDay, 6);
+    const saturdayNoon = set(thisSaturday, {
+        hours: 12,
+        minutes: 0,
+        seconds: 0,
+        milliseconds: 0
+    });
+
+    const isPastSaturdayNoon = isAfter(now, saturdayNoon);
+
+    return isPastSaturdayNoon ? weeklyReward[activePhase.value] : [];
 });
 </script>
 <template>
