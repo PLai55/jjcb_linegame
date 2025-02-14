@@ -10,7 +10,8 @@ import { add } from '@/api/friend';
 import constant from '@/utils/constant';
 import { showReminder } from '../popup/popupService';
 
-const { isSelf, scrollToBottom, isAlreadyFriend } = useChatUtils();
+const { isSelf, scrollToBottom, isAlreadyFriend, getFriendList } =
+    useChatUtils();
 const { getAvatar } = useAvatar();
 
 const emit = defineEmits(['startPrivateChat']);
@@ -162,8 +163,9 @@ const addFriend = async (target) => {
             await showReminder(`${constant.ErrorCodeMessage[code]}`);
             return;
         }
-        await showReminder('加入成功').then(() => {
+        await showReminder('加入成功').then(async () => {
             showFriendPopup.value = false;
+            await getFriendList();
         });
     } catch (error) {
         console.error('加入好友失敗:', error);

@@ -21,5 +21,27 @@
         { "seq_id": 10000019, "nickname": "高高的熊東方", "reward": 30000 },
         { "seq_id": 10000039, "nickname": "毛毛的康天穹", "reward": 30000 },
         { "seq_id": 10000002, "nickname": "暖暖的萬文君", "reward": 30000 }
-    ]
+    ],
+    "3": [
+        { "seq_id": 10000685, "nickname": "乾乾的洪振中", "reward": 73900 },
+        { "seq_id": 10000686, "nickname": "厚厚的龐正義", "reward": 28900 },
+        { "seq_id": 10000687, "nickname": "黑黑的石泰山", "reward": 62300 },
+        { "seq_id": 10000688, "nickname": "綠綠的史松柏", "reward": 44500 },
+        { "seq_id": 10000689, "nickname": "瘦瘦的杜安石", "reward": 14300 },
+        { "seq_id": 10000690, "nickname": "靜靜的洪清風", "reward": 42500 },
+        { "seq_id": 10000691, "nickname": "滑滑的蔡西風", "reward": 33100 },
+        { "seq_id": 10000692, "nickname": "大大的洪風景", "reward": 19100 },
+        { "seq_id": 10000693, "nickname": "金金的鐘書畫", "reward": 62700 },
+        { "seq_id": 10000694, "nickname": "熱熱的尹天佑", "reward": 17500 },
+        { "seq_id": 10000695, "nickname": "長長的尹西風", "reward": 37000 },
+        { "seq_id": 10000696, "nickname": "轉轉的程高遠", "reward": 67600 },
+        { "seq_id": 10000697, "nickname": "平平的熊明德", "reward": 54800 },
+        { "seq_id": 10000698, "nickname": "藍藍的馬龍城", "reward": 48800 },
+        { "seq_id": 10000699, "nickname": "亮亮的邵夏雨", "reward": 47300 },
+        { "seq_id": 10000700, "nickname": "淺淺的郝知非", "reward": 22700 },
+        { "seq_id": 10000701, "nickname": "熱熱的武春夏", "reward": 7900 },
+        { "seq_id": 10000702, "nickname": "亮亮的林正義", "reward": 24100 },
+        { "seq_id": 10000703, "nickname": "滑滑的蕭秋水", "reward": 78500 },
+        { "seq_id": 10000704, "nickname": "悄悄的郭天穹", "reward": 91200 }
+        ]
 }

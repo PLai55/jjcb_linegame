@@ -373,7 +373,9 @@ const bindInviteCode = async () => {
             alert('綁定成功！');
         }
     } catch (err) {
-        alert('已有綁定好友');
+        if (constant.ErrorCodeMessage[err.response.data.code]) {
+            alert(constant.ErrorCodeMessage[err.response.data.code]);
+        }
         console.error(err);
     }
 };
