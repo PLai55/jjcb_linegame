@@ -88,10 +88,18 @@ watch(
                 contentInAnimate.value = true;
                 footerInAnimate.value = true;
             }, 50);
+
+            document.body.style.overflow = 'hidden'; // 禁止背景滾動
+            document.body.style.position = 'fixed'; // 防止彈回滾動
+            document.body.style.width = '100%'; // 避免滾動時造成頁面寬度變化
         } else {
             // 重設 content, footer 動畫初始值
             contentInAnimate.value = false;
             footerInAnimate.value = false;
+
+            document.body.style.overflow = ''; // 恢復背景滾動
+            document.body.style.position = '';
+            document.body.style.width = '';
         }
     }
 );

@@ -1,29 +1,40 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
+import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 import BaseList from '@/components/visuals/BaseList.vue';
 import router from '@/router';
-import { Share2, Copy } from 'lucide-vue-next';
+import { Share2, Copy, SquarePen } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { getVIPImage, formatWithCommas } from '@/utils/common';
-import { verifyRewardCode } from '@/api/reward/reward';
-import { logout } from '@/api/login/line';
+import {
+    getVIPImage,
+    formatWithCommas,
+    validateNickName
+} from '@/utils/common';
+import { verifyRewardCode } from '@/api/reward';
+import { logout } from '@/api/account';
 import { useClipboard } from '@/vue-hooks/useClipboard';
 import { useRoute } from 'vue-router';
 import { useLineLogin } from '@/composables/useLineLogin';
+import { storeToRefs } from 'pinia';
+import { modify } from '@/api/member';
+import constant from '@/utils/constant';
 
 const route = useRoute();
 const uStore = useUserInfoStore();
 const { copyToClipboard } = useClipboard();
 const { handleUserProfile } = useLineLogin();
 
-const userProfile = computed(() => uStore.officialProfile);
+const { officialProfile } = storeToRefs(uStore);
+
 const menuItems = [
     { label: '個人資訊', key: 'personal-info' },
     { label: '序號兌換', key: 'redeem-code' }
 ];
 
+const nickNameInputRef = useTemplateRef('nickNameInputRef');
 const activeTab = ref(menuItems[0]);
 const redeemCode = ref('');
+const isEditable = ref(false);
+const nickName = ref('');
 
 const submitRewardCode = async () => {
     if (!redeemCode.value) {
@@ -38,7 +49,9 @@ const submitRewardCode = async () => {
 
         const { status } = result.data.data;
         if (status !== 'success') {
-            show('兌換失敗！');
+            alert(
+                '兌換失敗，帳號已兌換過此組序號或此序號已被使用過，請重新確認。'
+            );
             return;
         }
 
@@ -61,18 +74,95 @@ const handleLogout = async () => {
             trace_id: ''
         };
 
-        const reuslt = confirm('確定要登出嗎？');
-        if (reuslt) {
+        const result = confirm('確定要登出嗎？');
+        if (result) {
             await logout(params);
+            uStore.userLogout();
+            sessionStorage.removeItem('token');
+            router.push('/');
         }
     } catch (err) {
         console.error(err);
-    } finally {
-        uStore.userLogout();
-        sessionStorage.removeItem('token');
-        router.push('/');
     }
 };
+
+const confirmModifyNickName = () => {
+    if (isEditable.value) {
+        return;
+    }
+
+    const result = confirm('暱稱可免費修改一次，是否要修改暱稱？');
+
+    if (result) {
+        isEditable.value = true;
+        nextTick(() => {
+            nickNameInputRef.value.focus();
+        });
+    } else {
+        cancelModifyNickName();
+    }
+};
+
+const cancelModifyNickName = () => {
+    isEditable.value = false;
+    nickName.value = officialProfile.value.nickName;
+};
+
+const validate = async (nickname) => {
+    if (nickname === officialProfile.value.nickName) {
+        alert('請確認輸入暱稱與原暱稱不同');
+        return false;
+    }
+
+    if (!validateNickName(nickname)) {
+        alert('請確認輸入暱稱為 2-6 個中文字、2-12 的英數字組合');
+        return false;
+    }
+
+    return true;
+};
+
+const submitModifyNickName = async () => {
+    const isVaild = await validate(nickName.value);
+    if (!isVaild) {
+        return;
+    }
+
+    const isConfirm = confirm(`確定要修改暱稱為「${nickName.value}」嗎？`);
+    if (!isConfirm) {
+        cancelModifyNickName();
+        return;
+    }
+
+    try {
+        const result = await modify({ new_nickname: nickName.value });
+
+        const { code } = result.data;
+
+        if (code === constant.ResponseCode.Success) {
+            const { updateUserInformation } = useUserInfoStore();
+            alert('暱稱修改成功！');
+            await updateUserInformation();
+            officialProfile.value.modifyCount++;
+            isEditable.value = false;
+        }
+    } catch (err) {
+        if (
+            err.response.data.code === constant.ResponseCode.ErrorCodeErrorJWT
+        ) {
+            alert('請確認您的網路連線是否正常，請重新操作');
+            return;
+        }
+        alert(constant.ErrorCodeMessage[err.response.data.code]);
+    }
+};
+
+watch(
+    () => activeTab.value,
+    (newTab) => {
+        router.replace({ query: { tab: newTab.key } });
+    }
+);
 
 onMounted(async () => {
     const token = sessionStorage.getItem('token');
@@ -84,7 +174,7 @@ onMounted(async () => {
     if (!uStore.isLoggin) {
         alert('請先登入');
         uStore.dialog.register = true;
-        router.push({ path: '/login' });
+        router.go(-1);
         return;
     }
 
@@ -92,14 +182,9 @@ onMounted(async () => {
     if (queryTab) {
         activeTab.value = menuItems.find((item) => item.key === queryTab);
     }
-});
 
-watch(
-    () => activeTab.value,
-    (newTab) => {
-        router.replace({ query: { tab: newTab.key } });
-    }
-);
+    nickName.value = officialProfile.value.nickName;
+});
 </script>
 <template>
     <section
@@ -132,7 +217,7 @@ watch(
                             <span class="inline-block xs:w-28">邀請碼：</span>
                             <input
                                 type="text"
-                                v-model="userProfile.inviteCode"
+                                v-model="officialProfile.inviteCode"
                                 class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                 disabled
                             />
@@ -146,7 +231,7 @@ watch(
                                     class="cursor-pointer border rounded-md p-1"
                                     @click="
                                         copyToClipboard(
-                                            userProfile.inviteCode,
+                                            officialProfile.inviteCode,
                                             '邀請碼已複製！'
                                         )
                                     "
@@ -159,7 +244,7 @@ watch(
                                 type="text"
                                 disabled
                                 class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                :value="userProfile.phone"
+                                :value="officialProfile.phone"
                             />
                         </li>
                         <li
@@ -170,14 +255,14 @@ watch(
                                 type="text"
                                 disabled
                                 class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                v-model="userProfile.seqUserId"
+                                v-model="officialProfile.seqUserId"
                             />
                             <Copy
                                 :size="32"
                                 class="cursor-pointer border rounded-md p-1"
                                 @click="
                                     copyToClipboard(
-                                        userProfile.seqUserId,
+                                        officialProfile.seqUserId,
                                         'UID已複製！'
                                     )
                                 "
@@ -187,30 +272,69 @@ watch(
                             <span class="inline-block xs:w-28">VIP：</span>
                             <img
                                 class="w-20 h-10"
-                                :src="getVIPImage(uStore.officialProfile.vip)"
+                                :src="getVIPImage(officialProfile.vip)"
                                 alt="VIP Level"
                             />
                         </li>
                         <li
-                            class="flex flex-col xs:flex-row gap-2 items-center"
+                            class="flex flex-col xs:flex-row xs:flex-wrap gap-2 items-center"
                         >
-                            <span class="inline-block xs:w-28">暱稱：</span>
-                            <input
-                                type="text"
-                                disabled
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                v-model="userProfile.nickName"
-                            />
-                            <Copy
-                                :size="32"
-                                class="cursor-pointer border rounded-md p-1"
-                                @click="
-                                    copyToClipboard(
-                                        userProfile.nickName,
-                                        '暱稱已複製！'
-                                    )
-                                "
-                            ></Copy>
+                            <div class="flex w-full">
+                                <span class="inline-block xs:w-28">暱稱：</span>
+                                <div
+                                    class="w-full flex flex-col gap-2 lg:flex-row items-center"
+                                >
+                                    <div
+                                        class="relative flex items-center w-full"
+                                    >
+                                        <input
+                                            type="text"
+                                            ref="nickNameInputRef"
+                                            :disabled="!isEditable"
+                                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                            v-model="nickName"
+                                            minlength="2"
+                                            maxlength="12"
+                                        />
+                                        <button
+                                            v-if="isEditable"
+                                            type="button"
+                                            class="absolute right-2 text-white bg-blue-500 rounded-lg text-lg font-bold px-6"
+                                            @click="submitModifyNickName"
+                                        >
+                                            確定
+                                        </button>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <Copy
+                                            :size="32"
+                                            class="cursor-pointer border rounded-md p-1"
+                                            @click="
+                                                copyToClipboard(
+                                                    nickName,
+                                                    '暱稱已複製！'
+                                                )
+                                            "
+                                        ></Copy>
+                                        <SquarePen
+                                            v-if="
+                                                officialProfile.modifyCount ===
+                                                0
+                                            "
+                                            :size="32"
+                                            class="cursor-pointer border rounded-md p-1"
+                                            @click="confirmModifyNickName"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                            <p
+                                v-show="isEditable"
+                                class="text-red-500 font-bold py-0.5 w-full text-center"
+                            >
+                                暱稱可免費修改一次，中文限2 ~ 6字、或2 ~
+                                12位英數，不可重複。輸入後請點選確定完成修改
+                            </p>
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">寶幣餘額：</span>
@@ -218,7 +342,9 @@ watch(
                                 type="text"
                                 disabled
                                 class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                :value="formatWithCommas(userProfile.amountPay)"
+                                :value="
+                                    formatWithCommas(officialProfile.amountPay)
+                                "
                             />
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
@@ -230,7 +356,7 @@ watch(
                                 disabled
                                 class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                 :value="
-                                    formatWithCommas(userProfile.amountFree)
+                                    formatWithCommas(officialProfile.amountFree)
                                 "
                             />
                         </li>

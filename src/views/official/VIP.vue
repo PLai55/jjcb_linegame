@@ -1,15 +1,9 @@
 <script setup>
 import AOS from 'aos';
-import OperateRecursiveList from '@/views/official/components/operate/OperateRecursiveList.vue';
+import OperateRecursiveList from '@/components/official/operate/OperateRecursiveList.vue';
 import operate from '@/assets/data/operate.json';
 import { onMounted } from 'vue';
 
-const operateList = [
-    {
-        type: 1,
-        label: 'VIP說明'
-    }
-];
 const VIPTable = {
     headers: [
         '項目',
@@ -106,17 +100,6 @@ onMounted(() => {
             data-aos-duration="1000"
             class="pt-10 pb-20"
         >
-            <!-- <div
-                v-if="activeTabTitle === '介面說明'"
-                class="lg:w-3/4 flex flex-col items-center lg:items-start lg:flex-row justify-between gap-y-10 lg:gap-y-0 lg:gap-x-10 lg:px-20 mx-auto"
-            >
-                <img
-                    class="min-w-[350px] w-1/3 lg:w-1/4 h-fit"
-                    src="@/assets/images/official/interface.webp"
-                    alt=""
-                />
-                <OperateRecursiveList :items="operate[activeTabTitle]" />
-            </div> -->
             <div
                 class="lg:w-3/4 mx-auto flex flex-col px-10 lg:text-left lg:px-20"
             >

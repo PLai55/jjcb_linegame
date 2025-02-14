@@ -8,7 +8,7 @@ import {
     getLineToken,
     getLineUserProfile,
     lineAuth
-} from '@/api/login/line';
+} from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useRouter } from 'vue-router';
 import { openPlayNow } from '@/utils/common';

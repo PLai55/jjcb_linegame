@@ -4,7 +4,7 @@ import constant from '@/utils/constant';
 import { computed, nextTick, onMounted, ref } from 'vue';
 import AOS from 'aos';
 import { useRoute } from 'vue-router';
-import { getGameList } from '@/api/v1/game/game';
+import { getGameList } from '@/api/game';
 const route = useRoute();
 
 const activeTab = ref(constant.GameTypeList[0]);

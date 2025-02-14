@@ -6,9 +6,18 @@ export default {
         ErrorCodeErrorJWT: 4,
         ErrorCodePermission: 6,
         ErrorCodeUserNotExist: 34,
+        ErrorCdoeAnalyzeFailed: 36,
         ErrorCodeErrorPassword: 39,
         ErrorCodeUserVipNotEnough: 55,
         ErrorCodeUserAmountNotEnough: 72,
+        ErrorCodeAlreadyUserByAnotherUser: 76,
+        ErrorCodeTooManyWords: 77,
+        ErrorCodeErrorSensitiveWords: 78,
+        ErrorCodeInviteCodeBeUsed: 79,
+        ErrorCodeInviteCodeNotFound: 80,
+        ErrorCodeCantBindSelf: 81,
+        ErrorCodeTargetNotFriend: 82,
+        ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
         ErrorCodeCommonFailed: 813, // 通用錯誤碼
         ErrorCodeParseFailed: 814, // 參數解析錯誤
@@ -29,9 +38,18 @@ export default {
     },
     ErrorCodeMessage: {
         34: '玩家不存在',
+        36: '資料錯誤',
         39: '密碼錯誤',
         55: 'VIP等級不足',
         72: '餘額不足',
+        76: '暱稱已被使用，請重新輸入',
+        77: '字數超過上限，請重新輸入',
+        78: '修改資料內含有敏感字詞，請重新輸入',
+        79: '已有綁定好友',
+        80: '邀請碼不存在，請重新輸入',
+        81: '不能綁定自己，請重新輸入',
+        82: '對方不是好友',
+        429: '操作過於頻繁，請稍後再試',
         813: '操作錯誤',
         814: '參數解析錯誤',
         815: '連線關閉',
@@ -89,7 +107,7 @@ export default {
         disabled: 2
     },
     FriendState: {
-        Pending: 0, // 邀請人等待被確認
+        WaitToBeConfirm: 0, // 邀請人等待被確認
         WaitConfirm: 1, // 被邀請人等待確認
         Approved: 2
     },
