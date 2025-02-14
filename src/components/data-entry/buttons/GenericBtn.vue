@@ -85,36 +85,14 @@ const iconSize = computed(() => {
 
 const btnColor = computed(() => {
     const customColor = {
-        orange: {
-            backgroundImage: `linear-gradient(-90deg, #ff8700, #ff3700)`,
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
-        },
         green: {
             backgroundImage: `linear-gradient(-90deg, #00dda4, #03a57b)`,
             color: '#fff8e4',
             textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
         },
-        yellow: {
-            backgroundImage: `linear-gradient(135deg, #fbc323, #fb8d23)`,
-            boxShadow: `0 8px 16px 0 rgba(251, 141, 35, .48), inset -2px -4px 2px 0 rgba(251, 195, 35, .72), inset 0 2px 1px 0 rgba(255, 253, 247, .32)`,
-            color: '#452201',
-            textShadow: `1px 1px 0 #fff8e4`
-        },
-        white: {
-            backgroundImage: `linear-gradient(135deg, #fafafa, #e9f0f4)`,
-            boxShadow: `0 8px 16px 0 rgba(69, 34, 1, .32), inset -2px -4px 2px 0 rgba(127, 63, 2, .16), inset 0 2px 1px 0 #fafafa`,
-            color: '#452201',
-            textShadow: `1px 1px 0 #fff8e4`
-        },
         lineGreen: {
             backgroundColor: '#06c755',
             boxShadow: `0 8px 16px 0 rgba(6, 199, 85, .48), inset -2px -4px 6px 0 rgba(6, 199, 85, .72), inset 0 2px 1px 0 rgba(255, 253, 247, .48)`,
-            color: '#fafafa',
-            textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
-        },
-        fbBlue: {
-            backgroundColor: '#4267b2',
-            boxShadow: `0 8px 16px 0 rgba(66, 103, 178, .48), inset -2px -4px 2px 0 rgba(83, 131, 227, .72), inset 0 2px 1px 0 rgba(255, 253, 247, .48)`,
             color: '#fafafa',
             textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
         },
@@ -133,11 +111,6 @@ const btnColor = computed(() => {
             '--border-color': '#f4b63f',
             color: '#f4b63f',
             textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
-        },
-        gold: {
-            backgroundImage: `linear-gradient(90deg, #fbc938, #fde191)`,
-            '--border-color': '#f7bda3',
-            color: '#723440'
         },
         gray: {
             backgroundImage: `linear-gradient(135deg, #7d7d7d, #525252)`,

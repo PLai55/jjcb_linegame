@@ -1,15 +1,14 @@
 <script setup>
 import { ref, provide, shallowRef, defineAsyncComponent, onMounted } from 'vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
-import LoginBtn from '@/components/data-entry/buttons/LoginBtn';
 import { Headset } from 'lucide-vue-next';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import LineIcon from '@/components/play-now/LineIcon.vue';
 import LoadingBg from '@/components/feedback/LoadingBg';
 import { lineLogin as v1LineLoign } from '@/api/account';
 import { lineAuth } from '@/api/account';
+import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 
@@ -120,29 +119,15 @@ onMounted(() => {
     >
         <div class="main-content flex justify-center items-end">
             <div class="absolute bottom-20">
-                <!-- <Transition
-                    enter-active-class="animate__animated animate__bounceIn"
-                >
-                    <LoginBtn
-                        v-show="lineBtnInAnimate"
-                        :size="`medium`"
-                        :text="`LINE登入_dev`"
-                        :color="`lineGreen`"
-                        :btnFn="testLoing"
-                        class="mb-[20px]"
-                        :icon="LineIcon"
-                    />
-                </Transition> -->
                 <Transition
                     enter-active-class="animate__animated animate__bounceIn"
                 >
-                    <LoginBtn
+                    <GenericBtn
                         v-show="lineBtnInAnimate"
-                        :size="`medium`"
-                        :text="`馬上玩`"
-                        :color="`lineGreen`"
+                        :size="'medium'"
+                        :color="'lineGreen'"
+                        :text="'馬上玩'"
                         :btnFn="loginForPlay"
-                        :icon="LineIcon"
                     />
                 </Transition>
             </div>
