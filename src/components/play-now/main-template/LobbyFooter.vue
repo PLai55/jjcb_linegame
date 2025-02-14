@@ -9,6 +9,7 @@ import {
 } from 'vue';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import PopupBox from '@/components/feedback/PopupBox';
+import OpenChatButton from '@/components/play-now/chat/OpenChatButton.vue';
 import FooterIcon from '@/components/play-now/FooterIcon';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
@@ -47,14 +48,14 @@ const menuItems = shallowRef([
         vip: 0
     },
     {
-        icon: 'chat',
-        text: '聊天',
+        icon: 'mail',
+        text: '信箱',
         content: markRaw(
             defineAsyncComponent(
-                () => import('@/components/play-now/chat/Chat.vue')
+                () => import('@/components/play-now/mail/Mail.vue')
             )
         ),
-        title: '聊天',
+        title: '信箱',
         vip: 0
     },
     {
@@ -69,9 +70,20 @@ const menuItems = shallowRef([
     }
 ]);
 
+const chatItem = shallowRef({
+    icon: 'chat',
+    text: '聊天',
+    content: markRaw(
+        defineAsyncComponent(
+            () => import('@/components/play-now/chat/Chat.vue')
+        )
+    ),
+    title: '聊天',
+    vip: 0
+});
+
 const emit = defineEmits(['componentLoaded']);
 const { getVIPLevel, hasNewGfit } = useUserInfoStore();
-const uStore = useUserInfoStore();
 const myVipLevel = computed(() => {
     return getVIPLevel();
 });
@@ -219,6 +231,9 @@ onMounted(async () => {
 
 <template>
     <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
+        <div class="fixed right-0 bottom-20">
+            <OpenChatButton @open-chat="openPopup(chatItem)" />
+        </div>
         <div class="footer-menu w-full h-[70px] relative bg-top-center">
             <nav class="menu-grid">
                 <div

@@ -112,6 +112,9 @@ watch(
 </template>
 
 <style scoped>
+.popup *::-webkit-scrollbar {
+    display: none;
+}
 /* 背景淡入淡出 */
 .fade-enter-active,
 .fade-leave-active {

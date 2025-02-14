@@ -9,6 +9,7 @@ import gift from '@/assets/images/play-now/icon-bottom-gift.png';
 import chat from '@/assets/images/play-now/icon-bottom-chat.png';
 import profile from '@/assets/images/play-now/icon-bottom-profile.png';
 import shop from '@/assets/images/play-now/icon-bottom-shop.png';
+import mail from '@/assets/images/play-now/icon-bottom-mail.png';
 
 const props = defineProps({
     target: {
@@ -31,7 +32,8 @@ const iconSource = computed(() => {
         gift: gift,
         chat: chat,
         profile: profile,
-        shop: shop
+        shop: shop,
+        mail: mail
     };
 
     return sources[props.target];

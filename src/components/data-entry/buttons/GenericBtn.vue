@@ -144,6 +144,11 @@ const btnColor = computed(() => {
             boxShadow: `0 8px 16px 0 rgba(125, 125, 125, .48), inset -2px -4px 2px 0 rgba(82, 82, 82, .72), inset 0 2px 1px 0 rgba(255, 255, 255, .32)`,
             color: '#f5f5f5',
             textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+        },
+        red: {
+            backgroundImage: `linear-gradient(135deg, #c23c59, #d15c79)`,
+            color: '#fff',
+            textShadow: `1px 1px 2px rgba(0, 0, 0, 0.8)`
         }
     };
 

@@ -136,7 +136,10 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="lobby-wrapper max-w-450 h-dvh mx-auto" v-if="uStore.isLoggin">
+    <div
+        class="lobby-wrapper game max-w-450 h-dvh mx-auto"
+        v-if="uStore.isLoggin"
+    >
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <MainContent
             @componentLoaded="setChildLoaded('main')"

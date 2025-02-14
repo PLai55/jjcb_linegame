@@ -47,7 +47,8 @@ export default {
                 amethyst: '#a96dca',
                 mediumGray: '#9b9b9b',
                 rosewood: '#80496a',
-                chocolateWine: '#522b33'
+                chocolateWine: '#522b33',
+                warmBeige: '#a5937e'
             },
             backgroundImage: {
                 official: "url('../src/assets/images/official/bg.jpg')",
@@ -77,6 +78,8 @@ export default {
                     'linear-gradient(135deg, #fafafa, #e9f0f4)',
                 'gradient-yellow':
                     'linear-gradient(to bottom, #fbc323, #fde397)',
+                'gradient-darkRed':
+                    'linear-gradient(180deg, rgba(151, 12, 12, 1) 0%, rgba(69, 21, 21, 1) 100%)',
                 neonGlow: 'linear-gradient(115deg, #ff70cd, #ff0663)',
                 friend: "url('../src/assets/images/event/birkin/friend_bg.png')"
             },
@@ -130,6 +133,11 @@ export default {
                 30: '30%',
                 90: '90%',
                 450: '450px'
+            },
+            height: {
+                '70dvh': '70dvh',
+                '80dvh': '80dvh',
+                '90dvh': '90dvh'
             },
             maxWidth: {
                 400: '400px',
