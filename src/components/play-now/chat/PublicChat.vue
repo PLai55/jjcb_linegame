@@ -14,7 +14,8 @@ const uStore = useUserInfoStore();
 
 const emit = defineEmits(['startPrivateChat']);
 
-const { scrollToBottom, isAlreadyFriend, isSelf } = useChatUtils();
+const { scrollToBottom, isAlreadyFriend, isSelf, getFriendList } =
+    useChatUtils();
 const { getAvatar } = useAvatar();
 
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
@@ -70,7 +71,9 @@ const addFriend = async (target) => {
             await showReminder(`${constant.ErrorCodeMessage[code]}`);
             return;
         }
-        showReminder('加入成功');
+        await showReminder('加入成功').then(async () => {
+            await getFriendList();
+        });
     } catch (error) {
         console.error('加入好友失敗:', error);
     }

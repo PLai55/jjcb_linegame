@@ -173,7 +173,7 @@ onMounted(async () => {
                         >
                             VIP{{ officialProfile.vip }}
                         </button>
-                        <div class="text-white flex font-stretch-90 w-3/4">
+                        <div class="text-white flex font-stretch-90 w-full">
                             {{ officialProfile.nickName }}
                             <div class="flex items-center gap-x-4 ml-auto">
                                 <Files

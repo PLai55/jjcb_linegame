@@ -11,7 +11,7 @@ import { useChatUtils } from '@/composables/useChatUtils';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 
-const { friendList } = useChatUtils();
+const chatUtils = useChatUtils();
 
 const props = defineProps({
     navigateToPage: Function,
@@ -37,8 +37,16 @@ const reciver = ref(null);
 const giftAmount = ref(0);
 const giftPassword = ref('');
 
+const filterFriendList = ref([]);
+
 const giftAmountFee = computed(() => {
     return giftAmount.value * (sendGiftInfo.fee / 100);
+});
+
+const approvedFriendList = computed(() => {
+    return chatUtils.friendList.value.filter(
+        (f) => f.state === constant.FriendState.Approved
+    );
 });
 
 const handleGiftAmount = () => {
@@ -230,6 +238,7 @@ onMounted(async () => {
         <div class="element">
             <div>收禮玩家暱稱：</div>
             <div
+                v-if="approvedFriendList && approvedFriendList.length > 0"
                 class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
                 @click.stop="isShowFriendList = !isShowFriendList"
             >
@@ -239,21 +248,24 @@ onMounted(async () => {
                 <ChevronDown v-show="!isShowFriendList" class="w-6 h-6" />
                 <ChevronUp v-show="isShowFriendList" class="w-6 h-6" />
 
-                <ul
-                    v-show="isShowFriendList"
-                    class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-1 outline-rosewood"
-                    style="outline: 1px solid #80496a"
-                >
-                    <li
-                        v-for="f in friendList"
-                        :key="f.user_seq_id"
-                        class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
-                        @click.stop="handleSelectFriend(f)"
+                <div>
+                    <ul
+                        v-show="isShowFriendList"
+                        class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-1 outline-rosewood"
+                        style="outline: 1px solid #80496a"
                     >
-                        {{ f.friend_nickname }}
-                    </li>
-                </ul>
+                        <li
+                            v-for="f in approvedFriendList"
+                            :key="f.user_seq_id"
+                            class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
+                            @click.stop="handleSelectFriend(f)"
+                        >
+                            {{ f.friend_nickname }}
+                        </li>
+                    </ul>
+                </div>
             </div>
+            <div v-else>目前沒有好友</div>
         </div>
         <div class="element">
             <div class="mb-5">贈禮分數：</div>
