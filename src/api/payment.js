@@ -11,13 +11,13 @@ export const deposit = async (code) => {
 };
 
 // GASH 商品列表
-export const gashCommodity = async (params) => {
-    return fetchService.post(`${path}/gashcommodity`, params);
+export const gashCommodity = async () => {
+    return fetchService.post(`${path}/gashcommodity`);
 };
 
 // GASH 商品活動列表
-export const gashEventCommodity = async (params) => {
-    return fetchService.post(`${path}/gasheventcommodity`, params);
+export const gashEventCommodity = async () => {
+    return fetchService.post(`${path}/gasheventcommodity`);
 };
 
 // GASH 第二層商品
