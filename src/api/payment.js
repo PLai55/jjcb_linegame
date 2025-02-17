@@ -9,7 +9,6 @@ export const deposit = async (code) => {
     };
     return fetchService.POST(`${url}`, data);
 };
-
 // GASH 商品列表
 export const gashCommodity = async () => {
     return fetchService.post(`${path}/gashcommodity`);

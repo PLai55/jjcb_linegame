@@ -1,9 +1,10 @@
 <script setup>
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import gameCoin from '@/assets/images/play-now/icon-coin-01.png';
+import { formatWithCommas } from '@/utils/common';
 const props = defineProps({
-    coin: String,
-    cash: String,
+    describe: String,
+    amount: Number,
     img: String,
     btnFn: Function,
     hideBuyBtn: Boolean
@@ -17,7 +18,7 @@ const props = defineProps({
             class="h-[40px] place-items-center w-[125px] game-coin flex justify-between text-[14px] px-2"
         >
             <img :src="gameCoin" />
-            {{ props.coin }}
+            {{ formatWithCommas(props.describe, 0) }}
         </div>
 
         <div class="flex-1 h-[50px]">
@@ -27,7 +28,7 @@ const props = defineProps({
             />
         </div>
         <div class="h-[40px] w-[75px] cash-coin leading-[35px] text-[14px]">
-            {{ props.cash }}
+            {{ formatWithCommas(props.amount, 0) }}
         </div>
         <div v-if="!props.hideBuyBtn" class="ml-3">
             <GenericBtn

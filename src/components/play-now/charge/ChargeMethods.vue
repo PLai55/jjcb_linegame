@@ -1,9 +1,69 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import { deposit } from '@/api/payment';
+import { deposit, gashWay } from '@/api/payment';
 import Divider from '@/components/play-now/Divider.vue';
 import ChargeType from '@/components/play-now/charge/ChargeType.vue';
-import { gashItemList } from '@/api/data/gashItem';
+import constant from '@/utils/constant';
+
+const paymentImgMap = {
+    // GASH 序號
+    COPGAM05: {
+        name: '序號儲值',
+        image: new URL(
+            '@/assets/images/play-now/store/store-payment-gash-logo.png',
+            import.meta.url
+        )
+    },
+    // 信用卡
+    BNK80702: {
+        name: '信用卡',
+        image: new URL(
+            '@/assets/images/play-now/store/payment-creditcard.png',
+            import.meta.url
+        )
+    },
+    // LINE PAY
+    COPLPC01: {
+        name: 'LINE PAY',
+        image: new URL(
+            '@/assets/images/play-now/store/store-payment-linepay.png',
+            import.meta.url
+        )
+    },
+    // 銀行轉帳
+    BNK80806: {
+        name: '銀行轉帳',
+        image: new URL(
+            '@/assets/images/play-now/store/payment-atm.png',
+            import.meta.url
+        )
+    },
+
+    // 中華電信
+    TELCHT05: {
+        namg: '中華電信',
+        image: new URL(
+            '@/assets/images/play-now/store/store-payment-chunghwa.png',
+            import.meta.url
+        )
+    },
+    // 遠傳電信
+    TELFET01: {
+        name: '遠傳電信',
+        image: new URL(
+            '@/assets/images/play-now/store/store-payment-fet.png',
+            import.meta.url
+        )
+    },
+    // 台灣大哥大
+    TELTCC01: {
+        name: '台灣大哥大',
+        image: new URL(
+            '@/assets/images/play-now/store/store-payment-tai.png',
+            import.meta.url
+        )
+    }
+};
 
 const props = defineProps({
     openPopup: Function,
@@ -14,17 +74,39 @@ const props = defineProps({
 
 // 取得儲值金額的付款方式
 const paymentData = ref([]);
-const getChargeMethodsData = () => {
+const getGashWay = async () => {
     try {
-        const handleCash = props.pageData.cash;
-        const paymentDetail = gashItemList.find(
-            (item) => item.type === handleCash
-        );
+        const payType = props.pageData.type;
+        const result = await gashWay({
+            type: payType
+        });
 
-        paymentData.value = paymentDetail;
+        const { code, data } = result.data;
+
+        if (code === constant.ResponseCode.Success) {
+            const temp = data.map((item) => {
+                item.name = paymentImgMap[item.paid].name;
+                return {
+                    ...item,
+                    image: paymentImgMap[item.paid].image
+                };
+            });
+
+            console.log(temp);
+            paymentData.value = temp;
+        }
     } catch (err) {
         console.error(err);
     }
+    // try {
+    //     const handleCash = props.pageData.cash;
+    //     const paymentDetail = gashItemList.find(
+    //         (item) => item.type === handleCash
+    //     );
+    //     paymentData.value = paymentDetail;
+    // } catch (err) {
+    //     console.error(err);
+    // }
 };
 
 const decodeBase64 = (base64String) => {
@@ -43,8 +125,9 @@ const decodeBase64 = (base64String) => {
 const handleDeposit = async (payment) => {
     try {
         const { code } = payment;
+
         const response = await deposit(code);
-        //todo vip才可以儲值
+
         if (response.data.status === 'ok') {
             let my_form = document.createElement('FORM');
             my_form.name = 'myForm';
@@ -64,8 +147,8 @@ const handleDeposit = async (payment) => {
     }
 };
 
-onMounted(() => {
-    getChargeMethodsData();
+onMounted(async () => {
+    await getGashWay();
 });
 </script>
 
@@ -75,7 +158,7 @@ onMounted(() => {
         <div class="content">
             <div class="flex flex-wrap gap-4 px-8">
                 <ChargeType
-                    v-for="(payment, index) in paymentData.item"
+                    v-for="(payment, index) in paymentData"
                     :key="`methodIndex__${index}`"
                     :src="payment.image"
                     :text="payment.name"
@@ -83,59 +166,6 @@ onMounted(() => {
                     @click="handleDeposit(payment)"
                 />
             </div>
-            <!-- <div class="m-auto w-[80%] flex justify-center flex-wrap gap-4">
-                <div class="w-full flex justify-start flex-row gap-6">
-                    <ChargeType
-                        :class="'element'"
-                        :src="gash"
-                        :text="'序號儲值'"
-                        :btnFn="goToChargeGash"
-                    />
-                    <ChargeType
-                        :class="'element'"
-                        :src="credicard"
-                        :text="'信用卡'"
-                        :btnFn="goToChargeCreditCard"
-                    />
-                </div>
-                <div class="w-full flex justify-start flex-row gap-6">
-                    <ChargeType
-                        :class="'element'"
-                        :src="lineplay"
-                        :text="'行動支付'"
-                        :btnFn="goToChargeBill"
-                    />
-                    <ChargeType
-                        :class="'element'"
-                        :src="atm"
-                        :text="'銀行轉帳'"
-                        :btnFn="goToChargeAtm"
-                    />
-                </div>
-                <div class="w-full flex justify-start flex-row gap-6">
-                    <ChargeType
-                        :class="'element'"
-                        :src="chunghwa"
-                        :text="'中華手機'"
-                        :btnFn="goToChargeMobile"
-                    />
-                    <ChargeType
-                        :class="'element'"
-                        :src="farEasTone"
-                        :text="'遠傳手機'"
-                        :btnFn="goToChargeBill"
-                    />
-                </div>
-                <div class="w-full flex justify-start flex-row gap-6">
-                    <ChargeType
-                        :class="'element'"
-                        :src="taiwanmobile"
-                        :text="'台哥大手機'"
-                        :btnFn="goToChargeBill"
-                    />
-                </div>
-            </div> -->
-            <!-- <CurrentCoin /> -->
         </div>
     </div>
 </template>

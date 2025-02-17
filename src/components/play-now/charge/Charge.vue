@@ -1,110 +1,51 @@
 <script setup>
 import ChargeSelections from '@/components/play-now/charge/ChargeSelections.vue';
 import CurrentCoin from '@/components/play-now/charge/CurrentCoin.vue';
-import { reactive, defineAsyncComponent, markRaw } from 'vue';
+import { reactive, defineAsyncComponent, markRaw, onMounted, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { gashCommodity, gashEventCommodity } from '@/api/payment';
+import constant from '@/utils/constant';
 
-const selections = [
-    {
-        coin: '5,025點',
-        cash: '$50',
-        img: new URL(
-            '@/assets/images/play-now/store/discount-05.png',
-            import.meta.url
-        ).href,
-        btnFn: () => {
-            handleSelect(50, 5025);
-        }
-    },
-    {
-        coin: '10,100點',
-        cash: '$100',
-        img: new URL(
-            '@/assets/images/play-now/store/discount-1.png',
-            import.meta.url
-        ).href,
-        btnFn: () => {
-            handleSelect(100, 10100);
-        }
-    },
-    {
-        coin: '30,600點',
-        cash: '$300',
-        img: new URL(
-            '@/assets/images/play-now/store/discount-2.png',
-            import.meta.url
-        ).href,
-        btnFn: () => {
-            handleSelect(300, 30600);
-        }
-    },
-    {
-        coin: '52,000點',
-        cash: '$500',
-        img: new URL(
-            '@/assets/images/play-now/store/discount-4.png',
-            import.meta.url
-        ).href,
-        btnFn: () => {
-            handleSelect(500, 52000);
-        }
-    },
-    {
-        coin: '110,000點',
-        cash: '$1,000',
-        img: new URL(
-            '@/assets/images/play-now/store/discount-10.png',
-            import.meta.url
-        ).href,
-        btnFn: () => {
-            handleSelect(1000, 110000);
-        }
-    },
-    {
-        coin: '230,000點',
-        cash: '$2,000',
-        img: new URL(
-            '@/assets/images/play-now/store/discount-15.png',
-            import.meta.url
-        ).href,
-        btnFn: () => {
-            handleSelect(2000, 230000);
-        }
-    },
-    {
-        coin: '360,000點',
-        cash: '$3,000',
-        img: new URL(
-            '@/assets/images/play-now/store/discount-20.png',
-            import.meta.url
-        ).href,
-        btnFn: () => {
-            handleSelect(3000, 360000);
-        }
-    },
-    {
-        coin: '640,000點',
-        cash: '$5,000',
-        img: new URL(
-            '@/assets/images/play-now/store/discount-28.png',
-            import.meta.url
-        ).href,
-        btnFn: () => {
-            handleSelect(5000, 640000);
-        }
-    },
-    {
-        coin: '1,350,000點',
-        cash: '$10,000',
-        img: new URL(
-            '@/assets/images/play-now/store/discount-35.png',
-            import.meta.url
-        ).href,
-        btnFn: () => {
-            handleSelect(10000, 1350000);
-        }
-    }
-];
+const amountImgMap = {
+    50: new URL(
+        '@/assets/images/play-now/store/discount-05.png',
+        import.meta.url
+    ).href,
+    100: new URL(
+        '@/assets/images/play-now/store/discount-1.png',
+        import.meta.url
+    ).href,
+    300: new URL(
+        '@/assets/images/play-now/store/discount-2.png',
+        import.meta.url
+    ).href,
+    500: new URL(
+        '@/assets/images/play-now/store/discount-4.png',
+        import.meta.url
+    ).href,
+    1000: new URL(
+        '@/assets/images/play-now/store/discount-10.png',
+        import.meta.url
+    ).href,
+    2000: new URL(
+        '@/assets/images/play-now/store/discount-15.png',
+        import.meta.url
+    ).href,
+    3000: new URL(
+        '@/assets/images/play-now/store/discount-20.png',
+        import.meta.url
+    ).href,
+    5000: new URL(
+        '@/assets/images/play-now/store/discount-28.png',
+        import.meta.url
+    ).href,
+    10000: new URL(
+        '@/assets/images/play-now/store/discount-35.png',
+        import.meta.url
+    ).href
+};
+
+const selections = ref([]);
 
 const emits = defineEmits(['openPopupMidair', 'close', 'emitParent']);
 const props = defineProps({
@@ -119,13 +60,13 @@ const props = defineProps({
 const uStore = useUserInfoStore();
 
 const selectedTopup = reactive({
-    coin: 0,
-    cash: 0
+    type: '',
+    amount: 0
 });
 
-const handleSelect = (cash, coin) => {
-    selectedTopup.cash = cash;
-    selectedTopup.coin = coin;
+const handleSelect = (type, amount) => {
+    selectedTopup.type = type;
+    selectedTopup.amount = amount;
 
     if (uStore.officialProfile.vip === 0) {
         alert('請先完成手機綁定');
@@ -141,6 +82,32 @@ const handleSelect = (cash, coin) => {
     });
     props.setReturnable(true);
 };
+
+async function getGashItems() {
+    try {
+        const gashItemsResult = await gashCommodity();
+        // const gashEventItemsResult = await gashEventCommodity();
+
+        const { code, data } = gashItemsResult.data;
+        if (code === constant.ResponseCode.Success) {
+            const temp = data.map((item) => {
+                return {
+                    ...item,
+                    img: amountImgMap[item.amount],
+                    btnFn: () => handleSelect(item.type, item.amount)
+                };
+            });
+
+            selections.value = temp;
+        }
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+onMounted(async () => {
+    await getGashItems();
+});
 </script>
 
 <template>
