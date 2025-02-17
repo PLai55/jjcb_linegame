@@ -4,6 +4,7 @@ import { deposit, gashWay } from '@/api/payment';
 import Divider from '@/components/play-now/Divider.vue';
 import ChargeType from '@/components/play-now/charge/ChargeType.vue';
 import constant from '@/utils/constant';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const paymentImgMap = {
     // GASH 序號
@@ -76,6 +77,7 @@ const props = defineProps({
 const paymentData = ref([]);
 const getGashWay = async () => {
     try {
+        showLoading();
         const payType = props.pageData.type;
         const result = await gashWay({
             type: payType
@@ -92,21 +94,13 @@ const getGashWay = async () => {
                 };
             });
 
-            console.log(temp);
             paymentData.value = temp;
         }
     } catch (err) {
         console.error(err);
+    } finally {
+        hideLoading();
     }
-    // try {
-    //     const handleCash = props.pageData.cash;
-    //     const paymentDetail = gashItemList.find(
-    //         (item) => item.type === handleCash
-    //     );
-    //     paymentData.value = paymentDetail;
-    // } catch (err) {
-    //     console.error(err);
-    // }
 };
 
 const decodeBase64 = (base64String) => {

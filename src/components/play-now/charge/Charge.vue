@@ -5,6 +5,7 @@ import { reactive, defineAsyncComponent, markRaw, onMounted, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { gashCommodity, gashEventCommodity } from '@/api/payment';
 import constant from '@/utils/constant';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const amountImgMap = {
     50: new URL(
@@ -85,23 +86,29 @@ const handleSelect = (type, amount) => {
 
 async function getGashItems() {
     try {
+        showLoading();
         const gashItemsResult = await gashCommodity();
+        // 活動的商品，有需要才會顯示
         // const gashEventItemsResult = await gashEventCommodity();
+        const items = [
+            // ...gashEventItemsResult.data.data,
+            ...gashItemsResult.data.data
+        ];
 
-        const { code, data } = gashItemsResult.data;
+        const { code } = gashItemsResult.data;
         if (code === constant.ResponseCode.Success) {
-            const temp = data.map((item) => {
-                return {
-                    ...item,
-                    img: amountImgMap[item.amount],
-                    btnFn: () => handleSelect(item.type, item.amount)
-                };
-            });
+            const temp = items.map((item) => ({
+                ...item,
+                img: amountImgMap[item.amount],
+                btnFn: () => handleSelect(item.type, item.amount)
+            }));
 
             selections.value = temp;
         }
     } catch (error) {
         console.error(error);
+    } finally {
+        hideLoading();
     }
 }
 
