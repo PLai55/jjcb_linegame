@@ -1,12 +1,20 @@
 <script setup>
+import { read } from '@/api/mail';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
+import { useMailUtils } from '@/composables/useMailUtils';
+import constant from '@/utils/constant';
 import { ChevronsDown } from 'lucide-vue-next';
+import { ref, useTemplateRef, watch } from 'vue';
 
-import { ref, useTemplateRef } from 'vue';
+const props = defineProps({
+    receiveMailItem: Object
+});
 
 const isOpen = defineModel();
 const rewardList = useTemplateRef('rewardList');
+const { receiveMessages, parseReceiveMessage } = useMailUtils();
 
 // 提示訊息
 const showHint = ref(false);
@@ -27,6 +35,15 @@ function checkScroll() {
         }
     }
 }
+
+watch(
+    () => isOpen.value,
+    async (newValue) => {
+        if (newValue && props.receiveMailItem) {
+            parseReceiveMessage(props.receiveMailItem.attcheds);
+        }
+    }
+);
 </script>
 <template>
     <BasePopup :title="'領取成功'" v-model="isOpen">
@@ -38,13 +55,12 @@ function checkScroll() {
                     class="overflow-y-auto max-w-96 mx-auto"
                     @scroll="checkScroll"
                 >
-                    <p>123</p>
-                    <p>123</p>
-                    <p>123</p>
-                    <p>123</p>
-                    <p>123</p>
-                    <p>123</p>
-                    <p>123</p>
+                    <p
+                        v-for="(msg, index) in receiveMessages"
+                        :key="`receiveMsg__${index}`"
+                    >
+                        {{ msg }}
+                    </p>
                 </div>
                 <!-- 滑動提示 -->
                 <ChevronsDown

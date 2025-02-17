@@ -14,7 +14,7 @@ const currentPage = ref(1);
             :disabled="currentPage === 1"
             @click="currentPage = currentPage - 1"
         >
-            <ChevronLeft :size="28" />
+            <ChevronLeft :size="24" />
         </button>
         <ul class="flex gap-x-4">
             <li
@@ -24,7 +24,7 @@ const currentPage = ref(1);
             >
                 <button
                     type="button"
-                    class="border flex items-center justify-center text-xl font-bold px-2"
+                    class="border flex items-center justify-center font-bold px-2"
                     :class="{
                         'border-white text-white': currentPage === page,
                         'border-gray-800': currentPage !== page
@@ -41,7 +41,7 @@ const currentPage = ref(1);
             :disabled="currentPage === pages.length"
             @click="currentPage = currentPage + 1"
         >
-            <ChevronRight :size="28" />
+            <ChevronRight :size="24" />
         </button>
     </div>
 </template>

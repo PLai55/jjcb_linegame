@@ -4,76 +4,221 @@ import Divider from '@/components/play-now/other/Divider.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { showReminder } from '../popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { ref } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
+import { del, info, read } from '@/api/mail';
+import { formatWithCommas } from '@/utils/common';
+import constant from '@/utils/constant';
+import { format } from 'date-fns';
+import { useMailUtils } from '@/composables/useMailUtils';
+import ReceivePopup from '../popup/ReceivePopup.vue';
 
-const emit = defineEmits(['close', 'receive']);
+const props = defineProps({
+    mailId: {
+        type: String,
+        required: true
+    }
+});
 
+const emit = defineEmits(['close', 'refreshMailList']);
+
+const { hasAttacheds } = useMailUtils();
 const isOpen = defineModel();
+const isReceivePopup = ref(false);
+const mailItem = reactive({
+    attacheds: [],
+    content: '',
+    createTime: '',
+    id: '',
+    isRead: false,
+    isRecive: false,
+    title: '',
+    type: ''
+});
+
+const attcheds = computed(() => {
+    const iconMap = {
+        payIcon: new URL(
+            '@/assets/images/play-now/icon-coin-01.png',
+            import.meta.url
+        ).href,
+        freeIcon: new URL(
+            '@/assets/images/play-now/icon-coin-02.png',
+            import.meta.url
+        ).href
+    };
+    return mailItem.attacheds.flatMap((item) => {
+        const results = [];
+        if (item.amount_pay && item.amount_pay > 0) {
+            results.push({
+                amount: item.amount_pay,
+                icon: iconMap.payIcon
+            });
+        }
+        if (item.amount_free && item.amount_free > 0) {
+            results.push({
+                amount: item.amount_free,
+                icon: iconMap.freeIcon
+            });
+        }
+        return results;
+    });
+});
 
 async function confirmDelete() {
-    await showReminder('確定要刪除信件？').then(async () => {
-        showLoading();
+    try {
+        await showReminder('確定要刪除信件？').then(async () => {
+            showLoading();
+            await del({
+                mail_ids: [mailItem.id]
+            });
 
-        setTimeout(() => {
+            emit('refreshMailList');
             isOpen.value = false;
-            emit('close');
-            hideLoading();
-        }, 500);
-    });
+        });
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+    }
 }
 
-async function confirmReceive() {
-    emit('receive');
-    isOpen.value = false;
+async function readMail() {
+    if (mailItem.isRead || hasAttacheds(mailItem)) return;
+
+    try {
+        showLoading();
+        const result = await read({
+            mail_ids: [mailItem.id]
+        });
+
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            emit('refreshMailList');
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+        isOpen.value = false;
+    }
 }
+
+async function confirmReceiveAttcheds() {
+    try {
+        showLoading();
+        const result = await read({
+            mail_ids: [mailItem.id]
+        });
+
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            isReceivePopup.value = true;
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+        isOpen.value = false;
+    }
+}
+
+async function getMailInfo(id) {
+    try {
+        showLoading();
+        const result = await info({
+            mail_id: id
+        });
+
+        const { code, data } = result.data;
+
+        if (code === constant.ResponseCode.Success) {
+            mailItem.attacheds = JSON.parse(data.attacheds);
+            mailItem.content = data.content;
+            mailItem.createTime = format(data.create_time, 'MM-dd');
+            mailItem.id = data.id;
+            mailItem.isRead = data.is_read;
+            mailItem.isRecive = data.is_receive;
+            mailItem.title = data.title;
+            mailItem.type = data.type;
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+    }
+}
+
+watch(
+    () => isOpen.value,
+    async (newValue) => {
+        if (newValue && props.mailId !== '') {
+            await getMailInfo(props.mailId);
+        }
+    }
+);
 </script>
 <template>
-    <BasePopup :title="'信件'" v-model="isOpen" :withCloseUI="true">
+    <BasePopup
+        :title="'信件'"
+        v-model="isOpen"
+        :withCloseUI="true"
+        @close="readMail"
+    >
         <template #content>
             <div class="px-4 text-white">
-                <div class="text-center font-bold">信件主旨</div>
-                <span class="text-gray-500 text-sm">01-17</span>
+                <div class="text-center font-bold">{{ mailItem.title }}</div>
+                <span class="text-gray-500 text-sm">
+                    {{ mailItem.createTime }}
+                </span>
                 <Divider />
-                <p class="text-sm min-h-full max-h-80 overflow-y-auto">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    Tempore pariatur, officia nemo esse fugit accusantium
-                    debitis quaerat! Aspernatur consequuntur dolor maiores dicta
-                    enim explicabo, alias rem ea corporis nesciunt eius. Lorem
-                    ipsum dolor sit amet consectetur adipisicing elit. Modi non
-                    accusantium dignissimos vel quia maiores doloribus itaque
-                    ratione porro molestiae vero voluptas corrupti recusandae
-                    enim soluta, quam, debitis error! Veniam! Lorem ipsum dolor
-                    sit, amet consectetur adipisicing elit. Nostrum consequatur
-                    cum enim porro beatae recusandae eveniet facere ab. Corrupti
-                    sint hic impedit nemo voluptatum vero porro cum aspernatur
-                    quos eius. Lorem ipsum, dolor sit amet consectetur
-                    adipisicing elit. Quo sunt eligendi modi exercitationem.
-                    Iste eos quaerat sapiente, ad doloremque ab! Et libero
-                    consequuntur, necessitatibus numquam molestiae repellendus
-                    eveniet accusamus debitis. Lorem ipsum dolor, sit amet
-                    consectetur adipisicing elit. Qui exercitationem, quos
-                    soluta illum, quibusdam sapiente fuga rem itaque porro non
-                    dolore quam aut nam debitis ipsum, sed architecto vero odit!
+                <p
+                    class="text-sm break-words min-h-full max-h-72 overflow-y-auto"
+                >
+                    {{ mailItem.content }}
                 </p>
+                <Divider />
+                <div
+                    v-if="hasAttacheds(mailItem)"
+                    class="flex gap-x-2.5 overflow-x-auto"
+                >
+                    <div
+                        v-for="(item, index) in attcheds"
+                        :key="`attached__${index}`"
+                        class="flex flex-col items-center"
+                    >
+                        <img
+                            class="border-2 p-0.5 border-gray-400 w-10 h-10"
+                            :src="item.icon"
+                            alt=""
+                        />
+                        <span class="text-white">
+                            {{ formatWithCommas(item.amount, 0) }}
+                        </span>
+                    </div>
+                </div>
             </div>
         </template>
         <template #footer>
-            <div class="px-4 pb-4">
+            <div class="pb-4 pt-1 flex justify-center">
                 <Divider />
                 <!-- 如果無獎勵 顯示刪除， 有獎勵顯示領取 -->
                 <GenericBtn
+                    v-if="hasAttacheds(mailItem)"
+                    :size="'small'"
+                    :text="'領取'"
+                    :color="'green'"
+                    :btn-fn="confirmReceiveAttcheds"
+                />
+                <GenericBtn
+                    v-else
                     :size="'small'"
                     :text="'刪除'"
                     :color="'red'"
                     :btn-fn="confirmDelete"
                 />
-                <GenericBtn
-                    :size="'small'"
-                    :text="'領取'"
-                    :color="'green'"
-                    :btn-fn="confirmReceive"
-                />
             </div>
         </template>
     </BasePopup>
+
+    <ReceivePopup v-model="isReceivePopup" :receive-mail-item="mailItem" />
 </template>
