@@ -1,85 +1,52 @@
 <script setup>
-import off10percent from '@/assets/images/play-now/store/discount-10.png';
-import coinsSmall from '@/assets/images/play-now/store/store-coins-small.png';
 import ChargeSelections from '@/components/play-now/charge/ChargeSelections.vue';
 import CurrentCoin from '@/components/play-now/charge/CurrentCoin.vue';
-import { reactive, defineAsyncComponent, markRaw } from 'vue';
+import { reactive, defineAsyncComponent, markRaw, onMounted, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { gashCommodity, gashEventCommodity } from '@/api/payment';
+import constant from '@/utils/constant';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
-const selections = [
-    {
-        coin: '5,000點',
-        cash: '$50',
-        img: coinsSmall,
-        btnFn: () => {
-            handleSelect(50, 5000);
-        }
-    },
-    {
-        coin: '11,000點',
-        cash: '$100',
-        img: off10percent,
-        btnFn: () => {
-            handleSelect(100, 11000);
-        }
-    },
-    {
-        coin: '33,000點',
-        cash: '$300',
-        img: off10percent,
-        btnFn: () => {
-            handleSelect(300, 33000);
-        }
-    },
-    {
-        coin: '55,000點',
-        cash: '$500',
-        img: off10percent,
-        btnFn: () => {
-            handleSelect(500, 55000);
-        }
-    },
-    {
-        coin: '110,000點',
-        cash: '$1,000',
-        img: off10percent,
-        btnFn: () => {
-            handleSelect(1000, 110000);
-        }
-    },
-    {
-        coin: '220,000點',
-        cash: '$2,000',
-        img: off10percent,
-        btnFn: () => {
-            handleSelect(2000, 220000);
-        }
-    },
-    {
-        coin: '330,000點',
-        cash: '$3,000',
-        img: off10percent,
-        btnFn: () => {
-            handleSelect(3000, 330000);
-        }
-    },
-    {
-        coin: '550,000點',
-        cash: '$5,000',
-        img: off10percent,
-        btnFn: () => {
-            handleSelect(5000, 550000);
-        }
-    },
-    {
-        coin: '1,100,000點',
-        cash: '$10,000',
-        img: off10percent,
-        btnFn: () => {
-            handleSelect(10000, 1100000);
-        }
-    }
-];
+const amountImgMap = {
+    50: new URL(
+        '@/assets/images/play-now/store/discount-05.png',
+        import.meta.url
+    ).href,
+    100: new URL(
+        '@/assets/images/play-now/store/discount-1.png',
+        import.meta.url
+    ).href,
+    300: new URL(
+        '@/assets/images/play-now/store/discount-2.png',
+        import.meta.url
+    ).href,
+    500: new URL(
+        '@/assets/images/play-now/store/discount-4.png',
+        import.meta.url
+    ).href,
+    1000: new URL(
+        '@/assets/images/play-now/store/discount-10.png',
+        import.meta.url
+    ).href,
+    2000: new URL(
+        '@/assets/images/play-now/store/discount-15.png',
+        import.meta.url
+    ).href,
+    3000: new URL(
+        '@/assets/images/play-now/store/discount-20.png',
+        import.meta.url
+    ).href,
+    5000: new URL(
+        '@/assets/images/play-now/store/discount-28.png',
+        import.meta.url
+    ).href,
+    10000: new URL(
+        '@/assets/images/play-now/store/discount-35.png',
+        import.meta.url
+    ).href
+};
+
+const selections = ref([]);
 
 const emits = defineEmits(['openPopupMidair', 'close', 'emitParent']);
 const props = defineProps({
@@ -94,13 +61,13 @@ const props = defineProps({
 const uStore = useUserInfoStore();
 
 const selectedTopup = reactive({
-    coin: 0,
-    cash: 0
+    type: '',
+    amount: 0
 });
 
-const handleSelect = (cash, coin) => {
-    selectedTopup.cash = cash;
-    selectedTopup.coin = coin;
+const handleSelect = (type, amount) => {
+    selectedTopup.type = type;
+    selectedTopup.amount = amount;
 
     if (uStore.officialProfile.vip === 0) {
         alert('請先完成手機綁定');
@@ -116,6 +83,38 @@ const handleSelect = (cash, coin) => {
     });
     props.setReturnable(true);
 };
+
+async function getGashItems() {
+    try {
+        showLoading();
+        const gashItemsResult = await gashCommodity();
+        // 活動的商品，有需要才會顯示
+        // const gashEventItemsResult = await gashEventCommodity();
+        const items = [
+            // ...gashEventItemsResult.data.data,
+            ...gashItemsResult.data.data
+        ];
+
+        const { code } = gashItemsResult.data;
+        if (code === constant.ResponseCode.Success) {
+            const temp = items.map((item) => ({
+                ...item,
+                img: amountImgMap[item.amount],
+                btnFn: () => handleSelect(item.type, item.amount)
+            }));
+
+            selections.value = temp;
+        }
+    } catch (error) {
+        console.error(error);
+    } finally {
+        hideLoading();
+    }
+}
+
+onMounted(async () => {
+    await getGashItems();
+});
 </script>
 
 <template>
