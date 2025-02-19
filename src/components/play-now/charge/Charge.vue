@@ -89,9 +89,9 @@ async function getGashItems() {
         showLoading();
         const gashItemsResult = await gashCommodity();
         // 活動的商品，有需要才會顯示
-        // const gashEventItemsResult = await gashEventCommodity();
+        const gashEventItemsResult = await gashEventCommodity();
         const items = [
-            // ...gashEventItemsResult.data.data,
+            ...gashEventItemsResult.data.data,
             ...gashItemsResult.data.data
         ];
 
