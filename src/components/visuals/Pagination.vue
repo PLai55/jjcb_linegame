@@ -1,10 +1,18 @@
 <script setup>
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
-const pages = Array.from({ length: 2 }, (_, index) => index + 1);
+const props = defineProps({
+    totalLength: Number,
+    pageSize: Number
+});
 
-const currentPage = ref(1);
+const currentPage = defineModel();
+
+const pages = computed(() => {
+    const totalPage = Math.ceil(props.totalLength / props.pageSize);
+    return Array.from({ length: totalPage }, (_, index) => index + 1);
+});
 </script>
 <template>
     <div class="flex justify-center items-center gap-x-4">

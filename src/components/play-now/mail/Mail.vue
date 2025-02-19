@@ -3,7 +3,7 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import MailItem from './MailItem.vue';
 import { showReminder } from '../popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { onMounted, reactive, ref } from 'vue';
+import { onMounted, reactive, ref, watch } from 'vue';
 import MailContent from '@/components/play-now/mail/MailContent.vue';
 import Divider from '@/components/play-now/other/Divider.vue';
 import { list, read, del } from '@/api/mail';
@@ -11,6 +11,7 @@ import Pagination from '@/components/visuals/Pagination.vue';
 import { format } from 'date-fns';
 import { useMailUtils } from '@/composables/useMailUtils';
 import constant from '@/utils/constant';
+import ReceivePopup from '../popup/ReceivePopup.vue';
 
 defineProps({
     activeTabProp: Number,
@@ -27,9 +28,11 @@ const { hasAttacheds } = useMailUtils();
 
 const mailList = ref([]);
 const handleMailId = ref('');
+const receiveMailItems = ref([]);
 
 // 彈窗
 const isShowMailContent = ref(false);
+const isReceivePopup = ref(false);
 
 const pageInfo = reactive({
     page: 1,
@@ -46,6 +49,8 @@ async function confimrDeleteAll() {
                 if (mail.isRead) ids.push(mail.id);
                 return ids;
             }, []);
+
+            if (!mailIds.length) return;
 
             await del({
                 mail_ids: mailIds
@@ -64,17 +69,36 @@ async function confirmReceiveAll() {
         await showReminder('確定要領取所有信件？').then(async () => {
             showLoading();
 
-            const attachedMailList = mailList.value.filter(
-                (mail) => !mail.isReceive && hasAttacheds(mail)
-            );
+            const attachedMailList = mailList.value.reduce((ids, mail) => {
+                if (!mail.isReceive && hasAttacheds(mail)) ids.push(mail.id);
+                return ids;
+            }, []);
 
-            console.log(attachedMailList);
+            const result = await read({
+                mail_ids: attachedMailList
+            });
+
+            const { code, data } = result.data;
+            if (code === constant.ResponseCode.Success) {
+                if (data.received_rewards !== null) {
+                    handleReceiveRewards(data.received_rewards);
+                }
+                await getMailList();
+            }
         });
     } catch (err) {
         console.error(err);
     } finally {
         hideLoading();
     }
+}
+
+function handleReceiveRewards(rewards) {
+    const rewardList = rewards.map(
+        (reward) => Object.values(JSON.parse(reward.attacheds))[0]
+    );
+    receiveMailItems.value = rewardList;
+    isReceivePopup.value = true;
 }
 
 function openMail(id) {
@@ -93,7 +117,7 @@ async function getMailList() {
         const { mails, total_count } = result.data.data;
         pageInfo.total = total_count;
 
-        if (!mails.length) {
+        if (!mails) {
             mailList.value = [];
             return;
         }
@@ -116,6 +140,13 @@ async function getMailList() {
     }
 }
 
+watch(
+    () => pageInfo.page,
+    async () => {
+        await getMailList();
+    }
+);
+
 onMounted(async () => {
     await getMailList();
 });
@@ -132,7 +163,11 @@ onMounted(async () => {
                 />
             </div>
             <div class="sticky bottom-0 mt-auto pt-2">
-                <!-- <Pagination /> -->
+                <Pagination
+                    :page-size="pageInfo.pageSize"
+                    :total-length="pageInfo.total"
+                    v-model="pageInfo.page"
+                />
                 <Divider />
                 <div class="flex justify-around">
                     <GenericBtn
@@ -158,5 +193,17 @@ onMounted(async () => {
         v-model="isShowMailContent"
         :mail-id="handleMailId"
         @refresh-mail-list="getMailList"
+        @receive-mail="handleReceiveRewards"
+    />
+    <ReceivePopup
+        v-model="isReceivePopup"
+        :receive-mail-items="receiveMailItems"
+        @refesh-mail-list="getMailList"
     />
 </template>
+
+<style scoped>
+::-webkit-scrollbar {
+    display: none;
+}
+</style>

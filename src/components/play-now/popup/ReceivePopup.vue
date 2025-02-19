@@ -1,18 +1,21 @@
 <script setup>
-import { read } from '@/api/mail';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useMailUtils } from '@/composables/useMailUtils';
-import constant from '@/utils/constant';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { ChevronsDown } from 'lucide-vue-next';
 import { ref, useTemplateRef, watch } from 'vue';
 
 const props = defineProps({
-    receiveMailItem: Object
+    receiveMailItems: Array
 });
 
+const emit = defineEmits(['refeshMailList']);
+
 const isOpen = defineModel();
+
+const { updateCoin } = useUserInfoStore();
+
 const rewardList = useTemplateRef('rewardList');
 const { receiveMessages, parseReceiveMessage } = useMailUtils();
 
@@ -36,17 +39,23 @@ function checkScroll() {
     }
 }
 
+async function closePopup() {
+    await updateCoin();
+    emit('refeshMailList');
+    isOpen.value = false;
+}
+
 watch(
     () => isOpen.value,
     async (newValue) => {
-        if (newValue && props.receiveMailItem) {
-            parseReceiveMessage(props.receiveMailItem.attcheds);
+        if (newValue && props.receiveMailItems) {
+            parseReceiveMessage(props.receiveMailItems);
         }
     }
 );
 </script>
 <template>
-    <BasePopup :title="'領取成功'" v-model="isOpen">
+    <BasePopup :title="'領取成功'" v-model="isOpen" @close="closePopup">
         <template #content>
             <div class="text-white text-sm text-center">
                 <div>已領取以下獎勵：</div>
@@ -76,7 +85,7 @@ watch(
                     size="small"
                     color="green"
                     text="確定"
-                    :btn-fn="() => (isOpen = false)"
+                    :btn-fn="closePopup"
                 />
             </div>
         </template>

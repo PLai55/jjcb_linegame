@@ -10,7 +10,6 @@ import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { format } from 'date-fns';
 import { useMailUtils } from '@/composables/useMailUtils';
-import ReceivePopup from '../popup/ReceivePopup.vue';
 
 const props = defineProps({
     mailId: {
@@ -19,11 +18,10 @@ const props = defineProps({
     }
 });
 
-const emit = defineEmits(['close', 'refreshMailList']);
+const emit = defineEmits(['close', 'refreshMailList', 'receiveMail']);
 
 const { hasAttacheds } = useMailUtils();
 const isOpen = defineModel();
-const isReceivePopup = ref(false);
 const mailItem = reactive({
     attacheds: [],
     content: '',
@@ -99,7 +97,6 @@ async function readMail() {
         console.error(err);
     } finally {
         hideLoading();
-        isOpen.value = false;
     }
 }
 
@@ -110,9 +107,9 @@ async function confirmReceiveAttcheds() {
             mail_ids: [mailItem.id]
         });
 
-        const { code } = result.data;
+        const { code, data } = result.data;
         if (code === constant.ResponseCode.Success) {
-            isReceivePopup.value = true;
+            emit('receiveMail', data.received_rewards);
         }
     } catch (err) {
         console.error(err);
@@ -140,6 +137,8 @@ async function getMailInfo(id) {
             mailItem.isRecive = data.is_receive;
             mailItem.title = data.title;
             mailItem.type = data.type;
+
+            await readMail();
         }
     } catch (err) {
         console.error(err);
@@ -158,12 +157,7 @@ watch(
 );
 </script>
 <template>
-    <BasePopup
-        :title="'信件'"
-        v-model="isOpen"
-        :withCloseUI="true"
-        @close="readMail"
-    >
+    <BasePopup :title="'信件'" v-model="isOpen" :withCloseUI="true">
         <template #content>
             <div class="px-4 text-white">
                 <div class="text-center font-bold">{{ mailItem.title }}</div>
@@ -219,6 +213,4 @@ watch(
             </div>
         </template>
     </BasePopup>
-
-    <ReceivePopup v-model="isReceivePopup" :receive-mail-item="mailItem" />
 </template>
