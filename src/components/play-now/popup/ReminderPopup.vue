@@ -33,18 +33,17 @@ const confirm = () => {
         <template #footer>
             <div class="flex justify-center gap-x-4 py-4">
                 <GenericBtn
+                    v-if="showCancel"
+                    size="small"
+                    color="red"
+                    :text="cancelText"
+                    :btn-fn="() => (isOpen = false)"
+                />
+                <GenericBtn
                     size="small"
                     color="green"
                     :text="confirmText"
                     :btn-fn="confirm"
-                />
-
-                <GenericBtn
-                    v-if="showCancel"
-                    size="small"
-                    color="green"
-                    :text="cancelText"
-                    :btn-fn="() => (isOpen = false)"
                 />
             </div>
         </template>

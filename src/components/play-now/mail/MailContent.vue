@@ -64,7 +64,9 @@ const attcheds = computed(() => {
 
 async function confirmDelete() {
     try {
-        await showReminder('確定要刪除信件？').then(async () => {
+        await showReminder('確定要刪除信件？', {
+            showCancel: true
+        }).then(async () => {
             showLoading();
             await del({
                 mail_ids: [mailItem.id]
@@ -171,21 +173,28 @@ watch(
                     {{ mailItem.content }}
                 </p>
                 <Divider />
-                <div
-                    v-if="hasAttacheds(mailItem)"
-                    class="flex gap-x-2.5 overflow-x-auto"
-                >
+                <div class="flex gap-x-2.5 overflow-x-auto">
                     <div
                         v-for="(item, index) in attcheds"
                         :key="`attached__${index}`"
-                        class="flex flex-col items-center"
+                        class="flex flex-col items-center relative"
+                        :class="{
+                            'after:absolute after:w-10 after:h-10 after:bg-gray-800/30':
+                                mailItem.isRecive
+                        }"
                     >
                         <img
-                            class="border-2 p-0.5 border-gray-400 w-10 h-10"
+                            class="border-2 p-0.5 border-gray-400 w-10 h-10 relative"
                             :src="item.icon"
                             alt=""
                         />
-                        <span class="text-white">
+                        <span
+                            :class="[
+                                mailItem.isRecive
+                                    ? 'text-gray-800'
+                                    : 'text-white'
+                            ]"
+                        >
                             {{ formatWithCommas(item.amount, 0) }}
                         </span>
                     </div>
@@ -197,7 +206,7 @@ watch(
                 <Divider />
                 <!-- 如果無獎勵 顯示刪除， 有獎勵顯示領取 -->
                 <GenericBtn
-                    v-if="hasAttacheds(mailItem)"
+                    v-if="hasAttacheds(mailItem) && !mailItem.isRecive"
                     :size="'small'"
                     :text="'領取'"
                     :color="'green'"
