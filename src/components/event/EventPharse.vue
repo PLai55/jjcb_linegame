@@ -1,4 +1,5 @@
 <script setup>
+import { format } from 'date-fns';
 import { Lock } from 'lucide-vue-next';
 import { onMounted } from 'vue';
 const props = defineProps({
@@ -44,7 +45,7 @@ onMounted(() => {
             type="button"
             v-for="(phase, index) in pharseList"
             :key="`step__${index}`"
-            class="w-2/3 xl:w-40 flex items-center justify-center px-6 py-2 text-white rounded-xl shadow-xl"
+            class="w-fit flex items-center justify-center gap-x-2 px-6 py-2 text-white rounded-xl shadow-xl"
             :class="{
                 'bg-royalPurple': model === phase.step,
                 'bg-amethyst': !phase.isLock,
@@ -53,9 +54,14 @@ onMounted(() => {
             :disabled="phase.isLock"
             @click="model = phase.step"
         >
-            <span class="font-bold text-lg flex-1">
+            <div class="font-bold text-lg flex-1 flex gap-x-2 items-center">
                 {{ phase.name }}
-            </span>
+                <span v-if="!phase.isLock" class="text-gray-200 text-sm">
+                    ({{
+                        `${format(phase.startTime, 'MM/dd')} ~ ${format(phase.endTime, 'MM/dd')}`
+                    }})
+                </span>
+            </div>
             <Lock v-if="phase.isLock" :size="20"></Lock>
         </button>
     </div>
