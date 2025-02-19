@@ -16,6 +16,7 @@ import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { Lock } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { showReminder } from '@/components/play-now/popup/popupService';
+import { storeToRefs } from 'pinia';
 
 const menuItems = shallowRef([
     {
@@ -84,6 +85,7 @@ const chatItem = shallowRef({
 
 const emit = defineEmits(['componentLoaded']);
 const { getVIPLevel, hasNewGfit } = useUserInfoStore();
+const { newNotify } = storeToRefs(useUserInfoStore());
 const myVipLevel = computed(() => {
     return getVIPLevel();
 });
@@ -269,6 +271,10 @@ onMounted(async () => {
                     </div>
                     <NotificationDot
                         v-if="item.text === '贈禮' && hasNewGfit()"
+                        class="top-1 right-5"
+                    />
+                    <NotificationDot
+                        v-if="item.text === '信箱' && newNotify.mail"
                         class="top-1 right-5"
                     />
                 </div>

@@ -110,7 +110,7 @@ onMounted(async () => {
 <template>
     <!-- Search Condition -->
     <ul class="mt-[-10px] flex flex-col gap-3">
-        <li class="info-box divider h-[80px]">
+        <li class="info-box h-[80px]">
             <div class="content-wrapper">
                 <div class="date-picker-wrapper">
                     <Datepicker

@@ -101,6 +101,11 @@ export const useChatServiceStore = defineStore('chatService', () => {
     /** 處理收到的訊息 */
     function processMessage(data) {
         const msg = JSON.parse(data);
+
+        if (msg.id === 'notifymessage') {
+            processNotifyMessage(msg);
+            return;
+        }
         if (!msg.payload || msg.payload === 'null') return;
 
         const parsePayload = JSON.parse(msg.payload);
@@ -202,6 +207,18 @@ export const useChatServiceStore = defineStore('chatService', () => {
     function setCurrentPriavteChat(data) {
         currentPrivateMessage.userId = data.sender_id;
         currentPrivateMessage.userName = data.sender_name;
+    }
+
+    function processNotifyMessage(data) {
+        const subject = data.subject;
+        switch (subject) {
+            case 'mail':
+                uStore.getNewNotify(subject);
+                break;
+            default:
+                console.warn(`[ChatService]: 未知的通知事件: ${subject}`);
+                break;
+        }
     }
 
     return {

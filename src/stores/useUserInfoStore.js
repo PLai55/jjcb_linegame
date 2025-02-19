@@ -39,6 +39,10 @@ export const useUserInfoStore = defineStore('userInfo', () => {
     const isLoggin = ref(false);
     const isDuplicateLogin = ref(false);
 
+    const newNotify = reactive({
+        mail: false
+    });
+
     const hasUserId = computed(() => !!userId.value);
 
     function setOfficialProfile(newProfile) {
@@ -129,6 +133,10 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         return officialProfile.isReceviedGift || officialProfile.isExpiredGift;
     }
 
+    function getNewNotify(type) {
+        newNotify[type] = true;
+    }
+
     return {
         deviceType,
         userId,
@@ -145,6 +153,8 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         updateCoin,
         getVIPLevel,
         hasNewGfit,
-        hasUserId
+        hasUserId,
+        newNotify,
+        getNewNotify
     };
 });

@@ -12,6 +12,7 @@ import { format } from 'date-fns';
 import { useMailUtils } from '@/composables/useMailUtils';
 import constant from '@/utils/constant';
 import ReceivePopup from '../popup/ReceivePopup.vue';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 defineProps({
     activeTabProp: Number,
@@ -149,6 +150,9 @@ watch(
 
 onMounted(async () => {
     await getMailList();
+
+    const uStore = useUserInfoStore();
+    uStore.newNotify.mail = false;
 });
 </script>
 <template>
