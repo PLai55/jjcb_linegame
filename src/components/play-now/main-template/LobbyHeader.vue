@@ -274,6 +274,9 @@ const handleBGMPlayingDefault = () => {
 const refreshCoin = async () => {
     try {
         const refreshBtn = document.querySelector('.btn-reflash img');
+        if (refreshBtn.classList.contains('rotate-animation')) {
+            return;
+        }
         if (refreshBtn) {
             refreshBtn.classList.add('rotate-animation');
         }

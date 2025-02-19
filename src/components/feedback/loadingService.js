@@ -23,12 +23,10 @@ export function showLoading() {
 
 export function hideLoading() {
     if (appInstance) {
-        setTimeout(() => {
-            isVisible.value = false;
-            if (appInstance) {
-                appInstance.unmount();
-                appInstance = null;
-            }
-        }, 500);
+        isVisible.value = false;
+        if (appInstance) {
+            appInstance.unmount();
+            appInstance = null;
+        }
     }
 }
