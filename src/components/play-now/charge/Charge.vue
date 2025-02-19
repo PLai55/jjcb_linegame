@@ -8,6 +8,10 @@ import constant from '@/utils/constant';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const amountImgMap = {
+    event: new URL(
+        '@/assets/images/play-now/store/discount-300.gif',
+        import.meta.url
+    ).href,
     50: new URL(
         '@/assets/images/play-now/store/discount-05.png',
         import.meta.url
@@ -90,20 +94,29 @@ async function getGashItems() {
         const gashItemsResult = await gashCommodity();
         // 活動的商品，有需要才會顯示
         const gashEventItemsResult = await gashEventCommodity();
-        const items = [
-            ...gashEventItemsResult.data.data,
-            ...gashItemsResult.data.data
-        ];
+        // const items = [
+        //     ...gashEventItemsResult.data.data,
+        //     ...gashItemsResult.data.data
+        // ];
 
-        const { code } = gashItemsResult.data;
+        const { code, data } = gashItemsResult.data;
+        const eventData = gashEventItemsResult.data.data;
         if (code === constant.ResponseCode.Success) {
-            const temp = items.map((item) => ({
+            const temp = data.map((item) => ({
                 ...item,
                 img: amountImgMap[item.amount],
                 btnFn: () => handleSelect(item.type, item.amount)
             }));
 
-            selections.value = temp;
+            const eventTemp = eventData.map((item) => {
+                return {
+                    ...item,
+                    img: amountImgMap['event'],
+                    btnFn: () => handleSelect(item.type, item.amount)
+                };
+            });
+
+            selections.value = [...eventTemp, ...temp];
         }
     } catch (error) {
         console.error(error);
