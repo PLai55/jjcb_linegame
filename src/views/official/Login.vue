@@ -222,6 +222,7 @@ const handleLineLogin = async (tokenResult, userProfile) => {
             pictureUrl: userProfile.pictureUrl,
             statusMessage: userProfile.statusMessage
         },
+        utm: localStorage.getItem('utm_source') || '',
         platform_code: '00000000-0000-0000-0000-000000000000' // 暫時固定
     };
 
@@ -248,12 +249,13 @@ const handleQrCodeImage = () => {
         urlParams.get('utm_medium') === 'cpc' &&
         urlParams.get('utm_campaign') === 'alwayson'
     ) {
+        localStorage.setItem('utm_source', 'x');
+
         return new URL(
             '@/assets/images/official/qrcode-utm.png',
             import.meta.url
         ).href;
     }
-
     return new URL('@/assets/images/official/qrcode.png', import.meta.url).href;
 };
 
