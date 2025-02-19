@@ -108,13 +108,14 @@ async function getGashItems() {
                 btnFn: () => handleSelect(item.type, item.amount)
             }));
 
-            const eventTemp = eventData.map((item) => {
-                return {
-                    ...item,
-                    img: amountImgMap['event'],
-                    btnFn: () => handleSelect(item.type, item.amount)
-                };
-            });
+            const eventTemp =
+                eventData?.map((item) => {
+                    return {
+                        ...item,
+                        img: amountImgMap['event'],
+                        btnFn: () => handleSelect(item.type, item.amount)
+                    };
+                }) || [];
 
             selections.value = [...eventTemp, ...temp];
         }
