@@ -146,7 +146,7 @@ onMounted(async () => {
 
 <template>
     <div class="person-info-block">
-        <div class="user-box">
+        <div class="user-box flex-1">
             <div class="user-img">
                 <img :src="getAvatar(officialProfile.seqUserId)" alt="" />
             </div>
@@ -192,25 +192,12 @@ onMounted(async () => {
                             </div>
                         </div>
                     </div>
-                    <div
-                        class="btn-share hover: cursor-pointer"
-                        @click="handleShare"
-                    >
-                        <div class="text">
-                            <div class="icon-share">
-                                <Share2 class="w-[18px]" />
-                            </div>
-                            分享
-                        </div>
-                    </div>
                 </div>
 
-                <div
-                    class="text-white flex items-center w-1/2 font-light text-sm"
-                >
+                <div class="text-white flex items-center font-light text-sm">
                     UID: {{ officialProfile.seqUserId }}
                     <Files
-                        class="inline cursor-pointer ml-auto mr-2"
+                        class="inline cursor-pointer ml-auto"
                         :size="16"
                         @click="copyString(officialProfile.seqUserId)"
                     />
@@ -230,6 +217,15 @@ onMounted(async () => {
                 </div>
             </div>
         </div>
+        <div
+            class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
+            @click="handleShare"
+        >
+            <div class="text">
+                <Share2 :size="18" />
+                分享
+            </div>
+        </div>
     </div>
     <div class="account-info-box">
         <div class="info-header">
@@ -238,7 +234,7 @@ onMounted(async () => {
         <div class="info-content">
             <div class="my-money font-stretch-90">
                 {{ formatWithCommas(officialProfile.amountPay, 2) }}
-                <div class="refresh hover:cursor-pointer" @click="getMyMoney">
+                <div class="refresh cursor-pointer" @click="getMyMoney">
                     <RefreshCcw />
                 </div>
             </div>
@@ -252,7 +248,7 @@ onMounted(async () => {
 .person-info-block {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    /* align-items: center; */
     flex-direction: row;
     position: relative;
     padding-bottom: 30px;
@@ -274,7 +270,6 @@ onMounted(async () => {
     }
 
     .user-box {
-        width: 100%;
         display: flex;
         justify-content: flex-start;
         align-items: center;
@@ -361,49 +356,45 @@ onMounted(async () => {
                     );
                     text-shadow: 1px 1px 0 #fff8e4;
                 }
-
-                .btn-share {
-                    position: relative;
-                    padding: 8px;
-                    padding-left: 12px;
-                    padding-right: 12px;
-                    border-radius: 100%;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    flex-direction: row;
-                    border-radius: 28px;
-                    margin-left: 16px;
-                    background-image: linear-gradient(90deg, #ad3757, #bd5079);
-                    white-space: nowrap;
-
-                    &::after {
-                        content: '';
-                        display: block;
-                        position: absolute;
-                        width: 93%;
-                        height: 86%;
-                        left: 50%;
-                        top: 50%;
-                        transform: translate(-50%, -50%);
-                        border: #f4b63f 1px solid;
-                        border-radius: 28px;
-                    }
-
-                    .text {
-                        width: 100%;
-                        height: 100%;
-                        color: #fbc232;
-                        border-radius: 100px;
-                        display: flex;
-                        font-weight: 800;
-                        justify-content: center;
-                        align-items: center;
-                        flex-direction: row;
-                    }
-                }
             }
         }
+    }
+}
+.btn-share {
+    position: relative;
+    /* padding: 8px; */
+    border-radius: 100%;
+    /* display: flex; */
+    /* justify-content: center; */
+    /* align-items: center; */
+    flex-direction: row;
+    border-radius: 28px;
+    background-image: linear-gradient(90deg, #ad3757, #bd5079);
+    white-space: nowrap;
+
+    &::after {
+        content: '';
+        display: block;
+        position: absolute;
+        width: 93%;
+        height: 86%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border: #f4b63f 1px solid;
+        border-radius: 28px;
+    }
+
+    .text {
+        width: 100%;
+        height: 100%;
+        color: #fbc232;
+        border-radius: 100px;
+        display: flex;
+        font-weight: 800;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
     }
 }
 .account-info-box {

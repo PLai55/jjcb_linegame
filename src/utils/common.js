@@ -24,7 +24,7 @@ export const getVIPImage = (vipLevel) => {
 export const formatWithCommas = (number, decimalPlaces = 2) => {
     const parsedNumber = parseFloat(number);
 
-    if (isNaN(parsedNumber)) {
+    if (isNaN(parsedNumber) || parsedNumber === 0) {
         return '0'; // 預設回傳 0
     }
 

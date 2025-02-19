@@ -37,8 +37,6 @@ const reciver = ref(null);
 const giftAmount = ref(0);
 const giftPassword = ref('');
 
-const filterFriendList = ref([]);
-
 const giftAmountFee = computed(() => {
     return giftAmount.value * (sendGiftInfo.fee / 100);
 });
@@ -279,21 +277,21 @@ onMounted(async () => {
                 />
                 <div class="text-[#ec8a0c]">
                     贈禮手續費：
-                    {{ formatWithCommas(giftAmountFee, 0) }}
+                    {{ formatWithCommas(giftAmountFee, 2) }}
                 </div>
             </div>
         </div>
         <div class="element">
             <div>持有分數總數：</div>
-            <div>{{ formatWithCommas(sendGiftInfo.amount, 0) }}</div>
+            <div>{{ formatWithCommas(sendGiftInfo.amount, 2) }}</div>
         </div>
         <div class="element">
             <div>可贈分數總數：</div>
-            <div>{{ formatWithCommas(sendGiftInfo.giftAmountLimit, 0) }}</div>
+            <div>{{ formatWithCommas(sendGiftInfo.giftAmountLimit, 2) }}</div>
         </div>
         <div class="element">
             <div>凍結分數總數：</div>
-            <div>{{ formatWithCommas(sendGiftInfo.blockAmount, 0) }}</div>
+            <div>{{ formatWithCommas(sendGiftInfo.blockAmount, 2) }}</div>
         </div>
         <div class="element">
             <div>今日贈禮次數：</div>
@@ -301,7 +299,7 @@ onMounted(async () => {
         </div>
         <div class="element">
             <div>今日贈禮額度：</div>
-            <div>{{ formatWithCommas(sendGiftInfo.todayLimit, 0) }}</div>
+            <div>{{ formatWithCommas(sendGiftInfo.todayLimit, 2) }}</div>
         </div>
         <div class="flex w-full mx-auto px-8 justify-center mt-2 gap-x-2">
             <GenericBtn
