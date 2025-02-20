@@ -233,7 +233,7 @@ onMounted(async () => {
 
 <template>
     <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
-        <div class="fixed right-0 bottom-20">
+        <div class="absolute right-0 bottom-20">
             <OpenChatButton @open-chat="openPopup(chatItem)" />
         </div>
         <div class="footer-menu w-full h-[70px] relative bg-top-center">
