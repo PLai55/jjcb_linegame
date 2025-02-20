@@ -11,6 +11,7 @@ import { useAvatar } from '@/vue-hooks/useAvatar';
 import { invite, list } from '@/api/event';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
+import eventRecords from '@/assets/data/eventRecords.json';
 
 const events = [
     {
@@ -41,8 +42,34 @@ const events = [
         style: 'bg-gradient-softPink'
     }
 ];
-
+const uStore = useUserInfoStore();
 const { getAvatar } = useAvatar();
+
+const { isLoggin } = storeToRefs(uStore);
+const activePhase = ref(null);
+const friendList = ref([]);
+const inviteCode = ref('');
+
+const record = computed(() => {
+    const result = eventRecords.find(
+        (record) =>
+            record.seq_id === uStore.officialProfile.seqUserId &&
+            record.event_phase === activePhase.value
+    );
+
+    if (!result) {
+        return {
+            score: 0,
+            win_count: 0,
+            my_recharge: 0,
+            invite_count: 0,
+            invite_recharge: 0,
+            total_bet: 0,
+            event_phase: activePhase.value
+        };
+    }
+    return result;
+});
 
 const eventPhase = reactive([
     {
@@ -58,31 +85,36 @@ const eventPhase = reactive([
                 description: '好友使用自己的邀請碼，成功綁定帳號',
                 isHighlight: true,
                 isNew: false,
-                score: [11000, 12000, 13000, 14000, 15000]
+                score: [11000, 12000, 13000, 14000, 15000],
+                totalScore: record.value.invite_count
             },
             {
                 description: '邀請碼綁定後，好友首儲NT$ 100 元（含）以上',
                 isHighlight: true,
                 isNew: false,
-                score: [22000, 24000, 26000, 28000, 30000]
+                score: [22000, 24000, 26000, 28000, 30000],
+                totalScore: record.value.invite_recharge
             },
             {
                 description: '每儲值NT$ 1 元',
                 isHighlight: false,
                 isNew: false,
-                score: [10, 10, 10, 10, 10]
+                score: [10, 10, 10, 10, 10],
+                totalScore: record.value.my_recharge
             },
             {
                 description: '每投注 100 寶幣',
                 isHighlight: false,
                 isNew: false,
-                score: [1, 1, 1, 1, 1]
+                score: [1, 1, 1, 1, 1],
+                totalScore: record.value.total_bet
             },
             {
                 description: '任一真人遊戲每贏得 50 寶幣',
                 isHighlight: false,
                 isNew: false,
-                score: [1, 1, 1, 1, 1]
+                score: [1, 1, 1, 1, 1],
+                totalScore: record.value.win_count
             }
         ]
     },
@@ -97,15 +129,21 @@ const eventPhase = reactive([
         missionList: [
             {
                 description: '好友使用自己的邀請碼，成功綁定帳號',
-                isHighlight: false,
+                isHighlight: true,
                 isNew: false,
-                score: [1000, 1000, 1000, 1000, 1000]
+                score: [11000, 11000, 11000, 11000, 11000]
             },
             {
                 description: '邀請碼綁定後，好友首儲NT$ 100 元（含）以上',
-                isHighlight: false,
+                isHighlight: true,
                 isNew: false,
-                score: [20000, 20000, 20000, 20000, 20000]
+                score: [22000, 22000, 22000, 22000, 22000]
+            },
+            {
+                description: '金金宙斯遊戲每贏得 100 寶幣',
+                isHighlight: true,
+                isNew: true,
+                score: [1, 1, 1, 1, 1]
             },
             {
                 description: '每儲值NT$ 1 元',
@@ -115,27 +153,9 @@ const eventPhase = reactive([
             },
             {
                 description: '每投注 100 寶幣',
-                isHighlight: true,
-                isNew: false,
-                score: [1.2, 1.4, 1.6, 1.8, 2]
-            },
-            {
-                description: '任一真人遊戲每贏得 50 寶幣',
                 isHighlight: false,
                 isNew: false,
                 score: [1, 1, 1, 1, 1]
-            },
-            {
-                description: 'Facebook 粉絲團按讚追蹤（限一次）',
-                isHighlight: false,
-                isNew: true,
-                score: [300, 300, 300, 300, 300]
-            },
-            {
-                description: 'IG 粉絲團按讚追蹤（限一次）',
-                isHighlight: false,
-                isNew: true,
-                score: [300, 300, 300, 300, 300]
             }
         ]
     },
@@ -336,12 +356,6 @@ const eventPhase = reactive([
     }
 ]);
 
-const uStore = useUserInfoStore();
-const { isLoggin } = storeToRefs(uStore);
-const activePhase = ref(null);
-const friendList = ref([]);
-const inviteCode = ref('');
-
 const activePhaseContent = computed(() => {
     // 如果沒有階段，找第一個解鎖的階段
     if (!activePhase.value) {
@@ -385,17 +399,14 @@ const getFriendList = async () => {
         const result = await list();
 
         const { data } = result.data;
-        if (data.length) {
-            const list = data.map((f) => {
-                return {
-                    vip: f.friend_vip,
-                    nickName: f.friend_nickname,
-                    avatar: getAvatar(f.friend_user_seq_id) // 暫時用seq_id取得
-                };
-            });
+        const fList = data?.map((f) => {
+            return {
+                nickName: f.nickname,
+                avatar: getAvatar(f.user_seq_id) // 暫時用seq_id取得
+            };
+        });
 
-            friendList.value = list;
-        }
+        friendList.value = fList || [];
     } catch (err) {
         console.error(err);
     }
@@ -415,7 +426,6 @@ onMounted(async () => {
                 :end-time="'2025/06/19 23:59:59'"
             />
             <EventPharse :pharseList="eventPhase" v-model="activePhase" />
-
             <div
                 class="bg-gradient-purpleBlush border-2 border-lavenderBlush rounded-xl p-4 flex flex-col gap-y-2"
             >
@@ -433,10 +443,16 @@ onMounted(async () => {
                                 總積分：
                             </span>
                             <span
+                                v-if="activePhaseContent?.isExpired"
+                                class="text-lg text-sunnyYellow text-shadow-lg"
+                            >
+                                {{ formatWithCommas(record.score) || 0 }}
+                            </span>
+                            <span
+                                v-else
                                 class="text-lg text-sunnyYellow text-shadow-lg"
                             >
                                 累積中
-                                <!-- {{ formatWithCommas(0) }} -->
                             </span>
                         </div>
                     </div>
@@ -514,10 +530,18 @@ onMounted(async () => {
                                                 }"
                                             >
                                                 <span>累積積分：</span>
-                                                <span>
-                                                    累積中
-                                                    <!-- {{ formatWithCommas(0) }} -->
+                                                <span
+                                                    v-if="
+                                                        activePhaseContent.isExpired
+                                                    "
+                                                >
+                                                    {{
+                                                        formatWithCommas(
+                                                            mission.totalScore
+                                                        )
+                                                    }}
                                                 </span>
+                                                <span v-else>累積中</span>
                                             </div>
                                             <hr
                                                 class="block border-gray-200 xs:hidden"
@@ -587,11 +611,17 @@ onMounted(async () => {
                     </div>
                     <SectionContent>
                         <template #content>
-                            <div class="text-2xl font-bold">
+                            <div
+                                v-if="!activePhaseContent?.isExpired"
+                                class="text-2xl font-bold"
+                            >
                                 資料累積中，敬請期待
                             </div>
-                            <!-- <div
-                                v-if="!friendList.length"
+                            <div
+                                v-else-if="
+                                    !friendList.length &&
+                                    activePhaseContent.isExpired
+                                "
                                 class="text-2xl font-bold"
                             >
                                 尚未有好友資料
@@ -614,7 +644,7 @@ onMounted(async () => {
                                         {{ friend.nickName }}
                                     </span>
                                 </li>
-                            </ul> -->
+                            </ul>
                             <!-- <div class="mt-4">
                                 <Pagination />
                             </div> -->
