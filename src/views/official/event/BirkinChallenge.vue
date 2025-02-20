@@ -399,16 +399,14 @@ const getFriendList = async () => {
         const result = await list();
 
         const { data } = result.data;
-        const list =
-            data?.map((f) => {
-                return {
-                    vip: f.friend_vip,
-                    nickName: f.friend_nickname,
-                    avatar: getAvatar(f.friend_user_seq_id) // 暫時用seq_id取得
-                };
-            }) || [];
+        const fList = data?.map((f) => {
+            return {
+                nickName: f.nickname,
+                avatar: getAvatar(f.user_seq_id) // 暫時用seq_id取得
+            };
+        });
 
-        friendList.value = list;
+        friendList.value = fList || [];
     } catch (err) {
         console.error(err);
     }
