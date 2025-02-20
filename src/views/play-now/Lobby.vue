@@ -91,7 +91,8 @@ const handleLineLogin = async (tokenResult, userProfile) => {
             pictureUrl: userProfile.pictureUrl,
             statusMessage: userProfile.statusMessage
         },
-        platform_code: '00000000-0000-0000-0000-000000000000'
+        platform_code: '00000000-0000-0000-0000-000000000000',
+        utm: localStorage.getItem('utm') || ''
     };
 
     try {
@@ -100,6 +101,10 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         uStore.isLoggin = true;
 
         localStorage.setItem('isLoggin', true);
+
+        if (localStorage.getItem('utm_source')) {
+            localStorage.removeItem('utm_source');
+        }
     } catch (err) {
         console.error(err);
     }

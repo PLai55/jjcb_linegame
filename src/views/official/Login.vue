@@ -230,6 +230,10 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         const res = await lineLogin(payload);
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
+
+        if (localStorage.getItem('utm_source')) {
+            localStorage.removeItem('utm_source');
+        }
     } catch (err) {
         console.error(err);
     }
