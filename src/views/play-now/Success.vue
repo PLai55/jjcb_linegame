@@ -18,6 +18,8 @@ onMounted(() => {
             backToLobby();
         }
     }, 1000);
+
+    window.twq('event', 'tw-p5atg-p5ir4', {});
 });
 </script>
 

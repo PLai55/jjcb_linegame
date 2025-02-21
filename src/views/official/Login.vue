@@ -229,6 +229,13 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         const res = await lineLogin(payload);
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
+
+        const { is_new_register } = res.data.data;
+
+        if (is_new_register) {
+            // x tracking new register event
+            window.twq('event', 'tw-p5atg-p5dbn', {});
+        }
     } catch (err) {
         console.error(err);
     }
