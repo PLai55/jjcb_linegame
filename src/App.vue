@@ -42,7 +42,7 @@ const scrollToTop = () => {
                 }"
             >
                 <img
-                    class="h-44 w-44 xl:h-fit xl:w-fit"
+                    class="h-44 w-44 xl:h-4/5 xl:w-4/5 xl:pl-4"
                     src="@/assets/images/event/birkin/event.png"
                     alt=""
                 />

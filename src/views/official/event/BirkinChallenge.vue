@@ -413,7 +413,7 @@ const getFriendList = async () => {
 };
 
 onMounted(async () => {
-    if (isLoggin.value) {
+    if (isLoggin.value && activePhaseContent.value.isExpired) {
         await getFriendList();
     }
 });

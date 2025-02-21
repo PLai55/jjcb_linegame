@@ -230,7 +230,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-11/12 mx-auto h-full text-white text-[13px] flex flex-col gap-1"
+        class="w-full px-4 mx-auto h-70dvh text-white text-[13px] flex flex-col gap-1 overflow-y-scroll pb-24"
         @click="isShowFriendList = false"
     >
         <div class="element">

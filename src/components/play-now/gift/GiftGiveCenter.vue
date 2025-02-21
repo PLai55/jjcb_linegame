@@ -65,7 +65,9 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="w-full h-full px-1.5 text-gray-200 text-[13px]">
+    <div
+        class="w-full h-70dvh overflow-y-scroll px-1.5 text-gray-200 text-[13px] pb-4"
+    >
         <div v-if="myGivenGiftList.length">
             <div
                 class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"

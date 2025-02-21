@@ -61,7 +61,7 @@ watch(
             </button>
         </div>
 
-        <div class="w-full h-full">
+        <div>
             <SendGift
                 v-if="activeTab === 0"
                 :navigateToPage="props.navigateToPage"
