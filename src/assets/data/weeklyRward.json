@@ -43,5 +43,27 @@
         { "seq_id": 10000702, "nickname": "亮亮的林正義", "reward": 24100 },
         { "seq_id": 10000703, "nickname": "滑滑的蕭秋水", "reward": 78500 },
         { "seq_id": 10000704, "nickname": "悄悄的郭天穹", "reward": 91200 }
-        ]
+    ],
+    "4": [
+        { "seq_id": 10000705, "nickname": "香香的蘇仲淹", "reward": 80000 },
+        { "seq_id": 10000706, "nickname": "淺淺的洪正義", "reward": 34000 },
+        { "seq_id": 10000707, "nickname": "舊舊的吳南山", "reward": 29600 },
+        { "seq_id": 10000708, "nickname": "亮晶的石金陵", "reward": 11200 },
+        { "seq_id": 10000709, "nickname": "爽爽的譚天星", "reward": 6700 },
+        { "seq_id": 10000710, "nickname": "乾乾的謝江河", "reward": 37900 },
+        { "seq_id": 10000711, "nickname": "空空的錢夏雨", "reward": 8900 },
+        { "seq_id": 10000712, "nickname": "滑滑的盧文君", "reward": 49800 },
+        { "seq_id": 10000713, "nickname": "黑黑的宋雨露", "reward": 21300 },
+        { "seq_id": 10000714, "nickname": "綠綠的田書畫", "reward": 31100 },
+        { "seq_id": 10000715, "nickname": "快快的張蒼穹", "reward": 82400 },
+        { "seq_id": 10000716, "nickname": "慢慢的龍知非", "reward": 4300 },
+        { "seq_id": 10000717, "nickname": "烈烈的朱金陵", "reward": 7600 },
+        { "seq_id": 10000718, "nickname": "滿滿的吳振中", "reward": 82500 },
+        { "seq_id": 10000719, "nickname": "靜靜的周遠山", "reward": 74500 },
+        { "seq_id": 10000720, "nickname": "毛毛的於明月", "reward": 45900 },
+        { "seq_id": 10000721, "nickname": "濕濕的景西風", "reward": 31700 },
+        { "seq_id": 10000722, "nickname": "黑黑的段文昌", "reward": 15600 },
+        { "seq_id": 10000723, "nickname": "滑滑的馬青山", "reward": 33800 },
+        { "seq_id": 10000724, "nickname": "短短的蔣知非", "reward": 50000 }
+    ]
 }
