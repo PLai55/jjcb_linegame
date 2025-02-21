@@ -78,6 +78,8 @@ const handleUserProfile = async (tokenResult) => {
         }
     } catch (err) {
         console.error(err);
+        localStorage.removeItem('token');
+        router.push('/play-now/login');
     }
 };
 
