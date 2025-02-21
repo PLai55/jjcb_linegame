@@ -222,6 +222,7 @@ const handleLineLogin = async (tokenResult, userProfile) => {
             pictureUrl: userProfile.pictureUrl,
             statusMessage: userProfile.statusMessage
         },
+        utm: localStorage.getItem('utm_source') || '',
         platform_code: '00000000-0000-0000-0000-000000000000' // 暫時固定
     };
 
@@ -236,6 +237,9 @@ const handleLineLogin = async (tokenResult, userProfile) => {
             // x tracking new register event
             window.twq('event', 'tw-p5atg-p5dbn', {});
         }
+        if (localStorage.getItem('utm_source')) {
+            localStorage.removeItem('utm_source');
+        }
     } catch (err) {
         console.error(err);
     }
@@ -248,6 +252,23 @@ const isShowReminderDialog = () => {
     }
 };
 
+const handleQrCodeImage = () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (
+        urlParams.get('utm_source') === 'x' &&
+        urlParams.get('utm_medium') === 'cpc' &&
+        urlParams.get('utm_campaign') === 'alwayson'
+    ) {
+        localStorage.setItem('utm_source', 'x');
+
+        return new URL(
+            '@/assets/images/official/qrcode-utm.png',
+            import.meta.url
+        ).href;
+    }
+    return new URL('@/assets/images/official/qrcode.png', import.meta.url).href;
+};
+
 onMounted(async () => {
     const token = sessionStorage.getItem('token');
     if (token) {
@@ -256,7 +277,6 @@ onMounted(async () => {
     } else {
         await handleLineCallback();
     }
-
     AOS.init();
     startImageRotation();
     isShowReminderDialog();
@@ -307,11 +327,7 @@ onMounted(async () => {
                 class="hidden absolute top-12 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-28 w-2/4 min-w-full lg:flex justify-center items-center mx-auto gap-x-6 bg-jackpot03 bg-center bg-no-repeat"
             >
                 <div class="flex flex-col w-fit items-center gap-y-2">
-                    <img
-                        class="w-28 h-28"
-                        src="@/assets/images/official/qrcode.png"
-                        alt=""
-                    />
+                    <img class="w-28 h-28" :src="handleQrCodeImage()" alt="" />
                     <span class="text-lightYellow text-lg">掃描LINE登入</span>
                 </div>
                 <span class="text-2xl text-lightYellow">或</span>
