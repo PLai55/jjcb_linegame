@@ -91,13 +91,20 @@ const getGameList = async () => {
 
         if (data.length) {
             const sortList = data.sort((a, b) => {
-                if (a.is_free !== b.is_free) {
-                    return b.is_free - a.is_free;
+                if (myVIPLevel.value < 2) {
+                    if (a.is_free !== b.is_free) {
+                        return b.is_free - a.is_free;
+                    }
+
+                    if (a.vip !== b.vip) {
+                        return a.vip - b.vip;
+                    }
                 }
 
-                if (a.vip !== b.vip) {
-                    return a.vip - b.vip;
+                if (a.sort !== b.sort) {
+                    return b.sort - a.sort;
                 }
+
                 return a.id.localeCompare(b.id);
             });
             gameList.value = sortList;
@@ -238,20 +245,6 @@ onMounted(() => {
                         </div>
                     </div>
                 </div>
-                <template
-                    v-if="currentGame.type === constant.GameType.Electronic"
-                >
-                    <div
-                        v-for="(newGame, index) in newGameImages"
-                        :key="`newGame__${index}`"
-                    >
-                        <img
-                            :src="newGame.image"
-                            alt=""
-                            class="h-28 w-28 cursor-pointer drop-shadow-xl"
-                        />
-                    </div>
-                </template>
             </div>
         </div>
         <NewbieGiftPopup v-model="isNewbiePopup" />

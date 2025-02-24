@@ -12,22 +12,24 @@ const props = defineProps({
 </script>
 <template>
     <div
-        class="flex w-full h-20 justify-between place-items-end pb-7 bg-[url('@/assets/images/play-now/store/store-shelf.png')] bg-contain bg-no-repeat bg-center"
+        class="flex justify-around items-end gap-x-1 w-full h-20 pb-7 bg-[url('@/assets/images/play-now/store/store-shelf.png')] bg-contain bg-no-repeat bg-center"
     >
         <div
-            class="h-[40px] place-items-center w-[125px] game-coin flex justify-between text-[14px] px-2"
+            class="min-w-24 h-10 w-full game-coin rounded-full flex justify-center gap-x-1 items-center text-sm"
         >
             <img :src="gameCoin" />
             {{ formatWithCommas(props.describe, 0) }}
         </div>
 
-        <div class="h-[50px]">
+        <div class="min-w-12 w-3/4 h-[50px]">
             <img :src="props.img" class="w-full h-full object-scale-down" />
         </div>
-        <div class="h-[40px] w-[75px] cash-coin leading-[35px] text-[14px]">
+        <div
+            class="h-[40px] min-w-14 cash-coin text-sm flex justify-center items-center"
+        >
             {{ formatWithCommas(props.amount, 0) }}
         </div>
-        <div v-if="!props.hideBuyBtn" class="ml-3">
+        <div v-if="!props.hideBuyBtn">
             <GenericBtn
                 :size="'inCharge'"
                 :color="'blue'"
@@ -42,7 +44,6 @@ const props = defineProps({
 .game-coin {
     font-weight: bold;
     background-color: #fff;
-    border-radius: 100px;
     box-shadow:
         0px 2px 5px #0000008e,
         inset -5px -5px 5px #0000002e;
