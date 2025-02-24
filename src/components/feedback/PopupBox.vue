@@ -110,7 +110,7 @@ watch(
     >
         <div class="w-full h-full">
             <div
-                class="background w-[90vw] h-full min-w-[340px] max-w-[400px] rounded-[24px] absolute bottom-0 left-[50%] transform translate-x-[-50%] text-center flex flex-col items-top justify-top"
+                class="background w-[90vw] h-full max-w-[400px] rounded-[24px] absolute bottom-0 left-[50%] transform translate-x-[-50%] text-center flex flex-col items-top justify-top"
             >
                 <!-- Popup 標題 -->
                 <div

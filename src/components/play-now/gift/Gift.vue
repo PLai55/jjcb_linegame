@@ -41,8 +41,8 @@ watch(
 );
 </script>
 <template>
-    <div class="max-w-[430px] w-full h-full content-wrapper">
-        <div class="tabs w-4/5 text-sm flex gap-x-3 mb-4 mx-auto">
+    <div class="w-full h-full content-wrapper">
+        <div class="tabs w-4/5 text-sm flex gap-x-1 mb-4 mx-auto">
             <button
                 v-for="(tab, index) in ['贈禮', '贈禮中心', '收禮中心']"
                 :key="index"
@@ -61,7 +61,7 @@ watch(
             </button>
         </div>
 
-        <div>
+        <div class="px-3">
             <SendGift
                 v-if="activeTab === 0"
                 :navigateToPage="props.navigateToPage"

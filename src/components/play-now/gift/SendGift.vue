@@ -39,11 +39,11 @@ const giftPassword = ref('');
 
 const formattedGiftAmount = computed({
     get() {
-        return formatWithCommas(giftAmount.value, 0);
+        return giftAmount.value ? formatWithCommas(giftAmount.value, 0) : '';
     },
     set(value) {
         const numericValue = value.replace(/[^0-9]/g, '');
-        giftAmount.value = numericValue || sendGiftInfo.baseGiftAmount;
+        giftAmount.value = numericValue;
     }
 });
 
@@ -61,10 +61,9 @@ const isEnabledSendGift = computed(() => uStore.officialProfile.vip >= 2);
 
 const handleGiftAmount = () => {
     const numValue = parseFloat(giftAmount.value) || 0;
-    if (numValue < sendGiftInfo.baseGiftAmount) {
+    if (!giftAmount.value || numValue < sendGiftInfo.baseGiftAmount) {
         giftAmount.value = sendGiftInfo.baseGiftAmount;
-    }
-    if (numValue > sendGiftInfo.giftAmountLimit) {
+    } else if (numValue > sendGiftInfo.giftAmountLimit) {
         giftAmount.value = sendGiftInfo.giftAmountLimit;
     }
 };
@@ -154,6 +153,11 @@ const openGiftPwdPopup = async () => {
 const handleSelectFriend = (friend) => {
     reciver.value = friend;
     isShowFriendList.value = false;
+};
+
+const handleInput = (e) => {
+    const value = e.target.value.replace(/[^0-9]/g, '');
+    giftAmount.value = value;
 };
 
 const validSendGift = async () => {
@@ -264,7 +268,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full px-4 mx-auto h-70dvh text-white text-[13px] flex flex-col gap-1 overflow-y-scroll pb-24"
+        class="w-full mx-auto h-70dvh text-white text-[13px] flex flex-col gap-1 overflow-y-scroll pb-24"
         @click="isShowFriendList = false"
     >
         <div class="element">
@@ -307,7 +311,8 @@ onMounted(async () => {
                     v-model.trim="formattedGiftAmount"
                     :max="sendGiftInfo.giftAmountLimit"
                     :min="sendGiftInfo.baseGiftAmount"
-                    @change="handleGiftAmount"
+                    @blur="handleGiftAmount"
+                    @input="handleInput"
                 />
                 <div class="text-[#ec8a0c]">
                     贈禮手續費：
@@ -335,7 +340,7 @@ onMounted(async () => {
             <div>今日贈禮額度：</div>
             <div>{{ formatWithCommas(sendGiftInfo.todayLimit, 2) }}</div>
         </div>
-        <div class="flex w-full mx-auto px-8 justify-center mt-2 gap-x-2">
+        <div class="w-full flex justify-around mt-2 gap-x-1">
             <GenericBtn
                 :size="'mini'"
                 :color="'blue'"

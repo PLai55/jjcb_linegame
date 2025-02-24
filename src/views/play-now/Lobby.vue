@@ -107,6 +107,8 @@ const handleLineLogin = async (tokenResult, userProfile) => {
 
         localStorage.setItem('isLoggin', true);
 
+        const { is_new_register } = res.data.data;
+
         if (is_new_register) {
             // x tracking new register event
             window.twq('event', 'tw-p5atg-p5dbn', {});
