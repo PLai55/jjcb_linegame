@@ -45,7 +45,7 @@ onMounted(() => {
             type="button"
             v-for="(phase, index) in pharseList"
             :key="`step__${index}`"
-            class="w-fit flex items-center justify-center gap-x-2 px-6 py-2 text-white rounded-xl shadow-xl"
+            class="w-fit flex items-center justify-center gap-x-2 px-4 py-2 text-white rounded-xl shadow-xl"
             :class="{
                 'bg-royalPurple': model === phase.step,
                 'bg-amethyst': !phase.isLock,
