@@ -15,6 +15,8 @@ import avatar_img_14 from '@/assets/images/play-now/avatar_14.png';
 import avatar_img_15 from '@/assets/images/play-now/avatar_15.png';
 import avatar_img_16 from '@/assets/images/play-now/avatar_16.png';
 import avatar_img_17 from '@/assets/images/play-now/avatar_17.png';
+import avatar_img_998 from '@/assets/images/play-now/avatar_998.jpg';
+import avatar_img_999 from '@/assets/images/play-now/avatar_999.jpg';
 
 import avatar_default from '@/assets/images/play-now/avatar-default.png';
 
@@ -36,7 +38,10 @@ export function useAvatar() {
         14: avatar_img_14,
         15: avatar_img_15,
         16: avatar_img_16,
-        17: avatar_img_17
+        17: avatar_img_17,
+        /** 幣商頭像 */
+        998: avatar_img_998,
+        999: avatar_img_999
     };
 
     // 暫時用seq_id 取得頭像
