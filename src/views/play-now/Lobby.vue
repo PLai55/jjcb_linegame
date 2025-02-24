@@ -9,6 +9,7 @@ import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { showReminder } from '@/components/play-now/popup/popupService';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const uStore = useUserInfoStore();
@@ -78,8 +79,10 @@ const handleUserProfile = async (tokenResult) => {
         }
     } catch (err) {
         console.error(err);
-        localStorage.removeItem('token');
-        router.push('/play-now/login');
+        await showReminder('登入失敗，請重新登入').then(() => {
+            localStorage.removeItem('token');
+            router.push('/play-now/login');
+        });
     }
 };
 
