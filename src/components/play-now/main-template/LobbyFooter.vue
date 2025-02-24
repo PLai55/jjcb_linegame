@@ -13,9 +13,7 @@ import OpenChatButton from '@/components/play-now/chat/OpenChatButton.vue';
 import FooterIcon from '@/components/play-now/FooterIcon';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
-import { Lock } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { showReminder } from '@/components/play-now/popup/popupService';
 import { storeToRefs } from 'pinia';
 
 const menuItems = shallowRef([
@@ -84,11 +82,8 @@ const chatItem = shallowRef({
 });
 
 const emit = defineEmits(['componentLoaded']);
-const { getVIPLevel, hasNewGfit } = useUserInfoStore();
+const { hasNewGfit } = useUserInfoStore();
 const { newNotify } = storeToRefs(useUserInfoStore());
-const myVipLevel = computed(() => {
-    return getVIPLevel();
-});
 
 const currentTitleText = ref(null);
 const currentTitle = ref(null);
@@ -113,17 +108,6 @@ function setReturnableStatus(bool) {
 }
 
 async function openPopup(item) {
-    if (item.vip > myVipLevel.value) {
-        await showReminder('VIP等級不足，無法使用該功能').then(() => {
-            openPopupMidair(
-                'VIP',
-                defineAsyncComponent(
-                    () => import('@/components/play-now/vip/VipInfo.vue')
-                )
-            );
-        });
-        return;
-    }
     if (isSoundsOpen.value) {
         menuBtnSound.currentTime = 0;
         menuBtnSound.play();
@@ -221,11 +205,6 @@ const currentLevel = computed(() => {
     return pageStack.value[pageStack.value.length - 1].level;
 });
 
-const isEnabled = (item) => {
-    const myVipLevel = getVIPLevel();
-    return myVipLevel >= item.vip;
-};
-
 onMounted(async () => {
     emit('componentLoaded');
 });
@@ -262,13 +241,13 @@ onMounted(async () => {
                     >
                         {{ item.text }}
                     </div>
-                    <div
+                    <!-- <div
                         v-if="!isEnabled(item)"
                         class="absolute flex items-center px-2 rounded-md bg-gradient-yellow"
                     >
                         <Lock class="w-3 h-3 mr-0.5" />
                         <span class="text-xs font-bold">VIP{{ item.vip }}</span>
-                    </div>
+                    </div> -->
                     <NotificationDot
                         v-if="item.text === '贈禮' && hasNewGfit()"
                         class="top-1 right-5"

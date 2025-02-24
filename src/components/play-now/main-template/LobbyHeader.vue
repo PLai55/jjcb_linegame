@@ -375,7 +375,7 @@ onActivated(() => {
         <!-- LEFT AREA: 用戶頭像 & 用戶名稱 & VIP等級-->
         <div class="flex justify-start items-center flex-row text-[#fff8e4]">
             <div
-                class="user-img w-[40px] h-[40px] relative rounded-full border-2 boder-solid border-[#F4B63F] mt-0 mx-[4px] cursor-pointer"
+                class="user-img w-10 h-10 relative rounded-full border-2 boder-solid border-[#F4B63F] mt-0 mx-[4px] cursor-pointer"
                 @click="openMyProfile"
             >
                 <img
@@ -402,15 +402,15 @@ onActivated(() => {
         </div>
 
         <!-- RIGHT AREA: 用戶寶幣 & 設定 -->
-        <div class="flex justify-end items-center flex-row text-[#fff8e4]">
-            <div class="flex flex-col w-fit cursor-pointer relative">
+        <div
+            class="flex justify-end items-center flex-row gap-x-2 text-[#fff8e4]"
+        >
+            <div class="flex flex-col w-fit cursor-pointer">
                 <div
-                    class="user-money h-5 bg-[rgba(69,34,1,0.16)] rounded-full flex items-center pl-[24px] pr-[12px] relative w-full"
+                    class="user-money h-5 bg-[rgba(69,34,1,0.16)] rounded-full flex gap-x-1 items-center w-full"
                     @click="openTopup"
                 >
-                    <div
-                        class="icon-money w-[16px] h-[16px] absolute left-[4px]"
-                    >
+                    <div class="icon-money w-4 h-4">
                         <img
                             src="@/assets/images/play-now/icon-coin-01.png"
                             alt=""
@@ -420,13 +420,9 @@ onActivated(() => {
                         {{ formatWithCommas(officialProfile.amountPay) }}
                     </div>
                 </div>
-                <div
-                    class="user-money h-5 flex items-center pl-[24px] pr-[12px] relative w-full"
-                >
-                    <div class="flex items-center" @click="openTopup">
-                        <div
-                            class="icon-money w-[16px] h-[16px] absolute left-[4px]"
-                        >
+                <div class="user-money h-5 flex items-center w-full">
+                    <div class="flex gap-x-1 items-center" @click="openTopup">
+                        <div class="icon-money w-4 h-4">
                             <img
                                 src="@/assets/images/play-now/icon-coin-02.png"
                                 alt=""
@@ -464,7 +460,7 @@ onActivated(() => {
                 </div>
             </div>
             <div
-                class="btn-reflash w-[20px] h-[20px] ml-[12px] cursor-pointer"
+                class="btn-reflash w-5 h-5 cursor-pointer"
                 @click="refreshCoin"
             >
                 <img
@@ -474,7 +470,7 @@ onActivated(() => {
                 />
             </div>
             <div
-                class="btn-setting w-[20px] h-[20px] my-0 mr-[4px] ml-[12px] cursor-pointer"
+                class="btn-setting w-5 h-5 my-0 cursor-pointer"
                 @click="openSetting"
             >
                 <img

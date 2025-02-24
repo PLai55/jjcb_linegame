@@ -19,9 +19,16 @@ const handleMenuOpen = (isOpen) => {
             @update:modelValue="handleMenuOpen"
         />
     </nav>
-    <div v-show="!isMenuOpen" class="logo-box fixed top-0 z-30">
+    <div
+        v-show="!isMenuOpen"
+        class="logo-box flex items-center fixed top-0 z-30"
+    >
         <RouterLink to="/">
-            <img class="w-full" src="@/assets/images/logoGif.gif" alt="" />
+            <img
+                class="w-60 xs:w-full"
+                src="@/assets/images/logoGif.gif"
+                alt=""
+            />
         </RouterLink>
     </div>
 </template>

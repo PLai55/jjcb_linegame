@@ -153,26 +153,37 @@ onMounted(async () => {
             <div class="name-box-wrapper flex flex-col gap-y-1">
                 <!--暱稱-->
                 <div class="name-box">
-                    <div class="w-full flex flex-col items-start">
-                        <button
-                            class="user-level h-[24px] text-[#452201] text-sm font-extrabold pt-0 px-[8px] rounded-[4px]"
-                            :onclick="
-                                () => {
-                                    emit(
-                                        'openPopupMidair',
-                                        'VIP',
-                                        defineAsyncComponent(
-                                            () =>
-                                                import(
-                                                    '@/components/play-now/vip/VipInfo.vue'
-                                                )
-                                        )
-                                    );
-                                }
-                            "
-                        >
-                            VIP{{ officialProfile.vip }}
-                        </button>
+                    <div class="w-full flex flex-col gap-y-2 items-start">
+                        <div class="flex items-center justify-between w-full">
+                            <button
+                                class="user-level h-[24px] text-[#452201] text-sm font-extrabold pt-0 px-[8px] rounded-[4px]"
+                                :onclick="
+                                    () => {
+                                        emit(
+                                            'openPopupMidair',
+                                            'VIP',
+                                            defineAsyncComponent(
+                                                () =>
+                                                    import(
+                                                        '@/components/play-now/vip/VipInfo.vue'
+                                                    )
+                                            )
+                                        );
+                                    }
+                                "
+                            >
+                                VIP{{ officialProfile.vip }}
+                            </button>
+                            <div
+                                class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
+                                @click="handleShare"
+                            >
+                                <div class="text">
+                                    <Share2 :size="18" />
+                                    分享
+                                </div>
+                            </div>
+                        </div>
                         <div class="text-white flex font-stretch-90 w-full">
                             {{ officialProfile.nickName }}
                             <div class="flex items-center gap-x-4 ml-auto">
@@ -215,15 +226,6 @@ onMounted(async () => {
                         />
                     </button>
                 </div>
-            </div>
-        </div>
-        <div
-            class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
-            @click="handleShare"
-        >
-            <div class="text">
-                <Share2 :size="18" />
-                分享
             </div>
         </div>
     </div>

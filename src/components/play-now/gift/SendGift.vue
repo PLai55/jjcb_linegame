@@ -37,6 +37,16 @@ const reciver = ref(null);
 const giftAmount = ref(0);
 const giftPassword = ref('');
 
+const formattedGiftAmount = computed({
+    get() {
+        return formatWithCommas(giftAmount.value, 0);
+    },
+    set(value) {
+        const numericValue = value.replace(/[^0-9]/g, '');
+        giftAmount.value = numericValue || sendGiftInfo.baseGiftAmount;
+    }
+});
+
 const giftAmountFee = computed(() => {
     return giftAmount.value * (sendGiftInfo.fee / 100);
 });
@@ -47,9 +57,15 @@ const approvedFriendList = computed(() => {
     );
 });
 
+const isEnabledSendGift = computed(() => uStore.officialProfile.vip >= 2);
+
 const handleGiftAmount = () => {
-    if (giftAmount.value < sendGiftInfo.baseGiftAmount) {
+    const numValue = parseFloat(giftAmount.value) || 0;
+    if (numValue < sendGiftInfo.baseGiftAmount) {
         giftAmount.value = sendGiftInfo.baseGiftAmount;
+    }
+    if (numValue > sendGiftInfo.giftAmountLimit) {
+        giftAmount.value = sendGiftInfo.giftAmountLimit;
     }
 };
 
@@ -95,7 +111,25 @@ const openSetGiftPassword = () => {
     );
 };
 
+const openVipInfo = () => {
+    emit(
+        'openPopupMidair',
+        'VIP',
+        defineAsyncComponent(
+            () => import('@/components/play-now/vip/VipInfo.vue')
+        ),
+        null
+    );
+};
+
 const openGiftPwdPopup = async () => {
+    if (!isEnabledSendGift.value) {
+        await showReminder('VIP等級不足，無法使用該功能').then(() => {
+            openVipInfo();
+        });
+        return;
+    }
+
     if (uStore.officialProfile.giftStatus !== constant.GiftStatus.enabled) {
         await showReminder('請先設定贈禮密碼').then(() => {
             openSetGiftPassword();
@@ -269,8 +303,8 @@ onMounted(async () => {
             <div class="mb-5">贈禮分數：</div>
             <div class="flex flex-col items-start">
                 <input
-                    type="number"
-                    v-model.trim="giftAmount"
+                    type="text"
+                    v-model.trim="formattedGiftAmount"
                     :max="sendGiftInfo.giftAmountLimit"
                     :min="sendGiftInfo.baseGiftAmount"
                     @change="handleGiftAmount"
@@ -356,6 +390,9 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+::-webkit-scrollbar {
+    display: none;
+}
 .title {
     position: relative;
     &::after {

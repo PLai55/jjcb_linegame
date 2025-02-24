@@ -93,9 +93,10 @@ body {
     } */
 
     .v3dp__popout {
-        width: 108% !important;
+        width: 90% !important;
         position: fixed !important;
-        left: -4%;
+        left: 50%;
+        translate: -50%;
         margin-top: 24px !important;
     }
 

@@ -115,7 +115,7 @@ watch(
             <Transition enter-active-class="animate__animated animate__zoomIn">
                 <div
                     v-show="contentInAnimate"
-                    :class="`popup w-[83%] h-fit min-w-[340px] max-w-[430px] bg-[#5c4264] p-2 ${titleComponent ? 'pt-5 pb-5' : ''}  `"
+                    :class="`popup w-[83%] h-fit max-w-[430px] bg-[#5c4264] p-2 ${titleComponent ? 'pt-5 pb-5' : ''}  `"
                 >
                     <!-- Popup 標題 -->
                     <div v-if="titleComponent" class="popup-header">
@@ -168,9 +168,7 @@ watch(
                         </div>
                     </div>
 
-                    <div
-                        class="content max-h-[70vh] overflow-y-auto overflow-x-hidden"
-                    >
+                    <div class="content max-h-[70vh] overflow-auto">
                         <component
                             v-bind="contentProps"
                             :is="contentComponent"
@@ -225,6 +223,10 @@ watch(
     );
 
     &::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* &::-webkit-scrollbar {
         height: 4px;
         width: 7px;
     }
@@ -236,7 +238,7 @@ watch(
         border-radius: 10px;
         width: 4px;
         background-color: #b199a6;
-    }
+    } */
 }
 
 .popup {

@@ -112,10 +112,10 @@ onMounted(async () => {
     <ul class="mt-[-10px] flex flex-col gap-3">
         <li class="info-box h-[80px]">
             <div class="content-wrapper">
-                <div class="date-picker-wrapper">
+                <div class="">
                     <Datepicker
                         :model-value="pickStartDate"
-                        class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center font-extra-bold"
+                        class="w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center font-extra-bold"
                         :upper-limit="new Date()"
                         :lower-limit="oneMonthAgo"
                         :locale="zhTW"
@@ -127,10 +127,10 @@ onMounted(async () => {
                 </div>
 
                 <p>～</p>
-                <div class="date-picker-wrapper">
+                <div class="">
                     <Datepicker
                         :model-value="pickEndDate"
-                        class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center"
+                        class="w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center"
                         :upper-limit="new Date()"
                         :lower-limit="oneMonthAgo"
                         :locale="zhTW"
@@ -144,70 +144,8 @@ onMounted(async () => {
                 <CalendarFold />
             </div>
         </li>
-
-        <!-- <li class="info-box">
-            <div class="content-wrapper dropdown">
-                <GameBrandListMenu v-model:brandList="gameGroup" />
-            </div>
-        </li> -->
-
         <li>
             <div class="flex justify-center items-start flex-row">
-                <!-- <div class="info-box">
-                    <div class="content-wrapper dropdown">
-                        <dropdown-menu
-                            class="w-full relative"
-                            closeOnClickOutside
-                            @opened="isConditionDropdownOpen = true"
-                            @closed="isConditionDropdownOpen = false"
-                        >
-                            <template #trigger>
-                                <button
-                                    class="w-full min-h-[40px] flex justify-between items-center flex-row"
-                                >
-                                    <span>{{ displayCondition }}</span>
-                                    <ChevronDown
-                                        v-show="
-                                            isConditionDropdownOpen === false
-                                        "
-                                    />
-                                    <ChevronUp
-                                        v-show="
-                                            isConditionDropdownOpen === true
-                                        "
-                                    />
-                                </button>
-                            </template>
-
-<template #body>
-                                <ul class="text-left pt-2 pb-2">
-                                    <li
-                                        v-for="(
-                                            item, index
-                                        ) in searchConditionList"
-                                        class="min-h-[24px]"
-                                        @click="
-                                            () => {
-                                                handleConditionSelected(item);
-                                            }
-                                        "
-                                    >
-                                        <p
-                                            :class="
-                                                searchCondition === item.value
-                                                    ? `current px-[12px]`
-                                                    : ' px-[12px]'
-                                            "
-                                        >
-                                            {{ item.label }}
-                                        </p>
-                                    </li>
-                                </ul>
-                            </template>
-</dropdown-menu>
-</div>
-</div> -->
-
                 <GenericBtn
                     class="mt-1.5 hover:cursor-pointer min-h-10"
                     :size="`small`"

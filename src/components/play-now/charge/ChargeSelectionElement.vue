@@ -21,11 +21,8 @@ const props = defineProps({
             {{ formatWithCommas(props.describe, 0) }}
         </div>
 
-        <div class="flex-1 h-[50px]">
-            <img
-                :src="props.img"
-                class="w-full h-full object-scale-down origin-bottom"
-            />
+        <div class="h-[50px]">
+            <img :src="props.img" class="w-full h-full object-scale-down" />
         </div>
         <div class="h-[40px] w-[75px] cash-coin leading-[35px] text-[14px]">
             {{ formatWithCommas(props.amount, 0) }}

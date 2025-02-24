@@ -35,20 +35,20 @@ const handleAdultAnswer = (value) => {
             提醒 :
             本網站服務於遊戲軟體分級為限制級，使用本服務前請確認您已滿18歲。
         </p>
-        <div class="w-full flex justify-center items-center flex-row mt-6">
+        <div
+            class="w-full flex justify-center items-center gap-x-2 flex-row mt-6"
+        >
             <GenericBtn
                 :size="`small`"
                 :text="`未滿18歲`"
                 :color="`purple`"
                 :btnFn="() => handleAdultAnswer(false)"
-                class="mt-1 ml-3"
             />
             <GenericBtn
                 :size="`small`"
                 :text="`已滿18歲`"
                 :color="`green`"
                 :btnFn="() => handleAdultAnswer(true)"
-                class="mt-1 ml-3"
             />
         </div>
         <div class="flex justify-center items-center flex-row mt-6">
