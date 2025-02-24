@@ -35,6 +35,12 @@ export const officialMenuItems = [
                 name: 'weekly-lottery',
                 component: () =>
                     import('@/views/official/event/WeeklyLottery.vue')
+            },
+            {
+                path: 'InviteReward',
+                name: 'invite-reward',
+                component: () =>
+                    import('@/views/official/event/InviteReward.vue')
             }
         ]
     },
