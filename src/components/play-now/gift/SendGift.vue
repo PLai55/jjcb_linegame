@@ -268,7 +268,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full px-4 mx-auto h-70dvh text-white text-[13px] flex flex-col gap-1 overflow-y-scroll pb-24"
+        class="w-full mx-auto h-70dvh text-white text-[13px] flex flex-col gap-1 overflow-y-scroll pb-24"
         @click="isShowFriendList = false"
     >
         <div class="element">
@@ -340,7 +340,7 @@ onMounted(async () => {
             <div>今日贈禮額度：</div>
             <div>{{ formatWithCommas(sendGiftInfo.todayLimit, 2) }}</div>
         </div>
-        <div class="flex w-full mx-auto px-8 justify-center mt-2 gap-x-2">
+        <div class="w-full flex justify-around mt-2 gap-x-1">
             <GenericBtn
                 :size="'mini'"
                 :color="'blue'"
