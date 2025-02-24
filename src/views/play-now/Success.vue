@@ -19,7 +19,13 @@ onMounted(() => {
         }
     }, 1000);
 
-    window.twq('event', 'tw-p5atg-p5ir4', {});
+    let utm = localStorage.getItem('utm');
+
+    if (utm.utm == 'x') {
+        window.twq('event', 'tw-p5atg-p5ir4', {});
+    }else {
+        fbq('track', 'Purchase', {});
+    }
 });
 </script>
 

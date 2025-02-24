@@ -235,7 +235,15 @@ const handleLineLogin = async (tokenResult, userProfile) => {
 
         if (is_new_register) {
             // x tracking new register event
-            window.twq('event', 'tw-p5atg-p5dbn', {});
+            if (payload.utm == 'x') {
+                // x tracking new register event
+                window.twq('event', 'tw-p5atg-p5dbn', {});
+            }else {
+                fbq('track', 'CompleteRegistration', { 
+                    content_name: '會員註冊',
+                    status: '成功'
+                });
+            }
         }
         if (localStorage.getItem('utm_source')) {
             localStorage.removeItem('utm_source');
