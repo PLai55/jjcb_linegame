@@ -161,7 +161,7 @@ onMounted(async () => {
                                 @click.stop="showUserOptions(index)"
                             >
                                 <img
-                                    :src="getAvatar(message.sender_seq_id)"
+                                    :src="getAvatar(message.sender_avatar)"
                                     alt="avatar"
                                     class="w-12 h-12 rounded-full object-cover"
                                 />

@@ -25,7 +25,8 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         giftStatus: null,
         isExpiredGift: null,
         isReceviedGift: null,
-        modifyCount: 0
+        modifyCount: 0,
+        avatar: ''
     });
     const lineProfile = reactive({
         userId: '',
@@ -65,6 +66,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         officialProfile.isExpiredGift = newProfile.is_expired_gift ?? null;
         officialProfile.isReceviedGift = newProfile.is_recevied_gift ?? null;
         officialProfile.modifyCount = newProfile.modify_count ?? 0;
+        officialProfile.avatar = newProfile.avatar || '';
     }
 
     function setLineProfile(newProfile) {

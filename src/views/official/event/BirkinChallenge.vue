@@ -402,7 +402,7 @@ const getFriendList = async () => {
         const fList = data?.map((f) => {
             return {
                 nickName: f.nickname,
-                avatar: getAvatar(f.user_seq_id) // 暫時用seq_id取得
+                avatar: getAvatar(f.avatar)
             };
         });
 
