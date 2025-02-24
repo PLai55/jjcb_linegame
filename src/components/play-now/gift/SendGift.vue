@@ -156,6 +156,11 @@ const handleSelectFriend = (friend) => {
     isShowFriendList.value = false;
 };
 
+const handleInput = (e) => {
+    const value = e.target.value.replace(/[^0-9]/g, '');
+    giftAmount.value = value;
+};
+
 const validSendGift = async () => {
     if (!giftPassword.value) {
         await showReminder('請輸入贈禮密碼');
@@ -307,7 +312,8 @@ onMounted(async () => {
                     v-model.trim="formattedGiftAmount"
                     :max="sendGiftInfo.giftAmountLimit"
                     :min="sendGiftInfo.baseGiftAmount"
-                    @change="handleGiftAmount"
+                    @blur="handleGiftAmount"
+                    @input="handleInput"
                 />
                 <div class="text-[#ec8a0c]">
                     贈禮手續費：
