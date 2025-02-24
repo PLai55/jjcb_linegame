@@ -226,7 +226,12 @@ const closeAddFriendPop = () => {
                     >
                         <div class="flex items-center">
                             <img
-                                :src="getAvatar(friend.friend_avatar)"
+                                :src="
+                                    getAvatar(
+                                        friend.friend_avatar,
+                                        friend.friend_user_seq_id
+                                    )
+                                "
                                 alt="avatar"
                                 class="w-12 h-12 rounded-full mr-2 object-cover"
                             />
@@ -276,7 +281,12 @@ const closeAddFriendPop = () => {
                                 "
                             >
                                 <img
-                                    :src="getAvatar(friend.friend_avatar)"
+                                    :src="
+                                        getAvatar(
+                                            friend.friend_avatar,
+                                            friend.friend_user_seq_id
+                                        )
+                                    "
                                     alt="avatar"
                                     class="w-12 h-12 rounded-full mr-2 object-cover"
                                 />

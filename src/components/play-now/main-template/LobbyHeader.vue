@@ -379,7 +379,12 @@ onActivated(() => {
                 @click="openMyProfile"
             >
                 <img
-                    :src="getAvatar(officialProfile.avatar)"
+                    :src="
+                        getAvatar(
+                            officialProfile.avatar,
+                            officialProfile.seqUserId
+                        )
+                    "
                     alt=""
                     class="w-full h-full rounded-full"
                 />

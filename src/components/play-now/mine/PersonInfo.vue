@@ -148,7 +148,15 @@ onMounted(async () => {
     <div class="person-info-block">
         <div class="user-box flex-1">
             <div class="user-img">
-                <img :src="getAvatar(officialProfile.avatar)" alt="" />
+                <img
+                    :src="
+                        getAvatar(
+                            officialProfile.avatar,
+                            officialProfile.seqUserId
+                        )
+                    "
+                    alt=""
+                />
             </div>
             <div class="name-box-wrapper flex flex-col gap-y-1">
                 <!--暱稱-->
