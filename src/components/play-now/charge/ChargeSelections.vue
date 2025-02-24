@@ -13,9 +13,8 @@ const props = defineProps({
                 !hideBuyBtn ? {} : { paddingLeft: '20px', paddingRight: '20px' }
             "
         >
-            <div class="title base-title p-[1px] px-[30px]">寶幣數量</div>
-            <div style="display: hidden"></div>
-            <div class="title base-title ml-12 px-[30px]">金額</div>
+            <div class="title base-title mr-auto">寶幣數量</div>
+            <div class="title base-title mr-4">金額</div>
             <div v-if="!hideBuyBtn" class="title base-title px-[15px]">
                 操作
             </div>
