@@ -39,11 +39,11 @@ const giftPassword = ref('');
 
 const formattedGiftAmount = computed({
     get() {
-        return formatWithCommas(giftAmount.value, 0);
+        return giftAmount.value ? formatWithCommas(giftAmount.value, 0) : '';
     },
     set(value) {
         const numericValue = value.replace(/[^0-9]/g, '');
-        giftAmount.value = numericValue || sendGiftInfo.baseGiftAmount;
+        giftAmount.value = numericValue;
     }
 });
 
@@ -61,10 +61,9 @@ const isEnabledSendGift = computed(() => uStore.officialProfile.vip >= 2);
 
 const handleGiftAmount = () => {
     const numValue = parseFloat(giftAmount.value) || 0;
-    if (numValue < sendGiftInfo.baseGiftAmount) {
+    if (!giftAmount.value || numValue < sendGiftInfo.baseGiftAmount) {
         giftAmount.value = sendGiftInfo.baseGiftAmount;
-    }
-    if (numValue > sendGiftInfo.giftAmountLimit) {
+    } else if (numValue > sendGiftInfo.giftAmountLimit) {
         giftAmount.value = sendGiftInfo.giftAmountLimit;
     }
 };

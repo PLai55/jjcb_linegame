@@ -33,7 +33,7 @@ const menuItems = shallowRef([
             () => import('@/components/play-now/gift/Gift.vue')
         ),
         title: '贈禮',
-        vip: 2
+        vip: 0
     },
     {
         icon: 'shop',
