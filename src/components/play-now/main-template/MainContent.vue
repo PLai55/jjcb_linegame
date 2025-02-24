@@ -63,6 +63,15 @@ const currentGameList = computed(() => {
         return gameList.value.filter((game) => game.type === electronicGame);
     }
 
+    const ChessGame = constant.GameType.Chess;
+    /** 棋牌類 顯示棋牌+真人遊戲 */
+    if (currentGame.value.type === ChessGame) {
+        return gameList.value.filter(
+            (game) =>
+                game.type === ChessGame || game.type === constant.GameType.Real
+        );
+    }
+
     return gameList.value.filter(
         (game) => game.type === currentGame.value.type
     );
