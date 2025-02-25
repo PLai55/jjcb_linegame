@@ -5,6 +5,7 @@ export default {
         ErrorCodeRequestData: 2,
         ErrorCodeErrorJWT: 4,
         ErrorCodePermission: 6,
+        ErrorCodeAccountDisabled: 9,
         ErrorCodeUserNotExist: 34,
         ErrorCdoeAnalyzeFailed: 36,
         ErrorCodeErrorPassword: 39,
@@ -37,6 +38,7 @@ export default {
         ErrorCodeUserVipNotEnough: 828 // 用戶VIP等級不夠
     },
     ErrorCodeMessage: {
+        9: '帳號無法登入，請與客服聯繫',
         34: '玩家不存在',
         36: '資料錯誤',
         39: '密碼錯誤',

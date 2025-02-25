@@ -10,6 +10,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { showReminder } from '@/components/play-now/popup/popupService';
+import constant from '@/utils/constant';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const uStore = useUserInfoStore();
@@ -113,8 +114,8 @@ const handleLineLogin = async (tokenResult, userProfile) => {
             if (payload.utm == 'x') {
                 // x tracking new register event
                 window.twq('event', 'tw-p5atg-p5dbn', {});
-            }else {
-                fbq('track', 'CompleteRegistration', { 
+            } else {
+                fbq('track', 'CompleteRegistration', {
                     content_name: '會員註冊',
                     status: '成功'
                 });
@@ -125,6 +126,11 @@ const handleLineLogin = async (tokenResult, userProfile) => {
             localStorage.removeItem('utm_source');
         }
     } catch (err) {
+        const { code } = err.response.data;
+        if (code === constant.ResponseCode.ErrorCodeAccountDisabled) {
+            await showReminder(constant.ErrorCodeMessage[code]);
+            window.location.href = '/play-now/login';
+        }
         console.error(err);
     }
 };
