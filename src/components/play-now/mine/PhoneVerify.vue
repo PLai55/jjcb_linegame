@@ -51,11 +51,6 @@ const handlePhoneInput = (event) => {
     const numericValue = event.target.value.replace(/\D/g, '');
     phoneInput.value = numericValue;
 
-    // 清除倒數計時器
-    if (!numericValue) {
-        countdownStore.resetCountdown();
-    }
-
     // 驗證是否為台灣的手機號碼（09 開頭且共 10 碼）
     const taiwanPhoneRegex = /^09\d{8}$/;
 

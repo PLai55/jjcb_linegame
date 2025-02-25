@@ -158,6 +158,7 @@ const handleLineCallback = async () => {
     try {
         const tokenResult = await fetchLineToken(code);
         if (tokenResult) {
+            localStorage.setItem('token', JSON.stringify(tokenResult));
             await handleUserProfile(tokenResult, router);
         }
     } catch (err) {
@@ -238,8 +239,8 @@ const handleLineLogin = async (tokenResult, userProfile) => {
             if (payload.utm == 'x') {
                 // x tracking new register event
                 window.twq('event', 'tw-p5atg-p5dbn', {});
-            }else {
-                fbq('track', 'CompleteRegistration', { 
+            } else {
+                fbq('track', 'CompleteRegistration', {
                     content_name: '會員註冊',
                     status: '成功'
                 });
