@@ -58,6 +58,9 @@ const approvedFriendList = computed(() => {
 });
 
 const isEnabledSendGift = computed(() => uStore.officialProfile.vip >= 2);
+const isBindPhone = computed(
+    () => uStore.officialProfile.vip >= 1 && uStore.officialProfile.phone !== ''
+);
 
 const handleGiftAmount = () => {
     const numValue = parseFloat(giftAmount.value) || 0;
@@ -122,6 +125,17 @@ const openVipInfo = () => {
 };
 
 const openGiftPwdPopup = async () => {
+    if (!isBindPhone.value) {
+        await showReminder('尚未完成手機驗證，請先完成手機驗證').then(() => {
+            props.navigateToPage({
+                content: defineAsyncComponent(
+                    () => import('@/components/play-now/mine/Mine.vue')
+                )
+            });
+        });
+        return false;
+    }
+
     if (!isEnabledSendGift.value) {
         await showReminder('VIP等級不足，無法使用該功能').then(() => {
             openVipInfo();
@@ -130,22 +144,26 @@ const openGiftPwdPopup = async () => {
     }
 
     if (uStore.officialProfile.giftStatus !== constant.GiftStatus.enabled) {
-        await showReminder('請先設定贈禮密碼').then(() => {
-            openSetGiftPassword();
-        });
+        await showReminder('請先設定贈禮密碼');
         return;
     }
+
+    if (giftAmount.value < sendGiftInfo.baseGiftAmount) {
+        await showReminder('最低贈禮分數為20,000寶幣，請重新輸入');
+        return false;
+    }
+
     if (
         sendGiftInfo.giftAmountLimit === 0 ||
         sendGiftInfo.giftAmountLimit < sendGiftInfo.baseGiftAmount
     ) {
         await showReminder('當日可贈寶幣額度已達上限，請於明日重置後進行贈禮');
-        return;
+        return false;
     }
 
     if (!reciver.value) {
         await showReminder('請選擇收禮玩家');
-        return;
+        return false;
     }
     isShowGiftPwd.value = true;
 };
@@ -169,12 +187,16 @@ const validSendGift = async () => {
     if (giftAmount.value > sendGiftInfo.giftAmountLimit) {
         await showReminder(
             '贈送的寶幣數量大於今日可贈禮的寶幣剩餘額度，請重新輸入'
-        );
-        return;
+        ).then(() => {
+            isShowGiftPwd.value = false;
+        });
+        return false;
     }
 
     if (giftAmount.value > sendGiftInfo.giftAmountLimit) {
-        await showReminder('贈禮分數不可大於可贈分數總數');
+        await showReminder('贈禮分數不可大於可贈分數總數').then(() => {
+            isShowGiftPwd.value = false;
+        });
         return false;
     }
 
@@ -311,7 +333,6 @@ onMounted(async () => {
                     v-model.trim="formattedGiftAmount"
                     :max="sendGiftInfo.giftAmountLimit"
                     :min="sendGiftInfo.baseGiftAmount"
-                    @blur="handleGiftAmount"
                     @input="handleInput"
                 />
                 <div class="text-[#ec8a0c]">
