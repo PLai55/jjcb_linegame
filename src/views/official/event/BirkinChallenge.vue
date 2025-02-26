@@ -2,7 +2,7 @@
 import { Lock, Flame } from 'lucide-vue-next';
 import SectionContent from '@/components/event/SectionContent.vue';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
-import { computed, onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import EventPharse from '@/components/event/EventPharse.vue';
 import EventTimeRange from '@/components/event/EventTimeRange.vue';
@@ -412,10 +412,19 @@ const getFriendList = async () => {
     }
 };
 
-onMounted(async () => {
-    if (isLoggin.value && activePhaseContent.value.isExpired) {
-        await getFriendList();
+watch(
+    () => activePhaseContent.value,
+    async (newVal) => {
+        if (newVal.isExpired && isLoggin.value) {
+            await getFriendList();
+        }
     }
+);
+
+onMounted(async () => {
+    // if (isLoggin.value) {
+    //     await getFriendList();
+    // }
 });
 </script>
 <template>
