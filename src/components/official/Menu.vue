@@ -43,7 +43,7 @@ const handleMenuOpen = (isOpen) => {
 }
 
 .logo-box {
-    width: 280px;
+    max-width: 280px;
     height: 120px;
     top: -15px;
     margin-top: 20px;
