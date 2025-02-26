@@ -1,10 +1,17 @@
+let playNowWindow = null;
 export const openPlayNow = () => {
     const url = '/play-now/login';
     const windowWidth = 450;
     const windowHeight = 900;
     const left = (screen.width - windowWidth) / 2;
     const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=0,left=${left}`;
-    window.open(url, 'name=play-now', options);
+    if (playNowWindow && !playNowWindow.closed) {
+        // 如果視窗存在，直接聚焦
+        playNowWindow.focus();
+    } else {
+        // 如果視窗不存在或已關閉，重新打開並保存引用
+        playNowWindow = window.open(url, 'name=play-now', options);
+    }
 };
 
 export const getVIPImage = (vipLevel) => {

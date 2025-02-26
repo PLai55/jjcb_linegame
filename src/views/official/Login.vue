@@ -158,7 +158,7 @@ const handleLineCallback = async () => {
     try {
         const tokenResult = await fetchLineToken(code);
         if (tokenResult) {
-            localStorage.setItem('token', JSON.stringify(tokenResult));
+            sessionStorage.setItem('token', JSON.stringify(tokenResult));
             await handleUserProfile(tokenResult, router);
         }
     } catch (err) {
@@ -190,10 +190,6 @@ const fetchLineToken = async (code) => {
 
 const handleUserProfile = async (tokenResult) => {
     const accessToken = tokenResult.access_token;
-
-    if (!sessionStorage.getItem('token')) {
-        sessionStorage.setItem('token', JSON.stringify(tokenResult));
-    }
 
     try {
         const response = await getLineUserProfile(accessToken);
@@ -279,13 +275,14 @@ const handleQrCodeImage = () => {
 };
 
 onMounted(async () => {
-    const token = sessionStorage.getItem('token');
-    if (token) {
-        const parseToken = JSON.parse(token);
-        await handleUserProfile(parseToken);
-    } else {
-        await handleLineCallback();
-    }
+    // const token = sessionStorage.getItem('token');
+    // if (token) {
+    //     const parseToken = JSON.parse(token);
+    //     await handleUserProfile(parseToken);
+    // } else {
+    //     await handleLineCallback();
+    // }
+    await handleLineCallback();
     AOS.init();
     startImageRotation();
     isShowReminderDialog();

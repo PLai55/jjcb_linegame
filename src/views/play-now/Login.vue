@@ -4,19 +4,14 @@ import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import { Headset } from 'lucide-vue-next';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { useRouter } from 'vue-router';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import LoadingBg from '@/components/feedback/LoadingBg';
-import { lineLogin as v1LineLoign } from '@/api/account';
 import { lineAuth } from '@/api/account';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 
-const isLoading = ref(false);
 const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
 
-const uStore = useUserInfoStore();
 const router = useRouter();
 const showAdultAlert = ref(null);
 const currentTitle = ref(null);
@@ -40,30 +35,12 @@ const closeAdultAlert = () => {
 
 provide('closeAdultAlert', closeAdultAlert);
 
-/* ****@tag-dev**** */
-const testLoing = async () => {
-    //測試登入到
-    try {
-        const response = await v1LineLoign();
-        console.log('getLineLogin API Response', response.data);
-        uStore.setOfficialProfile(response.data);
-        uStore.isLoggin = true;
-        alert('login id:' + response.data.seq_user_id);
-        router.push('/play-now/lobby');
-    } catch (error) {
-        alert('ERROR!');
-        console.error('Fetching API Error:', error);
-    }
-};
-/* ****@tag-dev**** */
-
 const loginForPlay = async () => {
     try {
-        const token = localStorage.getItem('token');
+        const token = sessionStorage.getItem('token');
         if (!token) {
             // 設置 sessionStorage， beforeEach允許進入
             sessionStorage.setItem('isLoggingIn', 'true');
-
             await lineAuth();
             return;
         }
@@ -97,7 +74,6 @@ const openCustomerService = () => {
 
 onMounted(() => {
     // 處理動畫
-
     setTimeout(() => {
         lineBtnInAnimate.value = true;
     }, 150);
@@ -145,7 +121,6 @@ onMounted(() => {
             @close="showAdultAlert = false"
             :withCloseUI="false"
         />
-        <LoadingBg v-if="isLoading" />
     </div>
 </template>
 
