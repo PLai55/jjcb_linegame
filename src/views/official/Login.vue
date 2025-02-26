@@ -232,9 +232,9 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
 
-        const { is_new_register } = res.data.data;
+        const { is_new } = res.data.data;
 
-        if (is_new_register) {
+        if (is_new) {
             // x tracking new register event
             if (payload.utm == 'x') {
                 // x tracking new register event
