@@ -27,6 +27,8 @@ defineEmits(['openPopupMidair', 'close', 'emitParent']);
 
 const { hasAttacheds } = useMailUtils();
 
+const { updateUnReadMailCount } = useUserInfoStore();
+
 const mailList = ref([]);
 const handleMailId = ref('');
 const receiveMailItems = ref([]);
@@ -84,6 +86,7 @@ async function confirmReceiveAll() {
                 if (data.received_rewards !== null) {
                     handleReceiveRewards(data.received_rewards);
                 }
+                updateUnReadMailCount(attachedMailList.length);
                 await getMailList();
             }
         });

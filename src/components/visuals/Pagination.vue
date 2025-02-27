@@ -37,6 +37,7 @@ const pages = computed(() => {
                         'border-white text-white': currentPage === page,
                         'border-gray-800': currentPage !== page
                     }"
+                    :disabled="currentPage === page"
                     @click="currentPage = page"
                 >
                     {{ page }}

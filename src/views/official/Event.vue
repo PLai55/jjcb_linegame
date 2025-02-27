@@ -13,6 +13,11 @@ const eventList = [
         label: '喜從天降！週週抽',
         name: 'WeeklyLottery',
         path: '/event/WeeklyLottery'
+    },
+    {
+        label: '金寶推薦獎勵計畫',
+        name: 'InviteReward',
+        path: '/event/InviteReward'
     }
 ];
 

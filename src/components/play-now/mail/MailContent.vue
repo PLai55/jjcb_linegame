@@ -4,12 +4,13 @@ import Divider from '@/components/play-now/other/Divider.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { showReminder } from '../popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, reactive, watch } from 'vue';
 import { del, info, read } from '@/api/mail';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { format } from 'date-fns';
 import { useMailUtils } from '@/composables/useMailUtils';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const props = defineProps({
     mailId: {
@@ -21,6 +22,9 @@ const props = defineProps({
 const emit = defineEmits(['close', 'refreshMailList', 'receiveMail']);
 
 const { hasAttacheds } = useMailUtils();
+
+const { updateUnReadMailCount } = useUserInfoStore();
+
 const isOpen = defineModel();
 const mailItem = reactive({
     attacheds: [],
@@ -62,6 +66,12 @@ const attcheds = computed(() => {
     });
 });
 
+function formattedContent(content) {
+    return content.replace(/獲得獎勵：｛(\d+)｝/g, (match, number) => {
+        return `獲得獎勵：｛${formatWithCommas(number, 0)}｝`;
+    });
+}
+
 async function confirmDelete() {
     try {
         await showReminder('確定要刪除信件？', {
@@ -93,6 +103,7 @@ async function readMail() {
 
         const { code } = result.data;
         if (code === constant.ResponseCode.Success) {
+            updateUnReadMailCount(1);
             emit('refreshMailList');
         }
     } catch (err) {
@@ -111,6 +122,7 @@ async function confirmReceiveAttcheds() {
 
         const { code, data } = result.data;
         if (code === constant.ResponseCode.Success) {
+            updateUnReadMailCount(1);
             emit('receiveMail', data.received_rewards);
         }
     } catch (err) {
@@ -132,7 +144,7 @@ async function getMailInfo(id) {
 
         if (code === constant.ResponseCode.Success) {
             mailItem.attacheds = JSON.parse(data.attacheds);
-            mailItem.content = data.content;
+            mailItem.content = formattedContent(data.content);
             mailItem.createTime = format(data.create_time, 'MM-dd');
             mailItem.id = data.id;
             mailItem.isRead = data.is_read;
@@ -169,9 +181,8 @@ watch(
                 <Divider />
                 <p
                     class="text-sm break-words min-h-full max-h-72 overflow-y-auto"
-                >
-                    {{ mailItem.content }}
-                </p>
+                    v-html="mailItem.content"
+                ></p>
                 <Divider />
                 <div class="flex gap-x-2.5 overflow-x-auto">
                     <div

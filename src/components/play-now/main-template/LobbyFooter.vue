@@ -82,8 +82,7 @@ const chatItem = shallowRef({
 });
 
 const emit = defineEmits(['componentLoaded']);
-const { hasNewGfit } = useUserInfoStore();
-const { newNotify } = storeToRefs(useUserInfoStore());
+const { newNotify, hasNewGfit, hasNewMail } = storeToRefs(useUserInfoStore());
 
 const currentTitleText = ref(null);
 const currentTitle = ref(null);
@@ -249,11 +248,14 @@ onMounted(async () => {
                         <span class="text-xs font-bold">VIP{{ item.vip }}</span>
                     </div> -->
                     <NotificationDot
-                        v-if="item.text === '贈禮' && hasNewGfit()"
+                        v-if="item.text === '贈禮' && hasNewGfit"
                         class="top-1 right-5"
                     />
                     <NotificationDot
-                        v-if="item.text === '信箱' && newNotify.mail"
+                        v-if="
+                            item.text === '信箱' &&
+                            (newNotify.mail || hasNewMail)
+                        "
                         class="top-1 right-5"
                     />
                 </div>
