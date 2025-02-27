@@ -48,7 +48,6 @@ export default defineConfig(({ mode }) => {
                         sourceFile !== targetFile
                     ) {
                         fs.renameSync(sourceFile, targetFile);
-                        console.log(`Renamed ${sourceFile} to ${targetFile}`);
                     }
                 }
             }
