@@ -171,7 +171,7 @@ watch(
                     </div>
                 </div>
 
-                <div class="py-4">
+                <div class="py-4 scroll">
                     <!-- Popup 內容 -->
                     <component
                         :is="contentComponent"

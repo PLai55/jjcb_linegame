@@ -20,16 +20,17 @@ const getGiftList = async () => {
         });
 
         const { data } = result.data;
-        const recivedList = data.map((d) => {
-            return {
-                id: d.id,
-                time: d.send_time,
-                giverName: d.giver_nickname,
-                amount: d.gift_content.amount_apy,
-                status: d.status,
-                isExpired: d.is_expired
-            };
-        });
+        const recivedList =
+            data?.map((d) => {
+                return {
+                    id: d.id,
+                    time: d.send_time,
+                    giverName: d.giver_nickname,
+                    amount: d.gift_content.amount_apy,
+                    status: d.status,
+                    isExpired: d.is_expired
+                };
+            }) || [];
 
         myReceivedGiftList.value = recivedList;
     } catch (err) {
@@ -110,6 +111,9 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+/* ::-webkit-scrollbar {
+    display: none;
+} */
 .title {
     position: relative;
     &::after {

@@ -158,6 +158,7 @@ const handleLineCallback = async () => {
     try {
         const tokenResult = await fetchLineToken(code);
         if (tokenResult) {
+            sessionStorage.setItem('token', JSON.stringify(tokenResult));
             await handleUserProfile(tokenResult, router);
         }
     } catch (err) {
@@ -189,10 +190,6 @@ const fetchLineToken = async (code) => {
 
 const handleUserProfile = async (tokenResult) => {
     const accessToken = tokenResult.access_token;
-
-    if (!sessionStorage.getItem('token')) {
-        sessionStorage.setItem('token', JSON.stringify(tokenResult));
-    }
 
     try {
         const response = await getLineUserProfile(accessToken);
@@ -231,15 +228,15 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
 
-        const { is_new_register } = res.data.data;
+        const { is_new } = res.data.data;
 
-        if (is_new_register) {
+        if (is_new) {
             // x tracking new register event
             if (payload.utm == 'x') {
                 // x tracking new register event
                 window.twq('event', 'tw-p5atg-p5dbn', {});
-            }else {
-                fbq('track', 'CompleteRegistration', { 
+            } else {
+                fbq('track', 'CompleteRegistration', {
                     content_name: '會員註冊',
                     status: '成功'
                 });
@@ -278,13 +275,14 @@ const handleQrCodeImage = () => {
 };
 
 onMounted(async () => {
-    const token = sessionStorage.getItem('token');
-    if (token) {
-        const parseToken = JSON.parse(token);
-        await handleUserProfile(parseToken);
-    } else {
-        await handleLineCallback();
-    }
+    // const token = sessionStorage.getItem('token');
+    // if (token) {
+    //     const parseToken = JSON.parse(token);
+    //     await handleUserProfile(parseToken);
+    // } else {
+    //     await handleLineCallback();
+    // }
+    await handleLineCallback();
     AOS.init();
     startImageRotation();
     isShowReminderDialog();

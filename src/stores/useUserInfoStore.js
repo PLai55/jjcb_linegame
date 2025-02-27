@@ -95,7 +95,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         officialProfile.vip = null;
         isLoggin.value = false;
 
-        localStorage.removeItem('token');
+        sessionStorage.removeItem('token');
     }
 
     async function updateUserInformation() {

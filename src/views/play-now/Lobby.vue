@@ -7,11 +7,12 @@ import LobbyFooter from '@/components/play-now/main-template/LobbyFooter';
 import { useLoading } from '@/vue-hooks/useLoading';
 import { useRouter } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { storeToRefs } from 'pinia';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { showReminder } from '@/components/play-now/popup/popupService';
+import constant from '@/utils/constant';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
+
 const uStore = useUserInfoStore();
 const chatStore = useChatServiceStore();
 const router = useRouter();
@@ -27,6 +28,7 @@ const handleLineCallback = async () => {
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code');
     if (!code) {
+        router.push('/play-now/login');
         return;
     }
 
@@ -64,15 +66,11 @@ const fetchLineToken = async (code) => {
 
 const handleUserProfile = async (tokenResult) => {
     const accessToken = tokenResult.access_token;
-    if (!localStorage.getItem('token')) {
-        localStorage.setItem('token', JSON.stringify(tokenResult));
-    }
-
     try {
         const response = await getLineUserProfile(accessToken);
         if (response.data) {
+            sessionStorage.setItem('token', JSON.stringify(tokenResult));
             uStore.setLineProfile(response.data);
-
             await handleLineLogin(tokenResult, response.data);
             // 清除 query string
             router.replace({ path: window.location.pathname, query: {} });
@@ -105,16 +103,14 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
 
-        localStorage.setItem('isLoggin', true);
+        const { is_new } = res.data.data;
 
-        const { is_new_register } = res.data.data;
-
-        if (is_new_register) {
+        if (is_new) {
             if (payload.utm == 'x') {
                 // x tracking new register event
                 window.twq('event', 'tw-p5atg-p5dbn', {});
-            }else {
-                fbq('track', 'CompleteRegistration', { 
+            } else {
+                fbq('track', 'CompleteRegistration', {
                     content_name: '會員註冊',
                     status: '成功'
                 });
@@ -125,6 +121,11 @@ const handleLineLogin = async (tokenResult, userProfile) => {
             localStorage.removeItem('utm_source');
         }
     } catch (err) {
+        const { code } = err.response.data;
+        if (code === constant.ResponseCode.ErrorCodeAccountDisabled) {
+            await showReminder(constant.ErrorCodeMessage[code]);
+            window.location.href = '/play-now/login';
+        }
         console.error(err);
     }
 };
@@ -143,9 +144,11 @@ const handleGameLoading = (value) => {
 };
 
 onMounted(async () => {
-    const token = localStorage.getItem('token');
-    const { isLoggin } = storeToRefs(uStore);
-    if (token && !isLoggin.value) {
+    // 清除localstorage內的token，只存放在session storage
+    localStorage.removeItem('token');
+
+    const token = sessionStorage.getItem('token');
+    if (token) {
         const parseToken = JSON.parse(token);
         await handleUserProfile(parseToken);
     } else {

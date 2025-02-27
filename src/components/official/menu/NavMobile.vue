@@ -108,11 +108,10 @@ const openLoginDialog = () => {
                 </div>
 
                 <div class="w-full h-fit top-0 mt-[120px]">
-                    <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
-                        <li
-                            v-if="!uStore.isLoggin"
-                            class="btn-login px-6 mt-3 font-stretch-90"
-                        >
+                    <ul
+                        class="flex justify-center items-center gap-x-4 mt-[-60px]"
+                    >
+                        <li v-if="!uStore.isLoggin" class="btn-login">
                             <a
                                 @click="openLoginDialog"
                                 class="cursor-pointer font-bold"
@@ -120,9 +119,9 @@ const openLoginDialog = () => {
                                 {{ officialLoginItem.label }}
                             </a>
                         </li>
-                        <li class="px-6 font-stretch-90" v-else>
+                        <li v-else>
                             <RouterLink to="/personal-center">
-                                <div class="flex flex-col">
+                                <div class="flex flex-col items-center">
                                     <img
                                         class="w-20 h-10"
                                         :src="
@@ -140,7 +139,7 @@ const openLoginDialog = () => {
                                 </div>
                             </RouterLink>
                         </li>
-                        <li class="px-6 pt-3">
+                        <li>
                             <button
                                 type="button"
                                 @click="openPlayNow"
