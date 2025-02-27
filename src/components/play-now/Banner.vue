@@ -20,6 +20,27 @@ const banners = [
             import.meta.url
         ),
         link: `${import.meta.env.VITE_OFFICIAL_URL}/event/WeeklyLottery`
+    },
+    {
+        image: new URL(
+            '@/assets/images/play-now/banner/banner_3.jpg',
+            import.meta.url
+        ),
+        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/InviteReward`
+    },
+    {
+        image: new URL(
+            '@/assets/images/play-now/banner/banner_4.jpg',
+            import.meta.url
+        ),
+        link: 'https://www.facebook.com/photo?fbid=122211593600185873&set=pb.61555576194905.-2207520000'
+    },
+    {
+        image: new URL(
+            '@/assets/images/play-now/banner/banner_5.jpg',
+            import.meta.url
+        ),
+        link: 'https://www.instagram.com/p/DGjxhLPS38R/'
     }
 ];
 

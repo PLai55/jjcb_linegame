@@ -15,6 +15,27 @@ const promotionsList = [
             import.meta.url
         ),
         link: `${import.meta.env.VITE_OFFICIAL_URL}/event/WeeklyLottery`
+    },
+    {
+        image: new URL(
+            '@/assets/images/play-now/banner/banner_3.jpg',
+            import.meta.url
+        ),
+        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/InviteReward`
+    },
+    {
+        image: new URL(
+            '@/assets/images/play-now/banner/banner_4.jpg',
+            import.meta.url
+        ),
+        link: 'https://www.facebook.com/photo?fbid=122211593600185873&set=pb.61555576194905.-2207520000'
+    },
+    {
+        image: new URL(
+            '@/assets/images/play-now/banner/banner_5.jpg',
+            import.meta.url
+        ),
+        link: 'https://www.instagram.com/p/DGjxhLPS38R/'
     }
 ];
 
@@ -69,8 +90,12 @@ const openDetail = (props) => {
     <!-- 活動 -->
     <div class="max-w-[430px] w-full h-full content-wrapper">
         <div v-if="activeTab === 0" class="promotions content">
-            <ul class="promotions-list">
-                <li class="card" v-for="(item, index) in promotionsList">
+            <ul class="promotions-list h-80dvh overflow-y-auto">
+                <li
+                    class="card"
+                    v-for="(item, index) in promotionsList"
+                    :key="`promotionIndex__${index}`"
+                >
                     <div @click="handleClick(item)">
                         <img
                             :src="item.image"
@@ -137,7 +162,6 @@ const openDetail = (props) => {
 
     .promotions-list {
         width: 100%;
-        height: auto;
 
         .card {
             background-color: rgba(0, 27, 59, 0.3);

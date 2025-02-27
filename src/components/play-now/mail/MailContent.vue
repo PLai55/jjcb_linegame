@@ -4,7 +4,7 @@ import Divider from '@/components/play-now/other/Divider.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { showReminder } from '../popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, reactive, watch } from 'vue';
 import { del, info, read } from '@/api/mail';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
