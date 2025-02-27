@@ -1,6 +1,9 @@
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 import vue from '@vitejs/plugin-vue';
+import { resolve } from 'node:path';
+import fs from 'fs';
+
 // import compression from 'vite-plugin-compression';
 // import { visualizer } from 'rollup-plugin-visualizer';
 
@@ -17,9 +20,38 @@ import vue from '@vitejs/plugin-vue';
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd());
 
+    // 開發環境使用index_dev.html，生產環境使用index.html
+    const htmlPath =
+        env.VITE_APP_ENV === 'production'
+            ? resolve(__dirname, 'index_tracking.html')
+            : resolve(__dirname, 'index_base.html');
+
     return {
         plugins: [
-            vue()
+            vue(),
+            {
+                // 自訂插件，在打包結束後重新命名輸出檔案
+                name: 'rename-html',
+                closeBundle() {
+                    const outputDir = resolve(__dirname, 'dist');
+                    const sourceFile = resolve(
+                        outputDir,
+                        env.VITE_APP_ENV === 'production'
+                            ? 'index_tracking.html'
+                            : 'index_base.html'
+                    );
+                    const targetFile = resolve(outputDir, 'index.html');
+
+                    // 如果輸出的檔案不是 index.html，重新命名
+                    if (
+                        fs.existsSync(sourceFile) &&
+                        sourceFile !== targetFile
+                    ) {
+                        fs.renameSync(sourceFile, targetFile);
+                        console.log(`Renamed ${sourceFile} to ${targetFile}`);
+                    }
+                }
+            }
             // 兩種壓縮配置，需要時才開啟
             // compression({
             //     algorithm: 'gzip',
@@ -56,7 +88,10 @@ export default defineConfig(({ mode }) => {
             outDir: 'dist',
             emptyOutDir: true,
             reportCompressedSize: true,
-            chunkSizeWarningLimit: 3000
+            chunkSizeWarningLimit: 3000,
+            rollupOptions: {
+                input: htmlPath
+            }
         }
     };
 });

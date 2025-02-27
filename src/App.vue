@@ -3,7 +3,7 @@ import RegisterDialog from '@/components/visuals/Dialog/RegisterDialog.vue';
 import { ChevronUp } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { RouterView, useRoute } from 'vue-router';
-import { computed, onMounted } from 'vue';
+import { computed } from 'vue';
 import { openPlayNow } from './utils/common';
 
 const route = useRoute();
@@ -19,89 +19,6 @@ const scrollToTop = () => {
         behavior: 'smooth'
     });
 };
-
-const loadTrackingScripts = () => {
-    // Google Tag Manager
-    const gtagScript = document.createElement('script');
-    gtagScript.async = true;
-    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-HXYPX1GDM8';
-    document.head.appendChild(gtagScript);
-
-    const gtagConfigScript = document.createElement('script');
-    gtagConfigScript.innerHTML = `
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-HXYPX1GDM8');
-    `;
-    document.head.appendChild(gtagConfigScript);
-
-    // Meta Pixel
-    const fbqScript = document.createElement('script');
-    fbqScript.innerHTML = `
-    !(function(f, b, e, v, n, t, s) {
-        if (f.fbq) return;
-        n = f.fbq = function() {
-        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = !0;
-        n.version = '2.0';
-        n.queue = [];
-        t = b.createElement(e);
-        t.async = !0;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
-    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '853640173460165');
-    fbq('track', 'PageView');
-    `;
-    document.head.appendChild(fbqScript);
-
-    // LINE Tag
-    const lineScript = document.createElement('script');
-    lineScript.innerHTML = `
-    (function(g, d, o) {
-        g._ltq = g._ltq || [];
-        g._lt = g._lt || function() { g._ltq.push(arguments); };
-        var h = location.protocol === 'https:' ? 'https://d.line-scdn.net' : 'http://d.line-cdn.net';
-        var s = d.createElement('script');
-        s.async = 1;
-        s.src = o || h + '/n/line_tag/public/release/v1/lt.js';
-        var t = d.getElementsByTagName('script')[0];
-        t.parentNode.insertBefore(s, t);
-    })(window, document);
-    _lt('init', { customerType: 'account', tagId: '4a8cca11-b803-4093-bd56-9904685b06bc' });
-    _lt('send', 'pv', ['4a8cca11-b803-4093-bd56-9904685b06bc']);
-    _lt('send', 'cv', {
-        type: 'Conversion'
-    },['c5130273-2a55-42fe-acbc-4d049006ded3'])
-    `;
-    document.head.appendChild(lineScript);
-
-    // Twitter Conversion Tracking
-    const twitterScript = document.createElement('script');
-    twitterScript.innerHTML = `
-    !(function(e, t, n, s, u, a) {
-        e.twq || ((s = e.twq = function() {
-        s.exe ? s.exe.apply(s, arguments) : s.queue.push(arguments);
-        }), (s.version = '1.1'), (s.queue = []), (u = t.createElement(n)), (u.async = !0),
-        (u.src = 'https://static.ads-twitter.com/uwt.js'), (a = t.getElementsByTagName(n)[0]),
-        a.parentNode.insertBefore(u, a));
-    })(window, document, 'script');
-    twq('config', 'p5atg');
-    `;
-    document.head.appendChild(twitterScript);
-};
-
-// 在組件掛載時檢查環境並執行
-onMounted(() => {
-    if (import.meta.env.VITE_APP_ENV === 'production') {
-        loadTrackingScripts();
-    }
-});
 </script>
 
 <template>
