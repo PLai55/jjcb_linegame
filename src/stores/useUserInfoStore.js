@@ -26,7 +26,9 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         isExpiredGift: null,
         isReceviedGift: null,
         modifyCount: 0,
-        avatar: ''
+        avatar: '',
+        bindInviteCode: '',
+        unReadMailCount: 0
     });
     const lineProfile = reactive({
         userId: '',
@@ -44,7 +46,11 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         mail: false
     });
 
-    const hasUserId = computed(() => !!userId.value);
+    const hasNewMail = computed(() => officialProfile.unReadMailCount > 0);
+
+    const hasNewGfit = computed(
+        () => officialProfile.isReceviedGift || officialProfile.isExpiredGift
+    );
 
     function setOfficialProfile(newProfile) {
         officialProfile.amountFree = newProfile.amount_free || 0;
@@ -67,6 +73,8 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         officialProfile.isReceviedGift = newProfile.is_recevied_gift ?? null;
         officialProfile.modifyCount = newProfile.modify_count ?? 0;
         officialProfile.avatar = newProfile.avatar || '';
+        officialProfile.bindInviteCode = newProfile.bind_invite_code || '';
+        officialProfile.unReadMailCount = newProfile.unread_mail_count || 0;
     }
 
     function setLineProfile(newProfile) {
@@ -131,12 +139,19 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         return officialProfile.vip;
     }
 
-    function hasNewGfit() {
-        return officialProfile.isReceviedGift || officialProfile.isExpiredGift;
-    }
-
+    // websocket 通知
     function getNewNotify(type) {
         newNotify[type] = true;
+    }
+
+    function updateUnReadMailCount(count) {
+        if (officialProfile.unReadMailCount - count < 0) {
+            officialProfile.unReadMailCount = 0;
+            return;
+        }
+
+        officialProfile.unReadMailCount =
+            officialProfile.unReadMailCount - count;
     }
 
     return {
@@ -147,6 +162,9 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         dialog,
         isLoggin,
         isDuplicateLogin,
+        hasNewGfit,
+        hasNewMail,
+        newNotify,
         setOfficialProfile,
         setLineProfile,
         clearUserId,
@@ -154,9 +172,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         updateUserInformation,
         updateCoin,
         getVIPLevel,
-        hasNewGfit,
-        hasUserId,
-        newNotify,
-        getNewNotify
+        getNewNotify,
+        updateUnReadMailCount
     };
 });

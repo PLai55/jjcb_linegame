@@ -16,6 +16,7 @@ import { useRoute } from 'vue-router';
 import { useLineLogin } from '@/composables/useLineLogin';
 import { storeToRefs } from 'pinia';
 import { modify } from '@/api/member';
+import { invite } from '@/api/event';
 import constant from '@/utils/constant';
 
 const route = useRoute();
@@ -37,6 +38,7 @@ const redeemCode = ref('');
 const isNicknameEditable = ref(false);
 const isInviteCodeEditable = ref(false);
 const nickName = ref('');
+const bindInviteCode = ref(officialProfile.value.bindInviteCode);
 
 const submitRewardCode = async () => {
     if (!redeemCode.value) {
@@ -90,6 +92,7 @@ const handleLogout = async () => {
 
 const confirmModifyNickName = () => {
     if (isNicknameEditable.value) {
+        isNicknameEditable.value = false;
         return;
     }
 
@@ -105,7 +108,12 @@ const confirmModifyNickName = () => {
     }
 };
 
-const confirmModifyInviteCode = () => {
+const confirmModifyBindInviteCode = () => {
+    if (isInviteCodeEditable.value) {
+        isInviteCodeEditable.value = false;
+        return;
+    }
+
     const result = confirm(
         '輸入有效邀請碼，即可獲得受邀獎勵！\n 注意！邀請碼提交後將無法修改！請確認邀請碼無誤！'
     );
@@ -124,6 +132,12 @@ const cancelModifyNickName = () => {
     isNicknameEditable.value = false;
     nickName.value = officialProfile.value.nickName;
 };
+
+const cancelBindInviteCode = () => {
+    isInviteCodeEditable.value = false;
+    bindInviteCode.value = '';
+};
+9;
 
 const validate = async (nickname) => {
     if (nickname === officialProfile.value.nickName) {
@@ -171,6 +185,30 @@ const submitModifyNickName = async () => {
             return;
         }
         alert(constant.ErrorCodeMessage[err.response.data.code]);
+    }
+};
+
+const submitBindInviteCode = async () => {
+    const isConfirm = confirm(
+        '注意！邀請碼提交後將無法修改！請確認邀請碼無誤！'
+    );
+    if (!isConfirm) {
+        cancelBindInviteCode();
+        return;
+    }
+    try {
+        const result = await invite({ invite_code: bindInviteCode.value });
+
+        const { code } = result.data;
+
+        if (code === constant.ResponseCode.Success) {
+            alert('邀請碼綁定成功！');
+            officialProfile.value.bindInviteCode = bindInviteCode.value;
+            isInviteCodeEditable.value = false;
+        }
+    } catch (err) {
+        const errorCode = err.response.data.code;
+        alert(`${constant.ErrorCodeMessage[errorCode]}`);
     }
 };
 
@@ -258,7 +296,13 @@ onMounted(async () => {
                         <li
                             class="flex flex-col xs:flex-row xs:flex-wrap gap-2 items-center"
                         >
-                            <div class="flex gap-2 w-full items-center">
+                            <div
+                                class="flex w-full items-center"
+                                :class="{
+                                    'gap-2':
+                                        officialProfile.bindInviteCode === ''
+                                }"
+                            >
                                 <span class="inline-block xs:w-28">
                                     推薦邀請碼：
                                 </span>
@@ -266,7 +310,7 @@ onMounted(async () => {
                                     <input
                                         type="text"
                                         ref="inviteInputRef"
-                                        v-model="officialProfile.inviteCode"
+                                        v-model="bindInviteCode"
                                         class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                         :disabled="!isInviteCodeEditable"
                                     />
@@ -274,17 +318,20 @@ onMounted(async () => {
                                         v-if="isInviteCodeEditable"
                                         type="button"
                                         class="absolute right-2 text-white bg-blue-500 rounded-lg text-lg font-bold px-6"
-                                        @click="submitModifyNickName"
+                                        @click="submitBindInviteCode"
                                     >
                                         確定
                                     </button>
                                 </div>
                                 <div class="flex items-center">
                                     <SquarePen
-                                        v-if="officialProfile.modifyCount === 0"
+                                        v-if="
+                                            officialProfile.bindInviteCode ===
+                                            ''
+                                        "
                                         :size="32"
                                         class="cursor-pointer border rounded-md p-1"
-                                        @click="confirmModifyInviteCode"
+                                        @click="confirmModifyBindInviteCode"
                                     />
                                 </div>
                             </div>
@@ -292,7 +339,7 @@ onMounted(async () => {
                                 v-show="isInviteCodeEditable"
                                 class="text-red-500 font-bold py-0.5 w-full text-center"
                             >
-                                注意！邀請碼提交後將無法修改！請確認邀請碼無誤！
+                                推薦邀請碼綁定後將無法更改！
                             </p>
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
