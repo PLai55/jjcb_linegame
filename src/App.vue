@@ -75,6 +75,9 @@ const loadTrackingScripts = () => {
     })(window, document);
     _lt('init', { customerType: 'account', tagId: '4a8cca11-b803-4093-bd56-9904685b06bc' });
     _lt('send', 'pv', ['4a8cca11-b803-4093-bd56-9904685b06bc']);
+    _lt('send', 'cv', {
+        type: 'Conversion'
+    },['c5130273-2a55-42fe-acbc-4d049006ded3'])
     `;
     document.head.appendChild(lineScript);
 
