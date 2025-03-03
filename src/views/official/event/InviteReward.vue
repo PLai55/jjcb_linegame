@@ -237,7 +237,10 @@ onMounted(async () => {
                         >
                             目前還沒有邀請好友呢！快去邀請你的好友一起加入吧！
                         </span>
-                        <ul v-else class="p-4 grid grid-cols-3 flex-wrap gap-4">
+                        <ul
+                            v-else
+                            class="xs:p-4 grid xs:grid-cols-3 flex-wrap gap-4"
+                        >
                             <li
                                 v-for="f in paginatedList"
                                 :key="f.user_seq_id"
