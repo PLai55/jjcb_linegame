@@ -1,7 +1,6 @@
 <script setup>
 import AOS from 'aos';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
-import EventDialog from '@/components/visuals/Dialog/EventDialog.vue';
 import { onMounted, ref } from 'vue';
 import {
     lineLogin,
@@ -138,7 +137,6 @@ const games = [
 const uStore = useUserInfoStore();
 const router = useRouter();
 
-const showEventDialog = ref(false);
 const currentImageIndex = ref(0);
 
 const startImageRotation = () => {
@@ -250,13 +248,6 @@ const handleLineLogin = async (tokenResult, userProfile) => {
     }
 };
 
-const isShowReminderDialog = () => {
-    const isChecked = localStorage.getItem('hideReminder');
-    if (!isChecked) {
-        showEventDialog.value = true;
-    }
-};
-
 const handleQrCodeImage = () => {
     const urlParams = new URLSearchParams(window.location.search);
     if (
@@ -285,7 +276,6 @@ onMounted(async () => {
     await handleLineCallback();
     AOS.init();
     startImageRotation();
-    isShowReminderDialog();
 });
 </script>
 
@@ -488,7 +478,6 @@ onMounted(async () => {
             </div>
         </section>
     </main>
-    <EventDialog v-model="showEventDialog" />
 </template>
 
 <style scoped>
