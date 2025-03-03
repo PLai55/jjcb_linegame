@@ -226,12 +226,12 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
 
+        const source = localStorage.getItem('utm_source');
         const { is_new } = res.data.data;
 
-        const utmSoucre = localStorage.getItem('utm_source');
         if (is_new) {
             // x tracking new register event
-            if (utmSoucre && utmSoucre === 'x') {
+            if (source === 'x') {
                 // x tracking new register event
                 window.twq('event', 'tw-p5atg-p5dbn', {});
             } else {
