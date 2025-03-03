@@ -22,7 +22,6 @@ registerChild('main');
 registerChild('footer');
 const loading = ref(true);
 const gameLoading = ref(false);
-const newbiePopup = ref(false);
 
 const handleLineCallback = async () => {
     const params = new URLSearchParams(window.location.search);
@@ -142,19 +141,19 @@ const handleGameLoading = (value) => {
 
 onMounted(async () => {
     // 清除localstorage內的token，只存放在session storage
-    localStorage.removeItem('token');
-
-    const token = sessionStorage.getItem('token');
-    if (token) {
-        const parseToken = JSON.parse(token);
-        await handleUserProfile(parseToken);
-    } else {
-        await handleLineCallback();
+    if (localStorage.getItem('token')) {
+        localStorage.removeItem('token');
     }
-    await nextTick(() => {
-        newbiePopup.value = true;
-    });
 
+    if (!uStore.isLoggin) {
+        const token = sessionStorage.getItem('token');
+        if (token) {
+            const parseToken = JSON.parse(token);
+            await handleUserProfile(parseToken);
+        } else {
+            await handleLineCallback();
+        }
+    }
     chatStore.start();
 });
 </script>

@@ -19,20 +19,6 @@ const { registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
 const experienceGame = constant.GameType.Experience;
-const newGameImages = [
-    {
-        image: new URL(
-            '@/assets/images/play-now/game/zeus.webp',
-            import.meta.url
-        )
-    },
-    {
-        image: new URL(
-            '@/assets/images/play-now/game/mahjong.webp',
-            import.meta.url
-        )
-    }
-];
 
 const { officialProfile, isDuplicateLogin } = storeToRefs(useUserInfoStore());
 
