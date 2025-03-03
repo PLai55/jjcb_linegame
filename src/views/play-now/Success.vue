@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
@@ -19,11 +19,11 @@ onMounted(() => {
         }
     }, 1000);
 
-    let utm = localStorage.getItem('utm');
+    let utm = localStorage.getItem('utm_source');
 
     if (utm.utm == 'x') {
         window.twq('event', 'tw-p5atg-p5ir4', {});
-    }else {
+    } else {
         fbq('track', 'Purchase', {});
     }
 });
