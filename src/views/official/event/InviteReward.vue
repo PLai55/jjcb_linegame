@@ -1,17 +1,17 @@
 <script setup>
-import SectionContent from '@/components/event/SectionContent.vue';
-import EventTimeRange from '@/components/event/EventTimeRange.vue';
+import { invite, listForEvent } from '@/api/event';
 import EventRewrdTable from '@/components/event/EventRewrdTable.vue';
-import { storeToRefs } from 'pinia';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { Copy } from 'lucide-vue-next';
-import { useClipboard } from '@/vue-hooks/useClipboard';
-import { listForEvent, invite } from '@/api/event';
-import { computed, onMounted, reactive, ref } from 'vue';
-import constant from '@/utils/constant';
-import { format } from 'date-fns';
-import { useAvatar } from '@/vue-hooks/useAvatar';
+import EventTimeRange from '@/components/event/EventTimeRange.vue';
+import SectionContent from '@/components/event/SectionContent.vue';
 import Pagination from '@/components/visuals/Pagination.vue';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
+import { useAvatar } from '@/vue-hooks/useAvatar';
+import { useClipboard } from '@/vue-hooks/useClipboard';
+import { format } from 'date-fns';
+import { Copy } from 'lucide-vue-next';
+import { storeToRefs } from 'pinia';
+import { computed, onMounted, reactive, ref } from 'vue';
 
 const events = [
     {
@@ -58,7 +58,8 @@ const events = [
             {
                 label: '範例1：',
                 items: [
-                    '晶晶的朋友阿財第一次儲值 50 元；之後又再儲值 50 元，因為未達成活動門檻，故晶晶無法獲得活動獎勵。'
+                    '晶晶的朋友阿財第一次儲值 50 元；之後又再儲值 50 元，因為未達成活動門檻，故晶晶無法獲得活動獎勵。',
+                    '後續阿財一次儲值 150 元，因為達到單筆儲值滿 100 元的門檻，晶晶可獲得 200 寶幣。'
                 ]
             },
             {
@@ -90,10 +91,7 @@ const { isLoggin, officialProfile } = storeToRefs(useUserInfoStore());
 const bindInviteCode = ref(officialProfile.value.bindInviteCode);
 const inviteList = ref([]);
 
-const pageInfo = reactive({
-    pageSize: 12,
-    currentPage: 1
-});
+const pageInfo = reactive({ pageSize: 12, currentPage: 1 });
 
 const inviteCount = computed(() => {
     const inviteLimit = 20;
