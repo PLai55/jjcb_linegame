@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, useTemplateRef, watch } from 'vue';
+import { ref, computed, onMounted, useTemplateRef, watch, reactive } from 'vue';
 import { add } from '@/api/friend';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -22,6 +22,8 @@ const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
 const showFriendPopup = ref(false);
 const activeIndex = ref(null);
+
+const popupPosition = ref({});
 // 取得公頻訊息
 const publicMessages = computed(() => {
     return chatStore.messages.publicChannel;
@@ -50,6 +52,14 @@ const sendPublicMessage = () => {
 const showUserOptions = (index) => {
     showFriendPopup.value = !showFriendPopup.value;
     activeIndex.value = index;
+
+    const avatar = event.currentTarget;
+    const rect = avatar.getBoundingClientRect();
+
+    popupPosition.value = {
+        top: `${rect.bottom + window.scrollY}px`,
+        left: `${rect.left + window.scrollX}px`
+    };
 };
 
 const closeUserOptions = () => {
@@ -171,31 +181,35 @@ onMounted(async () => {
                                     class="w-12 h-12 rounded-full object-cover"
                                 />
                             </div>
-                            <div
-                                v-show="
-                                    showFriendPopup &&
-                                    !isSelf(message) &&
-                                    activeIndex === index
-                                "
-                                class="friend-popup flex flex-col items-center w-20 bg-white absolute left-0 top-14 rounded shadow-lg z-50"
-                            >
-                                <button
-                                    class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
-                                    @click="startPrivateChat(message)"
-                                >
-                                    私訊
-                                </button>
-                                <button
-                                    v-if="
-                                        !isAlreadyFriend(message.sender_id) &&
-                                        isEnabledPrivateMessage
+                            <Teleport to="body">
+                                <div
+                                    v-show="
+                                        showFriendPopup &&
+                                        !isSelf(message) &&
+                                        activeIndex === index
                                     "
-                                    class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
-                                    @click="addFriend(message)"
+                                    class="friend-popup flex flex-col items-center w-20 bg-white absolute rounded shadow-lg z-50"
+                                    :style="popupPosition"
                                 >
-                                    加好友
-                                </button>
-                            </div>
+                                    <button
+                                        class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                        @click="startPrivateChat(message)"
+                                    >
+                                        私訊
+                                    </button>
+                                    <button
+                                        v-if="
+                                            !isAlreadyFriend(
+                                                message.sender_id
+                                            ) && isEnabledPrivateMessage
+                                        "
+                                        class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                        @click="addFriend(message)"
+                                    >
+                                        加好友
+                                    </button>
+                                </div>
+                            </Teleport>
                         </div>
                     </div>
 
