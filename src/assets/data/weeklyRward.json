@@ -65,5 +65,27 @@
         { "seq_id": 10000722, "nickname": "黑黑的段文昌", "reward": 15600 },
         { "seq_id": 10000723, "nickname": "滑滑的馬青山", "reward": 33800 },
         { "seq_id": 10000724, "nickname": "短短的蔣知非", "reward": 50000 }
+    ],
+    "5": [
+        { "seq_id": 10000005, "nickname": "金金阿財", "reward": 26900 },
+        { "seq_id": 10000726, "nickname": "悶悶的賴敬亭", "reward": 53100 },
+        { "seq_id": 10000727, "nickname": "香噴的龐若水", "reward": 83800 },
+        { "seq_id": 10000015, "nickname": "咪嚕", "reward": 60600 },
+        { "seq_id": 10000729, "nickname": "金金的毛地壇", "reward": 34300 },
+        { "seq_id": 10000730, "nickname": "深深的史西風", "reward": 65100 },
+        { "seq_id": 10000731, "nickname": "軟軟的徐青雲", "reward": 50300 },
+        { "seq_id": 10000732, "nickname": "紅紅的李紫霞", "reward": 81000 },
+        { "seq_id": 4, "nickname": "鄭大喵", "reward": 16700 },
+        { "seq_id": 10000734, "nickname": "新新的魏梅蘭", "reward": 11500 },
+        { "seq_id": 10000735, "nickname": "平平的方致遠", "reward": 68000 },
+        { "seq_id": 10000736, "nickname": "亮亮的張明德", "reward": 20800 },
+        { "seq_id": 10000737, "nickname": "舊舊的翟湖光", "reward": 54900 },
+        { "seq_id": 10000007, "nickname": "十五少", "reward": 99100 },
+        { "seq_id": 10000739, "nickname": "紫紫的馮仲淹", "reward": 84900 },
+        { "seq_id": 10000740, "nickname": "銀銀的龐振中", "reward": 53400 },
+        { "seq_id": 10000013, "nickname": "五五六八八", "reward": 79400 },
+        { "seq_id": 2, "nickname": "香香君", "reward": 44200 },
+        { "seq_id": 10000008, "nickname": "小兔擠OuO", "reward": 87700 },
+        { "seq_id": 10000738, "nickname": "爽爽的許希望", "reward": 9800 }
     ]
 }
