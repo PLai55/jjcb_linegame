@@ -40,16 +40,17 @@ npm run dev
 
 ## Production 打包步驟
 
-1. 安裝專案 package
-
-```bash
-npm install
-```
-
-2. 啟動專案
-
 ```bash
 npm run build:dev // for memberapi.9453vip.com
 npm run build:uat // for lineplaymemberapi.9453vip
 npm run build:prod // for linegame.9453vip.com
+```
+
+## 其它
+
+```bash
+執行npm run build:prod時 會打包index_tracking.html
+
+index_base.html // 不帶廣告追蹤碼script
+index_tracking.html //含廣告追蹤碼script
 ```
