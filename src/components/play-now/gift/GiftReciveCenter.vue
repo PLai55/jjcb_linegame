@@ -26,7 +26,7 @@ const getGiftList = async () => {
                     id: d.id,
                     time: d.send_time,
                     giverName: d.giver_nickname,
-                    amount: d.gift_content.amount_apy,
+                    amount: d.gift_content.amount_pay,
                     status: d.status,
                     isExpired: d.is_expired
                 };
