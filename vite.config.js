@@ -3,6 +3,7 @@ import { defineConfig, loadEnv } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { resolve } from 'node:path';
 import fs from 'fs';
+import { createHtmlPlugin } from 'vite-plugin-html';
 
 // import compression from 'vite-plugin-compression';
 // import { visualizer } from 'rollup-plugin-visualizer';
@@ -27,6 +28,7 @@ export default defineConfig(({ mode }) => {
             : resolve(__dirname, 'index_base.html');
 
     return {
+        root: resolve(__dirname),
         plugins: [
             vue(),
             {
@@ -51,7 +53,17 @@ export default defineConfig(({ mode }) => {
                         console.log(`Renamed ${sourceFile} to ${targetFile}`);
                     }
                 }
-            }
+            },
+
+            createHtmlPlugin({
+                // 指定入口 HTML 文件
+                entry: '/src/main.js',
+                // 開發時將根路徑映射到指定的 HTML
+                template:
+                    env.VITE_APP_ENV === 'production'
+                        ? 'index_tracking.html'
+                        : 'index_base.html'
+            })
             // 兩種壓縮配置，需要時才開啟
             // compression({
             //     algorithm: 'gzip',
