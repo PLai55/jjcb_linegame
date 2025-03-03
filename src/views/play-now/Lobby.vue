@@ -1,16 +1,16 @@
 <script setup>
-import { nextTick, onMounted, ref, watch } from 'vue';
-import { lineLogin, getLineToken, getLineUserProfile } from '@/api/account';
+import { getLineToken, getLineUserProfile, lineLogin } from '@/api/account';
+import LobbyFooter from '@/components/play-now/main-template/LobbyFooter';
 import LobbyHeader from '@/components/play-now/main-template/LobbyHeader';
 import MainContent from '@/components/play-now/main-template/MainContent';
-import LobbyFooter from '@/components/play-now/main-template/LobbyFooter';
-import { useLoading } from '@/vue-hooks/useLoading';
-import { useRouter } from 'vue-router';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { storeToRefs } from 'pinia';
-import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { showReminder } from '@/components/play-now/popup/popupService';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
+import { useLoading } from '@/vue-hooks/useLoading';
+import { storeToRefs } from 'pinia';
+import { nextTick, onMounted, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const uStore = useUserInfoStore();
@@ -111,6 +111,7 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         const { is_new } = res.data.data;
 
         if (is_new) {
+            // x tracking new register event
             if (payload.utm == 'x') {
                 // x tracking new register event
                 window.twq('event', 'tw-p5atg-p5dbn', {});
@@ -120,10 +121,6 @@ const handleLineLogin = async (tokenResult, userProfile) => {
                     status: '成功'
                 });
             }
-        }
-
-        if (localStorage.getItem('utm_source')) {
-            localStorage.removeItem('utm_source');
         }
     } catch (err) {
         const { code } = err.response.data;

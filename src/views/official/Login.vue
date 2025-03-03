@@ -1,17 +1,17 @@
 <script setup>
-import AOS from 'aos';
-import { LaptopMinimalCheck } from 'lucide-vue-next';
-import EventDialog from '@/components/visuals/Dialog/EventDialog.vue';
-import { onMounted, ref } from 'vue';
 import {
-    lineLogin,
     getLineToken,
     getLineUserProfile,
-    lineAuth
+    lineAuth,
+    lineLogin
 } from '@/api/account';
+import EventDialog from '@/components/visuals/Dialog/EventDialog.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useRouter } from 'vue-router';
 import { openPlayNow } from '@/utils/common';
+import AOS from 'aos';
+import { LaptopMinimalCheck } from 'lucide-vue-next';
+import { onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
 
 const images = [
     new URL('@/assets/images/official/slogan_01.png', import.meta.url).href,
@@ -245,9 +245,6 @@ const handleLineLogin = async (tokenResult, userProfile) => {
                     status: '成功'
                 });
             }
-        }
-        if (localStorage.getItem('utm_source')) {
-            localStorage.removeItem('utm_source');
         }
     } catch (err) {
         console.error(err);
