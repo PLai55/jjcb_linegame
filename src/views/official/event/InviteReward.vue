@@ -248,7 +248,7 @@ onMounted(async () => {
                             >
                                 <img
                                     alt=""
-                                    class="w-fit h-16 border border-white rounded-full p-0.5"
+                                    class="w-16 xs:w-fit h-16 border border-white rounded-full p-0.5"
                                     :src="getAvatar(f.avatar, f.user_seq_id)"
                                 />
                                 <div class="flex flex-col">
