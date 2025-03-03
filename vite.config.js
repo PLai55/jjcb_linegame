@@ -21,6 +21,7 @@ import { createHtmlPlugin } from 'vite-plugin-html';
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd());
 
+    // 開發環境使用index_dev.html，生產環境使用index.html
     const htmlPath =
         env.VITE_APP_ENV === 'production'
             ? resolve(__dirname, 'index_tracking.html')
@@ -35,7 +36,12 @@ export default defineConfig(({ mode }) => {
                 name: 'rename-html',
                 closeBundle() {
                     const outputDir = resolve(__dirname, 'dist');
-                    const sourceFile = resolve(outputDir, htmlPath);
+                    const sourceFile = resolve(
+                        outputDir,
+                        env.VITE_APP_ENV === 'production'
+                            ? 'index_tracking.html'
+                            : 'index_base.html'
+                    );
                     const targetFile = resolve(outputDir, 'index.html');
 
                     // 如果輸出的檔案不是 index.html，重新命名
@@ -44,6 +50,7 @@ export default defineConfig(({ mode }) => {
                         sourceFile !== targetFile
                     ) {
                         fs.renameSync(sourceFile, targetFile);
+                        console.log(`Renamed ${sourceFile} to ${targetFile}`);
                     }
                 }
             },
