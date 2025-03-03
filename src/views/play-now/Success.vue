@@ -21,7 +21,7 @@ onMounted(() => {
 
     let utm = localStorage.getItem('utm_source');
 
-    if (utm.utm == 'x') {
+    if (utm === 'x') {
         window.twq('event', 'tw-p5atg-p5ir4', {});
     } else {
         fbq('track', 'Purchase', {});

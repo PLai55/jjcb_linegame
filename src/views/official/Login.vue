@@ -234,9 +234,10 @@ const handleLineLogin = async (tokenResult, userProfile) => {
 
         const { is_new } = res.data.data;
 
+        const utmSoucre = localStorage.getItem('utm_source');
         if (is_new) {
             // x tracking new register event
-            if (payload.utm == 'x') {
+            if (utmSoucre && utmSoucre === 'x') {
                 // x tracking new register event
                 window.twq('event', 'tw-p5atg-p5dbn', {});
             } else {
@@ -258,15 +259,8 @@ const isShowReminderDialog = () => {
     }
 };
 
-const handleQrCodeImage = () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (
-        urlParams.get('utm_source') === 'x' &&
-        urlParams.get('utm_medium') === 'cpc' &&
-        urlParams.get('utm_campaign') === 'alwayson'
-    ) {
-        localStorage.setItem('utm_source', 'x');
-
+const handleQrCodeImage = (source) => {
+    if (source === 'x') {
         return new URL(
             '@/assets/images/official/qrcode-utm.png',
             import.meta.url
@@ -276,6 +270,10 @@ const handleQrCodeImage = () => {
 };
 
 onMounted(async () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const source = urlParams.get('utm_source')?.toLocaleLowerCase();
+    localStorage.setItem('utm_source', 'x');
+
     const token = sessionStorage.getItem('token');
     if (token) {
         const parseToken = JSON.parse(token);
@@ -284,6 +282,7 @@ onMounted(async () => {
         await handleLineCallback();
     }
     AOS.init();
+    handleQrCodeImage(source);
     startImageRotation();
     isShowReminderDialog();
 });
