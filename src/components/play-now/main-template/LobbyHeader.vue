@@ -435,7 +435,7 @@ onActivated(() => {
                             {{ formatWithCommas(officialProfile.amountFree) }}
                         </div>
                     </div>
-                    <div class="w-full">
+                    <div v-if="officialProfile.isFortuneGold" class="w-full">
                         <div
                             class="will-change-transform absolute -top-6 -left-24 z-10"
                         >
