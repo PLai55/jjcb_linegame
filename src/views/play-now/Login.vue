@@ -1,14 +1,19 @@
 <script setup>
-import { ref, provide, shallowRef, defineAsyncComponent, onMounted } from 'vue';
-import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
-import { Headset } from 'lucide-vue-next';
-import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
-import { useRouter } from 'vue-router';
-import { lineAuth } from '@/api/account';
+import { lineAuth, lineLogin } from '@/api/account';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { getUserDevice } from '@/utils/common';
+import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
+import liff from '@line/liff';
+import { Headset } from 'lucide-vue-next';
+import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
+import { useRouter } from 'vue-router';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 
+const uStore = useUserInfoStore();
+const { setLineProfile, setOfficialProfile } = uStore;
 const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
 
@@ -35,21 +40,92 @@ const closeAdultAlert = () => {
 
 provide('closeAdultAlert', closeAdultAlert);
 
-const loginForPlay = async () => {
+const handleLogin = async () => {
     try {
-        const token = sessionStorage.getItem('token');
-        if (!token) {
-            // 設置 sessionStorage， beforeEach允許進入
-            sessionStorage.setItem('isLoggingIn', 'true');
-            await lineAuth();
-            return;
-        }
+        const isMobile = getUserDevice() === 'mobile';
 
-        router.push('/play-now/lobby');
+        if (isMobile) {
+            // 初始化 LIFF
+            await liff.init({
+                liffId: '2006698562-oWrmjAwn',
+                withLoginOnExternalBrowser: true
+            });
+
+            if (!liff.isLoggedIn()) {
+                liff.login();
+            }
+            await handleLineLogin();
+            router.push('/play-now/lobby');
+        } else {
+            lineAuth();
+        }
     } catch (err) {
+        console.error('登入處理失敗:', err);
+    }
+};
+
+const handleLineLogin = async () => {
+    const profile = await liff.getProfile();
+    const idToken = liff.getIDToken();
+    const accessToken = liff.getAccessToken();
+    sessionStorage.setItem('token', accessToken);
+
+    const payload = {
+        device_id: '',
+        id_token: idToken,
+        line_user_profile: {
+            displayName: profile.displayName,
+            userId: profile.userId,
+            pictureUrl: profile.pictureUrl,
+            statusMessage: profile.statusMessage
+        },
+        platform_code: '00000000-0000-0000-0000-000000000000',
+        utm: localStorage.getItem('utm') || ''
+    };
+
+    try {
+        const res = await lineLogin(payload);
+        uStore.setOfficialProfile(res.data.data);
+        uStore.isLoggin = true;
+
+        const { is_new } = res.data.data;
+
+        if (is_new) {
+            // x tracking new register event
+            if (payload.utm == 'x') {
+                // x tracking new register event
+                window.twq('event', 'tw-p5atg-p5dbn', {});
+            } else {
+                fbq('track', 'CompleteRegistration', {
+                    content_name: '會員註冊',
+                    status: '成功'
+                });
+            }
+        }
+    } catch (err) {
+        const { code } = err.response.data;
+        if (code === constant.ResponseCode.ErrorCodeAccountDisabled) {
+            await showReminder(constant.ErrorCodeMessage[code]);
+            window.location.href = '/play-now/login';
+        }
         console.error(err);
     }
 };
+// const loginForPlay = async () => {
+//     try {
+//         const token = sessionStorage.getItem('token');
+//         if (!token) {
+//             // 設置 sessionStorage， beforeEach允許進入
+//             sessionStorage.setItem('isLoggingIn', 'true');
+//             await lineAuth();
+//             return;
+//         }
+
+//         router.push('/play-now/lobby');
+//     } catch (err) {
+//         console.error(err);
+//     }
+// };
 // Line 客服
 const openCustomerService = () => {
     // LINE URL
@@ -72,7 +148,7 @@ const openCustomerService = () => {
     }
 };
 
-onMounted(() => {
+onMounted(async () => {
     // 處理動畫
     setTimeout(() => {
         lineBtnInAnimate.value = true;
@@ -103,7 +179,7 @@ onMounted(() => {
                         :size="'medium'"
                         :color="'lineGreen'"
                         :text="'馬上玩'"
-                        :btnFn="loginForPlay"
+                        :btnFn="handleLogin"
                     />
                 </Transition>
             </div>

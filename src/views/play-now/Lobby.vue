@@ -6,9 +6,10 @@ import MainContent from '@/components/play-now/main-template/MainContent';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { getUserDevice } from '@/utils/common';
 import constant from '@/utils/constant';
 import { useLoading } from '@/vue-hooks/useLoading';
-import { nextTick, onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
@@ -64,7 +65,7 @@ const fetchLineToken = async (code) => {
 };
 
 const handleUserProfile = async (tokenResult) => {
-    const accessToken = tokenResult.access_token;
+    const accessToken = tokenResult.access_token || tokenResult;
     try {
         const response = await getLineUserProfile(accessToken);
         if (response.data) {
@@ -145,7 +146,8 @@ onMounted(async () => {
         localStorage.removeItem('token');
     }
 
-    if (!uStore.isLoggin) {
+    const isMobile = getUserDevice() === 'mobile';
+    if (!uStore.isLoggin && !isMobile) {
         const token = sessionStorage.getItem('token');
         if (token) {
             const parseToken = JSON.parse(token);
