@@ -3,10 +3,7 @@ import { X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import { ref, watch, nextTick } from 'vue';
 
-const props = defineProps({
-    title: String,
-    withCloseUI: Boolean
-});
+const props = defineProps({ title: String, withCloseUI: Boolean });
 const emit = defineEmits(['close', 'afterLeave']);
 
 const visible = defineModel();
@@ -50,64 +47,68 @@ watch(
 
 <template>
     <Teleport to="body">
-        <Transition name="fade" @after-leave="$emit('afterLeave')">
-            <div
-                v-if="visible"
-                class="fixed inset-0 z-30 backdrop-blur-sm bg-gray-200/20"
-                @click="closePopup"
-            ></div>
-        </Transition>
+        <div class="relative">
+            <Transition name="fade" @after-leave="$emit('afterLeave')">
+                <div
+                    v-if="visible"
+                    class="fixed inset-0 z-30 backdrop-blur-sm bg-gray-200/20"
+                    @click="closePopup"
+                ></div>
+            </Transition>
 
-        <Transition
-            enter-active-class="animate__animated animate__zoomIn animate__faster"
-            leave-active-class="animate__animated animate__zoomOut animate__faster"
-            @after-leave="$emit('afterLeave')"
-        >
-            <div
-                v-if="visible"
-                class="popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 m-auto h-fit"
+            <Transition
+                enter-active-class="animate__animated animate__zoomIn animate__faster"
+                leave-active-class="animate__animated animate__zoomOut animate__faster"
+                @after-leave="$emit('afterLeave')"
             >
-                <div class="relative mb-10">
-                    <div
-                        class="popup-header absolute -top-6 left-1/2 -translate-x-1/2 w-2/3 flex justify-center items-center"
-                    >
+                <div
+                    v-if="visible"
+                    class="popup max-w-430 w-3/4 mx-auto fixed z-50 inset-0 m-auto h-90dvh overflow-y-auto pb-10"
+                >
+                    <div class="mb-4">
                         <div
-                            class="title-wrapper flex items-center justify-center"
+                            class="popup-header fixed top-0 left-1/2 -translate-x-1/2 w-2/3 flex justify-center items-center"
                         >
-                            <span class="font-black tracking-wider py-2">
-                                {{ title }}
-                            </span>
+                            <div
+                                class="title-wrapper flex items-center justify-center"
+                            >
+                                <span class="font-black tracking-wider py-2">
+                                    {{ title }}
+                                </span>
+                            </div>
                         </div>
                     </div>
+                    <slot name="content"></slot>
+                    <slot name="footer"></slot>
                 </div>
-                <slot name="content"></slot>
-                <slot name="footer"></slot>
-            </div>
-        </Transition>
+            </Transition>
 
-        <Transition enter-active-class="animate__animated animate__fadeInUp">
-            <div
-                v-if="withCloseUI"
-                v-show="footerInAnimate"
-                class="close-footer w-full h-[80px] fixed bottom-0 left-0 flex justify-center items-center flex-row z-50"
+            <Transition
+                enter-active-class="animate__animated animate__fadeInUp"
             >
-                <Transition
-                    leave-active-class="animate__animated animate__bounceOut"
+                <div
+                    v-if="withCloseUI"
+                    v-show="footerInAnimate"
+                    class="close-footer w-full h-[80px] absolute bottom-0 flex justify-center items-center z-50"
                 >
-                    <div
-                        v-show="!closeBtnOutAnimate"
-                        class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
+                    <Transition
+                        leave-active-class="animate__animated animate__bounceOut"
                     >
-                        <button type="button" @click="closePopup">
-                            <X
-                                :stroke-width="4"
-                                class="w-[24px] h-[24px] text-[#7f3f02]"
-                            />
-                        </button>
-                    </div>
-                </Transition>
-            </div>
-        </Transition>
+                        <div
+                            v-show="!closeBtnOutAnimate"
+                            class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center text-[#f2f1f3] rounded-full"
+                        >
+                            <button type="button" @click="closePopup">
+                                <X
+                                    :stroke-width="4"
+                                    class="w-[24px] h-[24px] text-[#7f3f02]"
+                                />
+                            </button>
+                        </div>
+                    </Transition>
+                </div>
+            </Transition>
+        </div>
     </Teleport>
 </template>
 
