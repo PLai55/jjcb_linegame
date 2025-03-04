@@ -1,15 +1,15 @@
 <script setup>
-import { ref, defineAsyncComponent, onMounted, reactive, computed } from 'vue';
-import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { give, info } from '@/api/gift';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import constant from '@/utils/constant';
-import { showReminder } from '@/components/play-now/popup/popupService';
-import { formatWithCommas } from '@/utils/common';
+import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { useChatUtils } from '@/composables/useChatUtils';
-import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
+import { showReminder } from '@/components/play-now/popup/popupService';
+import { useChatUtils } from '@/composables/useChatUtils';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { formatWithCommas } from '@/utils/common';
+import constant from '@/utils/constant';
+import { ChevronDown, ChevronUp } from 'lucide-vue-next';
+import { computed, defineAsyncComponent, onMounted, reactive, ref } from 'vue';
 
 const chatUtils = useChatUtils();
 
@@ -62,15 +62,6 @@ const isBindPhone = computed(
     () => uStore.officialProfile.vip >= 1 && uStore.officialProfile.phone !== ''
 );
 
-const handleGiftAmount = () => {
-    const numValue = parseFloat(giftAmount.value) || 0;
-    if (!giftAmount.value || numValue < sendGiftInfo.baseGiftAmount) {
-        giftAmount.value = sendGiftInfo.baseGiftAmount;
-    } else if (numValue > sendGiftInfo.giftAmountLimit) {
-        giftAmount.value = sendGiftInfo.giftAmountLimit;
-    }
-};
-
 const openGiftDescription = () => {
     emit(
         'openPopupMidair',
@@ -107,9 +98,7 @@ const openSetGiftPassword = () => {
         'openPopupMidair',
         '設定贈禮密碼',
         defineAsyncComponent(() => import('./SetGiftPassword.vue')),
-        {
-            navigateToPage: props.navigateToPage
-        }
+        { navigateToPage: props.navigateToPage }
     );
 };
 
@@ -280,7 +269,9 @@ const closeSendGiftPasswordPopup = () => {
 };
 
 onMounted(async () => {
-    await getInfo();
+    if (isEnabledSendGift.value) {
+        await getInfo();
+    }
 
     if (props?.pageData?.sender_name) {
         reciver.value = props.pageData;
@@ -333,6 +324,7 @@ onMounted(async () => {
                     v-model.trim="formattedGiftAmount"
                     :max="sendGiftInfo.giftAmountLimit"
                     :min="sendGiftInfo.baseGiftAmount"
+                    :disabled="!isEnabledSendGift"
                     @input="handleInput"
                 />
                 <div class="text-[#ec8a0c]">
