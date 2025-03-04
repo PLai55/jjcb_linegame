@@ -1,6 +1,7 @@
 <script setup>
 import { lineAuth, lineLogin } from '@/api/account';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getUserDevice } from '@/utils/common';
@@ -13,7 +14,6 @@ import { useRouter } from 'vue-router';
 const appVersion = import.meta.env.VITE_APP_VERSION;
 
 const uStore = useUserInfoStore();
-const { setLineProfile, setOfficialProfile } = uStore;
 const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
 
@@ -42,12 +42,13 @@ provide('closeAdultAlert', closeAdultAlert);
 
 const handleLogin = async () => {
     try {
+        showLoading();
         const isMobile = getUserDevice() === 'mobile';
 
         if (isMobile) {
             // 初始化 LIFF
             await liff.init({
-                liffId: '2006698562-oWrmjAwn',
+                liffId: import.meta.env.VITE_LIFF_ID,
                 withLoginOnExternalBrowser: true
             });
 
@@ -61,6 +62,8 @@ const handleLogin = async () => {
         }
     } catch (err) {
         console.error('登入處理失敗:', err);
+    } finally {
+        hideLoading();
     }
 };
 

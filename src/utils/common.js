@@ -5,6 +5,12 @@ export const openPlayNow = () => {
     const windowHeight = 900;
     const left = (screen.width - windowWidth) / 2;
     const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=0,left=${left}`;
+    const isMobile = getUserDevice() === 'mobile';
+
+    if (isMobile) {
+        window.location.href = `https://liff.line.me/${import.meta.env.VITE_LIFF_ID}`;
+        return;
+    }
     if (playNowWindow && !playNowWindow.closed) {
         // 如果視窗存在，直接聚焦
         playNowWindow.focus();
