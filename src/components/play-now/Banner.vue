@@ -1,54 +1,43 @@
 <script setup>
-import { onMounted } from 'vue';
+import { eventList } from '@/api/event';
+import constant from '@/utils/constant';
 import { Volume2 } from 'lucide-vue-next';
+import { onMounted, ref } from 'vue';
 import { Carousel, Navigation, Slide } from 'vue3-carousel';
 import 'vue3-carousel/dist/carousel.css';
 
 const emit = defineEmits(['componentLoaded']);
 
-const banners = [
-    {
-        image: new URL(
-            '@/assets/images/play-now/banner/banner_1.png',
-            import.meta.url
-        ),
-        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/BirkinChallenge`
-    },
-    {
-        image: new URL(
-            '@/assets/images/play-now/banner/banner_2.png',
-            import.meta.url
-        ),
-        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/WeeklyLottery`
-    },
-    {
-        image: new URL(
-            '@/assets/images/play-now/banner/banner_3.jpg',
-            import.meta.url
-        ),
-        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/InviteReward`
-    },
-    {
-        image: new URL(
-            '@/assets/images/play-now/banner/banner_4.jpg',
-            import.meta.url
-        ),
-        link: 'https://www.facebook.com/photo?fbid=122211593600185873&set=pb.61555576194905.-2207520000'
-    },
-    {
-        image: new URL(
-            '@/assets/images/play-now/banner/banner_5.jpg',
-            import.meta.url
-        ),
-        link: 'https://www.instagram.com/p/DGjxhLPS38R/'
-    }
-];
+const banners = ref([]);
 
 const announcements = [
     '金金財寶娛樂城例行性維護於每周二 10:00 ~ 12:00 柏金包活動開始囉，詳情請於金金財寶官網 linegame.9453vip.com 查閱 喜從天降! 天天玩，週週送高額寶幣!'
 ];
 
-onMounted(() => {
+async function getEventList() {
+    try {
+        const result = await eventList();
+
+        const { code, data } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            const list = data
+                ?.reduce((acc, cur) => {
+                    if (cur.event_pic !== '') {
+                        acc.push(cur);
+                    }
+                    return acc;
+                }, [])
+                .sort((a, b) => a.sid - b.sid);
+
+            banners.value = list;
+        }
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+onMounted(async () => {
+    await getEventList();
     emit('componentLoaded');
 });
 </script>
@@ -57,8 +46,8 @@ onMounted(() => {
     <div id="banner" class="max-w-inherit w-full mt-14 h-fit">
         <Carousel :autoplay="3000" :wrap-around="true">
             <Slide v-for="(banner, index) in banners" :key="`banner__${index}`">
-                <a :href="banner.link" target="_blank">
-                    <img :src="banner.image" alt="" />
+                <a :href="banner.event_link" target="_blank">
+                    <img :src="banner.event_pic" alt="" />
                 </a>
             </Slide>
 

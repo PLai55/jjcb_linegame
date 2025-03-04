@@ -27,7 +27,7 @@
         @apply w-full mx-auto h-dvh;
     }
     .content {
-        max-height: calc(100dvh - 250px);
+        max-height: calc(100dvh - 220px);
         @apply w-full mx-auto h-dvh;
     }
     .private-content {
