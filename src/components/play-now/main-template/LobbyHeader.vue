@@ -1,34 +1,32 @@
 <script setup>
-import {
-    ref,
-    shallowRef,
-    defineAsyncComponent,
-    onMounted,
-    watch,
-    provide,
-    nextTick,
-    onActivated,
-    onUnmounted,
-    computed,
-    markRaw
-} from 'vue';
+import { exchangeCoin } from '@/api/game';
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
-import FortuneGoldPopup from '@/components/play-now/popup/FortuneGoldPopup.vue';
 import BindPhonePopup from '@/components/play-now/popup/BindPhonePopup.vue';
+import FortuneGoldPopup from '@/components/play-now/popup/FortuneGoldPopup.vue';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { BGMPlay, BGMStop, isBGMPlaying } from '@/utils/bgmManager';
+import { formatWithCommas } from '@/utils/common';
+import {
+    defaultInit,
+    isSoundsOpen,
+    normalBtnSound
+} from '@/utils/soundsManager';
 import { useAvatar } from '@/vue-hooks/useAvatar';
 import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
-import { isBGMPlaying, BGMPlay, BGMStop } from '@/utils/bgmManager';
-import {
-    normalBtnSound,
-    isSoundsOpen,
-    defaultInit
-} from '@/utils/soundsManager';
-import { formatWithCommas } from '@/utils/common';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
-import { exchangeCoin } from '@/api/game';
-import { is } from 'date-fns/locale';
+import {
+    computed,
+    defineAsyncComponent,
+    markRaw,
+    nextTick,
+    onActivated,
+    onMounted,
+    provide,
+    ref,
+    shallowRef,
+    watch
+} from 'vue';
 
 const item = shallowRef([
     {
@@ -425,7 +423,7 @@ onActivated(() => {
                         {{ formatWithCommas(officialProfile.amountPay) }}
                     </div>
                 </div>
-                <div class="user-money h-5 flex items-center w-full">
+                <div class="user-money h-5 flex items-center w-full relative">
                     <div class="flex gap-x-1 items-center" @click="openTopup">
                         <div class="icon-money w-4 h-4">
                             <img
@@ -437,7 +435,7 @@ onActivated(() => {
                             {{ formatWithCommas(officialProfile.amountFree) }}
                         </div>
                     </div>
-                    <div v-if="officialProfile.isFortuneGold" class="w-full">
+                    <div class="w-full">
                         <div
                             class="will-change-transform absolute -top-6 -left-24 z-10"
                         >
@@ -564,7 +562,8 @@ onActivated(() => {
 
 <style scoped>
 .lobby-header {
-    background-image: linear-gradient(to bottom, #431515, #43151500),
+    background-image:
+        linear-gradient(to bottom, #431515, #43151500),
         linear-gradient(to bottom, rgba(69, 34, 1, 0.48), rgba(69, 34, 1, 0));
     transform: translateZ(0);
 
