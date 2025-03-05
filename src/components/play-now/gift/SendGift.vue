@@ -133,7 +133,9 @@ const openGiftPwdPopup = async () => {
     }
 
     if (uStore.officialProfile.giftStatus !== constant.GiftStatus.enabled) {
-        await showReminder('請先設定贈禮密碼');
+        await showReminder('請先設定贈禮密碼').then(() => {
+            openSetGiftPassword();
+        });
         return;
     }
 
