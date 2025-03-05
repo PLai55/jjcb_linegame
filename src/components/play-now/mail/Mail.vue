@@ -1,18 +1,18 @@
 <script setup>
+import { del, list, read } from '@/api/mail';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import MailItem from './MailItem.vue';
-import { showReminder } from '../popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { onMounted, reactive, ref, watch } from 'vue';
 import MailContent from '@/components/play-now/mail/MailContent.vue';
 import Divider from '@/components/play-now/other/Divider.vue';
-import { list, read, del } from '@/api/mail';
 import Pagination from '@/components/visuals/Pagination.vue';
-import { format } from 'date-fns';
 import { useMailUtils } from '@/composables/useMailUtils';
-import constant from '@/utils/constant';
-import ReceivePopup from '../popup/ReceivePopup.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
+import { format } from 'date-fns';
+import { onMounted, reactive, ref, watch } from 'vue';
+import { showReminder } from '../popup/popupService';
+import ReceiveMailPopup from '../popup/ReceiveMailPopup.vue';
+import MailItem from './MailItem.vue';
 
 defineProps({
     activeTabProp: Number,
@@ -202,7 +202,7 @@ onMounted(async () => {
         @refresh-mail-list="getMailList"
         @receive-mail="handleReceiveRewards"
     />
-    <ReceivePopup
+    <ReceiveMailPopup
         v-model="isReceivePopup"
         :receive-mail-items="receiveMailItems"
         @refesh-mail-list="getMailList"

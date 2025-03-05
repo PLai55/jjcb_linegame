@@ -21,3 +21,13 @@ export const listForEvent = async () => {
 export const eventList = async () => {
     return fetchService.get(`${path}/list`);
 };
+
+// 取得活動搖錢樹目前狀態
+export const moneyTreeInfo = async () => {
+    return fetchService.post(`${path}/moneytree/info`);
+};
+
+// 領取搖錢樹
+export const moneyTreereceive = async () => {
+    return fetchService.post(`${path}/moneytree/receive`);
+};

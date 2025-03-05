@@ -1,20 +1,21 @@
 <script setup>
-import {
-    ref,
-    shallowRef,
-    defineAsyncComponent,
-    onMounted,
-    computed,
-    markRaw
-} from 'vue';
-import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import PopupBox from '@/components/feedback/PopupBox';
+import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import OpenChatButton from '@/components/play-now/chat/OpenChatButton.vue';
 import FooterIcon from '@/components/play-now/FooterIcon';
-import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
+import {
+    computed,
+    defineAsyncComponent,
+    markRaw,
+    onMounted,
+    ref,
+    shallowRef
+} from 'vue';
+import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
 const menuItems = shallowRef([
     {
@@ -68,6 +69,15 @@ const menuItems = shallowRef([
         vip: 0
     }
 ]);
+
+const moneyTreeItem = shallowRef({
+    content: markRaw(
+        defineAsyncComponent(
+            () => import('@/components/play-now/moneyTree/MoneyTree.vue')
+        )
+    ),
+    title: '幸運搖錢樹'
+});
 
 const chatItem = shallowRef({
     icon: 'chat',
@@ -211,7 +221,8 @@ onMounted(async () => {
 
 <template>
     <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
-        <div class="absolute right-0 bottom-20">
+        <div class="flex flex-col gap-y-8 absolute right-0 bottom-20">
+            <OpenMoneyTree />
             <OpenChatButton @open-chat="openPopup(chatItem)" />
         </div>
         <div class="footer-menu w-full h-[70px] relative bg-top-center">
