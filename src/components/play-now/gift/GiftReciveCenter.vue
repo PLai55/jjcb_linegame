@@ -1,13 +1,12 @@
 <script setup>
-import { ref, onMounted } from 'vue';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { format } from 'date-fns';
 import { list, receive } from '@/api/gift';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { showReminder } from '@/components/play-now/popup/popupService';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
-import { showReminder } from '@/components/play-now/popup/popupService';
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { is } from 'date-fns/locale';
+import { format } from 'date-fns';
+import { onMounted, ref } from 'vue';
 
 const { updateCoin } = useUserInfoStore();
 
@@ -21,16 +20,18 @@ const getGiftList = async () => {
 
         const { data } = result.data;
         const recivedList =
-            data?.map((d) => {
-                return {
-                    id: d.id,
-                    time: d.send_time,
-                    giverName: d.giver_nickname,
-                    amount: d.gift_content.amount_pay,
-                    status: d.status,
-                    isExpired: d.is_expired
-                };
-            }) || [];
+            data
+                ?.map((d) => {
+                    return {
+                        id: d.id,
+                        time: d.send_time,
+                        giverName: d.giver_nickname,
+                        amount: d.gift_content.amount_pay,
+                        status: d.status,
+                        isExpired: d.is_expired
+                    };
+                })
+                .sort((a, b) => new Date(b.time) - new Date(a.time)) || [];
 
         myReceivedGiftList.value = recivedList;
     } catch (err) {
