@@ -8,7 +8,7 @@ import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { useLoading } from '@/vue-hooks/useLoading';
-import { nextTick, onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
@@ -102,11 +102,12 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
 
+        const source = localStorage.getItem('utm_source');
         const { is_new } = res.data.data;
 
-        if (is_new) {
+        if (is_new && source) {
             // x tracking new register event
-            if (payload.utm == 'x') {
+            if (source === 'x') {
                 // x tracking new register event
                 window.twq('event', 'tw-p5atg-p5dbn', {});
             } else {
