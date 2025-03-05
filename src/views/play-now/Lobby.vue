@@ -106,7 +106,6 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         const { is_new } = res.data.data;
 
         if (is_new && source) {
-            // x tracking new register event
             if (source === 'x') {
                 // x tracking new register event
                 window.twq('event', 'tw-p5atg-p5dbn', {});
