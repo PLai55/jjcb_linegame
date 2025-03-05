@@ -230,7 +230,6 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         const { is_new } = res.data.data;
 
         if (is_new && source) {
-            console.log(source);
             // x tracking new register event
             if (source === 'x') {
                 // x tracking new register event
