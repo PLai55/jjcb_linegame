@@ -114,21 +114,7 @@ const handleLineLogin = async () => {
         console.error(err);
     }
 };
-// const loginForPlay = async () => {
-//     try {
-//         const token = sessionStorage.getItem('token');
-//         if (!token) {
-//             // 設置 sessionStorage， beforeEach允許進入
-//             sessionStorage.setItem('isLoggingIn', 'true');
-//             await lineAuth();
-//             return;
-//         }
 
-//         router.push('/play-now/lobby');
-//     } catch (err) {
-//         console.error(err);
-//     }
-// };
 // Line 客服
 const openCustomerService = () => {
     // LINE URL

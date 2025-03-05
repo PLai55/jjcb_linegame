@@ -1,16 +1,9 @@
 <script setup>
-import {
-    getLineToken,
-    getLineUserProfile,
-    lineAuth,
-    lineLogin
-} from '@/api/account';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useLineLogin } from '@/composables/useLineLogin';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
 
 const images = [
     new URL('@/assets/images/official/slogan_01.png', import.meta.url).href,
@@ -134,116 +127,13 @@ const games = [
     }
 ];
 
-const uStore = useUserInfoStore();
-const router = useRouter();
-
+const { handleLineCallback, handleUserProfile } = useLineLogin();
 const currentImageIndex = ref(0);
 
 const startImageRotation = () => {
     setInterval(() => {
         currentImageIndex.value = (currentImageIndex.value + 1) % images.length;
     }, 3000);
-};
-
-const handleLineCallback = async () => {
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get('code');
-
-    if (!code) {
-        return;
-    }
-
-    try {
-        const tokenResult = await fetchLineToken(code);
-        if (tokenResult) {
-            sessionStorage.setItem('token', JSON.stringify(tokenResult));
-            await handleUserProfile(tokenResult, router);
-        }
-    } catch (err) {
-        console.error(err);
-    }
-};
-
-const fetchLineToken = async (code) => {
-    const clientId = import.meta.env.VITE_LINE_CLIENT_ID;
-    const clientSecret = import.meta.env.VITE_LINE_CLIENT_SECRET;
-    const redirectUri = window.location.pathname.includes('/play-now')
-        ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
-        : import.meta.env.VITE_LINE_REDIRECT_URI;
-
-    try {
-        const result = await getLineToken({
-            grant_type: 'authorization_code',
-            code: code,
-            redirect_uri: redirectUri,
-            client_id: clientId,
-            client_secret: clientSecret
-        });
-
-        return result.data;
-    } catch (err) {
-        console.error(err);
-    }
-};
-
-const handleUserProfile = async (tokenResult) => {
-    const accessToken = tokenResult.access_token;
-
-    try {
-        const response = await getLineUserProfile(accessToken);
-        // 如果登入成功
-        if (response.data) {
-            uStore.setLineProfile(response.data);
-            await handleLineLogin(tokenResult, response.data);
-            // 清除 query string
-            router.replace({ path: window.location.pathname, query: {} });
-            return;
-        }
-
-        // 如果失敗，轉到LINE重新登入
-        await lineAuth();
-    } catch (err) {
-        console.error(err);
-    }
-};
-
-const handleLineLogin = async (tokenResult, userProfile) => {
-    const payload = {
-        device_id: '',
-        id_token: tokenResult.id_token,
-        line_user_profile: {
-            displayName: userProfile.displayName,
-            userId: userProfile.userId,
-            pictureUrl: userProfile.pictureUrl,
-            statusMessage: userProfile.statusMessage
-        },
-        utm: localStorage.getItem('utm_source') || '',
-        platform_code: '00000000-0000-0000-0000-000000000000' // 暫時固定
-    };
-
-    try {
-        const res = await lineLogin(payload);
-        uStore.setOfficialProfile(res.data.data);
-        uStore.isLoggin = true;
-
-        const source = localStorage.getItem('utm_source');
-        const { is_new } = res.data.data;
-
-        if (is_new) {
-            // x tracking new register event
-            if (source === 'x') {
-                // x tracking new register event
-                window.twq('event', 'tw-p5atg-p5dbn', {});
-            } else {
-                fbq('track', 'CompleteRegistration', {
-                    content_name: '會員註冊',
-                    status: '成功'
-                });
-            }
-        }
-    } catch (err) {
-        console.error(err);
-    }
 };
 
 const handleQrCodeImage = (source) => {
