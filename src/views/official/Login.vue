@@ -147,10 +147,6 @@ const handleQrCodeImage = (source) => {
 };
 
 onMounted(async () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const source = urlParams.get('utm_source')?.toLocaleLowerCase();
-    localStorage.setItem('utm_source', 'x');
-
     const token = sessionStorage.getItem('token');
     if (token) {
         const parseToken = JSON.parse(token);
@@ -158,8 +154,15 @@ onMounted(async () => {
     } else {
         await handleLineCallback();
     }
-    AOS.init();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const source = urlParams.get('utm_source')?.toLocaleLowerCase();
+    if (source) {
+        localStorage.setItem('utm_source', source);
+    }
     handleQrCodeImage(source);
+
+    AOS.init();
     startImageRotation();
 });
 </script>
