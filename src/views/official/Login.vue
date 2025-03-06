@@ -5,14 +5,14 @@ import {
     lineAuth,
     lineLogin
 } from '@/api/account';
+import qrcodeUtm from '@/assets/images/official/qrcode-utm.png';
+import qrcode from '@/assets/images/official/qrcode.png';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import qrcode from '@/assets/images/official/qrcode.png';
-import qrcodeUtm from '@/assets/images/official/qrcode-utm.png';
 
 const images = [
     new URL('@/assets/images/official/slogan_01.png', import.meta.url).href,
@@ -234,11 +234,12 @@ const handleLineLogin = async (tokenResult, userProfile) => {
 
         const source = localStorage.getItem('utm_source');
         const { is_new } = res.data.data;
-
+        twq('event', 'tw-p5atg-p8b35', {});
         if (is_new && source) {
             if (source === 'x') {
                 // x tracking new register event
-                window.twq('event', 'tw-p5atg-p5dbn', {});
+                twq('event', 'tw-p5atg-p5dbn', {});
+                console.log('x tracking new register event');
             } else {
                 fbq('track', 'CompleteRegistration', {
                     content_name: '會員註冊',

@@ -104,7 +104,7 @@ const handleLineLogin = async (tokenResult, userProfile) => {
 
         const source = localStorage.getItem('utm_source');
         const { is_new } = res.data.data;
-
+        twq('event', 'tw-p5atg-p8b35', {});
         if (is_new && source) {
             if (source === 'x') {
                 // x tracking new register event
