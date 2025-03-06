@@ -141,16 +141,6 @@ const startImageRotation = () => {
     }, 3000);
 };
 
-const handleQrCodeImage = (source) => {
-    if (source === 'x') {
-        return new URL(
-            '@/assets/images/official/qrcode-utm.png',
-            import.meta.url
-        ).href;
-    }
-    return new URL('@/assets/images/official/qrcode.png', import.meta.url).href;
-};
-
 onMounted(async () => {
     const token = sessionStorage.getItem('token');
     if (token) {

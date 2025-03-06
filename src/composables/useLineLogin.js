@@ -64,8 +64,6 @@ export function useLineLogin() {
             if (response.data) {
                 uStore.setLineProfile(response.data);
                 await handleLineLogin(tokenResult, response.data);
-                // 清除 query string
-                router.replace({ path: window.location.pathname, query: {} });
                 return;
             }
 
