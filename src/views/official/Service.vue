@@ -1,4 +1,5 @@
 <script setup>
+import DividerMini from '@/components/official/DividerMini';
 import AntiFraud from '@/components/official/service/AntiFraud.vue';
 import BanList from '@/components/official/service/BanList.vue';
 import Documents from '@/components/official/service/Documents.vue';
@@ -7,7 +8,6 @@ import Privacy from '@/components/official/service/Privacy.vue';
 import Rules from '@/components/official/service/Rules.vue';
 import Terms from '@/components/official/service/Terms.vue';
 import Tabs from '@/components/official/Tabs.vue';
-import DividerMini from '@/components/visuals/DividerMini';
 import router from '@/router';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';

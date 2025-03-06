@@ -1,5 +1,5 @@
 <script setup>
-import DividerMini from '@/components/visuals/DividerMini';
+import DividerMini from '@/components/official/DividerMini';
 import AOS from 'aos';
 import { onMounted } from 'vue';
 
