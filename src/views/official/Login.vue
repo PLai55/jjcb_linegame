@@ -364,36 +364,3 @@ onMounted(async () => {
         </section>
     </main>
 </template>
-
-<style scoped>
-.diveder-mini {
-    width: 88px;
-    height: 8px;
-    background-color: #fbc323;
-    position: relative;
-    left: calc(50% - 44px);
-    top: 0;
-}
-
-.qr-code {
-    background-size: contain;
-    background-repeat: no-repeat;
-    width: 300px;
-    height: 300px;
-}
-
-.fade-enter-active,
-.fade-leave-active {
-    transition: opacity 1s ease-in-out;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-    opacity: 0;
-}
-
-.fade-enter-to,
-.fade-leave-from {
-    opacity: 1;
-}
-</style>
