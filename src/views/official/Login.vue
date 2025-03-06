@@ -1,10 +1,11 @@
 <script setup>
+import qrcodeUtm from '@/assets/images/official/qrcode-utm.png';
+import qrcode from '@/assets/images/official/qrcode.png';
 import { useLineLogin } from '@/composables/useLineLogin';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
-import { onMounted, ref } from 'vue';
-
+import { computed, onMounted, ref } from 'vue';
 const images = [
     new URL('@/assets/images/official/slogan_01.png', import.meta.url).href,
     new URL('@/assets/images/official/slogan_05.png', import.meta.url).href
@@ -129,6 +130,10 @@ const games = [
 
 const { handleLineCallback, handleUserProfile } = useLineLogin();
 const currentImageIndex = ref(0);
+const utmSource = ref('');
+const qrCodeImage = computed(() => {
+    return utmSource.value === 'x' ? qrcodeUtm : qrcode;
+});
 
 const startImageRotation = () => {
     setInterval(() => {
@@ -147,10 +152,6 @@ const handleQrCodeImage = (source) => {
 };
 
 onMounted(async () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const source = urlParams.get('utm_source')?.toLocaleLowerCase();
-    localStorage.setItem('utm_source', 'x');
-
     const token = sessionStorage.getItem('token');
     if (token) {
         const parseToken = JSON.parse(token);
@@ -158,8 +159,17 @@ onMounted(async () => {
     } else {
         await handleLineCallback();
     }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let source = urlParams.get('utm_source')?.toLocaleLowerCase();
+    if (source) {
+        localStorage.setItem('utm_source', source);
+        utmSource.value = source;
+    } else {
+        utmSource.value = localStorage.getItem('utm_source') || '';
+    }
+
     AOS.init();
-    handleQrCodeImage(source);
     startImageRotation();
 });
 </script>
@@ -208,7 +218,7 @@ onMounted(async () => {
                 class="hidden absolute top-12 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-28 w-2/4 min-w-full lg:flex justify-center items-center mx-auto gap-x-6 bg-jackpot03 bg-center bg-no-repeat"
             >
                 <div class="flex flex-col w-fit items-center gap-y-2">
-                    <img class="w-28 h-28" :src="handleQrCodeImage()" alt="" />
+                    <img class="w-28 h-28" :src="qrCodeImage" alt="" />
                     <span class="text-lightYellow text-lg">掃描LINE登入</span>
                 </div>
                 <span class="text-2xl text-lightYellow">或</span>

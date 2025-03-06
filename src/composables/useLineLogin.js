@@ -97,12 +97,14 @@ export function useLineLogin() {
 
             const source = localStorage.getItem('utm_source');
             const { is_new } = res.data.data;
+            // x test event
+            twq('event', 'tw-p5atg-p8b35', {});
 
-            if (is_new) {
-                // x tracking new register event
+            if (is_new && source) {
                 if (source === 'x') {
                     // x tracking new register event
-                    window.twq('event', 'tw-p5atg-p5dbn', {});
+                    twq('event', 'tw-p5atg-p5dbn', {});
+                    console.log('x tracking new register event');
                 } else {
                     fbq('track', 'CompleteRegistration', {
                         content_name: '會員註冊',
