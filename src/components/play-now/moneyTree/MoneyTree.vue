@@ -1,5 +1,6 @@
 <script setup>
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import { showReceivePopup } from '@/composables/useReceivePopup';
 import { X } from 'lucide-vue-next';
 import { computed } from 'vue';
 const emit = defineEmits(['receive']);

@@ -28,6 +28,6 @@ export const moneyTreeInfo = async () => {
 };
 
 // 領取搖錢樹
-export const moneyTreereceive = async () => {
+export const moneyTreeReceive = async () => {
     return fetchService.post(`${path}/moneytree/receive`);
 };

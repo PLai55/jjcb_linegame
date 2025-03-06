@@ -1,10 +1,13 @@
 <script setup>
-import { moneyTreeInfo, moneyTreereceive } from '@/api/event';
+import { moneyTreeInfo, moneyTreeReceive } from '@/api/event';
+import { showReceivePopup } from '@/composables/useReceivePopup';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { format } from 'date-fns';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import MoneyTree from './MoneyTree.vue';
 
+const { updateCoin } = useUserInfoStore();
 const isOpen = ref(false);
 const reminderTime = ref(null);
 const formattedTime = computed(() => {
@@ -36,10 +39,21 @@ async function getMoneyTreeInfo() {
 
 async function receiveMoney() {
     try {
-        const result = await moneyTreereceive();
+        const result = await moneyTreeReceive();
         const { code, data } = result.data;
         if (code === constant.ResponseCode.Success) {
-            console.log(data);
+            const { next_receive_sec, add_amount_free, add_amount_pay } = data;
+
+            const attached = [
+                {
+                    amount_free: add_amount_free,
+                    amount_pay: add_amount_pay
+                }
+            ];
+            showReceivePopup(attached);
+            reminderTime.value = next_receive_sec;
+            updateCountdown();
+            await updateCoin();
         }
     } catch (error) {
         console.error(error);
@@ -80,7 +94,10 @@ onUnmounted(() => {
             />
             <span class="text-xs text-warmBeige">搖錢樹</span>
         </button>
-        <div class="absolute -bottom-5 left-0">
+        <div
+            class="absolute -bottom-5"
+            :class="[formattedTime === '可領取' ? 'left-2' : 'left-0']"
+        >
             <span
                 class="text-sm font-bold border-2 border-white rounded-xl p-0.5 bg-gradient-to-r from-gray-500 to-gray-300 text-red-500 [text-shadow:_0.5px_0.5px_0.5px_#ffa7a6,_1px_1px_1px_#ffa7a6]"
             >
