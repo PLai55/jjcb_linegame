@@ -341,7 +341,13 @@ onMounted(async () => {
         </div>
         <div class="element">
             <div>可贈分數總數：</div>
-            <div>{{ formatWithCommas(sendGiftInfo.giftAmountLimit, 2) }}</div>
+            <div>
+                {{
+                    sendGiftInfo.giftAmountLimit === -1
+                        ? '無上限'
+                        : formatWithCommas(sendGiftInfo.giftAmountLimit, 2)
+                }}
+            </div>
         </div>
         <div class="element">
             <div>凍結分數總數：</div>
