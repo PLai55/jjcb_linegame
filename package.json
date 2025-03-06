@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@line/liff": "^2.25.0",
-    "agora-rtm-sdk": "^2.2.0",
     "animate.css": "^4.1.1",
     "aos": "^2.3.4",
     "axios": "^1.7.2",
