@@ -1,7 +1,7 @@
 <script setup>
-import AOS from 'aos';
-import OperateRecursiveList from '@/components/official/operate/OperateRecursiveList.vue';
 import operate from '@/assets/data/operate.json';
+import OperateRecursiveList from '@/components/official/operate/OperateRecursiveList.vue';
+import AOS from 'aos';
 import { onMounted } from 'vue';
 
 const VIPTable = {
@@ -164,5 +164,3 @@ onMounted(() => {
         </section>
     </section>
 </template>
-
-<style scoped></style>

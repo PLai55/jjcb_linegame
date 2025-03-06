@@ -3,7 +3,8 @@ import { logout } from '@/api/account';
 import { invite } from '@/api/event';
 import { modify } from '@/api/member';
 import { verifyRewardCode } from '@/api/reward';
-import BaseList from '@/components/visuals/BaseList.vue';
+import BaseList from '@/components/official/BaseList.vue';
+import { useClipboard } from '@/composables/useClipboard';
 import { useLineLogin } from '@/composables/useLineLogin';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -13,7 +14,6 @@ import {
     validateNickName
 } from '@/utils/common';
 import constant from '@/utils/constant';
-import { useClipboard } from '@/vue-hooks/useClipboard';
 import { Copy, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';

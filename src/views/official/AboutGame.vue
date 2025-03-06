@@ -1,10 +1,10 @@
 <script setup>
-import Tabs from '@/components/visuals/Tabs.vue';
-import constant from '@/utils/constant';
-import { computed, nextTick, onMounted, ref } from 'vue';
-import AOS from 'aos';
-import { useRoute } from 'vue-router';
 import { getGameList } from '@/api/game';
+import Tabs from '@/components/official/Tabs.vue';
+import constant from '@/utils/constant';
+import AOS from 'aos';
+import { computed, nextTick, onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
 const route = useRoute();
 
 const activeTab = ref(constant.GameTypeList[0]);

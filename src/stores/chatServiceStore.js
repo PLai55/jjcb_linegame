@@ -1,8 +1,6 @@
 import { defineStore } from 'pinia';
-import { ref, reactive } from 'vue';
+import { reactive, ref } from 'vue';
 import { useUserInfoStore } from './useUserInfoStore';
-import constant from '@/utils/constant';
-import { showReminder } from '@/components/play-now/popup/popupService';
 
 export const useChatServiceStore = defineStore('chatService', () => {
     const uStore = useUserInfoStore();

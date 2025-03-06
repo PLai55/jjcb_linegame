@@ -1,16 +1,16 @@
 <script setup>
-import { computed, defineAsyncComponent, ref } from 'vue';
-import { add, del, confrim } from '@/api/friend';
+import { add, confrim, del } from '@/api/friend';
 import { search } from '@/api/member';
-import { useChatUtils } from '@/composables/useChatUtils';
-import { useAvatar } from '@/vue-hooks/useAvatar';
-import constant from '@/utils/constant';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { showReminder } from '@/components/play-now/popup/popupService';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useAvatar } from '@/composables/useAvatar';
+import { useChatUtils } from '@/composables/useChatUtils';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
-import { showLoading, hideLoading } from '@/components/feedback/loadingService';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
+import { computed, defineAsyncComponent, ref } from 'vue';
 const { getAvatar } = useAvatar();
 const {
     getFriendList,

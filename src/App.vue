@@ -1,9 +1,9 @@
 <script setup>
-import RegisterDialog from '@/components/visuals/Dialog/RegisterDialog.vue';
-import { ChevronUp } from 'lucide-vue-next';
+import RegisterDialog from '@/components/official/Dialog/RegisterDialog.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { RouterView, useRoute } from 'vue-router';
+import { ChevronUp } from 'lucide-vue-next';
 import { computed } from 'vue';
+import { RouterView, useRoute } from 'vue-router';
 import { openPlayNow } from './utils/common';
 
 const route = useRoute();

@@ -1,6 +1,4 @@
 <script setup>
-import VipinfoElement from './VipInfoElement.vue';
-import Divider from '@/components/play-now/Divider.vue';
 import vip0 from '@/assets/images/play-now/vip/vip-00.png';
 import vip1 from '@/assets/images/play-now/vip/vip-01.png';
 import vip2 from '@/assets/images/play-now/vip/vip-02.png';
@@ -8,22 +6,15 @@ import vip3 from '@/assets/images/play-now/vip/vip-03.png';
 import vip4 from '@/assets/images/play-now/vip/vip-04.png';
 import vip5 from '@/assets/images/play-now/vip/vip-05.png';
 import vip6 from '@/assets/images/play-now/vip/vip-06.png';
+import Divider from '@/components/play-now/Divider.vue';
+import { formatWithCommas } from '@/utils/common';
+import VipinfoElement from './VipInfoElement.vue';
 
 const props = defineProps({
     activeTabProp: Number
 });
 
 const emit = defineEmits(['openPopupMidair', 'close']);
-
-// 處理千分號的函數
-const formatNumber = (num) => {
-    if (typeof num !== 'number' || isNaN(num)) {
-        console.warn('formatNumber received invalid number:', num);
-        console.trace(); // 這會顯示調用堆疊
-        return '0';
-    }
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-};
 
 const questions = [
     {
@@ -53,7 +44,7 @@ const vipElements = [
     {
         image: vip0,
         requireAmount: '–', // VIP 點數
-        vipCoin: formatNumber(50000), // 發財金
+        vipCoin: formatWithCommas(50000, 0), // 發財金
         giftAmount: '–', // 贈禮額度
         giftServiceFee: '–', // 贈禮服務費
         openGame: '體驗', // 開啟遊戲
@@ -63,7 +54,7 @@ const vipElements = [
     {
         image: vip1,
         requireAmount: '綁定手機',
-        vipCoin: formatNumber(100000),
+        vipCoin: formatWithCommas(100000, 0),
         giftAmount: '–/僅限收禮',
         giftServiceFee: '–',
         openGame: '體驗',
@@ -73,7 +64,7 @@ const vipElements = [
     {
         image: vip2,
         requireAmount: '首儲',
-        vipCoin: formatNumber(150000),
+        vipCoin: formatWithCommas(150000, 0),
         giftAmount: '10萬',
         giftServiceFee: '2%',
         openGame: '所有遊戲',
@@ -82,8 +73,8 @@ const vipElements = [
     },
     {
         image: vip3,
-        requireAmount: formatNumber(1000),
-        vipCoin: formatNumber(200000),
+        requireAmount: formatWithCommas(1000, 0),
+        vipCoin: formatWithCommas(200000, 0),
         giftAmount: '50萬',
         giftServiceFee: '2%',
         openGame: '所有遊戲',
@@ -92,8 +83,8 @@ const vipElements = [
     },
     {
         image: vip4,
-        requireAmount: formatNumber(5000),
-        vipCoin: formatNumber(300000),
+        requireAmount: formatWithCommas(5000, 0),
+        vipCoin: formatWithCommas(300000, 0),
         giftAmount: '200萬',
         giftServiceFee: '1.5%',
         openGame: '所有遊戲',
@@ -102,8 +93,8 @@ const vipElements = [
     },
     {
         image: vip5,
-        requireAmount: formatNumber(10000),
-        vipCoin: formatNumber(500000),
+        requireAmount: formatWithCommas(10000, 0),
+        vipCoin: formatWithCommas(500000, 0),
         giftAmount: '無上限',
         giftServiceFee: '1.5%',
         openGame: '所有遊戲',
@@ -112,8 +103,8 @@ const vipElements = [
     },
     {
         image: vip6,
-        requireAmount: formatNumber(30000),
-        vipCoin: formatNumber(1000000),
+        requireAmount: formatWithCommas(30000, 0),
+        vipCoin: formatWithCommas(1000000, 0),
         giftAmount: '無上限',
         giftServiceFee: '1%',
         openGame: '所有遊戲',

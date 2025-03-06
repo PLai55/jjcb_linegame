@@ -1,17 +1,16 @@
 <script setup>
-import { ref, onMounted, nextTick, computed, watch } from 'vue';
-import { Lock } from 'lucide-vue-next';
-import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
-import Banner from '@/components/play-now/Banner';
-import Loading from '@/components/feedback/Loading.vue';
-import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
-import router from '@/router';
-import { useLoading } from '@/vue-hooks/useLoading';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { storeToRefs } from 'pinia';
 import * as api from '@/api/game';
-import constant from '@/utils/constant';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import Banner from '@/components/play-now/Banner';
+import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
+import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
+import { useLoading } from '@/composables/useLoading';
+import router from '@/router';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
+import { Lock } from 'lucide-vue-next';
+import { storeToRefs } from 'pinia';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { showReminder } from '../popup/popupService';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
