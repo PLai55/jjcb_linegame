@@ -1,19 +1,15 @@
 <script setup>
-import { lineAuth } from '@/api/account';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import { useLineLogin } from '@/composables/useLineLogin';
 import { useLocalStorage } from '@/composables/useLocalStorage';
-import { getUserDevice } from '@/utils/common';
-import liff from '@line/liff';
 import { Headset } from 'lucide-vue-next';
 import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
 import { useRouter } from 'vue-router';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 
-const { handleLineLogin } = useLineLogin();
+const { handleLineLogin, handleLogin } = useLineLogin();
 
 const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
@@ -41,32 +37,34 @@ const closeAdultAlert = () => {
 
 provide('closeAdultAlert', closeAdultAlert);
 
-const handleLogin = async () => {
-    try {
-        showLoading();
-        const isMobile = getUserDevice() === 'mobile';
+// const handleLogin = async () => {
+//     try {
+//         showLoading();
+//         const isMobile = getUserDevice() === 'mobile';
 
-        if (isMobile) {
-            // 初始化 LIFF
-            await liff.init({
-                liffId: import.meta.env.VITE_LIFF_ID,
-                withLoginOnExternalBrowser: true
-            });
+//         if (isMobile) {
+//             // 初始化 LIFF
+//             await liff.init({
+//                 liffId: import.meta.env.VITE_LIFF_ID
+//             });
 
-            if (!liff.isLoggedIn()) {
-                liff.login();
-            }
-            await handleLineLogin();
-            router.push('/play-now/lobby');
-        } else {
-            lineAuth();
-        }
-    } catch (err) {
-        console.error('登入處理失敗:', err);
-    } finally {
-        hideLoading();
-    }
-};
+//             if (!liff.isLoggedIn()) {
+//                 liff.login({
+//                     redirectUri:
+//                         'https://memberapi.9453vip.ngrok.app/play-now/lobby'
+//                 });
+//             }
+//             // await handleLineLogin();
+//             // router.push('/play-now/lobby');
+//         } else {
+//             lineAuth();
+//         }
+//     } catch (err) {
+//         console.error('登入處理失敗:', err);
+//     } finally {
+//         hideLoading();
+//     }
+// };
 
 // Line 客服
 const openCustomerService = () => {

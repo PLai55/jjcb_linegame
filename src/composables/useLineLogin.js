@@ -5,11 +5,34 @@ import {
     lineLogin
 } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useRouter } from 'vue-router';
+import { getUserDevice } from '@/utils/common';
+import liff from '@line/liff';
 
 export function useLineLogin() {
     const uStore = useUserInfoStore();
-    const router = useRouter();
+    const isMobile = getUserDevice() === 'mobile';
+
+    async function handleLogin() {
+        if (isMobile) {
+            await handleMobileLogin();
+        } else {
+            await lineAuth();
+        }
+    }
+
+    async function handleMobileLogin() {
+        try {
+            await liff.init({
+                liffId: import.meta.env.VITE_LIFF_ID
+            });
+
+            if (!liff.isLoggedIn()) {
+                liff.login();
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
 
     async function handleLineCallback() {
         const params = new URLSearchParams(window.location.search);
@@ -85,7 +108,7 @@ export function useLineLogin() {
                 statusMessage: userProfile.statusMessage
             },
             utm: localStorage.getItem('utm_source') || '',
-            platform_code: '00000000-0000-0000-0000-000000000000' // 暫時固定
+            platform_code: '00000000-0000-0000-0000-000000000001' // 暫時固定
         };
 
         try {
@@ -115,5 +138,10 @@ export function useLineLogin() {
         }
     }
 
-    return { handleLineCallback, handleUserProfile, handleLineLogin };
+    return {
+        handleLineCallback,
+        handleUserProfile,
+        handleLineLogin,
+        handleLogin
+    };
 }

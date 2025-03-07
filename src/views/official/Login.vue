@@ -142,13 +142,13 @@ const startImageRotation = () => {
 };
 
 onMounted(async () => {
-    const token = sessionStorage.getItem('token');
-    if (token) {
-        const parseToken = JSON.parse(token);
-        await handleUserProfile(parseToken);
-    } else {
-        await handleLineCallback();
-    }
+    // const token = sessionStorage.getItem('token');
+    // if (token) {
+    //     const parseToken = JSON.parse(token);
+    //     await handleUserProfile(parseToken);
+    // } else {
+    //     await handleLineCallback();
+    // }
 
     const urlParams = new URLSearchParams(window.location.search);
     let source = urlParams.get('utm_source')?.toLocaleLowerCase();
