@@ -169,13 +169,16 @@ onMounted(() => {
             >
                 <!-- 特大圖片 -->
                 <div class="col-span-2 row-span-2">
-                    <div class="relative" @click="goToGame(currentGameList[0])">
+                    <div
+                        class="relative hover:-translate-y-2 transition-all duration-500"
+                        @click="goToGame(currentGameList[0])"
+                    >
                         <button type="button">
                             <img
                                 :src="currentGameList[0].image"
                                 alt=""
                                 loading="eager"
-                                class="w-60 h-60 cursor-pointer drop-shadow-xl"
+                                class="w-60 h-60 game-icon"
                             />
                         </button>
                         <div
@@ -183,6 +186,7 @@ onMounted(() => {
                             class="absolute top-0 left-0"
                         >
                             <img
+                                class="rounded-t-3xl"
                                 src="@/assets/images/play-now/experience.png"
                                 alt=""
                             />
@@ -201,13 +205,16 @@ onMounted(() => {
 
                 <!-- 其他小圖片 -->
                 <div v-for="game in currentGameList.slice(1)" :key="game.id">
-                    <div class="relative" @click="goToGame(game)">
+                    <div
+                        class="relative hover:-translate-y-2 transition-all duration-500"
+                        @click="goToGame(game)"
+                    >
                         <button type="button">
                             <img
                                 loading="eager"
                                 :src="game.image"
                                 alt=""
-                                class="h-28 w-28 cursor-pointer drop-shadow-xl"
+                                class="h-28 w-28 game-icon"
                             />
                         </button>
                         <div
@@ -215,6 +222,7 @@ onMounted(() => {
                             class="absolute top-0 left-0"
                         >
                             <img
+                                class="rounded-t-3xl"
                                 src="@/assets/images/play-now/experience.png"
                                 alt=""
                             />
