@@ -142,14 +142,6 @@ const startImageRotation = () => {
 };
 
 onMounted(async () => {
-    // const token = sessionStorage.getItem('token');
-    // if (token) {
-    //     const parseToken = JSON.parse(token);
-    //     await handleUserProfile(parseToken);
-    // } else {
-    //     await handleLineCallback();
-    // }
-
     const urlParams = new URLSearchParams(window.location.search);
     let source = urlParams.get('utm_source')?.toLocaleLowerCase();
     if (source) {
@@ -157,6 +149,14 @@ onMounted(async () => {
         utmSource.value = source;
     } else {
         utmSource.value = localStorage.getItem('utm_source') || '';
+    }
+
+    const token = sessionStorage.getItem('token');
+    if (token) {
+        const parseToken = JSON.parse(token);
+        await handleUserProfile(parseToken);
+    } else {
+        await handleLineCallback();
     }
 
     AOS.init();

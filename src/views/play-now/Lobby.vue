@@ -7,13 +7,11 @@ import { useLoading } from '@/composables/useLoading';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getUserDevice } from '@/utils/common';
-import liff from '@line/liff';
 import { onMounted, ref, watch } from 'vue';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 
-const { handleLineCallback, handleUserProfile, handleLineLogin } =
-    useLineLogin();
+const { handleLineCallback, handleUserProfile } = useLineLogin();
 
 const uStore = useUserInfoStore();
 const chatStore = useChatServiceStore();
@@ -42,35 +40,18 @@ onMounted(async () => {
     if (localStorage.getItem('token')) {
         localStorage.removeItem('token');
     }
+
     const isMobile = getUserDevice() === 'mobile';
-
-    if (isMobile) {
-        await liff.init({
-            liffId: import.meta.env.VITE_LIFF_ID
-        });
-
-        if (liff.isLoggedIn()) {
-            const profile = await liff.getProfile();
-            uStore.setLineProfile(profile);
-
-            const tokenResult = {
-                id_token: liff.getIDToken(),
-                accesstoken: liff.getAccessToken()
-            };
-
-            handleLineLogin(tokenResult, profile);
-        }
-    } else {
-        if (!uStore.isLoggin) {
-            const token = sessionStorage.getItem('token');
-            if (token) {
-                const parseToken = JSON.parse(token);
-                await handleUserProfile(parseToken);
-            } else {
-                await handleLineCallback();
-            }
+    if (!uStore.isLoggin && !isMobile) {
+        const token = sessionStorage.getItem('token');
+        if (token) {
+            const parseToken = JSON.parse(token);
+            await handleUserProfile(parseToken);
+        } else {
+            await handleLineCallback();
         }
     }
+
     chatStore.start();
 });
 </script>

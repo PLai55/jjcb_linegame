@@ -4,6 +4,8 @@ import {
     lineAuth,
     lineLogin
 } from '@/api/account';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getUserDevice } from '@/utils/common';
 import liff from '@line/liff';
@@ -16,21 +18,39 @@ export function useLineLogin() {
         if (isMobile) {
             await handleMobileLogin();
         } else {
+            console.log('123');
             await lineAuth();
         }
     }
 
     async function handleMobileLogin() {
         try {
+            showLoading();
             await liff.init({
                 liffId: import.meta.env.VITE_LIFF_ID
             });
 
             if (!liff.isLoggedIn()) {
                 liff.login();
+            } else {
+                const userProfile = await liff.getProfile();
+                const idToken = liff.getIDToken();
+                const tokenResult = {
+                    access_token: idToken,
+                    id_token: idToken
+                };
+
+                if (userProfile) {
+                    uStore.setLineProfile(userProfile);
+                    await handleLineLogin(tokenResult, userProfile);
+                }
+
+                router.push('/play-now/lobby');
             }
         } catch (err) {
             console.error(err);
+        } finally {
+            hideLoading();
         }
     }
 
@@ -108,7 +128,7 @@ export function useLineLogin() {
                 statusMessage: userProfile.statusMessage
             },
             utm: localStorage.getItem('utm_source') || '',
-            platform_code: '00000000-0000-0000-0000-000000000001' // 暫時固定
+            platform_code: '00000000-0000-0000-0000-000000000000' // 暫時固定
         };
 
         try {

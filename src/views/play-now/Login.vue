@@ -5,16 +5,13 @@ import { useLineLogin } from '@/composables/useLineLogin';
 import { useLocalStorage } from '@/composables/useLocalStorage';
 import { Headset } from 'lucide-vue-next';
 import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
-import { useRouter } from 'vue-router';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
-
-const { handleLineLogin, handleLogin } = useLineLogin();
+const { handleLogin } = useLineLogin();
 
 const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
 
-const router = useRouter();
 const showAdultAlert = ref(null);
 const currentTitle = ref(null);
 const currentContent = shallowRef(null);
@@ -36,35 +33,6 @@ const closeAdultAlert = () => {
 };
 
 provide('closeAdultAlert', closeAdultAlert);
-
-// const handleLogin = async () => {
-//     try {
-//         showLoading();
-//         const isMobile = getUserDevice() === 'mobile';
-
-//         if (isMobile) {
-//             // 初始化 LIFF
-//             await liff.init({
-//                 liffId: import.meta.env.VITE_LIFF_ID
-//             });
-
-//             if (!liff.isLoggedIn()) {
-//                 liff.login({
-//                     redirectUri:
-//                         'https://memberapi.9453vip.ngrok.app/play-now/lobby'
-//                 });
-//             }
-//             // await handleLineLogin();
-//             // router.push('/play-now/lobby');
-//         } else {
-//             lineAuth();
-//         }
-//     } catch (err) {
-//         console.error('登入處理失敗:', err);
-//     } finally {
-//         hideLoading();
-//     }
-// };
 
 // Line 客服
 const openCustomerService = () => {
@@ -119,7 +87,8 @@ onMounted(async () => {
                         :size="'medium'"
                         :color="'lineGreen'"
                         :text="'馬上玩'"
-                        :btnFn="handleLogin"
+                        @click="handleLogin"
+                        :btnFn="() => {}"
                     />
                 </Transition>
             </div>
