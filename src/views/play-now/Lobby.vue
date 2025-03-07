@@ -108,7 +108,7 @@ const handleLineLogin = async (tokenResult, userProfile) => {
         if (is_new) {
             if (source === 'x') {
                 // x tracking new register event
-                window.twq('event', 'tw-p5atg-p5dbn', {});
+                twq('event', 'tw-p5atg-p5dbn', {});
             } else {
                 fbq('track', 'CompleteRegistration', {
                     content_name: '會員註冊',

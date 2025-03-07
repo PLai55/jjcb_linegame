@@ -239,7 +239,6 @@ const handleLineLogin = async (tokenResult, userProfile) => {
             if (source === 'x') {
                 // x tracking new register event
                 twq('event', 'tw-p5atg-p5dbn', {});
-                console.log('x tracking new register event');
             } else {
                 fbq('track', 'CompleteRegistration', {
                     content_name: '會員註冊',
