@@ -18,7 +18,6 @@ export function useLineLogin() {
         if (isMobile) {
             await handleMobileLogin();
         } else {
-            console.log('123');
             await lineAuth();
         }
     }
@@ -27,7 +26,8 @@ export function useLineLogin() {
         try {
             showLoading();
             await liff.init({
-                liffId: import.meta.env.VITE_LIFF_ID
+                liffId: import.meta.env.VITE_LIFF_ID,
+                withLoginOnExternalBrowser: true
             });
 
             if (!liff.isLoggedIn()) {
