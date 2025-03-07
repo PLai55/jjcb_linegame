@@ -110,6 +110,10 @@ export const useChatServiceStore = defineStore('chatService', () => {
         const channelId = parsePayload.channel_id;
 
         switch (msg.id) {
+            // 公頻歷史訊息
+            case 'cwct_publicchat':
+                processPubilcHistoryMessage(parsePayload);
+                break;
             // 私訊列表
             case 'cwct_privatechatlist':
                 messages.privateChannel = parsePayload;
@@ -190,6 +194,17 @@ export const useChatServiceStore = defineStore('chatService', () => {
                 );
                 break;
         }
+    }
+
+    /** 處理公頻歷史訊息 */
+    function processPubilcHistoryMessage(msgs) {
+        if (!msgs.length) {
+            return;
+        }
+        msgs.forEach((msg) => {
+            const parseMsg = JSON.parse(msg);
+            messages.publicChannel.push(parseMsg);
+        });
     }
 
     /** 送出訊息給後端 */
