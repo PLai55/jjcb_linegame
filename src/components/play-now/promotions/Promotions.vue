@@ -1,58 +1,21 @@
 <script setup>
-import { ref, watch, defineAsyncComponent } from 'vue';
+import { eventList } from '@/api/event';
+import constant from '@/utils/constant';
+import { defineAsyncComponent, onMounted, ref, watch } from 'vue';
 
-const promotionsList = [
-    {
-        image: new URL(
-            '@/assets/images/play-now/banner/banner_1.png',
-            import.meta.url
-        ),
-        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/BirkinChallenge`
-    },
-    {
-        image: new URL(
-            '@/assets/images/play-now/banner/banner_2.png',
-            import.meta.url
-        ),
-        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/WeeklyLottery`
-    },
-    {
-        image: new URL(
-            '@/assets/images/play-now/banner/banner_3.jpg',
-            import.meta.url
-        ),
-        link: `${import.meta.env.VITE_OFFICIAL_URL}/event/InviteReward`
-    },
-    {
-        image: new URL(
-            '@/assets/images/play-now/banner/banner_4.jpg',
-            import.meta.url
-        ),
-        link: 'https://www.facebook.com/photo?fbid=122211593600185873&set=pb.61555576194905.-2207520000'
-    },
-    {
-        image: new URL(
-            '@/assets/images/play-now/banner/banner_5.jpg',
-            import.meta.url
-        ),
-        link: 'https://www.instagram.com/p/DGjxhLPS38R/'
-    }
-];
+const promotionsList = ref([]);
 
-const announcements = ref([
+const announcements = [
     {
         title: '例行維護時間公告',
         context:
             '金金財寶娛樂城例行維護時間： <br> 每週二：09:00 ~ 11:00 (UTC+8) <br>如有異動都會在官方LINE@ 中公佈最新消息唷！ <br>遊戲中有任何問題或是建議，請聯繫金金財寶娛樂城LINE官方：@9453VIP<br>金金財寶娛樂城，為您打造最頂級的極致娛樂體驗！'
     }
-]);
+];
 
 const emit = defineEmits(['openPopupMidair']);
 
-const props = defineProps({
-    activeTabProp: Number,
-    openPopupMidair: Function
-});
+const props = defineProps({ activeTabProp: Number, openPopupMidair: Function });
 
 const activeTab = ref(props.activeTabProp);
 
@@ -69,10 +32,8 @@ const selectMenu = (index) => {
 };
 
 const handleClick = (item) => {
-    if (item.link) {
-        window.open(item.link, '_blank');
-    } else {
-        openDetail(item);
+    if (item.event_link) {
+        window.open(item.event_link, '_blank');
     }
 };
 
@@ -84,13 +45,39 @@ const openDetail = (props) => {
         props
     );
 };
+
+async function getEventList() {
+    try {
+        const result = await eventList();
+
+        const { code, data } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            const list = data
+                ?.reduce((acc, cur) => {
+                    if (cur.event_pic !== '') {
+                        acc.push(cur);
+                    }
+                    return acc;
+                }, [])
+                .sort((a, b) => a.sid - b.sid);
+
+            promotionsList.value = list;
+        }
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+onMounted(async () => {
+    await getEventList();
+});
 </script>
 
 <template>
     <!-- 活動 -->
     <div class="max-w-[430px] w-full h-full content-wrapper">
-        <div v-if="activeTab === 0" class="promotions content">
-            <ul class="promotions-list h-80dvh overflow-y-auto">
+        <div v-if="activeTab === 0" class="promotions content overflow-y-auto">
+            <ul class="promotions-list">
                 <li
                     class="card"
                     v-for="(item, index) in promotionsList"
@@ -98,21 +85,15 @@ const openDetail = (props) => {
                 >
                     <div @click="handleClick(item)">
                         <img
-                            :src="item.image"
+                            :src="item.event_pic"
                             :alt="item.name"
                             @error="$event.target.style.display = 'none'"
                         />
                         <a
-                            v-if="item.link"
-                            :href="item.link"
+                            :href="item.event_link"
                             target="_blank"
                             class="hidden"
                         />
-                        <button v-else>
-                            <div class="img-wrapper">
-                                <div class="mask"></div>
-                            </div>
-                        </button>
                     </div>
                 </li>
             </ul>
@@ -156,7 +137,6 @@ const openDetail = (props) => {
 
 <style scoped>
 .content-wrapper {
-    height: 100%;
     padding-left: 16px;
     padding-right: 16px;
 

@@ -2,12 +2,14 @@
 import LobbyFooter from '@/components/play-now/main-template/LobbyFooter';
 import LobbyHeader from '@/components/play-now/main-template/LobbyHeader';
 import MainContent from '@/components/play-now/main-template/MainContent';
+import { useLineLogin } from '@/composables/useLineLogin';
 import { useLoading } from '@/composables/useLoading';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { onMounted, ref, watch } from 'vue';
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 
+const { handleUserProfile, handleLineCallback } = useLineLogin();
 const uStore = useUserInfoStore();
 const chatStore = useChatServiceStore();
 

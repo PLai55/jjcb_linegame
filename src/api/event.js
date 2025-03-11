@@ -2,14 +2,22 @@ import fetchService from '../utils/fetchService';
 
 const path = 'event';
 
+// 驗證邀請碼，綁定邀請碼(輸入別人的邀請碼)
 export const invite = async (params) => {
     return fetchService.post(`${path}/invite`, params);
 };
 
+// 受邀請列表
 export const list = async () => {
     return fetchService.get(`${path}/invite/list`);
 };
 
+// 找出被我邀請的活動用戶列表
 export const listForEvent = async () => {
     return fetchService.get(`${path}/invite/listforevent`);
+};
+
+// 取得活動列表
+export const eventList = async () => {
+    return fetchService.get(`${path}/list`);
 };
