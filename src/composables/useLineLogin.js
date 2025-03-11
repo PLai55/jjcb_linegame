@@ -18,7 +18,6 @@ export function useLineLogin() {
         if (isMobile) {
             await handleMobileLogin();
         } else {
-            console.log('123');
             await lineAuth();
         }
     }
@@ -138,18 +137,27 @@ export function useLineLogin() {
 
             const source = localStorage.getItem('utm_source');
             const { is_new } = res.data.data;
-            // x test event
-            twq('event', 'tw-p5atg-p8b35', {});
 
-            if (is_new && source) {
+            // x test event
+            await new Promise((resolve) => {
+                twq('event', 'tw-p5atg-p8b35', {});
+                resolve();
+            });
+
+            if (is_new) {
                 if (source === 'x') {
                     // x tracking new register event
-                    twq('event', 'tw-p5atg-p5dbn', {});
-                    console.log('x tracking new register event');
+                    await new Pormise((resolve) => {
+                        twq('event', 'tw-p5atg-p5dbn', {});
+                        resolve();
+                    });
                 } else {
-                    fbq('track', 'CompleteRegistration', {
-                        content_name: '會員註冊',
-                        status: '成功'
+                    await new Promise((resolve) => {
+                        fbq('track', 'CompleteRegistration', {
+                            content_name: '會員註冊',
+                            status: '成功'
+                        });
+                        resolve();
                     });
                 }
             }

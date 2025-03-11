@@ -1,11 +1,11 @@
 <script setup>
-import qrcodeUtm from '@/assets/images/official/qrcode-utm.png';
-import qrcode from '@/assets/images/official/qrcode.png';
 import { useLineLogin } from '@/composables/useLineLogin';
+import { useUTMSource } from '@/composables/useUTMSource';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
-import { computed, onMounted, ref } from 'vue';
+import { onMounted, ref } from 'vue';
+
 const images = [
     new URL('@/assets/images/official/slogan_01.png', import.meta.url).href,
     new URL('@/assets/images/official/slogan_05.png', import.meta.url).href
@@ -129,11 +129,8 @@ const games = [
 ];
 
 const { handleLineCallback, handleUserProfile } = useLineLogin();
+const { qrCodeImage } = useUTMSource();
 const currentImageIndex = ref(0);
-const utmSource = ref('');
-const qrCodeImage = computed(() => {
-    return utmSource.value === 'x' ? qrcodeUtm : qrcode;
-});
 
 const startImageRotation = () => {
     setInterval(() => {
@@ -142,15 +139,6 @@ const startImageRotation = () => {
 };
 
 onMounted(async () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    let source = urlParams.get('utm_source')?.toLocaleLowerCase();
-    if (source) {
-        localStorage.setItem('utm_source', source);
-        utmSource.value = source;
-    } else {
-        utmSource.value = localStorage.getItem('utm_source') || '';
-    }
-
     const token = sessionStorage.getItem('token');
     if (token) {
         const parseToken = JSON.parse(token);
