@@ -1,11 +1,11 @@
-import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
-import normalBtnSoundFile from '@/assets/media/normal_btn.mp3';
-import closeSoundFile from '@/assets/media/close.mp3';
-import menuBtnSoundFile from '@/assets/media/menu_btn.mp3';
-import subMenuBtnSoundFile from '@/assets/media/sub_menu_btn.mp3';
 import alertSoundFile from '@/assets/media/alert_happy.mp3';
-import gameStartSoundFile from '@/assets/media/game_start.mp3';
+import closeSoundFile from '@/assets/media/close.mp3';
 import gameCloseSoundFile from '@/assets/media/game_close.mp3';
+import gameStartSoundFile from '@/assets/media/game_start.mp3';
+import menuBtnSoundFile from '@/assets/media/menu_btn.mp3';
+import normalBtnSoundFile from '@/assets/media/normal_btn.mp3';
+import subMenuBtnSoundFile from '@/assets/media/sub_menu_btn.mp3';
+import { useLocalStorage } from '@/composables/useLocalStorage';
 
 // 引入所有的音效檔案
 const normalBtnSound = new Audio(normalBtnSoundFile);
@@ -27,13 +27,13 @@ function defaultInit() {
 }
 
 export {
-    isSoundsOpen,
-    defaultInit,
-    normalBtnSound,
-    closeSound,
-    menuBtnSound,
-    subMenuBtnSound,
     alertSound,
+    closeSound,
+    defaultInit,
+    gameCloseSound,
     gameStartSound,
-    gameCloseSound
+    isSoundsOpen,
+    menuBtnSound,
+    normalBtnSound,
+    subMenuBtnSound
 };

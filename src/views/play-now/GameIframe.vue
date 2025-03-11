@@ -1,7 +1,12 @@
 <script setup>
 import * as api from '@/api/game';
-import { Expand } from 'lucide-vue-next';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { showReminder } from '@/components/play-now/popup/popupService';
+import { useOrientation } from '@/composables/useOrientation';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { BGMStop } from '@/utils/bgmManager';
+import constant from '@/utils/constant';
+import { Expand } from 'lucide-vue-next';
 import {
     computed,
     onMounted,
@@ -10,12 +15,7 @@ import {
     ref,
     useTemplateRef
 } from 'vue';
-import { useRoute, useRouter, onBeforeRouteLeave } from 'vue-router';
-import { BGMStop } from '@/utils/bgmManager';
-import { useOrientation } from '@/vue-hooks/useOrientation';
-import constant from '@/utils/constant';
-import { showReminder } from '@/components/play-now/popup/popupService';
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
 
 const route = useRoute();
 const router = useRouter();

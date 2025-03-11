@@ -145,8 +145,9 @@ const openGiftPwdPopup = async () => {
     }
 
     if (
-        sendGiftInfo.giftAmountLimit === 0 ||
-        sendGiftInfo.giftAmountLimit < sendGiftInfo.baseGiftAmount
+        (sendGiftInfo.giftAmountLimit === 0 ||
+            sendGiftInfo.giftAmountLimit < sendGiftInfo.baseGiftAmount) &&
+        sendGiftInfo.giftAmountLimit !== -1
     ) {
         await showReminder('當日可贈寶幣額度已達上限，請於明日重置後進行贈禮');
         return false;

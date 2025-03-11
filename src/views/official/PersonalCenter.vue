@@ -1,23 +1,23 @@
 <script setup>
-import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
-import BaseList from '@/components/visuals/BaseList.vue';
+import { logout } from '@/api/account';
+import { invite } from '@/api/event';
+import { modify } from '@/api/member';
+import { verifyRewardCode } from '@/api/reward';
+import BaseList from '@/components/official/BaseList.vue';
+import { useClipboard } from '@/composables/useClipboard';
+import { useLineLogin } from '@/composables/useLineLogin';
 import router from '@/router';
-import { Share2, Copy, SquarePen } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import {
-    getVIPImage,
     formatWithCommas,
+    getVIPImage,
     validateNickName
 } from '@/utils/common';
-import { verifyRewardCode } from '@/api/reward';
-import { logout } from '@/api/account';
-import { useClipboard } from '@/vue-hooks/useClipboard';
-import { useRoute } from 'vue-router';
-import { useLineLogin } from '@/composables/useLineLogin';
-import { storeToRefs } from 'pinia';
-import { modify } from '@/api/member';
-import { invite } from '@/api/event';
 import constant from '@/utils/constant';
+import { Copy, Share2, SquarePen } from 'lucide-vue-next';
+import { storeToRefs } from 'pinia';
+import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
+import { useRoute } from 'vue-router';
 
 const route = useRoute();
 const uStore = useUserInfoStore();

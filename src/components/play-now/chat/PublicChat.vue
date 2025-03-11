@@ -1,10 +1,10 @@
 <script setup>
-import { ref, computed, onMounted, useTemplateRef, watch, reactive } from 'vue';
 import { add } from '@/api/friend';
+import { useAvatar } from '@/composables/useAvatar';
+import { useChatUtils } from '@/composables/useChatUtils';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useChatUtils } from '@/composables/useChatUtils';
-import { useAvatar } from '@/vue-hooks/useAvatar';
+import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 import constant from '@/utils/constant';
 import { showReminder } from '../popup/popupService';
@@ -106,6 +106,19 @@ const startPrivateChat = (friend) => {
     }
 };
 
+const getHistoryPubilcMessage = () => {
+    try {
+        const msgData = {
+            id: 'CWCT_PUBLICCHAT',
+            payload: ''
+        };
+
+        chatStore.sendMessage(msgData);
+    } catch (error) {
+        console.log(error);
+    }
+};
+
 watch(
     () => publicMessages.value.length,
     () => {
@@ -114,6 +127,7 @@ watch(
 );
 
 onMounted(async () => {
+    getHistoryPubilcMessage();
     scrollToBottom(messagesContainerRef.value);
 });
 </script>

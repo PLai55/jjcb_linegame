@@ -1,18 +1,17 @@
 <script setup>
-import { ref, provide, shallowRef, defineAsyncComponent, onMounted } from 'vue';
-import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
-import { Headset } from 'lucide-vue-next';
-import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
-import { useRouter } from 'vue-router';
-import { lineAuth } from '@/api/account';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
+import { useLineLogin } from '@/composables/useLineLogin';
+import { useLocalStorage } from '@/composables/useLocalStorage';
+import { Headset } from 'lucide-vue-next';
+import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
+const { handleLogin } = useLineLogin();
 
 const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
 
-const router = useRouter();
 const showAdultAlert = ref(null);
 const currentTitle = ref(null);
 const currentContent = shallowRef(null);
@@ -35,21 +34,6 @@ const closeAdultAlert = () => {
 
 provide('closeAdultAlert', closeAdultAlert);
 
-const loginForPlay = async () => {
-    try {
-        const token = sessionStorage.getItem('token');
-        if (!token) {
-            // 設置 sessionStorage， beforeEach允許進入
-            sessionStorage.setItem('isLoggingIn', 'true');
-            await lineAuth();
-            return;
-        }
-
-        router.push('/play-now/lobby');
-    } catch (err) {
-        console.error(err);
-    }
-};
 // Line 客服
 const openCustomerService = () => {
     // LINE URL
@@ -103,7 +87,8 @@ onMounted(() => {
                         :size="'medium'"
                         :color="'lineGreen'"
                         :text="'馬上玩'"
-                        :btnFn="loginForPlay"
+                        @click="handleLogin"
+                        :btnFn="() => {}"
                     />
                 </Transition>
             </div>

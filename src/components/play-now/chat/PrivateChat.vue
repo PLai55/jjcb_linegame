@@ -1,13 +1,13 @@
 <script setup>
-import { ref, computed, onMounted, useTemplateRef, watch } from 'vue';
+import { add } from '@/api/friend';
+import { useAvatar } from '@/composables/useAvatar';
+import { useChatUtils } from '@/composables/useChatUtils';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
 import { format, fromUnixTime, getTime, parseISO } from 'date-fns';
 import { storeToRefs } from 'pinia';
-import { useChatUtils } from '@/composables/useChatUtils';
-import { useAvatar } from '@/vue-hooks/useAvatar';
-import { add } from '@/api/friend';
-import constant from '@/utils/constant';
+import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
 import { showReminder } from '../popup/popupService';
 
 const { isSelf, scrollToBottom, isAlreadyFriend, getFriendList } =

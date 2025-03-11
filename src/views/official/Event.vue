@@ -1,5 +1,5 @@
 <script setup>
-import BaseList from '@/components/visuals/BaseList.vue';
+import BaseList from '@/components/official/BaseList.vue';
 import { ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
