@@ -7,7 +7,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
     let chatServiceWS = null;
     const isConnected = ref(false);
-
+    const isFirstLoad = ref(true);
     // 私訊：當前私訊頻道 & 訊息
     const currentPrivateId = ref(null);
     const currentPrivateMessage = reactive({
@@ -236,6 +236,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
     return {
         // state
+        isFirstLoad,
         isConnected,
         messages,
         currentPrivateId,

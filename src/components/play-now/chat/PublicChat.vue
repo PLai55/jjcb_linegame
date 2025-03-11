@@ -22,7 +22,6 @@ const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
 const showFriendPopup = ref(false);
 const activeIndex = ref(null);
-const isFirstLoad = ref(true);
 
 const popupPosition = ref({});
 // 取得公頻訊息
@@ -128,9 +127,9 @@ watch(
 );
 
 onMounted(async () => {
-    if (isFirstLoad.value) {
+    if (chatStore.isFirstLoad) {
         getHistoryPubilcMessage();
-        isFirstLoad.value = false;
+        chatStore.isFirstLoad = false;
     }
     scrollToBottom(messagesContainerRef.value);
 });
