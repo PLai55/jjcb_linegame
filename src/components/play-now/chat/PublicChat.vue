@@ -106,6 +106,19 @@ const startPrivateChat = (friend) => {
     }
 };
 
+const getHistoryPubilcMessage = () => {
+    try {
+        const msgData = {
+            id: 'CWCT_PUBLICCHAT',
+            payload: ''
+        };
+
+        chatStore.sendMessage(msgData);
+    } catch (error) {
+        console.log(error);
+    }
+};
+
 watch(
     () => publicMessages.value.length,
     () => {
@@ -114,6 +127,7 @@ watch(
 );
 
 onMounted(async () => {
+    getHistoryPubilcMessage();
     scrollToBottom(messagesContainerRef.value);
 });
 </script>
