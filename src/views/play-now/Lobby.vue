@@ -6,7 +6,6 @@ import { useLoading } from '@/composables/useLoading';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { onMounted, ref, watch } from 'vue';
-
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 
 const uStore = useUserInfoStore();
