@@ -6,9 +6,7 @@ import { useLineLogin } from '@/composables/useLineLogin';
 import { useLoading } from '@/composables/useLoading';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { getUserDevice } from '@/utils/common';
 import { onMounted, ref, watch } from 'vue';
-
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 
 const { handleLineCallback, handleUserProfile } = useLineLogin();
@@ -41,8 +39,7 @@ onMounted(async () => {
         localStorage.removeItem('token');
     }
 
-    const isMobile = getUserDevice() === 'mobile';
-    if (!uStore.isLoggin && !isMobile) {
+    if (!uStore.isLoggin) {
         const token = sessionStorage.getItem('token');
         if (token) {
             const parseToken = JSON.parse(token);
