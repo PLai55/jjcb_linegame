@@ -2,16 +2,16 @@
 import { del, list, read } from '@/api/mail';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import Pagination from '@/components/official/Pagination.vue';
 import MailContent from '@/components/play-now/mail/MailContent.vue';
 import Divider from '@/components/play-now/other/Divider.vue';
-import Pagination from '@/components/visuals/Pagination.vue';
 import { useMailUtils } from '@/composables/useMailUtils';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { format } from 'date-fns';
 import { onMounted, reactive, ref, watch } from 'vue';
 import { showReminder } from '../popup/popupService';
-import ReceiveMailPopup from '../popup/ReceiveMailPopup.vue';
+import ReceivePopup from '../popup/ReceivePopup.vue';
 import MailItem from './MailItem.vue';
 
 defineProps({
@@ -202,7 +202,7 @@ onMounted(async () => {
         @refresh-mail-list="getMailList"
         @receive-mail="handleReceiveRewards"
     />
-    <ReceiveMailPopup
+    <ReceivePopup
         v-model="isReceivePopup"
         :receive-mail-items="receiveMailItems"
         @refesh-mail-list="getMailList"

@@ -3,7 +3,10 @@ import { X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import { ref, watch, nextTick } from 'vue';
 
-const props = defineProps({ title: String, withCloseUI: Boolean });
+const props = defineProps({
+    title: String,
+    withCloseUI: Boolean
+});
 const emit = defineEmits(['close', 'afterLeave']);
 
 const visible = defineModel();
@@ -77,10 +80,8 @@ watch(
                         </div>
                     </div>
                 </div>
-                <div class="max-h-[80dvh] overflow-y-auto">
-                    <slot name="content"></slot>
-                    <slot name="footer"></slot>
-                </div>
+                <slot name="content"></slot>
+                <slot name="footer"></slot>
             </div>
         </Transition>
 
@@ -111,9 +112,6 @@ watch(
 </template>
 
 <style scoped>
-::-webkit-scrollbar {
-    display: none;
-}
 .popup *::-webkit-scrollbar {
     display: none;
 }

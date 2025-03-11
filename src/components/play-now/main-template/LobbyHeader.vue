@@ -4,6 +4,8 @@ import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import BindPhonePopup from '@/components/play-now/popup/BindPhonePopup.vue';
 import FortuneGoldPopup from '@/components/play-now/popup/FortuneGoldPopup.vue';
+import { useAvatar } from '@/composables/useAvatar';
+import { useLocalStorage } from '@/composables/useLocalStorage';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMPlay, BGMStop, isBGMPlaying } from '@/utils/bgmManager';
 import { formatWithCommas } from '@/utils/common';
@@ -12,8 +14,6 @@ import {
     isSoundsOpen,
     normalBtnSound
 } from '@/utils/soundsManager';
-import { useAvatar } from '@/vue-hooks/useAvatar';
-import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
 import { storeToRefs } from 'pinia';
 import {
     computed,

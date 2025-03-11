@@ -1,15 +1,13 @@
 import { defineStore } from 'pinia';
-import { ref, reactive } from 'vue';
+import { reactive, ref } from 'vue';
 import { useUserInfoStore } from './useUserInfoStore';
-import constant from '@/utils/constant';
-import { showReminder } from '@/components/play-now/popup/popupService';
 
 export const useChatServiceStore = defineStore('chatService', () => {
     const uStore = useUserInfoStore();
 
     let chatServiceWS = null;
     const isConnected = ref(false);
-
+    const isFirstLoad = ref(true);
     // 私訊：當前私訊頻道 & 訊息
     const currentPrivateId = ref(null);
     const currentPrivateMessage = reactive({
@@ -112,6 +110,10 @@ export const useChatServiceStore = defineStore('chatService', () => {
         const channelId = parsePayload.channel_id;
 
         switch (msg.id) {
+            // 公頻歷史訊息
+            case 'cwct_publicchat':
+                processPubilcHistoryMessage(parsePayload);
+                break;
             // 私訊列表
             case 'cwct_privatechatlist':
                 messages.privateChannel = parsePayload;
@@ -194,6 +196,17 @@ export const useChatServiceStore = defineStore('chatService', () => {
         }
     }
 
+    /** 處理公頻歷史訊息 */
+    function processPubilcHistoryMessage(msgs) {
+        if (!msgs.length) {
+            return;
+        }
+        msgs.forEach((msg) => {
+            const parseMsg = JSON.parse(msg);
+            messages.publicChannel.push(parseMsg);
+        });
+    }
+
     /** 送出訊息給後端 */
     function sendMessage(payload) {
         if (!chatServiceWS || chatServiceWS.readyState !== WebSocket.OPEN) {
@@ -223,6 +236,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
     return {
         // state
+        isFirstLoad,
         isConnected,
         messages,
         currentPrivateId,

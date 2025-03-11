@@ -1,11 +1,11 @@
 <script setup>
-import { defineAsyncComponent, onMounted, ref } from 'vue';
-import { Share2, Files, Info, RefreshCcw, SquarePen } from 'lucide-vue-next';
-import { useAvatar } from '@/vue-hooks/useAvatar';
 import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
+import { useAvatar } from '@/composables/useAvatar';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
+import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
+import { defineAsyncComponent, onMounted, ref } from 'vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { getAvatar } = useAvatar();

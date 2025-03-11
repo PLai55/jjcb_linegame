@@ -1,8 +1,8 @@
 <script setup>
-import { inject, ref } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
+import { useLocalStorage } from '@/composables/useLocalStorage';
 import { Check } from 'lucide-vue-next';
-import { useLocalStorage } from '@/vue-hooks/useLocalStorage';
+import { inject, ref } from 'vue';
 
 const closePopup = inject('closeAdultAlert');
 const isChecked = ref(false);

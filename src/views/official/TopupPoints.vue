@@ -1,8 +1,10 @@
 <script setup>
-import DividerMini from '@/components/visuals/DividerMini';
+import DividerMini from '@/components/official/DividerMini';
+import { useUTMSource } from '@/composables/useUTMSource';
 import AOS from 'aos';
 import { onMounted } from 'vue';
 
+const { qrCodeImage } = useUTMSource();
 onMounted(() => {
     AOS.init();
 });
@@ -48,7 +50,7 @@ onMounted(() => {
                                 </p>
                                 <img
                                     class="min-w-[250px] w-1/2 mx-auto rounded-2xl p-2 bg-white"
-                                    src="@/assets/images/official/qrcode.png"
+                                    :src="qrCodeImage"
                                     alt=""
                                 />
                                 <p>
@@ -111,5 +113,3 @@ onMounted(() => {
         <div></div>
     </section>
 </template>
-
-<style scoped></style>

@@ -1,6 +1,6 @@
 <script setup>
+import { useOrientation } from '@/composables/useOrientation';
 import { RouterView } from 'vue-router';
-import { useOrientation } from '@/vue-hooks/useOrientation';
 
 const { wrapperClass } = useOrientation();
 </script>

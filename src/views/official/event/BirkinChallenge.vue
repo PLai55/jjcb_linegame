@@ -1,17 +1,17 @@
 <script setup>
-import { Lock, Flame } from 'lucide-vue-next';
-import SectionContent from '@/components/event/SectionContent.vue';
-import { formatWithCommas, getVIPImage } from '@/utils/common';
-import { computed, onMounted, reactive, ref, watch } from 'vue';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { invite, list } from '@/api/event';
+import eventRecords from '@/assets/data/eventRecords.json';
+import EventNote from '@/components/event/EventNote.vue';
 import EventPharse from '@/components/event/EventPharse.vue';
 import EventTimeRange from '@/components/event/EventTimeRange.vue';
-import EventNote from '@/components/event/EventNote.vue';
-import { useAvatar } from '@/vue-hooks/useAvatar';
-import { invite, list } from '@/api/event';
+import SectionContent from '@/components/event/SectionContent.vue';
+import { useAvatar } from '@/composables/useAvatar';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { formatWithCommas, getVIPImage } from '@/utils/common';
 import constant from '@/utils/constant';
+import { Flame } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import eventRecords from '@/assets/data/eventRecords.json';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 
 const events = [
     {

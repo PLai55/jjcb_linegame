@@ -4,14 +4,57 @@ import {
     lineAuth,
     lineLogin
 } from '@/api/account';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useRouter } from 'vue-router';
+import { getUserDevice } from '@/utils/common';
+import liff from '@line/liff';
 
 export function useLineLogin() {
     const uStore = useUserInfoStore();
-    const router = useRouter();
+    const isMobile = getUserDevice() === 'mobile';
 
-    async function handleLineCallback() {
+    async function handleLogin() {
+        if (isMobile) {
+            await handleMobileLogin();
+        } else {
+            await lineAuth();
+        }
+    }
+
+    async function handleMobileLogin() {
+        try {
+            showLoading();
+            await liff.init({
+                liffId: import.meta.env.VITE_LIFF_ID,
+                withLoginOnExternalBrowser: true
+            });
+
+            if (!liff.isLoggedIn()) {
+                liff.login();
+            } else {
+                const userProfile = await liff.getProfile();
+                const idToken = liff.getIDToken();
+                const tokenResult = {
+                    access_token: idToken,
+                    id_token: idToken
+                };
+
+                if (userProfile) {
+                    uStore.setLineProfile(userProfile);
+                    await handleLineLogin(tokenResult, userProfile);
+                }
+
+                router.push('/play-now/lobby');
+            }
+        } catch (err) {
+            console.error(err);
+        } finally {
+            hideLoading();
+        }
+    }
+
+    const handleLineCallback = async () => {
         const params = new URLSearchParams(window.location.search);
         const code = params.get('code');
 
@@ -22,14 +65,14 @@ export function useLineLogin() {
         try {
             const tokenResult = await fetchLineToken(code);
             if (tokenResult) {
-                await handleUserProfile(tokenResult);
+                await handleUserProfile(tokenResult, router);
             }
         } catch (err) {
             console.error(err);
         }
-    }
+    };
 
-    async function fetchLineToken(code) {
+    const fetchLineToken = async (code) => {
         const clientId = import.meta.env.VITE_LINE_CLIENT_ID;
         const clientSecret = import.meta.env.VITE_LINE_CLIENT_SECRET;
         const redirectUri = window.location.pathname.includes('/play-now')
@@ -49,9 +92,9 @@ export function useLineLogin() {
         } catch (err) {
             console.error(err);
         }
-    }
+    };
 
-    async function handleUserProfile(tokenResult) {
+    const handleUserProfile = async (tokenResult) => {
         const accessToken = tokenResult.access_token;
 
         if (!sessionStorage.getItem('token')) {
@@ -64,8 +107,6 @@ export function useLineLogin() {
             if (response.data) {
                 uStore.setLineProfile(response.data);
                 await handleLineLogin(tokenResult, response.data);
-                // 清除 query string
-                router.replace({ path: window.location.pathname, query: {} });
                 return;
             }
 
@@ -74,9 +115,9 @@ export function useLineLogin() {
         } catch (err) {
             console.error(err);
         }
-    }
+    };
 
-    async function handleLineLogin(tokenResult, userProfile) {
+    const handleLineLogin = async (tokenResult, userProfile) => {
         const payload = {
             device_id: '',
             id_token: tokenResult.id_token,
@@ -86,7 +127,6 @@ export function useLineLogin() {
                 pictureUrl: userProfile.pictureUrl,
                 statusMessage: userProfile.statusMessage
             },
-            utm: localStorage.getItem('utm_source') || '',
             platform_code: '00000000-0000-0000-0000-000000000000' // 暫時固定
         };
 
@@ -98,22 +138,38 @@ export function useLineLogin() {
             const source = localStorage.getItem('utm_source');
             const { is_new } = res.data.data;
 
+            // x test event
+            await new Promise((resolve) => {
+                twq('event', 'tw-p5atg-p8b35', {});
+                resolve();
+            });
+
             if (is_new) {
-                // x tracking new register event
                 if (source === 'x') {
                     // x tracking new register event
-                    window.twq('event', 'tw-p5atg-p5dbn', {});
+                    await new Pormise((resolve) => {
+                        twq('event', 'tw-p5atg-p5dbn', {});
+                        resolve();
+                    });
                 } else {
-                    fbq('track', 'CompleteRegistration', {
-                        content_name: '會員註冊',
-                        status: '成功'
+                    await new Promise((resolve) => {
+                        fbq('track', 'CompleteRegistration', {
+                            content_name: '會員註冊',
+                            status: '成功'
+                        });
+                        resolve();
                     });
                 }
             }
         } catch (err) {
             console.error(err);
         }
-    }
+    };
 
-    return { handleLineCallback, handleUserProfile, handleLineLogin };
+    return {
+        handleLineCallback,
+        handleUserProfile,
+        handleLineLogin,
+        handleLogin
+    };
 }

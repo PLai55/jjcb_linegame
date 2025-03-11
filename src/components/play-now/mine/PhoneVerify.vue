@@ -1,15 +1,14 @@
 <script setup>
-import { ref, onMounted, nextTick, computed } from 'vue';
-import { useLoading } from '@/vue-hooks/useLoading';
+import * as api from '@/api/member';
 import InputSideLabel from '@/components/data-entry/InputSideLabel';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import * as api from '@/api/member';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useCountdownStore } from '@/stores/useCountdownStore';
-import { storeToRefs } from 'pinia';
-import { showReminder } from '@/components/play-now/popup/popupService';
-import constant from '@/utils/constant';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { showReminder } from '@/components/play-now/popup/popupService';
+import { useCountdownStore } from '@/stores/useCountdownStore';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
+import { storeToRefs } from 'pinia';
+import { computed, nextTick, onMounted, ref } from 'vue';
 
 const emit = defineEmits(['componentLoaded']);
 const uStore = useUserInfoStore();

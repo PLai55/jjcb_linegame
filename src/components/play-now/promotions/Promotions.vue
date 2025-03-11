@@ -32,10 +32,8 @@ const selectMenu = (index) => {
 };
 
 const handleClick = (item) => {
-    if (item.link) {
-        window.open(item.link, '_blank');
-    } else {
-        openDetail(item);
+    if (item.event_link) {
+        window.open(item.event_link, '_blank');
     }
 };
 
@@ -64,8 +62,6 @@ async function getEventList() {
                 .sort((a, b) => a.sid - b.sid);
 
             promotionsList.value = list;
-
-            console.log(promotionsList.value);
         }
     } catch (err) {
         console.error(err);

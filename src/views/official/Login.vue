@@ -1,5 +1,6 @@
 <script setup>
 import { useLineLogin } from '@/composables/useLineLogin';
+import { useUTMSource } from '@/composables/useUTMSource';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
@@ -128,22 +129,13 @@ const games = [
 ];
 
 const { handleLineCallback, handleUserProfile } = useLineLogin();
+const { qrCodeImage } = useUTMSource();
 const currentImageIndex = ref(0);
 
 const startImageRotation = () => {
     setInterval(() => {
         currentImageIndex.value = (currentImageIndex.value + 1) % images.length;
     }, 3000);
-};
-
-const handleQrCodeImage = (source) => {
-    if (source === 'x') {
-        return new URL(
-            '@/assets/images/official/qrcode-utm.png',
-            import.meta.url
-        ).href;
-    }
-    return new URL('@/assets/images/official/qrcode.png', import.meta.url).href;
 };
 
 onMounted(async () => {
@@ -154,13 +146,6 @@ onMounted(async () => {
     } else {
         await handleLineCallback();
     }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const source = urlParams.get('utm_source')?.toLocaleLowerCase();
-    if (source) {
-        localStorage.setItem('utm_source', source);
-    }
-    handleQrCodeImage(source);
 
     AOS.init();
     startImageRotation();
@@ -211,7 +196,7 @@ onMounted(async () => {
                 class="hidden absolute top-12 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-28 w-2/4 min-w-full lg:flex justify-center items-center mx-auto gap-x-6 bg-jackpot03 bg-center bg-no-repeat"
             >
                 <div class="flex flex-col w-fit items-center gap-y-2">
-                    <img class="w-28 h-28" :src="handleQrCodeImage()" alt="" />
+                    <img class="w-28 h-28" :src="qrCodeImage" alt="" />
                     <span class="text-lightYellow text-lg">掃描LINE登入</span>
                 </div>
                 <span class="text-2xl text-lightYellow">或</span>
@@ -367,36 +352,3 @@ onMounted(async () => {
         </section>
     </main>
 </template>
-
-<style scoped>
-.diveder-mini {
-    width: 88px;
-    height: 8px;
-    background-color: #fbc323;
-    position: relative;
-    left: calc(50% - 44px);
-    top: 0;
-}
-
-.qr-code {
-    background-size: contain;
-    background-repeat: no-repeat;
-    width: 300px;
-    height: 300px;
-}
-
-.fade-enter-active,
-.fade-leave-active {
-    transition: opacity 1s ease-in-out;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-    opacity: 0;
-}
-
-.fade-enter-to,
-.fade-leave-from {
-    opacity: 1;
-}
-</style>

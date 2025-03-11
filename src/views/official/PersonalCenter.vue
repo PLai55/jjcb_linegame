@@ -3,7 +3,8 @@ import { logout } from '@/api/account';
 import { invite } from '@/api/event';
 import { modify } from '@/api/member';
 import { verifyRewardCode } from '@/api/reward';
-import BaseList from '@/components/visuals/BaseList.vue';
+import BaseList from '@/components/official/BaseList.vue';
+import { useClipboard } from '@/composables/useClipboard';
 import { useLineLogin } from '@/composables/useLineLogin';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -13,7 +14,6 @@ import {
     validateNickName
 } from '@/utils/common';
 import constant from '@/utils/constant';
-import { useClipboard } from '@/vue-hooks/useClipboard';
 import { Copy, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
@@ -46,7 +46,9 @@ const submitRewardCode = async () => {
     }
 
     try {
-        const payload = { code: redeemCode.value };
+        const payload = {
+            code: redeemCode.value
+        };
         const result = await verifyRewardCode(payload);
 
         const { status } = result.data.data;
@@ -80,6 +82,7 @@ const handleLogout = async () => {
         if (result) {
             await logout(params);
             uStore.userLogout();
+            sessionStorage.removeItem('token');
             router.push('/');
         }
     } catch (err) {
@@ -218,7 +221,7 @@ watch(
 
 onMounted(async () => {
     const token = sessionStorage.getItem('token');
-    if (token && !uStore.isLoggin) {
+    if (token) {
         const parseToken = JSON.parse(token);
         await handleUserProfile(parseToken);
     }

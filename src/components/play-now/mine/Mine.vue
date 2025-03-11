@@ -1,8 +1,8 @@
 <script setup>
-import { ref, watch, defineAsyncComponent, onMounted, nextTick } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 // Router & Methods
-import { useRouter } from 'vue-router';
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
+import { useRouter } from 'vue-router';
 
 // Components
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
@@ -17,8 +17,8 @@ import PaymentLog from '@/components/play-now/mine/PaymentLog';
 import GameLog from '@/components/play-now/mine/GameLog';
 
 // Vue Hooks Loading
-import { useLoading } from '@/vue-hooks/useLoading';
 import Loading from '@/components/feedback/Loading';
+import { useLoading } from '@/composables/useLoading';
 
 import { logout } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';

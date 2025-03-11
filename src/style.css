@@ -27,7 +27,7 @@
         @apply w-full mx-auto h-dvh;
     }
     .content {
-        max-height: calc(100dvh - 220px);
+        max-height: calc(100dvh - 250px);
         @apply w-full mx-auto h-dvh;
     }
     .private-content {
@@ -127,6 +127,9 @@
             width: 4px;
             background-color: #b199a6;
         }
+    }
+    .game-icon {
+        @apply cursor-pointer drop-shadow-xl rounded-3xl;
     }
 }
 

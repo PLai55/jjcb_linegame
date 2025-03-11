@@ -122,9 +122,6 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-/* ::-webkit-scrollbar {
-    display: none;
-} */
 .title {
     position: relative;
     &::after {
