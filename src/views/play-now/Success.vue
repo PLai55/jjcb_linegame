@@ -1,4 +1,5 @@
 <script setup>
+import { useGtm } from '@gtm-support/vue-gtm';
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
@@ -22,6 +23,10 @@ onMounted(() => {
     let utm = localStorage.getItem('utm_source');
 
     if (utm === 'x') {
+        useGtm().trackEvent({
+            event: 'tw-p5atg-p5ir4',
+            category: 'Charge'
+        });
         window.twq('event', 'tw-p5atg-p5ir4', {});
     } else {
         fbq('track', 'Purchase', {});
