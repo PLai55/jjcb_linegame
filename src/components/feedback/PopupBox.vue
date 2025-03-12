@@ -106,15 +106,15 @@ watch(
     <!-- Mask -->
     <div
         v-if="isOpen"
-        class="w-full h-dvh fixed inset-0 z-20 flex flex-col items-center justify-center text-center left-[50%] translate-x-[-50%] bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
+        class="w-full h-dvh fixed inset-0 z-20 flex flex-col items-center justify-center text-center left-1/2 -translate-x-1/2 bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
         <div class="max-w-430 w-full h-full">
             <div
-                class="background w-[90vw] h-full max-w-[400px] rounded-[24px] absolute bottom-0 left-[50%] transform translate-x-[-50%] text-center flex flex-col items-top justify-top"
+                class="background w-[90vw] h-full max-w-[400px] rounded-3xl absolute bottom-0 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
             >
                 <!-- Popup 標題 -->
                 <div
-                    class="popup-header w-[85%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-[14px] font-extrabold mb-2"
+                    class="popup-header w-[85%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-sm font-extrabold mb-2"
                 >
                     <div
                         v-if="!isTitleArray"
@@ -147,7 +147,7 @@ watch(
 
                     <div
                         v-if="isTitleArray"
-                        class="relative header-box h-[90px] w-full mx-auto flex justify-center items-center flex-row gap-2"
+                        class="relative header-box h-[90px] w-full mx-auto flex justify-center items-center gap-2"
                         :style="{ marginTop: `${title ? '20px' : '0'}` }"
                     >
                         <div
@@ -161,7 +161,7 @@ watch(
                             @click="setActiveIndex(index)"
                         >
                             <span
-                                class="text-[#fff8e4] mt-[8px]"
+                                class="text-[#fff8e4] mt-2"
                                 :class="textClass"
                             >
                                 {{ title }}
