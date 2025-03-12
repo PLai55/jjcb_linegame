@@ -50,10 +50,12 @@ async function receiveMoney() {
                     amount_pay: add_amount_pay
                 }
             ];
-            showReceivePopup(attached);
-            reminderTime.value = next_receive_sec;
-            updateCountdown();
-            await updateCoin();
+            showReceivePopup(attached).then(async () => {
+                reminderTime.value = next_receive_sec;
+                updateCountdown();
+                await updateCoin();
+                isOpen.value = false;
+            });
         }
     } catch (error) {
         console.error(error);
@@ -81,26 +83,22 @@ onUnmounted(() => {
 });
 </script>
 <template>
-    <div class="relative h-16 w-16 p-1">
-        <button
-            class="bg-gradient-darkRed rounded-full flex flex-col items-center p-1"
-            type="button"
+    <div class="relative h-16 w-16">
+        <img
+            class="w-full h-full cursor-pointer"
+            src="@/assets/images/play-now/event/money-tree.png"
+            alt=""
             @click="isOpen = true"
-        >
-            <img
-                class="w-full h-full"
-                src="@/assets/images/play-now/icon-bottom-chat.png"
-                alt=""
-            />
-            <span class="text-xs text-warmBeige">搖錢樹</span>
-        </button>
+        />
         <div
-            class="absolute -bottom-5"
-            :class="[formattedTime === '可領取' ? 'left-2' : 'left-0']"
+            class="absolute -bottom-2.5 -left-1 px-1"
+            :class="[
+                formattedTime === '可領取'
+                    ? 'bg-receive text-white'
+                    : 'bg-countdown text-red-500'
+            ]"
         >
-            <span
-                class="text-sm font-bold border-2 border-white rounded-xl p-0.5 bg-gradient-to-r from-gray-500 to-gray-300 text-red-500 [text-shadow:_0.5px_0.5px_0.5px_#ffa7a6,_1px_1px_1px_#ffa7a6]"
-            >
+            <span class="text-sm font-bold">
                 {{ formattedTime }}
             </span>
         </div>
@@ -112,3 +110,14 @@ onUnmounted(() => {
         @receive="receiveMoney"
     />
 </template>
+<style scoped>
+.bg-countdown {
+    background-image: url('@/assets/images/play-now/event/countdown-bg.png');
+    background-size: 100% 100%;
+}
+
+.bg-receive {
+    background-image: url('@/assets/images/play-now/event/receive-bg.png');
+    background-size: 100% 100%;
+}
+</style>
