@@ -13,6 +13,7 @@
         "format": "prettier --write \"src/**/*.js\" \"src/**/*.vue\""
     },
     "dependencies": {
+        "@gtm-support/vue-gtm": "^3.1.0",
         "@line/liff": "^2.25.0",
         "animate.css": "^4.1.1",
         "aos": "^2.3.4",
