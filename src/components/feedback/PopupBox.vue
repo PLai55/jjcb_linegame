@@ -1,7 +1,7 @@
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue';
-import { ChevronLeftIcon, X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
+import { ChevronLeftIcon, X } from 'lucide-vue-next';
+import { computed, ref, watch } from 'vue';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
@@ -108,7 +108,7 @@ watch(
         v-if="isOpen"
         class="w-full h-dvh fixed inset-0 z-20 flex flex-col items-center justify-center text-center left-[50%] translate-x-[-50%] bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
-        <div class="w-full h-full">
+        <div class="max-w-430 w-full h-full">
             <div
                 class="background w-[90vw] h-full max-w-[400px] rounded-[24px] absolute bottom-0 left-[50%] transform translate-x-[-50%] text-center flex flex-col items-top justify-top"
             >
@@ -198,7 +198,7 @@ watch(
             >
                 <div
                     v-show="footerInAnimate"
-                    class="close-footer w-full h-[80px] absolute bottom-0 left-0 flex justify-center items-center flex-row"
+                    class="close-footer w-full max-w-inherit h-20 absolute bottom-0 mx-auto flex justify-center items-center"
                 >
                     <Transition
                         leave-active-class="animate__animated animate__bounceOut"
@@ -206,12 +206,10 @@ watch(
                         <div
                             v-if="props.returnable && props.currentLevel > 1"
                             v-show="!backBtnOutAnimate"
-                            class="btn-close font-extrabold w-[120px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
+                            class="btn-close font-extrabold w-32 h-12 mt-0 mb-4 mx-2 bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
                             <button @click="handleBack">
-                                <ChevronLeftIcon
-                                    :class="'inline -ml-2 mb-[4px]'"
-                                />
+                                <ChevronLeftIcon :class="'inline -ml-2 mb-1'" />
                                 上一步
                             </button>
                         </div>
@@ -221,12 +219,12 @@ watch(
                     >
                         <div
                             v-show="!closeBtnOutAnimate"
-                            class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
+                            class="btn-close w-12 h-12 mt-0 mb-4 mx-2 bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
                             <button @click="handleClose" class="">
                                 <X
                                     :stroke-width="4"
-                                    class="w-[24px] h-[24px] text-[#7f3f02]"
+                                    class="w-6 h-6 text-[#7f3f02]"
                                 />
                             </button>
                         </div>
