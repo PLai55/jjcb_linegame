@@ -19,7 +19,7 @@ onMounted(() => {
         }
     }, 1000);
 
-    let utm = localStorage.getItem('utm_source');
+    const utm = localStorage.getItem('utm_source');
 
     if (utm === 'x') {
         window.twq('event', 'tw-p5atg-p5ir4', {});
