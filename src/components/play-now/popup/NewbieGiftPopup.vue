@@ -4,6 +4,7 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { verifyRewardCode } from '@/api/reward';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { showReminder } from './popupService';
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const isOpen = defineModel();
@@ -25,11 +26,11 @@ const getNewbieGift = async () => {
             }
 
             officialProfile.value.isFortuneGold = false;
-            alert('領取成功');
+            showReminder('領取成功');
             return;
         }
 
-        alert(領取失敗);
+        showReminder('領取失敗');
     } catch (err) {
         console.error(err);
     } finally {

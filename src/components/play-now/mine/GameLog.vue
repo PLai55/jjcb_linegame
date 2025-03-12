@@ -1,16 +1,14 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue';
-import { CalendarFold } from 'lucide-vue-next';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
-import Datepicker from 'vue3-datepicker';
-import { zhTW } from 'date-fns/locale';
-import { format, subMonths, startOfDay, endOfDay, isAfter } from 'date-fns';
 import Loading from '@/components/feedback/Loading.vue';
-import { log } from '@/api/game';
-import constant from '@/utils/constant';
-import { formatWithCommas } from '@/utils/common';
-import { showReminder } from '@/components/play-now/popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { showReminder } from '@/components/play-now/popup/popupService';
+import { formatWithCommas } from '@/utils/common';
+import { endOfDay, isAfter, startOfDay, subMonths } from 'date-fns';
+import { zhTW } from 'date-fns/locale';
+import { CalendarFold } from 'lucide-vue-next';
+import { computed, onMounted, ref } from 'vue';
+import Datepicker from 'vue3-datepicker';
 
 const locale = { zhTW };
 
@@ -109,7 +107,7 @@ onMounted(async () => {
 
 <template>
     <!-- Search Condition -->
-    <ul class="mt-[-10px] flex flex-col gap-3">
+    <ul class="mt-[-10px] flex flex-col">
         <li class="info-box h-[80px]">
             <div class="content-wrapper">
                 <div class="">
@@ -167,7 +165,9 @@ onMounted(async () => {
             <span class="flex-1 text-center">遊戲</span>
             <span class="flex-1 text-center">勝負</span>
         </div>
-        <div class="w-full h-full bg-[#723e4b] rounded-lg py-3 mb-3">
+        <div
+            class="w-full h-80 overflow-y-auto bg-[#723e4b] rounded-lg py-3 mb-3"
+        >
             <ul
                 v-for="item in searchList"
                 class="flex flex-row items-center justify-between text-sm text-[#452201] font-bold text-center"

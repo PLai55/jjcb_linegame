@@ -9,8 +9,10 @@ import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getUserDevice } from '@/utils/common';
 import liff from '@line/liff';
+import { useRoute } from 'vue-router';
 
 export function useLineLogin() {
+    const route = useRoute();
     const uStore = useUserInfoStore();
     const isMobile = getUserDevice() === 'mobile';
 
@@ -59,6 +61,9 @@ export function useLineLogin() {
         const code = params.get('code');
 
         if (!code) {
+            if (route.path.startsWith('/play-now')) {
+                router.push('/play-now/login');
+            }
             return;
         }
 
