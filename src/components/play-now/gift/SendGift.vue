@@ -145,9 +145,9 @@ const openGiftPwdPopup = async () => {
     }
 
     if (
-        (sendGiftInfo.giftAmountLimit === 0 ||
-            sendGiftInfo.giftAmountLimit < sendGiftInfo.baseGiftAmount) &&
-        sendGiftInfo.giftAmountLimit !== -1
+        sendGiftInfo.giftAmountLimit === 0 ||
+        (sendGiftInfo.giftAmountLimit < sendGiftInfo.baseGiftAmount &&
+            sendGiftInfo.giftAmountLimit !== -1)
     ) {
         await showReminder('當日可贈寶幣額度已達上限，請於明日重置後進行贈禮');
         return false;
@@ -176,7 +176,10 @@ const validSendGift = async () => {
         return false;
     }
 
-    if (giftAmount.value > sendGiftInfo.giftAmountLimit) {
+    if (
+        giftAmount.value > sendGiftInfo.giftAmountLimit &&
+        sendGiftInfo.giftAmountLimit !== -1
+    ) {
         await showReminder(
             '贈送的寶幣數量大於今日可贈禮的寶幣剩餘額度，請重新輸入'
         ).then(() => {
@@ -185,7 +188,10 @@ const validSendGift = async () => {
         return false;
     }
 
-    if (giftAmount.value > sendGiftInfo.giftAmountLimit) {
+    if (
+        giftAmount.value > sendGiftInfo.giftAmountLimit &&
+        sendGiftInfo.giftAmountLimit !== -1
+    ) {
         await showReminder('贈禮分數不可大於可贈分數總數').then(() => {
             isShowGiftPwd.value = false;
         });

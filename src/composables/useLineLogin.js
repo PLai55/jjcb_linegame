@@ -8,9 +8,12 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getUserDevice } from '@/utils/common';
+import { useGtm } from '@gtm-support/vue-gtm';
 import liff from '@line/liff';
+import { useRoute } from 'vue-router';
 
 export function useLineLogin() {
+    const route = useRoute();
     const uStore = useUserInfoStore();
     const isMobile = getUserDevice() === 'mobile';
 
@@ -59,6 +62,9 @@ export function useLineLogin() {
         const code = params.get('code');
 
         if (!code) {
+            if (route.path.startsWith('/play-now')) {
+                router.push('/play-now/login');
+            }
             return;
         }
 
@@ -140,6 +146,11 @@ export function useLineLogin() {
 
             // x test event
             await new Promise((resolve) => {
+                useGtm().trackEvent({
+                    event: 'login',
+                    category: 'login'
+                });
+
                 twq('event', 'tw-p5atg-p8b35', {});
                 resolve();
             });
@@ -147,11 +158,17 @@ export function useLineLogin() {
             if (is_new) {
                 if (source === 'x') {
                     // x tracking new register event
-                    await new Pormise((resolve) => {
+                    await new Promise((resolve) => {
+                        useGtm().trackEvent({
+                            event: 'new_register',
+                            category: 'register',
+                            uid: userProfile.userId
+                        });
                         twq('event', 'tw-p5atg-p5dbn', {});
                         resolve();
                     });
                 } else {
+                    // fb tracking new register event
                     await new Promise((resolve) => {
                         fbq('track', 'CompleteRegistration', {
                             content_name: '會員註冊',

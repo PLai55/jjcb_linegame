@@ -1,5 +1,6 @@
 <script setup>
 import { eventList } from '@/api/event';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
 import { defineAsyncComponent, onMounted, ref, watch } from 'vue';
 
@@ -47,6 +48,7 @@ const openDetail = (props) => {
 };
 
 async function getEventList() {
+    showLoading();
     try {
         const result = await eventList();
 
@@ -65,6 +67,8 @@ async function getEventList() {
         }
     } catch (err) {
         console.error(err);
+    } finally {
+        hideLoading();
     }
 }
 
