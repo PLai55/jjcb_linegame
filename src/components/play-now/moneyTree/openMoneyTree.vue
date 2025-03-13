@@ -3,24 +3,14 @@ import { moneyTreeInfo, moneyTreeReceive } from '@/api/event';
 import { showReceivePopup } from '@/composables/useReceivePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
-import { format } from 'date-fns';
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { onMounted } from 'vue';
+import { usePoup } from '@/composables/usePopup';
 import MoneyTree from './MoneyTree.vue';
+import { useCountdown } from '@/composables/useCountdown';
 
 const { updateCoin } = useUserInfoStore();
-const isOpen = ref(false);
-const reminderTime = ref(null);
-const formattedTime = computed(() => {
-    if (reminderTime.value <= 0) return '可領取';
-
-    const hours = Math.floor(reminderTime.value / 3600);
-    const minutes = Math.floor((reminderTime.value % 3600) / 60);
-    const seconds = reminderTime.value % 60;
-
-    const date = new Date(0);
-    date.setHours(hours, minutes, seconds, 0);
-    return format(date, 'HH:mm:ss');
-});
+const { reminderTime, formatTime, reset } = useCountdown();
+const { open } = usePoup();
 
 async function getMoneyTreeInfo() {
     try {
@@ -30,7 +20,7 @@ async function getMoneyTreeInfo() {
         if (code === constant.ResponseCode.Success) {
             reminderTime.value = data.next_receive_sec;
 
-            updateCountdown();
+            reset(reminderTime.value);
         }
     } catch (error) {
         console.error(error);
@@ -62,24 +52,15 @@ async function receiveMoney() {
     }
 }
 
-let timer = null;
-function updateCountdown() {
-    if (timer) clearInterval(timer);
-    timer = setInterval(() => {
-        if (reminderTime.value > 0) {
-            reminderTime.value--;
-        } else {
-            clearInterval(timer);
-        }
-    }, 1000);
+function openMoneyTree() {
+    open(MoneyTree, {
+        reminderTime: reminderTime.value,
+        onReceive: () => receiveMoney()
+    });
 }
 
 onMounted(async () => {
     await getMoneyTreeInfo();
-});
-
-onUnmounted(() => {
-    clearInterval(timer);
 });
 </script>
 <template>
@@ -88,27 +69,21 @@ onUnmounted(() => {
             class="w-full h-full cursor-pointer"
             src="@/assets/images/play-now/event/money-tree.png"
             alt=""
-            @click="isOpen = true"
+            @click="openMoneyTree"
         />
         <div
-            class="absolute -bottom-2.5 -left-1 px-1"
+            class="absolute -bottom-2.5 px-1"
             :class="[
-                formattedTime === '可領取'
-                    ? 'bg-receive text-white'
-                    : 'bg-countdown text-red-500'
+                reminderTime <= 0
+                    ? 'bg-receive text-white left-2'
+                    : 'bg-countdown text-red-500 -left-1'
             ]"
         >
             <span class="text-sm font-bold">
-                {{ formattedTime }}
+                {{ reminderTime <= 0 ? '可領取' : formatTime }}
             </span>
         </div>
     </div>
-
-    <MoneyTree
-        v-model="isOpen"
-        :reminder-time="formattedTime"
-        @receive="receiveMoney"
-    />
 </template>
 <style scoped>
 .bg-countdown {
