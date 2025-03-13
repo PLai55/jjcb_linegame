@@ -5,7 +5,9 @@ import { formatWithCommas } from '@/utils/common';
 const props = defineProps({
     describe: String,
     amount: Number,
-    img: String,
+    image: String,
+    gift_point: Number,
+    isEvent: Boolean,
     btnFn: Function,
     hideBuyBtn: Boolean
 });
@@ -18,11 +20,28 @@ const props = defineProps({
             class="min-w-24 h-10 w-full game-coin rounded-full flex justify-center gap-x-1 items-center text-sm"
         >
             <img :src="gameCoin" />
-            {{ formatWithCommas(props.describe, 0) }}
+            <div v-if="props.isEvent" class="relative">
+                <span
+                    class="absolute -translate-y-3 left-1/2 -translate-x-1/2 text-red-500 text-xs line-through"
+                >
+                    100,000
+                </span>
+                <span>{{ formatWithCommas(props.describe, 0) }}</span>
+            </div>
+            <span v-else>{{ formatWithCommas(props.describe, 0) }}</span>
         </div>
 
-        <div class="min-w-12 w-3/4 h-[50px]">
-            <img :src="props.img" class="w-full h-full object-scale-down" />
+        <div class="min-w-12 w-3/4 h-[50px] relative">
+            <img
+                :src="props.image"
+                class="absolute w-full h-full object-scale-down"
+            />
+            <span
+                v-if="!props.isEvent"
+                class="absolute left-1/2 -translate-x-1/2 -bottom-1 text-white text-shadow-md"
+            >
+                {{ formatWithCommas(props.gift_point, 0) }}
+            </span>
         </div>
         <div
             class="h-[40px] min-w-14 cash-coin text-sm flex justify-center items-center"
