@@ -94,30 +94,24 @@ async function getGashItems() {
         const gashItemsResult = await gashCommodity();
         // 活動的商品，有需要才會顯示
         const gashEventItemsResult = await gashEventCommodity();
-        // const items = [
-        //     ...gashEventItemsResult.data.data,
-        //     ...gashItemsResult.data.data
-        // ];
 
         const { code, data } = gashItemsResult.data;
         const eventData = gashEventItemsResult.data.data;
         if (code === constant.ResponseCode.Success) {
-            const temp = data.map((item) => ({
+            const normalSelections = data.map((item) => ({
                 ...item,
-                img: amountImgMap[item.amount],
+                isEvent: false,
                 btnFn: () => handleSelect(item.type, item.amount)
             }));
-
-            const eventTemp =
+            const eventSelections =
                 eventData?.map((item) => {
                     return {
                         ...item,
-                        img: amountImgMap['event'],
+                        isEvent: true,
                         btnFn: () => handleSelect(item.type, item.amount)
                     };
                 }) || [];
-
-            selections.value = [...eventTemp, ...temp];
+            selections.value = [...eventSelections, ...normalSelections];
         }
     } catch (error) {
         console.error(error);
