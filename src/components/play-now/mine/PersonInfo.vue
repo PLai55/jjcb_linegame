@@ -1,9 +1,9 @@
 <script setup>
+import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
 import { useAvatar } from '@/composables/useAvatar';
 import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { formatWithCommas } from '@/utils/common';
 import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { defineAsyncComponent, onMounted, ref } from 'vue';
@@ -127,9 +127,10 @@ const getMyMoney = async () => {
         const refreshIcon = document.querySelector('.refresh svg');
         if (refreshIcon) {
             refreshIcon.classList.add('rotate-animation');
-
-            await updateCoin();
+            officialProfile.value.amountPay = 0;
         }
+
+        await updateCoin();
         setTimeout(() => {
             if (refreshIcon) {
                 refreshIcon.classList.remove('rotate-animation');
@@ -244,7 +245,7 @@ onMounted(async () => {
         </div>
         <div class="info-content">
             <div class="my-money font-stretch-90">
-                {{ formatWithCommas(officialProfile.amountPay, 2) }}
+                <NumberCounter :end="officialProfile.amountPay" />
                 <div class="refresh cursor-pointer" @click="getMyMoney">
                     <RefreshCcw />
                 </div>
