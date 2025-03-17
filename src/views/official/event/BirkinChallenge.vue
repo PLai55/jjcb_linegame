@@ -170,51 +170,33 @@ const eventPhase = reactive([
         missionList: [
             {
                 description: '好友使用自己的邀請碼，成功綁定帳號',
-                isHighlight: false,
+                isHighlight: true,
                 isNew: false,
-                score: [1000, 1000, 1000, 1000, 1000]
+                score: [11000, 11000, 11000, 11000, 11000]
             },
             {
-                description: '邀請碼綁定後，好友首儲NT$ 100 元（含）以上',
-                isHighlight: false,
+                description: '首次儲值NT$ 100 元（含）以上 ',
+                isHighlight: true,
                 isNew: false,
-                score: [20000, 20000, 20000, 20000, 20000]
+                score: [12000, 12000, 12000, 12000, 12000]
+            },
+            {
+                description: '金金麻將遊戲每贏得 100 寶幣',
+                isHighlight: true,
+                isNew: false,
+                score: [1, 1, 1, 1, 1]
             },
             {
                 description: '每儲值NT$ 1 元',
-                isHighlight: true,
+                isHighlight: false,
                 isNew: false,
-                score: [11, 12, 13, 14, 15]
+                score: [10, 10, 10, 10, 10]
             },
             {
                 description: '每投注 100 寶幣',
                 isHighlight: false,
                 isNew: false,
                 score: [1, 1, 1, 1, 1]
-            },
-            {
-                description: '任一真人遊戲每贏得 50 寶幣',
-                isHighlight: false,
-                isNew: false,
-                score: [1, 1, 1, 1, 1]
-            },
-            {
-                description: 'Facebook 粉絲團按讚追蹤（限一次）',
-                isHighlight: false,
-                isNew: false,
-                score: [300, 300, 300, 300, 300]
-            },
-            {
-                description: 'IG 粉絲團按讚追蹤（限一次）',
-                isHighlight: false,
-                isNew: false,
-                score: [300, 300, 300, 300, 300]
-            },
-            {
-                description: '分享遊戲畫面（每日一次）',
-                isHighlight: false,
-                isNew: true,
-                score: [100, 100, 100, 100, 100]
             }
         ]
     },
