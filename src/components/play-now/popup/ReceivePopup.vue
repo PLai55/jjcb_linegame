@@ -9,6 +9,8 @@ const props = defineProps({
     receiveMailItems: Array
 });
 
+const emit = defineEmits(['refreshMailList']);
+
 const isOpen = defineModel();
 
 const rewardList = useTemplateRef('rewardList');
@@ -52,6 +54,7 @@ function processReceiveItems(attached) {
 
 async function closePopup() {
     isOpen.value = false;
+    emit('refreshMailList');
 }
 
 watch(

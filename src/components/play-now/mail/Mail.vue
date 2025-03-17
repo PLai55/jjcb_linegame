@@ -205,8 +205,8 @@ onMounted(async () => {
     />
     <ReceivePopup
         v-model="isReceivePopup"
-        :receive-mail-items="receiveMailItems"
-        @refesh-mail-list="getMailList"
+        :receive-items="receiveMailItems"
+        @refresh-mail-list="getMailList"
     />
 </template>
 
