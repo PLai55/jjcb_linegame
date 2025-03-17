@@ -84,7 +84,7 @@ watch(
     <Teleport to="body">
         <div
             v-if="isOpen"
-            class="max-w-430 fixed inset-0 backdrop-blur-sm z-20"
+            class="w-full fixed inset-0 backdrop-blur-sm z-20"
         ></div>
         <Transition
             appear
