@@ -98,6 +98,7 @@ async function confirmReceiveAll() {
 }
 
 function handleReceiveRewards(rewards) {
+    console.log('123');
     const rewardList = rewards.map(
         (reward) => Object.values(JSON.parse(reward.attacheds))[0]
     );

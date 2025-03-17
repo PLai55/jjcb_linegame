@@ -3,10 +3,10 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { formatWithCommas } from '@/utils/common';
 import { ChevronsDown } from 'lucide-vue-next';
-import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
+import { nextTick, ref, useTemplateRef, watch } from 'vue';
 
 const props = defineProps({
-    receiveItems: Array
+    receiveMailItems: Array
 });
 
 const isOpen = defineModel();
@@ -57,8 +57,8 @@ async function closePopup() {
 watch(
     () => isOpen.value,
     async (newValue) => {
-        if (newValue && props.receiveItems) {
-            processReceiveItems(props.receiveItems);
+        if (newValue && props.receiveMailItems) {
+            processReceiveItems(props.receiveMailItems);
         }
     }
 );

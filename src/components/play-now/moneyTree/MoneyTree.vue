@@ -10,7 +10,7 @@ const props = defineProps({
     reminderTime: Number
 });
 
-const { reminderTime, formatTime, reset } = useCountdown();
+const { formatTime, reset } = useCountdown();
 
 const giftImages = reactive([
     {
