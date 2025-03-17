@@ -257,7 +257,7 @@ onMounted(async () => {
                         class="absolute -translate-y-16 w-44"
                     >
                         <img
-                            src="@/assets/images/play-now/event/hint.png"
+                            src="@/assets/images/play-now/event/hint.webp"
                             alt=""
                             class="w-full h-full"
                         />

@@ -15,21 +15,21 @@ const { formatTime, reset } = useCountdown();
 const giftImages = reactive([
     {
         src: new URL(
-            '@/assets/images/play-now/event/gift1.png',
+            '@/assets/images/play-now/event/gift1.webp',
             import.meta.url
         ),
         style: 'absolute max-w-20 top-1/3 left-10'
     },
     {
         src: new URL(
-            '@/assets/images/play-now/event/gift2.png',
+            '@/assets/images/play-now/event/gift2.webp',
             import.meta.url
         ),
         style: 'absolute max-w-20 top-1/4 right-10'
     },
     {
         src: new URL(
-            '@/assets/images/play-now/event/gift3.png',
+            '@/assets/images/play-now/event/gift3.webp',
             import.meta.url
         ),
         style: 'absolute max-w-20 top-28 left-1/2 -translate-x-1/2'
@@ -128,7 +128,7 @@ watch(
                             </Transition>
                             <!-- 標頭 -->
                             <img
-                                src="@/assets/images/play-now/event/tree-title.png"
+                                src="@/assets/images/play-now/event/tree-title.webp"
                                 alt=""
                                 class="-translate-y-8"
                             />
@@ -226,7 +226,7 @@ watch(
 </template>
 <style scoped>
 .bg {
-    background-image: url(@/assets/images/play-now/event/bg.png);
+    background-image: url(@/assets/images/play-now/event/bg.webp);
     background-size: 100% 100%;
 }
 .bg-tree {
