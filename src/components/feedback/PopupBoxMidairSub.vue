@@ -1,7 +1,7 @@
 <script setup>
-import { ref, computed, watch } from 'vue';
-import { X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
+import { X } from 'lucide-vue-next';
+import { computed, ref, watch } from 'vue';
 
 const props = defineProps({
     isOpen: Boolean,
@@ -15,7 +15,7 @@ const props = defineProps({
 });
 
 const textClass = computed(() => {
-    return Array.isArray(props.titleComponent) ? 'text-small' : 'text-medium';
+    return Array.isArray(props.titleComponent) ? 'text-sm' : 'text-xl';
 });
 
 const emits = defineEmits(['close']);
@@ -169,13 +169,5 @@ function setActiveIndex(index) {
         inset -2px -4px 2px 0 rgba(127, 63, 2, 0.16),
         inset 0 2px 1px 0 #f4b63f;
     text-shadow: 1px 1px 0 #f4b63f;
-}
-
-.text-small {
-    font-size: 14px;
-}
-
-.text-medium {
-    font-size: 26px;
 }
 </style>
