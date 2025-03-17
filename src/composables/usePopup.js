@@ -20,10 +20,6 @@ export function usePoup() {
 
         const app = createApp({
             setup() {
-                const close = () => {
-                    isOpen.value = false;
-                };
-
                 const handleAfterLeave = () => {
                     app.unmount();
                     container.remove();
@@ -48,5 +44,9 @@ export function usePoup() {
         });
     }
 
-    return { open };
+    function close() {
+        isOpen.value = false;
+    }
+
+    return { open, close };
 }
