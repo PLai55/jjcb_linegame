@@ -1,11 +1,12 @@
 <script setup>
+import { gashCommodity, gashEventCommodity } from '@/api/payment';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import ChargeSelections from '@/components/play-now/charge/ChargeSelections.vue';
 import CurrentCoin from '@/components/play-now/charge/CurrentCoin.vue';
-import { reactive, defineAsyncComponent, markRaw, onMounted, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { gashCommodity, gashEventCommodity } from '@/api/payment';
 import constant from '@/utils/constant';
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { defineAsyncComponent, markRaw, onMounted, reactive, ref } from 'vue';
+import { showReminder } from '../popup/popupService';
 
 const amountImgMap = {
     event: new URL(
@@ -74,7 +75,13 @@ const handleSelect = (type, amount) => {
     selectedTopup.amount = amount;
 
     if (uStore.officialProfile.vip === 0) {
-        alert('請先完成手機綁定');
+        showReminder('請先完成手機綁定').then(() => {
+            props.navigateToPage({
+                content: defineAsyncComponent(
+                    () => import('@/components/play-now/mine/Mine.vue')
+                )
+            });
+        });
         return;
     }
 
