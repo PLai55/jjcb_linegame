@@ -75,14 +75,28 @@ watch(
     () => isOpen.value,
     (newValue) => {
         if (newValue) {
+            document.body.style.overflow = 'hidden';
+            document.body.style.touchAction = 'none'; // 禁止手勢滾動
+            document.addEventListener('touchmove', (e) => e.preventDefault(), {
+                passive: false
+            });
             reset(props.reminderTime);
+        } else {
+            document.body.style.overflow = '';
+            document.body.style.touchAction = '';
+            document.removeEventListener('touchmove', (e) =>
+                e.preventDefault()
+            );
         }
     }
 );
 </script>
 <template>
     <Teleport to="body">
-        <div v-if="isOpen" class="fixed inset-0 backdrop-blur-sm z-20"></div>
+        <div
+            v-if="isOpen"
+            class="w-full fixed inset-0 backdrop-blur-sm z-20"
+        ></div>
         <Transition
             appear
             enter-active-class="animate__animated animate__zoomIn animate__faster"
@@ -91,7 +105,7 @@ watch(
         >
             <div
                 v-if="isOpen"
-                class="fixed inset-0 z-30 flex flex-col items-center w-full h-full"
+                class="max-w-430 mx-auto fixed inset-0 z-30 flex flex-col items-center w-full h-full"
             >
                 <div class="h-full w-full px-4 pt-8">
                     <div class="bg h-full w-full rounded-2xl relative">
