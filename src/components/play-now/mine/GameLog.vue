@@ -1,10 +1,12 @@
 <script setup>
+import { log } from '@/api/game';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import Loading from '@/components/feedback/Loading.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { formatWithCommas } from '@/utils/common';
-import { endOfDay, isAfter, startOfDay, subMonths } from 'date-fns';
+import constant from '@/utils/constant';
+import { endOfDay, format, isAfter, startOfDay, subMonths } from 'date-fns';
 import { zhTW } from 'date-fns/locale';
 import { CalendarFold } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
