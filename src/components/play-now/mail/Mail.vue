@@ -98,7 +98,6 @@ async function confirmReceiveAll() {
 }
 
 function handleReceiveRewards(rewards) {
-    console.log('123');
     const rewardList = rewards.map(
         (reward) => Object.values(JSON.parse(reward.attacheds))[0]
     );
@@ -206,7 +205,7 @@ onMounted(async () => {
     <ReceivePopup
         v-model="isReceivePopup"
         :receive-items="receiveMailItems"
-        @refresh-mail-list="getMailList"
+        @refresh-list="getMailList"
     />
 </template>
 

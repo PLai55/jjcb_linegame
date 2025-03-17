@@ -6,7 +6,7 @@ import { ChevronsDown } from 'lucide-vue-next';
 import { nextTick, ref, useTemplateRef, watch } from 'vue';
 
 const props = defineProps({
-    receiveMailItems: Array
+    receiveItems: Array
 });
 
 const emit = defineEmits(['refreshMailList']);
@@ -54,14 +54,14 @@ function processReceiveItems(attached) {
 
 async function closePopup() {
     isOpen.value = false;
-    emit('refreshMailList');
+    emit('refreshList');
 }
 
 watch(
     () => isOpen.value,
     async (newValue) => {
-        if (newValue && props.receiveMailItems) {
-            processReceiveItems(props.receiveMailItems);
+        if (newValue && props.receiveItems) {
+            processReceiveItems(props.receiveItems);
         }
     }
 );

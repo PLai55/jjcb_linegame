@@ -82,7 +82,10 @@ watch(
 </script>
 <template>
     <Teleport to="body">
-        <div v-if="isOpen" class="fixed inset-0 backdrop-blur-sm z-20"></div>
+        <div
+            v-if="isOpen"
+            class="max-w-430 fixed inset-0 backdrop-blur-sm z-20"
+        ></div>
         <Transition
             appear
             enter-active-class="animate__animated animate__zoomIn animate__faster"
@@ -91,7 +94,7 @@ watch(
         >
             <div
                 v-if="isOpen"
-                class="fixed inset-0 z-30 flex flex-col items-center w-full h-full"
+                class="max-w-430 mx-auto fixed inset-0 z-30 flex flex-col items-center w-full h-full"
             >
                 <div class="h-full w-full px-4 pt-8">
                     <div class="bg h-full w-full rounded-2xl relative">
