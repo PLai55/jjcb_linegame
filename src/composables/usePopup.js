@@ -4,6 +4,10 @@ export function usePoup() {
     const component = ref(null);
     const isOpen = ref(false);
 
+    const preventScroll = (event) => {
+        event.preventDefault();
+    };
+
     function open(componentContent, options = {}) {
         component.value = markRaw(componentContent);
 
@@ -41,11 +45,19 @@ export function usePoup() {
 
         nextTick(() => {
             isOpen.value = true;
+            document.body.style.overflow = 'hidden';
+            document.body.style.touchAction = 'none'; // 禁止手勢滾動
+            document.addEventListener('touchmove', preventScroll, {
+                passive: false
+            });
         });
     }
 
     function close() {
         isOpen.value = false;
+        document.body.style.overflow = '';
+        document.body.style.touchAction = '';
+        document.removeEventListener('touchmove', preventScroll);
     }
 
     return { open, close };

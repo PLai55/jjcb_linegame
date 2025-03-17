@@ -75,18 +75,7 @@ watch(
     () => isOpen.value,
     (newValue) => {
         if (newValue) {
-            document.body.style.overflow = 'hidden';
-            document.body.style.touchAction = 'none'; // 禁止手勢滾動
-            document.addEventListener('touchmove', (e) => e.preventDefault(), {
-                passive: false
-            });
             reset(props.reminderTime);
-        } else {
-            document.body.style.overflow = '';
-            document.body.style.touchAction = '';
-            document.removeEventListener('touchmove', (e) =>
-                e.preventDefault()
-            );
         }
     }
 );
