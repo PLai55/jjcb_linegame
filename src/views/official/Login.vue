@@ -129,7 +129,7 @@ const games = [
 ];
 
 const { handleLineCallback, handleUserProfile } = useLineLogin();
-const { qrCodeImage } = useUTMSource();
+const { qrCodeImage, updateUTMSource } = useUTMSource();
 const currentImageIndex = ref(0);
 
 const startImageRotation = () => {
@@ -146,7 +146,7 @@ onMounted(async () => {
     } else {
         await handleLineCallback();
     }
-
+    updateUTMSource();
     AOS.init();
     startImageRotation();
 });
