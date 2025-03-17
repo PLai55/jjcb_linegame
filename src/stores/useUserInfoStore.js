@@ -1,8 +1,8 @@
-import { ref, reactive, computed } from 'vue';
-import { defineStore } from 'pinia';
-import { getUserDevice } from '@/utils/common';
 import { information, nowCoin } from '@/api/member';
+import { getUserDevice } from '@/utils/common';
 import constant from '@/utils/constant';
+import { defineStore } from 'pinia';
+import { computed, reactive, ref } from 'vue';
 
 export const useUserInfoStore = defineStore('userInfo', () => {
     const deviceType = ref(getUserDevice());
@@ -21,14 +21,15 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         userName: '',
         vip: null,
         phone: '',
-        isFortuneGold: null,
         giftStatus: null,
-        isExpiredGift: null,
-        isReceviedGift: null,
         modifyCount: 0,
         avatar: '',
         bindInviteCode: '',
-        unReadMailCount: 0
+        unReadMailCount: 0,
+        isFortuneGold: null,
+        isExpiredGift: null,
+        isReceviedGift: null,
+        isFirstCharge: null
     });
     const lineProfile = reactive({
         userId: '',
@@ -51,6 +52,8 @@ export const useUserInfoStore = defineStore('userInfo', () => {
     const hasNewGfit = computed(
         () => officialProfile.isReceviedGift || officialProfile.isExpiredGift
     );
+
+    const isFirstCharge = computed(() => officialProfile.isFirstCharge);
 
     function setOfficialProfile(newProfile) {
         officialProfile.amountFree = newProfile.amount_free || 0;
@@ -165,6 +168,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         hasNewGfit,
         hasNewMail,
         newNotify,
+        isFirstCharge,
         setOfficialProfile,
         setLineProfile,
         clearUserId,

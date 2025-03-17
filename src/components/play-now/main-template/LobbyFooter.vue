@@ -82,7 +82,8 @@ const chatItem = shallowRef({
 });
 
 const emit = defineEmits(['componentLoaded']);
-const { newNotify, hasNewGfit, hasNewMail } = storeToRefs(useUserInfoStore());
+const { newNotify, hasNewGfit, hasNewMail, isFirstCharge } =
+    storeToRefs(useUserInfoStore());
 
 const currentTitleText = ref(null);
 const currentTitle = ref(null);
@@ -241,7 +242,7 @@ onMounted(async () => {
                         {{ item.text }}
                     </div>
                     <div
-                        v-if="item.title === '商城'"
+                        v-if="item.title === '商城' && isFirstCharge"
                         class="absolute -translate-y-16 w-44"
                     >
                         <img
