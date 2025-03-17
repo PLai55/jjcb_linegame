@@ -3,11 +3,13 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { formatWithCommas } from '@/utils/common';
 import { ChevronsDown } from 'lucide-vue-next';
-import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
+import { nextTick, ref, useTemplateRef, watch } from 'vue';
 
 const props = defineProps({
     receiveItems: Array
 });
+
+const emit = defineEmits(['refreshMailList']);
 
 const isOpen = defineModel();
 
@@ -52,6 +54,7 @@ function processReceiveItems(attached) {
 
 async function closePopup() {
     isOpen.value = false;
+    emit('refreshMailList');
 }
 
 watch(

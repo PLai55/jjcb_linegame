@@ -10,7 +10,7 @@ const props = defineProps({
     receiveMailItems: Array
 });
 
-const emit = defineEmits(['refeshMailList']);
+const emit = defineEmits(['refreshMailList']);
 
 const isOpen = defineModel();
 
@@ -41,7 +41,7 @@ function checkScroll() {
 
 async function closePopup() {
     await updateCoin();
-    emit('refeshMailList');
+    emit('refreshMailList');
     isOpen.value = false;
 }
 
