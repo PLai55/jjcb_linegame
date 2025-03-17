@@ -251,6 +251,16 @@ onMounted(async () => {
                     >
                         {{ item.text }}
                     </div>
+                    <div
+                        v-if="item.title === '商城'"
+                        class="absolute -translate-y-16 w-44"
+                    >
+                        <img
+                            src="@/assets/images/play-now/event/hint.png"
+                            alt=""
+                            class="w-full h-full"
+                        />
+                    </div>
                     <!-- <div
                         v-if="!isEnabled(item)"
                         class="absolute flex items-center px-2 rounded-md bg-gradient-yellow"
