@@ -1,19 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-
-// Layout
-import OfficialLayout from '@/views/official/layout/OfficialLayout';
-import PlayNowLayout from '@/views/play-now/layout/PlayNowLayout';
-import Login from '@/views/official/Login';
-
-// Play Now: 遊戲頁面
-import PlayNowLogin from '@/views/play-now/Login';
-import PlayNowLobby from '@/views/play-now/Lobby';
-import ChargeSuccess from '@/views/play-now/Success';
-import ChargeFail from '@/views/play-now/Fail';
-
-// Errors
-import NotFound from '@/views/NotFound';
+import { createRouter, createWebHistory } from 'vue-router';
 
 // Official 頁面的選單
 export const officialMenuItems = [
@@ -74,7 +60,7 @@ export const officialMenuItems = [
 export const officialLoginItem = {
     path: '/login',
     name: 'login',
-    component: Login,
+    component: () => import('@/views/official/Login.vue'),
     label: '註冊/登入'
 };
 
@@ -98,13 +84,13 @@ export const playNowItem = [
     {
         path: 'login',
         name: 'play-now-login',
-        component: PlayNowLogin,
+        component: () => import('@/views/play-now/Login.vue'),
         label: '網頁版立即玩'
     },
     {
         path: 'lobby',
         name: 'play-now-lobby',
-        component: PlayNowLobby
+        component: () => import('@/views/play-now/Lobby.vue')
     },
     {
         path: 'game-iframe',
@@ -114,12 +100,12 @@ export const playNowItem = [
     {
         path: 'charge/success',
         name: 'charge-success',
-        component: ChargeSuccess
+        component: () => import('@/views/play-now/Success.vue')
     },
     {
         path: 'charge/fail',
         name: 'charge-fail',
-        component: ChargeFail
+        component: () => import('@/views/play-now/Fail.vue')
     },
     {
         path: 'charge/wait-credit',
@@ -133,7 +119,7 @@ const routes = [
     {
         path: '/',
         name: 'official',
-        component: OfficialLayout,
+        component: () => import('@/views/official/layout/OfficialLayout'),
         children: [
             {
                 path: '',
@@ -148,7 +134,7 @@ const routes = [
     {
         path: '/play-now',
         name: 'play-now',
-        component: PlayNowLayout,
+        component: () => import('@/views/play-now/layout/PlayNowLayout'),
         children: [
             {
                 path: '',
@@ -158,7 +144,11 @@ const routes = [
             ...playNowItem
         ]
     },
-    { path: '/:catchAll(.*)*', name: 'not-found', component: NotFound }
+    {
+        path: '/:catchAll(.*)*',
+        name: 'not-found',
+        component: () => import('@/views/NotFound.vue')
+    }
 ];
 
 // 路由配置
