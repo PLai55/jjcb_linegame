@@ -1,9 +1,10 @@
 <script setup>
-import { defineAsyncComponent, ref } from 'vue';
-import { useChatServiceStore } from '@/stores/chatServiceStore';
-import PublicChat from '@/components/play-now/chat/PublicChat.vue';
-import PrivateChat from '@/components/play-now/chat/PrivateChat.vue';
 import FriendsList from '@/components/play-now/chat/FriendsList.vue';
+import PrivateChat from '@/components/play-now/chat/PrivateChat.vue';
+import PublicChat from '@/components/play-now/chat/PublicChat.vue';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { defineAsyncComponent, ref } from 'vue';
+import { showReminder } from '../popup/popupService';
 
 const props = defineProps({
     navigateToPage: Function,
@@ -33,6 +34,13 @@ const showVIPInfo = () => {
         )
     );
 };
+
+function connectToChat() {
+    chatStore.start();
+    if (!chatStore.isConnected) {
+        showReminder('連線失敗，請重新連線或聯絡客服');
+    }
+}
 </script>
 <template>
     <div
@@ -51,11 +59,29 @@ const showVIPInfo = () => {
             </button>
         </div>
 
-        <div
-            v-if="chatStore.isConnected && activeTab !== 2"
-            class="w-full py-2 text-coffee flex justify-center bg-white rounded-lg"
-        >
-            {{ chatStore.isConnected ? '已連線' : '連接中...' }}
+        <div v-if="activeTab !== 2" class="w-full flex justify-center">
+            <span
+                v-if="chatStore.isConnected"
+                class="block w-full bg-white text-coffee p-2 rounded-lg"
+            >
+                已連線
+            </span>
+            <div
+                v-else
+                class="w-full flex items-center justify-center bg-white rounded-lg border p-2 relative"
+            >
+                <span class="text-red-500">連線失敗</span>
+                <button
+                    type="button"
+                    class="bg-green-500 text-white rounded-lg p-1 absolute right-1"
+                    @click="connectToChat"
+                >
+                    重新連線
+                </button>
+            </div>
+        </div>
+        <div v-else-if="!chatStore.isConnected && activeTab !== 2">
+            連線失敗
         </div>
 
         <!-- 根據 activeTab 切換對應元件 -->
