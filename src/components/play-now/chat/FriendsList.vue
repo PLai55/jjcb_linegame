@@ -155,6 +155,12 @@ const startPrivateChat = async (friend) => {
         });
         return;
     }
+
+    if (friend.friend_vip < 2) {
+        await showReminder('好友VIP等級不足，無法接收私訊');
+        return;
+    }
+
     try {
         const msgData = {
             id: 'cwct_inviteto',
