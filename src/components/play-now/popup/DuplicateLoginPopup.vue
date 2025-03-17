@@ -4,14 +4,13 @@ import { X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import { ref, watch, nextTick } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useRouter } from 'vue-router';
+import router from '@/router';
 
 const props = defineProps({
     title: String,
     withCloseUI: Boolean
 });
 
-const router = useRouter();
 const { userLogout } = useUserInfoStore();
 const emit = defineEmits(['close', 'afterLeave']);
 
@@ -36,7 +35,7 @@ function closePopup() {
 
 function confirmModal() {
     userLogout();
-    router.push({ path: '/play-now' });
+    router.push('/play-now/login');
 }
 
 watch(

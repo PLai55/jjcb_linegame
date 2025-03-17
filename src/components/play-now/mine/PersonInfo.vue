@@ -1,6 +1,7 @@
 <script setup>
 import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
 import { useAvatar } from '@/composables/useAvatar';
+import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
@@ -8,14 +9,14 @@ import { storeToRefs } from 'pinia';
 import { defineAsyncComponent, onMounted, ref } from 'vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
-const { getAvatar } = useAvatar();
 
+const { getAvatar } = useAvatar();
+const { open } = usePoup();
 const { updateCoin } = useUserInfoStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 
 // 顯示ID、貢獻度及VIP等級
 const contribution = ref(60);
-const isShowEditNickNamePopup = ref(false);
 
 const handleShare = async () => {
     const shareUrl = window.location.href; // 目前網頁網址
@@ -206,7 +207,7 @@ onMounted(async () => {
                                     v-if="officialProfile.modifyCount === 0"
                                     :size="16"
                                     class="cursor-pointer"
-                                    @click="isShowEditNickNamePopup = true"
+                                    @click="open(EditNickNamePopup)"
                                 />
                             </div>
                         </div>
@@ -250,8 +251,6 @@ onMounted(async () => {
             </div>
         </div>
     </div>
-
-    <EditNickNamePopup v-model="isShowEditNickNamePopup" />
 </template>
 
 <style scoped>

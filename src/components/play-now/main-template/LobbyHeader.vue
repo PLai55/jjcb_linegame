@@ -28,6 +28,9 @@ import {
     watch
 } from 'vue';
 
+import { usePoup } from '@/composables/usePopup';
+
+const { open } = usePoup();
 const item = shallowRef([
     {
         content: defineAsyncComponent(
@@ -60,9 +63,6 @@ const setReturnable = ref(false);
 const currentContent = shallowRef(null);
 const currentPageData = ref(null);
 const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
-
-const isShowFortuneGoldPopup = ref(false);
-const isShowBindPhonePopup = ref(false);
 
 const midairCurrentTitle = ref(null);
 const midairCurrentContent = shallowRef(null);
@@ -327,7 +327,7 @@ const checkBindPhoneReminder = () => {
 
     const reminderData = JSON.parse(localStorage.getItem('bindPhoneReminder'));
     if (!reminderData) {
-        isShowBindPhonePopup.value = true;
+        open(BindPhonePopup);
         return;
     }
 
@@ -341,7 +341,7 @@ const checkBindPhoneReminder = () => {
 
     if (now > expiry) {
         localStorage.removeItem('bindPhoneReminder');
-        isShowBindPhonePopup.value = true;
+        open(BindPhonePopup);
         return;
     }
 };
@@ -443,12 +443,12 @@ onActivated(() => {
                                 src="@/assets/images/play-now/lucky-notice.png"
                                 class="w-20 cursor-pointer animate__animated animate__pulse animate__infinite"
                                 alt=""
-                                @click="isShowFortuneGoldPopup = true"
+                                @click="open(FortuneGoldPopup)"
                             />
                         </div>
                         <div
                             class="will-change-transform absolute -left-12 -bottom-8 z-10 w-48 gap-x-1 cursor-pointer flex flex-nowrap items-center bg-gray-800 rounded-lg p-0.5 animate__animated animate__pulse animate__infinite"
-                            @click="isShowFortuneGoldPopup = true"
+                            @click="open(FortuneGoldPopup)"
                         >
                             <img
                                 src="@/assets/images/play-now/icon-attention.png"
@@ -553,17 +553,11 @@ onActivated(() => {
         @close="showPopupMidair = false"
         @openPopupMidair="openPopupMidair"
     />
-
-    <!-- 發財金 -->
-    <FortuneGoldPopup v-model="isShowFortuneGoldPopup" />
-    <!-- 綁定手機 -->
-    <BindPhonePopup v-model="isShowBindPhonePopup" @open-mine="openMyProfile" />
 </template>
 
 <style scoped>
 .lobby-header {
-    background-image:
-        linear-gradient(to bottom, #431515, #43151500),
+    background-image: linear-gradient(to bottom, #431515, #43151500),
         linear-gradient(to bottom, rgba(69, 34, 1, 0.48), rgba(69, 34, 1, 0));
     transform: translateZ(0);
 

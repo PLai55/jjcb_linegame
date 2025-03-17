@@ -6,6 +6,7 @@ import Banner from '@/components/play-now/Banner';
 import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import { useLoading } from '@/composables/useLoading';
+import { usePoup } from '@/composables/usePopup';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
@@ -20,11 +21,10 @@ const { registerChild, setChildLoaded } = useLoading('main', emit);
 registerChild('banner');
 const experienceGame = constant.GameType.Experience;
 
+const { open } = usePoup();
 const { officialProfile, isDuplicateLogin } = storeToRefs(useUserInfoStore());
 
 const isLoading = ref(false);
-const isNewbiePopup = ref(false);
-const isDuplicateLoginPopup = ref(false);
 
 /** 取得遊戲列表 */
 const currentGame = ref(constant.GameTypeList[0]);
@@ -138,7 +138,7 @@ watch(
     () => isDuplicateLogin.value,
     (newValue) => {
         if (newValue) {
-            isDuplicateLoginPopup.value = true;
+            open(DuplicateLoginPopup);
         }
     }
 );
@@ -150,7 +150,7 @@ onMounted(() => {
         await getChargeStatus();
 
         if (officialProfile.value.isNewRegister) {
-            isNewbiePopup.value = true;
+            open(NewbieGiftPopup);
         }
     });
 });
@@ -256,8 +256,6 @@ onMounted(() => {
                 </div>
             </div>
         </div>
-        <NewbieGiftPopup v-model="isNewbiePopup" />
-        <DuplicateLoginPopup v-model="isDuplicateLoginPopup" />
     </div>
 </template>
 
