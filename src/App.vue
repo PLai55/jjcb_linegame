@@ -12,7 +12,9 @@ const uStore = useUserInfoStore();
 const { qrCodeImage } = useUTMSource();
 
 const inPlayNowPage = computed(() => {
-    return route.path.startsWith('/play-now');
+    return (
+        route.path.startsWith('/play-now') || route.path.startsWith('/NotFound')
+    );
 });
 
 const scrollToTop = () => {
