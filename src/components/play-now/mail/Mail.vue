@@ -6,12 +6,12 @@ import Pagination from '@/components/official/Pagination.vue';
 import MailContent from '@/components/play-now/mail/MailContent.vue';
 import Divider from '@/components/play-now/other/Divider.vue';
 import { useMailUtils } from '@/composables/useMailUtils';
+import { showReceivePopup } from '@/composables/useReceivePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { format } from 'date-fns';
 import { onMounted, reactive, ref, watch } from 'vue';
 import { showReminder } from '../popup/popupService';
-import ReceivePopup from '../popup/ReceivePopup.vue';
 import MailItem from './MailItem.vue';
 
 defineProps({
@@ -27,7 +27,7 @@ defineEmits(['openPopupMidair', 'close', 'emitParent']);
 
 const { hasAttacheds } = useMailUtils();
 
-const { updateUnReadMailCount } = useUserInfoStore();
+const { updateUnReadMailCount, updateCoin } = useUserInfoStore();
 
 const mailList = ref([]);
 const handleMailId = ref('');
@@ -35,7 +35,6 @@ const receiveMailItems = ref([]);
 
 // 彈窗
 const isShowMailContent = ref(false);
-const isReceivePopup = ref(false);
 
 const pageInfo = reactive({
     page: 1,
@@ -102,7 +101,11 @@ function handleReceiveRewards(rewards) {
         (reward) => Object.values(JSON.parse(reward.attacheds))[0]
     );
     receiveMailItems.value = rewardList;
-    isReceivePopup.value = true;
+    // isReceivePopup.value = true;
+    showReceivePopup(receiveMailItems.value).then(async () => {
+        await getMailList();
+        await updateCoin();
+    });
 }
 
 function openMail(id) {
@@ -201,11 +204,6 @@ onMounted(async () => {
         :mail-id="handleMailId"
         @refresh-mail-list="getMailList"
         @receive-mail="handleReceiveRewards"
-    />
-    <ReceivePopup
-        v-model="isReceivePopup"
-        :receive-items="receiveMailItems"
-        @refresh-list="getMailList"
     />
 </template>
 

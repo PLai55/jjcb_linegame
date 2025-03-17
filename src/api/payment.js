@@ -23,3 +23,8 @@ export const gashEventCommodity = async () => {
 export const gashWay = async (params) => {
     return fetchService.post(`${path}/gashway`, params);
 };
+
+// 是否為首儲
+export const first = async () => {
+    return fetchService.post(`${path}/first`);
+};

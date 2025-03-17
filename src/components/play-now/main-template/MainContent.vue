@@ -1,5 +1,6 @@
 <script setup>
 import * as api from '@/api/game';
+import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Banner from '@/components/play-now/Banner';
 import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
@@ -118,6 +119,20 @@ const isCanPlay = (game) => {
     return myVIPLevel.value >= game.vip;
 };
 
+const getChargeStatus = async () => {
+    try {
+        const result = await first();
+
+        const { code, data } = result.data;
+
+        if (code === constant.ResponseCode.Success) {
+            officialProfile.value.isFirstCharge = data.status;
+        }
+    } catch (err) {
+        console.log(err);
+    }
+};
+
 // 是否有重複登入
 watch(
     () => isDuplicateLogin.value,
@@ -132,6 +147,7 @@ onMounted(() => {
     isLoading.value = true;
     nextTick(async () => {
         await getGameList();
+        await getChargeStatus();
 
         if (officialProfile.value.isNewRegister) {
             isNewbiePopup.value = true;
