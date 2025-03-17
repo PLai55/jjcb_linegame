@@ -42,7 +42,7 @@ const isCanReceive = computed(() => {
     return props.reminderTime <= 0;
 });
 
-const bgShow = ref(false);
+const bgShow = ref(true);
 const isSelect = ref(false);
 const isSelectGift = computed(() =>
     bgShow.value ? 'cursor-pointer hover:scale-125 transition-transform' : ''
@@ -128,6 +128,7 @@ watch(
                                 :src="img.src"
                                 alt=""
                                 :class="`${img.style} ${isSelectGift}`"
+                                style="filter: drop-shadow(0 0 1rem white)"
                                 @click="selectGift"
                             />
                             <!-- 底部 -->
