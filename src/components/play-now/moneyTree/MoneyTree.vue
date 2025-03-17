@@ -39,7 +39,7 @@ const giftImages = reactive([
 const isOpen = defineModel();
 
 const isCanReceive = computed(() => {
-    return props.reminderTime === 0;
+    return props.reminderTime <= 0;
 });
 
 const bgShow = ref(false);
