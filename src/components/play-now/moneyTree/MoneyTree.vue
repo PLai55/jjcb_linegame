@@ -42,7 +42,7 @@ const isCanReceive = computed(() => {
     return props.reminderTime <= 0;
 });
 
-const bgShow = ref(true);
+const bgShow = ref(false);
 const isSelect = ref(false);
 const isSelectGift = computed(() =>
     bgShow.value ? 'cursor-pointer hover:scale-125 transition-transform' : ''
