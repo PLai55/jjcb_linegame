@@ -27,7 +27,7 @@ const props = defineProps({
                 >
                     100,000
                 </span>
-                <span>{{ formatWithCommas(props.point, 0) }}</span>
+                <span>{{ formatWithCommas(props.describe, 0) }}</span>
             </div>
             <span v-else>{{ formatWithCommas(props.point, 0) }}</span>
         </div>
