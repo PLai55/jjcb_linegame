@@ -141,14 +141,16 @@ export function useLineLogin() {
             uStore.setOfficialProfile(res.data.data);
             uStore.isLoggin = true;
 
-            const source = localStorage.getItem('utm_source');
+            // const source = localStorage.getItem('utm_source');
+            const source = sessionStorage.getItem('utm_source');
             const { is_new } = res.data.data;
 
             // x test event
             await new Promise((resolve) => {
                 useGtm().trackEvent({
                     event: 'login',
-                    category: 'login'
+                    category: 'login',
+                    uid: userProfile.userId
                 });
 
                 twq('event', 'tw-p5atg-p8b35', {});

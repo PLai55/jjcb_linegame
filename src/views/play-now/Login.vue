@@ -3,9 +3,11 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import { useLineLogin } from '@/composables/useLineLogin';
 import { useLocalStorage } from '@/composables/useLocalStorage';
+import { useUTMSource } from '@/composables/useUTMSource';
+import { getUserDevice } from '@/utils/common';
+import liff from '@line/liff';
 import { Headset } from 'lucide-vue-next';
 import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
-import { useUTMSource } from '@/composables/useUTMSource';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 const { handleLogin } = useLineLogin();
@@ -72,9 +74,20 @@ onMounted(() => {
     if (!isAdult.value || isAdult.value !== true) {
         openAdultAlert();
     }
-
-    updateUTMSource();
 });
+
+updateUTMSource();
+const isMobile = getUserDevice() === 'mobile';
+if (isMobile && !liff.isInClient()) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const liffUrl = new URL(
+        `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
+    );
+    urlParams.forEach((value, key) => {
+        liffUrl.searchParams.set(key, value); // 傳遞所有參數
+    });
+    window.location.href = liffUrl.toString();
+}
 </script>
 
 <template>

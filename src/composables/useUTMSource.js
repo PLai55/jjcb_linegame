@@ -1,6 +1,6 @@
-import { computed, ref } from 'vue';
 import qrcodeUtm from '@/assets/images/official/qrcode-utm.png';
 import qrcode from '@/assets/images/official/qrcode.png';
+import { computed, ref } from 'vue';
 
 export function useUTMSource() {
     const utmSource = ref('');
@@ -23,17 +23,12 @@ export function useUTMSource() {
         }
 
         if (source) {
-            localStorage.setItem('utm_source', source);
+            sessionStorage.setItem('utm_source', source);
+            // localStorage.setItem('utm_source', source);
             utmSource.value = source;
         } else {
-            utmSource.value = localStorage.getItem('utm_source') || '';
-        }
-
-        if (source) {
-            localStorage.setItem('utm_source', source);
-            utmSource.value = source;
-        } else {
-            utmSource.value = localStorage.getItem('utm_source') || '';
+            utmSource.value = sessionStorage.getItem('utm_source') || '';
+            // utmSource.value = localStorage.getItem('utm_source') || '';
         }
     };
 
