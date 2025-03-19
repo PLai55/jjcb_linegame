@@ -25,9 +25,7 @@ const animate = (timestamp) => {
         (timestamp - startTime.value) / props.duration,
         1
     );
-    animatedValue.value = Math.round(
-        props.start + progress * (props.end - props.start)
-    );
+    animatedValue.value = props.start + progress * (props.end - props.start);
 
     if (progress < 1) {
         requestAnimationFrame(animate);
@@ -45,5 +43,5 @@ watch(
 </script>
 
 <template>
-    <span>{{ formatWithCommas(animatedValue) }}</span>
+    <span>{{ formatWithCommas(animatedValue, 2) }}</span>
 </template>

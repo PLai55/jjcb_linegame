@@ -297,7 +297,7 @@ onMounted(async () => {
                             class="flex flex-col xs:flex-row xs:flex-wrap gap-2 items-center"
                         >
                             <div
-                                class="flex w-full items-center"
+                                class="flex flex-col xs:flex-row w-full items-center"
                                 :class="{
                                     'gap-2':
                                         officialProfile.bindInviteCode === ''
@@ -317,7 +317,7 @@ onMounted(async () => {
                                     <button
                                         v-if="isInviteCodeEditable"
                                         type="button"
-                                        class="absolute right-2 text-white bg-blue-500 rounded-lg text-lg font-bold px-6"
+                                        class="absolute right-2 text-white bg-blue-500 rounded-lg text-lg font-bold px-1 xs:px-6"
                                         @click="submitBindInviteCode"
                                     >
                                         確定

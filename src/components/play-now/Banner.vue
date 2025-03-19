@@ -11,7 +11,7 @@ const emit = defineEmits(['componentLoaded']);
 const banners = ref([]);
 
 const announcements = [
-    '金金財寶娛樂城例行性維護於每周二 10:00 ~ 12:00 柏金包活動開始囉，詳情請於金金財寶官網 linegame.9453vip.com 查閱 喜從天降! 天天玩，週週送高額寶幣!'
+    '金金財寶娛樂城例行性維護於每周二 10:00 ~ 12:00 柏金包活動開始囉，詳情請於金金財寶官網 linegame.9453vip.com 查閱'
 ];
 
 async function getEventList() {

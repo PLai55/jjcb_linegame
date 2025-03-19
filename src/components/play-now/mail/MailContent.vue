@@ -213,7 +213,7 @@ watch(
             </div>
         </template>
         <template #footer>
-            <div class="pb-4 pt-1 flex justify-center">
+            <div class="pb-10 pt-1 flex justify-center">
                 <Divider />
                 <!-- 如果無獎勵 顯示刪除， 有獎勵顯示領取 -->
                 <GenericBtn
