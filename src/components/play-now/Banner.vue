@@ -1,5 +1,6 @@
 <script setup>
 import { eventList } from '@/api/event';
+import { list } from '@/api/newsticker';
 import constant from '@/utils/constant';
 import { Volume2 } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
@@ -36,8 +37,19 @@ async function getEventList() {
     }
 }
 
+async function getMarqueeList() {
+    try {
+        const result = await list();
+
+        console.log(result);
+    } catch (err) {
+        console.error(err);
+    }
+}
+
 onMounted(async () => {
     await getEventList();
+    await getMarqueeList();
     emit('componentLoaded');
 });
 </script>
