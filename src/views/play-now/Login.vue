@@ -5,9 +5,11 @@ import { useLineLogin } from '@/composables/useLineLogin';
 import { useLocalStorage } from '@/composables/useLocalStorage';
 import { Headset } from 'lucide-vue-next';
 import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
+import { useUTMSource } from '@/composables/useUTMSource';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 const { handleLogin } = useLineLogin();
+const { updateUTMSource } = useUTMSource();
 
 const lineBtnInAnimate = ref(false);
 const accountBtnInAnimate = ref(false);
@@ -70,6 +72,8 @@ onMounted(() => {
     if (!isAdult.value || isAdult.value !== true) {
         openAdultAlert();
     }
+
+    updateUTMSource();
 });
 </script>
 

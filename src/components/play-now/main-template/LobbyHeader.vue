@@ -1,14 +1,15 @@
 <script setup>
 import { exchangeCoin } from '@/api/game';
+import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import BindPhonePopup from '@/components/play-now/popup/BindPhonePopup.vue';
 import FortuneGoldPopup from '@/components/play-now/popup/FortuneGoldPopup.vue';
 import { useAvatar } from '@/composables/useAvatar';
 import { useLocalStorage } from '@/composables/useLocalStorage';
+import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMPlay, BGMStop, isBGMPlaying } from '@/utils/bgmManager';
-import { formatWithCommas } from '@/utils/common';
 import {
     defaultInit,
     isSoundsOpen,
@@ -27,8 +28,6 @@ import {
     shallowRef,
     watch
 } from 'vue';
-
-import { usePoup } from '@/composables/usePopup';
 
 const { open } = usePoup();
 const item = shallowRef([
@@ -276,20 +275,20 @@ const refreshCoin = async () => {
             return;
         }
         if (refreshBtn) {
+            officialProfile.value.amountFree = 0;
+            officialProfile.value.amountPay = 0;
             refreshBtn.classList.add('rotate-animation');
         }
 
         const result = await exchangeCoin();
-
         const { data } = result.data;
-
         useUserInfoStore().setOfficialProfile(data);
         // 延遲移除動畫
-        setTimeout(() => {
+        setTimeout(async () => {
             if (refreshBtn) {
                 refreshBtn.classList.remove('rotate-animation');
             }
-        }, 1000);
+        }, 1500);
     } catch (err) {
         console.error(err);
     }
@@ -420,7 +419,8 @@ onActivated(() => {
                         />
                     </div>
                     <div class="money01 min-w-0 truncate">
-                        {{ formatWithCommas(officialProfile.amountPay) }}
+                        <NumberCounter :end="officialProfile.amountPay" />
+                        <!-- {{ formatWithCommas(officialProfile.amountPay) }} -->
                     </div>
                 </div>
                 <div class="user-money h-5 flex items-center w-full relative">
@@ -432,7 +432,8 @@ onActivated(() => {
                             />
                         </div>
                         <div class="money02 min-w-0 truncate">
-                            {{ formatWithCommas(officialProfile.amountFree) }}
+                            <NumberCounter :end="officialProfile.amountFree" />
+                            <!-- {{ formatWithCommas(officialProfile.amountFree) }} -->
                         </div>
                     </div>
                     <div v-if="officialProfile.isFortuneGold" class="w-full">

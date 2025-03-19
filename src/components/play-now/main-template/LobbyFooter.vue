@@ -70,15 +70,6 @@ const menuItems = shallowRef([
     }
 ]);
 
-const moneyTreeItem = shallowRef({
-    content: markRaw(
-        defineAsyncComponent(
-            () => import('@/components/play-now/moneyTree/MoneyTree.vue')
-        )
-    ),
-    title: '幸運搖錢樹'
-});
-
 const chatItem = shallowRef({
     icon: 'chat',
     text: '聊天',
@@ -257,7 +248,7 @@ onMounted(async () => {
                         class="absolute -translate-y-16 w-44"
                     >
                         <img
-                            src="@/assets/images/play-now/event/hint.png"
+                            src="@/assets/images/play-now/event/hint.webp"
                             alt=""
                             class="w-full h-full"
                         />

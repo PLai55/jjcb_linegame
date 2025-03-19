@@ -28,7 +28,7 @@ const props = defineProps({
 });
 
 const textClass = computed(() => {
-    return Array.isArray(props.titleComponent) ? 'text-small' : 'text-medium';
+    return Array.isArray(props.titleComponent) ? 'text-sm' : 'text-xl';
 });
 
 const emits = defineEmits(['close', 'openPopupMidair', 'emitParent']);
@@ -338,28 +338,5 @@ watch(
             mask-image: linear-gradient(90deg, #ffffff00 0%, #ffffff 100%);
         }
     }
-}
-
-.close-footer {
-    background-image: url(@/assets/images/play-now/close-footer.png);
-    background-size: 100% 100%;
-    /* animation: fadeInUp 1s; */
-
-    .btn-close {
-        background-image: linear-gradient(135deg, #fafafa, #e9f0f4);
-        box-shadow:
-            0 8px 16px 0 rgba(69, 34, 1, 0.32),
-            inset -2px -4px 2px 0 rgba(127, 63, 2, 0.16),
-            inset 0 2px 1px 0 #fafafa;
-        text-shadow: 1px 1px 0 #fff8e4;
-    }
-}
-
-.text-small {
-    font-size: 14px;
-}
-
-.text-medium {
-    font-size: 20px;
 }
 </style>

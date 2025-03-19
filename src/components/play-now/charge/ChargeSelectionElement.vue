@@ -1,11 +1,12 @@
 <script setup>
-import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import gameCoin from '@/assets/images/play-now/icon-coin-01.png';
+import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { formatWithCommas } from '@/utils/common';
 const props = defineProps({
     describe: String,
     amount: Number,
     image: String,
+    point: Number,
     gift_point: Number,
     isEvent: Boolean,
     btnFn: Function,
@@ -28,7 +29,7 @@ const props = defineProps({
                 </span>
                 <span>{{ formatWithCommas(props.describe, 0) }}</span>
             </div>
-            <span v-else>{{ formatWithCommas(props.describe, 0) }}</span>
+            <span v-else>{{ formatWithCommas(props.point, 0) }}</span>
         </div>
 
         <div class="min-w-12 w-3/4 h-[50px] relative">

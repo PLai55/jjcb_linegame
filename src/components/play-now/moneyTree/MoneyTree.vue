@@ -15,21 +15,21 @@ const { formatTime, reset } = useCountdown();
 const giftImages = reactive([
     {
         src: new URL(
-            '@/assets/images/play-now/event/gift1.png',
+            '@/assets/images/play-now/event/gift1.webp',
             import.meta.url
         ),
         style: 'absolute max-w-20 top-1/3 left-10'
     },
     {
         src: new URL(
-            '@/assets/images/play-now/event/gift2.png',
+            '@/assets/images/play-now/event/gift2.webp',
             import.meta.url
         ),
         style: 'absolute max-w-20 top-1/4 right-10'
     },
     {
         src: new URL(
-            '@/assets/images/play-now/event/gift3.png',
+            '@/assets/images/play-now/event/gift3.webp',
             import.meta.url
         ),
         style: 'absolute max-w-20 top-28 left-1/2 -translate-x-1/2'
@@ -117,7 +117,7 @@ watch(
                             </Transition>
                             <!-- 標頭 -->
                             <img
-                                src="@/assets/images/play-now/event/tree-title.png"
+                                src="@/assets/images/play-now/event/tree-title.webp"
                                 alt=""
                                 class="-translate-y-8"
                             />
@@ -128,6 +128,7 @@ watch(
                                 :src="img.src"
                                 alt=""
                                 :class="`${img.style} ${isSelectGift}`"
+                                style="filter: drop-shadow(0 0 1rem white)"
                                 @click="selectGift"
                             />
                             <!-- 底部 -->
@@ -215,23 +216,10 @@ watch(
 </template>
 <style scoped>
 .bg {
-    background-image: url(@/assets/images/play-now/event/bg.png);
+    background-image: url(@/assets/images/play-now/event/bg.webp);
     background-size: 100% 100%;
 }
 .bg-tree {
     background-image: url(@/assets/images/play-now/event/tree.webp);
-}
-.close-footer {
-    background-image: url(@/assets/images/play-now/close-footer.png);
-    background-size: 100% 100%;
-
-    .btn-close {
-        background-image: linear-gradient(135deg, #fafafa, #e9f0f4);
-        box-shadow:
-            0 8px 16px 0 rgba(69, 34, 1, 0.32),
-            inset -2px -4px 2px 0 rgba(127, 63, 2, 0.16),
-            inset 0 2px 1px 0 #fafafa;
-        text-shadow: 1px 1px 0 #fff8e4;
-    }
 }
 </style>

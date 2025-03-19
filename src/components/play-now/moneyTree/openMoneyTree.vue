@@ -67,7 +67,7 @@ onMounted(async () => {
     <div class="relative h-16 w-16">
         <img
             class="w-full h-full cursor-pointer"
-            src="@/assets/images/play-now/event/money-tree.png"
+            src="@/assets/images/play-now/event/money-tree.webp"
             alt=""
             @click="openMoneyTree"
         />
@@ -87,12 +87,12 @@ onMounted(async () => {
 </template>
 <style scoped>
 .bg-countdown {
-    background-image: url('@/assets/images/play-now/event/countdown-bg.png');
+    background-image: url('@/assets/images/play-now/event/countdown-bg.webp');
     background-size: 100% 100%;
 }
 
 .bg-receive {
-    background-image: url('@/assets/images/play-now/event/receive-bg.png');
+    background-image: url('@/assets/images/play-now/event/receive-bg.webp');
     background-size: 100% 100%;
 }
 </style>

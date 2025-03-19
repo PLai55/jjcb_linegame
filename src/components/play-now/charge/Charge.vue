@@ -8,49 +8,6 @@ import constant from '@/utils/constant';
 import { defineAsyncComponent, markRaw, onMounted, reactive, ref } from 'vue';
 import { showReminder } from '../popup/popupService';
 
-const amountImgMap = {
-    event: new URL(
-        '@/assets/images/play-now/store/discount-300.gif',
-        import.meta.url
-    ).href,
-    50: new URL(
-        '@/assets/images/play-now/store/discount-05.png',
-        import.meta.url
-    ).href,
-    100: new URL(
-        '@/assets/images/play-now/store/discount-1.png',
-        import.meta.url
-    ).href,
-    300: new URL(
-        '@/assets/images/play-now/store/discount-2.png',
-        import.meta.url
-    ).href,
-    500: new URL(
-        '@/assets/images/play-now/store/discount-4.png',
-        import.meta.url
-    ).href,
-    1000: new URL(
-        '@/assets/images/play-now/store/discount-10.png',
-        import.meta.url
-    ).href,
-    2000: new URL(
-        '@/assets/images/play-now/store/discount-15.png',
-        import.meta.url
-    ).href,
-    3000: new URL(
-        '@/assets/images/play-now/store/discount-20.png',
-        import.meta.url
-    ).href,
-    5000: new URL(
-        '@/assets/images/play-now/store/discount-28.png',
-        import.meta.url
-    ).href,
-    10000: new URL(
-        '@/assets/images/play-now/store/discount-35.png',
-        import.meta.url
-    ).href
-};
-
 const selections = ref([]);
 
 const emits = defineEmits(['openPopupMidair', 'close', 'emitParent']);
