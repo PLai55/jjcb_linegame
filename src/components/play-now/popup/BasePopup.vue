@@ -65,7 +65,7 @@ watch(
         >
             <div
                 v-if="visible"
-                class="popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 m-auto h-fit"
+                class="popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 h-fit m-auto"
             >
                 <div class="relative mb-10">
                     <div
@@ -80,8 +80,10 @@ watch(
                         </div>
                     </div>
                 </div>
-                <slot name="content"></slot>
-                <slot name="footer"></slot>
+                <div class="h-fit max-h-[70dvh] overflow-y-auto">
+                    <slot name="content"></slot>
+                    <slot name="footer"></slot>
+                </div>
             </div>
         </Transition>
 
