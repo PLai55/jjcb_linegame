@@ -80,7 +80,7 @@ watch(
                         </div>
                     </div>
                 </div>
-                <div class="h-fit max-h-[70dvh] overflow-y-auto">
+                <div class="h-80dvh overflow-y-auto">
                     <slot name="content"></slot>
                     <slot name="footer"></slot>
                 </div>
