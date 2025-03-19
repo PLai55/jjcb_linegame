@@ -1,16 +1,16 @@
 <script setup>
 import {
-    Settings,
-    MessageCircle,
-    Mail,
     Facebook,
-    Instagram
+    Instagram,
+    Mail,
+    MessageCircle,
+    Settings
 } from 'lucide-vue-next';
 
 const aboutUsItems = [
     {
         name: '維護時間',
-        info: '每週二 09:00~11:00',
+        info: '每週二 10:00~12:00',
         icon: Settings
     },
     {
