@@ -1,6 +1,5 @@
 <script setup>
 import RegisterDialog from '@/components/official/Dialog/RegisterDialog.vue';
-import { useUTMSource } from '@/composables/useUTMSource';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { ChevronUp } from 'lucide-vue-next';
 import { computed } from 'vue';
@@ -9,7 +8,6 @@ import { openPlayNow } from './utils/common';
 
 const route = useRoute();
 const uStore = useUserInfoStore();
-const { qrCodeImage } = useUTMSource();
 
 const inPlayNowPage = computed(() => {
     return (
@@ -67,7 +65,7 @@ const scrollToTop = () => {
                 </div>
                 <img
                     class="w-40 p-2 bg-white rounded-2xl shadow-2xl"
-                    :src="qrCodeImage"
+                    src="@/assets/images/official/qrcode.png"
                     alt=""
                 />
             </div>
