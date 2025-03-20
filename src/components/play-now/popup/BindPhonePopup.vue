@@ -40,7 +40,7 @@ function closePopup() {
             <div class="flex flex-col items-center gap-y-6 px-4">
                 <img
                     class="w-3/4"
-                    src="@/assets/images/play-now/fortune-banner.png"
+                    src="@/assets/images/play-now/fortune-banner.webp"
                     alt=""
                 />
                 <p class="text-white font-bold py-4 text-center leading-8">
