@@ -32,11 +32,14 @@ const scrollToTop = () => {
             <!-- HomeLayout and Home -->
             <RouterView />
         </div>
-        <div v-if="!inPlayNowPage" class="flex flex-col fixed z-20 bottom-4">
+        <div
+            v-if="!inPlayNowPage"
+            class="flex flex-col gap-y-2 fixed z-20 bottom-4"
+        >
             <a class="cursor-pointer" @click="openPlayNow()">
                 <img
                     class="h-24 xl:h-32"
-                    src="@/assets/images/official/150a.png"
+                    src="@/assets/images/official/charge-now.png"
                     alt=""
                 />
             </a>

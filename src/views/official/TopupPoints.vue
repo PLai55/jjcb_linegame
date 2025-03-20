@@ -75,7 +75,7 @@ onMounted(() => {
 
                                 <img
                                     class="min-w-[250px] w-1/2 mx-auto"
-                                    src="@/assets/images/official/topup-1.webp"
+                                    src="@/assets/images/official/topup-1.jpg"
                                     alt=""
                                 />
                                 <p>

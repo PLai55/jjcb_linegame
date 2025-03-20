@@ -237,8 +237,8 @@ watch(
 
 <style scoped>
 .background {
-    border-image: url(@/assets/images/play-now/login-board.png) 40 fill/ 24px;
-    background-image: url(@/assets/images/play-now/login-board.png);
+    border-image: url(@/assets/images/play-now/login-board.webp) 40 fill/ 24px;
+    background-image: url(@/assets/images/play-now/login-board.webp);
     background-size: 100% 100%;
 }
 
