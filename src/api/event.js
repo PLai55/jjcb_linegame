@@ -10,7 +10,7 @@ export const invite = async (params) => {
 // 受邀請列表
 export const list = async (startTime, endTime) => {
     return fetchService.get(
-        `${path}/invite/list?$start_time=${startTime}&end_time=${endTime}`
+        `${path}/invite/list?start_time=${startTime}&end_time=${endTime}`
     );
 };
 
