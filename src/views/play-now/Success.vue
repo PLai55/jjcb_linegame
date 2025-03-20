@@ -20,7 +20,7 @@ onMounted(() => {
         }
     }, 1000);
 
-    const utm = localStorage.getItem('utm_source');
+    const utm = sessionStorage.getItem('utm_source');
 
     if (utm === 'x') {
         useGtm().trackEvent({
