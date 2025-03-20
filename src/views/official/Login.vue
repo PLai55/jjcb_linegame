@@ -1,14 +1,12 @@
 <script setup>
 import { useLineLogin } from '@/composables/useLineLogin';
-import { useUTMSource } from '@/composables/useUTMSource';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
-import { onMounted, ref } from 'vue';
+import { onMounted } from 'vue';
 
 const images = [
-    new URL('@/assets/images/official/slogan_01.png', import.meta.url).href,
-    new URL('@/assets/images/official/slogan_05.png', import.meta.url).href
+    new URL('@/assets/images/official/slogan_01.webp', import.meta.url).href
 ];
 
 const features = [
@@ -129,14 +127,6 @@ const games = [
 ];
 
 const { handleLineCallback, handleUserProfile } = useLineLogin();
-const { qrCodeImage } = useUTMSource();
-const currentImageIndex = ref(0);
-
-const startImageRotation = () => {
-    setInterval(() => {
-        currentImageIndex.value = (currentImageIndex.value + 1) % images.length;
-    }, 3000);
-};
 
 onMounted(async () => {
     const token = sessionStorage.getItem('token');
@@ -146,9 +136,7 @@ onMounted(async () => {
     } else {
         await handleLineCallback();
     }
-    // updateUTMSource();
     AOS.init();
-    startImageRotation();
 });
 </script>
 
@@ -160,14 +148,14 @@ onMounted(async () => {
             <transition-group
                 name="fade"
                 tag="div"
-                class="flex justify-center relative"
+                class="flex justify-center translate-y-20 xs:translate-y-14 h-full"
             >
                 <img
                     v-for="(image, index) in images"
                     :key="index"
                     :src="image"
                     alt=""
-                    class="max-w-[900px] sm:max-w-none absolute sm:top-0 top-20 animate-zoomInOut"
+                    class="sm:max-w-none max-w-[900px] animate-zoomInOut"
                 />
             </transition-group>
             <div
@@ -196,7 +184,11 @@ onMounted(async () => {
                 class="hidden absolute top-12 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-28 w-2/4 min-w-full lg:flex justify-center items-center mx-auto gap-x-6 bg-jackpot03 bg-center bg-no-repeat"
             >
                 <div class="flex flex-col w-fit items-center gap-y-2">
-                    <img class="w-28 h-28" :src="qrCodeImage" alt="" />
+                    <img
+                        class="w-28 h-28"
+                        src="@/assets/images/official/qrcode.png"
+                        alt=""
+                    />
                     <span class="text-lightYellow text-lg">掃描LINE登入</span>
                 </div>
                 <span class="text-2xl text-lightYellow">或</span>

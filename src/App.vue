@@ -1,6 +1,5 @@
 <script setup>
 import RegisterDialog from '@/components/official/Dialog/RegisterDialog.vue';
-import { useUTMSource } from '@/composables/useUTMSource';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { ChevronUp } from 'lucide-vue-next';
 import { computed } from 'vue';
@@ -9,7 +8,6 @@ import { openPlayNow } from './utils/common';
 
 const route = useRoute();
 const uStore = useUserInfoStore();
-const { qrCodeImage } = useUTMSource();
 
 const inPlayNowPage = computed(() => {
     return (
@@ -32,11 +30,14 @@ const scrollToTop = () => {
             <!-- HomeLayout and Home -->
             <RouterView />
         </div>
-        <div v-if="!inPlayNowPage" class="flex flex-col fixed z-20 bottom-4">
+        <div
+            v-if="!inPlayNowPage"
+            class="flex flex-col gap-y-2 fixed z-20 bottom-4"
+        >
             <a class="cursor-pointer" @click="openPlayNow()">
                 <img
                     class="h-24 xl:h-32"
-                    src="@/assets/images/official/150a.png"
+                    src="@/assets/images/official/charge-now.png"
                     alt=""
                 />
             </a>
@@ -64,7 +65,7 @@ const scrollToTop = () => {
                 </div>
                 <img
                     class="w-40 p-2 bg-white rounded-2xl shadow-2xl"
-                    :src="qrCodeImage"
+                    src="@/assets/images/official/qrcode.png"
                     alt=""
                 />
             </div>

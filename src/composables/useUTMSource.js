@@ -33,8 +33,6 @@ export function useUTMSource() {
     };
 
     return {
-        utmSource,
-        qrCodeImage,
         updateUTMSource
     };
 }

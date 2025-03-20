@@ -52,7 +52,7 @@ export default {
             },
             backgroundImage: {
                 official: "url('../src/assets/images/official/bg.jpg')",
-                login: "url('../src/assets/images/play-now/login-bg.png')",
+                login: "url('../src/assets/images/play-now/login-bg.webp')",
                 navBg: "url('../src/assets/images/official/header-bg.jpg')",
                 main: "url('../src/assets/images/official/main_bg.jpg')",
                 maskA: "url('../src/assets/images/official/mask_a.png')",

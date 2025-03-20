@@ -46,14 +46,14 @@ const getFortuneGold = async () => {
             <div class="flex flex-col items-center gap-y-6">
                 <img
                     class="w-3/4"
-                    src="@/assets/images/play-now/fortune-banner.png"
+                    src="@/assets/images/play-now/fortune-banner.webp"
                     alt=""
                 />
                 <p class="text-white font-bold py-4 text-sm text-center">
                     快領取發財金，到遊戲內盡情遊玩吧！
                 </p>
                 <img
-                    src="@/assets/images/play-now/money-bag.png"
+                    src="@/assets/images/play-now/money-bag.webp"
                     class="w-1/2"
                     alt=""
                 />
