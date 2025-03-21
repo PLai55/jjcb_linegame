@@ -18,6 +18,11 @@ const eventList = [
         label: '金寶推薦獎勵計畫',
         name: 'InviteReward',
         path: '/event/InviteReward'
+    },
+    {
+        label: '巔峰對決！爭奪週排行',
+        name: 'RankingList',
+        path: '/event/RankingList'
     }
 ];
 

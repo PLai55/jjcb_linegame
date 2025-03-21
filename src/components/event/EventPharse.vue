@@ -9,6 +9,10 @@ const props = defineProps({
 const model = defineModel();
 
 const updateEventPhases = (phases) => {
+    if (!phases.startTime || !phases.endTime) {
+        return;
+    }
+
     const now = new Date();
 
     phases.forEach((phase) => {
@@ -56,7 +60,10 @@ onMounted(() => {
         >
             <div class="font-bold text-lg flex-1 flex gap-x-2 items-center">
                 {{ phase.name }}
-                <span v-if="!phase.isLock" class="text-gray-200 text-sm">
+                <span
+                    v-if="!phase.isLock && phase.startTime && phase.endTime"
+                    class="text-gray-200 text-sm"
+                >
                     ({{
                         `${format(phase.startTime, 'MM/dd')} ~ ${format(phase.endTime, 'MM/dd')}`
                     }})
