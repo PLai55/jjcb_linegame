@@ -1,5 +1,6 @@
 <script setup>
 import { useLineLogin } from '@/composables/useLineLogin';
+import { useUTMSource } from '@/composables/useUTMSource';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { LaptopMinimalCheck } from 'lucide-vue-next';
@@ -127,7 +128,9 @@ const games = [
 ];
 
 const { handleLineCallback, handleUserProfile } = useLineLogin();
+const { updateUTMSource } = useUTMSource();
 
+updateUTMSource();
 onMounted(async () => {
     const token = sessionStorage.getItem('token');
     if (token) {
