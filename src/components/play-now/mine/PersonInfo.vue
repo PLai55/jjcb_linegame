@@ -236,6 +236,17 @@ onMounted(async () => {
                         />
                     </button>
                 </div>
+                 <!--邀請碼-->
+                <div
+                    class="text-white font-light text-sm flex gap-x-2 items-center"
+                >
+                    邀請碼: {{ officialProfile.inviteCode }}
+                    <Files
+                        class="inline cursor-pointer ml-auto"
+                        :size="16"
+                        @click="copyString(officialProfile.inviteCode)"
+                    />
+                </div>
             </div>
         </div>
     </div>

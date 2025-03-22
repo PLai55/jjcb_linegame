@@ -128,8 +128,9 @@ const games = [
 ];
 
 const { handleLineCallback, handleUserProfile } = useLineLogin();
-const { qrCodeImage } = useUTMSource();
+const { updateUTMSource } = useUTMSource();
 
+updateUTMSource();
 onMounted(async () => {
     const token = sessionStorage.getItem('token');
     if (token) {
@@ -186,7 +187,11 @@ onMounted(async () => {
                 class="hidden absolute top-12 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-28 w-2/4 min-w-full lg:flex justify-center items-center mx-auto gap-x-6 bg-jackpot03 bg-center bg-no-repeat"
             >
                 <div class="flex flex-col w-fit items-center gap-y-2">
-                    <img class="w-28 h-28" :src="qrCodeImage" alt="" />
+                    <img
+                        class="w-28 h-28"
+                        src="@/assets/images/official/qrcode.png"
+                        alt=""
+                    />
                     <span class="text-lightYellow text-lg">掃描LINE登入</span>
                 </div>
                 <span class="text-2xl text-lightYellow">或</span>

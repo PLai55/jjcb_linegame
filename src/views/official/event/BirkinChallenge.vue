@@ -9,6 +9,7 @@ import { useAvatar } from '@/composables/useAvatar';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
 import constant from '@/utils/constant';
+import { endOfDay, format, startOfDay } from 'date-fns';
 import { Flame } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
@@ -378,7 +379,17 @@ const bindInviteCode = async () => {
 
 const getFriendList = async () => {
     try {
-        const result = await list();
+        const { startTime, endTime } = activePhaseContent.value;
+        const formatStartTime = format(
+            startOfDay(startTime),
+            "yyyy-MM-dd'T'HH:mm:ss'Z'"
+        );
+        const formatEndTime = format(
+            endOfDay(endTime),
+            "yyyy-MM-dd'T'HH:mm:ss'Z'"
+        );
+
+        const result = await list(formatStartTime, formatEndTime);
 
         const { data } = result.data;
         const fList = data?.map((f) => {
