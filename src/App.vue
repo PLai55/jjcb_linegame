@@ -2,14 +2,17 @@
 import RegisterDialog from '@/components/official/Dialog/RegisterDialog.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { ChevronUp } from 'lucide-vue-next';
-import { computed } from 'vue';
-import { RouterView, useRoute } from 'vue-router';
+import { computed, onMounted, ref } from 'vue';
+import { RouterView, useRoute, useRouter } from 'vue-router';
 import { openPlayNow } from './utils/common';
 
 const route = useRoute();
+const router = useRouter();
 const uStore = useUserInfoStore();
+const isReady = ref(false);
 
 const inPlayNowPage = computed(() => {
+    if (!isReady.value) return false;
     return (
         route.path.startsWith('/play-now') || route.path.startsWith('/NotFound')
     );
@@ -21,63 +24,67 @@ const scrollToTop = () => {
         behavior: 'smooth'
     });
 };
+
+onMounted(() => {
+    router.isReady().then(() => {
+        isReady.value = true;
+    });
+});
 </script>
 
 <template>
     <!-- 此專案結構 Home 首頁 => 進入 Official 官網資訊頁 => 進入 PlayNow 遊戲頁 -->
-    <div>
-        <div class="w-full h-full">
-            <!-- HomeLayout and Home -->
-            <RouterView />
-        </div>
-        <div
-            v-if="!inPlayNowPage"
-            class="flex flex-col gap-y-2 fixed z-20 bottom-4"
-        >
-            <a class="cursor-pointer" @click="openPlayNow()">
-                <img
-                    class="h-24 xl:h-32"
-                    src="@/assets/images/official/charge-now.png"
-                    alt=""
-                />
-            </a>
-            <RouterLink
-                :to="{
-                    name: 'event-birkin'
-                }"
-            >
-                <img
-                    class="h-44 w-44 xl:h-4/5 xl:w-4/5 xl:pl-4"
-                    src="@/assets/images/event/birkin/event.png"
-                    alt=""
-                />
-            </RouterLink>
-        </div>
-        <div
-            v-if="!inPlayNowPage"
-            class="hidden xl:block fixed z-20 bottom-36 right-10"
-        >
-            <div class="flex flex-col items-center">
-                <div
-                    class="bg-jackpot01 bg-contain bg-bottom p-4 bg-no-repeat text-white flex justify-center items-center text-sm h-12"
-                >
-                    掃描QR code直接體驗
-                </div>
-                <img
-                    class="w-40 p-2 bg-white rounded-2xl shadow-2xl"
-                    src="@/assets/images/official/qrcode.png"
-                    alt=""
-                />
-            </div>
-        </div>
-        <button
-            v-if="!inPlayNowPage"
-            tyhe="button"
-            class="z-10 fixed bottom-12 right-10 lg:right-24 text-shadow-subtle bg-gradient-green shadow-2xl rounded-full p-3"
-            @click="scrollToTop"
-        >
-            <ChevronUp size="32" class="text-white text-2" />
-        </button>
+    <div class="w-full h-full">
+        <!-- HomeLayout and Home -->
+        <RouterView />
     </div>
+    <div
+        v-if="isReady && !inPlayNowPage"
+        class="flex flex-col gap-y-2 fixed z-20 bottom-4"
+    >
+        <a class="cursor-pointer" @click="openPlayNow()">
+            <img
+                class="h-24 xl:h-32"
+                src="@/assets/images/official/charge-now.png"
+                alt=""
+            />
+        </a>
+        <RouterLink
+            :to="{
+                name: 'event-birkin'
+            }"
+        >
+            <img
+                class="h-44 w-44 xl:h-4/5 xl:w-4/5 xl:pl-4"
+                src="@/assets/images/event/birkin/event.png"
+                alt=""
+            />
+        </RouterLink>
+    </div>
+    <div
+        v-if="isReady && !inPlayNowPage"
+        class="hidden xl:block fixed z-20 bottom-36 right-10"
+    >
+        <div class="flex flex-col items-center">
+            <div
+                class="bg-jackpot01 bg-contain bg-bottom p-4 bg-no-repeat text-white flex justify-center items-center text-sm h-12"
+            >
+                掃描QR code直接體驗
+            </div>
+            <img
+                class="w-40 p-2 bg-white rounded-2xl shadow-2xl"
+                src="@/assets/images/official/qrcode.png"
+                alt=""
+            />
+        </div>
+    </div>
+    <button
+        v-if="isReady && !inPlayNowPage"
+        tyhe="button"
+        class="z-10 fixed bottom-12 right-10 lg:right-24 text-shadow-subtle bg-gradient-green shadow-2xl rounded-full p-3"
+        @click="scrollToTop"
+    >
+        <ChevronUp size="32" class="text-white text-2" />
+    </button>
     <RegisterDialog v-model="uStore.dialog.register" />
 </template>
