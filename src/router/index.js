@@ -27,21 +27,15 @@ export const officialMenuItems = [
                 name: 'invite-reward',
                 component: () =>
                     import('@/views/official/event/InviteReward.vue')
-            },
-            {
-                path: 'RankingList',
-                name: 'ranking-list',
-                component: () =>
-                    import('@/views/official/event/RankingList.vue')
             }
         ]
     },
-    // {
-    //     path: '/ranking-list',
-    //     name: 'ranking-list',
-    //     component: () => import('@/views/official/RankingList.vue'),
-    //     label: '排行榜'
-    // },
+    {
+        path: '/ranking-list',
+        name: 'ranking-list',
+        component: () => import('@/views/official/RankingList.vue'),
+        label: '排行榜'
+    },
     {
         path: '/about-game',
         name: 'about-game',

@@ -128,5 +128,10 @@ export default {
     ScreenType: {
         Protrait: 0,
         Landscape: 1
+    },
+    RankListTab: {
+        Winning: 0,
+        BigWinner: 1,
+        Rich: 2
     }
 };

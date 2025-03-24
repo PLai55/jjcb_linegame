@@ -157,4 +157,28 @@
     input[type='number'] {
         -moz-appearance: textfield;
     }
+    .official-table {
+        table,
+        th,
+        td {
+            @apply border border-white border-collapse;
+        }
+    }
+
+    .text-shadow-bk {
+        text-shadow:
+            1px 1px 0 #000,
+            -1px -1px 0 #000,
+            1px -1px 0 #000,
+            -1px 1px 0 #000,
+            1px 0 0 #000,
+            0 1px 0 #000;
+    }
+    .text-shadow-white {
+        text-shadow:
+            -1px -1px 0 #fff,
+            1px -1px 0 #fff,
+            -1px 1px 0 #fff,
+            1px 1px 0 #fff;
+    }
 }

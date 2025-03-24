@@ -3,16 +3,16 @@ import { format } from 'date-fns';
 import { Lock } from 'lucide-vue-next';
 import { onMounted } from 'vue';
 const props = defineProps({
-    pharseList: Array
+    pharseList: Array,
+    isTimeRangeEvent: {
+        type: Boolean,
+        default: true
+    }
 });
 
 const model = defineModel();
 
 const updateEventPhases = (phases) => {
-    if (!phases.startTime || !phases.endTime) {
-        return;
-    }
-
     const now = new Date();
 
     phases.forEach((phase) => {
@@ -37,7 +37,9 @@ const updateEventPhases = (phases) => {
 };
 
 onMounted(() => {
-    updateEventPhases(props.pharseList);
+    if (props.isTimeRangeEvent) {
+        updateEventPhases(props.pharseList);
+    }
 });
 </script>
 
