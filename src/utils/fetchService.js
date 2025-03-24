@@ -36,6 +36,13 @@ fetchService.interceptors.response.use(
                 ]
             );
         }
+
+        if (
+            error.response.data.code ===
+            constant.ResponseCode.ErrorCodeAccountDisabled
+        ) {
+            showReminder(constant.ErrorCodeMessage[error.response.data.code]);
+        }
         return Promise.reject(error);
     }
 );
