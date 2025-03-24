@@ -1,5 +1,6 @@
 <script setup>
 import { useAvatar } from '@/composables/useAvatar';
+import { usePoup } from '@/composables/usePopup';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import {
@@ -10,14 +11,9 @@ import {
     endOfDay,
     startOfWeek
 } from 'date-fns';
-import {
-    computed,
-    defineAsyncComponent,
-    onMounted,
-    onUnmounted,
-    ref
-} from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import Dropdown from '../other/Dropdown.vue';
+import AddFirendPopup from '../popup/AddFirendPopup.vue';
 import EventNote from './EventNote.vue';
 import Reward from './Reward.vue';
 
@@ -33,11 +29,10 @@ const timeRange = [
 ];
 
 const props = defineProps({
-    activeTabProp: Number,
-    navigateToPage: Function,
-    setReturnable: Function
+    activeTabProp: Number
 });
 
+const { open } = usePoup();
 const { getAvatar } = useAvatar();
 
 const selectedTime = ref(timeRange[0]);
@@ -57,12 +52,9 @@ const week = computed(() => {
 });
 
 function addFriend() {
-    props.navigateToPage({
-        content: defineAsyncComponent(
-            () => import('@/components/play-now/mine/Mine.vue')
-        )
+    open(AddFirendPopup, {
+        searchUserName: '喔喔喔'
     });
-    props.setReturnable(true);
 }
 
 let timer = null;
@@ -102,7 +94,7 @@ onUnmounted(() => {
         >
             <li
                 class="flex items-center gap-x-2 cursor-pointer"
-                @click="addFriend"
+                @click="addFriend()"
             >
                 <!-- 名次 -->
                 <img class="w-8 h-8" :src="getAvatar()" alt="" />
