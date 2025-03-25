@@ -128,5 +128,9 @@ export default {
     ScreenType: {
         Protrait: 0,
         Landscape: 1
+    },
+    GameState: {
+        Enabled: 1,
+        Disabled: 2
     }
 };

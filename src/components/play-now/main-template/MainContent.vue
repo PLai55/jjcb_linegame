@@ -103,6 +103,11 @@ const getGameList = async () => {
 };
 
 const goToGame = async (game) => {
+    // 維護中
+    if (game.state === constant.GameState.Disabled) {
+        return;
+    }
+    // VIP等級不足
     if (game.vip > myVIPLevel.value) {
         await showReminder(
             `此遊戲VIP等級為${game.vip}，您的VIP等級為${myVIPLevel.value}\n請提升VIP等級`
@@ -187,16 +192,20 @@ onMounted(() => {
                 <div class="col-span-2 row-span-2">
                     <div
                         class="relative hover:-translate-y-2 transition-all duration-500"
+                        :class="[
+                            currentGameList[0].state ===
+                            constant.GameState.Enabled
+                                ? 'cursor-pointer'
+                                : 'cursor-not-allowed'
+                        ]"
                         @click="goToGame(currentGameList[0])"
                     >
-                        <button type="button">
-                            <img
-                                :src="currentGameList[0].image"
-                                alt=""
-                                loading="eager"
-                                class="w-60 h-60 game-icon"
-                            />
-                        </button>
+                        <img
+                            :src="currentGameList[0].image"
+                            alt=""
+                            loading="eager"
+                            class="w-60 h-60 game-icon"
+                        />
                         <div
                             v-if="currentGameList[0].type === experienceGame"
                             class="absolute top-0 left-0"
@@ -222,17 +231,21 @@ onMounted(() => {
                 <!-- 其他小圖片 -->
                 <div v-for="game in currentGameList.slice(1)" :key="game.id">
                     <div
-                        class="relative hover:-translate-y-2 transition-all duration-500"
+                        class="relative transition-all duration-500"
+                        :class="[
+                            game.state === constant.GameState.Enabled
+                                ? 'cursor-pointer  hover:-translate-y-2'
+                                : 'cursor-not-allowed'
+                        ]"
                         @click="goToGame(game)"
                     >
-                        <button type="button">
-                            <img
-                                loading="eager"
-                                :src="game.image"
-                                alt=""
-                                class="h-28 w-28 game-icon"
-                            />
-                        </button>
+                        <img
+                            loading="eager"
+                            :src="game.image"
+                            alt=""
+                            class="h-28 w-28 game-icon"
+                        />
+                        <!-- 體驗標籤 -->
                         <div
                             v-if="game.type === experienceGame"
                             class="absolute top-0 left-0"
@@ -243,8 +256,22 @@ onMounted(() => {
                                 alt=""
                             />
                         </div>
+                        <!-- 維護中 -->
                         <div
-                            v-if="!isCanPlay(game)"
+                            v-if="game.state === constant.GameState.Disabled"
+                            class="absolute top-0 left-0 z-10 bg-gray-400/70 rounded-3xl"
+                        >
+                            <img
+                                src="@/assets/images/play-now/maintain.png"
+                                alt=""
+                            />
+                        </div>
+                        <!-- VIP限制 -->
+                        <div
+                            v-if="
+                                !isCanPlay(game) &&
+                                game.state === constant.GameState.Enabled
+                            "
                             class="absolute right-2 bottom-0 flex items-center px-2 rounded-md bg-gradient-yellow"
                         >
                             <Lock class="w-3 h-3 mr-0.5" />
