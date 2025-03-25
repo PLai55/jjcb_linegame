@@ -1,4 +1,6 @@
 <script setup>
+import { info } from '@/api/leaderboard';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useAvatar } from '@/composables/useAvatar';
 import { usePoup } from '@/composables/usePopup';
 import { formatWithCommas } from '@/utils/common';
@@ -11,7 +13,7 @@ import {
     endOfDay,
     startOfWeek
 } from 'date-fns';
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import Dropdown from '../other/Dropdown.vue';
 import AddFirendPopup from '../popup/AddFirendPopup.vue';
 import EventNote from './EventNote.vue';
@@ -40,7 +42,7 @@ const selectedTime = ref(timeRange[0]);
 const now = ref(new Date());
 const week = computed(() => {
     const start = startOfWeek(now.value, { weekStartsOn: 1 }); // 週一開始
-    const end = endOfDay(addDays(start, 7)); // 下週一前一天的結束
+    const end = endOfDay(addDays(start, 7)); // 下週一結束
 
     // 計算倒數計時：從 now 到 end 的剩餘時間
     const countdownDays = differenceInDays(end, now.value);
@@ -57,8 +59,36 @@ function addFriend() {
     });
 }
 
+/** 請求 api 的排行榜類型
+ *  lucky: 常勝排行榜
+ *  winner: 大贏家排行榜
+ *  rich: 富豪排行榜 */
+const requestRankingType = ['lucky', 'winner', 'rich'];
+async function getRankList() {
+    showLoading();
+    try {
+        const rankType = requestRankingType[props.activeTabProp];
+        const result = await info({
+            type: rankType
+        });
+
+        console.log(result);
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+    }
+}
+
+watch(
+    () => props.activeTabProp,
+    async () => {
+        await getRankList();
+    }
+);
+
 let timer = null;
-onMounted(() => {
+onMounted(async () => {
     // 每秒更新時間
     timer = setInterval(() => {
         now.value = new Date();

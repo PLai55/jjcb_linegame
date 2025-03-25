@@ -20,7 +20,7 @@ const menuItems = [
         content: defineAsyncComponent(
             () => import('@/components/play-now/rankingList/RankingList.vue')
         ),
-        title: ['常勝排行榜', '大富豪排行榜', '富豪排行榜'],
+        title: ['常勝排行榜', '大贏家排行榜', '富豪排行榜'],
         vip: 0
     }
 ];
