@@ -125,6 +125,9 @@ export function useLineLogin() {
     };
 
     const handleLineLogin = async (tokenResult, userProfile) => {
+        // 廣告來源
+        const source = sessionStorage.getItem('utm_source');
+
         const payload = {
             device_id: '',
             id_token: tokenResult.id_token,
@@ -134,7 +137,8 @@ export function useLineLogin() {
                 pictureUrl: userProfile.pictureUrl,
                 statusMessage: userProfile.statusMessage
             },
-            platform_code: '00000000-0000-0000-0000-000000000000' // 暫時固定
+            platform_code: '00000000-0000-0000-0000-000000000000', // 暫時固定
+            utm_source: source
         };
 
         try {
@@ -142,8 +146,6 @@ export function useLineLogin() {
             uStore.setOfficialProfile(res.data.data);
             uStore.isLoggin = true;
 
-            // const source = localStorage.getItem('utm_source');
-            const source = sessionStorage.getItem('utm_source');
             const { is_new } = res.data.data;
 
             // x test event
