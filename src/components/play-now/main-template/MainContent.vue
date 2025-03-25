@@ -105,6 +105,7 @@ const getGameList = async () => {
 const goToGame = async (game) => {
     // 維護中
     if (game.state === constant.GameState.Disabled) {
+        await showReminder('遊戲維護中，請稍後再試');
         return;
     }
     // VIP等級不足
