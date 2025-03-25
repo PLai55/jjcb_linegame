@@ -65,16 +65,14 @@ async function getRankList() {
             const { officialProfile } = useUserInfoStore();
 
             const list = data?.map((d, index) => {
-                const [userId, seqId, name] = d.Member.split('|');
+                const [userId, seqId, name, vip] = d.Member.split('|');
                 const rank = index + 1; // 名次
 
                 // 如果有自己的資料 表示有上榜
                 if (userId === officialProfile.userId) {
                     myRankData.value = {
                         rank,
-                        userId,
-                        seqId,
-                        name
+                        score: d.Score
                     };
                 }
 
@@ -83,7 +81,8 @@ async function getRankList() {
                     rank,
                     userId,
                     seqId,
-                    name
+                    name,
+                    vip
                 };
             });
 
@@ -99,6 +98,12 @@ async function getRankList() {
 watch(
     () => props.activeTabProp,
     async () => {
+        // 更新自己的資料
+        myRankData.value = {
+            rank: '未上榜',
+            score: '-'
+        };
+
         await getRankList();
     },
     {
@@ -130,6 +135,7 @@ onUnmounted(() => {
         <!-- 排行榜 -->
         <PlayerRankList
             :rank-list="playerRankList"
+            :my-rank="myRankData"
             @search-user="(userName) => openAddFriend(userName)"
         />
         <!-- 排名獎勵 -->
