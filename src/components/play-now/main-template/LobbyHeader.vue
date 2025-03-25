@@ -378,8 +378,8 @@ onActivated(() => {
                 <img
                     :src="
                         getAvatar(
-                            officialProfile.avatar,
-                            officialProfile.seqUserId
+                            officialProfile.seqUserId,
+                            officialProfile.avatar
                         )
                     "
                     alt=""
@@ -414,7 +414,7 @@ onActivated(() => {
                 >
                     <div class="icon-money w-4 h-4">
                         <img
-                            src="@/assets/images/play-now/icon-coin-01.png"
+                            src="@/assets/images/play-now/icon-coin-01.webp"
                             alt=""
                         />
                     </div>
@@ -427,7 +427,7 @@ onActivated(() => {
                     <div class="flex gap-x-1 items-center" @click="openTopup">
                         <div class="icon-money w-4 h-4">
                             <img
-                                src="@/assets/images/play-now/icon-coin-02.png"
+                                src="@/assets/images/play-now/icon-coin-02.webp"
                                 alt=""
                             />
                         </div>

@@ -16,43 +16,55 @@ const isWinningList = computed(
 <template>
     <div class="my-2">
         <div class="text-left text-black text-shadow-white">排名獎勵</div>
-        <ul class="w-full flex flex-col gap-y-4 px-2 overflow-x-auto">
+        <ul class="w-3/4 mx-auto flex flex-col gap-y-4 p-2 overflow-x-auto">
             <li class="flex justify-between items-center text-white">
-                <img class="w-8 h-8" :src="getAvatar()" alt="" />
+                <img
+                    class="w-8 h-8"
+                    src="@/assets/images/play-now/icon_top1.webp"
+                    alt=""
+                />
                 <span>第一名</span>
                 <img
-                    src="@/assets/images/play-now/icon-coin-01.png"
+                    src="@/assets/images/play-now/icon-coin-01.webp"
                     alt=""
-                    class="w-10 h-10"
+                    class="w-8 h-8"
                 />
                 <span v-if="isWinningList">200,000</span>
                 <span v-else>最大贏分 x 10%</span>
             </li>
             <li class="flex justify-between items-center text-white">
-                <img class="w-8 h-8" :src="getAvatar()" alt="" />
+                <img
+                    class="w-8 h-8"
+                    src="@/assets/images/play-now/icon_top2.webp"
+                    alt=""
+                />
                 <span>第二名</span>
                 <img
-                    src="@/assets/images/play-now/icon-coin-01.png"
+                    src="@/assets/images/play-now/icon-coin-01.webp"
                     alt=""
-                    class="w-10 h-10"
+                    class="w-8 h-8"
                 />
                 <span v-if="isWinningList">200,000</span>
                 <span v-else>最大贏分 x 8%</span>
             </li>
             <li class="flex justify-between items-center text-white">
-                <img class="w-8 h-8" :src="getAvatar()" alt="" />
+                <img
+                    class="w-8 h-8"
+                    src="@/assets/images/play-now/icon_top3.webp"
+                    alt=""
+                />
                 <span>第三名</span>
                 <img
-                    src="@/assets/images/play-now/icon-coin-01.png"
+                    src="@/assets/images/play-now/icon-coin-01.webp"
                     alt=""
-                    class="w-10 h-10"
+                    class="w-8 h-8"
                 />
                 <span v-if="isWinningList">200,000</span>
                 <span v-else>最大贏分 x 6%</span>
             </li>
-            <li v-if="!isWinningList" class="text-white">
-                獎勵至小數點第二位，如有餘數無條件進位。
-            </li>
         </ul>
+        <p v-if="!isWinningList" class="text-white">
+            獎勵至小數點第二位，如有餘數無條件進位。
+        </p>
     </div>
 </template>

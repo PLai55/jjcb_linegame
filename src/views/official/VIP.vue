@@ -7,13 +7,13 @@ import { onMounted } from 'vue';
 const VIPTable = {
     headers: [
         '項目',
-        new URL('@/assets/images/play-now/vip/vip-00.png', import.meta.url),
-        new URL('@/assets/images/play-now/vip/vip-01.png', import.meta.url),
-        new URL('@/assets/images/play-now/vip/vip-02.png', import.meta.url),
-        new URL('@/assets/images/play-now/vip/vip-03.png', import.meta.url),
-        new URL('@/assets/images/play-now/vip/vip-04.png', import.meta.url),
-        new URL('@/assets/images/play-now/vip/vip-05.png', import.meta.url),
-        new URL('@/assets/images/play-now/vip/vip-06.png', import.meta.url)
+        new URL('@/assets/images/play-now/vip/vip-00.webp', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-01.webp', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-02.webp', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-03.webp', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-04.webp', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-05.webp', import.meta.url),
+        new URL('@/assets/images/play-now/vip/vip-06.webp', import.meta.url)
     ],
     rows: [
         {

@@ -1,9 +1,8 @@
 <script setup>
 import { info } from '@/api/leaderboard';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { useAvatar } from '@/composables/useAvatar';
 import { usePoup } from '@/composables/usePopup';
-import { formatWithCommas } from '@/utils/common';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import {
     addDays,
@@ -14,30 +13,16 @@ import {
     startOfWeek
 } from 'date-fns';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import Dropdown from '../other/Dropdown.vue';
 import AddFirendPopup from '../popup/AddFirendPopup.vue';
 import EventNote from './EventNote.vue';
+import PlayerRankList from './PlayerRankList.vue';
 import Reward from './Reward.vue';
-
-const timeRange = [
-    {
-        label: '本周',
-        value: 'week'
-    },
-    {
-        label: '上周',
-        value: 'lastWeek'
-    }
-];
 
 const props = defineProps({
     activeTabProp: Number
 });
 
 const { open } = usePoup();
-const { getAvatar } = useAvatar();
-
-const selectedTime = ref(timeRange[0]);
 
 const now = ref(new Date());
 const week = computed(() => {
@@ -53,9 +38,9 @@ const week = computed(() => {
     return countdown;
 });
 
-function addFriend() {
+function openAddFriend(userName) {
     open(AddFirendPopup, {
-        searchUserName: '喔喔喔'
+        searchUserName: userName
     });
 }
 
@@ -64,6 +49,9 @@ function addFriend() {
  *  winner: 大贏家排行榜
  *  rich: 富豪排行榜 */
 const requestRankingType = ['lucky', 'winner', 'rich'];
+
+const playerRankList = ref([]);
+const myRankData = ref({});
 async function getRankList() {
     showLoading();
     try {
@@ -72,7 +60,35 @@ async function getRankList() {
             type: rankType
         });
 
-        console.log(result);
+        const { code, data } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            const { officialProfile } = useUserInfoStore();
+
+            const list = data?.map((d, index) => {
+                const [userId, seqId, name] = d.Member.split('|');
+                const rank = index + 1; // 名次
+
+                // 如果有自己的資料 表示有上榜
+                if (userId === officialProfile.userId) {
+                    myRankData.value = {
+                        rank,
+                        userId,
+                        seqId,
+                        name
+                    };
+                }
+
+                return {
+                    score: d.Score,
+                    rank,
+                    userId,
+                    seqId,
+                    name
+                };
+            });
+
+            playerRankList.value = list;
+        }
     } catch (err) {
         console.error(err);
     } finally {
@@ -84,6 +100,9 @@ watch(
     () => props.activeTabProp,
     async () => {
         await getRankList();
+    },
+    {
+        immediate: true
     }
 );
 
@@ -103,55 +122,16 @@ onUnmounted(() => {
     <div
         class="flex flex-col gap-y-2 px-4 max-h-[80dvh] pb-20 overflow-y-scroll"
     >
-        <!-- 剩餘時間 & 區間 -->
+        <!-- 剩餘時間 -->
         <div class="w-full flex justify-between items-center">
             <span class="tracking-widest text-white">剩餘：{{ week }}</span>
-            <Dropdown v-model="selectedTime" :dropdown-list="timeRange" />
         </div>
-        <!-- 排名 & 累計分 -->
-        <div class="flex justify-between items-center my-2 text-white">
-            <div>目前排名：100</div>
-            <div>
-                累計贏分：
-                <span class="text-yellow-400">
-                    {{ formatWithCommas(99.99) }}
-                </span>
-            </div>
-        </div>
-        <!-- 排行榜 -->
-        <ul
-            class="flex flex-col gap-y-2 min-h-fit max-h-72 w-full overflow-auto"
-        >
-            <li
-                class="flex items-center gap-x-2 cursor-pointer"
-                @click="addFriend()"
-            >
-                <!-- 名次 -->
-                <img class="w-8 h-8" :src="getAvatar()" alt="" />
-                <!-- 頭像 -->
-                <img class="w-10 h-10" :src="getAvatar()" alt="" />
-                <!-- 資訊 -->
-                <div class="w-full flex flex-col items-center">
-                    <div class="w-full flex justify-between">
-                        <span class="text-white text-shadow-bk">
-                            暱稱最長保留九個字
-                        </span>
-                        <span class="text-white text-shadow-bk">累計贏分</span>
-                    </div>
 
-                    <div class="w-full flex justify-between items-end">
-                        <img
-                            class="w-14"
-                            src="@/assets/images/play-now/vip/vip-03.png"
-                            alt=""
-                        />
-                        <span class="text-yellow-400 text-shadow-bk text-lg">
-                            {{ formatWithCommas(999999999) }}
-                        </span>
-                    </div>
-                </div>
-            </li>
-        </ul>
+        <!-- 排行榜 -->
+        <PlayerRankList
+            :rank-list="playerRankList"
+            @search-user="(userName) => openAddFriend(userName)"
+        />
         <!-- 排名獎勵 -->
         <Reward
             v-if="props.activeTabProp !== constant.RankListTab.Rich"

@@ -11,7 +11,8 @@ import constant from '@/utils/constant';
 import { computed, defineAsyncComponent, ref } from 'vue';
 import AddFirendPopup from '../popup/AddFirendPopup.vue';
 const { getAvatar } = useAvatar();
-const { getFriendList, friendList, isPrivateChatEnabled } = useChatUtils();
+const { isAlreadyFriend, getFriendList, friendList, isPrivateChatEnabled } =
+    useChatUtils();
 
 const props = defineProps({
     navigateToPage: Function,
@@ -156,8 +157,8 @@ const goSendGiftPage = (friend) => {
                             <img
                                 :src="
                                     getAvatar(
-                                        friend.friend_avatar,
-                                        friend.friend_user_seq_id
+                                        friend.friend_user_seq_id,
+                                        friend.friend_avatar
                                     )
                                 "
                                 alt="avatar"
@@ -211,8 +212,8 @@ const goSendGiftPage = (friend) => {
                                 <img
                                     :src="
                                         getAvatar(
-                                            friend.friend_avatar,
-                                            friend.friend_user_seq_id
+                                            friend.friend_user_seq_id,
+                                            friend.friend_avatar
                                         )
                                     "
                                     alt="avatar"

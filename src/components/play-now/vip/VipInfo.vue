@@ -1,11 +1,11 @@
 <script setup>
-import vip0 from '@/assets/images/play-now/vip/vip-00.png';
-import vip1 from '@/assets/images/play-now/vip/vip-01.png';
-import vip2 from '@/assets/images/play-now/vip/vip-02.png';
-import vip3 from '@/assets/images/play-now/vip/vip-03.png';
-import vip4 from '@/assets/images/play-now/vip/vip-04.png';
-import vip5 from '@/assets/images/play-now/vip/vip-05.png';
-import vip6 from '@/assets/images/play-now/vip/vip-06.png';
+import vip0 from '@/assets/images/play-now/vip/vip-00.webp';
+import vip1 from '@/assets/images/play-now/vip/vip-01.webp';
+import vip2 from '@/assets/images/play-now/vip/vip-02.webp';
+import vip3 from '@/assets/images/play-now/vip/vip-03.webp';
+import vip4 from '@/assets/images/play-now/vip/vip-04.webp';
+import vip5 from '@/assets/images/play-now/vip/vip-05.webp';
+import vip6 from '@/assets/images/play-now/vip/vip-06.webp';
 import Divider from '@/components/play-now/Divider.vue';
 import { formatWithCommas } from '@/utils/common';
 import VipinfoElement from './VipInfoElement.vue';
