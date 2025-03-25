@@ -1,18 +1,17 @@
 <script setup>
+import { list } from '@/api/announcement';
 import { eventList } from '@/api/event';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
-import { defineAsyncComponent, onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 
-const promotionsList = ref([]);
-
-const announcements = [
-    {
-        title: '例行維護時間公告',
-        context:
-            '金金財寶娛樂城例行維護時間： <br> 每週二：10:00 ~ 12:00 (UTC+8) <br>如有異動都會在官方LINE@ 中公佈最新消息唷！ <br>遊戲中有任何問題或是建議，請聯繫金金財寶娛樂城LINE官方：@9453VIP<br>金金財寶娛樂城，為您打造最頂級的極致娛樂體驗！'
-    }
-];
+// const announcements = [
+//     {
+//         title: '例行維護時間公告',
+//         context:
+//             '金金財寶娛樂城例行維護時間： <br> 每週二：10:00 ~ 12:00 (UTC+8) <br>如有異動都會在官方LINE@ 中公佈最新消息唷！ <br>遊戲中有任何問題或是建議，請聯繫金金財寶娛樂城LINE官方：@9453VIP<br>金金財寶娛樂城，為您打造最頂級的極致娛樂體驗！'
+//     }
+// ];
 
 const emit = defineEmits(['openPopupMidair']);
 
@@ -20,13 +19,8 @@ const props = defineProps({ activeTabProp: Number, openPopupMidair: Function });
 
 const activeTab = ref(props.activeTabProp);
 
-watch(
-    () => props.activeTabProp,
-    (newVal) => {
-        activeTab.value = newVal;
-    }
-);
-
+const announcementsList = ref([]);
+const promotionsList = ref([]);
 const selectedMenu = ref(0);
 const selectMenu = (index) => {
     selectedMenu.value = index;
@@ -38,15 +32,19 @@ const handleClick = (item) => {
     }
 };
 
-const openDetail = (props) => {
-    emit(
-        'openPopupMidair',
-        null,
-        defineAsyncComponent(() => import('./PromotionsDetail.vue')),
-        props
-    );
-};
+const eventTab = 0;
+watch(
+    () => props.activeTabProp,
+    async (newVal) => {
+        if (newVal === eventTab) {
+            await getEventList();
+        } else {
+            await getAnnouncementList();
+        }
 
+        activeTab.value = newVal;
+    }
+);
 async function getEventList() {
     showLoading();
     try {
@@ -72,7 +70,21 @@ async function getEventList() {
     }
 }
 
+async function getAnnouncementList() {
+    try {
+        const result = await list();
+
+        const { code, data } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            announcementsList.value = data;
+        }
+    } catch (err) {
+        console.error(err);
+    }
+}
+
 onMounted(async () => {
+    await getAnnouncementList();
     await getEventList();
 });
 </script>
@@ -110,7 +122,7 @@ onMounted(async () => {
         >
             <div class="menu-left">
                 <div
-                    v-for="(item, index) in announcements"
+                    v-for="(item, index) in announcementsList"
                     :key="index"
                     :class="{ active: index === selectedMenu }"
                     @click="selectMenu(index)"
@@ -128,11 +140,13 @@ onMounted(async () => {
             </div>
             <div
                 class="flex-1 text-white text-left px-2 overflow-y-auto h-full"
-                v-if="announcements.length && announcements[selectedMenu]"
+                v-if="
+                    announcementsList.length && announcementsList[selectedMenu]
+                "
             >
                 <div
                     class="text"
-                    v-html="announcements[selectedMenu]?.context"
+                    v-html="announcementsList[selectedMenu]?.content"
                 ></div>
             </div>
         </div>

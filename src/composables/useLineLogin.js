@@ -8,6 +8,7 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getUserDevice } from '@/utils/common';
+import constant from '@/utils/constant';
 import { useGtm } from '@gtm-support/vue-gtm';
 import liff from '@line/liff';
 import { useRoute } from 'vue-router';
@@ -153,7 +154,7 @@ export function useLineLogin() {
                     uid: userProfile.userId
                 });
 
-                twq('event', 'tw-p5atg-p8b35', {});
+                // twq('event', 'tw-p5atg-p8b35', {});
                 resolve();
             });
 
@@ -166,7 +167,7 @@ export function useLineLogin() {
                             category: 'register',
                             uid: userProfile.userId
                         });
-                        twq('event', 'tw-p5atg-p5dbn', {});
+                        // twq('event', 'tw-p5atg-p5dbn', {});
                         resolve();
                     });
                 } else {
@@ -182,6 +183,16 @@ export function useLineLogin() {
             }
         } catch (err) {
             console.error(err);
+            const { code } = err.response.data;
+            const path = route.path;
+            // 帳號被ban
+            if (code === constant.ResponseCode.ErrorCodeAccountDisabled) {
+                if (path.startsWith('/play-now')) {
+                    router.push('/play-now/login');
+                } else {
+                    router.push('/login');
+                }
+            }
         }
     };
 

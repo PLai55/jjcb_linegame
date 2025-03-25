@@ -48,7 +48,9 @@ onMounted(async () => {
         }
     }
 
-    chatStore.start();
+    if (uStore.isLoggin) {
+        chatStore.start();
+    }
 });
 </script>
 
