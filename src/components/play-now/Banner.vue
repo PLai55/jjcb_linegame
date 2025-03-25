@@ -2,6 +2,7 @@
 import { eventList } from '@/api/event';
 import { list } from '@/api/newsticker';
 import constant from '@/utils/constant';
+import { isAfter, parseISO } from 'date-fns';
 import { Volume2 } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
 import { Carousel, Navigation, Slide } from 'vue3-carousel';
@@ -10,10 +11,7 @@ import 'vue3-carousel/dist/carousel.css';
 const emit = defineEmits(['componentLoaded']);
 
 const banners = ref([]);
-
-const announcements = [
-    '金金財寶娛樂城例行性維護於每周二 10:00 ~ 12:00 柏金包活動開始囉，詳情請於金金財寶官網 linegame.9453vip.com 查閱'
-];
+const announcements = ref([]);
 
 async function getEventList() {
     try {
@@ -40,8 +38,25 @@ async function getEventList() {
 async function getMarqueeList() {
     try {
         const result = await list();
+        const { code, data } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            const now = new Date();
+            const marquee = data
+                ?.map((item) => {
+                    const start = parseISO(item.start_time);
+                    const end = parseISO(item.end_time);
+                    const isInRange = isAfter(now, start) && isAfter(end, now);
 
-        console.log(result);
+                    if (isInRange) {
+                        return {
+                            ...item
+                        };
+                    }
+                })
+                .sort((a, b) => a.sort - b.sort);
+
+            announcements.value = marquee;
+        }
     } catch (err) {
         console.error(err);
     }
@@ -84,7 +99,7 @@ onMounted(async () => {
                                     :key="item.id"
                                     class="text"
                                 >
-                                    ✤ {{ item }} ✤
+                                    {{ item.content }}
                                 </div>
                             </div>
                         </div>
