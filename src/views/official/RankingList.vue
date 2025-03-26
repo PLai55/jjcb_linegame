@@ -4,7 +4,7 @@ import EventPharse from '@/components/event/EventPharse.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
-import { format } from 'date-fns';
+import { format, lastDayOfWeek, subDays } from 'date-fns';
 import {
     computed,
     defineAsyncComponent,
@@ -59,21 +59,35 @@ const currentRankType = computed(() => currentRank.value.type);
 
 const rankListData = ref([]);
 const myRankData = ref([]);
+const activeWeek = ref('本周');
+const timeSepc = ref(new Date());
+
 provide('rankListData', rankListData);
 provide('myRankData', myRankData);
 provide('currentRankType', currentRankType);
+provide('activeWeek', activeWeek);
+
+function changeWeek(type = '本周') {
+    if (type === '上周') {
+        const prevWeekDate = subDays(timeSepc.value, 7); // 當日的上一週
+        timeSepc.value = lastDayOfWeek(prevWeekDate, { weekStartsOn: 1 }); // 上週的周日
+        activeWeek.value = '上周';
+    } else {
+        timeSepc.value = new Date();
+        activeWeek.value = '本周';
+    }
+}
 
 async function getRankList() {
     showLoading();
     try {
         // 清空自己的資料
         myRankData.value = [];
-
-        const today = format(new Date(), 'yyyyMMdd');
+        const formatTime = format(timeSepc.value, 'yyyyMMdd');
 
         const result = await officialInfo({
             type: currentRank.value.requestType,
-            time_spec: today
+            time_spec: formatTime
         });
 
         const { code, data } = result.data;
@@ -81,31 +95,32 @@ async function getRankList() {
         if (code === constant.ResponseCode.Success) {
             const { officialProfile } = useUserInfoStore();
 
-            const listData = data?.map((d, index) => {
-                const [userId, seqId, name] = d.Member.split('|');
-                const rank = index + 1;
+            const listData =
+                data?.map((d, index) => {
+                    const [userId, seqId, name] = d.Member.split('|');
+                    const rank = index + 1;
 
-                // 如果有自己的資料 表示有上榜
-                if (
-                    officialProfile.vip >= 2 &&
-                    userId === officialProfile.userId
-                ) {
-                    myRankData.value = [
-                        {
-                            rank,
-                            score: d.Score
-                        }
-                    ];
-                }
+                    // 如果有自己的資料 表示有上榜
+                    if (
+                        officialProfile.vip >= 2 &&
+                        userId === officialProfile.userId
+                    ) {
+                        myRankData.value = [
+                            {
+                                rank,
+                                score: d.Score
+                            }
+                        ];
+                    }
 
-                return {
-                    rank,
-                    userId,
-                    seqId,
-                    name,
-                    score: d.Score
-                };
-            });
+                    return {
+                        rank,
+                        userId,
+                        seqId,
+                        name,
+                        score: d.Score
+                    };
+                }) || [];
 
             rankListData.value = listData;
 
@@ -131,7 +146,7 @@ async function getRankList() {
 }
 
 watch(
-    () => currentRank.value,
+    () => [currentRank.value, timeSepc.value],
     async () => {
         await getRankList();
     },
@@ -140,14 +155,40 @@ watch(
 </script>
 <template>
     <section class="w-full lg:w-2/3 mx-auto pt-[200px]">
-        <div class="w-full flex flex-col my-6">
+        <div class="w-full flex flex-col gap-y-2 my-6">
             <EventPharse
                 :pharse-list="rankTypeList"
                 :is-time-range-event="false"
                 v-model="activePhase"
             />
+            <div class="my-2 flex justify-center gap-x-6">
+                <button
+                    type="button"
+                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl"
+                    :class="[
+                        activeWeek === '上周'
+                            ? 'bg-royalPurple'
+                            : 'bg-neutral-500'
+                    ]"
+                    @click="changeWeek('上周')"
+                >
+                    本周
+                </button>
+                <button
+                    type="button"
+                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl"
+                    :class="[
+                        activeWeek === '本周'
+                            ? 'bg-royalPurple'
+                            : 'bg-neutral-500'
+                    ]"
+                    @click="changeWeek()"
+                >
+                    上周
+                </button>
+            </div>
             <!-- 排行榜內容 -->
-            <div class="mt-10">
+            <div>
                 <component :is="currentRank.component" />
             </div>
         </div>
