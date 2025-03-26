@@ -10,6 +10,7 @@ const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
 
 const rankListData = inject('rankListData');
 const rankType = inject('currentRankType');
+const activeWeek = inject('activeWeek');
 
 const props = defineProps({
     tableHeads: {
@@ -73,11 +74,10 @@ const otherList = computed(() => {
 <template>
     <div
         v-if="rankListData && rankListData.length"
-        class="official-table w-full xs:w-3/5 border mx-auto rounded-2xl overflow-auto mb-10"
+        class="official-table bg-gradient-softPurple w-full max-h-[400px] xs:w-3/5 border mx-auto rounded-2xl overflow-auto mb-10"
     >
-        <table
-            class="bg-gradient-softPurple table-auto w-full text-center text-white"
-        >
+        <div class="py-2 text-2xl text-center text-white">{{ activeWeek }}</div>
+        <table class="table-auto w-full text-center text-white">
             <thead>
                 <tr>
                     <th
