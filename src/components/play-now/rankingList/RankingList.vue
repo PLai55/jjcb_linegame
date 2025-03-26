@@ -1,19 +1,20 @@
 <script setup>
 import { info } from '@/api/leaderboard';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
+import { getLastWeekSunday } from '@/utils/time';
 import {
     addDays,
     differenceInDays,
     differenceInHours,
     differenceInMinutes,
     endOfDay,
+    format,
     startOfWeek
 } from 'date-fns';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import AddFirendPopup from '../popup/AddFirendPopup.vue';
+import Dropdown from '../other/Dropdown.vue';
 import EventNote from './EventNote.vue';
 import PlayerRankList from './PlayerRankList.vue';
 import Reward from './Reward.vue';
@@ -22,9 +23,22 @@ const props = defineProps({
     activeTabProp: Number
 });
 
-const { open } = usePoup();
+const weekType = [
+    {
+        label: '本周',
+        isSanpShow: false,
+        date: new Date()
+    },
+    {
+        label: '上周',
+        isSanpShow: true,
+        date: getLastWeekSunday(new Date())
+    }
+];
 
 const now = ref(new Date());
+const activeWeek = ref(weekType[0]);
+
 const week = computed(() => {
     const start = startOfWeek(now.value, { weekStartsOn: 1 }); // 週一開始
     const end = endOfDay(addDays(start, 7)); // 下週一結束
@@ -37,12 +51,6 @@ const week = computed(() => {
 
     return countdown;
 });
-
-function openAddFriend(userName) {
-    open(AddFirendPopup, {
-        searchUserName: userName
-    });
-}
 
 /** 請求 api 的排行榜類型
  *  lucky: 常勝排行榜
@@ -63,9 +71,12 @@ const myRankData = ref({});
 async function getRankList() {
     showLoading();
     try {
-        const result = await info({
-            type: requestRankingType.value
-        });
+        const params = {
+            is_snapshow: activeWeek.value.isSanpShow,
+            type: requestRankingType.value,
+            time_spec: format(activeWeek.value.date, 'yyyyMMdd')
+        };
+        const result = await info(params);
 
         const { code, data } = result.data;
         if (code === constant.ResponseCode.Success) {
@@ -114,7 +125,7 @@ async function getRankList() {
 }
 
 watch(
-    () => props.activeTabProp,
+    () => [props.activeTabProp, activeWeek.value],
     async () => {
         await getRankList();
     },
@@ -140,16 +151,25 @@ onUnmounted(() => {
         class="flex flex-col gap-y-2 px-4 max-h-[80dvh] pb-20 overflow-y-scroll"
     >
         <!-- 剩餘時間 -->
-        <div class="w-full flex justify-between items-center">
-            <span class="tracking-widest text-white">剩餘：{{ week }}</span>
+        <div
+            class="w-full flex items-center"
+            :class="[
+                activeTabProp !== constant.RankListTab.Rich
+                    ? 'justify-between'
+                    : 'justify-end'
+            ]"
+        >
+            <span
+                v-if="activeTabProp !== constant.RankListTab.Rich"
+                class="tracking-widest text-white"
+            >
+                剩餘：{{ week }}
+            </span>
+            <Dropdown :dropdown-list="weekType" v-model="activeWeek" />
         </div>
 
         <!-- 排行榜 -->
-        <PlayerRankList
-            :rank-list="playerRankList"
-            :my-rank="myRankData"
-            @search-user="(userName) => openAddFriend(userName)"
-        />
+        <PlayerRankList :rank-list="playerRankList" :my-rank="myRankData" />
         <!-- 排名獎勵 -->
         <Reward
             v-if="props.activeTabProp !== constant.RankListTab.Rich"

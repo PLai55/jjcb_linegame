@@ -1,8 +1,12 @@
 <script setup>
 import { useAvatar } from '@/composables/useAvatar';
+import { useChatUtils } from '@/composables/useChatUtils';
+import { usePoup } from '@/composables/usePopup';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
-import { computed } from 'vue';
-
+import { storeToRefs } from 'pinia';
+import { computed, defineAsyncComponent, inject, markRaw } from 'vue';
+import AddFriendPopup from '../popup/AddFriendPopup.vue';
 const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
     eager: true,
     import: 'default'
@@ -26,7 +30,13 @@ const props = defineProps({
 
 const emit = defineEmits(['searchUser']);
 
+const navigateToPage = inject('navigateToPage');
+
+const { open } = usePoup();
 const { getAvatar } = useAvatar();
+const { isAlreadyFriend } = useChatUtils();
+const { officialProfile } = storeToRefs(useUserInfoStore());
+
 const topList = computed(() => {
     if (props.rankList.length === 0) return [];
 
@@ -46,6 +56,40 @@ const otherList = computed(() => {
 
     return props.rankList.slice(3);
 });
+
+function handleClick(player) {
+    navigateToPage({
+        content: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/play-now/chat/Chat.vue')
+            )
+        ),
+        pageData: {
+            userData: player
+        }
+    });
+    return;
+    if (player.name === officialProfile.value.nickName) {
+        return;
+    }
+
+    if (isAlreadyFriend(player.userId)) {
+        navigateToPage({
+            content: markRaw(
+                defineAsyncComponent(
+                    () => import('@/components/play-now/chat/Chat.vue')
+                )
+            ),
+            pageData: {
+                userData: player
+            }
+        });
+    } else {
+        open(AddFriendPopup, {
+            searchUserName: player.name
+        });
+    }
+}
 </script>
 
 <template>
@@ -76,7 +120,7 @@ const otherList = computed(() => {
                 v-for="player in topList"
                 :key="player.seqId"
                 class="flex items-center gap-x-2 cursor-pointer"
-                @click="emit('searchUser', player.name)"
+                @click="handleClick(player)"
             >
                 <!-- 名次 -->
                 <img class="w-10 h-10" :src="player.rankImg" alt="" />
@@ -107,7 +151,7 @@ const otherList = computed(() => {
                 v-for="player in otherList"
                 :key="player.seqId"
                 class="flex items-center gap-x-2 cursor-pointer"
-                @click="emit('searchUser', player.name)"
+                @click="handleClick(player)"
             >
                 <!-- 名次 -->
                 <div

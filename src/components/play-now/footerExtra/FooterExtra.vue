@@ -42,6 +42,11 @@ const activeIcon = computed(() => {
               import.meta.url
           );
 });
+
+function open(item) {
+    emit('openPopup', item);
+    isShowExtraMenu.value = false;
+}
 </script>
 <template>
     <div @click="isShowExtraMenu = !isShowExtraMenu" class="relative">
@@ -56,7 +61,7 @@ const activeIcon = computed(() => {
             v-for="(item, index) in menuItems"
             :key="`footerExtraItem__${index}`"
             class="flex items-center gap-x-2 py-1"
-            @click="emit('openPopup', item)"
+            @click="open(item)"
         >
             <img :src="item.icon" alt="" class="w-8 h-8" />
             {{ item.text }}

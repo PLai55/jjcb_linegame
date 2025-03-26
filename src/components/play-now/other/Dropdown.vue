@@ -1,6 +1,7 @@
 <script setup>
+import { is } from 'date-fns/locale';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
 
 const props = defineProps({
     dropdownList: {
@@ -16,9 +17,30 @@ const props = defineProps({
 const model = defineModel();
 
 const isShowMenu = ref(false);
+const dropdownEl = useTemplateRef('dropdownEl');
+
+function updateModel(value) {
+    model.value = value;
+    isShowMenu.value = false;
+}
+
+function handleClickOutside(event) {
+    if (dropdownEl.value && !dropdownEl.value.contains(event.target)) {
+        isShowMenu.value = false;
+    }
+}
+
+onMounted(() => {
+    window.addEventListener('click', handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+    window.removeEventListener('click', handleClickOutside);
+});
 </script>
 <template>
     <div
+        ref="dropdownEl"
         class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
         @click.stop="isShowMenu = !isShowMenu"
     >
@@ -38,7 +60,7 @@ const isShowMenu = ref(false);
                     v-for="(dropdownItem, index) in props.dropdownList"
                     :key="`dropdownItem__${index}`"
                     class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
-                    @click.stop="model = dropdownItem"
+                    @click.stop="updateModel(dropdownItem)"
                 >
                     {{ dropdownItem.label }}
                 </li>

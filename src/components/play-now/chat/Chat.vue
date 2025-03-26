@@ -3,9 +3,10 @@ import FriendsList from '@/components/play-now/chat/FriendsList.vue';
 import PrivateChat from '@/components/play-now/chat/PrivateChat.vue';
 import PublicChat from '@/components/play-now/chat/PublicChat.vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
-import { defineAsyncComponent, ref } from 'vue';
+import { defineAsyncComponent, onMounted, ref, useAttrs } from 'vue';
 import { showReminder } from '../popup/popupService';
 
+const $attrs = useAttrs();
 const props = defineProps({
     navigateToPage: Function,
     setReturnable: Function
@@ -41,6 +42,12 @@ function connectToChat() {
         showReminder('連線失敗，請重新連線或聯絡客服');
     }
 }
+
+onMounted(() => {
+    // if ($attrs.pageData?.userData) {
+    //     startPrivateChat($attrs.pageData.userData);
+    // }
+});
 </script>
 <template>
     <div

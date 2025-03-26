@@ -12,10 +12,11 @@ import {
     defineAsyncComponent,
     markRaw,
     onMounted,
+    provide,
     ref,
     shallowRef
 } from 'vue';
-import FooterExtra from '../footerExtra/footerExtra.vue';
+import FooterExtra from '../footerExtra/FooterExtra.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
 const menuItems = shallowRef([
@@ -100,6 +101,12 @@ const showPopupMidair = ref(false);
 const midairCurrentTitle = ref(null);
 const midairCurrentContent = shallowRef(null);
 const midairCurrentProps = ref(null);
+
+provide('navigateToPage', navigateToPage);
+provide('setReturnable', setReturnableStatus);
+provide('updateTitle', updateTitle);
+provide('onBack', handleBack);
+provide('openPopupMidair', openPopupMidair);
 
 function updateTitle(newTitle) {
     currentTitle.value = newTitle;
