@@ -4,7 +4,7 @@ import { list } from '@/api/newsticker';
 import constant from '@/utils/constant';
 import { isAfter, parseISO } from 'date-fns';
 import { Volume2 } from 'lucide-vue-next';
-import { onMounted, ref } from 'vue';
+import { nextTick, onMounted, ref } from 'vue';
 import { Carousel, Navigation, Slide } from 'vue3-carousel';
 import 'vue3-carousel/dist/carousel.css';
 
@@ -65,6 +65,13 @@ async function getMarqueeList() {
 onMounted(async () => {
     await getEventList();
     await getMarqueeList();
+
+    nextTick(() => {
+        const marquee = document.querySelector('.marquee');
+        if (marquee) {
+            marquee.classList.add('start');
+        }
+    }, 200);
     emit('componentLoaded');
 });
 </script>
@@ -93,7 +100,7 @@ onMounted(async () => {
                         <Volume2 class="w-12 h-fit pl-1" />
                         <div class="marquee-container">
                             <div class="overlay"></div>
-                            <div class="marquee m-w-[287%]">
+                            <div class="marquee">
                                 <div
                                     v-for="item in announcements"
                                     :key="item.id"
@@ -164,7 +171,11 @@ onMounted(async () => {
     white-space: nowrap;
     position: relative;
     min-width: 100%;
-    animation: marquee-scroll 25s linear infinite; /* 控制滾動速度 */
+    animation: none; /* 控制滾動速度 */
+}
+
+.marquee.start {
+    animation: marquee-scroll 20s linear infinite;
 }
 
 /* 單個文字區塊 */
