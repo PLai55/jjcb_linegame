@@ -166,7 +166,7 @@ watch(
                     type="button"
                     class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl"
                     :class="[
-                        activeWeek === '上周'
+                        activeWeek === '本周'
                             ? 'bg-royalPurple'
                             : 'bg-neutral-500'
                     ]"
@@ -178,7 +178,7 @@ watch(
                     type="button"
                     class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl"
                     :class="[
-                        activeWeek === '本周'
+                        activeWeek === '上周'
                             ? 'bg-royalPurple'
                             : 'bg-neutral-500'
                     ]"
