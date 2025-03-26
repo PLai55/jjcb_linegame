@@ -31,6 +31,12 @@ export const officialMenuItems = [
         ]
     },
     {
+        path: '/ranking-list',
+        name: 'ranking-list',
+        component: () => import('@/views/official/RankingList.vue'),
+        label: '排行榜'
+    },
+    {
         path: '/about-game',
         name: 'about-game',
         component: () => import('@/views/official/AboutGame.vue'),

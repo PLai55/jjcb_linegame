@@ -45,12 +45,12 @@ export function useAvatar() {
     };
 
     // 暫時用seq_id 取得頭像
-    const getAvatar = (avatarId, id) => {
+    const getAvatar = (id, avatarId) => {
         if (avatarId === 998 || avatarId === 999) {
             return avatarMap[avatarId];
         }
 
-        const key = id % 17; // 目前有17張 /17取餘數
+        const key = id % 17 || 17; // 目前有17張 /17取餘數
 
         return avatarMap[key] || avatar_default;
     };

@@ -129,7 +129,7 @@ watch(
 
 /* 進場動畫 */
 .popup {
-    border-image: url(@/assets/images/play-now/popup-frame.png) 50
+    border-image: url(@/assets/images/play-now/popup-frame.webp) 50
         fill/38px/11px;
     background-color: #5c4264;
 }

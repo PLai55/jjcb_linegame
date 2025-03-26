@@ -40,11 +40,11 @@ const mailItem = reactive({
 const attcheds = computed(() => {
     const iconMap = {
         payIcon: new URL(
-            '@/assets/images/play-now/icon-coin-01.png',
+            '@/assets/images/play-now/icon-coin-01.webp',
             import.meta.url
         ).href,
         freeIcon: new URL(
-            '@/assets/images/play-now/icon-coin-02.png',
+            '@/assets/images/play-now/icon-coin-02.webp',
             import.meta.url
         ).href
     };

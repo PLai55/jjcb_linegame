@@ -3,7 +3,11 @@ import { format } from 'date-fns';
 import { Lock } from 'lucide-vue-next';
 import { onMounted } from 'vue';
 const props = defineProps({
-    pharseList: Array
+    pharseList: Array,
+    isTimeRangeEvent: {
+        type: Boolean,
+        default: true
+    }
 });
 
 const model = defineModel();
@@ -33,7 +37,9 @@ const updateEventPhases = (phases) => {
 };
 
 onMounted(() => {
-    updateEventPhases(props.pharseList);
+    if (props.isTimeRangeEvent) {
+        updateEventPhases(props.pharseList);
+    }
 });
 </script>
 
@@ -56,7 +62,10 @@ onMounted(() => {
         >
             <div class="font-bold text-lg flex-1 flex gap-x-2 items-center">
                 {{ phase.name }}
-                <span v-if="!phase.isLock" class="text-gray-200 text-sm">
+                <span
+                    v-if="!phase.isLock && phase.startTime && phase.endTime"
+                    class="text-gray-200 text-sm"
+                >
                     ({{
                         `${format(phase.startTime, 'MM/dd')} ~ ${format(phase.endTime, 'MM/dd')}`
                     }})

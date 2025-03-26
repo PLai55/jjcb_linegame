@@ -1,0 +1,155 @@
+<script setup>
+import { officialInfo } from '@/api/leaderboard';
+import EventPharse from '@/components/event/EventPharse.vue';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
+import { format } from 'date-fns';
+import {
+    computed,
+    defineAsyncComponent,
+    markRaw,
+    provide,
+    ref,
+    watch
+} from 'vue';
+
+const rankTypeList = [
+    {
+        name: '常勝排行榜',
+        type: constant.RankListTab.Winning,
+        requestType: 'lucky',
+        step: 0,
+        isLock: false,
+        component: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/official/ranking/Winning.vue')
+            )
+        )
+    },
+    {
+        name: '大贏家排行榜',
+        type: constant.RankListTab.BigWinner,
+        requestType: 'winner',
+        step: 1,
+        isLock: false,
+        component: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/official/ranking/BigWinner.vue')
+            )
+        )
+    },
+    {
+        name: '富豪排行榜',
+        type: constant.RankListTab.Rich,
+        requestType: 'rich',
+        step: 2,
+        isLock: false,
+        component: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/official/ranking/Rich.vue')
+            )
+        )
+    }
+];
+
+const activePhase = ref(rankTypeList[0].step);
+const currentRank = computed(() => rankTypeList[activePhase.value]);
+const currentRankType = computed(() => currentRank.value.type);
+
+const rankListData = ref([]);
+const myRankData = ref([]);
+provide('rankListData', rankListData);
+provide('myRankData', myRankData);
+provide('currentRankType', currentRankType);
+
+async function getRankList() {
+    showLoading();
+    try {
+        // 清空自己的資料
+        myRankData.value = [];
+
+        const today = format(new Date(), 'yyyyMMdd');
+
+        const result = await officialInfo({
+            type: currentRank.value.requestType,
+            time_spec: today
+        });
+
+        const { code, data } = result.data;
+
+        if (code === constant.ResponseCode.Success) {
+            const { officialProfile } = useUserInfoStore();
+
+            const listData = data?.map((d, index) => {
+                const [userId, seqId, name] = d.Member.split('|');
+                const rank = index + 1;
+
+                // 如果有自己的資料 表示有上榜
+                if (
+                    officialProfile.vip >= 2 &&
+                    userId === officialProfile.userId
+                ) {
+                    myRankData.value = [
+                        {
+                            rank,
+                            score: d.Score
+                        }
+                    ];
+                }
+
+                return {
+                    rank,
+                    userId,
+                    seqId,
+                    name,
+                    score: d.Score
+                };
+            });
+
+            rankListData.value = listData;
+
+            // 有排行榜資料，但沒有自己的
+            if (
+                rankListData.value.length !== 0 &&
+                myRankData.value.length === 0
+            ) {
+                myRankData.value = [
+                    {
+                        rank:
+                            officialProfile.vip <= 2 ? '資格不符合' : '未上榜',
+                        score: '-'
+                    }
+                ];
+            }
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+    }
+}
+
+watch(
+    () => currentRank.value,
+    async () => {
+        await getRankList();
+    },
+    { immediate: true }
+);
+</script>
+<template>
+    <section class="w-full lg:w-2/3 mx-auto pt-[200px]">
+        <div class="w-full flex flex-col my-6">
+            <EventPharse
+                :pharse-list="rankTypeList"
+                :is-time-range-event="false"
+                v-model="activePhase"
+            />
+            <!-- 排行榜內容 -->
+            <div class="mt-10">
+                <component :is="currentRank.component" />
+            </div>
+        </div>
+    </section>
+</template>

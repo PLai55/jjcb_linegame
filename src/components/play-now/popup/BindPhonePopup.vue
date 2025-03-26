@@ -53,7 +53,7 @@ function closePopup() {
                 <div class="flex justify-center items-center gap-x-8">
                     <div class="w-8 h-8 flex flex-col items-center">
                         <img
-                            src="@/assets/images/play-now/icon-coin-01.png"
+                            src="@/assets/images/play-now/icon-coin-01.webp"
                             alt=""
                             class="w-full h-full"
                         />
@@ -61,7 +61,7 @@ function closePopup() {
                     </div>
                     <div class="w-8 h-8 flex flex-col items-center">
                         <img
-                            src="@/assets/images/play-now/icon-coin-02.png"
+                            src="@/assets/images/play-now/icon-coin-02.webp"
                             alt=""
                             class="w-full h-full"
                         />

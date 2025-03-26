@@ -1,5 +1,5 @@
 <script setup>
-import gameCoin from '@/assets/images/play-now/icon-coin-01.png';
+import gameCoin from '@/assets/images/play-now/icon-coin-01.webp';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { formatWithCommas } from '@/utils/common';
 const props = defineProps({

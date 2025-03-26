@@ -1,9 +1,9 @@
 <script setup>
-import { computed, onMounted } from 'vue';
-import coinIcon from '@/assets/images/play-now/icon-coin-01.png';
+import coinIcon from '@/assets/images/play-now/icon-coin-01.webp';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { storeToRefs } from 'pinia';
 import { formatWithCommas } from '@/utils/common';
+import { storeToRefs } from 'pinia';
+import { computed, onMounted } from 'vue';
 
 const { updateCoin } = useUserInfoStore();
 

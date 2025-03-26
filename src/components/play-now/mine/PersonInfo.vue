@@ -153,8 +153,8 @@ onMounted(async () => {
                 <img
                     :src="
                         getAvatar(
-                            officialProfile.avatar,
-                            officialProfile.seqUserId
+                            officialProfile.seqUserId,
+                            officialProfile.avatar
                         )
                     "
                     alt=""
@@ -236,7 +236,7 @@ onMounted(async () => {
                         />
                     </button>
                 </div>
-                 <!--邀請碼-->
+                <!--邀請碼-->
                 <div
                     class="text-white font-light text-sm flex gap-x-2 items-center"
                 >

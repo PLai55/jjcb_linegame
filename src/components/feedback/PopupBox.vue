@@ -114,7 +114,7 @@ watch(
             >
                 <!-- Popup 標題 -->
                 <div
-                    class="popup-header w-[85%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-sm font-extrabold mb-2"
+                    class="popup-header w-[90%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-sm font-extrabold mb-2"
                 >
                     <div
                         v-if="!isTitleArray"
@@ -147,7 +147,7 @@ watch(
 
                     <div
                         v-if="isTitleArray"
-                        class="relative header-box h-[90px] w-full mx-auto flex justify-center items-center gap-2"
+                        class="relative h-[90px] w-full mx-auto flex justify-center items-center gap-2"
                         :style="{ marginTop: `${title ? '20px' : '0'}` }"
                     >
                         <div
@@ -236,6 +236,9 @@ watch(
 </template>
 
 <style scoped>
+::-webkit-scrollbar {
+    display: none;
+}
 .background {
     border-image: url(@/assets/images/play-now/login-board.webp) 40 fill/ 24px;
     background-image: url(@/assets/images/play-now/login-board.webp);

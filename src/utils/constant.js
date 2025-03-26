@@ -132,5 +132,10 @@ export default {
     GameState: {
         Enabled: 1,
         Disabled: 2
+    },
+    RankListTab: {
+        Winning: 0,
+        BigWinner: 1,
+        Rich: 2
     }
 };

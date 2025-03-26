@@ -270,8 +270,8 @@ onMounted(() => {
                                     <img
                                         :src="
                                             getAvatar(
-                                                message.sender_avatar,
-                                                message.sender_seq_id
+                                                message.sender_seq_id,
+                                                message.sender_avatar
                                             )
                                         "
                                         alt="avatar"

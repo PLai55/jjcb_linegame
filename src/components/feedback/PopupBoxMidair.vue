@@ -242,7 +242,8 @@ watch(
 }
 
 .popup {
-    border-image: url(@/assets/images/play-now/popup-frame.png) 50 fill/38px/8px;
+    border-image: url(@/assets/images/play-now/popup-frame.webp) 50
+        fill/38px/8px;
     display: inline-block;
     position: relative;
     margin: 0 auto;

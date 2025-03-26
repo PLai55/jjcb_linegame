@@ -1,8 +1,4 @@
 <script setup>
-import coinIcon from '@/assets/images/play-now/icon-coin-01.png';
-import GenericBtn from './GenericBtn.vue';
-import { computed } from 'vue';
-
 const emits = defineEmits(['btnFn']);
 
 const props = defineProps({

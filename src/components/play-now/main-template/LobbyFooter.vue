@@ -15,18 +15,19 @@ import {
     ref,
     shallowRef
 } from 'vue';
+import FooterExtra from '../footerExtra/footerExtra.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
 const menuItems = shallowRef([
-    {
-        icon: 'activities',
-        text: '活動',
-        content: defineAsyncComponent(
-            () => import('@/components/play-now/promotions/Promotions.vue')
-        ),
-        title: ['活動', '公告'],
-        vip: 0
-    },
+    // {
+    //     icon: 'activities',
+    //     text: '活動',
+    //     content: defineAsyncComponent(
+    //         () => import('@/components/play-now/promotions/Promotions.vue')
+    //     ),
+    //     title: ['活動', '公告'],
+    //     vip: 0
+    // },
     {
         icon: 'gift',
         text: '贈禮',
@@ -219,6 +220,9 @@ onMounted(async () => {
         </div>
         <div class="footer-menu w-full h-[70px] relative bg-top-center">
             <nav class="menu-grid">
+                <div class="menu-item text-[#a5937e] relative">
+                    <FooterExtra @open-popup="(item) => openPopup(item)" />
+                </div>
                 <div
                     v-for="item in menuItems"
                     :key="item.text"
@@ -253,13 +257,6 @@ onMounted(async () => {
                             class="w-full h-full"
                         />
                     </div>
-                    <!-- <div
-                        v-if="!isEnabled(item)"
-                        class="absolute flex items-center px-2 rounded-md bg-gradient-yellow"
-                    >
-                        <Lock class="w-3 h-3 mr-0.5" />
-                        <span class="text-xs font-bold">VIP{{ item.vip }}</span>
-                    </div> -->
                     <NotificationDot
                         v-if="item.text === '贈禮' && hasNewGfit"
                         class="top-1 right-5"

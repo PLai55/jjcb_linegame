@@ -1,25 +1,18 @@
 <script setup>
-import { add, confrim, del } from '@/api/friend';
-import { search } from '@/api/member';
+import { confrim, del } from '@/api/friend';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { useAvatar } from '@/composables/useAvatar';
 import { useChatUtils } from '@/composables/useChatUtils';
+import { usePoup } from '@/composables/usePopup';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { computed, defineAsyncComponent, ref } from 'vue';
+import AddFirendPopup from '../popup/AddFirendPopup.vue';
 const { getAvatar } = useAvatar();
-const {
-    getFriendList,
-    friendList,
-    isAlreadyFriend,
-    isWaitToBeConfirmFriend,
-    isWaitConfirmFriend,
-    isPrivateChatEnabled
-} = useChatUtils();
+const { isAlreadyFriend, getFriendList, friendList, isPrivateChatEnabled } =
+    useChatUtils();
 
 const props = defineProps({
     navigateToPage: Function,
@@ -28,13 +21,10 @@ const props = defineProps({
 
 const emit = defineEmits(['startPrivateChat', 'openPopupMidair']);
 
+const { open } = usePoup();
+
 const chatStore = useChatServiceStore();
 
-const isAddNewFriendShow = ref(false);
-const searchExecuted = ref(false);
-const searchName = ref('');
-const searchList = ref([]);
-const errorMsg = ref('');
 const activeIndex = ref(null);
 const showPopupMenu = ref(false);
 
@@ -87,66 +77,6 @@ const removeFriend = async (friend) => {
     });
 };
 
-const searchUser = async () => {
-    if (!searchName.value) {
-        errorMsg.value = '請輸入暱稱';
-        return;
-    }
-    try {
-        showLoading();
-        errorMsg.value = '';
-        const result = await search({
-            nickname: searchName.value
-        });
-
-        const { code, data } = result.data;
-        if (code !== constant.ResponseCode.Success) {
-            showReminder('搜尋失敗');
-            return;
-        }
-
-        if (data.length) {
-            const { officialProfile } = useUserInfoStore();
-            const list = data.map((d) => {
-                return {
-                    ...d,
-                    isSelf: officialProfile.userId === d.user_id
-                };
-            });
-            searchList.value = list;
-        }
-
-        searchExecuted.value = true;
-    } catch (err) {
-        showReminder('搜尋失敗');
-    } finally {
-        searchName.value = '';
-        hideLoading();
-    }
-};
-
-const addFriend = async (traget) => {
-    try {
-        showLoading();
-        const result = await add({
-            target_nickname: traget.nickname,
-            target_user_id: traget.user_id
-        });
-
-        const { code } = result.data;
-        if (code !== constant.ResponseCode.Success) {
-            showReminder('加入失敗');
-            return;
-        }
-        showReminder('加入成功');
-        await getFriendList();
-    } catch (error) {
-        console.error('加入好友失敗:', error);
-    } finally {
-        hideLoading();
-    }
-};
-
 // 開始私聊
 const startPrivateChat = async (friend) => {
     if (!isPrivateChatEnabled.value) {
@@ -196,13 +126,6 @@ const goSendGiftPage = (friend) => {
     });
     props.setReturnable(true);
 };
-
-const closeAddFriendPop = () => {
-    searchList.value = [];
-    searchExecuted.value = false;
-    errorMsg.value = '';
-    isAddNewFriendShow.value = false;
-};
 </script>
 
 <template>
@@ -212,7 +135,7 @@ const closeAddFriendPop = () => {
                 size="small"
                 color="green"
                 text="加好友"
-                :btn-fn="() => (isAddNewFriendShow = true)"
+                :btn-fn="() => open(AddFirendPopup)"
             />
         </div>
 
@@ -234,8 +157,8 @@ const closeAddFriendPop = () => {
                             <img
                                 :src="
                                     getAvatar(
-                                        friend.friend_avatar,
-                                        friend.friend_user_seq_id
+                                        friend.friend_user_seq_id,
+                                        friend.friend_avatar
                                     )
                                 "
                                 alt="avatar"
@@ -289,8 +212,8 @@ const closeAddFriendPop = () => {
                                 <img
                                     :src="
                                         getAvatar(
-                                            friend.friend_avatar,
-                                            friend.friend_user_seq_id
+                                            friend.friend_user_seq_id,
+                                            friend.friend_avatar
                                         )
                                     "
                                     alt="avatar"
@@ -360,7 +283,7 @@ const closeAddFriendPop = () => {
         </div>
         <div v-else class="text-white">目前沒有好友</div>
     </div>
-    <BasePopup
+    <!-- <BasePopup
         :title="'新增好友'"
         v-model="isAddNewFriendShow"
         @close="closeAddFriendPop"
@@ -385,7 +308,7 @@ const closeAddFriendPop = () => {
                     <GenericBtn
                         size="small"
                         color="green"
-                        text="確定"
+                        text="搜尋"
                         :btn-fn="searchUser"
                     />
                 </div>
@@ -442,5 +365,5 @@ const closeAddFriendPop = () => {
                 </div>
             </div>
         </template>
-    </BasePopup>
+    </BasePopup> -->
 </template>
