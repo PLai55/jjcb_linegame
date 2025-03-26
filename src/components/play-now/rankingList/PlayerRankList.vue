@@ -49,7 +49,9 @@ const otherList = computed(() => {
 </script>
 
 <template>
-    <div class="flex justify-between items-center my-2 text-white">
+    <div
+        class="flex justify-between items-center py-2 text-white border-y-2 border-y-yellow-100"
+    >
         <div>目前排名：{{ myRank.rank }}</div>
         <div>
             累計贏分：
