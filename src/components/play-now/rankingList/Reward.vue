@@ -1,9 +1,7 @@
 <script setup>
-import { useAvatar } from '@/composables/useAvatar';
 import constant from '@/utils/constant';
 import { computed } from 'vue';
 
-const { getAvatar } = useAvatar();
 const props = defineProps({
     activeTabProp: Number
 });

@@ -31,6 +31,38 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
                         :table-heads="rankingTheads"
                     />
                     <RewardTable :table-heads="rewardTheads" />
+
+                    <div class="xs:pl-8 text-lg">
+                        <ul
+                            class="w-fit flex flex-col gap-y-2 p-2 overflow-x-auto"
+                        >
+                            <li class="flex gap-x-2 items-center">
+                                <span>第一名：最大贏分 x 10%</span>
+                                <img
+                                    src="@/assets/images/play-now/icon-coin-01.webp"
+                                    alt=""
+                                    class="w-8 h-8"
+                                />
+                            </li>
+                            <li class="flex gap-x-2 items-center">
+                                <span>第二名：最大贏分 x 8%</span>
+                                <img
+                                    src="@/assets/images/play-now/icon-coin-01.webp"
+                                    alt=""
+                                    class="w-8 h-8"
+                                />
+                            </li>
+                            <li class="flex gap-x-2 items-center">
+                                <span>第三名：最大贏分 x 6%</span>
+                                <img
+                                    src="@/assets/images/play-now/icon-coin-01.webp"
+                                    alt=""
+                                    class="w-8 h-8"
+                                />
+                            </li>
+                        </ul>
+                        <p>獎勵至小數點第二位，如有餘數無條件進位。</p>
+                    </div>
                 </template>
             </SectionContent>
         </div>

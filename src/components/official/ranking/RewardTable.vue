@@ -1,7 +1,15 @@
 <script setup>
 import { formatWithCommas } from '@/utils/common';
-import { inject } from 'vue';
+import constant from '@/utils/constant';
+import { computed, inject } from 'vue';
+
+const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
+    eager: true,
+    import: 'default'
+});
+
 const rankListData = inject('rankListData');
+const rankType = inject('currentRankType');
 
 const props = defineProps({
     tableHeads: {
@@ -9,11 +17,63 @@ const props = defineProps({
         required: true
     }
 });
+
+const topList = computed(() => {
+    if (rankListData.value.length === 0) return [];
+
+    // 小數點第二位無條件進位
+    const ceilTo2Decimal = (num) => {
+        return Math.ceil(num * 100) / 100;
+    };
+
+    // 計算獎勵
+    const calculateReward = (rank, score) => {
+        switch (rank) {
+            case 1:
+                if (rankType.value === constant.RankListTab.Winning) {
+                    return 200000;
+                } else if (rankType.value === constant.RankListTab.BigWinner) {
+                    return ceilTo2Decimal(score * 0.1);
+                }
+            case 2:
+                if (rankType.value === constant.RankListTab.Winning) {
+                    return 100000;
+                } else if (rankType.value === constant.RankListTab.BigWinner) {
+                    return ceilTo2Decimal(score * 0.08);
+                }
+            case 3:
+                if (rankType.value === constant.RankListTab.Winning) {
+                    return 50000;
+                } else if (rankType.value === constant.RankListTab.BigWinner) {
+                    return ceilTo2Decimal(score * 0.06);
+                }
+            default:
+                return null;
+        }
+    };
+
+    const list = rankListData.value.slice(0, 3).map((player) => {
+        const fileName = `icon_top${player.rank}.webp`;
+        return {
+            ...player,
+            reward: calculateReward(player.rank, player.score),
+            rankImg: icons[`/src/assets/images/play-now/${fileName}`]
+        };
+    });
+
+    return list;
+});
+
+const otherList = computed(() => {
+    if (rankListData.value.length === 0) return [];
+
+    return rankListData.value.slice(3);
+});
 </script>
 <template>
     <div
         v-if="rankListData && rankListData.length"
-        class="official-table w-full xs:w-3/5 border mx-auto rounded-2xl overflow-hidden mb-10"
+        class="official-table w-full xs:w-3/5 border mx-auto rounded-2xl overflow-auto mb-10"
     >
         <table
             class="bg-gradient-softPurple table-auto w-full text-center text-white"
@@ -30,14 +90,44 @@ const props = defineProps({
                 </tr>
             </thead>
             <tbody>
-                <tr
-                    v-for="(user, index) in rankListData"
-                    :key="`user__${index}`"
-                >
-                    <td class="py-3 text-lg">{{ index + 1 }}</td>
-                    <td class="py-3 text-lg">{{ user.name }}</td>
+                <!-- 前三名 -->
+                <tr v-for="player in topList" :key="player.rank">
+                    <td class="py-3">
+                        <img
+                            :src="player.rankImg"
+                            alt=""
+                            class="min-w-10 w-10 min-h-10 h-10 mx-auto"
+                        />
+                    </td>
+                    <td class="text-lg">{{ player.name }}</td>
+                    <td class="text-lg px-2">
+                        {{ formatWithCommas(player.score) }}
+                    </td>
+                    <td
+                        v-if="rankType !== constant.RankListTab.Rich"
+                        class="text-lg"
+                    >
+                        <div
+                            class="flex flex-wrap justify-center gap-x-2 items-center"
+                        >
+                            <img
+                                src="@/assets/images/play-now/icon-coin-01.webp"
+                                alt=""
+                            />
+                            <span>
+                                {{ formatWithCommas(player.reward) }}
+                            </span>
+                        </div>
+                    </td>
+                </tr>
+                <!-- 其他 -->
+                <tr v-for="player in otherList" :key="player.rank">
                     <td class="py-3 text-lg">
-                        {{ formatWithCommas(user.score) }}
+                        {{ player.rank }}
+                    </td>
+                    <td class="text-lg">{{ player.name }}</td>
+                    <td class="text-lg" colspan="2">
+                        {{ formatWithCommas(player.score) }}
                     </td>
                 </tr>
             </tbody>

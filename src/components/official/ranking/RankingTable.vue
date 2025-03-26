@@ -31,16 +31,13 @@ const myRankData = inject('myRankData');
                 </tr>
             </thead>
             <tbody>
-                <tr
-                    v-for="(user, index) in myRankData"
-                    :key="`myRankingData__${index}`"
-                >
-                    <td class="py-3 text-lg">{{ user.name }}</td>
+                <tr v-for="player in myRankData" :key="player.rank">
+                    <td class="py-3 text-lg">{{ player.rank }}</td>
                     <td class="py-3 text-lg">
                         {{
                             typeof user.score === 'number'
-                                ? formatWithCommas(user.score)
-                                : user.score
+                                ? formatWithCommas(player.score)
+                                : player.score
                         }}
                     </td>
                 </tr>

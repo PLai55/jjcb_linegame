@@ -17,7 +17,8 @@ import {
 const rankTypeList = [
     {
         name: '常勝排行榜',
-        type: 'lucky',
+        type: constant.RankListTab.Winning,
+        requestType: 'lucky',
         step: 0,
         isLock: false,
         component: markRaw(
@@ -28,7 +29,8 @@ const rankTypeList = [
     },
     {
         name: '大贏家排行榜',
-        type: 'winner',
+        type: constant.RankListTab.BigWinner,
+        requestType: 'winner',
         step: 1,
         isLock: false,
         component: markRaw(
@@ -39,7 +41,8 @@ const rankTypeList = [
     },
     {
         name: '富豪排行榜',
-        type: 'rich',
+        type: constant.RankListTab.Rich,
+        requestType: 'rich',
         step: 2,
         isLock: false,
         component: markRaw(
@@ -50,23 +53,26 @@ const rankTypeList = [
     }
 ];
 
-const activePhase = ref(rankTypeList[2].step);
-const currentRankType = computed(() => rankTypeList[activePhase.value]);
+const activePhase = ref(rankTypeList[0].step);
+const currentRank = computed(() => rankTypeList[activePhase.value]);
+const currentRankType = computed(() => currentRank.value.type);
 
 const rankListData = ref([]);
 const myRankData = ref([]);
 provide('rankListData', rankListData);
 provide('myRankData', myRankData);
+provide('currentRankType', currentRankType);
+
 async function getRankList() {
+    showLoading();
     try {
-        showLoading();
         // 清空自己的資料
         myRankData.value = [];
 
         const today = format(new Date(), 'yyyyMMdd');
 
         const result = await officialInfo({
-            type: currentRankType.value.type,
+            type: currentRank.value.requestType,
             time_spec: today
         });
 
@@ -75,20 +81,25 @@ async function getRankList() {
         if (code === constant.ResponseCode.Success) {
             const { officialProfile } = useUserInfoStore();
 
-            const listData = data?.map((d) => {
+            const listData = data?.map((d, index) => {
                 const [userId, seqId, name] = d.Member.split('|');
+                const rank = index + 1;
 
                 // 如果有自己的資料 表示有上榜
-                if (userId === officialProfile.userId) {
+                if (
+                    officialProfile.vip >= 2 &&
+                    userId === officialProfile.userId
+                ) {
                     myRankData.value = [
                         {
-                            name,
+                            rank,
                             score: d.Score
                         }
                     ];
                 }
 
                 return {
+                    rank,
                     userId,
                     seqId,
                     name,
@@ -105,7 +116,8 @@ async function getRankList() {
             ) {
                 myRankData.value = [
                     {
-                        name: '未上榜',
+                        rank:
+                            officialProfile.vip <= 2 ? '資格不符合' : '未上榜',
                         score: '-'
                     }
                 ];
@@ -119,7 +131,7 @@ async function getRankList() {
 }
 
 watch(
-    () => currentRankType.value,
+    () => currentRank.value,
     async () => {
         await getRankList();
     },
@@ -136,7 +148,7 @@ watch(
             />
             <!-- 排行榜內容 -->
             <div class="mt-10">
-                <component :is="currentRankType.component" />
+                <component :is="currentRank.component" />
             </div>
         </div>
     </section>

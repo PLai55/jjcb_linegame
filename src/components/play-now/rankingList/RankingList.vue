@@ -48,16 +48,23 @@ function openAddFriend(userName) {
  *  lucky: 常勝排行榜
  *  winner: 大贏家排行榜
  *  rich: 富豪排行榜 */
-const requestRankingType = ['lucky', 'winner', 'rich'];
+const requestRankingType = computed(() => {
+    const rankType = {
+        [constant.RankListTab.Winning]: 'lucky',
+        [constant.RankListTab.BigWinner]: 'winner',
+        [constant.RankListTab.Rich]: 'rich'
+    };
+    return rankType[props.activeTabProp];
+});
 
 const playerRankList = ref([]);
 const myRankData = ref({});
+
 async function getRankList() {
     showLoading();
     try {
-        const rankType = requestRankingType[props.activeTabProp];
         const result = await info({
-            type: rankType
+            type: requestRankingType.value
         });
 
         const { code, data } = result.data;
@@ -69,7 +76,10 @@ async function getRankList() {
                 const rank = index + 1; // 名次
 
                 // 如果有自己的資料 表示有上榜
-                if (userId === officialProfile.userId) {
+                if (
+                    officialProfile.vip >= 2 &&
+                    userId === officialProfile.userId
+                ) {
                     myRankData.value = {
                         rank,
                         score: d.Score
@@ -85,8 +95,16 @@ async function getRankList() {
                     vip
                 };
             });
-
             playerRankList.value = list;
+
+            if (
+                playerRankList.value.length !== 0 &&
+                Object.keys(myRankData.value).length === 0
+            ) {
+                myRankData.value = {
+                    rank: officialProfile.vip <= 2 ? '資格不符合' : '未上榜'
+                };
+            }
         }
     } catch (err) {
         console.error(err);
@@ -98,12 +116,6 @@ async function getRankList() {
 watch(
     () => props.activeTabProp,
     async () => {
-        // 更新自己的資料
-        myRankData.value = {
-            rank: '未上榜',
-            score: '-'
-        };
-
         await getRankList();
     },
     {
