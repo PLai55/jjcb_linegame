@@ -15,6 +15,7 @@ import {
     watch
 } from 'vue';
 
+// 0320 暫時拿掉常勝排行榜 step調整
 const rankTypeList = [
     // {
     //     name: '常勝排行榜',
@@ -32,7 +33,7 @@ const rankTypeList = [
         name: '大贏家排行榜',
         type: constant.RankListTab.BigWinner,
         requestType: 'winner',
-        step: 1,
+        step: 0,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -44,7 +45,7 @@ const rankTypeList = [
         name: '富豪排行榜',
         type: constant.RankListTab.Rich,
         requestType: 'rich',
-        step: 2,
+        step: 1,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
