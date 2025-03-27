@@ -100,6 +100,11 @@ onMounted(async () => {
                     >
                         待接收
                     </button>
+                    <span
+                        v-else-if="item.status === constant.GiftState.Recycled"
+                    >
+                        已退回
+                    </span>
                     <span v-else-if="item.isExpired">已過期</span>
                     <span v-else>已接收</span>
                 </div>
