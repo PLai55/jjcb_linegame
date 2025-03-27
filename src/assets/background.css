@@ -15,11 +15,11 @@
 }
 
 .bg-maskA {
-    background-image: url('@/assets/images/official/mask_a.webp');
+    background-image: url('@/assets/images/official/mask_a.png');
 }
 
 .bg-maskB {
-    background-image: url('@/assets/images/official/mask_b.webp');
+    background-image: url('@/assets/images/official/mask_b.png');
 }
 
 .bg-jackpot01 {

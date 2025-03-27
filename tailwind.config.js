@@ -52,22 +52,11 @@ export default {
                         transform: 'rotate(-270deg) translate(15px, 15px)'
                     },
                     '100%': { transform: 'rotate(-360deg) translate(0, 0)' }
-                },
-                shine: {
-                    '0%': {
-                        transform:
-                            'translateX(-75%) translateY(-66.67%) skewX(-25deg)'
-                    },
-                    '100%': {
-                        transform:
-                            'translateX(125%) translateY(125%) skewX(-25deg)'
-                    }
                 }
             },
             animation: {
                 zoomInOut: 'zoomInOut 1.5s ease-in-out infinite',
-                'panahama-spin': 'panahama-ani03 270s linear infinite',
-                shine: 'shine .75s ease-in-out'
+                'panahama-spin': 'panahama-ani03 270s linear infinite'
             },
             textStroke: {
                 title: '1.6px #8572a6'
