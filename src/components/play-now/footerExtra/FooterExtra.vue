@@ -1,5 +1,5 @@
 <script setup>
-import { computed, defineAsyncComponent, ref } from 'vue';
+import { computed, defineAsyncComponent, markRaw, ref } from 'vue';
 
 const emit = defineEmits(['openPopup']);
 
@@ -10,8 +10,10 @@ const menuItems = [
             import.meta.url
         ),
         text: '活動',
-        content: defineAsyncComponent(
-            () => import('@/components/play-now/promotions/Promotions.vue')
+        content: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/play-now/promotions/Promotions.vue')
+            )
         ),
         title: ['活動', '公告'],
         vip: 0
@@ -22,8 +24,11 @@ const menuItems = [
             import.meta.url
         ),
         text: '排行榜',
-        content: defineAsyncComponent(
-            () => import('@/components/play-now/rankingList/RankingList.vue')
+        content: markRaw(
+            defineAsyncComponent(
+                () =>
+                    import('@/components/play-now/rankingList/RankingList.vue')
+            )
         ),
         title: ['常勝排行榜', '大贏家排行榜', '富豪排行榜'],
         vip: 0

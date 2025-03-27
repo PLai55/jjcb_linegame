@@ -44,9 +44,10 @@ function connectToChat() {
 }
 
 onMounted(() => {
-    // if ($attrs.pageData?.userData) {
-    //     startPrivateChat($attrs.pageData.userData);
-    // }
+    // 如果有 userData，則開啟私訊
+    if ($attrs.pageData?.userData) {
+        startPrivateChat($attrs.pageData.userData);
+    }
 });
 </script>
 <template>

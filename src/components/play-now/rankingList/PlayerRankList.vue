@@ -31,6 +31,7 @@ const props = defineProps({
 const emit = defineEmits(['searchUser']);
 
 const navigateToPage = inject('navigateToPage');
+const setReturnable = inject('setReturnable');
 
 const { open } = usePoup();
 const { getAvatar } = useAvatar();
@@ -58,22 +59,19 @@ const otherList = computed(() => {
 });
 
 function handleClick(player) {
-    navigateToPage({
-        content: markRaw(
-            defineAsyncComponent(
-                () => import('@/components/play-now/chat/Chat.vue')
-            )
-        ),
-        pageData: {
-            userData: player
-        }
-    });
-    return;
     if (player.name === officialProfile.value.nickName) {
         return;
     }
 
+    // 是好友就開啟聊天室，不是好友就開啟加好友視窗
     if (isAlreadyFriend(player.userId)) {
+        const parseUserDataToChat = {
+            sender_id: player.userId,
+            sender_seq_id: player.seqId,
+            sender_name: player.name,
+            sender_avatar: getAvatar(player.seqId)
+        };
+
         navigateToPage({
             content: markRaw(
                 defineAsyncComponent(
@@ -81,9 +79,10 @@ function handleClick(player) {
                 )
             ),
             pageData: {
-                userData: player
+                userData: parseUserDataToChat
             }
         });
+        setReturnable(true);
     } else {
         open(AddFriendPopup, {
             searchUserName: player.name
