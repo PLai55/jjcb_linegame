@@ -81,7 +81,8 @@ onMounted(async () => {
                 <div class="flex-1">狀態</div>
             </div>
             <div
-                v-for="item in myGivenGiftList"
+                v-for="(item, index) in myGivenGiftList"
+                :key="index"
                 class="mb-1 text-center mx-auto flex justify-between items-center px-2"
             >
                 <div class="flex-1 basis-5">

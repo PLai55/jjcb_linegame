@@ -81,7 +81,8 @@ onMounted(async () => {
                 <div class="flex-1">狀態</div>
             </div>
             <div
-                v-for="item in myReceivedGiftList"
+                v-for="(item, index) in myReceivedGiftList"
+                :key="index"
                 class="mb-1 w-[90%] text-center mx-auto flex items-center justify-between"
             >
                 <div class="flex-1 basis-5">
@@ -101,7 +102,10 @@ onMounted(async () => {
                         待接收
                     </button>
                     <span
-                        v-else-if="item.status === constant.GiftState.Recycled"
+                        v-else-if="
+                            item.status === constant.GiftState.Recycled &&
+                            !item.isExpired
+                        "
                     >
                         已退回
                     </span>
