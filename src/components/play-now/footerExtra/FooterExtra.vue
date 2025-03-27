@@ -1,5 +1,5 @@
 <script setup>
-import { computed, defineAsyncComponent, ref } from 'vue';
+import { computed, defineAsyncComponent, markRaw, ref } from 'vue';
 
 const emit = defineEmits(['openPopup']);
 
@@ -10,8 +10,10 @@ const menuItems = [
             import.meta.url
         ),
         text: '活動',
-        content: defineAsyncComponent(
-            () => import('@/components/play-now/promotions/Promotions.vue')
+        content: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/play-now/promotions/Promotions.vue')
+            )
         ),
         title: ['活動', '公告'],
         vip: 0
@@ -22,8 +24,11 @@ const menuItems = [
             import.meta.url
         ),
         text: '排行榜',
-        content: defineAsyncComponent(
-            () => import('@/components/play-now/rankingList/RankingList.vue')
+        content: markRaw(
+            defineAsyncComponent(
+                () =>
+                    import('@/components/play-now/rankingList/RankingList.vue')
+            )
         ),
         title: ['常勝排行榜', '大贏家排行榜', '富豪排行榜'],
         vip: 0
@@ -42,6 +47,11 @@ const activeIcon = computed(() => {
               import.meta.url
           );
 });
+
+function open(item) {
+    emit('openPopup', item);
+    isShowExtraMenu.value = false;
+}
 </script>
 <template>
     <div @click="isShowExtraMenu = !isShowExtraMenu" class="relative">
@@ -56,7 +66,7 @@ const activeIcon = computed(() => {
             v-for="(item, index) in menuItems"
             :key="`footerExtraItem__${index}`"
             class="flex items-center gap-x-2 py-1"
-            @click="emit('openPopup', item)"
+            @click="open(item)"
         >
             <img :src="item.icon" alt="" class="w-8 h-8" />
             {{ item.text }}

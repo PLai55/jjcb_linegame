@@ -4,7 +4,8 @@ import EventPharse from '@/components/event/EventPharse.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
-import { format, lastDayOfWeek, subDays } from 'date-fns';
+import { getLastWeekSunday } from '@/utils/time';
+import { format } from 'date-fns';
 import {
     computed,
     defineAsyncComponent,
@@ -69,8 +70,7 @@ provide('activeWeek', activeWeek);
 
 function changeWeek(type = '本周') {
     if (type === '上周') {
-        const prevWeekDate = subDays(timeSepc.value, 7); // 當日的上一週
-        timeSepc.value = lastDayOfWeek(prevWeekDate, { weekStartsOn: 1 }); // 上週的周日
+        timeSepc.value = getLastWeekSunday(timeSepc.value);
         activeWeek.value = '上周';
     } else {
         timeSepc.value = new Date();
@@ -166,25 +166,25 @@ watch(
                     type="button"
                     class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl"
                     :class="[
-                        activeWeek === '本周'
+                        activeWeek === '上周'
                             ? 'bg-royalPurple'
                             : 'bg-neutral-500'
                     ]"
                     @click="changeWeek('上周')"
                 >
-                    本周
+                    上周
                 </button>
                 <button
                     type="button"
                     class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl"
                     :class="[
-                        activeWeek === '上周'
+                        activeWeek === '本周'
                             ? 'bg-royalPurple'
                             : 'bg-neutral-500'
                     ]"
                     @click="changeWeek()"
                 >
-                    上周
+                    本周
                 </button>
             </div>
             <!-- 排行榜內容 -->
