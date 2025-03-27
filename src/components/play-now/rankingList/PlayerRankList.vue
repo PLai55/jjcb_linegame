@@ -4,9 +4,11 @@ import { useChatUtils } from '@/composables/useChatUtils';
 import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
+import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, inject, markRaw } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
+
 const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
     eager: true,
     import: 'default'
@@ -25,6 +27,10 @@ const props = defineProps({
                 score: '-'
             };
         }
+    },
+    activeTab: {
+        type: Number,
+        default: 0
     }
 });
 
@@ -37,6 +43,17 @@ const { open } = usePoup();
 const { getAvatar } = useAvatar();
 const { isAlreadyFriend } = useChatUtils();
 const { officialProfile } = storeToRefs(useUserInfoStore());
+
+const rankingItem = computed(() => {
+    switch (props.activeTab) {
+        case constant.RankListTab.Winning:
+            return '累計贏分';
+        case constant.RankListTab.BigWinner:
+            return '單筆最大贏分';
+        case constant.RankListTab.Rich:
+            return '寶幣餘額';
+    }
+});
 
 const topList = computed(() => {
     if (props.rankList.length === 0) return [];
@@ -97,11 +114,11 @@ function handleClick(player) {
     >
         <div>目前排名：{{ myRank.rank }}</div>
         <div>
-            累計贏分：
+            {{ rankingItem }}：
             <span
                 :class="[
                     typeof myRank.score === 'number'
-                        ? 'text-yellow-400'
+                        ? 'text-yellow-400 text-shadow-bk'
                         : 'text-white'
                 ]"
             >
@@ -131,7 +148,9 @@ function handleClick(player) {
                         <span class="text-white text-shadow-bk">
                             {{ player.name }}
                         </span>
-                        <span class="text-white text-shadow-bk">累計贏分</span>
+                        <span class="text-white text-shadow-bk">
+                            {{ rankingItem }}
+                        </span>
                     </div>
 
                     <div class="w-full flex justify-between items-end">
@@ -166,7 +185,9 @@ function handleClick(player) {
                         <span class="text-white text-shadow-bk">
                             {{ player.name }}
                         </span>
-                        <span class="text-white text-shadow-bk">累計贏分</span>
+                        <span class="text-white text-shadow-bk">
+                            {{ rankingItem }}
+                        </span>
                     </div>
 
                     <div class="w-full flex justify-between items-end">
