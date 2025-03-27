@@ -9,7 +9,7 @@ import { usePoup } from '@/composables/usePopup';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import constant from '@/utils/constant';
 import { computed, defineAsyncComponent, ref } from 'vue';
-import AddFirendPopup from '../popup/AddFirendPopup.vue';
+import AddFriendPopup from '../popup/AddFriendPopup.vue';
 const { getAvatar } = useAvatar();
 const { isAlreadyFriend, getFriendList, friendList, isPrivateChatEnabled } =
     useChatUtils();
@@ -135,7 +135,7 @@ const goSendGiftPage = (friend) => {
                 size="small"
                 color="green"
                 text="加好友"
-                :btn-fn="() => open(AddFirendPopup)"
+                :btn-fn="() => open(AddFriendPopup)"
             />
         </div>
 

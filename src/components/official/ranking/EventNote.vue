@@ -10,8 +10,8 @@ import SectionContent from '@/components/event/SectionContent.vue';
                     <ul class="list-decimal pl-4">
                         <li>本活動僅限 VIP 2 以上會員參加，敬請留意。</li>
                         <li>
-                            榜單將每 10 分鐘更新一次，並於每週一 00:00
-                            進行全面更新與結算。
+                            榜單將於每日 00:00 更新，並於每週一 00:00
+                            進行全面更新與結算。如欲查詢即時排行，請至遊戲內排行榜確認。
                         </li>
                         <li>
                             若有多位玩家達成相同分數，則依照上榜時間的先後順序決定最終排名。
