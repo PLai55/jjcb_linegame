@@ -58,11 +58,12 @@ const week = computed(() => {
  *  rich: 富豪排行榜 */
 const requestRankingType = computed(() => {
     const rankType = {
-        [constant.RankListTab.Winning]: 'lucky',
+        // [constant.RankListTab.Winning]: 'lucky',
         [constant.RankListTab.BigWinner]: 'winner',
         [constant.RankListTab.Rich]: 'rich'
     };
-    return rankType[props.activeTabProp];
+    // 0327 暫時拿掉常勝排行榜，所以 +1
+    return rankType[props.activeTabProp + 1];
 });
 
 const playerRankList = ref([]);

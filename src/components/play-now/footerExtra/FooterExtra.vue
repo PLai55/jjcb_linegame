@@ -30,7 +30,7 @@ const menuItems = [
                     import('@/components/play-now/rankingList/RankingList.vue')
             )
         ),
-        title: ['常勝排行榜', '大贏家排行榜', '富豪排行榜'],
+        title: ['大贏家排行榜', '富豪排行榜'], // 03/27 暫時拿掉常勝排行榜
         vip: 0
     }
 ];

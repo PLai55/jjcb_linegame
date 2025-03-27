@@ -16,18 +16,18 @@ import {
 } from 'vue';
 
 const rankTypeList = [
-    {
-        name: '常勝排行榜',
-        type: constant.RankListTab.Winning,
-        requestType: 'lucky',
-        step: 0,
-        isLock: false,
-        component: markRaw(
-            defineAsyncComponent(
-                () => import('@/components/official/ranking/Winning.vue')
-            )
-        )
-    },
+    // {
+    //     name: '常勝排行榜',
+    //     type: constant.RankListTab.Winning,
+    //     requestType: 'lucky',
+    //     step: 0,
+    //     isLock: false,
+    //     component: markRaw(
+    //         defineAsyncComponent(
+    //             () => import('@/components/official/ranking/Winning.vue')
+    //         )
+    //     )
+    // },
     {
         name: '大贏家排行榜',
         type: constant.RankListTab.BigWinner,
