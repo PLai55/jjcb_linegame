@@ -2,8 +2,8 @@
 import { invite, listForEvent } from '@/api/event';
 import EventRewrdTable from '@/components/event/EventRewrdTable.vue';
 import EventTimeRange from '@/components/event/EventTimeRange.vue';
-import SectionContent from '@/components/event/SectionContent.vue';
 import Pagination from '@/components/official/Pagination.vue';
+import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useAvatar } from '@/composables/useAvatar';
 import { useClipboard } from '@/composables/useClipboard';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';

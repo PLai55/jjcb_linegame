@@ -1,5 +1,5 @@
 <script setup>
-import SectionContent from '@/components/event/SectionContent.vue';
+import SectionContent from '@/components/official/event/SectionContent.vue';
 </script>
 <template>
     <div class="flex flex-col text-left">

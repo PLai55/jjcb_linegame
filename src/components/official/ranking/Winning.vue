@@ -1,5 +1,5 @@
 <script setup>
-import SectionContent from '@/components/event/SectionContent.vue';
+import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import EventNote from './EventNote.vue';

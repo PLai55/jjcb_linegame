@@ -1,7 +1,7 @@
 <script setup>
 import { officialInfo } from '@/api/leaderboard';
-import EventPharse from '@/components/event/EventPharse.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import EventPharse from '@/components/official/event/EventPharse.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';

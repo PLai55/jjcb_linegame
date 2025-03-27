@@ -1,6 +1,6 @@
 <script setup>
-import EventNote from '@/components/event/EventNote.vue';
-import SectionContent from '@/components/event/SectionContent.vue';
+import EventNote from '@/components/official/event/EventNote.vue';
+import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import RankingTable from './RankingTable.vue';
