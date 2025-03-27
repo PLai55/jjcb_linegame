@@ -21,7 +21,6 @@
         "date-fns": "^4.1.0",
         "lucide-vue-next": "^0.468.0",
         "pinia": "^2.3.0",
-        "tailwindcss-filters": "^3.0.0",
         "v-dropdown-menu": "^2.0.4",
         "vite-plugin-html": "^3.2.2",
         "vue": "^3.5.13",

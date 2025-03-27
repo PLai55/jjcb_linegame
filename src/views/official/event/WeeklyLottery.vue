@@ -1,10 +1,10 @@
 <script setup>
 import weeklyReward from '@/assets/data/weeklyRward.json';
-import EventNote from '@/components/event/EventNote.vue';
-import EventTimeRange from '@/components/event/EventTimeRange.vue';
-import WeeklyLotteryRewardTable from '@/components/event/WeeklyLotteryRewardTable.vue';
+import EventNote from '@/components/official/event/EventNote.vue';
 import EventPharse from '@/components/official/event/EventPharse.vue';
+import EventTimeRange from '@/components/official/event/EventTimeRange.vue';
 import SectionContent from '@/components/official/event/SectionContent.vue';
+import WeeklyLotteryRewardTable from '@/components/official/event/WeeklyLotteryRewardTable.vue';
 import { addDays, getWeekOfMonth, isAfter, set, startOfWeek } from 'date-fns';
 import { computed, reactive, ref } from 'vue';
 

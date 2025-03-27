@@ -1,9 +1,9 @@
 <script setup>
 import { invite, list } from '@/api/event';
 import eventRecords from '@/assets/data/eventRecords.json';
-import EventNote from '@/components/event/EventNote.vue';
-import EventTimeRange from '@/components/event/EventTimeRange.vue';
+import EventNote from '@/components/official/event/EventNote.vue';
 import EventPharse from '@/components/official/event/EventPharse.vue';
+import EventTimeRange from '@/components/official/event/EventTimeRange.vue';
 import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useAvatar } from '@/composables/useAvatar';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';

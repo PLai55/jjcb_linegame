@@ -146,6 +146,7 @@ export function useLineLogin() {
             uStore.setOfficialProfile(res.data.data);
             uStore.isLoggin = true;
 
+            if (!import.meta.env.PROD) return;
             const { is_new } = res.data.data;
 
             // x test event
@@ -156,7 +157,6 @@ export function useLineLogin() {
                     uid: userProfile.userId
                 });
 
-                // twq('event', 'tw-p5atg-p8b35', {});
                 resolve();
             });
 
@@ -169,7 +169,6 @@ export function useLineLogin() {
                             category: 'register',
                             uid: userProfile.userId
                         });
-                        // twq('event', 'tw-p5atg-p5dbn', {});
                         resolve();
                     });
                 } else {
