@@ -284,7 +284,7 @@ onMounted(async () => {
                     <li
                         v-for="(game, index) in games"
                         :key="`game__${index}`"
-                        class="w-[200px] lg:w-[300px] flex justify-center relative z-10 overflow-hidden rounded-2xl before:absolute before:-translate-y-2/3 before:-translate-x-3/4 before:z-[2] before:block before:w-1/2 before:h-[200%] before:bg-gradient-shine before:skew-x-[-25deg] before:hover:will-change-transform before:hover:animate-shine after:absolute after:contents-[''] after:w-0 after:h-0 after:border-t-[80px] after:border-l-[120px] after:border-transparent after:border-l-red-600 after:left-0 after:bottom-0"
+                        class="shine-effect w-[200px] lg:w-[300px] flex justify-center relative z-10 overflow-hidden rounded-2xl"
                     >
                         <RouterLink
                             :to="{
@@ -347,3 +347,34 @@ onMounted(async () => {
         </section>
     </main>
 </template>
+<style scoped>
+.shine-effect::before {
+    content: '';
+    position: absolute;
+    transform: translate(-100%, -66%) skewX(-25deg);
+    z-index: 2;
+    display: block;
+    width: 50%;
+    height: 200%;
+    background-image: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 100%
+    );
+    transition: transform 0.6s ease-in-out;
+}
+
+.shine-effect:hover::before {
+    will-change: transform;
+    animation: shine 1s ease-in-out;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-75%) translateY(-66.67%) skewX(-25deg);
+    }
+    100% {
+        transform: translateX(125%) translateY(125%) skewX(-25deg);
+    }
+}
+</style>
