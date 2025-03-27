@@ -169,7 +169,11 @@ onUnmounted(() => {
         </div>
 
         <!-- 排行榜 -->
-        <PlayerRankList :rank-list="playerRankList" :my-rank="myRankData" />
+        <PlayerRankList
+            :active-tab="props.activeTabProp"
+            :rank-list="playerRankList"
+            :my-rank="myRankData"
+        />
         <!-- 排名獎勵 -->
         <Reward
             v-if="props.activeTabProp !== constant.RankListTab.Rich"
