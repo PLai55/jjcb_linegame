@@ -193,7 +193,7 @@ onBeforeRouteLeave(async (to, from, next) => {
             <RouterLink to="lobby">
                 <img
                     class="h-10 w-10"
-                    src="@/assets/images/game/back.png"
+                    src="@/assets/images/game/back.webp"
                     alt=""
                 />
             </RouterLink>

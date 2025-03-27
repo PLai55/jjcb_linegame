@@ -99,7 +99,7 @@ onMounted(async () => {
                 </p>
             </div>
             <div class="lg:w-2/5">
-                <img src="@/assets/images/game/game_slot.png" alt="" />
+                <img src="@/assets/images/game/game_slot.webp" alt="" />
             </div>
         </div>
 
@@ -111,7 +111,7 @@ onMounted(async () => {
             id="fish"
         >
             <div class="order-2 lg:order-1 lg:w-2/5">
-                <img src="@/assets/images/game/game_poker.png" alt="" />
+                <img src="@/assets/images/game/game_poker.webp" alt="" />
             </div>
             <div
                 class="order-1 lg:order-2 lg:w-3/5 flex flex-col gap-y-4 lg:pl-32"
@@ -147,7 +147,7 @@ onMounted(async () => {
                 </p>
             </div>
             <div class="order-2 lg:order-1 lg:w-2/5">
-                <img src="@/assets/images/game/game_card.png" alt="" />
+                <img src="@/assets/images/game/game_card.webp" alt="" />
             </div>
         </div>
 
@@ -159,7 +159,7 @@ onMounted(async () => {
             id="casual"
         >
             <div class="order-2 lg:order-1 lg:w-2/5">
-                <img src="@/assets/images/game/game_mahjong.png" alt="" />
+                <img src="@/assets/images/game/game_mahjong.webp" alt="" />
             </div>
             <div class="order-1 lg:w-3/5 flex flex-col gap-y-4 lg:pl-32">
                 <h2

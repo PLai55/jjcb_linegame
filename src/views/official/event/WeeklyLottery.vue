@@ -1,12 +1,12 @@
 <script setup>
-import SectionContent from '@/components/event/SectionContent.vue';
-import { computed, onMounted, reactive, ref } from 'vue';
+import weeklyReward from '@/assets/data/weeklyRward.json';
+import EventNote from '@/components/event/EventNote.vue';
 import EventPharse from '@/components/event/EventPharse.vue';
 import EventTimeRange from '@/components/event/EventTimeRange.vue';
-import EventNote from '@/components/event/EventNote.vue';
+import SectionContent from '@/components/event/SectionContent.vue';
 import WeeklyLotteryRewardTable from '@/components/event/WeeklyLotteryRewardTable.vue';
-import weeklyReward from '@/assets/data/weeklyRward.json';
 import { addDays, getWeekOfMonth, isAfter, set, startOfWeek } from 'date-fns';
+import { computed, reactive, ref } from 'vue';
 
 const eventPhase = reactive([
     {
@@ -124,7 +124,7 @@ const rewardTableData = computed(() => {
                                     <img
                                         alt="not ready"
                                         class="m-auto block"
-                                        src="@/assets/images/event/birkin/not_ready.png"
+                                        src="@/assets/images/event/birkin/not_ready.webp"
                                         width="120"
                                         height="120"
                                     />

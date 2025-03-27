@@ -3,13 +3,13 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
-import activities from '@/assets/images/play-now/icon-bottom-activities.png';
-import gift from '@/assets/images/play-now/icon-bottom-gift.png';
-import chat from '@/assets/images/play-now/icon-bottom-chat.png';
-import profile from '@/assets/images/play-now/icon-bottom-profile.png';
-import shop from '@/assets/images/play-now/icon-bottom-shop.png';
-import mail from '@/assets/images/play-now/icon-bottom-mail.png';
+import activities from '@/assets/images/play-now/icon-bottom-activities.webp';
+import chat from '@/assets/images/play-now/icon-bottom-chat.webp';
+import gift from '@/assets/images/play-now/icon-bottom-gift.webp';
+import mail from '@/assets/images/play-now/icon-bottom-mail.webp';
+import profile from '@/assets/images/play-now/icon-bottom-profile.webp';
+import shop from '@/assets/images/play-now/icon-bottom-shop.webp';
+import { computed } from 'vue';
 
 const props = defineProps({
     target: {

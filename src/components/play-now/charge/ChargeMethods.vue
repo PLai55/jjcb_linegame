@@ -1,17 +1,17 @@
 <script setup>
-import { ref, onMounted } from 'vue';
 import { deposit, gashWay } from '@/api/payment';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Divider from '@/components/play-now/Divider.vue';
 import ChargeType from '@/components/play-now/charge/ChargeType.vue';
 import constant from '@/utils/constant';
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { onMounted, ref } from 'vue';
 
 const paymentImgMap = {
     // GASH 序號
     COPGAM05: {
         name: '序號儲值',
         image: new URL(
-            '@/assets/images/play-now/store/store-payment-gash-logo.png',
+            '@/assets/images/play-now/store/store-payment-gash-logo.webp',
             import.meta.url
         )
     },
@@ -19,7 +19,7 @@ const paymentImgMap = {
     BNK80702: {
         name: '信用卡',
         image: new URL(
-            '@/assets/images/play-now/store/payment-creditcard.png',
+            '@/assets/images/play-now/store/payment-creditcard.webp',
             import.meta.url
         )
     },
@@ -27,7 +27,7 @@ const paymentImgMap = {
     COPLPC01: {
         name: 'LINE PAY',
         image: new URL(
-            '@/assets/images/play-now/store/store-payment-linepay.png',
+            '@/assets/images/play-now/store/store-payment-linepay.webp',
             import.meta.url
         )
     },
@@ -35,7 +35,7 @@ const paymentImgMap = {
     BNK80806: {
         name: '銀行轉帳',
         image: new URL(
-            '@/assets/images/play-now/store/payment-atm.png',
+            '@/assets/images/play-now/store/payment-atm.webp',
             import.meta.url
         )
     },
@@ -44,7 +44,7 @@ const paymentImgMap = {
     TELCHT05: {
         namg: '中華電信',
         image: new URL(
-            '@/assets/images/play-now/store/store-payment-chunghwa.png',
+            '@/assets/images/play-now/store/store-payment-chunghwa.webp',
             import.meta.url
         )
     },
@@ -52,7 +52,7 @@ const paymentImgMap = {
     TELFET01: {
         name: '遠傳電信',
         image: new URL(
-            '@/assets/images/play-now/store/store-payment-fet.png',
+            '@/assets/images/play-now/store/store-payment-fet.webp',
             import.meta.url
         )
     },
@@ -60,7 +60,7 @@ const paymentImgMap = {
     TELTCC01: {
         name: '台灣大哥大',
         image: new URL(
-            '@/assets/images/play-now/store/store-payment-tai.png',
+            '@/assets/images/play-now/store/store-payment-tai.webp',
             import.meta.url
         )
     }

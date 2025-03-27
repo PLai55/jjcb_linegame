@@ -9,12 +9,12 @@ import CopyRightInfo from './footer/CopyRightInfo.vue';
         <!-- Deco -->
         <div class="w-full h-fit relative top-0 left-0 z-10">
             <img
-                src="@/assets/images/official/footer_bg.png"
+                src="@/assets/images/official/footer_bg.webp"
                 alt=""
                 class="w-full"
             />
             <div class="w-1/3 lg:w-[300px] absolute -top-20 -left-12">
-                <img src="@/assets/images/official/floating_04.png" alt="" />
+                <img src="@/assets/images/official/floating_04.webp" alt="" />
             </div>
         </div>
         <!-- Content -->

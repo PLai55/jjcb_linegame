@@ -56,7 +56,7 @@ watch(
     <section class="flex flex-col gap-y-4">
         <img
             class="w-full pt-24"
-            src="@/assets/images/event/birkin/banner_01.jpg"
+            src="@/assets/images/event/birkin/banner_01.webp"
             alt=""
         />
         <section

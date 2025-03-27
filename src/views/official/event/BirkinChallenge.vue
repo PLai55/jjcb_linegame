@@ -555,7 +555,7 @@ onMounted(async () => {
                                         class="absolute w-full h-full top-1/2 left-1/2 rounded-xl -translate-x-1/2 -translate-y-1/2 flex justify-center items-center"
                                     >
                                         <img
-                                            src="@/assets/images/event/birkin/Finish.png"
+                                            src="@/assets/images/event/birkin/Finish.webp"
                                             alt=""
                                         />
                                     </div>

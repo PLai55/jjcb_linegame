@@ -30,7 +30,7 @@ const handleAdultAnswer = (value) => {
     <div
         class="w-full h-full flex justify-center items-center flex-col pt-8 pb-4 px-6 text-white"
     >
-        <img src="@/assets/images/18.jpg" alt="" class="w-16 h-16" />
+        <img src="@/assets/images/18.webp" alt="" class="w-16 h-16" />
         <p class="mt-6 text-white">
             提醒 :
             本網站服務於遊戲軟體分級為限制級，使用本服務前請確認您已滿18歲。

@@ -1,14 +1,14 @@
 <script setup>
-import { ref, watch, inject, defineAsyncComponent } from 'vue';
-import { useRouter } from 'vue-router';
-import { ChevronRight, ChevronDown } from 'lucide-vue-next';
-import { BGMPlay, BGMStop } from '@/utils/bgmManager';
-import { isSoundsOpen } from '@/utils/soundsManager';
+import { logout } from '@/api/account';
+import giftIcon from '@/assets/images/play-now/gift-icon.webp';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
-import giftIcon from '@/assets/images/play-now/gift-icon.png';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { logout } from '@/api/account';
+import { BGMPlay, BGMStop } from '@/utils/bgmManager';
+import { isSoundsOpen } from '@/utils/soundsManager';
+import { ChevronDown, ChevronRight } from 'lucide-vue-next';
+import { defineAsyncComponent, inject, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 

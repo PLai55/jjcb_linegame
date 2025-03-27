@@ -94,7 +94,7 @@ watch(
                 <div class="flex flex-col items-center gap-y-6">
                     <img
                         class=""
-                        src="@/assets/images/play-now/big-alert.png"
+                        src="@/assets/images/play-now/big-alert.webp"
                         alt=""
                     />
                     <p class="text-white font-bold py-4 text-sm text-center">

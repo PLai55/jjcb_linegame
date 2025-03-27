@@ -441,7 +441,7 @@ onActivated(() => {
                             class="will-change-transform absolute -top-6 -left-24 z-10"
                         >
                             <img
-                                src="@/assets/images/play-now/lucky-notice.png"
+                                src="@/assets/images/play-now/lucky-notice.webp"
                                 class="w-20 cursor-pointer animate__animated animate__pulse animate__infinite"
                                 alt=""
                                 @click="open(FortuneGoldPopup)"
@@ -452,7 +452,7 @@ onActivated(() => {
                             @click="open(FortuneGoldPopup)"
                         >
                             <img
-                                src="@/assets/images/play-now/icon-attention.png"
+                                src="@/assets/images/play-now/icon-attention.webp"
                                 class="w-5"
                                 alt=""
                             />
@@ -468,7 +468,7 @@ onActivated(() => {
                 @click="refreshCoin"
             >
                 <img
-                    src="@/assets/images/play-now/icon-refresh.png"
+                    src="@/assets/images/play-now/icon-refresh.webp"
                     alt=""
                     class="w-full h-full pointer-events-none align-middle"
                 />

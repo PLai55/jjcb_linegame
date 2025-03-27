@@ -48,7 +48,7 @@ onMounted(() => {
                                 </p>
                                 <img
                                     class="min-w-[250px] w-1/2 mx-auto rounded-2xl p-2 bg-white"
-                                    src="@/assets/images/official/qrcode.png"
+                                    src="@/assets/images/official/qrcode.webp"
                                     alt=""
                                 />
                                 <p>

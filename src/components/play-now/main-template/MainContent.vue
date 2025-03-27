@@ -213,7 +213,7 @@ onMounted(() => {
                         >
                             <img
                                 class="rounded-t-3xl"
-                                src="@/assets/images/play-now/experience.png"
+                                src="@/assets/images/play-now/experience.webp"
                                 alt=""
                             />
                         </div>
@@ -253,7 +253,7 @@ onMounted(() => {
                         >
                             <img
                                 class="rounded-t-3xl"
-                                src="@/assets/images/play-now/experience.png"
+                                src="@/assets/images/play-now/experience.webp"
                                 alt=""
                             />
                         </div>

@@ -73,7 +73,7 @@ onMounted(async () => {
     position: relative;
     overflow: hidden;
     /* max-width: 430px; */
-    background-image: url('@/assets/images/play-now/lobby-background.png');
+    background-image: url('@/assets/images/play-now/lobby-background.webp');
     margin: 0 auto;
     display: flex;
     justify-content: center;

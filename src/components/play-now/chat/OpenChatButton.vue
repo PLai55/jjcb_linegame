@@ -9,7 +9,7 @@ const emit = defineEmits(['openChat']);
     >
         <img
             class="w-full h-full"
-            src="@/assets/images/play-now/icon-bottom-chat.png"
+            src="@/assets/images/play-now/icon-bottom-chat.webp"
             alt=""
         />
         <span class="text-xs text-warmBeige">聊天</span>

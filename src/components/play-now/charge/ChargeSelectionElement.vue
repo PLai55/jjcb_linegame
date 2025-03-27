@@ -15,7 +15,7 @@ const props = defineProps({
 </script>
 <template>
     <div
-        class="flex justify-around items-end gap-x-1 w-full h-20 pb-7 bg-[url('@/assets/images/play-now/store/store-shelf.png')] bg-contain bg-no-repeat bg-center"
+        class="flex justify-around items-end gap-x-1 w-full h-20 pb-7 bg-[url('@/assets/images/play-now/store/store-shelf.webp')] bg-contain bg-no-repeat bg-center"
     >
         <div
             class="min-w-24 h-10 w-full game-coin rounded-full flex justify-center gap-x-1 items-center text-sm"

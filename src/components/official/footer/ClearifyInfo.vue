@@ -14,7 +14,7 @@ const uStore = useUserInfoStore();
         >
             <RouterLink to="/">
                 <img
-                    src="@/assets/images/logo.png"
+                    src="@/assets/images/logo.webp"
                     alt=""
                     class="hidden lg:block h-28 w-80 min-w-40 mr-4"
                 />

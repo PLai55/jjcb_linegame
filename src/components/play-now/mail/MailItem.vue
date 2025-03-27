@@ -29,7 +29,7 @@ const props = defineProps({
                 </span>
             </div>
             <div v-if="hasAttacheds(content)" class="ml-auto h-10 w-10">
-                <img src="@/assets/images/play-now/gift-icon.png" alt="" />
+                <img src="@/assets/images/play-now/gift-icon.webp" alt="" />
             </div>
         </div>
     </div>

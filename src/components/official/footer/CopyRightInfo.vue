@@ -53,7 +53,7 @@ const footerMneuItem = [
                 </RouterLink>
             </li>
             <li class="w-full lg:w-fit flex justify-center">
-                <img src="@/assets/images/18.jpg" alt="" class="w-16 h-16" />
+                <img src="@/assets/images/18.webp" alt="" class="w-16 h-16" />
             </li>
         </ul>
     </div>

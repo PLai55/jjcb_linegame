@@ -139,10 +139,6 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-direction: row;
-    background-image: url('@/assets/images/official/bg.jpg');
-    background-size: cover;
-    background-attachment: fixed;
 }
 
 .main-content {

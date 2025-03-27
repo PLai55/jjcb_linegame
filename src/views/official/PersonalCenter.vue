@@ -249,7 +249,7 @@ onMounted(async () => {
             <BaseList :list="menuItems" v-model="activeTab">
                 <template #default>
                     <img
-                        src="@/assets/images/logo.png"
+                        src="@/assets/images/logo.webp"
                         alt=""
                         class="mt-auto mx-auto max-w-[200px]"
                     />

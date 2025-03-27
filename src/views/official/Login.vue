@@ -34,7 +34,7 @@ const features = [
         content:
             '在金金財寶，您可以一邊遊戲、一邊與其他玩家互動，贏錢時與朋友分享喜悅，輸了也能彼此安慰，氣氛輕鬆又熱鬧！若中獎時，更有機會獲得額外的炫富驚喜好禮，讓每場遊戲更加精彩！',
         images: new URL(
-            '@/assets/images/features/features_03.png',
+            '@/assets/images/features/features_03.webp',
             import.meta.url
         ).href
     },
@@ -43,7 +43,7 @@ const features = [
         content:
             '小襄每天會在聊天室內隨機發送紅包，公會成員齊聚搶紅包，讓遊戲瞬間升溫，氣氛熱鬧到不行，讓你天天都有好運氣！',
         images: new URL(
-            '@/assets/images/features/features_04.png',
+            '@/assets/images/features/features_04.webp',
             import.meta.url
         ).href
     },
@@ -52,7 +52,7 @@ const features = [
         content:
             '每週特別安排人氣美女直播主陪玩家互動遊戲，線上陪打、輕鬆聊天，讓玩家不僅能享受遊戲樂趣，還能參與各種專屬活動，領取超值直播紅包，享受雙重驚喜！',
         images: new URL(
-            '@/assets/images/features/features_05.png',
+            '@/assets/images/features/features_05.webp',
             import.meta.url
         ).href
     },
@@ -61,7 +61,7 @@ const features = [
         content:
             '金金財寶娛樂城持續引進全新遊戲機台，從經典老虎機到創新遊戲機制，讓您每次登入都有新鮮驚喜！無論是視覺特效、遊戲題材，還是刺激的過關設計，絕對滿足您的遊戲慾望，讓您盡情探索、永不無聊！',
         images: new URL(
-            '@/assets/images/features/features_06.png',
+            '@/assets/images/features/features_06.webp',
             import.meta.url
         ).href
     },
@@ -70,7 +70,7 @@ const features = [
         content:
             '金金財寶娛樂城的遊戲設計充滿視覺與聽覺雙重享受，從逼真的遊戲畫面到充滿節奏感的音效，每一次旋轉、每一個中獎瞬間，都帶來身臨其境的遊戲體驗，讓您沉浸在絕妙的娛樂氛圍中，樂趣無限放大！',
         images: new URL(
-            '@/assets/images/features/features_07.png',
+            '@/assets/images/features/features_07.webp',
             import.meta.url
         ).href
     },
@@ -79,16 +79,16 @@ const features = [
         content:
             '想挑戰刺激？選擇經典老虎機！想輕鬆放鬆？捕魚遊戲最適合！想一決勝負？真人百家滿足您的競技心！金金財寶提供各式遊戲風格，無論您是想尋找刺激、放鬆心情，或是消磨時間，都能找到最適合的選擇，陪您度過每一個愉快時光！',
         images: new URL(
-            '@/assets/images/features/features_08.png',
+            '@/assets/images/features/features_08.webp',
             import.meta.url
         ).href
     }
 ];
 
 const partner = [
-    new URL('@/assets/images/partner/astar.png', import.meta.url).href,
-    new URL('@/assets/images/partner/atg.png', import.meta.url).href,
-    new URL('@/assets/images/partner/gash.png', import.meta.url).href,
+    new URL('@/assets/images/partner/astar.webp', import.meta.url).href,
+    new URL('@/assets/images/partner/atg.webp', import.meta.url).href,
+    new URL('@/assets/images/partner/gash.webp', import.meta.url).href,
     new URL('@/assets/images/partner/linepay.png', import.meta.url).href
 ];
 
@@ -97,7 +97,7 @@ const games = [
         title: '老虎機',
         link: 'tiger',
         images: new URL(
-            '@/assets/images/official/index_slot.jpg',
+            '@/assets/images/official/index_slot.webp',
             import.meta.url
         ).href
     },
@@ -105,7 +105,7 @@ const games = [
         title: '捕魚機',
         link: 'fish',
         images: new URL(
-            '@/assets/images/official/index_arcade.jpg',
+            '@/assets/images/official/index_arcade.webp',
             import.meta.url
         ).href
     },
@@ -113,7 +113,7 @@ const games = [
         title: '棋牌',
         link: 'board',
         images: new URL(
-            '@/assets/images/official/index_poker.jpg',
+            '@/assets/images/official/index_poker.webp',
             import.meta.url
         ).href
     },
@@ -121,7 +121,7 @@ const games = [
         title: '休閒益智',
         link: 'casual',
         images: new URL(
-            '@/assets/images/official/index_sport.jpg',
+            '@/assets/images/official/index_sport.webp',
             import.meta.url
         ).href
     }
@@ -173,13 +173,13 @@ onMounted(async () => {
                 data-aos-delay="10"
                 data-aos-duration="2000"
                 class="-z-10 absolute -top-24 right-10 lg:-top-48 lg:right-20 w-1/3"
-                src="@/assets/images/official/floating_01.png"
+                src="@/assets/images/official/floating_01.webp"
                 alt=""
             />
 
             <img
                 class="-z-10 absolute left-0 lg:top-80 lg:-left-64 animate-panahama-spin w-1/3"
-                src="@/assets/images/official/floating_05.png"
+                src="@/assets/images/official/floating_05.webp"
                 alt=""
             />
 
@@ -189,7 +189,7 @@ onMounted(async () => {
                 <div class="flex flex-col w-fit items-center gap-y-2">
                     <img
                         class="w-28 h-28"
-                        src="@/assets/images/official/qrcode.png"
+                        src="@/assets/images/official/qrcode.webp"
                         alt=""
                     />
                     <span class="text-lightYellow text-lg">掃描LINE登入</span>

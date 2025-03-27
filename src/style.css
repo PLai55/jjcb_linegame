@@ -132,7 +132,7 @@
         @apply cursor-pointer drop-shadow-xl rounded-3xl;
     }
     .close-footer {
-        background-image: url(@/assets/images/play-now/close-footer.png);
+        background-image: url(@/assets/images/play-now/close-footer.webp);
         background-size: 100% 100%;
         /* animation: fadeInUp 1s; */
 

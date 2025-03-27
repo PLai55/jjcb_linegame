@@ -325,7 +325,7 @@ onMounted(async () => {
                     left: 50%;
                     top: 50%;
                     transform: translate(-50%, -50%);
-                    background-image: url('@/assets/images/play-now/icon-photo.png');
+                    background-image: url('@/assets/images/play-now/icon-photo.webp');
                     background-position: center;
                     background-repeat: no-repeat;
                     background-size: contain;

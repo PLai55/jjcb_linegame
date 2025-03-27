@@ -51,10 +51,10 @@ export default {
                 warmBeige: '#a5937e'
             },
             backgroundImage: {
-                official: "url('../src/assets/images/official/bg.jpg')",
+                official: "url('../src/assets/images/official/bg.webp')",
                 login: "url('../src/assets/images/play-now/login-bg.webp')",
-                navBg: "url('../src/assets/images/official/header-bg.jpg')",
-                main: "url('../src/assets/images/official/main_bg.jpg')",
+                navBg: "url('../src/assets/images/official/header-bg.webp')",
+                main: "url('../src/assets/images/official/main_bg.webp')",
                 maskA: "url('../src/assets/images/official/mask_a.png')",
                 maskB: "url('../src/assets/images/official/mask_b.png')",
                 jackpot01:
@@ -81,7 +81,7 @@ export default {
                 'gradient-darkRed':
                     'linear-gradient(180deg, rgba(151, 12, 12, 1) 0%, rgba(69, 21, 21, 1) 100%)',
                 neonGlow: 'linear-gradient(115deg, #ff70cd, #ff0663)',
-                friend: "url('../src/assets/images/event/birkin/friend_bg.png')"
+                friend: "url('../src/assets/images/event/birkin/friend_bg.webp')"
             },
             keyframes: {
                 zoomInOut: {

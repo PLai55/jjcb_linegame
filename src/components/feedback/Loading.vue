@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 
 const loadingInAnimate = ref(false);
 
@@ -17,7 +17,7 @@ onMounted(() => {
         >
             <img
                 v-show="loadingInAnimate"
-                src="@/assets/images/play-now/loading.png"
+                src="@/assets/images/play-now/loading.webp"
                 alt=""
                 class="loading"
             />

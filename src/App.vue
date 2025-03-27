@@ -45,7 +45,7 @@ onMounted(() => {
         <a class="cursor-pointer" @click="openPlayNow()">
             <img
                 class="h-24 xl:h-32"
-                src="@/assets/images/official/charge-now.png"
+                src="@/assets/images/official/charge-now.webp"
                 alt=""
             />
         </a>
@@ -56,7 +56,7 @@ onMounted(() => {
         >
             <img
                 class="h-44 w-44 xl:h-4/5 xl:w-4/5 xl:pl-4"
-                src="@/assets/images/event/birkin/event.png"
+                src="@/assets/images/event/birkin/event.webp"
                 alt=""
             />
         </RouterLink>
@@ -73,7 +73,7 @@ onMounted(() => {
             </div>
             <img
                 class="w-40 p-2 bg-white rounded-2xl shadow-2xl"
-                src="@/assets/images/official/qrcode.png"
+                src="@/assets/images/official/qrcode.webp"
                 alt=""
             />
         </div>
