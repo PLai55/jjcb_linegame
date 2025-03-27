@@ -10,7 +10,7 @@ const handleMenuOpen = (isOpen) => {
 
 <template>
     <nav
-        class="bg-navBg bg-cover bg-no-repeat fixed z-30 w-[96%] left-[2%] top-[26px] flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-lightGray px-6"
+        class="bg-header bg-cover bg-no-repeat fixed z-30 w-[96%] left-[2%] top-[26px] flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-lightGray px-6"
     >
         <NavDesktop class="nav-desktop" />
         <NavMobile
