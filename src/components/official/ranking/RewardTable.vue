@@ -100,7 +100,13 @@ const otherList = computed(() => {
                         />
                     </td>
                     <td class="text-lg">{{ player.name }}</td>
-                    <td class="text-lg">
+                    <td
+                        v-if="
+                            player.game &&
+                            rankType === constant.RankListTab.BigWinner
+                        "
+                        class="text-lg"
+                    >
                         {{ player.game }}
                     </td>
                     <td class="text-lg px-2">
@@ -129,6 +135,9 @@ const otherList = computed(() => {
                         {{ player.rank }}
                     </td>
                     <td class="text-lg">{{ player.name }}</td>
+                    <td v-if="player.game" class="text-lg">
+                        {{ player.game }}
+                    </td>
                     <td class="text-lg" colspan="2">
                         {{ formatWithCommas(player.score) }}
                     </td>
