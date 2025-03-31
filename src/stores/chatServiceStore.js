@@ -1,13 +1,16 @@
+import constant from '@/utils/constant';
 import { defineStore } from 'pinia';
 import { reactive, ref } from 'vue';
 import { useUserInfoStore } from './useUserInfoStore';
 
 export const useChatServiceStore = defineStore('chatService', () => {
     const uStore = useUserInfoStore();
-
+    let isRestarting = false;
     let chatServiceWS = null;
+
     const isConnected = ref(false);
     const isFirstLoad = ref(true);
+    const errorMessage = ref('');
     // 私訊：當前私訊頻道 & 訊息
     const currentPrivateId = ref(null);
     const currentPrivateMessage = reactive({
@@ -81,24 +84,35 @@ export const useChatServiceStore = defineStore('chatService', () => {
     }
 
     /** 與chat service serve重新進行ws連線 */
-    async function restart() {
-        // 每1秒重試一次
-        do {
+    async function restart(maxRetry = 5) {
+        if (isRestarting) return false; // 避免同時多次呼叫
+        isRestarting = true;
+
+        let retryCount = 0;
+
+        while (
+            (!chatServiceWS || chatServiceWS.readyState !== WebSocket.OPEN) &&
+            retryCount < maxRetry
+        ) {
             stop();
-
-            await new Promise((resolve) => {
-                setTimeout(() => {
-                    resolve();
-                }, 1000);
-            });
-
+            await new Promise((resolve) => setTimeout(resolve, 1000));
             start();
-        } while (!chatServiceWS || chatServiceWS.readyState !== WebSocket.OPEN);
+            retryCount++;
+        }
+
+        isRestarting = false;
+
+        return chatServiceWS && chatServiceWS.readyState === WebSocket.OPEN;
     }
 
     /** 處理收到的訊息 */
     function processMessage(data) {
         const msg = JSON.parse(data);
+
+        if (msg.subject === 'error') {
+            processErrorMessage(msg);
+            return;
+        }
 
         if (msg.id === 'notifymessage') {
             processNotifyMessage(msg);
@@ -234,6 +248,61 @@ export const useChatServiceStore = defineStore('chatService', () => {
         }
     }
 
+    function invitePrivateChat(targetUserId) {
+        return new Promise((resolve, reject) => {
+            if (!chatServiceWS || chatServiceWS.readyState !== WebSocket.OPEN) {
+                return reject('WebSocket 未連線');
+            }
+
+            const payload = {
+                id: 'cwct_inviteto', // 根據實際 API，這裡填邀請私訊用的 id
+                payload: JSON.stringify({
+                    receiver_id: targetUserId
+                })
+            };
+
+            const handleMessage = (event) => {
+                const msg = JSON.parse(event.data);
+
+                if (msg.subject === 'error') {
+                    if (
+                        msg.code === constant.ResponseCode.ErrorCodeUserOffLine
+                    ) {
+                        chatServiceWS.removeEventListener(
+                            'message',
+                            handleMessage
+                        );
+                        errorMessage.value =
+                            constant.ErrorCodeMessage[msg.code];
+                        reject(errorMessage.value);
+                    }
+                    return;
+                }
+
+                if (msg.id === 'cwct_inviteto') {
+                    chatServiceWS.removeEventListener('message', handleMessage);
+                    resolve(msg);
+                }
+            };
+
+            chatServiceWS.addEventListener('message', handleMessage);
+            chatServiceWS.send(JSON.stringify(payload));
+        });
+    }
+
+    function processErrorMessage(data) {
+        const code = data.code;
+        switch (code) {
+            case constant.ResponseCode.ErrorCodeUserOffLine:
+                errorMessage.value = constant.ErrorCodeMessage[code];
+                break;
+            default:
+                errorMessage.value =
+                    constant.ErrorCodeMessage[code] || '未知錯誤';
+                break;
+        }
+    }
+
     return {
         // state
         isFirstLoad,
@@ -241,12 +310,14 @@ export const useChatServiceStore = defineStore('chatService', () => {
         messages,
         currentPrivateId,
         currentPrivateMessage,
+        errorMessage,
 
         // actions
         start,
         stop,
         restart,
         sendMessage,
-        setCurrentPriavteChat
+        setCurrentPriavteChat,
+        invitePrivateChat
     };
 });

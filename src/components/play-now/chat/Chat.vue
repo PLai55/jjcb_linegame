@@ -36,9 +36,9 @@ const showVIPInfo = () => {
     );
 };
 
-function connectToChat() {
-    chatStore.start();
-    if (!chatStore.isConnected) {
+async function connectToChat() {
+    const isConnected = await chatStore.restart(3);
+    if (isConnected) {
         showReminder('連線失敗，請重新連線或聯絡客服');
     }
 }

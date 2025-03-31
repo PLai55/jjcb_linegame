@@ -2,12 +2,14 @@
 import { useAvatar } from '@/composables/useAvatar';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { usePoup } from '@/composables/usePopup';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, inject, markRaw } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
+import { showReminder } from '../popup/popupService';
 
 const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
     eager: true,
@@ -43,6 +45,8 @@ const { open } = usePoup();
 const { getAvatar } = useAvatar();
 const { isAlreadyFriend } = useChatUtils();
 const { officialProfile } = storeToRefs(useUserInfoStore());
+const chatStore = useChatServiceStore();
+const { errorMessage } = storeToRefs(useChatServiceStore());
 
 const rankingItem = computed(() => {
     switch (props.activeTab) {
@@ -75,31 +79,41 @@ const otherList = computed(() => {
     return props.rankList.slice(3);
 });
 
-function handleClick(player) {
+async function handleClick(player) {
     if (player.name === officialProfile.value.nickName) {
+        return;
+    }
+
+    if (officialProfile.value.vip < 2) {
+        showReminder('VIP等級不足');
         return;
     }
 
     // 是好友就開啟聊天室，不是好友就開啟加好友視窗
     if (isAlreadyFriend(player.userId)) {
-        const parseUserDataToChat = {
-            sender_id: player.userId,
-            sender_seq_id: player.seqId,
-            sender_name: player.name,
-            sender_avatar: getAvatar(player.seqId)
-        };
+        try {
+            await chatStore.invitePrivateChat(player.userId);
+            const parseUserDataToChat = {
+                sender_id: player.userId,
+                sender_seq_id: player.seqId,
+                sender_name: player.name,
+                sender_avatar: getAvatar(player.seqId)
+            };
 
-        navigateToPage({
-            content: markRaw(
-                defineAsyncComponent(
-                    () => import('@/components/play-now/chat/Chat.vue')
-                )
-            ),
-            pageData: {
-                userData: parseUserDataToChat
-            }
-        });
-        setReturnable(true);
+            navigateToPage({
+                content: markRaw(
+                    defineAsyncComponent(
+                        () => import('@/components/play-now/chat/Chat.vue')
+                    )
+                ),
+                pageData: {
+                    userData: parseUserDataToChat
+                }
+            });
+            setReturnable(true);
+        } catch (err) {
+            showReminder(err);
+        }
     } else {
         open(AddFriendPopup, {
             searchUserName: player.name
