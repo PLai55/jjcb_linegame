@@ -84,7 +84,8 @@ async function getRankList() {
 
             const list =
                 data?.map((d, index) => {
-                    const [userId, seqId, name, vip] = d.Member.split('|');
+                    const [userId, seqId, name, vip, game] =
+                        d.Member.split('|');
                     const rank = index + 1; // 名次
 
                     // 如果有自己的資料 表示有上榜
@@ -94,6 +95,7 @@ async function getRankList() {
                     ) {
                         myRankData.value = {
                             rank,
+                            game,
                             score: d.Score
                         };
                     }
@@ -104,7 +106,8 @@ async function getRankList() {
                         userId,
                         seqId,
                         name,
-                        vip
+                        vip,
+                        game
                     };
                 }) || [];
             playerRankList.value = list;

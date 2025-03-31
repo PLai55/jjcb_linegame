@@ -100,6 +100,9 @@ const otherList = computed(() => {
                         />
                     </td>
                     <td class="text-lg">{{ player.name }}</td>
+                    <td class="text-lg">
+                        {{ player.game }}
+                    </td>
                     <td class="text-lg px-2">
                         {{ formatWithCommas(player.score) }}
                     </td>
