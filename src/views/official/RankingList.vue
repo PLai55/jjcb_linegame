@@ -131,8 +131,7 @@ async function getRankList() {
             ) {
                 myRankData.value = [
                     {
-                        rank:
-                            officialProfile.vip <= 2 ? '資格不符合' : '未上榜',
+                        rank: officialProfile.vip < 2 ? '資格不符合' : '未上榜',
                         score: '-'
                     }
                 ];
