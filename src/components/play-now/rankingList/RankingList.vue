@@ -53,17 +53,16 @@ const week = computed(() => {
 });
 
 /** 請求 api 的排行榜類型
- *  lucky: 常勝排行榜
+ *  victories: 常勝排行榜
  *  winner: 大贏家排行榜
  *  rich: 富豪排行榜 */
 const requestRankingType = computed(() => {
     const rankType = {
-        // [constant.RankListTab.Winning]: 'lucky',
+        [constant.RankListTab.Winning]: 'victories',
         [constant.RankListTab.BigWinner]: 'winner',
         [constant.RankListTab.Rich]: 'rich'
     };
-    // 0327 暫時拿掉常勝排行榜，所以 +1
-    return rankType[props.activeTabProp + 1];
+    return rankType[props.activeTabProp];
 });
 
 const playerRankList = ref([]);
@@ -83,30 +82,31 @@ async function getRankList() {
         if (code === constant.ResponseCode.Success) {
             const { officialProfile } = useUserInfoStore();
 
-            const list = data?.map((d, index) => {
-                const [userId, seqId, name, vip] = d.Member.split('|');
-                const rank = index + 1; // 名次
+            const list =
+                data?.map((d, index) => {
+                    const [userId, seqId, name, vip] = d.Member.split('|');
+                    const rank = index + 1; // 名次
 
-                // 如果有自己的資料 表示有上榜
-                if (
-                    officialProfile.vip >= 2 &&
-                    userId === officialProfile.userId
-                ) {
-                    myRankData.value = {
+                    // 如果有自己的資料 表示有上榜
+                    if (
+                        officialProfile.vip >= 2 &&
+                        userId === officialProfile.userId
+                    ) {
+                        myRankData.value = {
+                            rank,
+                            score: d.Score
+                        };
+                    }
+
+                    return {
+                        score: d.Score,
                         rank,
-                        score: d.Score
+                        userId,
+                        seqId,
+                        name,
+                        vip
                     };
-                }
-
-                return {
-                    score: d.Score,
-                    rank,
-                    userId,
-                    seqId,
-                    name,
-                    vip
-                };
-            });
+                }) || [];
             playerRankList.value = list;
 
             if (

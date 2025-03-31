@@ -15,25 +15,24 @@ import {
     watch
 } from 'vue';
 
-// 0320 暫時拿掉常勝排行榜 step調整
 const rankTypeList = [
-    // {
-    //     name: '常勝排行榜',
-    //     type: constant.RankListTab.Winning,
-    //     requestType: 'lucky',
-    //     step: 0,
-    //     isLock: false,
-    //     component: markRaw(
-    //         defineAsyncComponent(
-    //             () => import('@/components/official/ranking/Winning.vue')
-    //         )
-    //     )
-    // },
+    {
+        name: '常勝排行榜',
+        type: constant.RankListTab.Winning,
+        requestType: 'victories',
+        step: 0,
+        isLock: false,
+        component: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/official/ranking/Winning.vue')
+            )
+        )
+    },
     {
         name: '大贏家排行榜',
         type: constant.RankListTab.BigWinner,
         requestType: 'winner',
-        step: 0,
+        step: 1,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -45,7 +44,7 @@ const rankTypeList = [
         name: '富豪排行榜',
         type: constant.RankListTab.Rich,
         requestType: 'rich',
-        step: 1,
+        step: 2,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
