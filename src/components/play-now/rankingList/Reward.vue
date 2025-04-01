@@ -14,7 +14,7 @@ const isWinningList = computed(
 <template>
     <div class="my-2">
         <div class="text-left text-black text-shadow-white">排名獎勵</div>
-        <ul class="w-3/4 mx-auto flex flex-col gap-y-4 p-2 overflow-x-auto">
+        <ul class="w-3/4 mx-auto flex flex-col gap-y-4 p-1 overflow-x-auto">
             <li class="flex justify-between items-center text-white">
                 <img
                     class="w-8 h-8"
@@ -43,7 +43,7 @@ const isWinningList = computed(
                     class="w-8 h-8"
                 />
                 <span v-if="isWinningList">200,000</span>
-                <span v-else>最大贏分 x 8%</span>
+                <span v-else class="pe-2">最大贏分 x 8%</span>
             </li>
             <li class="flex justify-between items-center text-white">
                 <img
@@ -58,7 +58,7 @@ const isWinningList = computed(
                     class="w-8 h-8"
                 />
                 <span v-if="isWinningList">200,000</span>
-                <span v-else>最大贏分 x 6%</span>
+                <span v-else class="pe-2">最大贏分 x 6%</span>
             </li>
         </ul>
         <p v-if="!isWinningList" class="text-white">
