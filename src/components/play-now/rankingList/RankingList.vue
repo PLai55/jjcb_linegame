@@ -177,6 +177,7 @@ onUnmounted(() => {
             :active-tab="props.activeTabProp"
             :rank-list="playerRankList"
             :my-rank="myRankData"
+            :key="props.activeTabProp"
         />
         <!-- 排名獎勵 -->
         <Reward
