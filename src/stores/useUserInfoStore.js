@@ -29,7 +29,8 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         isFortuneGold: null,
         isExpiredGift: null,
         isReceviedGift: null,
-        isFirstCharge: null
+        isFirstCharge: null,
+        passportId: 0
     });
     const lineProfile = reactive({
         userId: '',
@@ -78,6 +79,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         officialProfile.avatar = newProfile.avatar || '';
         officialProfile.bindInviteCode = newProfile.bind_invite_code || '';
         officialProfile.unReadMailCount = newProfile.unread_mail_count || 0;
+        officialProfile.passportId = newProfile.passport_id || 0;
     }
 
     function setLineProfile(newProfile) {
