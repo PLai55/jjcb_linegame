@@ -26,12 +26,12 @@ const props = defineProps({
 const weekType = [
     {
         label: '本週',
-        isSanpShow: false,
+        isSanpShot: false,
         date: new Date()
     },
     {
         label: '上週',
-        isSanpShow: true,
+        isSanpShot: true,
         date: getLastWeekSunday(new Date())
     }
 ];
@@ -72,7 +72,7 @@ async function getRankList() {
     showLoading();
     try {
         const params = {
-            is_snapshow: activeWeek.value.isSanpShow,
+            is_snapshot: activeWeek.value.isSanpShot,
             type: requestRankingType.value,
             time_spec: format(activeWeek.value.date, 'yyyyMMdd')
         };
