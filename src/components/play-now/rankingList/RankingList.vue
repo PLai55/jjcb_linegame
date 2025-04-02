@@ -25,12 +25,12 @@ const props = defineProps({
 
 const weekType = [
     {
-        label: '本周',
+        label: '本週',
         isSanpShow: false,
         date: new Date()
     },
     {
-        label: '上周',
+        label: '上週',
         isSanpShow: true,
         date: getLastWeekSunday(new Date())
     }

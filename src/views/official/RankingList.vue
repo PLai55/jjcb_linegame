@@ -60,7 +60,7 @@ const currentRankType = computed(() => currentRank.value.type);
 
 const rankListData = ref([]);
 const myRankData = ref([]);
-const activeWeek = ref('本周');
+const activeWeek = ref('本週');
 const timeSepc = ref(new Date());
 
 provide('rankListData', rankListData);
@@ -68,13 +68,13 @@ provide('myRankData', myRankData);
 provide('currentRankType', currentRankType);
 provide('activeWeek', activeWeek);
 
-function changeWeek(type = '本周') {
-    if (type === '上周') {
+function changeWeek(type = '本週') {
+    if (type === '上週') {
         timeSepc.value = getLastWeekSunday(timeSepc.value);
-        activeWeek.value = '上周';
+        activeWeek.value = '上週';
     } else {
         timeSepc.value = new Date();
-        activeWeek.value = '本周';
+        activeWeek.value = '本週';
     }
 }
 
@@ -169,25 +169,25 @@ watch(
                     type="button"
                     class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl"
                     :class="[
-                        activeWeek === '上周'
+                        activeWeek === '上週'
                             ? 'bg-royalPurple'
                             : 'bg-neutral-500'
                     ]"
-                    @click="changeWeek('上周')"
+                    @click="changeWeek('上週')"
                 >
-                    上周
+                    上週
                 </button>
                 <button
                     type="button"
                     class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl"
                     :class="[
-                        activeWeek === '本周'
+                        activeWeek === '本週'
                             ? 'bg-royalPurple'
                             : 'bg-neutral-500'
                     ]"
                     @click="changeWeek()"
                 >
-                    本周
+                    本週
                 </button>
             </div>
             <!-- 排行榜內容 -->

@@ -148,7 +148,7 @@ async function handleClick(player) {
         <ul class="flex flex-col gap-y-2 max-h-80 overflow-y-auto">
             <li
                 v-for="player in topList"
-                :key="player.seqId"
+                :key="player.rank"
                 class="flex items-center gap-x-2 cursor-pointer"
                 @click="handleClick(player)"
             >
@@ -186,7 +186,7 @@ async function handleClick(player) {
             </li>
             <li
                 v-for="player in otherList"
-                :key="player.seqId"
+                :key="player.rank"
                 class="flex items-center gap-x-2 cursor-pointer"
                 @click="handleClick(player)"
             >
@@ -215,9 +215,14 @@ async function handleClick(player) {
                             :src="getVIPImage(player.vip)"
                             alt=""
                         />
-                        <span class="text-yellow-400 text-shadow-bk text-lg">
-                            {{ formatWithCommas(player.score) }}
-                        </span>
+                        <p class="text-shadow-bk">
+                            <span class="text-white mr-2">
+                                {{ player.game }}
+                            </span>
+                            <span class="text-yellow-400 text-lg">
+                                {{ formatWithCommas(player.score) }}
+                            </span>
+                        </p>
                     </div>
                 </div>
             </li>
