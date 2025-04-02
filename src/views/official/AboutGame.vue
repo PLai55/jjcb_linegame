@@ -1,5 +1,5 @@
 <script setup>
-import { getGameList } from '@/api/game';
+import { getOfficialGameList } from '@/api/game';
 import Tabs from '@/components/official/Tabs.vue';
 import constant from '@/utils/constant';
 import AOS from 'aos';
@@ -42,7 +42,7 @@ const handleGameList = async () => {
             page: 1,
             size: 100
         };
-        const result = await getGameList(params);
+        const result = await getOfficialGameList(params);
 
         const { data } = result.data;
         allGameList.value = data;
@@ -188,13 +188,19 @@ onMounted(async () => {
                         data-aos-duration="1000"
                         v-for="game in gameList"
                         :key="game.id"
-                        class=""
+                        class="relative"
                     >
                         <img
                             class="w-36 h-36 rounded-2xl hover:drop-shadow-xl"
                             loading="lazy"
                             :src="game.image"
                             :alt="game.name"
+                        />
+                        <img
+                            v-if="game.is_free"
+                            src="@/assets/images/play-now/experience.webp"
+                            alt=""
+                            class="absolute top-0 left-0"
                         />
                     </li>
                 </ul>

@@ -9,6 +9,13 @@ export const getGameList = async (params) => {
     );
 };
 
+/** 官網取得遊戲列表 (不須登入) */
+export const getOfficialGameList = async (params) => {
+    return fetchService.get(
+        `${path}/official/list?type=${params.type}&page=${params.page}&size=${params.size}`
+    );
+};
+
 /** 取得第三方遊戲入口連結 */
 export const getGameTicket = async (params) => {
     return fetchService.get(
