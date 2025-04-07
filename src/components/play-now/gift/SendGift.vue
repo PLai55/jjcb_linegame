@@ -4,14 +4,13 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { showReminder } from '@/components/play-now/popup/popupService';
-import { useChatUtils } from '@/composables/useChatUtils';
+import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
+import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, onMounted, reactive, ref } from 'vue';
-
-const chatUtils = useChatUtils();
 
 const props = defineProps({
     navigateToPage: Function,
@@ -20,6 +19,9 @@ const props = defineProps({
 
 const emit = defineEmits(['openPopupMidair', 'close', 'refreshCoin']);
 const uStore = useUserInfoStore();
+const friendStore = useFriendStore();
+
+const { approvedOnlyFriendList } = storeToRefs(friendStore);
 
 const sendGiftInfo = reactive({
     fee: 0,
@@ -51,12 +53,6 @@ const formattedGiftAmount = computed({
 
 const giftAmountFee = computed(() => {
     return giftAmount.value * (sendGiftInfo.fee / 100);
-});
-
-const approvedFriendList = computed(() => {
-    return chatUtils.friendList.value.filter(
-        (f) => f.state === constant.FriendState.Approved
-    );
 });
 
 const isEnabledSendGift = computed(() => uStore.officialProfile.vip >= 2);
@@ -300,7 +296,9 @@ onMounted(async () => {
         <div class="element">
             <div>收禮玩家暱稱：</div>
             <div
-                v-if="approvedFriendList && approvedFriendList.length > 0"
+                v-if="
+                    approvedOnlyFriendList && approvedOnlyFriendList.length > 0
+                "
                 class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
                 @click.stop="isShowFriendList = !isShowFriendList"
             >
@@ -317,7 +315,7 @@ onMounted(async () => {
                         style="outline: 1px solid #80496a"
                     >
                         <li
-                            v-for="f in approvedFriendList"
+                            v-for="f in approvedOnlyFriendList"
                             :key="f.user_seq_id"
                             class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
                             @click.stop="handleSelectFriend(f)"

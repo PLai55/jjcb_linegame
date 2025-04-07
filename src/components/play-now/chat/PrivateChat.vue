@@ -1,17 +1,14 @@
 <script setup>
-import { add } from '@/api/friend';
 import { useAvatar } from '@/composables/useAvatar';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import constant from '@/utils/constant';
 import { format, fromUnixTime, getTime, parseISO } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
-import { showReminder } from '../popup/popupService';
 
-const { isSelf, scrollToBottom, isAlreadyFriend, getFriendList } =
-    useChatUtils();
+const { isSelf, scrollToBottom } = useChatUtils();
 const { getAvatar } = useAvatar();
 
 const emit = defineEmits(['startPrivateChat']);
@@ -22,6 +19,7 @@ const props = defineProps({
 const chatStore = useChatServiceStore();
 const userStore = useUserInfoStore();
 
+const { isAlreadyFriend, addFriend } = useFriendStore();
 const { messages, currentPrivateMessage } = storeToRefs(chatStore);
 
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
@@ -147,29 +145,6 @@ const getChatList = () => {
         })
     };
     chatStore.sendMessage(payload);
-};
-
-// 發送好友邀請
-const addFriend = async (target) => {
-    try {
-        const { sender_name, sender_id } = target;
-        const result = await add({
-            target_nickname: sender_name,
-            target_user_id: sender_id
-        });
-
-        const { code } = result.data;
-        if (code !== constant.ResponseCode.Success) {
-            await showReminder(`${constant.ErrorCodeMessage[code]}`);
-            return;
-        }
-        await showReminder('加入成功').then(async () => {
-            showFriendPopup.value = false;
-            await getFriendList();
-        });
-    } catch (error) {
-        console.error('加入好友失敗:', error);
-    }
 };
 
 watch(

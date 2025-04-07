@@ -21,6 +21,12 @@ export const useFriendStore = defineStore('friend', () => {
         );
     });
 
+    const approvedOnlyFriendList = computed(() => {
+        return friendList.value.filter(
+            (f) => f.state === constant.FriendState.Approved
+        );
+    });
+
     // 檢查是否已經是好友
     function isAlreadyFriend(id) {
         return friendList.value.some(
@@ -135,6 +141,8 @@ export const useFriendStore = defineStore('friend', () => {
         friendList,
         newFriendList,
         approvedFriendList,
+        approvedOnlyFriendList,
+
         isAlreadyFriend,
         isWaitToBeConfirmFriend,
         isWaitConfirmFriend,
