@@ -28,7 +28,9 @@ const sendGiftInfo = reactive({
     todayCount: 0,
     todayLimit: 0,
     blockAmount: 0,
-    baseGiftAmount: 0
+    baseGiftAmount: 0,
+    rechargeAmountLimit: 0,
+    rechargeExpireDate: '-'
 });
 
 const isShowFriendList = ref(false);
@@ -263,6 +265,8 @@ const getInfo = async () => {
         sendGiftInfo.todayLimit = data.gift_limit_today;
         sendGiftInfo.blockAmount = data.blocked_amount_limit;
         sendGiftInfo.baseGiftAmount = data.base_gift_limit;
+        sendGiftInfo.rechargeAmountLimit = data.recharge_amount_limit;
+        sendGiftInfo.rechargeExpireDate = data.recharge_expiration_date;
 
         giftAmount.value = data.base_gift_limit;
     } catch (err) {
@@ -359,6 +363,16 @@ onMounted(async () => {
         <div class="element">
             <div>凍結分數總數：</div>
             <div>{{ formatWithCommas(sendGiftInfo.blockAmount, 2) }}</div>
+        </div>
+        <div class="element">
+            <div>儲值鎖定分數：</div>
+            <div>
+                {{ formatWithCommas(sendGiftInfo.rechargeAmountLimit, 2) }}
+            </div>
+        </div>
+        <div class="element">
+            <div>最後鎖定時間：</div>
+            <div>{{ sendGiftInfo.rechargeExpireDate }}</div>
         </div>
         <div class="element">
             <div>今日贈禮次數：</div>
