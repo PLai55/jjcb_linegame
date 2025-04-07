@@ -1,22 +1,20 @@
 <script setup>
-import { add } from '@/api/friend';
 import { useAvatar } from '@/composables/useAvatar';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
 
-import constant from '@/utils/constant';
-import { showReminder } from '../popup/popupService';
+import { useFriendStore } from '@/stores/useFriendStore';
 
 const chatStore = useChatServiceStore();
 const uStore = useUserInfoStore();
 
 const emit = defineEmits(['startPrivateChat']);
 
-const { scrollToBottom, isAlreadyFriend, isSelf, getFriendList } =
-    useChatUtils();
+const { scrollToBottom, isSelf } = useChatUtils();
 const { getAvatar } = useAvatar();
+const { isAlreadyFriend, addFriend } = useFriendStore();
 
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
@@ -65,28 +63,6 @@ const showUserOptions = (index) => {
 const closeUserOptions = () => {
     showFriendPopup.value = false;
     activeIndex.value = null;
-};
-
-// 發送好友邀請
-const addFriend = async (target) => {
-    try {
-        const { sender_name, sender_id } = target;
-        const result = await add({
-            target_nickname: sender_name,
-            target_user_id: sender_id
-        });
-
-        const { code } = result.data;
-        if (code !== constant.ResponseCode.Success) {
-            await showReminder(`${constant.ErrorCodeMessage[code]}`);
-            return;
-        }
-        await showReminder('加入成功').then(async () => {
-            await getFriendList();
-        });
-    } catch (error) {
-        console.error('加入好友失敗:', error);
-    }
 };
 
 // 開始私聊

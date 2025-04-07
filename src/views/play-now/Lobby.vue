@@ -5,13 +5,15 @@ import MainContent from '@/components/play-now/main-template/MainContent';
 import { useLineLogin } from '@/composables/useLineLogin';
 import { useLoading } from '@/composables/useLoading';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { onMounted, ref, watch } from 'vue';
-const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 
+const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const { handleUserProfile, handleLineCallback } = useLineLogin();
 const uStore = useUserInfoStore();
 const chatStore = useChatServiceStore();
+const friendStore = useFriendStore();
 
 registerChild('header');
 registerChild('main');
@@ -50,6 +52,7 @@ onMounted(async () => {
 
     if (uStore.isLoggin) {
         chatStore.start();
+        friendStore.getFriendList();
     }
 });
 </script>

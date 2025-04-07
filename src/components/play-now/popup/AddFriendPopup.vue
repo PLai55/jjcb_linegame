@@ -6,20 +6,15 @@ import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { ref, watch } from 'vue';
 import { showReminder } from './popupService';
-import { useChatUtils } from '@/composables/useChatUtils';
-import { add } from '@/api/friend';
 import constant from '@/utils/constant';
+import { useFriendStore } from '@/stores/useFriendStore';
 
 const props = defineProps({
     searchUserName: String
 });
 
-const {
-    getFriendList,
-    isAlreadyFriend,
-    isWaitConfirmFriend,
-    isWaitToBeConfirmFriend
-} = useChatUtils();
+const { isAlreadyFriend, isWaitConfirmFriend, isWaitToBeConfirmFriend } =
+    useFriendStore();
 
 const isOpen = defineModel();
 const searchExecuted = ref(false);
@@ -61,28 +56,6 @@ async function searchUser() {
         showReminder('搜尋失敗');
     } finally {
         searchName.value = '';
-        hideLoading();
-    }
-}
-
-async function addFriend(traget) {
-    try {
-        showLoading();
-        const result = await add({
-            target_nickname: traget.nickname,
-            target_user_id: traget.user_id
-        });
-
-        const { code } = result.data;
-        if (code !== constant.ResponseCode.Success) {
-            showReminder('加入失敗');
-            return;
-        }
-        showReminder('加入成功');
-        await getFriendList();
-    } catch (error) {
-        console.error('加入好友失敗:', error);
-    } finally {
         hideLoading();
     }
 }
