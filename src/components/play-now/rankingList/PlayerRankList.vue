@@ -46,7 +46,6 @@ const { getAvatar } = useAvatar();
 const { isAlreadyFriend } = useChatUtils();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const chatStore = useChatServiceStore();
-const { errorMessage } = storeToRefs(useChatServiceStore());
 
 const rankingItem = computed(() => {
     switch (props.activeTab) {

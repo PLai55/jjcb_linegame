@@ -41,7 +41,7 @@ const activeWeek = ref(weekType[0]);
 
 const week = computed(() => {
     const start = startOfWeek(now.value, { weekStartsOn: 1 }); // 週一開始
-    const end = endOfDay(addDays(start, 7)); // 下週一結束
+    const end = endOfDay(addDays(start, 6)); // 週日23:59:59結束
 
     // 計算倒數計時：從 now 到 end 的剩餘時間
     const countdownDays = differenceInDays(end, now.value);
