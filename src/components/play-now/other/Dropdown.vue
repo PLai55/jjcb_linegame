@@ -53,7 +53,7 @@ onBeforeUnmount(() => {
         <div>
             <ul
                 v-show="isShowMenu"
-                class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-1 outline-rosewood"
+                class="absolute z-20 left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-1 outline-rosewood"
                 style="outline: 1px solid #80496a"
             >
                 <li
