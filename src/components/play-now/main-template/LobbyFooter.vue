@@ -209,6 +209,11 @@ function openPopupMidair(title, content, props) {
     showPopupMidair.value = true;
 }
 
+function closePopup() {
+    showPopup.value = false;
+    currentPageData.value = null;
+}
+
 const currentLevel = computed(() => {
     if (pageStack.value.length === 0) return 1;
     return pageStack.value[pageStack.value.length - 1].level;
@@ -288,7 +293,7 @@ onMounted(async () => {
         :returnable="setReturnable"
         :activeTab="activeIndex"
         :currentLevel="currentLevel"
-        @close="showPopup = false"
+        @close="closePopup"
         :updateTitle="updateTitle"
         :openPopup="openPopup"
         :navigateToPage="navigateToPage"
