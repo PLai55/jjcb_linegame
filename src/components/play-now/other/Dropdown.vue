@@ -1,5 +1,4 @@
 <script setup>
-import { is } from 'date-fns/locale';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
 

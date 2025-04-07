@@ -1,9 +1,9 @@
-import { ref, nextTick, onMounted, computed } from 'vue';
 import { list } from '@/api/friend';
-import constant from '@/utils/constant';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { storeToRefs } from 'pinia';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
+import { storeToRefs } from 'pinia';
+import { computed, nextTick, ref } from 'vue';
 
 export function useChatUtils() {
     const userStore = useUserInfoStore();
@@ -85,10 +85,6 @@ export function useChatUtils() {
             hideLoading();
         }
     };
-
-    onMounted(async () => {
-        await getFriendList();
-    });
 
     return {
         isPrivateChatEnabled,
