@@ -18,7 +18,6 @@ export function useChatUtils() {
     const isSelf = (msg) => {
         return msg.sender_name === userStore.officialProfile.nickName;
     };
-
     return {
         isSelf,
         scrollToBottom

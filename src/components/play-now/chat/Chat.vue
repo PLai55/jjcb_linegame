@@ -3,16 +3,16 @@ import FriendsList from '@/components/play-now/chat/FriendsList.vue';
 import PrivateChat from '@/components/play-now/chat/PrivateChat.vue';
 import PublicChat from '@/components/play-now/chat/PublicChat.vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
-import { defineAsyncComponent, onMounted, ref, useAttrs } from 'vue';
+import { defineAsyncComponent, onMounted, ref } from 'vue';
 import { showReminder } from '../popup/popupService';
 
-const $attrs = useAttrs();
 const props = defineProps({
     navigateToPage: Function,
-    setReturnable: Function
+    setReturnable: Function,
+    pageData: Object
 });
 
-const emit = defineEmits(['openPopupMidair']);
+const emit = defineEmits(['openPopupMidair', 'clearPageData']);
 
 const tabs = ['公頻', '私訊', '好友'];
 // 啟動聊天 WebSocket
@@ -45,8 +45,8 @@ async function connectToChat() {
 
 onMounted(() => {
     // 如果有 userData，則開啟私訊
-    if ($attrs.pageData?.userData) {
-        startPrivateChat($attrs.pageData.userData);
+    if (props.pageData?.userData) {
+        startPrivateChat(props.pageData.userData);
     }
 });
 </script>

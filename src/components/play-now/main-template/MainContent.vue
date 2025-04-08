@@ -228,6 +228,20 @@ onMounted(() => {
                                 alt=""
                             />
                         </div>
+                        <!-- 維護中 -->
+                        <div
+                            v-if="
+                                currentGameList[0].state ===
+                                constant.GameState.Disabled
+                            "
+                            class="absolute top-0 left-0 bg-gray-400/70 rounded-3xl"
+                        >
+                            <img
+                                src="@/assets/images/play-now/maintain.png"
+                                alt=""
+                                class="w-60 h-60"
+                            />
+                        </div>
                         <div
                             v-if="!isCanPlay(currentGameList[0])"
                             class="absolute right-2 bottom-0 flex items-center px-2 rounded-md bg-gradient-yellow"
@@ -271,11 +285,12 @@ onMounted(() => {
                         <!-- 維護中 -->
                         <div
                             v-if="game.state === constant.GameState.Disabled"
-                            class="absolute top-0 left-0 z-10 bg-gray-400/70 rounded-3xl"
+                            class="absolute top-0 left-0 bg-gray-400/70 rounded-3xl"
                         >
                             <img
                                 src="@/assets/images/play-now/maintain.png"
                                 alt=""
+                                class="h-28 w-28"
                             />
                         </div>
                         <!-- VIP限制 -->
