@@ -270,8 +270,7 @@ onMounted(() => {
                         </div>
                         <!-- 維護中 -->
                         <div
-                            v-if="game.state === constant.GameState.Disabled"
-                            class="absolute top-0 left-0 z-10 bg-gray-400/70 rounded-3xl"
+                            class="absolute top-0 left-0 bg-gray-400/70 rounded-3xl"
                         >
                             <img
                                 src="@/assets/images/play-now/maintain.png"
