@@ -3,7 +3,7 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 
 export function useChatUtils() {
     const userStore = useUserInfoStore();
@@ -85,6 +85,10 @@ export function useChatUtils() {
             hideLoading();
         }
     };
+
+    onMounted(async () => {
+        await getFriendList();
+    });
 
     return {
         isPrivateChatEnabled,
