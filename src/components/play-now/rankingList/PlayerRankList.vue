@@ -7,13 +7,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
-import {
-    computed,
-    defineAsyncComponent,
-    inject,
-    markRaw,
-    onMounted
-} from 'vue';
+import { computed, defineAsyncComponent, inject, markRaw } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
 import { showReminder } from '../popup/popupService';
 
@@ -125,10 +119,6 @@ async function handleClick(player) {
         });
     }
 }
-
-onMounted(async () => {
-    await getFriendList();
-});
 </script>
 
 <template>
