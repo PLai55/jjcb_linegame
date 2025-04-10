@@ -27,8 +27,10 @@ const isWinningList = computed(
                     alt=""
                     class="w-8 h-8"
                 />
-                <span v-if="isWinningList">200,000</span>
-                <span v-else>最大贏分 x 10%</span>
+                <span class="w-1/3 text-right" v-if="isWinningList">
+                    200,000
+                </span>
+                <span class="w-1/2 text-right" v-else>最大贏分 x 10%</span>
             </li>
             <li class="flex justify-between items-center text-white">
                 <img
@@ -42,8 +44,10 @@ const isWinningList = computed(
                     alt=""
                     class="w-8 h-8"
                 />
-                <span v-if="isWinningList">100,000</span>
-                <span v-else>最大贏分 x 8%</span>
+                <span class="w-1/3 text-right" v-if="isWinningList">
+                    100,000
+                </span>
+                <span class="w-1/2 text-right" v-else>最大贏分 x 8%</span>
             </li>
             <li class="flex justify-between items-center text-white">
                 <img
@@ -57,8 +61,10 @@ const isWinningList = computed(
                     alt=""
                     class="w-8 h-8"
                 />
-                <span v-if="isWinningList">50,000</span>
-                <span v-else>最大贏分 x 6%</span>
+                <span class="w-1/3 text-right" v-if="isWinningList">
+                    50,000
+                </span>
+                <span class="w-1/2 text-right" v-else>最大贏分 x 6%</span>
             </li>
         </ul>
         <p v-if="!isWinningList" class="text-white">

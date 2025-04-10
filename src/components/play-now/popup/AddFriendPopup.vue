@@ -13,8 +13,12 @@ const props = defineProps({
     searchUserName: String
 });
 
-const { isAlreadyFriend, isWaitConfirmFriend, isWaitToBeConfirmFriend } =
-    useFriendStore();
+const {
+    isAlreadyFriend,
+    isWaitConfirmFriend,
+    isWaitToBeConfirmFriend,
+    addFriend
+} = useFriendStore();
 
 const isOpen = defineModel();
 const searchExecuted = ref(false);

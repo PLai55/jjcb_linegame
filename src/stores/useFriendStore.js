@@ -1,4 +1,6 @@
-import { list } from '@/api/friend';
+// import { list } from '@/api/friend';
+import { list, add, del, confrim } from '@/api/friend';
+import { showReminder } from '@/components/play-now/popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
 import { defineStore } from 'pinia';
