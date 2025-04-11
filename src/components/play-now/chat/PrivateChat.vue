@@ -41,6 +41,7 @@ const currentPrivateChat = computed({
 
 // 取出「未知訊息」與「私頻列表」
 const unknownMessagesList = computed(() => messages.value.unknownMessages);
+
 const privateChannelList = computed(() => {
     return messages.value.privateChannel
         .map((item) => {
@@ -56,18 +57,34 @@ const privateChannelList = computed(() => {
 
 // 私訊訊息
 const privateMessages = computed(() => currentPrivateMessage.value.messages);
+// 用來放要讀取的未讀訊息變數
+const readUnknownMessageId = ref(null);
 
-// 確認陌生訊息
+//確認陌生訊息;
 const confirmNewMessage = (msg) => {
-    const payload = {
-        id: 'cwct_confirmto',
-        payload: JSON.stringify({
-            channel_id: msg.channel_id,
-            receiver_id: msg.receiver_id
-        })
-    };
-    chatStore.sendMessage(payload);
+    // console.log(' confirmNewMessage 被呼叫:');
+    // console.log(' msg 結構:', JSON.stringify(msg, null, 2));
+
+    // 物件回傳名稱為timstamp因此先暫時這樣寫
+    const messageId = msg.timestamp || msg.timstamp;
+    // if (!messageId) {
+    //     console.warn(' msg 缺少 timestamp，無法識別訊息');
+    //     return;
+    // }
+
+    readUnknownMessageId.value = messageId;
+    // console.log(' 設定 readUnknownMessageId:', readUnknownMessageId.value);
+
     currentPrivateChat.value = msg;
+    // 設定目前的私人聊天對象為選取的陌生訊息
+    // 透過額外標記控制聊天狀態：
+    // - isConfirm：對方是否已確認聊天
+    // - isLeave：對方是否已離開聊天室
+    currentPrivateChat.value = {
+        ...msg,
+        isConfirm: false,
+        isLeave: false
+    };
 };
 
 // 打開私訊
@@ -85,7 +102,10 @@ const openPrivateChat = (channelObj) => {
 };
 
 // 關閉私訊
+
 const closePrivateChat = () => {
+    console.log(' closePrivateChat 開始執行');
+
     if (currentPrivateMessage.value.channelId) {
         const payload = {
             id: 'CWCT_LEAVETO',
@@ -95,11 +115,32 @@ const closePrivateChat = () => {
         };
         chatStore.sendMessage(payload);
     }
+
+    if (readUnknownMessageId.value) {
+        // console.log(' 移除訊息 timestamp:', readUnknownMessageId.value);
+        // messages.value.unknownMessages.forEach((msg) => {
+        //     console.log(
+        //         ' comparing:',
+        //         msg.timestamp || msg.timstamp,
+        //         '===',
+        //         readUnknownMessageId.value,
+        //         (msg.timestamp || msg.timstamp) === readUnknownMessageId.value
+        //     );
+        // });
+
+        messages.value.unknownMessages = messages.value.unknownMessages.filter(
+            (msg) =>
+                (msg.timestamp || msg.timstamp) !== readUnknownMessageId.value
+        );
+    }
+
     newMessage.value = '';
     currentPrivateMessage.value.messages = [];
     currentPrivateMessage.value.isLeave = false;
     currentPrivateChat.value = null;
-
+    readUnknownMessageId.value = null;
+    currentPrivateMessage.value.isConfirm = false;
+    // 重新更新訊息列表
     getChatList();
 };
 
@@ -195,6 +236,7 @@ onMounted(() => {
                             : '對方尚未接受你的邀請 (不會收到你送出的訊息)'
                     }}
                 </p>
+
                 <div
                     v-for="(message, index) in privateMessages"
                     :key="index"
@@ -344,11 +386,6 @@ onMounted(() => {
                         @click="confirmNewMessage(unknownMsg)"
                     >
                         <div class="flex items-center">
-                            <!-- <img
-                                                :src="defaultAvatar"
-                                                alt="avatar"
-                                                class="w-12 h-12 rounded-full mr-3"
-                                            /> -->
                             <div class="flex-1">
                                 <div class="flex justify-between items-center">
                                     <span class="font-medium">

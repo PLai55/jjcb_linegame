@@ -172,8 +172,8 @@ async function handleClick(player) {
                             :src="getVIPImage(player.vip)"
                             alt=""
                         />
-                        <p class="text-shadow-bk">
-                            <span class="text-white mr-2">
+                        <p class="text-shadow-bk flex flex-col items-end">
+                            <span class="text-white">
                                 {{ player.game }}
                             </span>
                             <span class="text-yellow-400 text-lg">
@@ -214,8 +214,8 @@ async function handleClick(player) {
                             :src="getVIPImage(player.vip)"
                             alt=""
                         />
-                        <p class="text-shadow-bk">
-                            <span class="text-white mr-2">
+                        <p class="text-shadow-bk flex flex-col items-end">
+                            <span class="text-white">
                                 {{ player.game }}
                             </span>
                             <span class="text-yellow-400 text-lg">
