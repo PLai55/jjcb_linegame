@@ -131,6 +131,7 @@ async function getRankList() {
 watch(
     () => [props.activeTabProp, activeWeek.value],
     async () => {
+        myRankData.value = {}; // 清空我的資料
         await getRankList();
     },
     {
