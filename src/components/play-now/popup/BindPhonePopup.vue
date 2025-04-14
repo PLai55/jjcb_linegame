@@ -46,7 +46,7 @@ function closePopup() {
                 <p class="text-white font-bold py-4 text-center leading-8">
                     親愛的金寶：
                     <br />
-                    為確保您的帳號安全並提供更完善的服務，請立即綁定手機門號。
+                    為確保您的帳號安全以提供更完善的服務並同意告知各項相關訊息，請立即綁定手機門號。
                     <br />
                     綁定手機門號成功後，還可以領取以下好禮！
                 </p>
