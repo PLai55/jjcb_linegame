@@ -51,7 +51,12 @@ export function useAvatar() {
 
     // 暫時用seq_id 取得頭像
     const getAvatar = (id, avatarId) => {
-        if (avatarId === 998 || avatarId === 999) {
+        if (
+            avatarId === 996 ||
+            avatarId === 997 ||
+            avatarId === 998 ||
+            avatarId === 999
+        ) {
             return avatarMap[avatarId];
         }
 
