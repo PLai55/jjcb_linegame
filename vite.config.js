@@ -1,4 +1,5 @@
 import vue from '@vitejs/plugin-vue';
+import { format } from 'date-fns';
 import fs from 'fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
@@ -20,6 +21,9 @@ import { createHtmlPlugin } from 'vite-plugin-html';
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd());
+    const date = format(new Date(), 'yyyyMMdd');
+
+    const buildVersion = `${env.VITE_APP_VERSION}-${date}`;
 
     // 開發環境使用index_dev.html，生產環境使用index.html
     const htmlPath =
@@ -28,6 +32,9 @@ export default defineConfig(({ mode }) => {
             : resolve(__dirname, 'index_base.html');
 
     return {
+        define: {
+            __APP_VERSION__: JSON.stringify(env.VITE_APP_VERSION)
+        },
         root: resolve(__dirname),
         plugins: [
             vue(),
@@ -62,7 +69,12 @@ export default defineConfig(({ mode }) => {
                 template:
                     env.VITE_APP_ENV === 'production'
                         ? 'index_tracking.html'
-                        : 'index_base.html'
+                        : 'index_base.html',
+                inject: {
+                    data: {
+                        appVersion: env.VITE_APP_VERSION
+                    }
+                }
             })
             // 兩種壓縮配置，需要時才開啟
             // compression({
@@ -101,7 +113,14 @@ export default defineConfig(({ mode }) => {
             emptyOutDir: true,
             reportCompressedSize: true,
             chunkSizeWarningLimit: 3000,
-            rollupOptions: { input: htmlPath }
+            rollupOptions: {
+                input: htmlPath,
+                output: {
+                    entryFileNames: `assets/[name]-${buildVersion}.js`,
+                    chunkFileNames: `assets/[name]-${buildVersion}.js`,
+                    assetFileNames: `assets/[name]-${buildVersion}.[ext]`
+                }
+            }
         }
     };
 });
