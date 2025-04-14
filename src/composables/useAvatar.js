@@ -15,6 +15,8 @@ import avatar_img_14 from '@/assets/images/play-now/avatar_14.webp';
 import avatar_img_15 from '@/assets/images/play-now/avatar_15.webp';
 import avatar_img_16 from '@/assets/images/play-now/avatar_16.webp';
 import avatar_img_17 from '@/assets/images/play-now/avatar_17.webp';
+import avatar_img_996 from '@/assets/images/play-now/avatar_996.webp';
+import avatar_img_997 from '@/assets/images/play-now/avatar_997.webp';
 import avatar_img_998 from '@/assets/images/play-now/avatar_998.jpg';
 import avatar_img_999 from '@/assets/images/play-now/avatar_999.jpg';
 
@@ -39,6 +41,9 @@ export function useAvatar() {
         15: avatar_img_15,
         16: avatar_img_16,
         17: avatar_img_17,
+        /** 直播主頭像 */
+        996: avatar_img_996, // 金秐希
+        997: avatar_img_997, // 蘇櫻花
         /** 幣商頭像 */
         998: avatar_img_998,
         999: avatar_img_999
