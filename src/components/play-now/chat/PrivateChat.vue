@@ -57,6 +57,7 @@ const privateChannelList = computed(() => {
 
 // 私訊訊息
 const privateMessages = computed(() => currentPrivateMessage.value.messages);
+
 // 用來放要讀取的未讀訊息變數
 const readUnknownMessageId = ref(null);
 
@@ -76,15 +77,15 @@ const confirmNewMessage = (msg) => {
     // console.log(' 設定 readUnknownMessageId:', readUnknownMessageId.value);
 
     currentPrivateChat.value = msg;
-    // 設定目前的私人聊天對象為選取的陌生訊息
-    // 透過額外標記控制聊天狀態：
-    // - isConfirm：對方是否已確認聊天
-    // - isLeave：對方是否已離開聊天室
-    currentPrivateChat.value = {
-        ...msg,
-        isConfirm: false,
-        isLeave: false
+    currentPrivateMessage.value.isConfirm = true;
+    const payload = {
+        id: 'CWCT_CONFIRM_INVITE',
+        payload: JSON.stringify({
+            channel_id: msg.channel_id,
+            sender_id: userStore.officialProfile.userId
+        })
     };
+    chatStore.sendMessage(payload);
 };
 
 // 打開私訊
@@ -99,12 +100,12 @@ const openPrivateChat = (channelObj) => {
     };
     chatStore.sendMessage(payload);
     currentPrivateChat.value = channelObj;
+    currentPrivateMessage.value.isConfirm = true;
 };
 
 // 關閉私訊
-
 const closePrivateChat = () => {
-    console.log(' closePrivateChat 開始執行');
+    // console.log(' closePrivateChat 開始執行');
 
     if (currentPrivateMessage.value.channelId) {
         const payload = {
@@ -136,10 +137,10 @@ const closePrivateChat = () => {
 
     newMessage.value = '';
     currentPrivateMessage.value.messages = [];
-    currentPrivateMessage.value.isLeave = false;
     currentPrivateChat.value = null;
     readUnknownMessageId.value = null;
     currentPrivateMessage.value.isConfirm = false;
+
     // 重新更新訊息列表
     getChatList();
 };
@@ -226,15 +227,34 @@ onMounted(() => {
 
             <!-- 私訊訊息列表 -->
             <div class="px-2">
-                <p
+                <!-- <p
                     v-if="!currentPrivateMessage.isHistory"
                     class="text-sm text-gray-400 pb-1"
                 >
                     {{
                         currentPrivateMessage.isConfirm
-                            ? '對方已進入私人聊天室'
+                            ? '對方已接受邀請 現在可以開始聊天'
                             : '對方尚未接受你的邀請 (不會收到你送出的訊息)'
                     }}
+                </p> -->
+                <p
+                    v-if="!currentPrivateMessage.isHistory"
+                    class="text-sm text-gray-400 pb-1"
+                >
+                    <template v-if="isSelf(currentPrivateChat)">
+                        {{
+                            currentPrivateMessage.isConfirm
+                                ? '對方已接受邀請 現在可以開始聊天'
+                                : '對方尚未接受你的邀請 (不會收到你送出的訊息)'
+                        }}
+                    </template>
+                    <template v-else>
+                        {{
+                            currentPrivateMessage.isConfirm
+                                ? '你已接受邀請 現在可以開始聊天'
+                                : '對方尚未接受你的邀請 (不會收到你送出的訊息)'
+                        }}
+                    </template>
                 </p>
 
                 <div
