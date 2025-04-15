@@ -55,12 +55,29 @@ export const useFriendStore = defineStore('friend', () => {
         );
     }
 
-    async function addFriend(traget) {
+    async function addFriend(target) {
         try {
+            // console.log(' Target 整包資料:', target);
+            // console.log(
+            //     'Sending add friend request with:',
+            //     target.sender_name,
+            //     target.sender_id
+            // );
+
+            // console.log('Add friend payload:', {
+            //     target_nickname: target.sender_name,
+            //     target_user_id: target.sender_id
+            // });
             showLoading();
+
             const result = await add({
-                target_nickname: traget.nickname,
-                target_user_id: traget.user_id
+                // 因為target回傳結構不同,暫時先使用下面方式
+                target_nickname: target.nickname || target.sender_name,
+                target_user_id: target.user_id || target.sender_id
+                // target_nickname: target.nickname,
+                // target_user_id: target.user_id
+                // target_nickname: target.sender_name,
+                // target_user_id: target.sender_id
             });
 
             const { code } = result.data;

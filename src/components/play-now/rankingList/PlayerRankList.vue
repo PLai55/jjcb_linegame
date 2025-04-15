@@ -166,7 +166,7 @@ async function handleClick(player) {
                         </span>
                     </div>
 
-                    <div class="w-full flex justify-between items-end">
+                    <div class="w-full flex justify-between items-start">
                         <img
                             class="w-12 h-8 my-auto"
                             :src="getVIPImage(player.vip)"
@@ -208,7 +208,7 @@ async function handleClick(player) {
                         </span>
                     </div>
 
-                    <div class="w-full flex justify-between items-end">
+                    <div class="w-full flex justify-between items-start">
                         <img
                             class="w-12 h-8 my-auto"
                             :src="getVIPImage(player.vip)"

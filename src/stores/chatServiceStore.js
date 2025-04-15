@@ -46,19 +46,19 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
         // 開啟連線
         chatServiceWS.onopen = () => {
-            console.info('[ChatService]: ws connected.');
+            // console.info('[ChatService]: ws connected.');
             isConnected.value = true;
         };
 
         // 收到訊息
         chatServiceWS.onmessage = (event) => {
-            console.info('[ChatService]: ws receive new message:', event.data);
+            // console.info('[ChatService]: ws receive new message:', event.data);
             processMessage(event.data);
         };
 
         // 關閉
         chatServiceWS.onclose = () => {
-            console.info('[ChatService]: ws closed.');
+            // console.info('[ChatService]: ws closed.');
             isConnected.value = false;
             chatServiceWS = null;
         };
@@ -108,7 +108,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
     /** 處理收到的訊息 */
     function processMessage(data) {
         const msg = JSON.parse(data);
-
+        console.log('Received message id:', msg.id);
         if (msg.subject === 'error') {
             processErrorMessage(msg);
             return;
@@ -169,8 +169,14 @@ export const useChatServiceStore = defineStore('chatService', () => {
             case 'ctwc_confirmtothechannel':
                 currentPrivateMessage.channelId = channelId;
                 currentPrivateMessage.isConfirm = true;
+
                 currentPrivateMessage.isLeave = false;
                 messages.unknownMessages = [];
+                console.log('Received confirmation for channel', channelId);
+                console.log(
+                    'Updated isConfirm',
+                    currentPrivateMessage.isConfirm
+                );
                 break;
 
             // 私訊歷史訊息
@@ -193,14 +199,12 @@ export const useChatServiceStore = defineStore('chatService', () => {
             case 'cwct_confirmto':
                 currentPrivateMessage.isHistory = false;
                 currentPrivateMessage.isLeave = false;
+                currentPrivateMessage.isConfirm = true;
+
                 currentPrivateMessage.messages = [];
                 break;
             // 對方離開私聊
-            case 'ctwc_leavetochannel':
-                if (channelId === currentPrivateMessage.channelId) {
-                    currentPrivateMessage.isLeave = true;
-                }
-                break;
+
             default:
                 console.warn(
                     `[ChatService]: 未知的事件: ${msg.id}`,

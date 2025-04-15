@@ -15,7 +15,7 @@ const emit = defineEmits(['startPrivateChat']);
 const { scrollToBottom, isSelf } = useChatUtils();
 const { getAvatar } = useAvatar();
 const { isAlreadyFriend, addFriend } = useFriendStore();
-
+// const { isAlreadyFriend } = useFriendStore();
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
 const showFriendPopup = ref(false);
@@ -32,7 +32,9 @@ const isEnabledPrivateMessage = computed(() => {
 
     return myVipLevel >= 2;
 });
-
+// const addFriend = (message) => {
+//     console.log('Adding friend:', message);
+// };
 // 發送公頻訊息
 const sendPublicMessage = () => {
     const payload = {
