@@ -132,7 +132,6 @@ export const useChatServiceStore = defineStore('chatService', () => {
             case 'cwct_privatechatlist':
                 messages.privateChannel = parsePayload;
                 break;
-
             // 公頻 or 私頻訊息
             case 'ctwc_saytochannel':
                 if (channelId === 'publicChannel') {
@@ -143,14 +142,12 @@ export const useChatServiceStore = defineStore('chatService', () => {
                     }
                 }
                 break;
-
             // 公頻發話
             case 'cwct_sayto':
                 if (channelId === 'publicChannel') {
                     messages.publicChannel.push(parsePayload);
                 }
                 break;
-
             // 邀請私訊
             case 'cwct_inviteto':
                 currentPrivateMessage.channelId = channelId;
@@ -159,12 +156,10 @@ export const useChatServiceStore = defineStore('chatService', () => {
                 currentPrivateMessage.isHistory = false;
                 currentPrivateMessage.messages = [];
                 break;
-
             // 收到私訊邀請
             case 'ctwc_invitetochannel':
                 messages.unknownMessages.push(parsePayload);
                 break;
-
             // 確認接收私訊
             case 'ctwc_confirmtothechannel':
                 currentPrivateMessage.channelId = channelId;
@@ -178,7 +173,6 @@ export const useChatServiceStore = defineStore('chatService', () => {
                     currentPrivateMessage.isConfirm
                 );
                 break;
-
             // 私訊歷史訊息
             case 'cwct_privatechatcontent':
                 currentPrivateMessage.messages = parsePayload.map((msg) => {
@@ -188,7 +182,6 @@ export const useChatServiceStore = defineStore('chatService', () => {
                 });
                 currentPrivateMessage.isHistory = true;
                 break;
-
             // 自己離開私訊
             case 'cwct_leaveto':
                 currentPrivateMessage.isLeave = true;
@@ -204,7 +197,11 @@ export const useChatServiceStore = defineStore('chatService', () => {
                 currentPrivateMessage.messages = [];
                 break;
             // 對方離開私聊
-
+            case 'ctwc_leavetochannel':
+                if (channelId === currentPrivateMessage.channelId) {
+                    currentPrivateMessage.isLeave = true;
+                }
+                break;
             default:
                 console.warn(
                     `[ChatService]: 未知的事件: ${msg.id}`,

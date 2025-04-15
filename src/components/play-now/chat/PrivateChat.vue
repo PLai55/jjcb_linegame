@@ -63,29 +63,15 @@ const readUnknownMessageId = ref(null);
 
 //確認陌生訊息;
 const confirmNewMessage = (msg) => {
-    // console.log(' confirmNewMessage 被呼叫:');
-    // console.log(' msg 結構:', JSON.stringify(msg, null, 2));
-
-    // 物件回傳名稱為timstamp因此先暫時這樣寫
-    const messageId = msg.timestamp || msg.timstamp;
-    // if (!messageId) {
-    //     console.warn(' msg 缺少 timestamp，無法識別訊息');
-    //     return;
-    // }
-
-    readUnknownMessageId.value = messageId;
-    // console.log(' 設定 readUnknownMessageId:', readUnknownMessageId.value);
-
-    currentPrivateChat.value = msg;
-    currentPrivateMessage.value.isConfirm = true;
     const payload = {
-        id: 'CWCT_CONFIRM_INVITE',
+        id: 'cwct_confirmto',
         payload: JSON.stringify({
             channel_id: msg.channel_id,
-            sender_id: userStore.officialProfile.userId
+            receiver_id: msg.receiver_id
         })
     };
     chatStore.sendMessage(payload);
+    currentPrivateChat.value = msg;
 };
 
 // 打開私訊
@@ -227,7 +213,7 @@ onMounted(() => {
 
             <!-- 私訊訊息列表 -->
             <div class="px-2">
-                <!-- <p
+                <p
                     v-if="!currentPrivateMessage.isHistory"
                     class="text-sm text-gray-400 pb-1"
                 >
@@ -236,8 +222,8 @@ onMounted(() => {
                             ? '對方已接受邀請 現在可以開始聊天'
                             : '對方尚未接受你的邀請 (不會收到你送出的訊息)'
                     }}
-                </p> -->
-                <p
+                </p>
+                <!-- <p
                     v-if="!currentPrivateMessage.isHistory"
                     class="text-sm text-gray-400 pb-1"
                 >
@@ -255,7 +241,7 @@ onMounted(() => {
                                 : '對方尚未接受你的邀請 (不會收到你送出的訊息)'
                         }}
                     </template>
-                </p>
+                </p> -->
 
                 <div
                     v-for="(message, index) in privateMessages"
@@ -394,7 +380,9 @@ onMounted(() => {
 
         <!-- 若未選擇對象，顯示私訊列表(陌生訊息 & 歷史私訊) -->
         <template v-else>
-            <div class="chat-container text-white rounded overflow-y-auto">
+            <div
+                class="chat-container relative text-white rounded overflow-y-auto"
+            >
                 <div v-if="unknownMessagesList.length">
                     <div class="font-bold py-1 text-white bg-green-400">
                         未讀訊息
@@ -427,7 +415,9 @@ onMounted(() => {
                     </div>
                 </div>
                 <div v-if="privateChannelList.length">
-                    <div class="font-bold py-1 text-stone-800 bg-gray-400">
+                    <div
+                        class="font-bold py-1 sticky top-0 text-stone-800 bg-gray-400"
+                    >
                         歷史訊息
                     </div>
                     <div
@@ -456,7 +446,7 @@ onMounted(() => {
                     </div>
                     <div
                         v-if="privateChannelList.length > 10"
-                        class="flex justify-center items-center gap-x-2"
+                        class="absolute left-1/2 -translate-x-1/2 bottom-0 flex justify-center items-center gap-x-2"
                     >
                         <button
                             class="bg-gray-400 rounded-full w-6 h-6 text-coffee"
