@@ -19,7 +19,7 @@ const { officialProfile } = storeToRefs(useUserInfoStore());
 const contribution = ref(60);
 
 const handleShare = async () => {
-    const shareUrl = window.location.href; // 目前網頁網址
+    const shareUrl = import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI; // 目前網頁網址
     const shareTitle = '金金財寶娛樂城'; // 分享標題
     const shareText = `快來看看 金金財寶娛樂城！`; // 分享文字
 
@@ -31,27 +31,13 @@ const handleShare = async () => {
                 text: shareText,
                 url: shareUrl
             });
-            // console.log('分享成功');
         } catch (error) {
             console.error('分享取消或失敗:', error);
-            // 如果用戶取消分享或失敗，轉為使用 LINE 分享
-            openLineShare();
         }
     } else {
-        // 如果不支援 Web Share API，直接使用 LINE 分享
-        openLineShare();
+        copyString(`${shareText} ${shareUrl}`);
     }
 };
-
-const openLineShare = () => {
-    //const shareUrl = window.location.href;
-    //const shareText = `${userInfo.nickName} 的個人頁面`;
-    // const shareUrl = 'https://linegame.9453vip.com/';
-    // const shareText = `金金財寶娛樂城`;
-    // const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
-    // window.open(lineShareUrl, '_blank', 'width=600,height=500');
-};
-
 const copyString = (copevalue) => {
     const showCopyAlert = () => {
         const alert = document.createElement('div');

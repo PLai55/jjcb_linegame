@@ -168,7 +168,7 @@ async function handleClick(player) {
 
                     <div class="w-full flex justify-between items-end">
                         <img
-                            class="w-14"
+                            class="w-12 h-8 my-auto"
                             :src="getVIPImage(player.vip)"
                             alt=""
                         />
@@ -210,11 +210,11 @@ async function handleClick(player) {
 
                     <div class="w-full flex justify-between items-end">
                         <img
-                            class="w-14"
+                            class="w-12 h-8 my-auto"
                             :src="getVIPImage(player.vip)"
                             alt=""
                         />
-                        <p class="text-shadow-bk">
+                        <p class="text-shadow-bk text-right">
                             <span class="text-white mr-2">
                                 {{ player.game }}
                             </span>
