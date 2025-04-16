@@ -1,16 +1,19 @@
 <script setup>
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
-import { useAvatar } from '@/composables/useAvatar';
 import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { defineAsyncComponent, onMounted, ref } from 'vue';
+import { defineAsyncComponent, onMounted, computed, ref } from 'vue';
+import { useAvatarStore } from '@/stores/useAvatarStore';
+
+const avatarStore = useAvatarStore();
+
+const avatarUrl = computed(() => avatarStore.getAvatarById(3));
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
-const { getAvatar } = useAvatar();
 const { open } = usePoup();
 const { updateCoin } = useUserInfoStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
@@ -129,6 +132,9 @@ const getMyMoney = async () => {
 
 onMounted(async () => {
     emit('componentLoaded');
+    if (!avatarStore.isAvatarListFetched) {
+        await avatarStore.fetchAvatarList();
+    }
 });
 </script>
 
@@ -136,15 +142,7 @@ onMounted(async () => {
     <div class="person-info-block">
         <div class="user-box flex-1">
             <div class="user-img">
-                <img
-                    :src="
-                        getAvatar(
-                            officialProfile.seqUserId,
-                            officialProfile.avatar
-                        )
-                    "
-                    alt=""
-                />
+                <img :src="avatarUrl" alt="頭像" />
             </div>
             <div class="name-box-wrapper flex flex-col gap-y-1">
                 <!--暱稱-->

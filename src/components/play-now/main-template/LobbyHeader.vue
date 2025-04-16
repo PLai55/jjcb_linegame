@@ -28,7 +28,11 @@ import {
     shallowRef,
     watch
 } from 'vue';
+import { useAvatarStore } from '@/stores/useAvatarStore';
 
+const avatarStore = useAvatarStore();
+
+const avatarUrl = computed(() => avatarStore.getAvatarById(3));
 const { open } = usePoup();
 const item = shallowRef([
     {
@@ -358,6 +362,9 @@ onMounted(async () => {
         checkBindPhoneReminder();
         emit('componentLoaded');
     });
+    if (!avatarStore.isAvatarListFetched) {
+        await avatarStore.fetchAvatarList();
+    }
 });
 
 onActivated(() => {
@@ -376,14 +383,9 @@ onActivated(() => {
                 @click="openMyProfile"
             >
                 <img
-                    :src="
-                        getAvatar(
-                            officialProfile.seqUserId,
-                            officialProfile.avatar
-                        )
-                    "
-                    alt=""
                     class="w-full h-full rounded-full"
+                    :src="avatarUrl"
+                    alt="頭像"
                 />
             </div>
             <div class="m-0 p-0 text-left ml-[2px]">

@@ -29,3 +29,7 @@ export const paymentLog = async (params) => {
 export const modify = async (params) => {
     return fetchService.post(`${path}/modify`, params);
 };
+
+export const uploadAvatar = async (params) => {
+    return fetchService.post(`${path}/avatar`, params);
+};

@@ -13,9 +13,8 @@ const uStore = useUserInfoStore();
 const emit = defineEmits(['startPrivateChat']);
 
 const { scrollToBottom, isSelf } = useChatUtils();
-const { getAvatar } = useAvatar();
+
 const { isAlreadyFriend, addFriend } = useFriendStore();
-// const { isAlreadyFriend } = useFriendStore();
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
 const showFriendPopup = ref(false);
@@ -32,9 +31,15 @@ const isEnabledPrivateMessage = computed(() => {
 
     return myVipLevel >= 2;
 });
-// const addFriend = (message) => {
-//     console.log('Adding friend:', message);
-// };
+import { useAvatarStore } from '@/stores/useAvatarStore';
+
+const avatarStore = useAvatarStore();
+const getAvatar = (avatarId) => {
+    const url = avatarStore.getAvatarById(avatarId);
+    console.log('avatarId:', avatarId, 'url:', url);
+    return avatarStore.getAvatarById(avatarId);
+};
+
 // 發送公頻訊息
 const sendPublicMessage = () => {
     const payload = {
@@ -110,11 +115,16 @@ onMounted(async () => {
         chatStore.isFirstLoad = false;
     }
     scrollToBottom(messagesContainerRef.value);
+    if (!avatarStore.isAvatarListFetched) {
+        await avatarStore.fetchAvatarList();
+    }
+    // console.log('Loaded avatarList:', avatarStore.avatarList);
 });
 </script>
 <template>
     <div class="public-content">
         <!-- 公頻訊息列表 -->
+
         <div
             ref="messagesContainerRef"
             class="chat-container p-3"
@@ -168,11 +178,11 @@ onMounted(async () => {
                                 <img
                                     :src="
                                         getAvatar(
-                                            message.sender_seq_id,
+                                            message.sender_id,
                                             message.sender_avatar
                                         )
                                     "
-                                    alt="avatar"
+                                    alt="頭像"
                                     class="w-12 h-12 rounded-full object-cover"
                                 />
                             </div>
