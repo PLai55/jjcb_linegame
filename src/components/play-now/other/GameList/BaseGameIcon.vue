@@ -17,9 +17,10 @@ const { isCanPlay, goToGame, experienceGame } = useGameList();
 <template>
     <div class="col-span-2 row-span-2">
         <div
+            class="relative transition-all duration-500"
             :class="[
                 gameList[0].state === constant.GameState.Enabled
-                    ? 'cursor-pointer  hover:-translate-y-2'
+                    ? 'cursor-pointer hover:-translate-y-2'
                     : 'cursor-not-allowed'
             ]"
             @click="goToGame(gameList[0])"
