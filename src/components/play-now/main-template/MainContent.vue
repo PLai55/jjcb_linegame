@@ -198,10 +198,15 @@ onMounted(() => {
             </ul>
             <div
                 v-if="gameList.length"
-                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 px-2 mb-20"
+                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 mb-20"
             >
-                <!-- 特大圖片 -->
-                <div class="col-span-2 row-span-2">
+                <div
+                    :class="[
+                        currentGame.type === constant.GameType.Chess
+                            ? 'col-span-3 row-span-2'
+                            : 'col-span-2 row-span-2'
+                    ]"
+                >
                     <div
                         class="relative hover:-translate-y-2 transition-all duration-500"
                         :class="[
@@ -212,11 +217,19 @@ onMounted(() => {
                         ]"
                         @click="goToGame(currentGameList[0])"
                     >
+                        <!-- 橫向圖片 -->
                         <img
+                            v-if="currentGame.type === constant.GameType.Chess"
+                            :src="currentGameList[0].image_width"
+                            alt=""
+                            class="rounded-3xl"
+                        />
+                        <!-- 大圖片 -->
+                        <img
+                            v-else
                             :src="currentGameList[0].image"
                             alt=""
-                            loading="eager"
-                            class="w-60 h-60 game-icon"
+                            class="w-60 h-60 game-icon rounded-3xl"
                         />
                         <div
                             v-if="currentGameList[0].type === experienceGame"
@@ -237,6 +250,15 @@ onMounted(() => {
                             class="absolute top-0 left-0 bg-gray-400/70 rounded-3xl"
                         >
                             <img
+                                v-if="
+                                    currentGame.type === constant.GameType.Chess
+                                "
+                                src="@/assets/images/play-now/maintain_horizon.webp"
+                                alt=""
+                                class="h-fit"
+                            />
+                            <img
+                                v-else
                                 src="@/assets/images/play-now/maintain.png"
                                 alt=""
                                 class="w-60 h-60"
