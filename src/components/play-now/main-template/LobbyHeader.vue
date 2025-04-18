@@ -5,9 +5,9 @@ import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import BindPhonePopup from '@/components/play-now/popup/BindPhonePopup.vue';
 import FortuneGoldPopup from '@/components/play-now/popup/FortuneGoldPopup.vue';
-import { useAvatar } from '@/composables/useAvatar';
 import { useLocalStorage } from '@/composables/useLocalStorage';
 import { usePoup } from '@/composables/usePopup';
+import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMPlay, BGMStop, isBGMPlaying } from '@/utils/bgmManager';
 import {
@@ -28,6 +28,8 @@ import {
     shallowRef,
     watch
 } from 'vue';
+
+const { fetchAvatarList, getAvatar } = useAvatarStore();
 
 const { open } = usePoup();
 const item = shallowRef([
@@ -53,7 +55,6 @@ const item = shallowRef([
 const emit = defineEmits(['componentLoaded']);
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
-const { getAvatar } = useAvatar();
 const showPopup = ref(false);
 const currentTitle = ref(null);
 const currentTitleText = ref(null);
@@ -353,6 +354,7 @@ onMounted(async () => {
         showRefreshToast();
     }, 1000);
 
+    await fetchAvatarList();
     await refreshCoin();
     nextTick(() => {
         checkBindPhoneReminder();
@@ -376,14 +378,14 @@ onActivated(() => {
                 @click="openMyProfile"
             >
                 <img
+                    class="w-full h-full rounded-full"
                     :src="
                         getAvatar(
                             officialProfile.seqUserId,
                             officialProfile.avatar
                         )
                     "
-                    alt=""
-                    class="w-full h-full rounded-full"
+                    alt="頭像"
                 />
             </div>
             <div class="m-0 p-0 text-left ml-[2px]">
@@ -420,7 +422,6 @@ onActivated(() => {
                     </div>
                     <div class="money01 min-w-0 truncate">
                         <NumberCounter :end="officialProfile.amountPay" />
-                        <!-- {{ formatWithCommas(officialProfile.amountPay) }} -->
                     </div>
                 </div>
                 <div class="user-money h-5 flex items-center w-full relative">
@@ -433,7 +434,6 @@ onActivated(() => {
                         </div>
                         <div class="money02 min-w-0 truncate">
                             <NumberCounter :end="officialProfile.amountFree" />
-                            <!-- {{ formatWithCommas(officialProfile.amountFree) }} -->
                         </div>
                     </div>
                     <div v-if="officialProfile.isFortuneGold" class="w-full">

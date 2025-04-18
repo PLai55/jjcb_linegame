@@ -1,8 +1,8 @@
 <script setup>
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
-import { useAvatar } from '@/composables/useAvatar';
 import { usePoup } from '@/composables/usePopup';
+import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
@@ -10,11 +10,10 @@ import { defineAsyncComponent, onMounted, ref } from 'vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
-const { getAvatar } = useAvatar();
 const { open } = usePoup();
 const { updateCoin } = useUserInfoStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
-
+const { getAvatar } = useAvatarStore();
 // 顯示ID、貢獻度及VIP等級
 const contribution = ref(60);
 
@@ -143,7 +142,7 @@ onMounted(async () => {
                             officialProfile.avatar
                         )
                     "
-                    alt=""
+                    alt="頭像"
                 />
             </div>
             <div class="name-box-wrapper flex flex-col gap-y-1">

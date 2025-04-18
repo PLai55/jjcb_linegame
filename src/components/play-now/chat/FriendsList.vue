@@ -1,9 +1,9 @@
 <script setup>
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { showReminder } from '@/components/play-now/popup/popupService';
-import { useAvatar } from '@/composables/useAvatar';
 import { usePoup } from '@/composables/usePopup';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
@@ -11,7 +11,7 @@ import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
 
-const { getAvatar } = useAvatar();
+const { getAvatar } = useAvatarStore();
 
 const props = defineProps({
     navigateToPage: Function,

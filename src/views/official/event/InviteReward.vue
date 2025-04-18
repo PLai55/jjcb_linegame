@@ -4,8 +4,8 @@ import EventRewrdTable from '@/components/official/event/EventRewrdTable.vue';
 import EventTimeRange from '@/components/official/event/EventTimeRange.vue';
 import SectionContent from '@/components/official/event/SectionContent.vue';
 import Pagination from '@/components/official/Pagination.vue';
-import { useAvatar } from '@/composables/useAvatar';
 import { useClipboard } from '@/composables/useClipboard';
+import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { format } from 'date-fns';
@@ -84,7 +84,7 @@ const events = [
     }
 ];
 
-const { getAvatar } = useAvatar();
+const { getAvatar } = useAvatarStore();
 const { copyToClipboard } = useClipboard();
 const { isLoggin, officialProfile } = storeToRefs(useUserInfoStore());
 
@@ -247,7 +247,7 @@ onMounted(async () => {
                                 <img
                                     alt=""
                                     class="w-16 xs:w-fit h-16 border border-white rounded-full p-0.5"
-                                    :src="getAvatar(f.avatar, f.user_seq_id)"
+                                    :src="getAvatar(f.user_seq_id, f.avatar)"
                                 />
                                 <div class="flex flex-col">
                                     <span class="text-left font-bold">

@@ -1,7 +1,7 @@
 <script setup>
-import { useAvatar } from '@/composables/useAvatar';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format, fromUnixTime, getTime, parseISO } from 'date-fns';
@@ -9,7 +9,7 @@ import { storeToRefs } from 'pinia';
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 const { isSelf, scrollToBottom } = useChatUtils();
-const { getAvatar } = useAvatar();
+const { getAvatar } = useAvatarStore();
 
 const emit = defineEmits(['startPrivateChat']);
 const props = defineProps({
@@ -223,26 +223,6 @@ onMounted(() => {
                             : '對方尚未接受你的邀請 (不會收到你送出的訊息)'
                     }}
                 </p>
-                <!-- <p
-                    v-if="!currentPrivateMessage.isHistory"
-                    class="text-sm text-gray-400 pb-1"
-                >
-                    <template v-if="isSelf(currentPrivateChat)">
-                        {{
-                            currentPrivateMessage.isConfirm
-                                ? '對方已接受邀請 現在可以開始聊天'
-                                : '對方尚未接受你的邀請 (不會收到你送出的訊息)'
-                        }}
-                    </template>
-                    <template v-else>
-                        {{
-                            currentPrivateMessage.isConfirm
-                                ? '你已接受邀請 現在可以開始聊天'
-                                : '對方尚未接受你的邀請 (不會收到你送出的訊息)'
-                        }}
-                    </template>
-                </p> -->
-
                 <div
                     v-for="(message, index) in privateMessages"
                     :key="index"
