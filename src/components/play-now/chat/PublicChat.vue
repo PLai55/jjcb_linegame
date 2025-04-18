@@ -166,7 +166,7 @@ onMounted(async () => {
                                 <img
                                     :src="
                                         getAvatar(
-                                            message.sender_id,
+                                            message.sender_seq_id,
                                             message.sender_avatar
                                         )
                                     "
