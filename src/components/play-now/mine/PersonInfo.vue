@@ -2,22 +2,18 @@
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
 import { usePoup } from '@/composables/usePopup';
+import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { defineAsyncComponent, onMounted, computed, ref } from 'vue';
-import { useAvatarStore } from '@/stores/useAvatarStore';
-
-const avatarStore = useAvatarStore();
-
-const avatarUrl = computed(() => avatarStore.getAvatarById(3));
+import { defineAsyncComponent, onMounted, ref } from 'vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
 const { open } = usePoup();
 const { updateCoin } = useUserInfoStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
-
+const { getAvatar } = useAvatarStore();
 // 顯示ID、貢獻度及VIP等級
 const contribution = ref(60);
 
@@ -139,7 +135,15 @@ onMounted(async () => {
     <div class="person-info-block">
         <div class="user-box flex-1">
             <div class="user-img">
-                <img :src="avatarUrl" alt="頭像" />
+                <img
+                    :src="
+                        getAvatar(
+                            officialProfile.seqUserId,
+                            officialProfile.avatar
+                        )
+                    "
+                    alt="頭像"
+                />
             </div>
             <div class="name-box-wrapper flex flex-col gap-y-1">
                 <!--暱稱-->

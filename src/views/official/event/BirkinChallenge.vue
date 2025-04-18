@@ -5,14 +5,14 @@ import EventNote from '@/components/official/event/EventNote.vue';
 import EventPharse from '@/components/official/event/EventPharse.vue';
 import EventTimeRange from '@/components/official/event/EventTimeRange.vue';
 import SectionContent from '@/components/official/event/SectionContent.vue';
-import { useAvatar } from '@/composables/useAvatar';
+import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
 import constant from '@/utils/constant';
 import { endOfDay, format, startOfDay } from 'date-fns';
 import { Flame } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { computed, onMounted, reactive, ref, watch } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
 
 const events = [
     {
@@ -44,7 +44,7 @@ const events = [
     }
 ];
 const uStore = useUserInfoStore();
-const { getAvatar } = useAvatar();
+const { getAvatar } = useAvatarStore();
 
 const { isLoggin } = storeToRefs(uStore);
 const activePhase = ref(null);
@@ -413,12 +413,6 @@ watch(
         }
     }
 );
-
-onMounted(async () => {
-    // if (isLoggin.value) {
-    //     await getFriendList();
-    // }
-});
 </script>
 <template>
     <section class="2xl:w-4/5 flex flex-col xl:flex-row mx-auto gap-x-4 px-4">

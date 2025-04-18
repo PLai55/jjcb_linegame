@@ -1,6 +1,9 @@
 <script setup>
 import BaseList from '@/components/official/BaseList.vue';
-import { ref, watch } from 'vue';
+import { useAvatarStore } from '@/stores/useAvatarStore';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
+import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 const eventList = [
@@ -23,7 +26,8 @@ const eventList = [
 
 const router = useRouter();
 const route = useRoute();
-
+const { isLoggin } = storeToRefs(useUserInfoStore());
+const { fetchAvatarList } = useAvatarStore();
 const activeEvent = ref(null);
 
 watch(
@@ -51,6 +55,12 @@ watch(
     },
     { immediate: true }
 );
+
+onMounted(async () => {
+    if (isLoggin.value) {
+        await fetchAvatarList();
+    }
+});
 </script>
 <template>
     <section class="flex flex-col gap-y-4">

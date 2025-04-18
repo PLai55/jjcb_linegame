@@ -1,10 +1,10 @@
 <script setup>
-import { useAvatar } from '@/composables/useAvatar';
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
 
+import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 
 const chatStore = useChatServiceStore();
@@ -13,7 +13,7 @@ const uStore = useUserInfoStore();
 const emit = defineEmits(['startPrivateChat']);
 
 const { scrollToBottom, isSelf } = useChatUtils();
-
+const { getAvatar } = useAvatarStore();
 const { isAlreadyFriend, addFriend } = useFriendStore();
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
@@ -31,14 +31,6 @@ const isEnabledPrivateMessage = computed(() => {
 
     return myVipLevel >= 2;
 });
-import { useAvatarStore } from '@/stores/useAvatarStore';
-
-const avatarStore = useAvatarStore();
-const getAvatar = (avatarId) => {
-    const url = avatarStore.getAvatarById(avatarId);
-    console.log('avatarId:', avatarId, 'url:', url);
-    return avatarStore.getAvatarById(avatarId);
-};
 
 // 發送公頻訊息
 const sendPublicMessage = () => {

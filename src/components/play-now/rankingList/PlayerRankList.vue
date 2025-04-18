@@ -1,7 +1,7 @@
 <script setup>
-import { useAvatar } from '@/composables/useAvatar';
 import { usePoup } from '@/composables/usePopup';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
@@ -42,7 +42,7 @@ const navigateToPage = inject('navigateToPage');
 const setReturnable = inject('setReturnable');
 
 const { open } = usePoup();
-const { getAvatar } = useAvatar();
+const { getAvatar } = useAvatarStore();
 const { isAlreadyFriend } = useFriendStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const chatStore = useChatServiceStore();
