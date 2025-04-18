@@ -132,9 +132,6 @@ const getMyMoney = async () => {
 
 onMounted(async () => {
     emit('componentLoaded');
-    if (!avatarStore.isAvatarListFetched) {
-        await avatarStore.fetchAvatarList();
-    }
 });
 </script>
 

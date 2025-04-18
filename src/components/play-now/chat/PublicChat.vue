@@ -115,10 +115,6 @@ onMounted(async () => {
         chatStore.isFirstLoad = false;
     }
     scrollToBottom(messagesContainerRef.value);
-    if (!avatarStore.isAvatarListFetched) {
-        await avatarStore.fetchAvatarList();
-    }
-    // console.log('Loaded avatarList:', avatarStore.avatarList);
 });
 </script>
 <template>
