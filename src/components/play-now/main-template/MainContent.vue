@@ -46,34 +46,47 @@ const gameTypeList = computed(() => {
 });
 
 const currentGameList = computed(() => {
+    const type = currentGame.value.type;
     // 預設全部遊戲
-    if (currentGame.value.type === constant.GameType.All) {
+    if (type === constant.GameType.All) {
         return gameList.value;
     }
 
-    // 體驗遊戲
-    if (currentGame.value.type === experienceGame) {
-        return gameList.value.filter((game) => game.type === experienceGame);
+    // 體驗遊戲 || 電子遊戲
+    if (type === experienceGame || type === constant.GameType.Electronic) {
+        return gameList.value.filter((game) => game.type === type);
     }
 
-    // 電子遊戲
-    const electronicGame = constant.GameType.Electronic;
-    if (currentGame.value.type === electronicGame) {
-        return gameList.value.filter((game) => game.type === electronicGame);
-    }
+    // // 電子遊戲
+    // const electronicGame = constant.GameType.Electronic;
+    // if (type === electronicGame) {
+    //     return gameList.value.filter((game) => game.type === electronicGame);
+    // }
 
     // 棋牌類 顯示棋牌+真人遊戲
-    const ChessGame = constant.GameType.Chess;
-    if (currentGame.value.type === ChessGame) {
-        return gameList.value.filter(
-            (game) =>
-                game.type === ChessGame || game.type === constant.GameType.Real
+    if (type === constant.GameType.Chess) {
+        return gameList.value.filter((game) =>
+            [constant.GameType.Chess, constant.GameType.Real].includes(
+                game.type
+            )
         );
     }
 
-    return gameList.value.filter(
-        (game) => game.type === currentGame.value.type
-    );
+    return gameList.value.filter((game) => game.type === type);
+});
+
+const smallIconGameList = computed(() => {
+    const type = currentGame.value.type;
+    const list = currentGameList.value.slice(1);
+
+    if (type === constant.GameType.Chess) {
+        return list.filter((game) => !game.image_width);
+    }
+
+    if (type === constant.GameType.All) {
+        return list;
+    }
+    return list.filter((game) => !game.image_width);
 });
 
 const getGameList = async () => {
@@ -190,7 +203,7 @@ onMounted(() => {
                 <!-- 其他類別 -->
                 <BaseGameIcon v-else :gameList="currentGameList" />
                 <!-- 其他小圖片 -->
-                <div v-for="game in currentGameList.slice(1)" :key="game.id">
+                <div v-for="game in smallIconGameList" :key="game.id">
                     <div
                         class="relative transition-all duration-500"
                         :class="[
