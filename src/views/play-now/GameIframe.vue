@@ -67,9 +67,9 @@ const getGameEnterance = async () => {
 
         const result = await api.getGameTicket(params);
         const { url } = result.data.data;
+
         if (url) {
             BGMStop();
-
             await api.enterGame();
             activeGame.id = id;
             activeGame.url = url;
