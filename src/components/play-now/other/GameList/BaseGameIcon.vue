@@ -31,6 +31,7 @@ const { isCanPlay, goToGame, experienceGame } = useGameList();
             <!-- 維護中 -->
             <Maintain
                 v-if="gameList[0].state === constant.GameState.Disabled"
+                class="w-full"
             />
             <!-- VIP鎖定 -->
             <VIPLock

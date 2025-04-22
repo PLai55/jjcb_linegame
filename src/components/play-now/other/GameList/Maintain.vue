@@ -4,7 +4,7 @@
         <img
             src="@/assets/images/play-now/maintain.png"
             alt=""
-            class="h-28 w-28"
+            :class="$attrs.class"
         />
     </div>
 </template>
