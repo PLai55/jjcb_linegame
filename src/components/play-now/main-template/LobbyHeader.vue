@@ -3,6 +3,7 @@ import { exchangeCoin } from '@/api/game';
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
+import Mine from '@/components/play-now/mine/Mine.vue';
 import BindPhonePopup from '@/components/play-now/popup/BindPhonePopup.vue';
 import FortuneGoldPopup from '@/components/play-now/popup/FortuneGoldPopup.vue';
 import { useLocalStorage } from '@/composables/useLocalStorage';
@@ -327,7 +328,9 @@ const checkBindPhoneReminder = () => {
 
     const reminderData = JSON.parse(localStorage.getItem('bindPhoneReminder'));
     if (!reminderData) {
-        open(BindPhonePopup);
+        open(BindPhonePopup, {
+            onOpenMine: () => openPopup(Mine)
+        });
         return;
     }
 
