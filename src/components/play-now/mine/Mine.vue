@@ -2,31 +2,19 @@
 import { onMounted, ref, watch } from 'vue';
 // Router & Methods
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
-import { useRouter } from 'vue-router';
 
-// Components
-import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
-
-// My Profile 個人中心 '/mine/my-profile/PersonInfo';
-import PersonInfo from '@/components/play-now/mine/PersonInfo.vue';
-import PhoneVerify from '@/components/play-now/mine/PhoneVerify';
-
-// 儲值 Log 遊戲明細
-import PaymentLog from '@/components/play-now/mine/PaymentLog';
-// Game Log 遊戲明細
-import GameLog from '@/components/play-now/mine/GameLog';
+// MyGuild我的公會 '/mine/MyGuild';
+import MyGuild from '@/components/play-now/mine/MyGuild.vue';
+import GuildRules from '@/components/play-now/mine/GuildRules.vue';
 
 // Vue Hooks Loading
 import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/composables/useLoading';
 
-import { logout } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
-
-const uStore = useUserInfoStore();
 
 const loading = ref(true);
 
@@ -52,18 +40,19 @@ const activeTab = ref(props.activeTabProp);
 const register = (tabNumber) => {
     switch (tabNumber) {
         case 0:
-            registerChild('personInfo');
+            registerChild('MyGuild');
             registerChild('accountInfo');
             registerChild('phoneVerify');
             break;
         case 1:
-            registerChild('gameLog');
+            registerChild('paymentLog');
+
             break;
         case 2:
-            registerChild('paymentLog');
+            registerChild('gameLog');
             break;
         default:
-            registerChild('personInfo');
+            registerChild('MyGuild');
             registerChild('accountInfo');
             registerChild('phoneVerify');
     }
@@ -94,32 +83,9 @@ watch(
     }
 );
 
-// 登出並導航至登入頁
-const router = useRouter();
-const userLogout = async () => {
-    try {
-        const { token } = uStore.officialProfile;
-        const params = {
-            amount_free: 0,
-            amount_pay: 0,
-            token: token,
-            trace_id: ''
-        };
-
-        const reuslt = confirm('確定要登出嗎？');
-        if (reuslt) {
-            await logout(params);
-            uStore.userLogout();
-            router.push('/play-now');
-        }
-    } catch (err) {
-        console.error(err);
-    }
-};
-
 watch(isLoaded, (newValue) => {
     if (newValue) {
-        // 初始預設 My Profile 的所有組件都加載完成
+        // 初始預設 MyGuild的所有組件都加載完成
         setTimeout(() => {
             loading.value = false;
         }, 700); // 強制顯示 Loading 動畫，至少播放 700 毫秒
@@ -133,39 +99,19 @@ onMounted(async () => {
 
 <template>
     <div class="max-w-[430px] px-[30px] content-wrapper">
-        <!-- v1個人中心 -->
         <div>
             <div v-if="activeTab === 0">
-                <PersonInfo
-                    @componentLoaded="setChildLoaded('personInfo')"
+                <MyGuild
+                    @componentLoaded="setChildLoaded('MyGuild')"
                     @openPopupMidair="openPopupMidair"
                 />
-                <!-- 綁定手機號 -->
-                <PhoneVerify @componentLoaded="setChildLoaded('phoneVerify')" />
-
-                <!-- 登入及刪除 -->
-                <div
-                    class="flex justify-center items-center flex-row mt-6 gap-6"
-                >
-                    <div>
-                        <GenericBtn
-                            :size="`small`"
-                            :text="`登出`"
-                            :color="`goldBorderPurple`"
-                            :borderColor="`#f4b63f`"
-                            :btnFn="userLogout"
-                        />
-                    </div>
-                </div>
             </div>
-        </div>
-
-        <!-- 遊戲明細 -->
-        <div v-if="activeTab === 1">
-            <GameLog @componentLoaded="setChildLoaded('gameLog')" />
-        </div>
-        <div v-if="activeTab === 2">
-            <PaymentLog @componentLoaded="setChildLoaded('paymentLog')" />
+            <div v-else-if="activeTab === 1">
+                <GuildRules
+                    @componentLoaded="setChildLoaded('GuildRules')"
+                    @openPopupMidair="openPopupMidair"
+                />
+            </div>
         </div>
     </div>
 

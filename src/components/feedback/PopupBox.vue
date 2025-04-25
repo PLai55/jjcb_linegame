@@ -147,7 +147,7 @@ watch(
 
                     <div
                         v-if="isTitleArray"
-                        class="relative h-[90px] w-full mx-auto flex justify-center items-center gap-2"
+                        class="relative h-[90px] w-full mx-auto flex justify-around items-center gap-2"
                         :style="{ marginTop: `${title ? '20px' : '0'}` }"
                     >
                         <div
@@ -157,7 +157,7 @@ watch(
                                 active: index === activeIndex,
                                 normal: index !== activeIndex
                             }"
-                            class="hover: cursor-pointer"
+                            class="hover: cursor-pointer whitespace-nowrap"
                             @click="setActiveIndex(index)"
                         >
                             <span
@@ -167,7 +167,6 @@ watch(
                                 {{ title }}
                             </span>
                         </div>
-                        <div class="divider absolute bottom-0" />
                     </div>
                 </div>
 

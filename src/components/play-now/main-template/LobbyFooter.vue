@@ -61,12 +61,13 @@ const menuItems = shallowRef([
         vip: 0
     },
     {
-        icon: 'profile',
-        text: '我的',
+        icon: 'guild',
+        text: '公會',
         content: defineAsyncComponent(
             () => import('@/components/play-now/mine/Mine.vue')
         ),
-        title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
+        title: ['我的公會', '公會聲明'],
+
         defaultActiveIndex: 0,
         vip: 0
     }
@@ -227,7 +228,7 @@ onMounted(async () => {
 <template>
     <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
         <div class="flex flex-col gap-y-8 absolute right-0 bottom-20">
-            <OpenMoneyTree />
+            <!-- <OpenMoneyTree /> -->
             <OpenChatButton @open-chat="openPopup(chatItem)" />
         </div>
         <div class="footer-menu w-full h-[70px] relative bg-top-center">

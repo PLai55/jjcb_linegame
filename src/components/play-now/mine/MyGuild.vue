@@ -1,21 +1,17 @@
 <script setup>
-import NumberCounter from '@/components/data-entry/NumberCounter.vue';
-import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
-import { usePoup } from '@/composables/usePopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { defineAsyncComponent, onMounted, ref } from 'vue';
+import { defineAsyncComponent, inject, onMounted, ref } from 'vue';
+import { title } from 'vue-carousel-3d';
+
+const navigateToPage = inject('navigateToPage');
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
-const { open } = usePoup();
-const { updateCoin } = useUserInfoStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { getAvatar } = useAvatarStore();
 // 顯示ID、貢獻度及VIP等級
-const contribution = ref(60);
 
 const handleShare = async () => {
     const shareUrl = import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI; // 目前網頁網址
@@ -37,93 +33,14 @@ const handleShare = async () => {
         copyString(`${shareText} ${shareUrl}`);
     }
 };
-const copyString = (copevalue) => {
-    const showCopyAlert = () => {
-        const alert = document.createElement('div');
-        alert.className = 'copy-alert';
-        alert.textContent = '複製成功';
-        alert.style.cssText = `
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(0, 0, 0, 0.8);
-      color: white;
-      padding: 10px 20px;
-      border-radius: 4px;
-      z-index: 9999;
-    `;
 
-        document.body.appendChild(alert);
-
-        setTimeout(() => {
-            alert.remove();
-        }, 1500);
-    };
-
-    const textToCopy = copevalue;
-
-    if (navigator.clipboard) {
-        navigator.clipboard
-            .writeText(textToCopy)
-            .then(() => {
-                // console.log('複製成功');
-                showCopyAlert();
-            })
-            .catch((err) => {
-                console.error('複製失敗:', err);
-            });
-    } else {
-        // Fallback for older browsers
-        const textarea = document.createElement('textarea');
-        textarea.value = textToCopy;
-        textarea.style.position = 'fixed';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.select();
-
-        try {
-            document.execCommand('copy');
-            // console.log('複製成功');
-            showCopyAlert();
-        } catch (err) {
-            console.error('複製失敗:', err);
-        } finally {
-            document.body.removeChild(textarea);
-        }
-    }
-};
-
-const openContributionInfo = () => {
-    emit(
-        'openPopupMidair',
-        '貢獻度說明',
-        defineAsyncComponent(
-            () => import('@/components/play-now/mine/ContributionInfo.vue'),
-            {
-                isOpen: true
-            }
-        )
-    );
-};
-
-const getMyMoney = async () => {
-    try {
-        const refreshIcon = document.querySelector('.refresh svg');
-        if (refreshIcon) {
-            refreshIcon.classList.add('rotate-animation');
-            officialProfile.value.amountPay = 0;
-        }
-
-        await updateCoin();
-        setTimeout(() => {
-            if (refreshIcon) {
-                refreshIcon.classList.remove('rotate-animation');
-            }
-        }, 1000);
-    } catch (error) {
-        console.error('Fetching API Error:', error);
-    }
+const openMemberList = () => {
+    navigateToPage({
+        content: defineAsyncComponent(
+            () => import('@/components/play-now/GuildMemberList.vue')
+        ),
+        title: ['最後登入', '今日', '昨日', '本周', '上週', '本月']
+    });
 };
 
 onMounted(async () => {
@@ -146,107 +63,75 @@ onMounted(async () => {
                 />
             </div>
             <div class="name-box-wrapper flex flex-col gap-y-1">
-                <!--暱稱-->
                 <div class="name-box">
                     <div class="w-full flex flex-col gap-y-2 items-start">
+                        <div class="text-white flex font-stretch-90 w-full">
+                            {{ officialProfile.nickName }}
+                        </div>
                         <div class="flex items-center justify-between w-full">
-                            <button
-                                class="user-level h-[24px] text-[#452201] text-sm font-extrabold pt-0 px-[8px] rounded-[4px]"
-                                :onclick="
-                                    () => {
-                                        emit(
-                                            'openPopupMidair',
-                                            'VIP',
-                                            defineAsyncComponent(
-                                                () =>
-                                                    import(
-                                                        '@/components/play-now/vip/VipInfo.vue'
-                                                    )
-                                            )
-                                        );
-                                    }
-                                "
-                            >
-                                VIP{{ officialProfile.vip }}
-                            </button>
+                            <span class="text-[#FFC100]">等級3</span>
+
                             <div
                                 class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
                                 @click="handleShare"
                             >
-                                <div class="text">
-                                    <Share2 :size="18" />
-                                    分享
-                                </div>
-                            </div>
-                        </div>
-                        <div class="text-white flex font-stretch-90 w-full">
-                            {{ officialProfile.nickName }}
-                            <div class="flex items-center gap-x-4 ml-auto">
-                                <Files
-                                    class="inline cursor-pointer"
-                                    :size="16"
-                                    @click="
-                                        copyString(officialProfile.nickName)
-                                    "
-                                />
-                                <SquarePen
-                                    v-if="officialProfile.modifyCount === 0"
-                                    :size="16"
-                                    class="cursor-pointer"
-                                    @click="open(EditNickNamePopup)"
-                                />
+                                <div class="text">分享</div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="text-white flex items-center font-light text-sm">
-                    UID: {{ officialProfile.seqUserId }}
-                    <Files
-                        class="inline cursor-pointer ml-auto"
-                        :size="16"
-                        @click="copyString(officialProfile.seqUserId)"
-                    />
-                </div>
-                <!--貢獻度-->
-                <div
-                    class="text-white font-light text-sm flex gap-x-2 items-center"
-                >
-                    貢獻度: {{ contribution }}
-                    <button @click="openContributionInfo">
-                        <Info
-                            class="inline w-4 ml-1"
-                            stroke="#eeb931"
-                            stroke-width="3"
-                        />
-                    </button>
-                </div>
-                <!--邀請碼-->
-                <div
-                    class="text-white font-light text-sm flex gap-x-2 items-center"
-                >
-                    邀請碼: {{ officialProfile.inviteCode }}
-                    <Files
-                        class="inline cursor-pointer ml-auto"
-                        :size="16"
-                        @click="copyString(officialProfile.inviteCode)"
-                    />
-                </div>
             </div>
         </div>
     </div>
-    <div class="account-info-box">
-        <div class="info-header">
-            <div>寶幣</div>
-        </div>
-        <div class="info-content">
-            <div class="my-money font-stretch-90">
-                <NumberCounter :end="officialProfile.amountPay" />
-                <div class="refresh cursor-pointer" @click="getMyMoney">
-                    <RefreshCcw />
+    <div class="w-full bg-[#fff] py-[15px] rounded-[10px] mb-[20px] px-[5px]">
+        <p class="text-left text-[#000] mb-[10px] text-[13px]">
+            歡迎加入公會，有任何金幣需求 請洽詢會長
+        </p>
+        <p class="text-left text-[#000] mb-[10px] text-[13px]">
+            每週貢獻最高者額外返還30%金幣
+        </p>
+    </div>
+    <div class="w-full bg-[#fff] py-[15px] rounded-[10px] mb-[20px] px-[5px]">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center gap-[10px]">
+                <div>
+                    <img
+                        class="w-[30px]"
+                        src="@/assets/images/play-now/icon_top1.webp"
+                        alt=""
+                    />
+                </div>
+                <div>
+                    <p class="text-[14px]">公會金庫累積金幣</p>
+                    <p class="text-left text-[14px]">3,200,000.00</p>
                 </div>
             </div>
+            <div
+                class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px]"
+            >
+                捐獻
+            </div>
         </div>
+    </div>
+    <div class="w-full bg-[#fff] py-[15px] px-[5px] rounded-[10px] mb-[20px]">
+        <div class="flex justify-between text-[#000] text-[14px]">
+            <div>會長</div>
+            <div>金大俠</div>
+        </div>
+        <div class="flex justify-between text-[#000] text-sm">
+            <div>副會長</div>
+            <div>卡波耶拉</div>
+        </div>
+        <div class="flex justify-between text-[#000] text-sm">
+            <div>公會人數</div>
+            <div>30/100</div>
+        </div>
+    </div>
+    <div
+        class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer"
+        @click="openMemberList"
+    >
+        會員列表
     </div>
 </template>
 
@@ -254,12 +139,11 @@ onMounted(async () => {
 .person-info-block {
     display: flex;
     justify-content: space-between;
-    /* align-items: center; */
     flex-direction: row;
     position: relative;
     padding-bottom: 30px;
 
-    &::before {
+    /* &::before {
         content: '';
         position: absolute;
         display: block;
@@ -273,7 +157,7 @@ onMounted(async () => {
             #bc805d,
             rgba(255, 255, 255, 0)
         );
-    }
+    } */
 
     .user-box {
         display: flex;

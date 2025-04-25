@@ -9,6 +9,7 @@ import gift from '@/assets/images/play-now/icon-bottom-gift.webp';
 import mail from '@/assets/images/play-now/icon-bottom-mail.webp';
 import profile from '@/assets/images/play-now/icon-bottom-profile.webp';
 import shop from '@/assets/images/play-now/icon-bottom-shop.webp';
+import guild from '@/assets/images/play-now/icon-bottom-guild.webp';
 import { computed } from 'vue';
 
 const props = defineProps({
@@ -33,7 +34,8 @@ const iconSource = computed(() => {
         chat: chat,
         profile: profile,
         shop: shop,
-        mail: mail
+        mail: mail,
+        guild: guild
     };
 
     return sources[props.target];
