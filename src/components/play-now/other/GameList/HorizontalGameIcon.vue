@@ -4,7 +4,7 @@ import constant from '@/utils/constant';
 
 import { computed } from 'vue';
 import ExperienceTag from './ExperienceTag.vue';
-import Maintain from './Maintain.vue';
+import MaintainHorizon from './MaintainHorizon.vue';
 import VIPLock from './VIPLock.vue';
 
 const props = defineProps({
@@ -36,7 +36,9 @@ const topGames = computed(() =>
             <!-- 體驗 -->
             <ExperienceTag v-if="game.type === experienceGame" />
             <!-- 維護中 -->
-            <Maintain v-if="game.state === constant.GameState.Disabled" />
+            <MaintainHorizon
+                v-if="game.state === constant.GameState.Disabled"
+            />
             <!-- VIP鎖定 -->
             <VIPLock
                 v-if="
