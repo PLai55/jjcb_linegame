@@ -3,7 +3,26 @@ import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { defineAsyncComponent, inject, onMounted, ref } from 'vue';
-import { title } from 'vue-carousel-3d';
+import GuildIntroEditPopup from '@/components/play-now/popup/GuildIntroEditPopup.vue';
+import GuildReportPopup from '@/components/play-now/popup/GuildReportPopup.vue';
+import GuildGoldLogPopup from '@/components/play-now/popup/GuildGoldLogPopup.vue';
+const GuildIntroEdit = ref(false);
+
+const openGuildIntroEditPopup = () => {
+    GuildIntroEdit.value = true;
+};
+
+const openGuildReport = ref(false);
+
+const openGuildReportPopup = () => {
+    openGuildReport.value = true;
+};
+
+const GuildGoldLog = ref(false);
+
+const opGuildGoldLogPopup = () => {
+    GuildGoldLog.value = true;
+};
 
 const navigateToPage = inject('navigateToPage');
 
@@ -34,6 +53,18 @@ const handleShare = async () => {
     }
 };
 
+// 測試使用
+const user = {
+    name: '小明',
+    role: 'leader' //改為其他可看到會員按鈕,leader為會長可看到的
+};
+// 公會編輯資料
+const guildIntro = ref(
+    '歡迎加入公會，有任何金幣需求 請洽詢會長每週貢獻最高者額外返還30%金幣'
+);
+const updateGuildIntro = (newIntro) => {
+    guildIntro.value = newIntro;
+};
 const openMemberList = () => {
     navigateToPage({
         content: defineAsyncComponent(
@@ -83,13 +114,22 @@ onMounted(async () => {
             </div>
         </div>
     </div>
-    <div class="w-full bg-[#fff] py-[15px] rounded-[10px] mb-[20px] px-[5px]">
-        <p class="text-left text-[#000] mb-[10px] text-[13px]">
-            歡迎加入公會，有任何金幣需求 請洽詢會長
-        </p>
-        <p class="text-left text-[#000] mb-[10px] text-[13px]">
-            每週貢獻最高者額外返還30%金幣
-        </p>
+
+    <div
+        class="w-full bg-[#fff] py-[15px] rounded-[10px] mb-[20px] px-[5px] flex justify-between items-center gap-4"
+    >
+        <div>
+            <p class="text-left text-[#000] text-[13px]">{{ guildIntro }}</p>
+        </div>
+        <div>
+            <div
+                class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                v-if="user.role === 'leader'"
+                @click="openGuildIntroEditPopup"
+            >
+                編輯
+            </div>
+        </div>
     </div>
     <div class="w-full bg-[#fff] py-[15px] rounded-[10px] mb-[20px] px-[5px]">
         <div class="flex justify-between items-center">
@@ -97,7 +137,7 @@ onMounted(async () => {
                 <div>
                     <img
                         class="w-[30px]"
-                        src="@/assets/images/play-now/icon_top1.webp"
+                        src="@/assets/images/play-now/goldIcon.webp"
                         alt=""
                     />
                 </div>
@@ -106,10 +146,25 @@ onMounted(async () => {
                     <p class="text-left text-[14px]">3,200,000.00</p>
                 </div>
             </div>
-            <div
-                class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px]"
-            >
-                捐獻
+            <div>
+                <div v-if="user.role === 'leader'">
+                    <div
+                        class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] mb-2 cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                    >
+                        存取
+                    </div>
+                    <div
+                        class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                    >
+                        分配
+                    </div>
+                </div>
+                <div
+                    v-else
+                    class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer"
+                >
+                    捐獻
+                </div>
             </div>
         </div>
     </div>
@@ -127,12 +182,43 @@ onMounted(async () => {
             <div>30/100</div>
         </div>
     </div>
-    <div
-        class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer"
-        @click="openMemberList"
-    >
-        會員列表
+    <div class="mb-3" @click="openMemberList">
+        <span
+            class="text-[14px] bg-[#5BC699] text-[#fff] px-6 py-2 rounded-[70px] cursor-pointer inline-block w-[125px] relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+        >
+            會員列表
+        </span>
     </div>
+
+    <div
+        class="flex justify-center gap-5 mb-[200px]"
+        v-if="user.role === 'leader'"
+    >
+        <div
+            class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full w-[50%] font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
+            @click="openGuildReportPopup"
+        >
+            輸贏報表
+        </div>
+        <div
+            class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full w-[50%] font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
+            @click="opGuildGoldLogPopup"
+        >
+            金庫紀錄
+        </div>
+    </div>
+
+    <GuildIntroEditPopup
+        v-model="GuildIntroEdit"
+        @close="GuildIntroEdit = false"
+        @updateIntro="updateGuildIntro"
+    />
+    <GuildReportPopup
+        v-model="openGuildReport"
+        @close="openGuildReport = false"
+    />
+
+    <GuildGoldLogPopup v-model="GuildGoldLog" @close="GuildGoldLog = false" />
 </template>
 
 <style scoped>

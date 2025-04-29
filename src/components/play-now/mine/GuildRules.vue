@@ -104,7 +104,7 @@ const guildLevels = [
             </span>
         </div>
         <table
-            class="min-w-full table-auto border border-gray-300 text-center text-white"
+            class="min-w-full table-auto border border-gray-300 text-center text-white mb-[100px]"
         >
             <thead class="bg-[#C1AB9C]">
                 <tr>
