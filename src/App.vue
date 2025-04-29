@@ -1,7 +1,7 @@
 <script setup>
 import RegisterDialog from '@/components/official/Dialog/RegisterDialog.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { ChevronUp } from 'lucide-vue-next';
+import { ChevronUp, MousePointerClick } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import { openPlayNow } from './utils/common';
@@ -78,13 +78,25 @@ onMounted(() => {
             />
         </div>
     </div>
-    <button
-        v-if="isReady && !inPlayNowPage"
-        tyhe="button"
-        class="z-10 fixed bottom-12 right-10 lg:right-24 text-shadow-subtle bg-gradient-green shadow-2xl rounded-full p-3"
-        @click="scrollToTop"
+    <div
+        class="z-10 flex flex-col items-center gap-y-4 fixed bottom-12 right-2 lg:right-24"
     >
-        <ChevronUp size="32" class="text-white text-2" />
-    </button>
+        <button
+            type="button"
+            class="text-shadow-subtle h-20 w-20 flex flex-col items-center bg-purple-500 text-sm text-white font-bold rounded-full p-3 lg:hidden"
+            @click="openPlayNow"
+        >
+            <MousePointerClick :size="32" />
+            立即玩
+        </button>
+        <button
+            v-if="isReady && !inPlayNowPage"
+            tyhe="button"
+            class="text-shadow-subtle bg-gradient-green shadow-2xl rounded-full p-3"
+            @click="scrollToTop"
+        >
+            <ChevronUp size="32" class="text-white text-2" />
+        </button>
+    </div>
     <RegisterDialog v-model="uStore.dialog.register" />
 </template>

@@ -3,7 +3,6 @@ import { useLineLogin } from '@/composables/useLineLogin';
 import { useUTMSource } from '@/composables/useUTMSource';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
-import { LaptopMinimalCheck } from 'lucide-vue-next';
 import { onMounted } from 'vue';
 
 const images = [
@@ -172,7 +171,7 @@ onMounted(async () => {
                 data-aos="fade-up"
                 data-aos-delay="10"
                 data-aos-duration="2000"
-                class="-z-10 absolute -top-24 right-10 lg:-top-48 lg:right-20 w-1/3"
+                class="-z-10 w-1/2 absolute -top-16 right-4 sm:-top-24 sm:right-10 lg:-top-48 lg:right-20 sm:w-1/3"
                 src="@/assets/images/official/floating_01.webp"
                 alt=""
             />
@@ -201,18 +200,6 @@ onMounted(async () => {
                     @click="openPlayNow"
                 >
                     網頁版立即玩
-                </button>
-            </div>
-            <div
-                class="absolute top-4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex justify-center items-center lg:hidden"
-            >
-                <button
-                    class="flex flex-col items-center min-w-60 px-12 py-4 bg-gradient-emerald shadow-custom-glow text-white text-shadow-custom text-2xl rounded-2xl"
-                    type="button"
-                    @click="openPlayNow"
-                >
-                    <LaptopMinimalCheck class="shadow-2xl" :size="48" />
-                    <span class="text-2xl font-bold">網頁版</span>
                 </button>
             </div>
             <div class="pt-60 px-4">
