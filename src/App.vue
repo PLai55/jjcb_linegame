@@ -79,6 +79,7 @@ onMounted(() => {
         </div>
     </div>
     <div
+        v-if="isReady && !inPlayNowPage"
         class="z-10 flex flex-col items-center gap-y-4 fixed bottom-12 right-2 lg:right-24"
     >
         <button
@@ -90,7 +91,6 @@ onMounted(() => {
             立即玩
         </button>
         <button
-            v-if="isReady && !inPlayNowPage"
             tyhe="button"
             class="text-shadow-subtle bg-gradient-green shadow-2xl rounded-full p-3"
             @click="scrollToTop"
