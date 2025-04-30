@@ -5,7 +5,7 @@ import { ChevronUp } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import { Vue3Lottie } from 'vue3-lottie';
-import { getUserDevice } from './utils/common';
+import { getUserDevice, openPlayNow } from './utils/common';
 
 const route = useRoute();
 const router = useRouter();
@@ -75,36 +75,11 @@ onMounted(async () => {
     </div>
     <div
         v-if="isReady && !inPlayNowPage"
-        class="hidden xl:block fixed z-20 bottom-36 right-10"
+        class="z-10 flex flex-col items-center gap-y-4 fixed bottom-12 right-0 lg:right-8"
     >
-        <div class="flex flex-col items-center">
-            <div
-                class="bg-jackpot01 bg-contain bg-bottom p-4 bg-no-repeat text-white flex justify-center items-center text-sm h-12"
-            >
-                掃描QR code直接體驗
-            </div>
-            <img
-                class="w-40 p-2 bg-white rounded-2xl shadow-2xl"
-                src="@/assets/images/official/qrcode.webp"
-                alt=""
-            />
-        </div>
-    </div>
-    <div
-        v-if="isReady && !inPlayNowPage"
-        class="z-10 flex flex-col items-center gap-y-4 fixed bottom-12 right-0 lg:right-24"
-    >
-        <div class="h-28 w-28 lg:hidden">
+        <div class="h-28 w-28 cursor-pointer" @click="openPlayNow">
             <Vue3Lottie :animation-data="playNowButtonData" />
         </div>
-        <!-- <button
-            type="button"
-            class="text-shadow-subtle h-20 w-20 flex flex-col items-center bg-purple-500 text-sm text-white font-bold rounded-full p-3 lg:hidden"
-            @click="openPlayNow"
-        >
-            <MousePointerClick :size="32" />
-            立即玩
-        </button> -->
         <button
             tyhe="button"
             class="text-shadow-subtle bg-gradient-green shadow-2xl rounded-full p-3"
