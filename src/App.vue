@@ -1,15 +1,18 @@
 <script setup>
 import RegisterDialog from '@/components/official/Dialog/RegisterDialog.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { ChevronUp, MousePointerClick } from 'lucide-vue-next';
+import { ChevronUp } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
-import { openPlayNow } from './utils/common';
+import { Vue3Lottie } from 'vue3-lottie';
+import { getUserDevice } from './utils/common';
 
 const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
 const isReady = ref(false);
+
+const playNowButtonData = ref(null);
 
 const inPlayNowPage = computed(() => {
     if (!isReady.value) return false;
@@ -25,10 +28,26 @@ const scrollToTop = () => {
     });
 };
 
-onMounted(() => {
+const loadAnimationButton = async () => {
+    const isMobile = getUserDevice() === 'mobile';
+
+    if (isMobile) {
+        fetch('../public/btn_playnow.json')
+            .then((response) => response.json())
+            .then((data) => {
+                playNowButtonData.value = data;
+            })
+            .catch((error) => {
+                console.error('Error loading animation:', error);
+            });
+    }
+};
+
+onMounted(async () => {
     router.isReady().then(() => {
         isReady.value = true;
     });
+    await loadAnimationButton();
 });
 </script>
 
@@ -42,13 +61,6 @@ onMounted(() => {
         v-if="isReady && !inPlayNowPage"
         class="flex flex-col gap-y-2 fixed z-20 bottom-4"
     >
-        <a class="cursor-pointer" @click="openPlayNow()">
-            <img
-                class="h-24 xl:h-32"
-                src="@/assets/images/official/charge-now.webp"
-                alt=""
-            />
-        </a>
         <RouterLink
             :to="{
                 name: 'event-birkin'
@@ -80,16 +92,19 @@ onMounted(() => {
     </div>
     <div
         v-if="isReady && !inPlayNowPage"
-        class="z-10 flex flex-col items-center gap-y-4 fixed bottom-12 right-2 lg:right-24"
+        class="z-10 flex flex-col items-center gap-y-4 fixed bottom-12 right-0 lg:right-24"
     >
-        <button
+        <div class="h-28 w-28 lg:hidden">
+            <Vue3Lottie :animation-data="playNowButtonData" />
+        </div>
+        <!-- <button
             type="button"
             class="text-shadow-subtle h-20 w-20 flex flex-col items-center bg-purple-500 text-sm text-white font-bold rounded-full p-3 lg:hidden"
             @click="openPlayNow"
         >
             <MousePointerClick :size="32" />
             立即玩
-        </button>
+        </button> -->
         <button
             tyhe="button"
             class="text-shadow-subtle bg-gradient-green shadow-2xl rounded-full p-3"
