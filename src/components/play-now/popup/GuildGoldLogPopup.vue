@@ -48,21 +48,37 @@ const GuildGoldLog = [
 
                 <div class="mb-2 flex justify-center">
                     <span
-                        class="bg-[#5BC699] text-[#fff] px-6 py-2 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                        class="bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
                     >
                         查詢
                     </span>
                 </div>
-                <div>
+                <div class="overflow-x-scroll">
                     <table
                         class="min-w-full table-auto border border-gray-300 text-center text-white mb-[100px]"
                     >
                         <thead class="bg-[#C1AB9C]">
                             <tr>
-                                <th class="border text-sm p-1">異動類別</th>
-                                <th class="border text-sm p-1">異動金額</th>
-                                <th class="border text-sm p-1">異動後金額</th>
-                                <th class="border text-sm p-1">時間</th>
+                                <th
+                                    class="border text-sm p-1 whitespace-nowrap w-[25%]"
+                                >
+                                    異動類別
+                                </th>
+                                <th
+                                    class="border text-sm p-1 whitespace-nowrap w-[25%]"
+                                >
+                                    異動金額
+                                </th>
+                                <th
+                                    class="border text-sm p-1 whitespace-nowrap w-[25%]"
+                                >
+                                    異動後金額
+                                </th>
+                                <th
+                                    class="border text-sm p-1 whitespace-nowrap w-[25%]"
+                                >
+                                    時間
+                                </th>
                             </tr>
                         </thead>
                         <tbody class="bg-[#fff]">

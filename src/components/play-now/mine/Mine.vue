@@ -45,7 +45,7 @@ const register = (tabNumber) => {
             registerChild('phoneVerify');
             break;
         case 1:
-            registerChild('paymentLog');
+            registerChild('GuildRules');
 
             break;
         case 2:

@@ -1,4 +1,8 @@
 <script setup>
+const props = defineProps({
+    activeTabProp: Number
+});
+
 const memberList = [
     {
         id: 1,
@@ -25,21 +29,25 @@ const memberList = [
             <li
                 v-for="member in memberList"
                 :key="member.id"
-                class="flex bg-[#39292D] p-2 gap-2 justify-between items-center rounded mb-4"
+                class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded mb-4"
             >
                 <div class="flex gap-2 items-center">
                     <img class="w-10 h-10" :src="member.avatar" alt="" />
                     <div class="w-full flex flex-col">
                         <div class="text-left">
-                            <span class="text-white">{{ member.name }}</span>
+                            <span class="text-white text-sm">
+                                {{ member.name }}
+                            </span>
                         </div>
                         <div class="flex gap-2 items-center">
                             <div
-                                class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded"
+                                class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
                             >
                                 {{ member.vip }}
                             </div>
-                            <div class="text-white flex items-center gap-1">
+                            <div
+                                class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
+                            >
                                 <span
                                     v-if="member.online"
                                     class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
@@ -53,9 +61,13 @@ const memberList = [
                         </div>
                     </div>
                 </div>
-                <div>
-                    <div class="text-white">最後登入</div>
-                    <div class="text-white">{{ member.lastLogin }}</div>
+                <div v-if="activeTabProp === 0">
+                    <div class="text-white text-sm">最後登入</div>
+                    <div class="text-white text-sm">{{ member.lastLogin }}</div>
+                </div>
+                <div v-else>
+                    <div class="text-[#FCCA43] text-sm">貢獻值</div>
+                    <div class="text-white text-sm">100000000</div>
                 </div>
             </li>
         </ul>

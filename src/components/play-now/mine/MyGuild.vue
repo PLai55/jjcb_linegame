@@ -6,6 +6,10 @@ import { defineAsyncComponent, inject, onMounted, ref } from 'vue';
 import GuildIntroEditPopup from '@/components/play-now/popup/GuildIntroEditPopup.vue';
 import GuildReportPopup from '@/components/play-now/popup/GuildReportPopup.vue';
 import GuildGoldLogPopup from '@/components/play-now/popup/GuildGoldLogPopup.vue';
+import GuildTreasurePopup from '@/components/play-now/popup/GuildTreasureAccess.vue';
+import GuildDonatePopup from '@/components/play-now/popup/GuildDonatePopup.vue';
+
+import GuildLeaderDistributePropup from '@/components/play-now/popup/GuildLeaderDistributePropup.vue';
 const GuildIntroEdit = ref(false);
 
 const openGuildIntroEditPopup = () => {
@@ -22,6 +26,23 @@ const GuildGoldLog = ref(false);
 
 const opGuildGoldLogPopup = () => {
     GuildGoldLog.value = true;
+};
+
+const GuildTreasureAccess = ref(false);
+
+const opGuildTreasurePopup = () => {
+    GuildTreasureAccess.value = true;
+};
+
+const GuildDonate = ref(false);
+const opGuildDonatePopup = () => {
+    GuildDonate.value = true;
+};
+
+const GuildLeaderDistribute = ref(false);
+
+const opGuildLeaderDistributePropup = () => {
+    GuildLeaderDistribute.value = true;
 };
 
 const navigateToPage = inject('navigateToPage');
@@ -71,6 +92,14 @@ const openMemberList = () => {
             () => import('@/components/play-now/GuildMemberList.vue')
         ),
         title: ['最後登入', '今日', '昨日', '本周', '上週', '本月']
+    });
+};
+
+const openReviewList = () => {
+    navigateToPage({
+        content: defineAsyncComponent(
+            () => import('@/components/play-now/GuildJoinRequests.vue')
+        )
     });
 };
 
@@ -150,18 +179,21 @@ onMounted(async () => {
                 <div v-if="user.role === 'leader'">
                     <div
                         class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] mb-2 cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                        @click="opGuildTreasurePopup"
                     >
                         存取
                     </div>
                     <div
                         class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                        @click="opGuildLeaderDistributePropup"
                     >
                         分配
                     </div>
                 </div>
                 <div
                     v-else
-                    class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer"
+                    class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                    @click="opGuildDonatePopup"
                 >
                     捐獻
                 </div>
@@ -182,12 +214,19 @@ onMounted(async () => {
             <div>30/100</div>
         </div>
     </div>
-    <div class="mb-3" @click="openMemberList">
-        <span
-            class="text-[14px] bg-[#5BC699] text-[#fff] px-6 py-2 rounded-[70px] cursor-pointer inline-block w-[125px] relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+    <div class="mb-3 flex justify-center gap-5">
+        <div
+            class="w-[50%] text-[14px] bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block w-[125px] relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
+            @click="openMemberList"
         >
             會員列表
-        </span>
+        </div>
+        <div
+            class="w-[50%] text-[14px] bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block w-[125px] relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
+            @click="openReviewList"
+        >
+            待審核列表
+        </div>
     </div>
 
     <div
@@ -219,6 +258,17 @@ onMounted(async () => {
     />
 
     <GuildGoldLogPopup v-model="GuildGoldLog" @close="GuildGoldLog = false" />
+
+    <GuildTreasurePopup
+        v-model="GuildTreasureAccess"
+        @close="GuildTreasureAccess = false"
+    />
+    <GuildDonatePopup v-model="GuildDonate" @close="GuildDonate = false" />
+
+    <GuildLeaderDistributePropup
+        v-model="GuildLeaderDistribute"
+        @close="GuildLeaderDistribute = false"
+    />
 </template>
 
 <style scoped>

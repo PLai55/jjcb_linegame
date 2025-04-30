@@ -108,8 +108,8 @@ const guildLevels = [
         >
             <thead class="bg-[#C1AB9C]">
                 <tr>
-                    <th class="px-4 py-2 border">等級</th>
-                    <th class="px-4 py-2 border">人數上限</th>
+                    <th class="px-4 py-2 border whitespace-nowrap">等級</th>
+                    <th class="px-4 py-2 border whitespace-nowrap">人數上限</th>
                     <th class="px-4 py-2 border">
                         升級條件
                         <br />
@@ -123,11 +123,11 @@ const guildLevels = [
                     :key="item.level"
                     class="border-b text-[#333]"
                 >
-                    <td class="px-4 py-2 border">{{ item.level }}</td>
-                    <td class="px-4 py-2 border">
+                    <td class="px-3 py-2 border">{{ item.level }}</td>
+                    <td class="px-3 py-2 border">
                         {{ item.maxPeople || '-' }}
                     </td>
-                    <td class="px-4 py-2 border">
+                    <td class="px-3 py-2 border">
                         {{ item.condition || '-' }}
                     </td>
                 </tr>

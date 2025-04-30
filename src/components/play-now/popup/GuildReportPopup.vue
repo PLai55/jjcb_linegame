@@ -52,7 +52,6 @@ function ClearInput() {
                             placeholder="請輸入會員名稱"
                             style="
                                 height: 35px;
-                                text-align: center;
                                 border-radius: 10px;
                                 width: 100%;
                             "
@@ -63,20 +62,26 @@ function ClearInput() {
                         />
                     </div>
                     <div
-                        class="bg-[#5BC699] text-[#fff] px-6 py-2 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                        class="bg-[#5BC699] text-[#fff] px-3 py-2 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
                     >
                         查詢
                     </div>
                 </div>
-                <div>
+                <div class="overflow-x-scroll">
                     <table
                         class="min-w-full table-auto border border-gray-300 text-center text-white mb-[100px]"
                     >
                         <thead class="bg-[#C1AB9C]">
                             <tr>
-                                <th class="px-4 py-2 border">會員暱稱</th>
-                                <th class="px-4 py-2 border">押注金額</th>
-                                <th class="px-4 py-2 border">輸贏金額</th>
+                                <th class="px-4 py-2 border whitespace-nowrap">
+                                    會員暱稱
+                                </th>
+                                <th class="px-4 py-2 border whitespace-nowrap">
+                                    押注金額
+                                </th>
+                                <th class="px-4 py-2 border whitespace-nowrap">
+                                    輸贏金額
+                                </th>
                             </tr>
                         </thead>
                         <tbody class="bg-[#fff]">
@@ -97,11 +102,13 @@ function ClearInput() {
                             </tr>
                         </tbody>
                         <tfoot class="bg-[#fff]">
-                            <td class="text-[#fff] px-4 py-2 bg-[#C1AB9C]">
-                                總計
-                            </td>
-                            <td class="text-[#333] px-4 py-2">16,100.00</td>
-                            <td class="text-[#333] px-4 py-2">-4,250.00</td>
+                            <tr>
+                                <td class="text-[#fff] px-4 py-2 bg-[#C1AB9C]">
+                                    總計
+                                </td>
+                                <td class="text-[#333] px-4 py-2">16,100.00</td>
+                                <td class="text-[#333] px-4 py-2">-4,250.00</td>
+                            </tr>
                         </tfoot>
                     </table>
                 </div>
