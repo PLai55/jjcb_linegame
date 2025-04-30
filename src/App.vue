@@ -32,7 +32,7 @@ const loadAnimationButton = async () => {
     const isMobile = getUserDevice() === 'mobile';
 
     if (isMobile) {
-        fetch('../public/btn_playnow.json')
+        fetch('/data/btn_playnow.json')
             .then((response) => response.json())
             .then((data) => {
                 playNowButtonData.value = data;
