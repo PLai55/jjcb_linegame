@@ -20,7 +20,7 @@ const props = defineProps({
 const emit = defineEmits(['openPopupMidair', 'close', 'refreshCoin']);
 const uStore = useUserInfoStore();
 const friendStore = useFriendStore();
-
+const { getFriendList } = friendStore;
 const { approvedOnlyFriendList } = storeToRefs(friendStore);
 
 const sendGiftInfo = reactive({
@@ -278,6 +278,7 @@ const closeSendGiftPasswordPopup = () => {
 };
 
 onMounted(async () => {
+    await getFriendList();
     if (isEnabledSendGift.value) {
         await getInfo();
     }

@@ -87,7 +87,6 @@ const getGameEnterance = async () => {
         isRedirecting.value = true;
         router.push({ name: 'play-now-lobby' });
     } finally {
-        console.log(gameType.value);
         if (gameType.value === constant.GameType.Chess) {
             setTimeout(() => {
                 hideLoading();
