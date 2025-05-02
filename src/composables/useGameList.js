@@ -31,7 +31,7 @@ export function useGameList() {
         }
         router.push({
             name: 'game-iframe',
-            query: { id: game.id, screen: game.screen }
+            query: { id: game.id, screen: game.screen, type: game.type }
         });
     };
 

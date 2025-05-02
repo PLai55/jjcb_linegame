@@ -5,7 +5,7 @@ import { ChevronUp } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import { Vue3Lottie } from 'vue3-lottie';
-import { getUserDevice, openPlayNow } from './utils/common';
+import { openPlayNow } from './utils/common';
 
 const route = useRoute();
 const router = useRouter();
@@ -29,18 +29,14 @@ const scrollToTop = () => {
 };
 
 const loadAnimationButton = async () => {
-    const isMobile = getUserDevice() === 'mobile';
-
-    if (isMobile) {
-        fetch('/data/btn_playnow.json')
-            .then((response) => response.json())
-            .then((data) => {
-                playNowButtonData.value = data;
-            })
-            .catch((error) => {
-                console.error('Error loading animation:', error);
-            });
-    }
+    fetch('/data/btn_playnow.json')
+        .then((response) => response.json())
+        .then((data) => {
+            playNowButtonData.value = data;
+        })
+        .catch((error) => {
+            console.error('Error loading animation:', error);
+        });
 };
 
 onMounted(async () => {
