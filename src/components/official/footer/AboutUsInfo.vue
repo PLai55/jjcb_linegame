@@ -60,6 +60,9 @@ const aboutUsItems = [
                         <p>{{ item.info }}</p>
                     </span>
                 </a>
+                <span v-if="item.note" class="text-purple-900">
+                    {{ item.note }}
+                </span>
             </div>
             <div v-else class="flex-1 text-sm">
                 <span class="text-yellow-400">{{ item.name }}</span>
@@ -93,9 +96,9 @@ const aboutUsItems = [
                         <p>{{ item.info }}</p>
                     </span>
                 </a>
-                <div v-if="item.note" class="text-purple-900">
+                <span v-if="item.note" class="text-purple-900">
                     {{ item.note }}
-                </div>
+                </span>
             </div>
 
             <div v-else>
