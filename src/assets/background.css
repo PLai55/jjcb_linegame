@@ -82,6 +82,14 @@
 .bg-gradient-blue {
     background-image: linear-gradient(115deg, #61a2ff, #03f);
 }
+.bg-glod-default {
+    background: linear-gradient(to bottom, #3b2b1a, #1f150d);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.bg-glod {
+    background: linear-gradient(to bottom, #fce7a5, #d8a744);
+}
 
 .bg-gradient-lightGray {
     background-image: linear-gradient(135deg, #fafafa, #e9f0f4);

@@ -6,6 +6,8 @@ import Datepicker from 'vue3-datepicker';
 const startDate = ref(new Date());
 const endDate = ref(new Date());
 
+const date = ref(new Date());
+
 const GuildGoldLog = [
     {
         type: '捐獻',
@@ -32,23 +34,28 @@ const GuildGoldLog = [
     <BasePopup :title="'金庫紀錄'">
         <template #content>
             <div class="px-3">
+                <!-- <Datepicker
+                    v-model="date"
+                    :preview-format="format"
+                    :range="{ partialRange: false }"
+                /> -->
                 <div class="flex gap-2 mb-2">
                     <Datepicker
                         v-model="startDate"
-                        class="w-[100%]"
+                        class="w-[100%] rounded-lg p-1"
                         style="color: #9da3ae"
                     ></Datepicker>
                     <span class="text-[#9DA3AE]">~</span>
                     <Datepicker
                         v-model="endDate"
-                        class="w-[100%]"
+                        class="w-[100%] rounded-lg p-1"
                         style="color: #9da3ae"
                     ></Datepicker>
                 </div>
 
                 <div class="mb-2 flex justify-center">
                     <span
-                        class="bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                        class="bg-[#5BC699] text-[#fff] px-6 py-2 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
                     >
                         查詢
                     </span>

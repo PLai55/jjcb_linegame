@@ -33,13 +33,13 @@ function ClearInput() {
                 <div class="flex gap-2 mb-2">
                     <Datepicker
                         v-model="startDate"
-                        class="w-[100%]"
+                        class="w-[100%] rounded-lg p-1"
                         style="color: #9da3ae"
                     ></Datepicker>
                     <span class="text-[#9DA3AE]">~</span>
                     <Datepicker
                         v-model="endDate"
-                        class="w-[100%]"
+                        class="w-[100%] rounded-lg p-1"
                         style="color: #9da3ae"
                     ></Datepicker>
                 </div>
@@ -50,11 +50,7 @@ function ClearInput() {
                             v-model="MemberInput"
                             type="text"
                             placeholder="請輸入會員名稱"
-                            style="
-                                height: 35px;
-                                border-radius: 10px;
-                                width: 100%;
-                            "
+                            class="h-8 rounded-lg pl-2 w-full"
                         />
                         <X
                             class="absolute right-[3%] text-[#fff] bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"

@@ -43,23 +43,3 @@ export const log = async (params) => {
         `${path}/log?start_time=${params.start_time}&end_time=${params.end_time}`
     );
 };
-
-// /** 取得公會金幣餘額 */
-// export const getGuildGold = async () => {
-//     return fetchService.get(`${path}/guild/gold`);
-// };
-
-// /** 會長存入金庫 */
-// export const depositGuildGold = async (amount) => {
-//     return fetchService.post(`${path}/guild/deposit`, { amount });
-// };
-
-// /** 會長提領金庫金幣 */
-// export const withdrawGuildGold = async (amount) => {
-//     return fetchService.post(`${path}/guild/withdraw`, { amount });
-// };
-
-// /** 會員捐獻金幣 */
-// export const donateToGuild = async (amount) => {
-//     return fetchService.post(`${path}/guild/donate`, { amount });
-// };

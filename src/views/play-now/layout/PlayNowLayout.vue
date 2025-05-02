@@ -15,6 +15,7 @@ const { wrapperClass } = useOrientation();
 
 <style scoped>
 .play-now-bg {
-    background-image: url('@/assets/images/official/official-bg.jpg');
+    /* background-image: url('@/assets/images/official/gold-silver-bg.webp'); */
+    background: #000;
 }
 </style>

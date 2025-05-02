@@ -10,6 +10,8 @@ import GuildTreasurePopup from '@/components/play-now/popup/GuildTreasureAccess.
 import GuildDonatePopup from '@/components/play-now/popup/GuildDonatePopup.vue';
 
 import GuildLeaderDistributePropup from '@/components/play-now/popup/GuildLeaderDistributePropup.vue';
+
+import MemberDonationRecordPropup from '@/components/play-now/popup/Member-Donation-Record-Propup.vue';
 const GuildIntroEdit = ref(false);
 
 const openGuildIntroEditPopup = () => {
@@ -44,6 +46,11 @@ const GuildLeaderDistribute = ref(false);
 const opGuildLeaderDistributePropup = () => {
     GuildLeaderDistribute.value = true;
 };
+const MemberDonationRecord = ref(false);
+
+const opMemberDonationRecordPropup = () => {
+    MemberDonationRecord.value = true;
+};
 
 const navigateToPage = inject('navigateToPage');
 
@@ -77,7 +84,7 @@ const handleShare = async () => {
 // 測試使用
 const user = {
     name: '小明',
-    role: 'leader' //改為其他可看到會員按鈕,leader為會長可看到的
+    role: 'member' //改為其他可看到會員按鈕,leader為會長可看到的
 };
 // 公會編輯資料
 const guildIntro = ref(
@@ -134,8 +141,9 @@ onMounted(async () => {
                             <div
                                 class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
                                 @click="handleShare"
+                                v-if="user.role === 'leader'"
                             >
-                                <div class="text">分享</div>
+                                <div class="text">產生邀請連結</div>
                             </div>
                         </div>
                     </div>
@@ -214,18 +222,27 @@ onMounted(async () => {
             <div>30/100</div>
         </div>
     </div>
-    <div class="mb-3 flex justify-center gap-5">
+    <div class="mb-[200px] flex justify-center gap-5">
         <div
-            class="w-[50%] text-[14px] bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block w-[125px] relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
+            class="w-[50%] text-[14px] bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
             @click="openMemberList"
         >
             會員列表
         </div>
         <div
-            class="w-[50%] text-[14px] bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block w-[125px] relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
+            class="w-[50%] text-[14px] bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
+            v-if="user.role === 'leader'"
             @click="openReviewList"
         >
             待審核列表
+        </div>
+        <div class="w-[50%]" v-else>
+            <div
+                class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
+                @click="opMemberDonationRecordPropup"
+            >
+                捐獻紀錄
+            </div>
         </div>
     </div>
 
@@ -268,6 +285,10 @@ onMounted(async () => {
     <GuildLeaderDistributePropup
         v-model="GuildLeaderDistribute"
         @close="GuildLeaderDistribute = false"
+    />
+    <MemberDonationRecordPropup
+        v-model="MemberDonationRecord"
+        @close="MemberDonationRecord = false"
     />
 </template>
 

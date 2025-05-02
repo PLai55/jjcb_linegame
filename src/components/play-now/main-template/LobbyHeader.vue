@@ -369,7 +369,7 @@ onActivated(() => {
 
 <template>
     <header
-        class="lobby-header w-full max-w-450 h-[56px] p-2 flex justify-between items-center flex-row fixed top-0 z-20 bg-[#940c0c]"
+        class="lobby-header w-full max-w-450 h-[56px] p-2 flex justify-between items-center flex-row fixed top-0 z-20"
     >
         <!-- LEFT AREA: 用戶頭像 & 用戶名稱 & VIP等級-->
         <div class="flex justify-start items-center flex-row text-[#fff8e4]">
@@ -478,7 +478,7 @@ onActivated(() => {
                 @click="openSetting"
             >
                 <img
-                    src="@/assets/images/play-now/icon-lobby-gear.png"
+                    src="@/assets/images/play-now/icon-lobby-gear.webp"
                     alt=""
                     class="w-full h-full pointer-events-none align-middle"
                 />
@@ -558,7 +558,7 @@ onActivated(() => {
 
 <style scoped>
 .lobby-header {
-    background-image: linear-gradient(to bottom, #431515, #43151500),
+    background-image: linear-gradient(to bottom, #321f11, #25180f),
         linear-gradient(to bottom, rgba(69, 34, 1, 0.48), rgba(69, 34, 1, 0));
     transform: translateZ(0);
 

@@ -92,7 +92,25 @@ onMounted(async () => {
                 <div
                     class="right-shadow w-[58px] h-full absolute top-0 right-0"
                 ></div>
-                <Navigation class="text-[#ffffff]" />
+
+                <Navigation>
+                    <template #prev>
+                        <button class="custom-prev-btn">
+                            <img
+                                src="@/assets/images/play-now/left-arrow.webp"
+                                alt="Previous"
+                            />
+                        </button>
+                    </template>
+                    <template #next>
+                        <button class="custom-next-btn">
+                            <img
+                                src="@/assets/images/play-now/right-arrow.webp"
+                                alt="Next"
+                            />
+                        </button>
+                    </template>
+                </Navigation>
 
                 <!-- 跑馬燈 -->
                 <div class="news-ticker">

@@ -54,7 +54,7 @@ function open(item) {
 }
 </script>
 <template>
-    <div @click="isShowExtraMenu = !isShowExtraMenu" class="relative">
+    <!-- <div @click="isShowExtraMenu = !isShowExtraMenu" class="relative">
         <img :src="activeIcon" alt="" class="w-6 h-6" />
         <span class="text text-xs mt-1">更多</span>
     </div>
@@ -71,7 +71,7 @@ function open(item) {
             <img :src="item.icon" alt="" class="w-8 h-8" />
             {{ item.text }}
         </li>
-    </ul>
+    </ul> -->
 </template>
 
 <style scoped lang="scss">

@@ -181,14 +181,14 @@ onMounted(() => {
         <Banner @componentLoaded="setChildLoaded('banner')" />
         <div class="px-2">
             <ul
-                class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
+                class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-14 z-10 rounded-full gap-x-1"
             >
                 <li
                     v-for="(game, index) in gameTypeList"
                     :key="`game__${index}`"
-                    class="font-semibold px-2 py-1 text-coffee text-sm cursor-pointer w-fit"
+                    class="font-semibold px-4 py-1 text-sm cursor-pointer w-fit bg-glod-default rounded text-[#cdb271] border border-[#7e6039]"
                     :class="{
-                        'bg-gradient-blue text-white rounded-3xl shadow-2xl text-shadow-sm':
+                        '!text-[#5b3313] bg-glod  rounded ':
                             game.type == currentGame.type
                     }"
                     @click="currentGame = game"
