@@ -190,7 +190,7 @@ const validSendGift = async () => {
         giftAmount.value > sendGiftInfo.giftAmountLimit &&
         sendGiftInfo.giftAmountLimit !== -1
     ) {
-        await showReminder('贈禮分數不可大於可贈分數總數').then(() => {
+        await showReminder('贈禮分數不可大於每日贈禮餘額').then(() => {
             isShowGiftPwd.value = false;
         });
         return false;
@@ -350,7 +350,7 @@ onMounted(async () => {
             <div>{{ formatWithCommas(sendGiftInfo.amount, 2) }}</div>
         </div>
         <div class="element">
-            <div>可贈分數總數：</div>
+            <div>每日贈禮餘額：</div>
             <div>
                 {{
                     sendGiftInfo.giftAmountLimit === -1
@@ -360,7 +360,7 @@ onMounted(async () => {
             </div>
         </div>
         <div class="element">
-            <div>凍結分數總數：</div>
+            <div>保留分數總數：</div>
             <div>{{ formatWithCommas(sendGiftInfo.blockAmount, 2) }}</div>
         </div>
         <div class="element">
