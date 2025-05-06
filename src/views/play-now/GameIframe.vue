@@ -178,10 +178,7 @@ onUnmounted(() => {
 });
 
 onBeforeRouteLeave(async (to, from, next) => {
-    const { isDuplicateLogin } = useUserInfoStore();
-    // 如果是非正常進入遊戲或重複登入，不需要提示
-    if (isRedirecting.value || isDuplicateLogin) {
-        restoreWindowSize();
+    if (isRedirecting.value) {
         next();
         return;
     }
