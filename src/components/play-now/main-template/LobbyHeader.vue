@@ -374,7 +374,7 @@ onActivated(() => {
         <!-- LEFT AREA: 用戶頭像 & 用戶名稱 & VIP等級-->
         <div class="flex justify-start items-center flex-row text-[#fff8e4]">
             <div
-                class="user-img w-10 h-10 relative rounded-full border-2 boder-solid border-[#F4B63F] mt-0 mx-[4px] cursor-pointer"
+                class="user-img w-10 h-10 relative mt-0 mx-[4px] cursor-pointer p-1"
                 @click="openMyProfile"
             >
                 <img
@@ -557,6 +557,12 @@ onActivated(() => {
 </template>
 
 <style scoped>
+.user-img {
+    background-image: url(@/assets/images/play-now/icon-bottom-shop-bg.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
 .lobby-header {
     background-image: linear-gradient(to bottom, #321f11, #25180f),
         linear-gradient(to bottom, rgba(69, 34, 1, 0.48), rgba(69, 34, 1, 0));

@@ -188,7 +188,7 @@ onMounted(() => {
                     :key="`game__${index}`"
                     class="font-semibold px-4 py-1 text-sm cursor-pointer w-fit bg-glod-default rounded text-[#cdb271] border border-[#7e6039]"
                     :class="{
-                        '!text-[#5b3313] bg-glod  rounded ':
+                        '!text-[#8b542c] bg-glod  rounded ':
                             game.type == currentGame.type
                     }"
                     @click="currentGame = game"

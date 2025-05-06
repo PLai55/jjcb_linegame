@@ -1,8 +1,9 @@
 <script setup>
+import { getClubInfo } from '@/api/club';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
-import { defineAsyncComponent, inject, onMounted, ref } from 'vue';
+import { defineAsyncComponent, inject, onMounted, ref, computed } from 'vue';
 import GuildIntroEditPopup from '@/components/play-now/popup/GuildIntroEditPopup.vue';
 import GuildReportPopup from '@/components/play-now/popup/GuildReportPopup.vue';
 import GuildGoldLogPopup from '@/components/play-now/popup/GuildGoldLogPopup.vue';
@@ -58,6 +59,7 @@ const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { getAvatar } = useAvatarStore();
+
 // 顯示ID、貢獻度及VIP等級
 
 const handleShare = async () => {
@@ -82,10 +84,15 @@ const handleShare = async () => {
 };
 
 // 測試使用
-const user = {
-    name: '小明',
-    role: 'member' //改為其他可看到會員按鈕,leader為會長可看到的
-};
+// const user = {
+//     name: '小明',
+//     role: 'leader' //改為其他可看到會員按鈕,leader為會長可看到的
+// };
+
+const user = ref({
+    is_leader: true,
+    is_vice_leader: false
+});
 // 公會編輯資料
 const guildIntro = ref(
     '歡迎加入公會，有任何金幣需求 請洽詢會長每週貢獻最高者額外返還30%金幣'
@@ -98,9 +105,25 @@ const openMemberList = () => {
         content: defineAsyncComponent(
             () => import('@/components/play-now/GuildMemberList.vue')
         ),
-        title: ['最後登入', '今日', '昨日', '本周', '上週', '本月']
+        title: ['最後登入', '今日', '昨日', '本周', '上週', '階級']
     });
 };
+// const openMemberList = async () => {
+//     const clubStore = getClubInfo();
+
+//     const tabs = ['最後登入', '今日', '昨日', '本周', '上週'];
+
+//     if (clubStore.isLeader || clubStore.is_vice_leader) {
+//         tabs.push('階級');
+//     }
+
+//     navigateToPage({
+//         content: defineAsyncComponent(
+//             () => import('@/components/play-now/GuildMemberList.vue')
+//         ),
+//         title: tabs
+//     });
+// };
 
 const openReviewList = () => {
     navigateToPage({
@@ -109,9 +132,21 @@ const openReviewList = () => {
         )
     });
 };
-
+const clubInfo = ref(null);
 onMounted(async () => {
     emit('componentLoaded');
+    try {
+        const response = await getClubInfo();
+        clubInfo.value = response.data.data;
+        console.log(response);
+        // user.value.is_leader = response.is_leader;
+        // user.value.is_vice_leader = response.is_vice_leader;
+    } catch (error) {
+        console.error('Error fetching club info:', error);
+    }
+});
+const isLeader = computed(() => {
+    return user.value.is_leader || user.value.is_vice_leader;
 });
 </script>
 
@@ -141,7 +176,7 @@ onMounted(async () => {
                             <div
                                 class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
                                 @click="handleShare"
-                                v-if="user.role === 'leader'"
+                                v-if="isLeader"
                             >
                                 <div class="text">產生邀請連結</div>
                             </div>
@@ -161,7 +196,7 @@ onMounted(async () => {
         <div>
             <div
                 class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
-                v-if="user.role === 'leader'"
+                v-if="isLeader"
                 @click="openGuildIntroEditPopup"
             >
                 編輯
@@ -180,11 +215,13 @@ onMounted(async () => {
                 </div>
                 <div>
                     <p class="text-[14px]">公會金庫累積金幣</p>
-                    <p class="text-left text-[14px]">3,200,000.00</p>
+                    <p v-if="clubInfo" class="text-left text-[14px]">
+                        {{ clubInfo.cahbox }}
+                    </p>
                 </div>
             </div>
             <div>
-                <div v-if="user.role === 'leader'">
+                <div v-if="isLeader">
                     <div
                         class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] mb-2 cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
                         @click="opGuildTreasurePopup"
@@ -222,7 +259,7 @@ onMounted(async () => {
             <div>30/100</div>
         </div>
     </div>
-    <div class="mb-[200px] flex justify-center gap-5">
+    <div class="mb-[20px] flex justify-center gap-5">
         <div
             class="w-[50%] text-[14px] bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
             @click="openMemberList"
@@ -231,7 +268,7 @@ onMounted(async () => {
         </div>
         <div
             class="w-[50%] text-[14px] bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
-            v-if="user.role === 'leader'"
+            v-if="isLeader"
             @click="openReviewList"
         >
             待審核列表
@@ -246,10 +283,7 @@ onMounted(async () => {
         </div>
     </div>
 
-    <div
-        class="flex justify-center gap-5 mb-[200px]"
-        v-if="user.role === 'leader'"
-    >
+    <div class="flex justify-center gap-5 mb-[200px]" v-if="isLeader">
         <div
             class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full w-[50%] font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
             @click="openGuildReportPopup"

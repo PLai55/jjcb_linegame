@@ -1,26 +1,25 @@
 <script setup>
+import { ref, onMounted, computed } from 'vue';
+import { useAvatarStore } from '@/stores/useAvatarStore';
+import { useClubStore } from '@/stores/clubStore';
 const props = defineProps({
     activeTabProp: Number
 });
-
-const memberList = [
-    {
-        id: 1,
-        avatar: 'https://static.9453vip.com/avatar/avatar_009.webp',
-        name: '小小的郁南山',
-        vip: 'vip2',
-        online: true,
-        lastLogin: '2025-04-20 22:26'
-    },
-    {
-        id: 2,
-        avatar: 'https://static.9453vip.com/avatar/avatar_005.webp',
-        name: 'Tom',
-        vip: 'vip1',
-        online: false,
-        lastLogin: '2025-04-18 09:00'
-    }
-];
+const clubStore = useClubStore();
+const { getAvatar } = useAvatarStore();
+const memberList = computed(() => clubStore.memberList);
+onMounted(() => {
+    clubStore.fetchMemberList();
+});
+function formatDate(isoString) {
+    const date = new Date(isoString);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    return `${year}-${month}-${day} ${hours}:${minutes}`;
+}
 </script>
 
 <template>
@@ -32,24 +31,29 @@ const memberList = [
                 class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded mb-4"
             >
                 <div class="flex gap-2 items-center">
-                    <img class="w-10 h-10" :src="member.avatar" alt="" />
+                    <img
+                        class="w-10 h-10"
+                        :src="getAvatar(member.user_seq_id, member.avatar)"
+                        alt=""
+                    />
                     <div class="w-full flex flex-col">
                         <div class="text-left">
                             <span class="text-white text-sm">
-                                {{ member.name }}
+                                {{ member.nickname }}
                             </span>
                         </div>
                         <div class="flex gap-2 items-center">
                             <div
                                 class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
                             >
+                                vip
                                 {{ member.vip }}
                             </div>
                             <div
                                 class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
                             >
                                 <span
-                                    v-if="member.online"
+                                    v-if="member.is_online"
                                     class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
                                 ></span>
                                 <span
@@ -63,7 +67,41 @@ const memberList = [
                 </div>
                 <div v-if="activeTabProp === 0">
                     <div class="text-white text-sm">最後登入</div>
-                    <div class="text-white text-sm">{{ member.lastLogin }}</div>
+                    <div class="text-white text-sm">
+                        {{ formatDate(member.last_login_time) }}
+                    </div>
+                </div>
+                <div
+                    class="flex items-center justify-between gap-2 w-[120px]"
+                    v-else-if="activeTabProp === 5"
+                >
+                    <div class="flex-1">
+                        <div class="text-white text-sm">階級</div>
+                        <div
+                            class="text-[#FCCA43] text-sm whitespace-nowrap"
+                            v-if="member.is_leader"
+                        >
+                            會長
+                        </div>
+                        <div
+                            class="text-[#FCCA43] text-sm whitespace-nowrap"
+                            v-else-if="member.is_vice_leader"
+                        >
+                            副會長
+                        </div>
+                        <div
+                            class="text-[#FCCA43] text-sm whitespace-nowrap"
+                            v-else
+                        >
+                            一般會員
+                        </div>
+                    </div>
+
+                    <div
+                        class="text-[14px] bg-[#5BC699] text-white text-center py-1 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] flex-1"
+                    >
+                        調整
+                    </div>
                 </div>
                 <div v-else>
                     <div class="text-[#FCCA43] text-sm">貢獻值</div>

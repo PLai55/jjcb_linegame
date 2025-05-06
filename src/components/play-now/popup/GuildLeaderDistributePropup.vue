@@ -1,29 +1,31 @@
 <script setup>
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
-import { ref } from 'vue';
+import { useAvatarStore } from '@/stores/useAvatarStore';
+import { useClubStore } from '@/stores/clubStore';
+import { ref, onMounted, computed } from 'vue';
 import GuildFundConfirmPopup from '@/components/play-now/popup/GuildFundConfirmPopup.vue';
+import { getClubInfo } from '@/api/club';
 const GuildFundConfirm = ref(false);
-const opGuildFundConfirmPopup = () => {
+const selectedMember = ref(null);
+const opGuildFundConfirmPopup = (member) => {
     GuildFundConfirm.value = true;
+    selectedMember.value = member;
 };
-const memberList = [
-    {
-        id: 1,
-        avatar: 'https://static.9453vip.com/avatar/avatar_009.webp',
-        name: '小小的郁南山',
-        vip: 'vip2',
-        online: true,
-        lastLogin: '2025-04-20 22:26'
-    },
-    {
-        id: 2,
-        avatar: 'https://static.9453vip.com/avatar/avatar_005.webp',
-        name: 'Tom',
-        vip: 'vip1',
-        online: false,
-        lastLogin: '2025-04-18 09:00'
+const clubStore = useClubStore();
+
+const { getAvatar } = useAvatarStore();
+const memberList = computed(() => clubStore.memberList);
+const clubInfo = ref(null);
+onMounted(async () => {
+    clubStore.fetchMemberList();
+    try {
+        const response = await getClubInfo();
+        clubInfo.value = response.data.data;
+        console.log(response);
+    } catch (error) {
+        console.error('Error fetching club info:', error);
     }
-];
+});
 </script>
 
 <template>
@@ -42,7 +44,9 @@ const memberList = [
                     </div>
                     <div>
                         <div class="text-[#FFC100]">公會金庫</div>
-                        <div class="text-[#000000] font-bold">36,300.18</div>
+                        <div v-if="clubInfo" class="text-[#000000] font-bold">
+                            {{ clubInfo.cahbox }}
+                        </div>
                     </div>
                 </div>
                 <div class="text-center text-white mb-2">
@@ -58,26 +62,33 @@ const memberList = [
                             <div class="flex gap-2 items-center">
                                 <img
                                     class="w-10 h-10"
-                                    :src="member.avatar"
+                                    :src="
+                                        getAvatar(
+                                            member.user_seq_id,
+                                            member.avatar
+                                        )
+                                    "
                                     alt=""
                                 />
+
                                 <div class="w-full flex flex-col">
                                     <div class="text-left">
                                         <span class="text-white text-sm">
-                                            {{ member.name }}
+                                            {{ member.nickname }}
                                         </span>
                                     </div>
                                     <div class="flex gap-2 items-center">
                                         <div
                                             class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
                                         >
+                                            vip
                                             {{ member.vip }}
                                         </div>
                                         <div
                                             class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
                                         >
                                             <span
-                                                v-if="member.online"
+                                                v-if="member.is_online"
                                                 class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
                                             ></span>
                                             <span
@@ -92,7 +103,7 @@ const memberList = [
                             <div>
                                 <div
                                     class="text-white text-sm bg-[#5BC699] text-center px-4 py-2 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
-                                    @click="opGuildFundConfirmPopup"
+                                    @click="opGuildFundConfirmPopup(member)"
                                 >
                                     分配
                                 </div>
@@ -102,8 +113,10 @@ const memberList = [
                 </div>
             </div>
             <GuildFundConfirmPopup
+                v-if="selectedMember"
                 v-model="GuildFundConfirm"
                 @close="GuildFundConfirm = false"
+                :selected-member="selectedMember"
             />
         </template>
     </BasePopup>

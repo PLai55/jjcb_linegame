@@ -61,7 +61,7 @@ const btnSize = computed(() => {
         },
         fullwidth: {
             width: '100%',
-            height: '40px',
+            height: '50px',
             fontSize: '19px',
             '--border-color': props.borderColor
         }

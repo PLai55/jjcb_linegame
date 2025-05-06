@@ -1,22 +1,62 @@
 <script setup>
+import { assignCashboxToUser, getClubInfo } from '@/api/club';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
-import { ref } from 'vue';
+import { useAvatarStore } from '@/stores/useAvatarStore';
+
+import { ref, onMounted, watch } from 'vue';
 import { X } from 'lucide-vue-next';
-const memberList = [
-    {
-        id: 1,
-        avatar: 'https://static.9453vip.com/avatar/avatar_009.webp',
-        name: '小小的郁南山',
-        vip: 'vip2',
-        online: true,
-        lastLogin: '2025-04-20 22:26'
+
+const { getAvatar } = useAvatarStore();
+
+const props = defineProps({
+    selectedMember: {
+        type: Object,
+        required: true
     }
-];
+});
 const Confirmnput = ref('');
 
 function ClearInput() {
     Confirmnput.value = '';
 }
+
+async function submitAssignment() {
+    const amount = Number(Confirmnput.value);
+    if (Confirmnput.value === '' || isNaN(amount) || amount <= 0) {
+        alert('請入正確的金額');
+        return;
+    }
+
+    const target_user_id = props.selectedMember?.user_id;
+    if (!target_user_id) {
+        alert('無效的會員資訊');
+        return;
+    }
+    const payload = {
+        amount,
+        remark: '公會金庫分配',
+        target_user_id: String(target_user_id)
+    };
+    try {
+        const res = await assignCashboxToUser(payload);
+        // console.log('API 回傳:', res);
+        ClearInput();
+        const updated = await getClubInfo();
+        clubInfo.value = updated.data.data;
+    } catch (error) {
+        // console.error('API 錯誤:', error);
+    }
+}
+const clubInfo = ref(null);
+onMounted(async () => {
+    try {
+        const response = await getClubInfo();
+        clubInfo.value = response.data.data;
+        console.log(response);
+    } catch (error) {
+        console.error('Error fetching club info:', error);
+    }
+});
 </script>
 
 <template>
@@ -35,39 +75,47 @@ function ClearInput() {
                     </div>
                     <div>
                         <div class="text-[#FFC100]">公會金庫</div>
-                        <div class="text-[#000000] font-bold">36,300.18</div>
+                        <div v-if="clubInfo" class="text-[#000000] font-bold">
+                            {{ clubInfo.cahbox }}
+                        </div>
                     </div>
                 </div>
                 <div>
                     <ul>
-                        <li
-                            v-for="member in memberList"
-                            :key="member.id"
+                        <div
                             class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded mb-4"
                         >
                             <div class="flex gap-2 items-center">
                                 <img
                                     class="w-10 h-10"
-                                    :src="member.avatar"
+                                    :src="
+                                        getAvatar(
+                                            props.selectedMember?.user_seq_id,
+                                            props.selectedMember?.avatar
+                                        )
+                                    "
                                     alt=""
                                 />
                                 <div class="w-full flex flex-col">
                                     <div class="text-left">
                                         <span class="text-white text-sm">
-                                            {{ member.name }}
+                                            {{ props.selectedMember?.nickname }}
                                         </span>
                                     </div>
                                     <div class="flex gap-2 items-center">
                                         <div
                                             class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
                                         >
-                                            {{ member.vip }}
+                                            vip {{ props.selectedMember?.vip }}
                                         </div>
                                         <div
                                             class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
                                         >
                                             <span
-                                                v-if="member.online"
+                                                v-if="
+                                                    props.selectedMember
+                                                        ?.is_online
+                                                "
                                                 class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
                                             ></span>
                                             <span
@@ -82,7 +130,7 @@ function ClearInput() {
                             <div>
                                 <div class="text-[#FCCA43]">分配目標會員</div>
                             </div>
-                        </li>
+                        </div>
                     </ul>
                 </div>
                 <div class="flex justify-center mb-3">
@@ -112,6 +160,7 @@ function ClearInput() {
                 <div class="flex justify-center my-2">
                     <div
                         class="text-[14px] bg-[#5BC699] text-white text-center py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] w-[90px]"
+                        @click="submitAssignment"
                     >
                         確定
                     </div>

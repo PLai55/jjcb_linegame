@@ -6,8 +6,6 @@ import Datepicker from 'vue3-datepicker';
 const startDate = ref(new Date());
 const endDate = ref(new Date());
 
-const date = ref(new Date());
-
 const GuildGoldLog = [
     {
         type: '捐獻',
@@ -34,11 +32,6 @@ const GuildGoldLog = [
     <BasePopup :title="'金庫紀錄'">
         <template #content>
             <div class="px-3">
-                <!-- <Datepicker
-                    v-model="date"
-                    :preview-format="format"
-                    :range="{ partialRange: false }"
-                /> -->
                 <div class="flex gap-2 mb-2">
                     <Datepicker
                         v-model="startDate"

@@ -1,5 +1,6 @@
 <script setup>
 import RegisterBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+
 import { X } from 'lucide-vue-next';
 import { defineProps, defineEmits } from 'vue';
 import { ref } from 'vue';
@@ -77,7 +78,7 @@ const RegisterForm = () => {
     <Transition name="fade-up">
         <div
             v-if="visible"
-            class="fixed bottom-[5%] z-[55] bg-[#F8F8F8] w-[80%] p-10 rounded-[50px] border-2 border-[#482712]"
+            class="fixed bottom-[5%] z-[55] bg-[#F8F8F8] w-[80%] px-6 py-4 rounded-[50px] border-2 border-[#482712]"
         >
             <form>
                 <button class="flex justify-end w-full" @click="emit('close')">

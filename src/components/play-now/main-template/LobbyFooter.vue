@@ -35,7 +35,7 @@ const menuItems = shallowRef([
         content: defineAsyncComponent(
             () => import('@/components/play-now/chat/Chat.vue')
         ),
-        title: 'chat',
+        title: '聊天',
         vip: 0
     },
     {
@@ -353,8 +353,8 @@ onMounted(async () => {
 }
 .menu-item:nth-child(3)::after {
     content: '';
-    width: 125%;
-    height: 130%;
+    width: 90px;
+    height: 90px;
     display: inline-block;
     background-image: url(@/assets/images/play-now/icon-bottom-shop-bg.webp);
     background-size: cover;

@@ -99,6 +99,7 @@ onMounted(async () => {
                             <img
                                 src="@/assets/images/play-now/left-arrow.webp"
                                 alt="Previous"
+                                class="h-[50px]"
                             />
                         </button>
                     </template>
