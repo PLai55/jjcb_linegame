@@ -9,6 +9,7 @@ import { isSoundsOpen } from '@/utils/soundsManager';
 import { ChevronDown, ChevronRight } from 'lucide-vue-next';
 import { defineAsyncComponent, inject, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
+import { showReminder } from './popup/popupService';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 
@@ -16,15 +17,13 @@ const logoutBtnOutAnimate = ref(false);
 
 const emit = defineEmits(['openPopupMidair']);
 const uStore = useUserInfoStore();
-
-// 登出並導航至登入頁
 const router = useRouter();
-// 觸發動畫
+
 const handleLogout = async () => {
     try {
-        const reuslt = confirm('確定要登出嗎？');
-
-        if (reuslt) {
+        await showReminder('確定要登出嗎', {
+            showCancel: true
+        }).then(async () => {
             logoutBtnOutAnimate.value = true;
 
             const { amountFree, amountPay, token } = uStore.officialProfile;
@@ -37,6 +36,9 @@ const handleLogout = async () => {
             await logout(params);
             uStore.userLogout();
             router.push('/play-now/login');
+        });
+
+        if (reuslt) {
         }
     } catch (err) {
         console.error(err);

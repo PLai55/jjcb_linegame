@@ -83,9 +83,9 @@ const getGameEnterance = async () => {
         if (code === constant.ResponseCode.ErrorCodeUserAlreadyInGame) {
             await leaveGame();
             await showReminder(`${constant.ErrorCodeMessage[code]}`);
+            isRedirecting.value = true;
+            router.push({ name: 'play-now-lobby' });
         }
-        isRedirecting.value = true;
-        router.push({ name: 'play-now-lobby' });
     } finally {
         if (gameType.value === constant.GameType.Chess) {
             setTimeout(() => {
@@ -100,8 +100,8 @@ const getGameEnterance = async () => {
 // step 1. 通知後端離開遊戲
 // step 2. 離開後將遊戲幣轉回平台
 const leaveGame = async () => {
+    showLoading();
     try {
-        showLoading();
         const params = {
             id: activeGame.id,
             gameType: uStore.deviceType,
@@ -178,7 +178,10 @@ onUnmounted(() => {
 });
 
 onBeforeRouteLeave(async (to, from, next) => {
-    if (isRedirecting.value) {
+    const { isDuplicateLogin } = useUserInfoStore();
+    // 如果是非正常進入遊戲或重複登入，不需要提示
+    if (isRedirecting.value || isDuplicateLogin) {
+        restoreWindowSize();
         next();
         return;
     }

@@ -70,11 +70,10 @@ const submitRewardCode = async () => {
 
 const handleLogout = async () => {
     try {
-        const { token } = uStore.officialProfile;
         const params = {
             amount_free: 0,
             amount_pay: 0,
-            token: token,
+            token: sessionStorage.getItem('token'),
             trace_id: ''
         };
 

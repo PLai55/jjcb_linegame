@@ -3,14 +3,13 @@ import * as api from '@/api/game';
 import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Banner from '@/components/play-now/Banner';
-import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import { useLoading } from '@/composables/useLoading';
 import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 
 import BaseGameIcon from '@/components/play-now/other/GameList/BaseGameIcon.vue';
 import ExperienceTag from '@/components/play-now/other/GameList/ExperienceTag.vue';
@@ -26,7 +25,7 @@ registerChild('banner');
 
 const { open } = usePoup();
 const { isCanPlay, myVIPLevel, goToGame, experienceGame } = useGameList();
-const { officialProfile, isDuplicateLogin } = storeToRefs(useUserInfoStore());
+const { officialProfile } = storeToRefs(useUserInfoStore());
 
 const isLoading = ref(false);
 
@@ -56,12 +55,6 @@ const currentGameList = computed(() => {
     if (type === experienceGame || type === constant.GameType.Electronic) {
         return gameList.value.filter((game) => game.type === type);
     }
-
-    // // 電子遊戲
-    // const electronicGame = constant.GameType.Electronic;
-    // if (type === electronicGame) {
-    //     return gameList.value.filter((game) => game.type === electronicGame);
-    // }
 
     // 棋牌類 顯示棋牌+真人遊戲
     if (type === constant.GameType.Chess) {
@@ -145,16 +138,6 @@ const getChargeStatus = async () => {
         console.log(err);
     }
 };
-
-// 監聽是否有重複登入
-watch(
-    () => isDuplicateLogin.value,
-    (newValue) => {
-        if (newValue) {
-            open(DuplicateLoginPopup);
-        }
-    }
-);
 
 onMounted(() => {
     isLoading.value = true;
