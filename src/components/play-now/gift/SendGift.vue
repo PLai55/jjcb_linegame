@@ -360,7 +360,7 @@ onMounted(async () => {
             </div>
         </div>
         <div class="element">
-            <div>贈送寶幣總數：</div>
+            <div>保留分數總數：</div>
             <div>{{ formatWithCommas(sendGiftInfo.blockAmount, 2) }}</div>
         </div>
         <div class="element">
