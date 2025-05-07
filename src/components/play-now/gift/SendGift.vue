@@ -227,7 +227,7 @@ const send = async () => {
             error.response.data.code ===
             constant.ResponseCode.ErrorCodeErrorPassword
         ) {
-            await showReminder('驗證碼錯誤，請重新操作');
+            await showReminder('密碼錯誤，請重新操作');
             return;
         }
 
