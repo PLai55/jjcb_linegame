@@ -16,7 +16,7 @@ export function useUTMSource() {
             }
         });
 
-        let source = urlParams.get('utm_source')?.toLowerCase();
+        let source = urlParams.get('utm_source');
         const liffState = urlParams.get('liff.state');
         if (liffState) {
             const decodedState = decodeURIComponent(liffState); // 轉換 "?utm_source=x"
