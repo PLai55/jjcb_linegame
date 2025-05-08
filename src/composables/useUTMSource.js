@@ -9,7 +9,7 @@ export function useUTMSource() {
         const urlParams = new URLSearchParams(window.location.search);
         urlParams.forEach((value, key) => {
             if (key === 'utm_source') {
-                utmSource.value = value.toLowerCase();
+                utmSource.value = value;
                 sessionStorage.setItem('utm_source', value);
             } else {
                 sessionStorage.setItem(key, value);
@@ -21,7 +21,7 @@ export function useUTMSource() {
         if (liffState) {
             const decodedState = decodeURIComponent(liffState); // 轉換 "?utm_source=x"
             const stateParams = new URLSearchParams(decodedState);
-            source = stateParams.get('utm_source')?.toLowerCase() || source; // 取 `liff.state` 內的 `utm_source`
+            source = stateParams.get('utm_source') || source; // 取 `liff.state` 內的 `utm_source`
         }
 
         if (source) {
