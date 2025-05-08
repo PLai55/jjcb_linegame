@@ -1,13 +1,63 @@
 <script setup>
+import NumberCounter from '@/components/data-entry/NumberCounter.vue';
+
+import { operateVault } from '@/api/club';
+import { exchangeCoin } from '@/api/game';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { ref } from 'vue';
 import { X } from 'lucide-vue-next';
 const currentTab = ref('withdraw');
-
+import { storeToRefs } from 'pinia';
+const { officialProfile } = storeToRefs(useUserInfoStore());
 const TreasureInput = ref('');
 
 function ClearInput() {
     TreasureInput.value = '';
+}
+async function Depositbtn() {
+    const amount = Number(TreasureInput.value);
+    if (TreasureInput.value === '' || isNaN(amount) || amount <= 0) {
+        alert('請入正確的金額');
+        return;
+    }
+    const Deposit = {
+        amount,
+        remark: '公會金庫存入',
+        type: 1
+    };
+    try {
+        const res = await operateVault(Deposit);
+
+        ClearInput();
+        const response = await exchangeCoin();
+        const { data } = response.data;
+        useUserInfoStore().setOfficialProfile(data);
+    } catch (error) {
+        console.log('API錯誤', error);
+    }
+}
+async function Withdraw() {
+    const amount = Number(TreasureInput.value);
+    if (TreasureInput.value === '' || isNaN(amount) || amount <= 0) {
+        alert('請入正確的金額');
+        return;
+    }
+    const Withdraw = {
+        amount,
+        remark: '公會金庫提領',
+        type: 2
+    };
+    try {
+        const res = await operateVault(Withdraw);
+        const response = await exchangeCoin();
+        const { data } = response.data;
+        useUserInfoStore().setOfficialProfile(data);
+        ClearInput();
+        console.log('res', res);
+    } catch (error) {
+        console.log('API錯誤', error);
+    }
 }
 </script>
 
@@ -85,6 +135,7 @@ function ClearInput() {
                     <div class="flex justify-center my-2">
                         <div
                             class="text-[14px] bg-[#5BC699] text-white text-center py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] w-[90px]"
+                            @click="Withdraw"
                         >
                             確定
                         </div>
@@ -105,7 +156,9 @@ function ClearInput() {
                         <div>
                             <div class="text-[#FFC100]">遊戲幣餘額</div>
                             <div class="text-[#000000] font-bold">
-                                3,200,000.00
+                                <NumberCounter
+                                    :end="officialProfile.amountPay"
+                                />
                             </div>
                         </div>
                     </div>
@@ -148,6 +201,7 @@ function ClearInput() {
                     <div class="flex justify-center my-2">
                         <div
                             class="text-[14px] bg-[#5BC699] text-white text-center py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] w-[90px]"
+                            @click="Depositbtn"
                         >
                             確定
                         </div>

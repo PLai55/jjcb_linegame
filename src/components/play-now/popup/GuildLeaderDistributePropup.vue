@@ -4,9 +4,10 @@ import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useClubStore } from '@/stores/clubStore';
 import { ref, onMounted, computed } from 'vue';
 import GuildFundConfirmPopup from '@/components/play-now/popup/GuildFundConfirmPopup.vue';
-import { getClubInfo } from '@/api/club';
+
 const GuildFundConfirm = ref(false);
 const selectedMember = ref(null);
+
 const opGuildFundConfirmPopup = (member) => {
     GuildFundConfirm.value = true;
     selectedMember.value = member;
@@ -15,16 +16,9 @@ const clubStore = useClubStore();
 
 const { getAvatar } = useAvatarStore();
 const memberList = computed(() => clubStore.memberList);
-const clubInfo = ref(null);
+
 onMounted(async () => {
     clubStore.fetchMemberList();
-    try {
-        const response = await getClubInfo();
-        clubInfo.value = response.data.data;
-        console.log(response);
-    } catch (error) {
-        console.error('Error fetching club info:', error);
-    }
 });
 </script>
 
@@ -44,8 +38,8 @@ onMounted(async () => {
                     </div>
                     <div>
                         <div class="text-[#FFC100]">公會金庫</div>
-                        <div v-if="clubInfo" class="text-[#000000] font-bold">
-                            {{ clubInfo.cahbox }}
+                        <div class="text-[#000000] font-bold">
+                            <!-- {{ cahbox }} -->
                         </div>
                     </div>
                 </div>
@@ -116,7 +110,7 @@ onMounted(async () => {
                 v-if="selectedMember"
                 v-model="GuildFundConfirm"
                 @close="GuildFundConfirm = false"
-                :selected-member="selectedMember"
+                :selectedMember="selectedMember"
             />
         </template>
     </BasePopup>

@@ -35,13 +35,13 @@ const GuildGoldLog = [
                 <div class="flex gap-2 mb-2">
                     <Datepicker
                         v-model="startDate"
-                        class="w-[100%] rounded-lg p-1"
+                        class="w-full rounded-lg p-1"
                         style="color: #9da3ae"
                     ></Datepicker>
                     <span class="text-[#9DA3AE]">~</span>
                     <Datepicker
                         v-model="endDate"
-                        class="w-[100%] rounded-lg p-1"
+                        class="w-full rounded-lg p-1"
                         style="color: #9da3ae"
                     ></Datepicker>
                 </div>

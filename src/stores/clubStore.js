@@ -1,29 +1,3 @@
-// import { defineStore } from 'pinia';
-// import { ref } from 'vue';
-// import { getClubMemberList } from '@/api/club';
-
-// export const useClubStore = defineStore('club', () => {
-//     const memberList = ref([]);
-//     const hasFetchedMemberList = ref(false);
-
-//     async function fetchMemberList() {
-//         if (hasFetchedMemberList.value) return;
-
-//         try {
-//             const response = await getClubMemberList();
-//             memberList.value = response.data?.data?.members || [];
-//             hasFetchedMemberList.value = true;
-//         } catch (error) {
-//             console.error('Error fetching member list:', error);
-//         }
-//     }
-
-//     return {
-//         memberList,
-//         fetchMemberList
-//     };
-// });
-
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import { getClubMemberList, getClubInfo } from '@/api/club';
@@ -33,6 +7,7 @@ export const useClubStore = defineStore('club', () => {
     const clubInfo = ref(null);
     const hasFetchedMemberList = ref(false);
     const hasFetchedClubInfo = ref(false);
+
     async function fetchMemberList() {
         if (hasFetchedMemberList.value) return;
 

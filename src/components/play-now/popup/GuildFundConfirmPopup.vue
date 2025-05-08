@@ -1,11 +1,10 @@
 <script setup>
 import { assignCashboxToUser, getClubInfo } from '@/api/club';
+
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useAvatarStore } from '@/stores/useAvatarStore';
-
 import { ref, onMounted, watch } from 'vue';
 import { X } from 'lucide-vue-next';
-
 const { getAvatar } = useAvatarStore();
 
 const props = defineProps({
@@ -39,24 +38,17 @@ async function submitAssignment() {
     };
     try {
         const res = await assignCashboxToUser(payload);
-        // console.log('API 回傳:', res);
+        const response = await getClubInfo();
+        // console.log('API 回傳:', response);
+
+        console.log('API 回傳:', response);
         ClearInput();
-        const updated = await getClubInfo();
-        clubInfo.value = updated.data.data;
     } catch (error) {
         // console.error('API 錯誤:', error);
     }
 }
-const clubInfo = ref(null);
-onMounted(async () => {
-    try {
-        const response = await getClubInfo();
-        clubInfo.value = response.data.data;
-        console.log(response);
-    } catch (error) {
-        console.error('Error fetching club info:', error);
-    }
-});
+
+onMounted(async () => {});
 </script>
 
 <template>
@@ -75,8 +67,8 @@ onMounted(async () => {
                     </div>
                     <div>
                         <div class="text-[#FFC100]">公會金庫</div>
-                        <div v-if="clubInfo" class="text-[#000000] font-bold">
-                            {{ clubInfo.cahbox }}
+                        <div class="text-[#000000] font-bold">
+                            {{ cahbox }}
                         </div>
                     </div>
                 </div>
@@ -159,7 +151,7 @@ onMounted(async () => {
                 </div>
                 <div class="flex justify-center my-2">
                     <div
-                        class="text-[14px] bg-[#5BC699] text-white text-center py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] w-[90px]"
+                        class="text-sm bg-[#5BC699] text-white text-center py-1 px-4 rounded-3xl cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl w-24"
                         @click="submitAssignment"
                     >
                         確定

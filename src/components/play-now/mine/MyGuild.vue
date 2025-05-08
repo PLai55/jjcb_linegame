@@ -1,9 +1,16 @@
 <script setup>
-import { getClubInfo } from '@/api/club';
+import { getClubInfo, invitelink } from '@/api/club';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
-import { defineAsyncComponent, inject, onMounted, ref, computed } from 'vue';
+import {
+    defineAsyncComponent,
+    inject,
+    onMounted,
+    ref,
+    computed,
+    watch
+} from 'vue';
 import GuildIntroEditPopup from '@/components/play-now/popup/GuildIntroEditPopup.vue';
 import GuildReportPopup from '@/components/play-now/popup/GuildReportPopup.vue';
 import GuildGoldLogPopup from '@/components/play-now/popup/GuildGoldLogPopup.vue';
@@ -12,7 +19,7 @@ import GuildDonatePopup from '@/components/play-now/popup/GuildDonatePopup.vue';
 
 import GuildLeaderDistributePropup from '@/components/play-now/popup/GuildLeaderDistributePropup.vue';
 
-import MemberDonationRecordPropup from '@/components/play-now/popup/Member-Donation-Record-Propup.vue';
+import MemberDonationRecordPropup from '@/components/play-now/popup/MemberDonationRecordPropup.vue';
 const GuildIntroEdit = ref(false);
 
 const openGuildIntroEditPopup = () => {
@@ -60,14 +67,34 @@ const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { getAvatar } = useAvatarStore();
 
-// 顯示ID、貢獻度及VIP等級
+// 顯示ID、貢獻度及VIP等級,原本分享連結暫時註解
+// const handleShare = async () => {
+//     const shareUrl = import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI; // 目前網頁網址
+//     const shareTitle = '金金財寶娛樂城'; // 分享標題
+//     const shareText = `快來看看 金金財寶娛樂城！`; // 分享文字
 
-const handleShare = async () => {
-    const shareUrl = import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI; // 目前網頁網址
-    const shareTitle = '金金財寶娛樂城'; // 分享標題
-    const shareText = `快來看看 金金財寶娛樂城！`; // 分享文字
+//     // 檢查是否支援 Web Share API
+//     if (navigator.share) {
+//         try {
+//             await navigator.share({
+//                 title: shareTitle,
+//                 text: shareText,
+//                 url: shareUrl
+//             });
+//         } catch (error) {
+//             console.error('分享取消或失敗:', error);
+//         }
+//     } else {
+//         copyString(`${shareText} ${shareUrl}`);
+//     }
+// };
 
-    // 檢查是否支援 Web Share API
+const GuildShare = async () => {
+    const res = await invitelink();
+    console.log('api回傳', res);
+    const shareUrl = res.data.data.link;
+    const shareTitle = '金銀島娛樂城'; // 分享標題
+    const shareText = `快來看看 金銀島娛樂城！`; // 分享文字
     if (navigator.share) {
         try {
             await navigator.share({
@@ -83,14 +110,8 @@ const handleShare = async () => {
     }
 };
 
-// 測試使用
-// const user = {
-//     name: '小明',
-//     role: 'leader' //改為其他可看到會員按鈕,leader為會長可看到的
-// };
-
 const user = ref({
-    is_leader: true,
+    is_leader: false,
     is_vice_leader: false
 });
 // 公會編輯資料
@@ -108,22 +129,6 @@ const openMemberList = () => {
         title: ['最後登入', '今日', '昨日', '本周', '上週', '階級']
     });
 };
-// const openMemberList = async () => {
-//     const clubStore = getClubInfo();
-
-//     const tabs = ['最後登入', '今日', '昨日', '本周', '上週'];
-
-//     if (clubStore.isLeader || clubStore.is_vice_leader) {
-//         tabs.push('階級');
-//     }
-
-//     navigateToPage({
-//         content: defineAsyncComponent(
-//             () => import('@/components/play-now/GuildMemberList.vue')
-//         ),
-//         title: tabs
-//     });
-// };
 
 const openReviewList = () => {
     navigateToPage({
@@ -132,15 +137,18 @@ const openReviewList = () => {
         )
     });
 };
+
 const clubInfo = ref(null);
 onMounted(async () => {
     emit('componentLoaded');
     try {
         const response = await getClubInfo();
         clubInfo.value = response.data.data;
-        console.log(response);
-        // user.value.is_leader = response.is_leader;
-        // user.value.is_vice_leader = response.is_vice_leader;
+        // console.log(response);
+        user.value.is_leader = response.data.data.is_leader;
+        user.value.is_vice_leader = response.data.data.is_vice_leader;
+        // console.log(' is_leader:', response.data.data.is_leader);
+        // console.log(' is_vice_leader:', response.data.data.is_vice_leader);
     } catch (error) {
         console.error('Error fetching club info:', error);
     }
@@ -173,9 +181,16 @@ const isLeader = computed(() => {
                         <div class="flex items-center justify-between w-full">
                             <span class="text-[#FFC100]">等級3</span>
 
-                            <div
+                            <!-- <div
                                 class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
                                 @click="handleShare"
+                                v-if="isLeader"
+                            >
+                                <div class="text">產生邀請連結</div>
+                            </div> -->
+                            <div
+                                class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
+                                @click="GuildShare"
                                 v-if="isLeader"
                             >
                                 <div class="text">產生邀請連結</div>
@@ -188,14 +203,14 @@ const isLeader = computed(() => {
     </div>
 
     <div
-        class="w-full bg-[#fff] py-[15px] rounded-[10px] mb-[20px] px-[5px] flex justify-between items-center gap-4"
+        class="w-full bg-[#fff] py-4 px-1 rounded-md mb-5 flex justify-between items-center gap-4"
     >
         <div>
-            <p class="text-left text-[#000] text-[13px]">{{ guildIntro }}</p>
+            <p class="text-left text-[#000] text-sm">{{ guildIntro }}</p>
         </div>
         <div>
             <div
-                class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-3xl cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
                 v-if="isLeader"
                 @click="openGuildIntroEditPopup"
             >
@@ -203,19 +218,19 @@ const isLeader = computed(() => {
             </div>
         </div>
     </div>
-    <div class="w-full bg-[#fff] py-[15px] rounded-[10px] mb-[20px] px-[5px]">
+    <div class="w-full bg-[#fff] py-4 rounded-xl mb-5 px-1">
         <div class="flex justify-between items-center">
-            <div class="flex items-center gap-[10px]">
+            <div class="flex items-center gap-3">
                 <div>
                     <img
-                        class="w-[30px]"
+                        class="w-8"
                         src="@/assets/images/play-now/goldIcon.webp"
                         alt=""
                     />
                 </div>
                 <div>
-                    <p class="text-[14px]">公會金庫累積金幣</p>
-                    <p v-if="clubInfo" class="text-left text-[14px]">
+                    <p class="text-sm">公會金庫累積金幣</p>
+                    <p v-if="clubInfo" class="text-left text-sm">
                         {{ clubInfo.cahbox }}
                     </p>
                 </div>
@@ -223,13 +238,13 @@ const isLeader = computed(() => {
             <div>
                 <div v-if="isLeader">
                     <div
-                        class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] mb-2 cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                        class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-[70px] mb-2 cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
                         @click="opGuildTreasurePopup"
                     >
                         存取
                     </div>
                     <div
-                        class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                        class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
                         @click="opGuildLeaderDistributePropup"
                     >
                         分配
@@ -237,7 +252,7 @@ const isLeader = computed(() => {
                 </div>
                 <div
                     v-else
-                    class="text-[14px] bg-[#5BC699] text-[#fff] py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                    class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
                     @click="opGuildDonatePopup"
                 >
                     捐獻
@@ -245,8 +260,8 @@ const isLeader = computed(() => {
             </div>
         </div>
     </div>
-    <div class="w-full bg-[#fff] py-[15px] px-[5px] rounded-[10px] mb-[20px]">
-        <div class="flex justify-between text-[#000] text-[14px]">
+    <div class="w-full bg-[#fff] py-4 px-1 rounded-[10px] mb-5">
+        <div class="flex justify-between text-[#000] text-sm">
             <div>會長</div>
             <div>金大俠</div>
         </div>
@@ -261,13 +276,13 @@ const isLeader = computed(() => {
     </div>
     <div class="mb-[20px] flex justify-center gap-5">
         <div
-            class="w-[50%] text-[14px] bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
+            class="w-[50%] text-sm bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
             @click="openMemberList"
         >
             會員列表
         </div>
         <div
-            class="w-[50%] text-[14px] bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
+            class="w-[50%] text-sm bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
             v-if="isLeader"
             @click="openReviewList"
         >
@@ -283,7 +298,7 @@ const isLeader = computed(() => {
         </div>
     </div>
 
-    <div class="flex justify-center gap-5 mb-[200px]" v-if="isLeader">
+    <div class="flex justify-center gap-5 mb-52" v-if="isLeader">
         <div
             class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full w-[50%] font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
             @click="openGuildReportPopup"

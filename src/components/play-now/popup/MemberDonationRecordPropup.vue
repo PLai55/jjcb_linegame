@@ -24,6 +24,42 @@ const GuildGoldLog = [
         amount: '+3,200元',
         balanceAfter: '6,200元',
         time: '2025/04/29 12:30'
+    },
+    {
+        type: '捐獻',
+        amount: '+1,000元',
+        balanceAfter: '5,500元',
+        time: '2025/04/29 10:00'
+    },
+    {
+        type: '提領',
+        amount: '-2,500元',
+        balanceAfter: '3,000元',
+        time: '2025/04/29 11:15'
+    },
+    {
+        type: '存入',
+        amount: '+3,200元',
+        balanceAfter: '6,200元',
+        time: '2025/04/29 12:30'
+    },
+    {
+        type: '捐獻',
+        amount: '+1,000元',
+        balanceAfter: '5,500元',
+        time: '2025/04/29 10:00'
+    },
+    {
+        type: '提領',
+        amount: '-2,500元',
+        balanceAfter: '3,000元',
+        time: '2025/04/29 11:15'
+    },
+    {
+        type: '存入',
+        amount: '+3,200元',
+        balanceAfter: '6,200元',
+        time: '2025/04/29 12:30'
     }
 ];
 </script>
