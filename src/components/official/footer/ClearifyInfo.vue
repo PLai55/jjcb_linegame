@@ -10,13 +10,13 @@ const uStore = useUserInfoStore();
     >
         <!-- 遊戲聲明 -->
         <div
-            class="flex justify-center items-center flex-row px-5 w-full lg:w-4/5 border-r"
+            class="flex justify-center items-center flex-row px-5 w-full lg:w-4/5 gap-7"
         >
             <RouterLink to="/">
                 <img
-                    src="@/assets/images/logo.webp"
+                    src="@/assets/images/official/gold-sliver.webp"
                     alt=""
-                    class="hidden lg:block h-28 w-80 min-w-40 mr-4"
+                    class="w-56"
                 />
             </RouterLink>
             <div class="text-left">
@@ -32,7 +32,7 @@ const uStore = useUserInfoStore();
         </div>
 
         <!-- 儲值/登入 -->
-        <div
+        <!-- <div
             class="hidden lg:flex flex-col justify-center items-center gap-y-4 pl-6"
         >
             <RouterLink
@@ -49,7 +49,7 @@ const uStore = useUserInfoStore();
             >
                 註冊/登入
             </button>
-        </div>
+        </div> -->
     </div>
 </template>
 

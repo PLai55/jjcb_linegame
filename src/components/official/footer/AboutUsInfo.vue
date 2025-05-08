@@ -17,8 +17,8 @@ const aboutUsItems = [
         name: '客服信箱',
         info: 'CS@9453vip.com',
         icon: Mail,
-        link: 'mailto:CS@9453VIP.com',
-        note: '歡迎來信洽談合作需求'
+        link: 'mailto:CS@9453VIP.com'
+        // note: '歡迎來信洽談合作需求'
     },
     {
         name: '官方LINE@',
@@ -78,17 +78,15 @@ const aboutUsItems = [
             :key="index"
             class="item gap-x-2"
         >
-            <div class="h-fit p-2 rounded-full bg-softPurple">
-                <component
-                    :is="item.icon"
-                    :size="24"
-                    class="text-bluishPurple"
-                />
+            <div
+                class="h-fit p-2 rounded-full bg-gradient-to-b from-[#FAD0A4] to-[#AB6922]"
+            >
+                <component :is="item.icon" :size="24" class="text-white" />
             </div>
             <div v-if="item.link">
                 <a :href="item.link" target="_blank">
                     <span
-                        class="text-customRed text-lg font-semibold font-stretch-90"
+                        class="text-[#ECBA71] text-lg font-semibold font-stretch-90"
                     >
                         {{ item.name }}
                     </span>
@@ -103,7 +101,7 @@ const aboutUsItems = [
 
             <div v-else>
                 <span
-                    class="text-customRed text-lg font-semibold font-stretch-90"
+                    class="text-[#ECBA71] text-lg font-semibold font-stretch-90"
                 >
                     {{ item.name }}
                 </span>

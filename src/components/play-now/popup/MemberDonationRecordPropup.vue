@@ -1,8 +1,9 @@
 <script setup>
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import Datepicker from 'vue3-datepicker';
-
+import { donatehistory } from '@/api/club';
+import { startOfDay, endOfDay, format } from 'date-fns';
 const startDate = ref(new Date());
 const endDate = ref(new Date());
 
@@ -62,6 +63,26 @@ const GuildGoldLog = [
         time: '2025/04/29 12:30'
     }
 ];
+
+onMounted(async () => {
+    try {
+        const payload = {
+            limit: 100,
+            start_time: format(
+                startOfDay(startDate.value),
+                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+            ),
+            end_time: format(
+                endOfDay(endDate.value),
+                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+            )
+        };
+        const response = await donatehistory(payload);
+        // console.log('response', response);
+    } catch (error) {
+        console.error('Error fetching club info:', error);
+    }
+});
 </script>
 
 <template>

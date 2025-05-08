@@ -91,7 +91,7 @@ const { getAvatar } = useAvatarStore();
 
 const GuildShare = async () => {
     const res = await invitelink();
-    console.log('api回傳', res);
+    // console.log('api回傳', res);
     const shareUrl = res.data.data.link;
     const shareTitle = '金銀島娛樂城'; // 分享標題
     const shareText = `快來看看 金銀島娛樂城！`; // 分享文字

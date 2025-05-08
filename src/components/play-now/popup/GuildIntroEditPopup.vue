@@ -1,4 +1,5 @@
 <script setup>
+import { editinfo } from '@/api/club';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { ref } from 'vue';
 import { defineEmits } from 'vue';
@@ -6,11 +7,21 @@ const emit = defineEmits(['updateIntro', 'update:modelValue']);
 
 import { X } from 'lucide-vue-next';
 const guildIntroInput = ref('');
-function confirmGuildIntro() {
+const confirmGuildIntro = async () => {
+    const payload = { info: guildIntroInput.value };
+    const res = await editinfo(payload);
+    // console.log('api回傳', res);
+
     emit('updateIntro', guildIntroInput.value);
 
     emit('update:modelValue', false);
-}
+};
+
+// function confirmGuildIntro() {
+//     emit('updateIntro', guildIntroInput.value);
+
+//     emit('update:modelValue', false);
+// }
 
 function handleInput(e) {
     if (e.target.value.length > 50) {

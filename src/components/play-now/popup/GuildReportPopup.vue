@@ -1,29 +1,52 @@
 <script setup>
+import { winlosereport } from '@/api/club';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import Datepicker from 'vue3-datepicker';
 
 import { X } from 'lucide-vue-next';
-
+import { startOfDay, endOfDay, format } from 'date-fns';
 const startDate = ref(new Date());
 const endDate = ref(new Date());
 const MemberInput = ref('');
-const memberBets = [
-    { name: '小明', betAmount: '1,000元', winOrLoseAmount: '+500元' },
-    { name: '小美', betAmount: '2,500元', winOrLoseAmount: '-1,000元' },
-    { name: '阿忠', betAmount: '3,200元', winOrLoseAmount: '+2,000元' },
-    { name: '婷婷', betAmount: '500元', winOrLoseAmount: '-500元' },
-    { name: '阿良', betAmount: '5,000元', winOrLoseAmount: '+1,200元' },
-    { name: '小花', betAmount: '800元', winOrLoseAmount: '-300元' },
-    { name: '阿傑', betAmount: '1,200元', winOrLoseAmount: '+600元' },
-    { name: '佩佩', betAmount: '3,000元', winOrLoseAmount: '-2,000元' },
-    { name: '阿德', betAmount: '6,600元', winOrLoseAmount: '+3,300元' },
-    { name: '淑芬', betAmount: '900元', winOrLoseAmount: '-900元' },
-    { name: '建志', betAmount: '4,500元', winOrLoseAmount: '+500元' }
-];
+// const memberBets = [
+//     { name: '小明', betAmount: '1,000元', winOrLoseAmount: '+500元' },
+//     { name: '小美', betAmount: '2,500元', winOrLoseAmount: '-1,000元' },
+//     { name: '阿忠', betAmount: '3,200元', winOrLoseAmount: '+2,000元' },
+//     { name: '婷婷', betAmount: '500元', winOrLoseAmount: '-500元' },
+//     { name: '阿良', betAmount: '5,000元', winOrLoseAmount: '+1,200元' },
+//     { name: '小花', betAmount: '800元', winOrLoseAmount: '-300元' },
+//     { name: '阿傑', betAmount: '1,200元', winOrLoseAmount: '+600元' },
+//     { name: '佩佩', betAmount: '3,000元', winOrLoseAmount: '-2,000元' },
+//     { name: '阿德', betAmount: '6,600元', winOrLoseAmount: '+3,300元' },
+//     { name: '淑芬', betAmount: '900元', winOrLoseAmount: '-900元' },
+//     { name: '建志', betAmount: '4,500元', winOrLoseAmount: '+500元' }
+// ];
+const memberBets = ref([]);
 function ClearInput() {
     MemberInput.value = '';
 }
+onMounted(async () => {
+    try {
+        const payload = {
+            limit: 100,
+            start_time: format(
+                startOfDay(startDate.value),
+                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+            ),
+            end_time: format(
+                endOfDay(endDate.value),
+                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+            ),
+            target_nickname: '名子'
+        };
+        const response = await winlosereport(payload);
+        console.log('response', response);
+        memberBets.value = response.data.data;
+    } catch (error) {
+        console.error('Error fetching club info:', error);
+    }
+});
 </script>
 
 <template>
@@ -87,13 +110,13 @@ function ClearInput() {
                                 class="border-b text-[#333]"
                             >
                                 <td class="px-4 py-2 border">
-                                    {{ item.name }}
+                                    {{ item.op_nickname }}
                                 </td>
                                 <td class="px-4 py-2 border">
-                                    {{ item.betAmount }}
+                                    {{ item.ya_sum }}
                                 </td>
                                 <td class="px-4 py-2 border">
-                                    {{ item.winOrLoseAmount }}
+                                    {{ item.de_sum }}
                                 </td>
                             </tr>
                         </tbody>

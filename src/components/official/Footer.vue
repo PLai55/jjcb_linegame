@@ -7,7 +7,7 @@ import CopyRightInfo from './footer/CopyRightInfo.vue';
 <template>
     <footer class="w-full h-auto relative">
         <!-- Deco -->
-        <div class="w-full h-fit relative top-0 left-0 z-10">
+        <!-- <div class="w-full h-fit relative top-0 left-0 z-10">
             <img
                 src="@/assets/images/official/footer_bg.webp"
                 alt=""
@@ -16,10 +16,10 @@ import CopyRightInfo from './footer/CopyRightInfo.vue';
             <div class="w-1/3 lg:w-[300px] absolute -top-20 -left-12">
                 <img src="@/assets/images/official/floating_04.webp" alt="" />
             </div>
-        </div>
+        </div> -->
         <!-- Content -->
         <div
-            class="w-full h-[120%] relative top-0 left-0 -mt-6 flex justify-center items-center flex-col bg-purpleLavender lg:px-28 text-white pt-6"
+            class="w-full h-[120%] bg-gradient-to-b from-[#2D1D0F] to-[#483319] relative top-0 left-0 -mt-6 flex justify-center items-center flex-col lg:px-28 text-white pt-6"
         >
             <AboutUsInfo />
             <ClearifyInfo />

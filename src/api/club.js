@@ -35,3 +35,22 @@ export const reviewlist = async (params) => {
 export const invitelink = async (params) => {
     return fetchService.post(`${path}/invitelink`, params);
 };
+// 公會編輯
+export const editinfo = async (params) => {
+    return fetchService.post(`${path}/manager/editinfo`, params);
+};
+
+// 會員捐獻
+export const donate = async (params) => {
+    return fetchService.post(`${path}/member/donate`, params);
+};
+
+// 會員捐獻紀錄
+export const donatehistory = async (params) => {
+    return fetchService.post(`${path}/member/donatehistory`, params);
+};
+
+// 查詢輸贏報表
+export const winlosereport = async (params) => {
+    return fetchService.post(`${path}/manager/winlosereport`, params);
+};
