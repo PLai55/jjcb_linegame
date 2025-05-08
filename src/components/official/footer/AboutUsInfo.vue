@@ -17,7 +17,8 @@ const aboutUsItems = [
         name: '客服信箱',
         info: 'CS@9453vip.com',
         icon: Mail,
-        link: 'mailto:CS@9453VIP.com'
+        link: 'mailto:CS@9453VIP.com',
+        note: '歡迎來信洽談合作需求'
     },
     {
         name: '官方LINE@',
@@ -59,6 +60,9 @@ const aboutUsItems = [
                         <p>{{ item.info }}</p>
                     </span>
                 </a>
+                <span v-if="item.note" class="text-purple-900">
+                    {{ item.note }}
+                </span>
             </div>
             <div v-else class="flex-1 text-sm">
                 <span class="text-yellow-400">{{ item.name }}</span>
@@ -68,15 +72,13 @@ const aboutUsItems = [
             </div>
         </div>
     </div>
-    <div
-        class="w-full hidden lg:flex justify-around items-center flex-row py-6"
-    >
+    <div class="w-full hidden lg:flex justify-around items-start flex-row py-6">
         <div
             v-for="(item, index) in aboutUsItems"
             :key="index"
             class="item gap-x-2"
         >
-            <div class="p-2 rounded-full bg-softPurple">
+            <div class="h-fit p-2 rounded-full bg-softPurple">
                 <component
                     :is="item.icon"
                     :size="24"
@@ -94,7 +96,11 @@ const aboutUsItems = [
                         <p>{{ item.info }}</p>
                     </span>
                 </a>
+                <span v-if="item.note" class="text-purple-900">
+                    {{ item.note }}
+                </span>
             </div>
+
             <div v-else>
                 <span
                     class="text-customRed text-lg font-semibold font-stretch-90"
@@ -111,12 +117,8 @@ const aboutUsItems = [
 
 <style scoped>
 .item {
-    /* width: 25%; */
-
     display: flex;
     justify-content: center;
-    align-items: center;
-    flex-direction: row;
     text-align: left;
 
     .item-name {
@@ -126,18 +128,6 @@ const aboutUsItems = [
         font-stretch: 90%;
         text-shadow: 1px 1px 0 rgba(69, 34, 1, 0.48);
     }
-
-    /* .icon {
-        width: 40px;
-        height: 40px;
-        background-color: rgba(178, 187, 196, 0.32);
-        border-radius: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: row;
-        margin-right: 8px;
-    } */
 
     .infotxt {
         display: flex;

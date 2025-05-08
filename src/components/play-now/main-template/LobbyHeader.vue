@@ -327,7 +327,9 @@ const checkBindPhoneReminder = () => {
 
     const reminderData = JSON.parse(localStorage.getItem('bindPhoneReminder'));
     if (!reminderData) {
-        open(BindPhonePopup);
+        open(BindPhonePopup, {
+            onOpenMine: () => openMyProfile()
+        });
         return;
     }
 
@@ -341,7 +343,9 @@ const checkBindPhoneReminder = () => {
 
     if (now > expiry) {
         localStorage.removeItem('bindPhoneReminder');
-        open(BindPhonePopup);
+        open(BindPhonePopup, {
+            onOpenMine: () => openMyProfile()
+        });
         return;
     }
 };

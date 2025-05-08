@@ -20,7 +20,7 @@ const props = defineProps({
 const emit = defineEmits(['openPopupMidair', 'close', 'refreshCoin']);
 const uStore = useUserInfoStore();
 const friendStore = useFriendStore();
-
+const { getFriendList } = friendStore;
 const { approvedOnlyFriendList } = storeToRefs(friendStore);
 
 const sendGiftInfo = reactive({
@@ -190,7 +190,7 @@ const validSendGift = async () => {
         giftAmount.value > sendGiftInfo.giftAmountLimit &&
         sendGiftInfo.giftAmountLimit !== -1
     ) {
-        await showReminder('贈禮分數不可大於可贈分數總數').then(() => {
+        await showReminder('贈禮分數不可大於每日贈禮餘額').then(() => {
             isShowGiftPwd.value = false;
         });
         return false;
@@ -227,7 +227,7 @@ const send = async () => {
             error.response.data.code ===
             constant.ResponseCode.ErrorCodeErrorPassword
         ) {
-            await showReminder('驗證碼錯誤，請重新操作');
+            await showReminder('密碼錯誤，請重新操作');
             return;
         }
 
@@ -278,6 +278,7 @@ const closeSendGiftPasswordPopup = () => {
 };
 
 onMounted(async () => {
+    await getFriendList();
     if (isEnabledSendGift.value) {
         await getInfo();
     }
@@ -349,7 +350,7 @@ onMounted(async () => {
             <div>{{ formatWithCommas(sendGiftInfo.amount, 2) }}</div>
         </div>
         <div class="element">
-            <div>可贈分數總數：</div>
+            <div>每日贈禮餘額：</div>
             <div>
                 {{
                     sendGiftInfo.giftAmountLimit === -1
@@ -359,7 +360,7 @@ onMounted(async () => {
             </div>
         </div>
         <div class="element">
-            <div>凍結分數總數：</div>
+            <div>保留分數總數：</div>
             <div>{{ formatWithCommas(sendGiftInfo.blockAmount, 2) }}</div>
         </div>
         <div class="element">

@@ -3,37 +3,35 @@ import * as api from '@/api/game';
 import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Banner from '@/components/play-now/Banner';
-import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import { useLoading } from '@/composables/useLoading';
 import { usePoup } from '@/composables/usePopup';
-import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
-import { Lock } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
-import { showReminder } from '../popup/popupService';
+import { computed, nextTick, onMounted, ref } from 'vue';
+
+import BaseGameIcon from '@/components/play-now/other/GameList/BaseGameIcon.vue';
+import ExperienceTag from '@/components/play-now/other/GameList/ExperienceTag.vue';
+import HorizontalGameIcon from '@/components/play-now/other/GameList/HorizontalGameIcon.vue';
+import Maintain from '@/components/play-now/other/GameList/Maintain.vue';
+import VIPLock from '@/components/play-now/other/GameList/VIPLock.vue';
+import { useGameList } from '@/composables/useGameList';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
 const { registerChild, setChildLoaded } = useLoading('main', emit);
 
 registerChild('banner');
-const experienceGame = constant.GameType.Experience;
 
 const { open } = usePoup();
-const { officialProfile, isDuplicateLogin } = storeToRefs(useUserInfoStore());
+const { isCanPlay, myVIPLevel, goToGame, experienceGame } = useGameList();
+const { officialProfile } = storeToRefs(useUserInfoStore());
 
 const isLoading = ref(false);
 
 /** 取得遊戲列表 */
 const currentGame = ref(constant.GameTypeList[0]);
 const gameList = ref([]);
-
-const myVIPLevel = computed(() => {
-    const { getVIPLevel } = useUserInfoStore();
-    return getVIPLevel();
-});
 
 const gameTypeList = computed(() => {
     const passportId = officialProfile.value.passportId;
@@ -47,36 +45,46 @@ const gameTypeList = computed(() => {
 });
 
 const currentGameList = computed(() => {
-    if (currentGame.value.type === constant.GameType.All) {
+    const type = currentGame.value.type;
+    // 預設全部遊戲
+    if (type === constant.GameType.All) {
         return gameList.value;
     }
 
-    if (currentGame.value.type === experienceGame) {
-        return gameList.value.filter((game) => game.type === experienceGame);
+    // 體驗遊戲 || 電子遊戲
+    if (type === experienceGame || type === constant.GameType.Electronic) {
+        return gameList.value.filter((game) => game.type === type);
     }
 
-    const electronicGame = constant.GameType.Electronic;
-    if (currentGame.value.type === electronicGame) {
-        return gameList.value.filter((game) => game.type === electronicGame);
-    }
-
-    const ChessGame = constant.GameType.Chess;
-    /** 棋牌類 顯示棋牌+真人遊戲 */
-    if (currentGame.value.type === ChessGame) {
-        return gameList.value.filter(
-            (game) =>
-                game.type === ChessGame || game.type === constant.GameType.Real
+    // 棋牌類 顯示棋牌+真人遊戲
+    if (type === constant.GameType.Chess) {
+        return gameList.value.filter((game) =>
+            [constant.GameType.Chess, constant.GameType.Real].includes(
+                game.type
+            )
         );
     }
 
-    return gameList.value.filter(
-        (game) => game.type === currentGame.value.type
-    );
+    return gameList.value.filter((game) => game.type === type);
+});
+
+const smallIconGameList = computed(() => {
+    const type = currentGame.value.type;
+    const list = currentGameList.value.slice(1);
+
+    if (type === constant.GameType.Chess) {
+        return list.filter((game) => !game.image_width);
+    }
+
+    if (type === constant.GameType.All) {
+        return list;
+    }
+    return list.filter((game) => !game.image_width);
 });
 
 const getGameList = async () => {
+    showLoading();
     try {
-        showLoading();
         const params = {
             type: currentGame.value.type, // 預設類別: 全部
             page: 1,
@@ -88,20 +96,23 @@ const getGameList = async () => {
 
         if (data.length) {
             const sortList = data.sort((a, b) => {
+                // 先判斷自己VIP是否小於2， 小於2就以免費遊戲優先
                 if (myVIPLevel.value < 2) {
                     if (a.is_free !== b.is_free) {
                         return b.is_free - a.is_free;
                     }
-
+                    // 再以VIP要求等級排序
                     if (a.vip !== b.vip) {
                         return a.vip - b.vip;
                     }
                 }
 
+                // 再以後端設定的優先度排序
                 if (a.sort !== b.sort) {
                     return b.sort - a.sort;
                 }
 
+                // 最後以ID排序 固定列表 避免位置變動
                 return a.id.localeCompare(b.id);
             });
             gameList.value = sortList;
@@ -113,29 +124,7 @@ const getGameList = async () => {
     }
 };
 
-const goToGame = async (game) => {
-    // 維護中
-    if (game.state === constant.GameState.Disabled) {
-        await showReminder('遊戲維護中，請稍後再試');
-        return;
-    }
-    // VIP等級不足
-    if (game.vip > myVIPLevel.value) {
-        await showReminder(
-            `此遊戲VIP等級為${game.vip}，您的VIP等級為${myVIPLevel.value}\n請提升VIP等級`
-        );
-        return;
-    }
-    router.push({
-        name: 'game-iframe',
-        query: { id: game.id, screen: game.screen }
-    });
-};
-
-const isCanPlay = (game) => {
-    return myVIPLevel.value >= game.vip;
-};
-
+// 是否有首儲過
 const getChargeStatus = async () => {
     try {
         const result = await first();
@@ -150,16 +139,6 @@ const getChargeStatus = async () => {
     }
 };
 
-// 是否有重複登入
-watch(
-    () => isDuplicateLogin.value,
-    (newValue) => {
-        if (newValue) {
-            open(DuplicateLoginPopup);
-        }
-    }
-);
-
 onMounted(() => {
     isLoading.value = true;
     nextTick(async () => {
@@ -172,7 +151,6 @@ onMounted(() => {
     });
 });
 </script>
-
 <template>
     <div
         class="main-scroll-area w-full h-full overflow-y-scroll scroll-smooth"
@@ -198,64 +176,17 @@ onMounted(() => {
             </ul>
             <div
                 v-if="gameList.length"
-                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 px-2 mb-20"
+                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 mb-20"
             >
-                <!-- 特大圖片 -->
-                <div class="col-span-2 row-span-2">
-                    <div
-                        class="relative hover:-translate-y-2 transition-all duration-500"
-                        :class="[
-                            currentGameList[0].state ===
-                            constant.GameState.Enabled
-                                ? 'cursor-pointer'
-                                : 'cursor-not-allowed'
-                        ]"
-                        @click="goToGame(currentGameList[0])"
-                    >
-                        <img
-                            :src="currentGameList[0].image"
-                            alt=""
-                            loading="eager"
-                            class="w-60 h-60 game-icon"
-                        />
-                        <div
-                            v-if="currentGameList[0].type === experienceGame"
-                            class="absolute top-0 left-0"
-                        >
-                            <img
-                                class="rounded-t-3xl"
-                                src="@/assets/images/play-now/experience.webp"
-                                alt=""
-                            />
-                        </div>
-                        <!-- 維護中 -->
-                        <div
-                            v-if="
-                                currentGameList[0].state ===
-                                constant.GameState.Disabled
-                            "
-                            class="absolute top-0 left-0 bg-gray-400/70 rounded-3xl"
-                        >
-                            <img
-                                src="@/assets/images/play-now/maintain.png"
-                                alt=""
-                                class="w-60 h-60"
-                            />
-                        </div>
-                        <div
-                            v-if="!isCanPlay(currentGameList[0])"
-                            class="absolute right-2 bottom-0 flex items-center px-2 rounded-md bg-gradient-yellow"
-                        >
-                            <Lock class="w-3 h-3 mr-0.5" />
-                            <span class="text-xs font-bold">
-                                VIP{{ currentGameList[0].vip }}
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
+                <!-- 棋排類 頂部遊戲橫向 -->
+                <HorizontalGameIcon
+                    v-if="currentGame.type === constant.GameType.Chess"
+                    :gameList="currentGameList"
+                />
+                <!-- 其他類別 -->
+                <BaseGameIcon v-else :gameList="currentGameList" />
                 <!-- 其他小圖片 -->
-                <div v-for="game in currentGameList.slice(1)" :key="game.id">
+                <div v-for="game in smallIconGameList" :key="game.id">
                     <div
                         class="relative transition-all duration-500"
                         :class="[
@@ -271,41 +202,17 @@ onMounted(() => {
                             alt=""
                             class="h-28 w-28 game-icon"
                         />
-                        <!-- 體驗標籤 -->
-                        <div
-                            v-if="game.type === experienceGame"
-                            class="absolute top-0 left-0"
-                        >
-                            <img
-                                class="rounded-t-3xl"
-                                src="@/assets/images/play-now/experience.webp"
-                                alt=""
-                            />
-                        </div>
-                        <!-- 維護中 -->
-                        <div
+                        <ExperienceTag v-if="game.type === experienceGame" />
+                        <Maintain
                             v-if="game.state === constant.GameState.Disabled"
-                            class="absolute top-0 left-0 bg-gray-400/70 rounded-3xl"
-                        >
-                            <img
-                                src="@/assets/images/play-now/maintain.png"
-                                alt=""
-                                class="h-28 w-28"
-                            />
-                        </div>
-                        <!-- VIP限制 -->
-                        <div
+                        />
+                        <VIPLock
                             v-if="
                                 !isCanPlay(game) &&
                                 game.state === constant.GameState.Enabled
                             "
-                            class="absolute right-2 bottom-0 flex items-center px-2 rounded-md bg-gradient-yellow"
-                        >
-                            <Lock class="w-3 h-3 mr-0.5" />
-                            <span class="text-xs font-bold">
-                                VIP{{ game.vip }}
-                            </span>
-                        </div>
+                            :vip="game.vip"
+                        />
                     </div>
                 </div>
             </div>

@@ -108,7 +108,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
     /** 處理收到的訊息 */
     function processMessage(data) {
         const msg = JSON.parse(data);
-        console.log('Received message id:', msg.id);
+        // 錯誤
         if (msg.subject === 'error') {
             processErrorMessage(msg);
             return;
@@ -240,9 +240,13 @@ export const useChatServiceStore = defineStore('chatService', () => {
     function processNotifyMessage(data) {
         const subject = data.subject;
         switch (subject) {
+            // 信件通知
             case 'mail':
                 uStore.getNewNotify(subject);
                 break;
+            // 後台踢下線
+            case 'offline':
+                uStore.isDuplicateLogin = true;
             default:
                 console.warn(`[ChatService]: 未知的通知事件: ${subject}`);
                 break;

@@ -31,6 +31,7 @@ const isLandscapeScreen = ref(false);
 const isInGame = ref(false);
 const isRedirecting = ref(false);
 const wakeLock = ref(null); // 螢幕長亮
+const gameType = ref(null);
 
 const activeGame = reactive({
     id: '',
@@ -54,9 +55,10 @@ const restoreWindowSize = () => {
 
 /** 選擇遊戲 */
 const getGameEnterance = async () => {
+    showLoading();
     try {
-        showLoading();
-        const { id, screen } = route.query;
+        const { id, screen, type } = route.query;
+        gameType.value = Number(type);
         checkIframeOrientation(screen);
 
         const params = {
@@ -77,23 +79,29 @@ const getGameEnterance = async () => {
             isInGame.value = true;
         }
     } catch (err) {
-        const { data } = err.response.data;
-        if (data === 'User already in game') {
+        const { code } = err.response.data;
+        if (code === constant.ResponseCode.ErrorCodeUserAlreadyInGame) {
             await leaveGame();
-            await showReminder('前一次遊戲未正常退出，請重新進入遊戲');
+            await showReminder(`${constant.ErrorCodeMessage[code]}`);
+            isRedirecting.value = true;
+            router.push({ name: 'play-now-lobby' });
         }
-        isRedirecting.value = true;
-        router.push({ name: 'play-now-lobby' });
     } finally {
-        hideLoading();
+        if (gameType.value === constant.GameType.Chess) {
+            setTimeout(() => {
+                hideLoading();
+            }, 3000);
+        } else {
+            hideLoading();
+        }
     }
 };
 
 // step 1. 通知後端離開遊戲
 // step 2. 離開後將遊戲幣轉回平台
 const leaveGame = async () => {
+    showLoading();
     try {
-        showLoading();
         const params = {
             id: activeGame.id,
             gameType: uStore.deviceType,

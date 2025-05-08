@@ -116,7 +116,7 @@ onMounted(async () => {
                 <!-- 跑馬燈 -->
                 <div class="news-ticker">
                     <div class="flex items-center">
-                        <Volume2 class="w-12 h-fit pl-1" />
+                        <Volume2 class="min-w-6 h-fit pl-1" />
                         <div class="marquee-container">
                             <div class="overlay"></div>
                             <div class="marquee">

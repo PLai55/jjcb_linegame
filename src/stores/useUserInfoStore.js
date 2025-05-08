@@ -6,15 +6,11 @@ import { computed, reactive, ref } from 'vue';
 
 export const useUserInfoStore = defineStore('userInfo', () => {
     const deviceType = ref(getUserDevice());
-    const userId = ref(sessionStorage.getItem('user_id') || '');
     const officialProfile = reactive({
         amountFree: 0,
         amountPay: 0,
         inviteCode: '',
-        isTransWallet: false,
-        loginType: null,
         nickName: '',
-        platform_code: '',
         seqUserId: null,
         token: '',
         userId: '',
@@ -29,8 +25,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         isFortuneGold: null,
         isExpiredGift: null,
         isReceviedGift: null,
-        isFirstCharge: null,
-        passportId: 0
+        isFirstCharge: null
     });
     const lineProfile = reactive({
         userId: '',
@@ -60,10 +55,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         officialProfile.amountFree = newProfile.amount_free || 0;
         officialProfile.amountPay = newProfile.amount_pay || 0;
         officialProfile.inviteCode = newProfile.invite_code || '';
-        officialProfile.isTransWallet = newProfile.is_trans_wallet || false;
-        officialProfile.loginType = newProfile.login_type || null;
         officialProfile.nickName = newProfile.nickname || '';
-        officialProfile.platform_code = newProfile.platform_code || '';
         officialProfile.seqUserId = newProfile.seq_user_id || null;
         officialProfile.token = newProfile.token || '';
         officialProfile.userId = newProfile.user_id || '';
@@ -79,7 +71,6 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         officialProfile.avatar = newProfile.avatar || '';
         officialProfile.bindInviteCode = newProfile.bind_invite_code || '';
         officialProfile.unReadMailCount = newProfile.unread_mail_count || 0;
-        officialProfile.passportId = newProfile.passport_id || 0;
     }
 
     function setLineProfile(newProfile) {
@@ -88,19 +79,11 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         lineProfile.pictureUrl = newProfile.pictureUrl || '';
     }
 
-    function clearUserId() {
-        userId.value = '';
-        sessionStorage.removeItem('user_id');
-    }
-
     function userLogout() {
         officialProfile.amountFree = 0;
         officialProfile.amountPay = 0;
         officialProfile.inviteCode = '';
-        officialProfile.isTransWallet = false;
-        officialProfile.loginType = null;
         officialProfile.nickName = '';
-        officialProfile.platform_code = '';
         officialProfile.seqUserId = null;
         officialProfile.token = '';
         officialProfile.userId = '';
@@ -161,7 +144,6 @@ export const useUserInfoStore = defineStore('userInfo', () => {
 
     return {
         deviceType,
-        userId,
         officialProfile,
         lineProfile,
         dialog,
@@ -173,7 +155,6 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         isFirstCharge,
         setOfficialProfile,
         setLineProfile,
-        clearUserId,
         userLogout,
         updateUserInformation,
         updateCoin,
