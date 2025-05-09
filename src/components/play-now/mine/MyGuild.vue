@@ -2,6 +2,7 @@
 import { getClubInfo, invitelink } from '@/api/club';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { X } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import {
     defineAsyncComponent,
@@ -66,6 +67,8 @@ const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { getAvatar } = useAvatarStore();
+
+const hasJoinedGuild = true;
 
 // 顯示ID、貢獻度及VIP等級,原本分享連結暫時註解
 // const handleShare = async () => {
@@ -139,10 +142,12 @@ const openReviewList = () => {
 };
 
 const clubInfo = ref(null);
+
 onMounted(async () => {
     emit('componentLoaded');
     try {
         const response = await getClubInfo();
+
         clubInfo.value = response.data.data;
         // console.log(response);
         user.value.is_leader = response.data.data.is_leader;
@@ -159,157 +164,192 @@ const isLeader = computed(() => {
 </script>
 
 <template>
-    <div class="person-info-block">
-        <div class="user-box flex-1">
-            <div class="user-img">
-                <img
-                    :src="
-                        getAvatar(
-                            officialProfile.seqUserId,
-                            officialProfile.avatar
-                        )
+    <div v-if="!hasJoinedGuild">
+        <div class="bg-white py-4 rounded-lg mb-5 text-black">
+            上未加入公會,請輸入公會邀請碼進行查詢
+        </div>
+        <div class="flex justify-center mb-6">
+            <div class="relative w-[70%]">
+                <input
+                    v-model="Confirmnput"
+                    type="text"
+                    placeholder="請輸入金幣數量"
+                    style="
+                        height: 35px;
+                        text-align: center;
+                        border-radius: 10px;
+                        width: 100%;
                     "
-                    alt="頭像"
+                />
+                <X
+                    class="absolute right-[3%] text-[#fff] bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"
+                    @click="ClearInput"
                 />
             </div>
-            <div class="name-box-wrapper flex flex-col gap-y-1">
-                <div class="name-box">
-                    <div class="w-full flex flex-col gap-y-2 items-start">
-                        <div class="text-white flex font-stretch-90 w-full">
-                            {{ officialProfile.nickName }}
-                        </div>
-                        <div class="flex items-center justify-between w-full">
-                            <span class="text-[#FFC100]">等級3</span>
+        </div>
+        <div class="flex justify-center">
+            <div
+                class="text-sm bg-[#5BC699] text-[#fff] py-2 px-8 rounded-3xl cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
+            >
+                查詢
+            </div>
+        </div>
+    </div>
+    <div v-else>
+        <div class="person-info-block">
+            <div class="user-box flex-1">
+                <div class="user-img">
+                    <img
+                        :src="
+                            getAvatar(
+                                officialProfile.seqUserId,
+                                officialProfile.avatar
+                            )
+                        "
+                        alt="頭像"
+                    />
+                </div>
+                <div class="name-box-wrapper flex flex-col gap-y-1">
+                    <div class="name-box">
+                        <div class="w-full flex flex-col gap-y-2 items-start">
+                            <div class="text-white flex font-stretch-90 w-full">
+                                {{ officialProfile.nickName }}
+                            </div>
+                            <div
+                                class="flex items-center justify-between w-full"
+                            >
+                                <span class="text-[#FFC100]">等級3</span>
 
-                            <!-- <div
+                                <!-- <div
                                 class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
                                 @click="handleShare"
                                 v-if="isLeader"
                             >
                                 <div class="text">產生邀請連結</div>
                             </div> -->
-                            <div
-                                class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
-                                @click="GuildShare"
-                                v-if="isLeader"
-                            >
-                                <div class="text">產生邀請連結</div>
+                                <div
+                                    class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
+                                    @click="GuildShare"
+                                    v-if="isLeader"
+                                >
+                                    <div class="text">產生邀請連結</div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div
-        class="w-full bg-[#fff] py-4 px-1 rounded-md mb-5 flex justify-between items-center gap-4"
-    >
-        <div>
-            <p class="text-left text-[#000] text-sm">{{ guildIntro }}</p>
-        </div>
-        <div>
-            <div
-                class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-3xl cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
-                v-if="isLeader"
-                @click="openGuildIntroEditPopup"
-            >
-                編輯
-            </div>
-        </div>
-    </div>
-    <div class="w-full bg-[#fff] py-4 rounded-xl mb-5 px-1">
-        <div class="flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div>
-                    <img
-                        class="w-8"
-                        src="@/assets/images/play-now/goldIcon.webp"
-                        alt=""
-                    />
-                </div>
-                <div>
-                    <p class="text-sm">公會金庫累積金幣</p>
-                    <p v-if="clubInfo" class="text-left text-sm">
-                        {{ clubInfo.cahbox }}
-                    </p>
-                </div>
+        <div
+            class="w-full bg-[#fff] py-4 px-1 rounded-md mb-5 flex justify-between items-center gap-4"
+        >
+            <div>
+                <p class="text-left text-[#000] text-sm">{{ guildIntro }}</p>
             </div>
             <div>
-                <div v-if="isLeader">
-                    <div
-                        class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-[70px] mb-2 cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
-                        @click="opGuildTreasurePopup"
-                    >
-                        存取
-                    </div>
-                    <div
-                        class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
-                        @click="opGuildLeaderDistributePropup"
-                    >
-                        分配
-                    </div>
-                </div>
                 <div
-                    v-else
-                    class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
-                    @click="opGuildDonatePopup"
+                    class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-3xl cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
+                    v-if="isLeader"
+                    @click="openGuildIntroEditPopup"
                 >
-                    捐獻
+                    編輯
                 </div>
             </div>
         </div>
-    </div>
-    <div class="w-full bg-[#fff] py-4 px-1 rounded-[10px] mb-5">
-        <div class="flex justify-between text-[#000] text-sm">
-            <div>會長</div>
-            <div>金大俠</div>
-        </div>
-        <div class="flex justify-between text-[#000] text-sm">
-            <div>副會長</div>
-            <div>卡波耶拉</div>
-        </div>
-        <div class="flex justify-between text-[#000] text-sm">
-            <div>公會人數</div>
-            <div>30/100</div>
-        </div>
-    </div>
-    <div class="mb-[20px] flex justify-center gap-5">
-        <div
-            class="w-[50%] text-sm bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
-            @click="openMemberList"
-        >
-            會員列表
-        </div>
-        <div
-            class="w-[50%] text-sm bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
-            v-if="isLeader"
-            @click="openReviewList"
-        >
-            待審核列表
-        </div>
-        <div class="w-[50%]" v-else>
-            <div
-                class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
-                @click="opMemberDonationRecordPropup"
-            >
-                捐獻紀錄
+        <div class="w-full bg-[#fff] py-4 rounded-xl mb-5 px-1">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div>
+                        <img
+                            class="w-8"
+                            src="@/assets/images/play-now/goldIcon.webp"
+                            alt=""
+                        />
+                    </div>
+                    <div>
+                        <p class="text-sm">公會金庫累積金幣</p>
+                        <p v-if="clubInfo" class="text-left text-sm">
+                            {{ clubInfo.cahbox }}
+                        </p>
+                    </div>
+                </div>
+                <div>
+                    <div v-if="isLeader">
+                        <div
+                            class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-[70px] mb-2 cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
+                            @click="opGuildTreasurePopup"
+                        >
+                            存取
+                        </div>
+                        <div
+                            class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
+                            @click="opGuildLeaderDistributePropup"
+                        >
+                            分配
+                        </div>
+                    </div>
+                    <div
+                        v-else
+                        class="text-sm bg-[#5BC699] text-[#fff] py-1 px-4 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px]"
+                        @click="opGuildDonatePopup"
+                    >
+                        捐獻
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-
-    <div class="flex justify-center gap-5 mb-52" v-if="isLeader">
-        <div
-            class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full w-[50%] font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
-            @click="openGuildReportPopup"
-        >
-            輸贏報表
+        <div class="w-full bg-[#fff] py-4 px-1 rounded-[10px] mb-5">
+            <div class="flex justify-between text-[#000] text-sm">
+                <div>會長</div>
+                <div>金大俠</div>
+            </div>
+            <div class="flex justify-between text-[#000] text-sm">
+                <div>副會長</div>
+                <div>卡波耶拉</div>
+            </div>
+            <div class="flex justify-between text-[#000] text-sm">
+                <div>公會人數</div>
+                <div>30/100</div>
+            </div>
         </div>
-        <div
-            class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full w-[50%] font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
-            @click="opGuildGoldLogPopup"
-        >
-            金庫紀錄
+        <div class="mb-[20px] flex justify-center gap-5">
+            <div
+                class="w-[50%] text-sm bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
+                @click="openMemberList"
+            >
+                會員列表
+            </div>
+            <div
+                class="w-[50%] text-sm bg-[#5BC699] text-[#fff] px-4 py-2 rounded-[70px] cursor-pointer inline-block relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
+                v-if="isLeader"
+                @click="openReviewList"
+            >
+                待審核列表
+            </div>
+            <div class="w-[50%]" v-else>
+                <div
+                    class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
+                    @click="opMemberDonationRecordPropup"
+                >
+                    捐獻紀錄
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-center gap-5 mb-52" v-if="isLeader">
+            <div
+                class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full w-[50%] font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
+                @click="openGuildReportPopup"
+            >
+                輸贏報表
+            </div>
+            <div
+                class="text-[#F4B83F] bg-[#B03C5E] px-4 py-2 rounded-full w-[50%] font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px]"
+                @click="opGuildGoldLogPopup"
+            >
+                金庫紀錄
+            </div>
         </div>
     </div>
 

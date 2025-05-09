@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { ref, computed } from 'vue';
+import { ref, computed, reactive } from 'vue';
 import { getClubMemberList, getClubInfo } from '@/api/club';
 
 export const useClubStore = defineStore('club', () => {
@@ -23,6 +23,7 @@ export const useClubStore = defineStore('club', () => {
         if (hasFetchedClubInfo.value) return;
         try {
             const response = await getClubInfo();
+
             clubInfo.value = response.data?.data || null;
             hasFetchedClubInfo.value = true;
         } catch (error) {
@@ -37,6 +38,7 @@ export const useClubStore = defineStore('club', () => {
         memberList,
         clubInfo,
         isLeader,
+
         fetchMemberList,
         fetchClubInfo
     };

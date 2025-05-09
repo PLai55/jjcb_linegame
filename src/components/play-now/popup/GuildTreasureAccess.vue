@@ -5,7 +5,8 @@ import { operateVault } from '@/api/club';
 import { exchangeCoin } from '@/api/game';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { ref } from 'vue';
+import { useClubStore } from '@/stores/clubStore';
+import { ref, onMounted } from 'vue';
 import { X } from 'lucide-vue-next';
 const currentTab = ref('withdraw');
 import { storeToRefs } from 'pinia';
@@ -54,7 +55,7 @@ async function Withdraw() {
         const { data } = response.data;
         useUserInfoStore().setOfficialProfile(data);
         ClearInput();
-        console.log('res', res);
+        // console.log('res', res);
     } catch (error) {
         console.log('API錯誤', error);
     }
@@ -103,9 +104,7 @@ async function Withdraw() {
                         </div>
                         <div>
                             <div class="text-[#FFC100]">公會金庫累積金幣</div>
-                            <div class="text-[#000000] font-bold">
-                                3,200,000.00
-                            </div>
+                            <div class="text-[#000000] font-bold"></div>
                         </div>
                     </div>
                     <div class="flex justify-center mb-3">
@@ -174,9 +173,7 @@ async function Withdraw() {
                         </div>
                         <div>
                             <div class="text-[#FFC100]">公會金庫累積金幣</div>
-                            <div class="text-[#000000] font-bold">
-                                3,200,000.00
-                            </div>
+                            <div class="text-[#000000] font-bold"></div>
                         </div>
                     </div>
                     <div class="flex justify-center mb-3">

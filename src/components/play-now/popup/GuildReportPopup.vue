@@ -4,11 +4,12 @@ import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { ref, onMounted } from 'vue';
 import Datepicker from 'vue3-datepicker';
 
-import { X } from 'lucide-vue-next';
+import { IterationCcw, X } from 'lucide-vue-next';
 import { startOfDay, endOfDay, format } from 'date-fns';
 const startDate = ref(new Date());
 const endDate = ref(new Date());
 const MemberInput = ref('');
+// 測試用先不刪除
 // const memberBets = [
 //     { name: '小明', betAmount: '1,000元', winOrLoseAmount: '+500元' },
 //     { name: '小美', betAmount: '2,500元', winOrLoseAmount: '-1,000元' },
@@ -20,12 +21,15 @@ const MemberInput = ref('');
 //     { name: '佩佩', betAmount: '3,000元', winOrLoseAmount: '-2,000元' },
 //     { name: '阿德', betAmount: '6,600元', winOrLoseAmount: '+3,300元' },
 //     { name: '淑芬', betAmount: '900元', winOrLoseAmount: '-900元' },
-//     { name: '建志', betAmount: '4,500元', winOrLoseAmount: '+500元' }
+
 // ];
 const memberBets = ref([]);
 function ClearInput() {
     MemberInput.value = '';
 }
+const totalBet = ref(0);
+const totalWinLose = ref(0);
+
 onMounted(async () => {
     try {
         const payload = {
@@ -41,8 +45,17 @@ onMounted(async () => {
             target_nickname: '名子'
         };
         const response = await winlosereport(payload);
-        console.log('response', response);
+        // console.log('response', response);
         memberBets.value = response.data.data;
+
+        totalBet.value = memberBets.value.reduce(
+            (sum, item) => sum + Number(item.ya_sum),
+            0
+        );
+        totalWinLose.value = memberBets.value.reduce(
+            (sum, item) => sum + Number(item.de_sum),
+            0
+        );
     } catch (error) {
         console.error('Error fetching club info:', error);
     }
@@ -86,7 +99,7 @@ onMounted(async () => {
                         查詢
                     </div>
                 </div>
-                <div class="overflow-x-scroll">
+                <div class="overflow-x-scroll h-[230px] overflow-y-scroll">
                     <table
                         class="min-w-full table-auto border border-gray-300 text-center text-white mb-[100px]"
                     >
@@ -125,8 +138,12 @@ onMounted(async () => {
                                 <td class="text-[#fff] px-4 py-2 bg-[#C1AB9C]">
                                     總計
                                 </td>
-                                <td class="text-[#333] px-4 py-2">16,100.00</td>
-                                <td class="text-[#333] px-4 py-2">-4,250.00</td>
+                                <td class="text-[#333] px-4 py-2">
+                                    {{ totalBet }}
+                                </td>
+                                <td class="text-[#333] px-4 py-2">
+                                    {{ totalWinLose }}
+                                </td>
                             </tr>
                         </tfoot>
                     </table>
