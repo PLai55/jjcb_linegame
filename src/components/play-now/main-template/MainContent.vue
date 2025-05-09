@@ -33,17 +33,6 @@ const isLoading = ref(false);
 const currentGame = ref(constant.GameTypeList[0]);
 const gameList = ref([]);
 
-const gameTypeList = computed(() => {
-    const passportId = officialProfile.value.passportId;
-
-    if (passportId === 0) {
-        return constant.GameTypeList.filter(
-            (game) => game.type !== constant.GameType.Real
-        );
-    }
-    return constant.GameTypeList;
-});
-
 const currentGameList = computed(() => {
     const type = currentGame.value.type;
     // 預設全部遊戲
@@ -162,7 +151,7 @@ onMounted(() => {
                 class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
             >
                 <li
-                    v-for="(game, index) in gameTypeList"
+                    v-for="(game, index) in constant.GameTypeList"
                     :key="`game__${index}`"
                     class="font-semibold px-2 py-1 text-coffee text-sm cursor-pointer w-fit"
                     :class="{

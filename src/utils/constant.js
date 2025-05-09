@@ -97,10 +97,10 @@ export default {
             type: 4,
             label: ' 棋牌'
         },
-        {
-            type: 5,
-            label: ' 真人'
-        },
+        // {
+        //     type: 5,
+        //     label: ' 真人'
+        // },
         {
             type: 6,
             label: '捕魚'

@@ -86,7 +86,8 @@ export function useLineLogin() {
         const origin = window.location.origin;
         const redirectUri = origin.includes('linegame.9453vip.com')
             ? import.meta.env.VITE_LINE_REDIRECT_FOR_LINEGAME_URI
-            : import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI;
+            : import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI ||
+              import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI;
 
         try {
             const result = await getLineToken({

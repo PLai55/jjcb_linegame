@@ -9,7 +9,8 @@ export const lineAuth = async () => {
     const origin = window.location.origin;
     const redirectUri = origin.includes('linegame.9453vip.com')
         ? import.meta.env.VITE_LINE_REDIRECT_FOR_LINEGAME_URI
-        : import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI;
+        : import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI ||
+          import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI;
 
     const loginUrl = `https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=${clientId}&redirect_uri=${redirectUri}&state=${state}&scope=${scope}`;
 
