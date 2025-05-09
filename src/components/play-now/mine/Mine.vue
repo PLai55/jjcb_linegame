@@ -6,6 +6,8 @@ import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
 import PersonInfo from '@/components/play-now/mine/PersonInfo.vue';
 import PaymentLog from '@/components/play-now/mine/PaymentLog.vue';
 import GameLog from '@/components/play-now/mine/GameLog.vue';
+import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
+import PhoneVerify from '@/components/play-now/mine/PhoneVerify';
 // Vue Hooks Loading
 import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/composables/useLoading';
@@ -103,16 +105,34 @@ onMounted(async () => {
                     @componentLoaded="setChildLoaded('PersonInfo')"
                     @openPopupMidair="openPopupMidair"
                 />
+
+                <!-- 綁定手機號 -->
+                <PhoneVerify @componentLoaded="setChildLoaded('phoneVerify')" />
+
+                <!-- 登入及刪除 -->
+                <div
+                    class="flex justify-center items-center flex-row mt-6 gap-6"
+                >
+                    <div>
+                        <GenericBtn
+                            :size="`small`"
+                            :text="`登出`"
+                            :color="`goldBorderPurple`"
+                            :borderColor="`#f4b63f`"
+                            :btnFn="userLogout"
+                        />
+                    </div>
+                </div>
             </div>
             <div v-else-if="activeTab === 1">
-                <PaymentLog
-                    @componentLoaded="setChildLoaded('PaymentLog')"
+                <GameLog
+                    @componentLoaded="setChildLoaded('GameLog')"
                     @openPopupMidair="openPopupMidair"
                 />
             </div>
             <div v-else-if="activeTab === 2">
-                <GameLog
-                    @componentLoaded="setChildLoaded('GameLog')"
+                <PaymentLog
+                    @componentLoaded="setChildLoaded('PaymentLog')"
                     @openPopupMidair="openPopupMidair"
                 />
             </div>

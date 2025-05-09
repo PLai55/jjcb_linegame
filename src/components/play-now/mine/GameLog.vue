@@ -108,7 +108,115 @@ onMounted(async () => {
 </script>
 
 <template>
-    4534534
+    <!-- Search Condition -->
+    <ul class="mt-[-10px] flex flex-col">
+        <li class="info-box h-[80px]">
+            <div class="content-wrapper">
+                <div class="">
+                    <Datepicker
+                        :model-value="pickStartDate"
+                        class="w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center font-extra-bold"
+                        :upper-limit="new Date()"
+                        :lower-limit="oneMonthAgo"
+                        :locale="zhTW"
+                        @update:model-value="
+                            (val) => (pickStartDate = startOfDay(val))
+                        "
+                    />
+                    <p class="text-[14px]">00:00:00</p>
+                </div>
+
+                <p>～</p>
+                <div class="">
+                    <Datepicker
+                        :model-value="pickEndDate"
+                        class="w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center"
+                        :upper-limit="new Date()"
+                        :lower-limit="oneMonthAgo"
+                        :locale="zhTW"
+                        @update:model-value="
+                            (val) => (pickEndDate = endOfDay(val))
+                        "
+                    />
+                    <p class="text-[14px]">23:59:59</p>
+                </div>
+
+                <CalendarFold />
+            </div>
+        </li>
+        <li>
+            <div class="flex justify-center items-start flex-row">
+                <GenericBtn
+                    class="mt-1.5 hover:cursor-pointer min-h-10"
+                    :size="`small`"
+                    :text="`搜尋`"
+                    :color="`green`"
+                    :btnFn="getGameLog"
+                />
+            </div>
+        </li>
+    </ul>
+    <!-- 搜尋結果: 遊戲投注統計 -->
+    <div
+        v-if="searchList.length !== 0"
+        class="my-6 p-2.5 rounded-lg bg-[#53333a] border border-[#ad98a1]"
+    >
+        <div
+            class="flex flex-row items-center justify-between text-lg text- font-bold text-white text-center"
+        >
+            <span class="flex-1 text-center">遊戲</span>
+            <span class="flex-1 text-center">勝負</span>
+        </div>
+        <div
+            class="w-full h-80 overflow-y-auto bg-[#723e4b] rounded-lg py-3 mb-3"
+        >
+            <ul
+                v-for="item in searchList"
+                class="flex flex-row items-center justify-between text-sm text-[#452201] font-bold text-center"
+            >
+                <li class="flex-1 text-center text-[#e9d9ab]">
+                    {{ item.gameName }}
+                </li>
+                <li
+                    class="flex-1 text-center"
+                    :class="item.score >= 0 ? 'text-white' : 'text-[#ff4040]'"
+                >
+                    {{
+                        item.isFree
+                            ? `${formatWithCommas(item.score, 2)} 幸運幣`
+                            : `${formatWithCommas(item.score, 2)} 寶幣`
+                    }}
+                </li>
+            </ul>
+        </div>
+        <div
+            class="flex items-center justify-between text-[13px] text- font-bold text-white text-center"
+        >
+            <span class="flex-1 text-center text-[#e9d9ab] text-[15px]">
+                總勝負：
+            </span>
+            <div class="flex flex-1 flex-col">
+                <span
+                    :class="
+                        totalWinAmount >= 0 ? 'text-white' : 'text-[#ff4040]'
+                    "
+                >
+                    {{ `${formatWithCommas(totalWinAmount, 2)} 寶幣` }}
+                </span>
+                <span
+                    :class="
+                        totalFreeWinAmount >= 0
+                            ? 'text-white'
+                            : 'text-[#ff4040]'
+                    "
+                >
+                    {{ `${formatWithCommas(totalFreeWinAmount, 2)} 幸運幣` }}
+                </span>
+            </div>
+        </div>
+    </div>
+    <p v-else class="my-10 text-white text-center">查無資料</p>
+    <span class="text-white text-center mt-auto">僅供查詢近30天遊戲記錄</span>
     <Loading v-if="isLoading" />
 </template>
 

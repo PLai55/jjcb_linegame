@@ -124,12 +124,16 @@ const guildIntro = ref(
 const updateGuildIntro = (newIntro) => {
     guildIntro.value = newIntro;
 };
+
 const openMemberList = () => {
     navigateToPage({
         content: defineAsyncComponent(
             () => import('@/components/play-now/GuildMemberList.vue')
         ),
-        title: ['最後登入', '今日', '昨日', '本周', '上週', '階級']
+        title: isLeader.value
+            ? ['最後登入', '今日', '昨日', '本周', '上週', '階級']
+            : ['最後登入', '今日', '昨日', '本周', '上週']
+        // title: ['最後登入', '今日', '昨日', '本周', '上週', '階級']
     });
 };
 
@@ -150,8 +154,8 @@ onMounted(async () => {
 
         clubInfo.value = response.data.data;
         // console.log(response);
-        user.value.is_leader = response.data.data.is_leader;
-        user.value.is_vice_leader = response.data.data.is_vice_leader;
+        // user.value.is_leader = response.data.data.is_leader;
+        // user.value.is_vice_leader = response.data.data.is_vice_leader;
         // console.log(' is_leader:', response.data.data.is_leader);
         // console.log(' is_vice_leader:', response.data.data.is_vice_leader);
     } catch (error) {

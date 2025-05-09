@@ -18,9 +18,15 @@ function ClearInput() {
 }
 async function Depositbtn() {
     const amount = Number(TreasureInput.value);
-    if (TreasureInput.value === '' || isNaN(amount) || amount <= 0) {
+    if (TreasureInput.value === '' || isNaN(amount)) {
         alert('請入正確的金額');
         return;
+    }
+    if (amount === 0) {
+        alert('金額不得小於0');
+    }
+    if (amount < 0) {
+        alert('不能輸入負數');
     }
     const Deposit = {
         amount,
@@ -40,9 +46,15 @@ async function Depositbtn() {
 }
 async function Withdraw() {
     const amount = Number(TreasureInput.value);
-    if (TreasureInput.value === '' || isNaN(amount) || amount <= 0) {
+    if (TreasureInput.value === '' || isNaN(amount)) {
         alert('請入正確的金額');
         return;
+    }
+    if (amount === 0) {
+        alert('金額不得小於0');
+    }
+    if (amount < 0) {
+        alert('不能輸入負數');
     }
     const Withdraw = {
         amount,
