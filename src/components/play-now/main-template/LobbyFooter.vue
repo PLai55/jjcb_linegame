@@ -75,7 +75,7 @@ const menuItems = shallowRef([
         icon: 'guild',
         text: '公會',
         content: defineAsyncComponent(
-            () => import('@/components/play-now/mine/Mine.vue')
+            () => import('@/components/play-now/mine/GuildInfo.vue')
         ),
         // title: ['我的公會', '公會聲明'],
         title: hasJoinedGuild.value ? ['我的公會', '公會聲明'] : ['我的公會'],
@@ -87,7 +87,7 @@ const menuItems = shallowRef([
         icon: 'profile',
         text: '我的',
         content: defineAsyncComponent(
-            () => import('@/components/play-now/mine/Mine.vue')
+            () => import('@/components/play-now/mine/GuildInfo.vue')
         ),
         title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
         defaultActiveIndex: 0,

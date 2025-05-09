@@ -35,7 +35,7 @@ const handleSelect = (type, amount) => {
         showReminder('請先完成手機綁定').then(() => {
             props.navigateToPage({
                 content: defineAsyncComponent(
-                    () => import('@/components/play-now/mine/Mine.vue')
+                    () => import('@/components/play-now/mine/GuildInfo.vue')
                 )
             });
         });

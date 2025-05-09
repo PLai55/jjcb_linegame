@@ -58,7 +58,7 @@ const validateUserStatus = async () => {
             emit('close');
             props.navigateToPage({
                 content: defineAsyncComponent(
-                    () => import('@/components/play-now/mine/Mine.vue')
+                    () => import('@/components/play-now/mine/GuildInfo.vue')
                 )
             });
         });

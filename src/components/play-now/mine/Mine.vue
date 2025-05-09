@@ -3,10 +3,9 @@ import { onMounted, ref, watch } from 'vue';
 // Router & Methods
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
 
-// MyGuild我的公會 '/mine/MyGuild';
-import MyGuild from '@/components/play-now/mine/MyGuild.vue';
-import GuildRules from '@/components/play-now/mine/GuildRules.vue';
-
+import PersonInfo from '@/components/play-now/mine/PersonInfo.vue';
+import PaymentLog from '@/components/play-now/mine/PaymentLog.vue';
+import GameLog from '@/components/play-now/mine/GameLog.vue';
 // Vue Hooks Loading
 import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/composables/useLoading';
@@ -40,19 +39,19 @@ const activeTab = ref(props.activeTabProp);
 const register = (tabNumber) => {
     switch (tabNumber) {
         case 0:
-            registerChild('MyGuild');
+            registerChild('PaymentLog');
             registerChild('accountInfo');
             registerChild('phoneVerify');
             break;
         case 1:
-            registerChild('GuildRules');
+            registerChild('PaymentLog');
 
             break;
         case 2:
             registerChild('gameLog');
             break;
         default:
-            registerChild('MyGuild');
+            registerChild('PaymentLog');
             registerChild('accountInfo');
             registerChild('phoneVerify');
     }
@@ -85,7 +84,6 @@ watch(
 
 watch(isLoaded, (newValue) => {
     if (newValue) {
-        // 初始預設 MyGuild的所有組件都加載完成
         setTimeout(() => {
             loading.value = false;
         }, 700); // 強制顯示 Loading 動畫，至少播放 700 毫秒
@@ -101,14 +99,20 @@ onMounted(async () => {
     <div class="max-w-[430px] px-[30px] content-wrapper">
         <div>
             <div v-if="activeTab === 0">
-                <MyGuild
-                    @componentLoaded="setChildLoaded('MyGuild')"
+                <PersonInfo
+                    @componentLoaded="setChildLoaded('PersonInfo')"
                     @openPopupMidair="openPopupMidair"
                 />
             </div>
             <div v-else-if="activeTab === 1">
-                <GuildRules
-                    @componentLoaded="setChildLoaded('GuildRules')"
+                <PaymentLog
+                    @componentLoaded="setChildLoaded('PaymentLog')"
+                    @openPopupMidair="openPopupMidair"
+                />
+            </div>
+            <div v-else-if="activeTab === 2">
+                <GameLog
+                    @componentLoaded="setChildLoaded('GameLog')"
                     @openPopupMidair="openPopupMidair"
                 />
             </div>

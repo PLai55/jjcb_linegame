@@ -33,23 +33,6 @@ const { fetchAvatarList, getAvatar } = useAvatarStore();
 
 const { open } = usePoup();
 const item = shallowRef([
-    // {
-    //     content: defineAsyncComponent(
-    //         () => import('@/components/play-now/mine/Mine.vue')
-    //     ),
-    //     title: ['我的公會', '公會聲明'],
-    //     defaultActiveIndex: 0
-    // },
-    // {
-    //     icon: 'shop',
-    //     text: '商城',
-    //     content: markRaw(
-    //         defineAsyncComponent(
-    //             () => import('@/components/play-now/charge/Charge.vue')
-    //         )
-    //     ),
-    //     title: '商城'
-    // }
     {
         content: defineAsyncComponent(
             () => import('@/components/play-now/mine/Mine.vue')
