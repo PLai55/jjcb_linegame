@@ -3,7 +3,7 @@ import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useClubStore } from '@/stores/clubStore';
 import { ref, onMounted, computed } from 'vue';
-import GuildFundConfirmPopup from '@/components/play-now/popup/GuildFundConfirmPopup.vue';
+import GuildFundConfirmPopup from '@/components/play-now/popup/GuildPopup/GuildFundConfirmPopup.vue';
 
 const GuildFundConfirm = ref(false);
 const selectedMember = ref(null);

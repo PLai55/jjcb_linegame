@@ -67,9 +67,7 @@ onMounted(async () => {});
                     </div>
                     <div>
                         <div class="text-[#FFC100]">公會金庫</div>
-                        <div class="text-[#000000] font-bold">
-                            {{ cahbox }}
-                        </div>
+                        <div class="text-[#000000] font-bold"></div>
                     </div>
                 </div>
                 <div>

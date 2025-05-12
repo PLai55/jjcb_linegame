@@ -2,6 +2,7 @@
 import { getClubInfo, invitelink } from '@/api/club';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useClubStore } from '@/stores/clubStore';
 import { X } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import {
@@ -12,13 +13,13 @@ import {
     computed,
     watch
 } from 'vue';
-import GuildIntroEditPopup from '@/components/play-now/popup/GuildIntroEditPopup.vue';
-import GuildReportPopup from '@/components/play-now/popup/GuildReportPopup.vue';
-import GuildGoldLogPopup from '@/components/play-now/popup/GuildGoldLogPopup.vue';
-import GuildTreasurePopup from '@/components/play-now/popup/GuildTreasureAccess.vue';
-import GuildDonatePopup from '@/components/play-now/popup/GuildDonatePopup.vue';
+import GuildIntroEditPopup from '@/components/play-now/popup/GuildPopup/GuildIntroEditPopup.vue';
+import GuildReportPopup from '@/components/play-now/popup/GuildPopup/GuildReportPopup.vue';
+import GuildGoldLogPopup from '@/components/play-now/popup/GuildPopup/GuildGoldLogPopup.vue';
+import GuildTreasurePopup from '@/components/play-now/popup/GuildPopup/GuildTreasureAccess.vue';
+import GuildDonatePopup from '@/components/play-now/popup/GuildPopup/GuildDonatePopup.vue';
 
-import GuildLeaderDistributePropup from '@/components/play-now/popup/GuildLeaderDistributePropup.vue';
+import GuildLeaderDistributePropup from '@/components/play-now/popup/GuildPopup/GuildLeaderDistributePropup.vue';
 
 import MemberDonationRecordPropup from '@/components/play-now/popup/MemberDonationRecordPropup.vue';
 const GuildIntroEdit = ref(false);
@@ -153,11 +154,9 @@ onMounted(async () => {
         const response = await getClubInfo();
 
         clubInfo.value = response.data.data;
-        // console.log(response);
-        // user.value.is_leader = response.data.data.is_leader;
-        // user.value.is_vice_leader = response.data.data.is_vice_leader;
-        // console.log(' is_leader:', response.data.data.is_leader);
-        // console.log(' is_vice_leader:', response.data.data.is_vice_leader);
+
+        user.value.is_leader = response.data.data.is_leader;
+        user.value.is_vice_leader = response.data.data.is_vice_leader;
     } catch (error) {
         console.error('Error fetching club info:', error);
     }

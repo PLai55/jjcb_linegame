@@ -2,6 +2,14 @@
 import { ref, onMounted, computed } from 'vue';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useClubStore } from '@/stores/clubStore';
+import GuildRoleSettingPopup from '@/components/play-now/popup/GuildPopup/GuildRoleSettingPopup.vue';
+const GuildRoleSetting = ref(false);
+
+const selectedMember = ref(null);
+const opGuildRoleSettingPopup = (member) => {
+    GuildRoleSetting.value = true;
+    selectedMember.value = member;
+};
 const props = defineProps({
     activeTabProp: Number
 });
@@ -99,6 +107,7 @@ function formatDate(isoString) {
 
                     <div
                         class="text-[14px] bg-[#5BC699] text-white text-center py-1 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] flex-1"
+                        @click="opGuildRoleSettingPopup(member)"
                     >
                         調整
                     </div>
@@ -110,4 +119,10 @@ function formatDate(isoString) {
             </li>
         </ul>
     </div>
+    <GuildRoleSettingPopup
+        v-if="selectedMember"
+        v-model="GuildRoleSetting"
+        @close="GuildRoleSetting = false"
+        :selectedMember="selectedMember"
+    />
 </template>

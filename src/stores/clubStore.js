@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref, computed, reactive } from 'vue';
 import { getClubMemberList, getClubInfo } from '@/api/club';
-
+import constant from '@/utils/constant';
 export const useClubStore = defineStore('club', () => {
     const memberList = ref([]);
     const clubInfo = ref(null);

@@ -1,16 +1,25 @@
 <script setup>
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
-
+import GuildWithdrawalConfirmationPopup from '@/components/play-now/popup/GuildPopup/GuildWithdrawalConfirmationPopup.vue';
+// import GuildDepositConfirmationPopup from '@/components/play-now/popup/GuildPopup/GuildDepositConfirmationPopup.vue';
 import { operateVault } from '@/api/club';
 import { exchangeCoin } from '@/api/game';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useClubStore } from '@/stores/clubStore';
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { X } from 'lucide-vue-next';
+
+const GuildWithdrawal = ref(false);
+
+const openGuildFundConfirmPopup = () => {
+    GuildWithdrawal.value = true;
+};
+
 const currentTab = ref('withdraw');
 import { storeToRefs } from 'pinia';
 const { officialProfile } = storeToRefs(useUserInfoStore());
+
 const TreasureInput = ref('');
 
 function ClearInput() {
@@ -61,6 +70,8 @@ async function Withdraw() {
         remark: '公會金庫提領',
         type: 2
     };
+    // WithdrawAmount.value = amount;
+    // RemainingAmount = officialProfile.amountPay - amount;
     try {
         const res = await operateVault(Withdraw);
         const response = await exchangeCoin();
@@ -78,6 +89,7 @@ async function Withdraw() {
     <BasePopup :title="'金庫存取'">
         <template #content>
             <div class="px-6">
+                <div @click="openGuildFundConfirmPopup">測試按鈕</div>
                 <div class="flex gap-4 mb-4 justify-center">
                     <button
                         :class="
@@ -209,7 +221,7 @@ async function Withdraw() {
                     </div>
                     <div class="flex justify-center my-2">
                         <div
-                            class="text-[14px] bg-[#5BC699] text-white text-center py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] w-[90px]"
+                            class="text-[14px] bg-[#5BC699] text-white text-center py-1 px-3 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] w-[90px]"
                             @click="Depositbtn"
                         >
                             確定
@@ -217,6 +229,11 @@ async function Withdraw() {
                     </div>
                 </div>
             </div>
+            <GuildWithdrawalConfirmationPopup
+                v-model="GuildWithdrawal"
+                @close="GuildWithdrawal = false"
+            />
+            <!-- <GuildDepositConfirmationPopup /> -->
         </template>
     </BasePopup>
 </template>
