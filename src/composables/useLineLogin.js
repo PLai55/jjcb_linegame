@@ -88,23 +88,28 @@ export function useLineLogin() {
         let redirectUri;
 
         if (import.meta.env.VITE_APP_ENV === 'production') {
+            // 正式機有兩個域名 用完全相等比較
             if (
-                origin.includes('linegame.9453vip.com') &&
+                origin === 'https://linegame.9453vip.com' &&
                 pathname.includes('/play-now')
             ) {
                 redirectUri = import.meta.env
                     .VITE_LINE_REDIRECT_FOR_LINEGAME_URI;
-            } else {
+            } else if (
+                origin === 'https:/9453vip.com' &&
+                pathname.includes('/play-now')
+            ) {
                 redirectUri = import.meta.env
                     .VITE_LINE_REDIRECT_FOR_9453VIP_URI;
+            } else {
+                // 沒在遊戲登入頁的話，代表在首頁登入
+                redirectUri = import.meta.env.VITE_LINE_REDIRECT_URI;
             }
         } else {
             redirectUri = pathname.includes('/play-now')
                 ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
                 : import.meta.env.VITE_LINE_REDIRECT_URI;
         }
-
-        console.log(redirectUri);
 
         try {
             const result = await getLineToken({
