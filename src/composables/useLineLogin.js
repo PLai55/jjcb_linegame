@@ -84,10 +84,24 @@ export function useLineLogin() {
         const clientSecret = import.meta.env.VITE_LINE_CLIENT_SECRET;
         // 根據目前域名判斷跳回的網址
         const origin = window.location.origin;
-        const redirectUri = origin.includes('linegame.9453vip.com')
-            ? import.meta.env.VITE_LINE_REDIRECT_FOR_LINEGAME_URI
-            : import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI ||
-              import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI;
+        const pathname = window.location.pathname;
+        let redirectUri;
+
+        if (
+            origin.includes('linegame.9453vip.com') &&
+            pathname.includes('/play-now')
+        ) {
+            redirectUri = import.meta.env.VITE_LINE_REDIRECT_FOR_LINEGAME_URI;
+        } else if (
+            origin.includes('9453vip.com') &&
+            pathname.includes('/play-now')
+        ) {
+            redirectUri = import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI;
+        } else if (pathname.includes('/play-now')) {
+            redirectUri = import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI;
+        } else {
+            redirectUri = import.meta.env.VITE_LINE_REDIRECT_URI;
+        }
 
         try {
             const result = await getLineToken({
