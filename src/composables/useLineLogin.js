@@ -85,28 +85,26 @@ export function useLineLogin() {
         // 根據目前域名判斷跳回的網址
         const origin = window.location.origin;
         const pathname = window.location.pathname;
+
+        const isProduction = import.meta.env.VITE_APP_ENV === 'production';
+        const isPlayNow = pathname.includes('/play-now');
         let redirectUri;
 
-        if (import.meta.env.VITE_APP_ENV === 'production') {
-            // 正式機有兩個域名 用完全相等比較
-            if (
-                origin === 'https://linegame.9453vip.com' &&
-                pathname.includes('/play-now')
-            ) {
-                redirectUri = import.meta.env
-                    .VITE_LINE_REDIRECT_FOR_LINEGAME_URI;
-            } else if (
-                origin === 'https:/9453vip.com' &&
-                pathname.includes('/play-now')
-            ) {
-                redirectUri = import.meta.env
-                    .VITE_LINE_REDIRECT_FOR_9453VIP_URI;
-            } else {
-                // 沒在遊戲登入頁的話，代表在首頁登入
-                redirectUri = import.meta.env.VITE_LINE_REDIRECT_URI;
-            }
+        // 正式機兩個域名，需各自跳回各自的頁面
+        if (isProduction) {
+            const redirectMap = {
+                'https://linegame.9453vip.com': isPlayNow
+                    ? import.meta.env.VITE_LINE_REDIRECT_FOR_LINEGAME_URI
+                    : import.meta.env.VITE_LINE_LINEGAME_REDIRECT_URI,
+                'https://9453vip.com': isPlayNow
+                    ? import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI
+                    : import.meta.env.VITE_LINE_9453VIP_REDIRECT_URI
+            };
+
+            redirectUri =
+                redirectMap[origin] || import.meta.env.VITE_LINE_REDIRECT_URI;
         } else {
-            redirectUri = pathname.includes('/play-now')
+            redirectUri = isPlayNow
                 ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
                 : import.meta.env.VITE_LINE_REDIRECT_URI;
         }
