@@ -87,21 +87,24 @@ export function useLineLogin() {
         const pathname = window.location.pathname;
         let redirectUri;
 
-        if (
-            origin.includes('linegame.9453vip.com') &&
-            pathname.includes('/play-now')
-        ) {
-            redirectUri = import.meta.env.VITE_LINE_REDIRECT_FOR_LINEGAME_URI;
-        } else if (
-            origin.includes('9453vip.com') &&
-            pathname.includes('/play-now')
-        ) {
-            redirectUri = import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI;
-        } else if (pathname.includes('/play-now')) {
-            redirectUri = import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI;
+        if (import.meta.env.VITE_APP_ENV === 'production') {
+            if (
+                origin.includes('linegame.9453vip.com') &&
+                pathname.includes('/play-now')
+            ) {
+                redirectUri = import.meta.env
+                    .VITE_LINE_REDIRECT_FOR_LINEGAME_URI;
+            } else {
+                redirectUri = import.meta.env
+                    .VITE_LINE_REDIRECT_FOR_9453VIP_URI;
+            }
         } else {
-            redirectUri = import.meta.env.VITE_LINE_REDIRECT_URI;
+            redirectUri = pathname.includes('/play-now')
+                ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
+                : import.meta.env.VITE_LINE_REDIRECT_URI;
         }
+
+        console.log(redirectUri);
 
         try {
             const result = await getLineToken({
