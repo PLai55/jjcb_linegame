@@ -17,12 +17,6 @@ const confirmGuildIntro = async () => {
     emit('update:modelValue', false);
 };
 
-// function confirmGuildIntro() {
-//     emit('updateIntro', guildIntroInput.value);
-
-//     emit('update:modelValue', false);
-// }
-
 function handleInput(e) {
     if (e.target.value.length > 50) {
         e.target.value = e.target.value.slice(0, 50);

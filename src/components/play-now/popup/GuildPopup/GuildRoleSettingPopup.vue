@@ -1,7 +1,8 @@
 <script setup>
+import { modifyvice } from '@/api/club';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
-import { ref, watch } from 'vue';
-import { ChevronUp } from 'lucide-vue-next';
+import { ref, watch, onUnmounted } from 'vue';
+import { ChevronDown } from 'lucide-vue-next';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 const { getAvatar } = useAvatarStore();
 const selectedRole = ref(null);
@@ -29,6 +30,29 @@ const roles = [
         value: 'member'
     }
 ];
+
+// 目前先這樣之後請後端升級為會長在驗證
+const submitModifyVice = async () => {
+    if (!selectedRole.value) {
+        alert('請先選擇階級');
+        return;
+    }
+
+    const userId =
+        selectedRole.value.value === 'member'
+            ? '00000000-0000-0000-0000-000000000000'
+            : props.selectedMember?.user_id;
+
+    try {
+        const payload = { new_vice_leader_user_id: userId };
+        const res = await modifyvice(payload);
+        console.log('res', res);
+        alert('階級調整成功');
+    } catch (error) {
+        console.error('修改失敗:', error);
+        alert('階級調整失敗');
+    }
+};
 </script>
 
 <template>
@@ -106,7 +130,7 @@ const roles = [
                     {{ selectedRole?.label || '請選擇階級' }}
 
                     <div class="absolute top-[50%] right-4 -translate-y-1/2">
-                        <ChevronUp :class="{ 'rotate-180': dropDownOpen }" />
+                        <ChevronDown :class="{ 'rotate-180': dropDownOpen }" />
                     </div>
                 </div>
                 <div
@@ -125,6 +149,7 @@ const roles = [
                 <div class="text-center my-4">
                     <span
                         class="text-sm bg-[#5BC699] text-[#fff] py-2 px-6 rounded-3xl cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
+                        @click="submitModifyVice"
                     >
                         確定
                     </span>

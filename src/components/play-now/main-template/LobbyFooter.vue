@@ -20,7 +20,7 @@ import FooterExtra from '../footerExtra/FooterExtra.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
 // 前端測試是否加入公會顯示上面tabs
-const hasJoinedGuild = ref(false);
+const hasJoinedGuild = ref(true);
 const menuItems = shallowRef([
     // {
     //     icon: 'activities',
@@ -77,7 +77,7 @@ const menuItems = shallowRef([
         content: defineAsyncComponent(
             () => import('@/components/play-now/mine/GuildInfo.vue')
         ),
-        // title: ['我的公會', '公會聲明'],
+
         title: hasJoinedGuild.value ? ['我的公會', '公會聲明'] : ['我的公會'],
 
         defaultActiveIndex: 0,

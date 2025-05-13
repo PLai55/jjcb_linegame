@@ -22,7 +22,7 @@ const GuildDonateBtn = async () => {
     }
     const payload = { amount };
     const res = await donate(payload);
-    console.log('api回傳', res);
+    // console.log('api回傳', res);
     ClearInput();
 };
 </script>

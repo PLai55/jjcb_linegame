@@ -54,3 +54,13 @@ export const donatehistory = async (params) => {
 export const winlosereport = async (params) => {
     return fetchService.post(`${path}/manager/winlosereport`, params);
 };
+
+// 指定會員階級(會員或是副會長)
+export const modifyvice = async (params) => {
+    return fetchService.post(`${path}/manager/modifyvice`, params);
+};
+
+// 用邀請碼查詢俱樂部資訊
+export const getinfosimple = async (params) => {
+    return fetchService.post(`${path}/getinfosimple`, params);
+};

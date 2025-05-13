@@ -1,5 +1,6 @@
 <script setup>
-import { getClubInfo, invitelink } from '@/api/club';
+import { showReminder } from '@/components/play-now/popup/popupService';
+import { getClubInfo, invitelink, getinfosimple } from '@/api/club';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useClubStore } from '@/stores/clubStore';
@@ -71,28 +72,6 @@ const { getAvatar } = useAvatarStore();
 
 const hasJoinedGuild = true;
 
-// 顯示ID、貢獻度及VIP等級,原本分享連結暫時註解
-// const handleShare = async () => {
-//     const shareUrl = import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI; // 目前網頁網址
-//     const shareTitle = '金金財寶娛樂城'; // 分享標題
-//     const shareText = `快來看看 金金財寶娛樂城！`; // 分享文字
-
-//     // 檢查是否支援 Web Share API
-//     if (navigator.share) {
-//         try {
-//             await navigator.share({
-//                 title: shareTitle,
-//                 text: shareText,
-//                 url: shareUrl
-//             });
-//         } catch (error) {
-//             console.error('分享取消或失敗:', error);
-//         }
-//     } else {
-//         copyString(`${shareText} ${shareUrl}`);
-//     }
-// };
-
 const GuildShare = async () => {
     const res = await invitelink();
     // console.log('api回傳', res);
@@ -118,7 +97,7 @@ const user = ref({
     is_leader: false,
     is_vice_leader: false
 });
-// 公會編輯資料
+// 公會編輯預設資料
 const guildIntro = ref(
     '歡迎加入公會，有任何金幣需求 請洽詢會長每週貢獻最高者額外返還30%金幣'
 );
@@ -131,10 +110,9 @@ const openMemberList = () => {
         content: defineAsyncComponent(
             () => import('@/components/play-now/GuildMemberList.vue')
         ),
-        title: isLeader.value
+        title: user.value.is_leader
             ? ['最後登入', '今日', '昨日', '本周', '上週', '階級']
             : ['最後登入', '今日', '昨日', '本周', '上週']
-        // title: ['最後登入', '今日', '昨日', '本周', '上週', '階級']
     });
 };
 
@@ -164,6 +142,29 @@ onMounted(async () => {
 const isLeader = computed(() => {
     return user.value.is_leader || user.value.is_vice_leader;
 });
+const Confirmnput = ref('');
+
+function ClearInput() {
+    Confirmnput.value = '';
+}
+async function QueryGuild() {
+    if (Confirmnput.value.trim() === '') {
+        alert('不能為空');
+        return;
+    }
+
+    try {
+        const response = await getinfosimple({
+            code: Confirmnput.value.trim()
+        });
+        console.log('API 回傳:', response);
+        showReminder('已申請加入公會');
+        ClearInput();
+    } catch (error) {
+        showReminder('找不到公會');
+        console.error('API 錯誤:', error);
+    }
+}
 </script>
 
 <template>
@@ -176,7 +177,7 @@ const isLeader = computed(() => {
                 <input
                     v-model="Confirmnput"
                     type="text"
-                    placeholder="請輸入金幣數量"
+                    placeholder="請輸入公會邀請碼"
                     style="
                         height: 35px;
                         text-align: center;
@@ -193,6 +194,7 @@ const isLeader = computed(() => {
         <div class="flex justify-center">
             <div
                 class="text-sm bg-[#5BC699] text-[#fff] py-2 px-8 rounded-3xl cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
+                @click="QueryGuild"
             >
                 查詢
             </div>
@@ -223,13 +225,6 @@ const isLeader = computed(() => {
                             >
                                 <span class="text-[#FFC100]">等級3</span>
 
-                                <!-- <div
-                                class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
-                                @click="handleShare"
-                                v-if="isLeader"
-                            >
-                                <div class="text">產生邀請連結</div>
-                            </div> -->
                                 <div
                                     class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
                                     @click="GuildShare"

@@ -44,7 +44,7 @@ async function submitAssignment() {
         console.log('API 回傳:', response);
         ClearInput();
     } catch (error) {
-        // console.error('API 錯誤:', error);
+        console.error('API 錯誤:', error);
     }
 }
 

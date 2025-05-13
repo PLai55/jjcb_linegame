@@ -1,7 +1,7 @@
 <script setup>
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import GuildWithdrawalConfirmationPopup from '@/components/play-now/popup/GuildPopup/GuildWithdrawalConfirmationPopup.vue';
-// import GuildDepositConfirmationPopup from '@/components/play-now/popup/GuildPopup/GuildDepositConfirmationPopup.vue';
+import GuildDepositConfirmationPopup from '@/components/play-now/popup/GuildPopup/GuildDepositConfirmationPopup.vue';
 import { operateVault } from '@/api/club';
 import { exchangeCoin } from '@/api/game';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
@@ -9,12 +9,6 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useClubStore } from '@/stores/clubStore';
 import { ref, onMounted, computed } from 'vue';
 import { X } from 'lucide-vue-next';
-
-const GuildWithdrawal = ref(false);
-
-const openGuildFundConfirmPopup = () => {
-    GuildWithdrawal.value = true;
-};
 
 const currentTab = ref('withdraw');
 import { storeToRefs } from 'pinia';
@@ -25,35 +19,12 @@ const TreasureInput = ref('');
 function ClearInput() {
     TreasureInput.value = '';
 }
-async function Depositbtn() {
-    const amount = Number(TreasureInput.value);
-    if (TreasureInput.value === '' || isNaN(amount)) {
-        alert('請入正確的金額');
-        return;
-    }
-    if (amount === 0) {
-        alert('金額不得小於0');
-    }
-    if (amount < 0) {
-        alert('不能輸入負數');
-    }
-    const Deposit = {
-        amount,
-        remark: '公會金庫存入',
-        type: 1
-    };
-    try {
-        const res = await operateVault(Deposit);
+const GuildWithdrawal = ref(false);
 
-        ClearInput();
-        const response = await exchangeCoin();
-        const { data } = response.data;
-        useUserInfoStore().setOfficialProfile(data);
-    } catch (error) {
-        console.log('API錯誤', error);
-    }
-}
-async function Withdraw() {
+const WithdrawAmount = ref(0);
+const RemainingAmount = ref(0);
+
+const openGuildFundConfirmPopup = () => {
     const amount = Number(TreasureInput.value);
     if (TreasureInput.value === '' || isNaN(amount)) {
         alert('請入正確的金額');
@@ -65,31 +36,43 @@ async function Withdraw() {
     if (amount < 0) {
         alert('不能輸入負數');
     }
-    const Withdraw = {
-        amount,
-        remark: '公會金庫提領',
-        type: 2
-    };
-    // WithdrawAmount.value = amount;
-    // RemainingAmount = officialProfile.amountPay - amount;
-    try {
-        const res = await operateVault(Withdraw);
-        const response = await exchangeCoin();
-        const { data } = response.data;
-        useUserInfoStore().setOfficialProfile(data);
-        ClearInput();
-        // console.log('res', res);
-    } catch (error) {
-        console.log('API錯誤', error);
+    // 提領金額
+    WithdrawAmount.value = amount;
+    // 提領後金額
+    RemainingAmount.value = officialProfile.value.amountPay + amount;
+
+    ClearInput();
+    GuildWithdrawal.value = true;
+};
+
+const GuildDeposit = ref(false);
+const TransferAmount = ref(0);
+const AfterTransferBalance = ref(0);
+const opGuildDepositConfirmationPopup = () => {
+    const amount = Number(TreasureInput.value);
+    if (TreasureInput.value === '' || isNaN(amount)) {
+        alert('請入正確的金額');
+        return;
     }
-}
+    if (amount === 0) {
+        alert('金額不得小於0');
+    }
+    if (amount < 0) {
+        alert('不能輸入負數');
+    }
+    // 存入金額
+    TransferAmount.value = amount;
+    // 存入後金額
+    AfterTransferBalance.value = officialProfile.value.amountPay - amount;
+    ClearInput();
+    GuildDeposit.value = true;
+};
 </script>
 
 <template>
     <BasePopup :title="'金庫存取'">
         <template #content>
             <div class="px-6">
-                <div @click="openGuildFundConfirmPopup">測試按鈕</div>
                 <div class="flex gap-4 mb-4 justify-center">
                     <button
                         :class="
@@ -158,7 +141,7 @@ async function Withdraw() {
                     <div class="flex justify-center my-2">
                         <div
                             class="text-[14px] bg-[#5BC699] text-white text-center py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] w-[90px]"
-                            @click="Withdraw"
+                            @click="openGuildFundConfirmPopup"
                         >
                             確定
                         </div>
@@ -222,7 +205,7 @@ async function Withdraw() {
                     <div class="flex justify-center my-2">
                         <div
                             class="text-[14px] bg-[#5BC699] text-white text-center py-1 px-3 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] w-[90px]"
-                            @click="Depositbtn"
+                            @click="opGuildDepositConfirmationPopup"
                         >
                             確定
                         </div>
@@ -230,10 +213,17 @@ async function Withdraw() {
                 </div>
             </div>
             <GuildWithdrawalConfirmationPopup
+                :amount="WithdrawAmount"
+                :remaining="RemainingAmount"
                 v-model="GuildWithdrawal"
                 @close="GuildWithdrawal = false"
             />
-            <!-- <GuildDepositConfirmationPopup /> -->
+            <GuildDepositConfirmationPopup
+                :amount="TransferAmount"
+                :remaining="AfterTransferBalance"
+                v-model="GuildDeposit"
+                @close="GuildDeposit = false"
+            />
         </template>
     </BasePopup>
 </template>

@@ -120,7 +120,7 @@ function formatDate(isoString) {
         </ul>
     </div>
     <GuildRoleSettingPopup
-        v-if="selectedMember"
+        v-if="selectedMember && GuildRoleSetting"
         v-model="GuildRoleSetting"
         @close="GuildRoleSetting = false"
         :selectedMember="selectedMember"
