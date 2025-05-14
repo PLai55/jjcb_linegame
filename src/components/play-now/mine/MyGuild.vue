@@ -128,6 +128,7 @@ const clubInfo = ref(null);
 
 onMounted(async () => {
     emit('componentLoaded');
+
     try {
         const response = await getClubInfo();
 
@@ -136,7 +137,7 @@ onMounted(async () => {
         user.value.is_leader = response.data.data.is_leader;
         user.value.is_vice_leader = response.data.data.is_vice_leader;
     } catch (error) {
-        console.error('Error fetching club info:', error);
+        console.error('Error:', error);
     }
 });
 const isLeader = computed(() => {
@@ -304,11 +305,15 @@ async function QueryGuild() {
             </div>
             <div class="flex justify-between text-[#000] text-sm">
                 <div>副會長</div>
-                <div>卡波耶拉</div>
+                <div v-if="clubInfo">{{ clubInfo.vice_leader_name }}</div>
             </div>
             <div class="flex justify-between text-[#000] text-sm">
                 <div>公會人數</div>
-                <div>30/100</div>
+                <div>
+                    <span v-if="clubInfo">{{ clubInfo.member_count }}</span>
+                    /
+                    <span v-if="clubInfo">{{ clubInfo.max_member_count }}</span>
+                </div>
             </div>
         </div>
         <div class="mb-[20px] flex justify-center gap-5">

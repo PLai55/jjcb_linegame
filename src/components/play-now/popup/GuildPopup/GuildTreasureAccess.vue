@@ -2,11 +2,11 @@
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import GuildWithdrawalConfirmationPopup from '@/components/play-now/popup/GuildPopup/GuildWithdrawalConfirmationPopup.vue';
 import GuildDepositConfirmationPopup from '@/components/play-now/popup/GuildPopup/GuildDepositConfirmationPopup.vue';
-import { operateVault } from '@/api/club';
-import { exchangeCoin } from '@/api/game';
+// import { operateVault } from '@/api/club';
+// import { exchangeCoin } from '@/api/game';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useClubStore } from '@/stores/clubStore';
+// import { useClubStore } from '@/stores/clubStore';
 import { ref, onMounted, computed } from 'vue';
 import { X } from 'lucide-vue-next';
 

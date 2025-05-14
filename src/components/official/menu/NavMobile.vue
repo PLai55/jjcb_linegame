@@ -61,7 +61,7 @@ const openLoginDialog = () => {
 </script>
 
 <template>
-    <div class="w-fit absolute top-0 right-0 mr-[20px]">
+    <!-- <div class="w-fit absolute top-0 right-0 mr-[20px]">
         <AlignJustify
             v-if="!isMenuOpen"
             class="w-[46px] h-[46px] mt-[12px]"
@@ -188,7 +188,7 @@ const openLoginDialog = () => {
                 </div>
             </div>
         </Teleport>
-    </div>
+    </div> -->
 </template>
 
 <style scoped>

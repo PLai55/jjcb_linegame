@@ -27,7 +27,7 @@ export const useClubStore = defineStore('club', () => {
             clubInfo.value = response.data?.data || null;
             hasFetchedClubInfo.value = true;
         } catch (error) {
-            console.error('Error fetching club info:', error);
+            console.error('Error:', error);
         }
     }
     const isLeader = computed(() => {

@@ -10,13 +10,13 @@ const uStore = useUserInfoStore();
     >
         <!-- 遊戲聲明 -->
         <div
-            class="flex justify-center items-center flex-row px-5 w-full lg:w-4/5 gap-7"
+            class="flex justify-center items-center flex-row px-5 w-full lg:w-4/5 border-r"
         >
             <RouterLink to="/">
                 <img
                     src="@/assets/images/official/gold-sliver.webp"
                     alt=""
-                    class="w-56"
+                    class="w-56 hidden lg:block"
                 />
             </RouterLink>
             <div class="text-left">

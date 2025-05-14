@@ -19,7 +19,7 @@ const getRouteLink = (item) => {
 </script>
 
 <template>
-    <div class="h-full flex justify-between items-center w-[70%]">
+    <div class="h-full flex justify-between items-center lg:w-[70%] w-full">
         <div>
             <img
                 class="w-20"

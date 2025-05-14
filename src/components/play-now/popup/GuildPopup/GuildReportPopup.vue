@@ -57,7 +57,7 @@ onMounted(async () => {
             0
         );
     } catch (error) {
-        console.error('Error fetching club info:', error);
+        console.error('Error:', error);
     }
 });
 </script>

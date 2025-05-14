@@ -25,6 +25,10 @@ export const operateVault = async (params) => {
 export const reviewallow = async (params) => {
     return fetchService.post(`${path}/manager/reviewallow`, params);
 };
+// 會長副會長拒絕用戶
+export const reviewreject = async (params) => {
+    return fetchService.post(`${path}/manager/reviewallow`, params);
+};
 
 // 審核人員名單
 export const reviewlist = async (params) => {

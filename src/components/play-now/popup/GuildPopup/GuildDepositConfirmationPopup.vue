@@ -39,7 +39,7 @@ function formatWithComma(n) {
 </script>
 
 <template>
-    <BasePopup :title="'存取確認'">
+    <BasePopup :title="'存入確認'">
         <template #content>
             <div class="px-5">
                 <div

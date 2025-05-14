@@ -140,47 +140,32 @@ onMounted(async () => {
     }
     AOS.init();
 });
+
+// 獲取當前網址,用來取得分享連結的並儲存在sessionStorage
+const CurrentURL = new URL(window.location.href);
+const ClubCode = CurrentURL.searchParams.get('club_code');
+const ClubCodeNumer = `club_code=${ClubCode}`;
+// console.log('ClubCodeNumer', ClubCodeNumer);
+
+sessionStorage.setItem('ClubCodeNumer', ClubCodeNumer);
 </script>
 
 <template>
     <main class="flex flex-col w-full">
         <div class="mt-[70px]">
-            <img src="@/assets/images/official/banner-desktop.webp" alt="" />
+            <img
+                class="hidden lg:block w-full"
+                src="@/assets/images/official/banner-desktop.webp"
+                alt=""
+            />
+            <img
+                class="block lg:hidden w-full"
+                src="@/assets/images/official/banner-mobile-tablet.webp"
+                alt=""
+            />
         </div>
-        <!-- <div
-            class="relative h-[800px] w-screen bg-main bg-cover bg-no-repeat bg-top"
-        >
-            <transition-group
-                name="fade"
-                tag="div"
-                class="flex justify-center translate-y-20 xs:translate-y-14 h-full"
-            >
-                <img
-                    v-for="(image, index) in images"
-                    :key="index"
-                    :src="image"
-                    alt=""
-                    class="sm:max-w-none max-w-[900px] animate-zoomInOut"
-                />
-            </transition-group>
-            <div class="absolute w-full"></div>
-        </div> -->
+
         <section class="flex flex-col items-center w-full pt-20">
-            <!-- <img
-                data-aos="fade-up"
-                data-aos-delay="10"
-                data-aos-duration="2000"
-                class="-z-10 w-1/2 absolute -top-16 right-4 sm:-top-24 sm:right-10 lg:-top-48 lg:right-20 sm:w-1/3"
-                src="@/assets/images/official/floating_01.webp"
-                alt=""
-            /> -->
-
-            <!-- <img
-                class="-z-10 absolute left-0 lg:top-80 lg:-left-64 animate-panahama-spin w-1/3"
-                src="@/assets/images/official/floating_05.webp"
-                alt=""
-            /> -->
-
             <div
                 class="hidden p-28 rounded-2xl w-2/4 max-w[800px] lg:flex justify-center items-center mx-auto gap-x-6 bg-gradient-to-r from-[#4A3630] to-[#8C745B]"
             >
@@ -212,29 +197,19 @@ onMounted(async () => {
                 </button>
             </div>
 
-            <div class="pt-60 px-4">
+            <div class="pt-20 px-4">
                 <div
                     data-aos="fade-up"
                     data-aos-delay="50"
                     data-aos-duration="1000"
                     class=""
                 >
-                    <!-- <div class="relative">
-                        <p
-                            class="relative text-left text-5xl font-bold text-shadow-title after:absolute after:content-[''] after:w-20 after:h-2 after:bg-red-600 after:bottom-1 after:ml-4"
-                        >
-                            平台特色
+                    <div class="text-center">
+                        <p class="text-[#C7A188] lg:text-3xl text-2xl mb-6">
+                            Features
                         </p>
                         <span
-                            class="-z-10 absolute -top-20 lg:-top-28 lg:-bottom-8 left-0 text-transparent text-[72px] lg:text-[120px] text-stroke-title font-bold font-stretch-90"
-                        >
-                            Features
-                        </span>
-                    </div> -->
-                    <div class="text-center">
-                        <p class="text-[#C7A188] text-3xl mb-6">Features</p>
-                        <span
-                            class="text-white text-6xl relative before:content-[''] before:absolute before:left-0 before:bottom-[-20px] before:w-full before:h-[10px] before:bg-gradient-to-r before:from-[#EDA23D] before:to-[#65331A]"
+                            class="text-white lg:text-6xl text-4xl relative before:content-[''] before:absolute before:left-0 before:bottom-[-20px] before:w-full before:h-[10px] before:bg-gradient-to-r before:from-[#EDA23D] before:to-[#65331A]"
                         >
                             平台特色
                         </span>
@@ -251,12 +226,20 @@ onMounted(async () => {
                         :key="`feature__${index}`"
                         class="flex items-center lg:w-[calc(50%-20px)] w-full bg-[#FFFAF7] rounded-xl p-5 gap-[10px] md:gap-[30px] bg-gradient-to-r from-[#4A3630] to-[#8C745B]"
                     >
-                        <img class="w-32 h-32" :src="feature.images" alt="" />
+                        <img
+                            class="sm:w-32 sm:h-32 w-14 h-14"
+                            :src="feature.images"
+                            alt=""
+                        />
                         <div>
-                            <p class="text-[#ECBA71] text-2xl mb-1">
+                            <p
+                                class="text-[#ECBA71] sm:text-2xl mb-1 text-[13px]"
+                            >
                                 {{ feature.title }}
                             </p>
-                            <p class="text-sm leading-relaxed text-white">
+                            <p
+                                class="sm:text-lg leading-relaxed text-white text-xs"
+                            >
                                 {{ feature.content }}
                             </p>
                         </div>
@@ -265,26 +248,12 @@ onMounted(async () => {
             </div>
             <div class="flex flex-col w-full px-4 gap-y-20 mt-20">
                 <div class="">
-                    <!-- <div
-                        data-aos="fade-up"
-                        data-aos-duration="1000"
-                        class="relative"
-                    >
-                        <p
-                            class="relative text-left text-5xl font-bold text-shadow-title after:absolute after:content-[''] after:w-20 after:h-2 after:bg-red-600 after:bottom-1 after:ml-4"
-                        >
-                            精選遊戲
+                    <div class="text-center">
+                        <p class="text-[#C7A188] lg:text-3xl text-2xl mb-6">
+                            Games
                         </p>
                         <span
-                            class="-z-10 absolute -top-20 lg:-top-28 lg:-bottom-8 left-0 text-transparent text-[72px] lg:text-[120px] text-stroke-title font-bold font-stretch-90"
-                        >
-                            Games
-                        </span>
-                    </div> -->
-                    <div class="text-center">
-                        <p class="text-[#C7A188] text-3xl mb-6">Games</p>
-                        <span
-                            class="text-white text-6xl relative before:content-[''] before:absolute before:left-0 before:bottom-[-20px] before:w-full before:h-[10px] before:bg-gradient-to-r before:from-[#EDA23D] before:to-[#65331A]"
+                            class="text-white lg:text-6xl text-4xl relative before:content-[''] before:absolute before:left-0 before:bottom-[-20px] before:w-full before:h-[10px] before:bg-gradient-to-r before:from-[#EDA23D] before:to-[#65331A]"
                         >
                             精選遊戲
                         </span>
@@ -294,14 +263,14 @@ onMounted(async () => {
                     data-aos="fade-up"
                     data-aos-delay="800"
                     data-aos-duration="1500"
-                    class="md:w-2/3 flex flex-wrap lg:flex-nowrap justify-around gap-8 mx-auto"
+                    class="md:w-2/3 flex flex-wrap lg:flex-nowrap justify-around gap-4 lg:gap-8 mx-auto"
                 >
                     <li
                         v-for="(game, index) in games"
                         :key="`game__${index}`"
-                        class="shine-effect w-[200px] lg:w-[300px] flex justify-center relative z-10 overflow-hidden rounded-2xl"
+                        class="shine-effect w-[calc(50%-8px)] lg:w-[300px] flex justify-center relative z-10 overflow-hidden rounded-2xl"
                     >
-                        <RouterLink
+                        <!-- <RouterLink
                             :to="{
                                 path: '/about-game',
                                 query: { link: game.link }
@@ -320,7 +289,21 @@ onMounted(async () => {
                                     {{ game.title }}
                                 </p>
                             </div>
-                        </RouterLink>
+                        </RouterLink> -->
+                        <div class="w-full flex justify-center">
+                            <div class="relative flex justify-center">
+                                <img
+                                    class="rounded-2xl shadow-2xl"
+                                    :src="game.images"
+                                    alt=""
+                                />
+                                <p
+                                    class="absolute z-10 bottom-0 left-0 text-white font-bold text-4xl text-shadow-custom p-4"
+                                >
+                                    {{ game.title }}
+                                </p>
+                            </div>
+                        </div>
                     </li>
                 </ul>
             </div>
@@ -331,22 +314,12 @@ onMounted(async () => {
                     data-aos-duration="1000"
                     class=""
                 >
-                    <!-- <div class="relative">
-                        <p
-                            class="relative text-left text-5xl font-bold text-shadow-title after:absolute after:content-[''] after:w-20 after:h-2 after:bg-red-600 after:bottom-1 after:ml-4"
-                        >
-                            合作夥伴
+                    <div class="text-center">
+                        <p class="text-[#C7A188] lg:text-3xl text-2xl mb-6">
+                            Partner
                         </p>
                         <span
-                            class="-z-10 absolute -top-20 lg:-top-28 lg:-bottom-8 left-0 text-transparent text-[72px] lg:text-[120px] text-stroke-title font-bold font-stretch-90"
-                        >
-                            Partner
-                        </span>
-                    </div> -->
-                    <div class="text-center">
-                        <p class="text-[#C7A188] text-3xl mb-6">Partner</p>
-                        <span
-                            class="text-white text-6xl relative before:content-[''] before:absolute before:left-0 before:bottom-[-20px] before:w-full before:h-[10px] before:bg-gradient-to-r before:from-[#EDA23D] before:to-[#65331A]"
+                            class="text-white lg:text-6xl text-4xl relative before:content-[''] before:absolute before:left-0 before:bottom-[-20px] before:w-full before:h-[10px] before:bg-gradient-to-r before:from-[#EDA23D] before:to-[#65331A]"
                         >
                             合作夥伴
                         </span>
@@ -371,19 +344,6 @@ onMounted(async () => {
     </main>
 </template>
 <style scoped>
-/* .text-style {
-    position: relative;
-}
-.text-style::before {
-    content: '';
-    width: 100%;
-    height: 10px;
-    background: linear-gradient(to right, #eda23d, #65331a);
-    display: inline-block;
-    position: absolute;
-    left: 0;
-    bottom: -20px;
-} */
 .shine-effect::before {
     content: '';
     position: absolute;

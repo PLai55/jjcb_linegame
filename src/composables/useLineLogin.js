@@ -127,8 +127,11 @@ export function useLineLogin() {
     const handleLineLogin = async (tokenResult, userProfile) => {
         // 廣告來源
         const source = sessionStorage.getItem('utm_source');
+        // const CurrentURL = window.location.href;
+        // const match = CurrentURL.match(/club_code\d+/);
 
         const payload = {
+            club_code: '',
             device_id: '',
             id_token: tokenResult.id_token,
             line_user_profile: {
@@ -140,6 +143,7 @@ export function useLineLogin() {
             platform_code: '00000000-0000-0000-0000-000000000000', // 暫時固定
             utm_source: source
         };
+        console.log('line登入資料', payload);
 
         try {
             const res = await lineLogin(payload);

@@ -80,7 +80,7 @@ onMounted(async () => {
         const response = await donatehistory(payload);
         // console.log('response', response);
     } catch (error) {
-        console.error('Error fetching club info:', error);
+        console.error('Error:', error);
     }
 });
 </script>

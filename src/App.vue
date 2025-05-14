@@ -78,7 +78,7 @@ onMounted(async () => {
         </div>
         <button
             tyhe="button"
-            class="text-shadow-subtle bg-gradient-green shadow-2xl rounded-full p-3"
+            class="text-shadow-subtle bg-gradient-to-b from-[#FAD0A4] to-[#AB6922] shadow-2xl rounded-full p-3"
             @click="scrollToTop"
         >
             <ChevronUp size="32" class="text-white text-2" />
