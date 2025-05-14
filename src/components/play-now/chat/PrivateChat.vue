@@ -424,26 +424,6 @@ onMounted(() => {
                             </div>
                         </div>
                     </div>
-                    <div
-                        v-if="privateChannelList.length > 10"
-                        class="absolute left-1/2 -translate-x-1/2 bottom-0 flex justify-center items-center gap-x-2"
-                    >
-                        <button
-                            class="bg-gray-400 rounded-full w-6 h-6 text-coffee"
-                            type="button"
-                            @click="getPageData(-1)"
-                            :disabled="page === 1"
-                        >
-                            <
-                        </button>
-                        <button
-                            class="bg-gray-400 rounded-full w-6 h-6 text-coffee"
-                            type="button"
-                            @click="getPageData(1)"
-                        >
-                            >
-                        </button>
-                    </div>
                 </div>
             </div>
         </template>
