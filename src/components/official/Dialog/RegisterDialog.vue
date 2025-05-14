@@ -14,12 +14,18 @@ const forgetPasswordDialogOpen = ref(false);
         </template>
         <template #content>
             <ul
-                class="flex flex-wrap justify-center mx-auto gap-y-4 px-8 py-4 items-center"
+                class="flex flex-wrap justify-center gap-6 px-8 py-4 items-center"
             >
                 <li>
                     <button class="flex items-center gap-x-4" @click="lineAuth">
                         <img src="@/assets/images/official/line.png" alt="" />
                         <span class="text-xl text-gray-600">LINE</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="flex items-center gap-x-4" @click="lineAuth">
+                        <img src="@/assets/images/official/tg.webp" alt="" />
+                        <span class="text-xl text-gray-600">Telegram</span>
                     </button>
                 </li>
             </ul>
