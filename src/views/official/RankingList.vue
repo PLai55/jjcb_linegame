@@ -101,20 +101,6 @@ async function getRankList() {
                         d.Member.split('|');
                     const rank = index + 1;
 
-                    // 如果有自己的資料 表示有上榜
-                    if (
-                        officialProfile.vip >= 2 &&
-                        userId === officialProfile.userId
-                    ) {
-                        myRankData.value = [
-                            {
-                                rank,
-                                game,
-                                score: d.Score
-                            }
-                        ];
-                    }
-
                     return {
                         rank,
                         userId,
@@ -127,6 +113,17 @@ async function getRankList() {
                 }) || [];
 
             rankListData.value = listData;
+
+            // 找排行榜內 自己分數最高的資料
+            const myHighestScoreData = playerRankList.value.find(
+                (d) => d.userId === officialProfile.userId
+            );
+
+            myRankData.value = {
+                rank: myHighestScoreData.rank,
+                game: myHighestScoreData.game,
+                score: myHighestScoreData.score
+            };
 
             // 有排行榜資料，但沒有自己的
             if (

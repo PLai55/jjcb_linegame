@@ -73,7 +73,7 @@ const handleLogout = async () => {
         const params = {
             amount_free: 0,
             amount_pay: 0,
-            token: sessionStorage.getItem('token'),
+            token: uStore.officialProfile.token,
             trace_id: ''
         };
 

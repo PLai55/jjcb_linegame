@@ -6,9 +6,30 @@ export const lineAuth = async () => {
     const clientId = import.meta.env.VITE_LINE_CLIENT_ID;
     const state = encodeURIComponent(currentUrl);
     const scope = 'profile openid email';
-    const redirectUri = window.location.pathname.includes('/play-now')
-        ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
-        : import.meta.env.VITE_LINE_REDIRECT_URI;
+    const origin = window.location.origin;
+    const pathname = window.location.pathname;
+
+    const isProduction = import.meta.env.VITE_APP_ENV === 'production';
+    const isPlayNow = pathname.includes('/play-now');
+    let redirectUri;
+
+    if (isProduction) {
+        const redirectMap = {
+            'https://linegame.9453vip.com': isPlayNow
+                ? import.meta.env.VITE_LINE_REDIRECT_FOR_LINEGAME_URI
+                : import.meta.env.VITE_LINE_LINEGAME_REDIRECT_URI,
+            'https://9453vip.com': isPlayNow
+                ? import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI
+                : import.meta.env.VITE_LINE_9453VIP_REDIRECT_URI
+        };
+
+        redirectUri =
+            redirectMap[origin] || import.meta.env.VITE_LINE_REDIRECT_URI;
+    } else {
+        redirectUri = isPlayNow
+            ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
+            : import.meta.env.VITE_LINE_REDIRECT_URI;
+    }
 
     const loginUrl = `https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=${clientId}&redirect_uri=${redirectUri}&state=${state}&scope=${scope}`;
 
