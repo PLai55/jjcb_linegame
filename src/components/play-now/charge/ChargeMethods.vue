@@ -1,5 +1,5 @@
 <script setup>
-import { gashWay, smseDeposit } from '@/api/payment';
+import { deposit, gashWay, smseDeposit } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Divider from '@/components/play-now/Divider.vue';
 import ChargeType from '@/components/play-now/charge/ChargeType.vue';
