@@ -31,6 +31,14 @@ const paymentImgMap = {
             import.meta.url
         )
     },
+    // 速買配
+    SMSE21: {
+        name: '銀行轉帳',
+        image: new URL(
+            '@/assets/images/play-now/store/payment-atm.webp',
+            import.meta.url
+        )
+    },
     // 銀行轉帳
     BNK80806: {
         name: '銀行轉帳',
@@ -42,7 +50,7 @@ const paymentImgMap = {
 
     // 中華電信
     TELCHT05: {
-        namg: '中華電信',
+        name: '中華電信',
         image: new URL(
             '@/assets/images/play-now/store/store-payment-chunghwa.webp',
             import.meta.url
@@ -61,14 +69,6 @@ const paymentImgMap = {
         name: '台灣大哥大',
         image: new URL(
             '@/assets/images/play-now/store/store-payment-tai.webp',
-            import.meta.url
-        )
-    },
-    // 速買配
-    SMSE21: {
-        name: '速買配',
-        image: new URL(
-            '@/assets/images/play-now/store/store-smilepay.webp',
             import.meta.url
         )
     }
@@ -94,13 +94,15 @@ const getPayWay = async () => {
         const { code, data } = result.data;
 
         if (code === constant.ResponseCode.Success) {
-            const temp = data.map((item) => {
-                item.name = paymentImgMap[item.paid].name;
-                return {
-                    ...item,
-                    image: paymentImgMap[item.paid].image
-                };
-            });
+            const temp = data
+                .map((item) => {
+                    item.name = paymentImgMap[item.paid].name;
+                    return {
+                        ...item,
+                        image: paymentImgMap[item.paid].image
+                    };
+                })
+                .sort((a, b) => a.name.localeCompare(b.name));
 
             paymentData.value = temp;
         }
