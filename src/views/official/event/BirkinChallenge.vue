@@ -228,12 +228,6 @@ const eventPhase = reactive([
                 isNew: false,
                 score: [10000, 10000, 10000, 10000, 10000]
             },
-            // {
-            //     description: '邀請碼綁定後，好友首儲NT$ 100 元（含）以上',
-            //     isHighlight: false,
-            //     isNew: false,
-            //     score: [20000, 20000, 20000, 20000, 20000]
-            // },
             {
                 description: '每儲值NT$ 1 元',
                 isHighlight: false,
@@ -246,36 +240,6 @@ const eventPhase = reactive([
                 isNew: false,
                 score: [1, 1, 1, 1, 1]
             }
-            // {
-            //     description: '任一真人遊戲每贏得 50 寶幣',
-            //     isHighlight: true,
-            //     isNew: false,
-            //     score: [1.2, 1.4, 1.6, 1.8, 2]
-            // },
-            // {
-            //     description: 'Facebook 粉絲團按讚追蹤（限一次）',
-            //     isHighlight: false,
-            //     isNew: false,
-            //     score: [300, 300, 300, 300, 300]
-            // },
-            // {
-            //     description: 'IG 粉絲團按讚追蹤（限一次）',
-            //     isHighlight: false,
-            //     isNew: false,
-            //     score: [300, 300, 300, 300, 300]
-            // },
-            // {
-            //     description: '分享遊戲畫面（每日一次）',
-            //     isHighlight: false,
-            //     isNew: false,
-            //     score: [100, 120, 140, 160, 180]
-            // },
-            // {
-            //     description: '登入遊戲（每日一次）',
-            //     isHighlight: false,
-            //     isNew: true,
-            //     score: [50, 50, 50, 50, 50]
-            // }
         ]
     },
     {
@@ -291,61 +255,31 @@ const eventPhase = reactive([
                 description: '好友使用自己的邀請碼，成功綁定帳號',
                 isHighlight: true,
                 isNew: false,
-                score: [1100, 1200, 1300, 1400, 1500]
+                score: [11000, 11000, 11000, 11000, 11000]
             },
             {
-                description: '邀請碼綁定後，好友首儲NT$ 100 元（含）以上',
+                description: '目前累積財富，每100寶幣',
                 isHighlight: true,
                 isNew: false,
-                score: [22000, 24000, 26000, 28000, 30000]
+                score: [1, 1, 1, 1, 1]
+            },
+            {
+                description: '第五階段結算當週，於大贏家榜進入前30名',
+                isHighlight: true,
+                isNew: false,
+                score: [10000, 10000, 10000, 10000, 10000]
             },
             {
                 description: '每儲值NT$ 1 元',
                 isHighlight: false,
                 isNew: false,
-                score: [11, 12, 13, 14, 15]
+                score: [10, 10, 10, 10, 10]
             },
             {
                 description: '每投注 100 寶幣',
                 isHighlight: false,
                 isNew: false,
-                score: [1.2, 1.4, 1.6, 1.8, 2]
-            },
-            {
-                description: '任一真人遊戲每贏得 50 寶幣',
-                isHighlight: false,
-                isNew: false,
-                score: [1.2, 1.4, 1.6, 1.8, 2]
-            },
-            {
-                description: 'Facebook 粉絲團按讚追蹤（限一次）',
-                isHighlight: false,
-                isNew: true,
-                score: [300, 300, 300, 300, 300]
-            },
-            {
-                description: 'IG 粉絲團按讚追蹤（限一次）',
-                isHighlight: false,
-                isNew: true,
-                score: [300, 300, 300, 300, 300]
-            },
-            {
-                description: '分享遊戲畫面（每日一次）',
-                isHighlight: false,
-                isNew: true,
-                score: [100, 120, 140, 160, 180]
-            },
-            {
-                description: '登入遊戲（每日一次）',
-                isHighlight: false,
-                isNew: true,
-                score: [60, 70, 80, 90, 100]
-            },
-            {
-                description: '指定渠道單筆儲值NT$ 100 元（含）以上（每日一次）',
-                isHighlight: false,
-                isNew: true,
-                score: [1000, 1000, 1000, 1000, 1000]
+                score: [1, 1, 1, 1, 1]
             }
         ]
     }
