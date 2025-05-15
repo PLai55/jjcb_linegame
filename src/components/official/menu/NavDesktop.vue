@@ -1,12 +1,12 @@
 <script setup>
-import { RouterLink } from 'vue-router';
 import {
-    officialMenuItems,
     officialLoginItem,
+    officialMenuItems,
     playNowItem
 } from '@/router/index.js';
-import { openPlayNow, getVIPImage } from '@/utils/common';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { getVIPImage, openPlayNow } from '@/utils/common';
+import { RouterLink } from 'vue-router';
 
 const uStore = useUserInfoStore();
 
@@ -19,15 +19,8 @@ const getRouteLink = (item) => {
 </script>
 
 <template>
-    <div class="h-full flex justify-between items-center lg:w-[70%] w-full">
-        <div>
-            <img
-                class="w-20"
-                src="@/assets/images/official/gold-sliver.webp"
-                alt=""
-            />
-        </div>
-        <!-- <ul class="flex-grow flex justify-center pl-[84px]">
+    <div class="w-full h-fit flex justify-between items-center flex-row">
+        <ul class="flex-grow flex justify-center pl-[84px]">
             <RouterLink
                 v-for="item in officialMenuItems"
                 :key="item.label"
@@ -40,15 +33,15 @@ const getRouteLink = (item) => {
                         'active-underline': $route.path.startsWith(item.path)
                     }"
                 >
-                    <p class="font-extrabold text-[white] font-stretch-90">
+                    <p class="font-extrabold text-[#001b3b] font-stretch-90">
                         {{ item.label }}
                     </p>
                 </li>
             </RouterLink>
-        </ul> -->
+        </ul>
 
-        <ul class="flex justify-end">
-            <!-- <li
+        <ul class="flex justify-end flex-shrink-0 mt-[-60px]">
+            <li
                 v-if="!uStore.isLoggin"
                 class="btn-login px-6 mt-3 font-stretch-90"
             >
@@ -75,15 +68,14 @@ const getRouteLink = (item) => {
                         </span>
                     </div>
                 </RouterLink>
-            </li> -->
-            <li class="">
+            </li>
+            <li class="px-[26px] pt-[12px]">
                 <button
                     type="button"
                     @click="openPlayNow"
-                    class="text-white bg-gradient-to-b from-[#FAD0A4] to-[#AB6922] px-3 py-1 rounded-md"
+                    class="btn-play-now font-bold font-stretch-90"
                 >
-                    <!-- {{ playNowItem[0].label }} -->
-                    立即遊玩
+                    {{ playNowItem[0].label }}
                 </button>
             </li>
         </ul>

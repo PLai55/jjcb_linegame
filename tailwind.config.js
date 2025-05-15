@@ -5,7 +5,7 @@ export default {
     theme: {
         extend: {
             screens: {
-                xs: '575px'
+                xs: '375px'
             },
             zIndex: {
                 100: '100'
@@ -90,6 +90,9 @@ export default {
             },
             maxHeight: {
                 '4/5': '80%'
+            },
+            borderRadius: {
+                5: '20px'
             }
         }
     },

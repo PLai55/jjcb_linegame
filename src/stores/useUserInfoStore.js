@@ -22,6 +22,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         avatar: '',
         bindInviteCode: '',
         unReadMailCount: 0,
+        clubId: 0,
         isFortuneGold: null,
         isExpiredGift: null,
         isReceviedGift: null,
@@ -51,6 +52,8 @@ export const useUserInfoStore = defineStore('userInfo', () => {
 
     const isFirstCharge = computed(() => officialProfile.isFirstCharge);
 
+    const hasGuild = computed(() => officialProfile.clubId !== 0);
+
     function setOfficialProfile(newProfile) {
         officialProfile.amountFree = newProfile.amount_free || 0;
         officialProfile.amountPay = newProfile.amount_pay || 0;
@@ -71,6 +74,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         officialProfile.avatar = newProfile.avatar || '';
         officialProfile.bindInviteCode = newProfile.bind_invite_code || '';
         officialProfile.unReadMailCount = newProfile.unread_mail_count || 0;
+        officialProfile.clubId = newProfile.club_id || 0;
     }
 
     function setLineProfile(newProfile) {
@@ -153,6 +157,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         hasNewMail,
         newNotify,
         isFirstCharge,
+        hasGuild,
         setOfficialProfile,
         setLineProfile,
         userLogout,

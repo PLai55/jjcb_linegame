@@ -10,9 +10,9 @@ const handleMenuOpen = (isOpen) => {
 
 <template>
     <nav
-        class="fixed w-full z-30 left-[0] top-[0] flex justify-center h-[72px] text-[14px] px-2 bg-gradient-to-b from-[#17100E] to-[#462D13]"
+        class="bg-header bg-cover bg-no-repeat fixed z-30 w-[96%] left-[2%] top-[26px] flex justify-center h-[72px] text-[14px] rounded-[16px] border-4 border-lightGray px-6"
     >
-        <NavDesktop class="" />
+        <NavDesktop class="nav-desktop" />
         <NavMobile
             class="nav-mobile"
             v-model="isMenuOpen"
@@ -24,11 +24,11 @@ const handleMenuOpen = (isOpen) => {
         class="logo-box flex items-center fixed top-0 z-30"
     >
         <RouterLink to="/">
-            <!-- <img
+            <img
                 class="w-60 xs:w-full"
                 src="@/assets/images/logoGif.gif"
                 alt=""
-            /> -->
+            />
         </RouterLink>
     </div>
 </template>

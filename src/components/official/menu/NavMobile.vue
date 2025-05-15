@@ -1,14 +1,14 @@
 <script setup>
-import { ref } from 'vue';
-import { AlignJustify, X, Mail } from 'lucide-vue-next';
-import { RouterLink } from 'vue-router';
 import {
-    officialMenuItems,
     officialLoginItem,
+    officialMenuItems,
     playNowItem
 } from '@/router/index.js';
-import { openPlayNow, getVIPImage } from '@/utils/common';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { getVIPImage, openPlayNow } from '@/utils/common';
+import { AlignJustify, Mail, X } from 'lucide-vue-next';
+import { ref } from 'vue';
+import { RouterLink } from 'vue-router';
 
 const uStore = useUserInfoStore();
 
@@ -61,7 +61,7 @@ const openLoginDialog = () => {
 </script>
 
 <template>
-    <!-- <div class="w-fit absolute top-0 right-0 mr-[20px]">
+    <div class="w-fit absolute top-0 right-0 mr-[20px]">
         <AlignJustify
             v-if="!isMenuOpen"
             class="w-[46px] h-[46px] mt-[12px]"
@@ -188,7 +188,7 @@ const openLoginDialog = () => {
                 </div>
             </div>
         </Teleport>
-    </div> -->
+    </div>
 </template>
 
 <style scoped>

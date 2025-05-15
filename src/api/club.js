@@ -7,7 +7,7 @@ export const getClubInfo = async (params) => {
 };
 
 // 會員列表
-export const getClubMemberList = async (params) => {
+export const memberList = async (params) => {
     return fetchService.post(`${path}/memberlist`, params);
 };
 
@@ -65,6 +65,6 @@ export const modifyvice = async (params) => {
 };
 
 // 用邀請碼查詢俱樂部資訊
-export const getinfosimple = async (params) => {
+export const getInfoSimple = async (params) => {
     return fetchService.post(`${path}/getinfosimple`, params);
 };

@@ -15,29 +15,25 @@ const guildLevels = [
 </script>
 
 <template>
-    <div>
-        <div class="mb-[20px] gradient-divider-text">
+    <div class="px-4">
+        <div class="mb-5 gradient-divider-text">
             <span
-                class="text-[#fff] bg-[#B07F61] inline-block py-[5px] px-[25px] rounded-[100px] inset-shadow-custom"
+                class="text-white bg-[#B07F61] py-1 px-6 rounded-full inset-shadow-custom"
             >
                 加入公會
             </span>
         </div>
-        <div class="text-left mb-[20px]">
-            <div class="text-[#fff] text-[14px]">
-                1.若是透過公會長邀請進入遊戲，便會直接所屬該公會
-            </div>
-            <div class="text-[#fff] text-[14px]">
-                2.未透過邀請的新玩家進入遊戲會加入預設公會
-            </div>
-            <div class="text-[#fff] text-[14px]">
-                3.若有變更公會的需求，請洽公會長或客服進行詢問
-            </div>
+        <div class="text-left mb-5">
+            <ul class="list-decimal text-white text-sm pl-4">
+                <li>若是透過公會長邀請進入遊戲，便會直接所屬該公會</li>
+                <li>未透過邀請的新玩家進入遊戲會加入預設公會</li>
+                <li>若有變更公會的需求，請洽公會長或客服進行詢問</li>
+            </ul>
         </div>
 
         <div class="mb-[20px] gradient-divider-text">
             <span
-                class="text-[#fff] bg-[#B07F61] inline-block py-[5px] px-[25px] rounded-[100px] inset-shadow-custom"
+                class="text-white bg-[#B07F61] py-1 px-6 rounded-full inset-shadow-custom"
             >
                 副會長
             </span>
@@ -59,7 +55,7 @@ const guildLevels = [
         </div>
         <div class="text-left mb-[20px]">
             <div class="text-[#fff] text-[14px]">
-                1.每位公會會員「進行遊戲時」每一筆押注金額皆會按照 「回饋金幣比例」額外返還至公會金庫中
+                1.每位公會會員「進行遊戲時」每一筆押注金額皆會按照「回饋金幣比例」額外返還至公會金庫中
             </div>
             <div class="text-[#00B682] text-[14px]">累積條件:</div>
             <div class="text-[#EBE5D4] text-[14px]">
@@ -69,11 +65,11 @@ const guildLevels = [
                 <div class="text-[#FFF8E2] text-[14px]">範例</div>
 
                 <div class="text-[#FFF8E2] text-[14px]">
-                    1.會員小明在金光公會，金光公會的等級為「0」 小明遊玩宙斯機台，單筆遊戲押注為「10」金幣 這筆押注將累積「10x0.2%=
+                    1.會員小明在金光公會，金光公會的等級為「0」小明遊玩宙斯機台，單筆遊戲押注為「10」金幣這筆押注將累積「10x0.2%=
                     0.02」金幣到公會金庫當中
                 </div>
                 <div class="text-[#FFF8E2] text-[14px]">
-                    2.會員小美在銀光公會，銀光公會的等級為「3」 但小美遊玩宙斯機台時，單筆遊戲押注為「5」金幣 未達最低門檻，因此押注沒有返還
+                    2.會員小美在銀光公會，銀光公會的等級為「3」但小美遊玩宙斯機台時，單筆遊戲押注為「5」金幣未達最低門檻，因此押注沒有返還
                 </div>
                 <div class="text-[#FFF8E2] text-[14px]">
                     3.每筆返還都會即時的進入「公會金庫」中

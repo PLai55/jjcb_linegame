@@ -64,7 +64,7 @@ onMounted(async () => {
 });
 </script>
 <template>
-    <!-- <div class="relative h-16 w-16">
+    <div class="relative h-16 w-16">
         <img
             class="w-full h-full cursor-pointer"
             src="@/assets/images/play-now/event/money-tree.webp"
@@ -83,7 +83,7 @@ onMounted(async () => {
                 {{ reminderTime <= 0 ? '可領取' : formatTime }}
             </span>
         </div>
-    </div> -->
+    </div>
 </template>
 <style scoped>
 .bg-countdown {

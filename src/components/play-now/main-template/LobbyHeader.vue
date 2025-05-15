@@ -373,12 +373,12 @@ onActivated(() => {
 
 <template>
     <header
-        class="lobby-header w-full max-w-450 h-[56px] p-2 flex justify-between items-center flex-row fixed top-0 z-20"
+        class="lobby-header w-full max-w-450 h-[56px] p-2 flex justify-between items-center flex-row fixed top-0 z-20 bg-[#940c0c]"
     >
         <!-- LEFT AREA: 用戶頭像 & 用戶名稱 & VIP等級-->
         <div class="flex justify-start items-center flex-row text-[#fff8e4]">
             <div
-                class="user-img w-10 h-10 relative mt-0 mx-[4px] cursor-pointer p-1"
+                class="user-img w-10 h-10 relative rounded-full border-2 boder-solid border-[#F4B63F] mt-0 mx-[4px] cursor-pointer"
                 @click="openMyProfile"
             >
                 <img
@@ -482,7 +482,7 @@ onActivated(() => {
                 @click="openSetting"
             >
                 <img
-                    src="@/assets/images/play-now/icon-lobby-gear.webp"
+                    src="@/assets/images/play-now/icon-lobby-gear.png"
                     alt=""
                     class="w-full h-full pointer-events-none align-middle"
                 />
@@ -561,14 +561,8 @@ onActivated(() => {
 </template>
 
 <style scoped>
-.user-img {
-    background-image: url(@/assets/images/play-now/icon-bottom-shop-bg.webp);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-}
 .lobby-header {
-    background-image: linear-gradient(to bottom, #321f11, #25180f),
+    background-image: linear-gradient(to bottom, #431515, #43151500),
         linear-gradient(to bottom, rgba(69, 34, 1, 0.48), rgba(69, 34, 1, 0));
     transform: translateZ(0);
 

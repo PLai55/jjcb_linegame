@@ -1,5 +1,5 @@
 <script setup>
-import { computed, defineAsyncComponent, markRaw, ref } from 'vue';
+import { computed, defineAsyncComponent, ref } from 'vue';
 
 const emit = defineEmits(['openPopup']);
 
@@ -10,10 +10,8 @@ const menuItems = [
             import.meta.url
         ),
         text: '活動',
-        content: markRaw(
-            defineAsyncComponent(
-                () => import('@/components/play-now/promotions/Promotions.vue')
-            )
+        content: defineAsyncComponent(
+            () => import('@/components/play-now/promotions/Promotions.vue')
         ),
         title: ['活動', '公告'],
         vip: 0
@@ -24,11 +22,8 @@ const menuItems = [
             import.meta.url
         ),
         text: '排行榜',
-        content: markRaw(
-            defineAsyncComponent(
-                () =>
-                    import('@/components/play-now/rankingList/RankingList.vue')
-            )
+        content: defineAsyncComponent(
+            () => import('@/components/play-now/rankingList/RankingList.vue')
         ),
         title: ['常勝排行榜', '大贏家排行榜', '富豪排行榜'],
         vip: 0
@@ -54,7 +49,7 @@ function open(item) {
 }
 </script>
 <template>
-    <!-- <div @click="isShowExtraMenu = !isShowExtraMenu" class="relative">
+    <div @click="isShowExtraMenu = !isShowExtraMenu" class="relative">
         <img :src="activeIcon" alt="" class="w-6 h-6" />
         <span class="text text-xs mt-1">更多</span>
     </div>
@@ -71,7 +66,7 @@ function open(item) {
             <img :src="item.icon" alt="" class="w-8 h-8" />
             {{ item.text }}
         </li>
-    </ul> -->
+    </ul>
 </template>
 
 <style scoped lang="scss">

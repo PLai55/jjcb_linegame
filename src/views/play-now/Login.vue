@@ -1,7 +1,5 @@
 <script setup>
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import RegisterBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import RegisterPopup from '@/components/play-now/popup/RegisterPopup.vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import { useLineLogin } from '@/composables/useLineLogin';
 import { useLocalStorage } from '@/composables/useLocalStorage';
@@ -10,7 +8,6 @@ import { getUserDevice } from '@/utils/common';
 import liff from '@line/liff';
 import { Headset } from 'lucide-vue-next';
 import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
-const showRegisterPopup = ref(false);
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 const { handleLogin } = useLineLogin();
@@ -98,32 +95,16 @@ if (isMobile && !liff.isInClient()) {
         class="main-page m-auto h-dvh bg-login bg-cover bg-no-repeat bg-center relative"
     >
         <div class="main-content flex justify-center items-end">
-            <RegisterPopup
-                :visible="showRegisterPopup"
-                @close="showRegisterPopup = false"
-            ></RegisterPopup>
-            <div class="absolute bottom-20 flex gap-[10px]">
+            <div class="absolute bottom-20">
                 <Transition
                     enter-active-class="animate__animated animate__bounceIn"
                 >
                     <GenericBtn
                         v-show="lineBtnInAnimate"
-                        :size="'small'"
+                        :size="'medium'"
                         :color="'lineGreen'"
-                        :text="'Line直接玩'"
+                        :text="'馬上玩'"
                         @click="handleLogin"
-                        :btnFn="() => {}"
-                    />
-                </Transition>
-                <Transition
-                    enter-active-class="animate__animated animate__bounceIn"
-                >
-                    <RegisterBtn
-                        v-show="lineBtnInAnimate"
-                        :size="'small'"
-                        :color="'lineGreen'"
-                        :text="'註冊帳號'"
-                        @click="showRegisterPopup = true"
                         :btnFn="() => {}"
                     />
                 </Transition>

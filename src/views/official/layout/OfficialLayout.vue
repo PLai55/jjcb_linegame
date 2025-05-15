@@ -6,7 +6,7 @@ import { RouterView } from 'vue-router';
 
 <template>
     <div
-        class="bg-black w-full h-full text-center overflow-y-auto overflow-x-hidden"
+        class="bg-official bg-no-repeat bg-cover w-full h-full text-center overflow-y-auto overflow-x-hidden"
     >
         <Menu />
         <div>

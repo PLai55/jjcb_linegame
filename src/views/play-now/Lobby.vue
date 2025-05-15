@@ -76,17 +76,13 @@ onMounted(async () => {
     position: relative;
     overflow: hidden;
     /* max-width: 430px; */
-    /* background-image: url('@/assets/images/play-now/lobby-background.webp'); */
-    background-image: url('@/assets/images/play-now/gold-silver-bg.webp');
+    background-image: url('@/assets/images/play-now/lobby-background.webp');
     margin: 0 auto;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     text-align: center;
-    background-position: center center;
-    background-size: contain;
-    background-repeat: no-repeat;
 }
 
 body::-webkit-scrollbar {

@@ -147,6 +147,19 @@
             text-shadow: 1px 1px 0 #fff8e4;
         }
     }
+
+    .guild-btn {
+        @apply text-center rounded-5 px-4 py-2 relative;
+        &:disabled {
+            @apply after:content-[''] after:bg-black/70 after:border-black/70;
+        }
+    }
+    .guild-btn-primary {
+        @apply text-[#FEF8E6] bg-[#5BC699]  after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl;
+    }
+    .guild-btn-secondary {
+        @apply text-[#F4B83F] bg-[#B03C5E] after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px];
+    }
 }
 
 @layer utilities {

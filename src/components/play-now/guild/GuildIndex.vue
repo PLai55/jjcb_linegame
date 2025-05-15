@@ -4,15 +4,12 @@ import { onMounted, ref, watch } from 'vue';
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
 
 // MyGuild我的公會 '/mine/MyGuild';
-import MyGuild from '@/components/play-now/mine/MyGuild.vue';
-import GuildRules from '@/components/play-now/mine/GuildRules.vue';
+import GuildRules from '@/components/play-now/guild/GuildRules.vue';
+import MyGuild from '@/components/play-now/guild/MyGuild.vue';
 
 // Vue Hooks Loading
 import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/composables/useLoading';
-
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
 
@@ -41,20 +38,10 @@ const register = (tabNumber) => {
     switch (tabNumber) {
         case 0:
             registerChild('MyGuild');
-            registerChild('accountInfo');
-            registerChild('phoneVerify');
             break;
         case 1:
             registerChild('GuildRules');
-
             break;
-        case 2:
-            registerChild('gameLog');
-            break;
-        default:
-            registerChild('MyGuild');
-            registerChild('accountInfo');
-            registerChild('phoneVerify');
     }
 };
 
@@ -98,20 +85,18 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-[430px] px-[30px] content-wrapper">
-        <div>
-            <div v-if="activeTab === 0">
-                <MyGuild
-                    @componentLoaded="setChildLoaded('MyGuild')"
-                    @openPopupMidair="openPopupMidair"
-                />
-            </div>
-            <div v-else-if="activeTab === 1">
-                <GuildRules
-                    @componentLoaded="setChildLoaded('GuildRules')"
-                    @openPopupMidair="openPopupMidair"
-                />
-            </div>
+    <div class="max-w-[430px] content-wrapper">
+        <div v-if="activeTab === 0">
+            <MyGuild
+                @componentLoaded="setChildLoaded('MyGuild')"
+                @openPopupMidair="openPopupMidair"
+            />
+        </div>
+        <div v-else-if="activeTab === 1">
+            <GuildRules
+                @componentLoaded="setChildLoaded('GuildRules')"
+                @openPopupMidair="openPopupMidair"
+            />
         </div>
     </div>
 

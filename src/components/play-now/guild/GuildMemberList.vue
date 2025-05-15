@@ -1,40 +1,47 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { memberList } from '@/api/club';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useAvatarStore } from '@/stores/useAvatarStore';
-import { useClubStore } from '@/stores/clubStore';
-import GuildRoleSettingPopup from '@/components/play-now/popup/GuildPopup/GuildRoleSettingPopup.vue';
-const GuildRoleSetting = ref(false);
+import { format } from 'date-fns';
+import { onMounted, ref } from 'vue';
 
-const selectedMember = ref(null);
-const opGuildRoleSettingPopup = (member) => {
-    GuildRoleSetting.value = true;
-    selectedMember.value = member;
-};
 const props = defineProps({
     activeTabProp: Number
 });
-const clubStore = useClubStore();
+
 const { getAvatar } = useAvatarStore();
-const memberList = computed(() => clubStore.memberList);
-onMounted(() => {
-    clubStore.fetchMemberList();
+
+const selectedMember = ref(null);
+const members = ref([]);
+
+const getMemberList = async () => {
+    showLoading();
+    try {
+        const result = await memberList();
+
+        const { data } = result.data;
+        const list = data.members;
+
+        if (list && list.length !== 0) {
+            members.value = list;
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+    }
+};
+
+onMounted(async () => {
+    await getMemberList();
 });
-function formatDate(isoString) {
-    const date = new Date(isoString);
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const hours = String(date.getHours()).padStart(2, '0');
-    const minutes = String(date.getMinutes()).padStart(2, '0');
-    return `${year}-${month}-${day} ${hours}:${minutes}`;
-}
 </script>
 
 <template>
     <div class="max-w-[430px] px-6">
         <ul>
             <li
-                v-for="member in memberList"
+                v-for="member in members"
                 :key="member.id"
                 class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded mb-4"
             >
@@ -54,7 +61,7 @@ function formatDate(isoString) {
                             <div
                                 class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
                             >
-                                vip
+                                VIP
                                 {{ member.vip }}
                             </div>
                             <div
@@ -77,7 +84,7 @@ function formatDate(isoString) {
                 <div v-if="activeTabProp === 0">
                     <div class="text-white text-sm">最後登入</div>
                     <div class="text-white text-sm">
-                        {{ formatDate(member.last_login_time) }}
+                        {{ format(member.last_login_time, 'yyyy-MM-dd HH:mm') }}
                     </div>
                 </div>
                 <div
@@ -120,10 +127,10 @@ function formatDate(isoString) {
             </li>
         </ul>
     </div>
-    <GuildRoleSettingPopup
+    <!-- <GuildRoleSettingPopup
         v-if="selectedMember && GuildRoleSetting"
         v-model="GuildRoleSetting"
         @close="GuildRoleSetting = false"
         :selectedMember="selectedMember"
-    />
+    /> -->
 </template>

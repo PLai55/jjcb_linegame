@@ -14,9 +14,9 @@ const uStore = useUserInfoStore();
         >
             <RouterLink to="/">
                 <img
-                    src="@/assets/images/official/gold-sliver.webp"
+                    src="@/assets/images/logo.webp"
                     alt=""
-                    class="w-56 hidden lg:block"
+                    class="hidden lg:block h-28 w-80 min-w-40 mr-4"
                 />
             </RouterLink>
             <div class="text-left">
@@ -32,7 +32,7 @@ const uStore = useUserInfoStore();
         </div>
 
         <!-- 儲值/登入 -->
-        <!-- <div
+        <div
             class="hidden lg:flex flex-col justify-center items-center gap-y-4 pl-6"
         >
             <RouterLink
@@ -49,7 +49,7 @@ const uStore = useUserInfoStore();
             >
                 註冊/登入
             </button>
-        </div> -->
+        </div>
     </div>
 </template>
 

@@ -1,79 +1,176 @@
 <script setup>
 import { donate } from '@/api/club';
-import BasePopup from '@/components/play-now/popup/BasePopup.vue';
-import { exchangeCoin } from '@/api/game';
+import GuildButton from '@/components/data-entry/buttons/ClubButton.vue';
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
-import { storeToRefs } from 'pinia';
+import BasePopup from '@/components/play-now/popup/BasePopup.vue';
+import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-const { officialProfile } = storeToRefs(useUserInfoStore());
-import { ref } from 'vue';
+import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
+import { storeToRefs } from 'pinia';
+import { computed, ref, useAttrs } from 'vue';
+import { showReminder } from '../popupService';
 
-const donateInput = ref('');
-
-function ClearInput() {
-    donateInput.value = '';
-}
-const GuildDonateBtn = async () => {
-    const amount = Number(donateInput.value);
-    if (donateInput.value === '' || isNaN(amount) || amount <= 0) {
-        alert('請入正確的金額');
-        return;
+const props = defineProps({
+    cashbox: {
+        type: Number,
+        required: true
     }
-    const payload = { amount };
-    const res = await donate(payload);
-    // console.log('api回傳', res);
-    ClearInput();
+});
+const emit = defineEmits(['refresh']);
+const attrs = useAttrs();
+
+const timer = ref(3);
+const { stop, reset, reminderTime } = useCountdown(timer.value);
+const { officialProfile } = storeToRefs(useUserInfoStore());
+
+const activeStep = ref(1);
+const amount = ref(0);
+
+const afterAmount = computed(() => {
+    const userAfterAmount = officialProfile.value.amountPay - amount.value;
+    const guildAfterAmount = props.cashbox + amount.value;
+
+    return {
+        user: userAfterAmount,
+        guild: guildAfterAmount
+    };
+});
+
+const confirmState = computed(() => {
+    const isEnabled = reminderTime.value === 0;
+    const text = isEnabled ? '確定' : `確定(${reminderTime.value})`;
+    return { isEnabled, text };
+});
+
+const title = computed(() =>
+    activeStep.value === 1 ? '金庫捐獻' : '捐獻確認'
+);
+const goNextStep = () => {
+    activeStep.value = 2;
+    reset(timer.value);
+};
+
+const goPrevStep = () => {
+    activeStep.value = 1;
+    stop();
+    timer.value = 3;
+};
+
+const submitDonate = async () => {
+    try {
+        const result = await donate({
+            amount: amount.value
+        });
+
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            showReminder('金庫捐獻成功');
+            officialProfile.value.amountPay = afterAmount.value.user;
+            attrs.onClose();
+            emit('refresh');
+        }
+    } catch (err) {
+        console.error('error');
+    }
 };
 </script>
 
 <template>
-    <BasePopup :title="'金庫捐獻'">
+    <BasePopup :title="title">
         <template #content>
-            <div class="px-4">
-                <div
-                    class="flex items-center gap-3 bg-white rounded-md p-2 mb-3"
-                >
-                    <div>
-                        <img
-                            class="w-[30px]"
-                            src="@/assets/images/play-now/goldIcon.webp"
-                            alt=""
-                        />
-                    </div>
+            <!-- 捐獻步驟 1 -->
+            <div v-if="activeStep === 1" class="flex flex-col gap-y-4 px-4">
+                <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
+                    <img src="@/assets/images/play-now/goldIcon.webp" alt="" />
                     <div>
                         <div class="text-[#FFC100]">遊戲幣餘額</div>
-                        <div class="text-[#000000] font-bold">
-                            <NumberCounter :end="officialProfile.amountPay" />
-                        </div>
+                        <NumberCounter
+                            class="font-bold"
+                            :end="officialProfile.amountPay"
+                        />
                     </div>
                 </div>
-                <div class="flex justify-center mb-3">
-                    <div class="relative w-[90%]">
+                <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
+                    <img src="@/assets/images/play-now/cashbox.webp" alt="" />
+                    <div class="flex flex-col">
+                        <div class="text-[#FFC100]">公會金庫累積金幣</div>
+                        <NumberCounter class="font-bold" :end="props.cashbox" />
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="relative">
                         <input
-                            v-model="donateInput"
-                            type="text"
-                            placeholder="請輸入提領金額"
-                            style="
-                                height: 35px;
-                                text-align: center;
-                                border-radius: 10px;
-                                width: 100%;
-                            "
+                            v-model="amount"
+                            type="number"
+                            placeholder="請輸入捐獻金額"
+                            min="0"
+                            class="w-full rounded-lg py-2 px-4"
                         />
                         <X
                             class="absolute right-[3%] text-[#fff] bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"
-                            @click="ClearInput"
+                            @click="amount = 0"
                         />
                     </div>
                 </div>
-                <div class="flex justify-center mt-6 mb-4">
-                    <div
-                        class="text-[sm] bg-[#5BC699] text-white text-center py-[5px] px-[15px] rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] w-[90px]"
-                        @click="GuildDonateBtn"
-                    >
-                        確定
+                <div class="mx-auto pb-4">
+                    <GuildButton
+                        type="primary"
+                        text="確定"
+                        class="w-28"
+                        @click="goNextStep"
+                    />
+                </div>
+            </div>
+            <!-- 捐獻步驟 2 -->
+            <div v-else class="flex flex-col gap-y-4 px-4">
+                <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
+                    <img src="@/assets/images/play-now/goldIcon.webp" alt="" />
+                    <div class="flex flex-col">
+                        <div class="text-[#FFC100]">遊戲幣餘額</div>
+                        <NumberCounter
+                            class="font-bold"
+                            :end="officialProfile.amountPay"
+                        />
+                        <!-- Emoji Unicode -->
+                        <span class="mx-auto">&#x2B07;&#xFE0F;</span>
+                        <NumberCounter
+                            class="font-bold"
+                            :end="afterAmount.user"
+                        />
                     </div>
+                </div>
+                <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
+                    <img src="@/assets/images/play-now/cashbox.webp" alt="" />
+                    <div class="flex flex-col">
+                        <div class="text-[#FFC100]">公會金庫累積金幣</div>
+                        <NumberCounter class="font-bold" :end="props.cashbox" />
+                        <span class="mx-auto">&#x2B07;&#xFE0F;</span>
+                        <NumberCounter
+                            class="font-bold"
+                            :end="afterAmount.guild"
+                        />
+                    </div>
+                </div>
+                <p class="text-center text-white">
+                    請確定貢獻金額
+                    <br />
+                    是否正確
+                </p>
+                <div class="flex justify-around pb-4">
+                    <GuildButton
+                        type="primary"
+                        :text="confirmState.text"
+                        class="w-28"
+                        :disabled="!confirmState.isEnabled"
+                        @click="submitDonate"
+                    />
+                    <GuildButton
+                        type="secondary"
+                        text="取消"
+                        class="w-28"
+                        @click="goPrevStep"
+                    />
                 </div>
             </div>
         </template>

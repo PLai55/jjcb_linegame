@@ -19,27 +19,10 @@ import {
 import FooterExtra from '../footerExtra/FooterExtra.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
-// 前端測試是否加入公會顯示上面tabs
-const hasJoinedGuild = ref(true);
+const { newNotify, hasNewGfit, hasNewMail, isFirstCharge, hasGuild } =
+    storeToRefs(useUserInfoStore());
+
 const menuItems = shallowRef([
-    // {
-    //     icon: 'activities',
-    //     text: '活動',
-    //     content: defineAsyncComponent(
-    //         () => import('@/components/play-now/promotions/Promotions.vue')
-    //     ),
-    //     title: ['活動', '公告'],
-    //     vip: 0
-    // },
-    {
-        icon: 'chat',
-        text: '聊天',
-        content: defineAsyncComponent(
-            () => import('@/components/play-now/chat/Chat.vue')
-        ),
-        title: '聊天',
-        vip: 0
-    },
     {
         icon: 'gift',
         text: '贈禮',
@@ -75,10 +58,9 @@ const menuItems = shallowRef([
         icon: 'guild',
         text: '公會',
         content: defineAsyncComponent(
-            () => import('@/components/play-now/mine/GuildInfo.vue')
+            () => import('@/components/play-now/guild/GuildIndex.vue')
         ),
-
-        title: hasJoinedGuild.value ? ['我的公會', '公會聲明'] : ['我的公會'],
+        title: hasGuild.value ? ['我的公會', '公會聲明'] : '我的公會',
 
         defaultActiveIndex: 0,
         vip: 0
@@ -98,8 +80,6 @@ const chatItem = shallowRef({
 });
 
 const emit = defineEmits(['componentLoaded']);
-const { newNotify, hasNewGfit, hasNewMail, isFirstCharge } =
-    storeToRefs(useUserInfoStore());
 
 const currentTitleText = ref(null);
 const currentTitle = ref(null);
@@ -240,14 +220,14 @@ onMounted(async () => {
 <template>
     <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
         <div class="flex flex-col gap-y-8 absolute right-0 bottom-20">
-            <!-- <OpenMoneyTree /> -->
-            <!-- <OpenChatButton @open-chat="openPopup(chatItem)" /> -->
+            <OpenMoneyTree />
+            <OpenChatButton @open-chat="openPopup(chatItem)" />
         </div>
         <div class="footer-menu w-full h-[70px] relative bg-top-center">
             <nav class="menu-grid">
-                <!-- <div class="menu-item text-[#a5937e] relative">
+                <div class="menu-item text-[#a5937e] relative">
                     <FooterExtra @open-popup="(item) => openPopup(item)" />
-                </div> -->
+                </div>
                 <div
                     v-for="item in menuItems"
                     :key="item.text"
@@ -268,7 +248,7 @@ onMounted(async () => {
                         class="h-[55px] mt-[-29px]"
                     />
                     <div
-                        class="text relative font-bold text-[#cdb271] text-[12px] font-stretch-90"
+                        class="text relative font-bold text-[#a5937e] text-[12px] font-stretch-90"
                     >
                         {{ item.text }}
                     </div>
@@ -328,8 +308,11 @@ onMounted(async () => {
 
 <style scoped>
 .footer-menu {
-    background-image: linear-gradient(to bottom, #321f11, #25180f),
-        linear-gradient(to bottom, rgba(69, 34, 1, 0.48), rgba(69, 34, 1, 0));
+    background-image: linear-gradient(
+        180deg,
+        rgba(151, 12, 12, 1) 0%,
+        rgba(69, 21, 21, 1) 100%
+    );
     background-size: 100% 100%;
     border-bottom-width: 1px;
     border-color: #70412d;
@@ -350,20 +333,5 @@ onMounted(async () => {
     gap: 4px;
     height: 100%;
     cursor: pointer;
-}
-.menu-item:nth-child(3) {
-    position: relative;
-}
-.menu-item:nth-child(3)::after {
-    content: '';
-    width: 90px;
-    height: 90px;
-    display: inline-block;
-    background-image: url(@/assets/images/play-now/icon-bottom-shop-bg.webp);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    position: absolute;
-    top: -23px;
 }
 </style>
