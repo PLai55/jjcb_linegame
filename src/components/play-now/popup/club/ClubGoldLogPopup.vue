@@ -1,0 +1,115 @@
+<script setup>
+import { cashboxHistory } from '@/api/club';
+import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import BasePopup from '@/components/play-now/popup/BasePopup.vue';
+import { formatWithCommas } from '@/utils/common';
+import constant from '@/utils/constant';
+import { endOfDay, format, startOfDay } from 'date-fns';
+import { onMounted, ref } from 'vue';
+import DateRangePicker from '../../club/DateRangePicker.vue';
+
+const tableTh = ['異動類別', '異動金額', '異動後金額', '時間'];
+
+const startTime = ref(new Date());
+const endTime = ref(new Date());
+
+const records = ref([]);
+
+const getRecords = async () => {
+    showLoading();
+    try {
+        endOfDay;
+        const resp = await cashboxHistory({
+            limit: 100,
+            start_time: format(
+                startOfDay(startTime.value),
+                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+            ),
+            end_time: format(
+                endOfDay(endTime.value),
+                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+            )
+        });
+
+        const { data } = resp.data;
+
+        if (data !== null) {
+            records.value = data;
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        hideLoading();
+    }
+};
+
+onMounted(async () => {
+    await getRecords();
+});
+</script>
+
+<template>
+    <BasePopup :title="'金庫紀錄'">
+        <template #content>
+            <div class="px-3 flex flex-col gap-y-2 pb-4">
+                <div class="flex gap-2">
+                    <DateRangePicker
+                        v-model:startTime="startTime"
+                        v-model:endTime="endTime"
+                    />
+                </div>
+
+                <div class="mb-2 flex justify-center">
+                    <ClubButton
+                        type="primary"
+                        text="查詢"
+                        @click="getRecords"
+                    />
+                </div>
+                <div class="h-96 overflow-auto">
+                    <table
+                        class="table-auto border border-gray-300 text-center text-white"
+                    >
+                        <thead class="bg-[#C1AB9C] sticky top-0">
+                            <tr>
+                                <th
+                                    v-for="(th, index) in tableTh"
+                                    :key="`goldLogTableTh${index}`"
+                                    class="border text-sm p-1 whitespace-nowrap w-1/4"
+                                >
+                                    {{ th }}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white">
+                            <tr
+                                v-for="item in records"
+                                :key="item.type"
+                                class="border-b text-gray-800"
+                            >
+                                <td class="border text-sm p-1 w-1/4">
+                                    {{ constant.ClubRecordType[item.type] }}
+                                </td>
+                                <td class="border text-sm p-1 w-1/4">
+                                    {{ formatWithCommas(item.add_amount) }}
+                                </td>
+                                <td class="border text-sm p-1 w-1/4">
+                                    {{ formatWithCommas(item.after_amount) }}
+                                </td>
+                                <td class="border text-sm p-1 w-1/4">
+                                    {{
+                                        format(
+                                            item.create_time,
+                                            'yyyy-MM-dd HH:mm:ss'
+                                        )
+                                    }}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </template>
+    </BasePopup>
+</template>

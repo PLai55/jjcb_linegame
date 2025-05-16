@@ -1,18 +1,36 @@
 <script setup>
 import { memberList } from '@/api/club';
+import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { usePoup } from '@/composables/usePopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format } from 'date-fns';
 import { onMounted, ref } from 'vue';
+import ClubRoleSettingPopup from '../popup/club/ClubRoleSettingPopup.vue';
 
 const props = defineProps({
     activeTabProp: Number
 });
 
 const { getAvatar } = useAvatarStore();
+const { open } = usePoup();
 
-const selectedMember = ref(null);
 const members = ref([]);
+
+const openRoleSetting = (member) => {
+    open(ClubRoleSettingPopup, {
+        selectedMember: member,
+        onRefresh: async () => {
+            await getMemberList();
+        }
+    });
+};
+
+const isSelf = (seqId) => {
+    const { officialProfile } = useUserInfoStore();
+    return seqId === officialProfile.seqUserId;
+};
 
 const getMemberList = async () => {
     showLoading();
@@ -20,7 +38,14 @@ const getMemberList = async () => {
         const result = await memberList();
 
         const { data } = result.data;
-        const list = data.members;
+        const list = data.members.sort((a, b) => {
+            if (a.is_leader) return -1;
+            if (b.is_leader) return 1;
+            if (a.is_vice_leader) return -1;
+            if (b.is_vice_leader) return 1;
+
+            return 0;
+        });
 
         if (list && list.length !== 0) {
             members.value = list;
@@ -47,7 +72,7 @@ onMounted(async () => {
             >
                 <div class="flex gap-2 items-center">
                     <img
-                        class="w-10 h-10"
+                        class="w-10 h-10 rounded-full"
                         :src="getAvatar(member.user_seq_id, member.avatar)"
                         alt=""
                     />
@@ -88,8 +113,8 @@ onMounted(async () => {
                     </div>
                 </div>
                 <div
-                    class="flex items-center justify-between gap-2 w-[120px]"
-                    v-else-if="activeTabProp === 5"
+                    class="flex items-center justify-between gap-2"
+                    v-else-if="activeTabProp === 1"
                 >
                     <div class="flex-1">
                         <div class="text-white text-sm">階級</div>
@@ -113,24 +138,14 @@ onMounted(async () => {
                         </div>
                     </div>
 
-                    <div
-                        class="text-[14px] bg-[#5BC699] text-white text-center py-1 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] flex-1"
-                        @click="opGuildRoleSettingPopup(member)"
-                    >
-                        調整
-                    </div>
-                </div>
-                <div v-else>
-                    <div class="text-[#FCCA43] text-sm">貢獻值</div>
-                    <div class="text-white text-sm">100000000</div>
+                    <ClubButton
+                        v-if="!isSelf(member.user_seq_id)"
+                        type="primary"
+                        text="調整"
+                        @click="openRoleSetting(member)"
+                    />
                 </div>
             </li>
         </ul>
     </div>
-    <!-- <GuildRoleSettingPopup
-        v-if="selectedMember && GuildRoleSetting"
-        v-model="GuildRoleSetting"
-        @close="GuildRoleSetting = false"
-        :selectedMember="selectedMember"
-    /> -->
 </template>

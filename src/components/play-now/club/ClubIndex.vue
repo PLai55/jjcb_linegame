@@ -1,17 +1,13 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue';
-// Router & Methods
-import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
-
-// MyGuild我的公會 '/mine/MyGuild';
-import GuildRules from '@/components/play-now/guild/GuildRules.vue';
-import MyGuild from '@/components/play-now/guild/MyGuild.vue';
-
-// Vue Hooks Loading
 import Loading from '@/components/feedback/Loading';
+import ClubRules from '@/components/play-now/club/ClubRules.vue';
+import MyClub from '@/components/play-now/club/MyClub.vue';
 import { useLoading } from '@/composables/useLoading';
+import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
+import { onMounted, ref, watch } from 'vue';
+
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
-const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
+const { isLoaded, registerChild, setChildLoaded } = useLoading('club', emit);
 
 const loading = ref(true);
 
@@ -37,10 +33,10 @@ const activeTab = ref(props.activeTabProp);
 const register = (tabNumber) => {
     switch (tabNumber) {
         case 0:
-            registerChild('MyGuild');
+            registerChild('MyClub');
             break;
         case 1:
-            registerChild('GuildRules');
+            registerChild('ClubRules');
             break;
     }
 };
@@ -72,7 +68,6 @@ watch(
 
 watch(isLoaded, (newValue) => {
     if (newValue) {
-        // 初始預設 MyGuild的所有組件都加載完成
         setTimeout(() => {
             loading.value = false;
         }, 700); // 強制顯示 Loading 動畫，至少播放 700 毫秒
@@ -85,16 +80,16 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-[430px] content-wrapper">
+    <div class="max-w-430">
         <div v-if="activeTab === 0">
-            <MyGuild
-                @componentLoaded="setChildLoaded('MyGuild')"
+            <MyClub
+                @componentLoaded="setChildLoaded('MyClub')"
                 @openPopupMidair="openPopupMidair"
             />
         </div>
         <div v-else-if="activeTab === 1">
-            <GuildRules
-                @componentLoaded="setChildLoaded('GuildRules')"
+            <ClubRules
+                @componentLoaded="setChildLoaded('ClubRules')"
                 @openPopupMidair="openPopupMidair"
             />
         </div>
@@ -102,23 +97,3 @@ onMounted(async () => {
 
     <Loading v-if="loading" />
 </template>
-
-<style scoped>
-.content-wrapper {
-    overflow-y: auto;
-    scrollbar-width: none;
-    height: 100vh;
-    padding-bottom: 100px;
-}
-
-.content-wrapper::-webkit-scrollbar {
-    display: none;
-}
-
-@media screen and (max-height: 667px) {
-    .content-wrapper {
-        max-height: calc(100vh - 100px);
-        height: 100%;
-    }
-}
-</style>

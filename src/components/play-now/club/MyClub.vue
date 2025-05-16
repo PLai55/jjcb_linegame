@@ -1,42 +1,41 @@
 <script setup>
-import { getClubInfo, getInfoSimple, invitelink } from '@/api/club';
-import GuildButton from '@/components/data-entry/buttons/ClubButton.vue';
-import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import GuildDonatePopup from '@/components/play-now/popup/GuildPopup/GuildDonatePopup.vue';
-// import GuildGoldLogPopup from '@/components/play-now/popup/GuildPopup/GuildGoldLogPopup.vue';
-// import GuildIntroEditPopup from '@/components/play-now/popup/GuildPopup/GuildIntroEditPopup.vue';
-// import GuildLeaderDistributePropup from '@/components/play-now/popup/GuildPopup/GuildLeaderDistributePropup.vue';
-import GuildReportPopup from '@/components/play-now/popup/GuildPopup/GuildReportPopup.vue';
-// import GuildTreasurePopup from '@/components/play-now/popup/GuildPopup/GuildTreasureAccess.vue';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { getClubInfo, inviteLink } from '@/api/club';
+import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
+import ClubDonateRecordPropup from '@/components/play-now/popup/club/ClubDonateRecordPropup.vue';
 import { useClipboard } from '@/composables/useClipboard';
 import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
-import { Files, Share2, X } from 'lucide-vue-next';
+import { Files, Share2 } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import {
     computed,
     defineAsyncComponent,
     inject,
+    markRaw,
     onMounted,
-    reactive,
-    ref,
-    shallowRef
+    reactive
 } from 'vue';
-import GuildInfo from './GuildInfo.vue';
+import ClubAssignAmountPropup from '../popup/club/ClubAssignAmountPropup.vue';
+import ClubCasboxAccess from '../popup/club/ClubCasboxAccess.vue';
+import ClubDonatePopup from '../popup/club/ClubDonatePopup.vue';
+import ClubGoldLogPopup from '../popup/club/ClubGoldLogPopup.vue';
+import ClubIntroEditPopup from '../popup/club/ClubIntroEditPopup.vue';
+import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
+import ClubEmpty from './ClubEmpty.vue';
+import ClubInfo from './ClubInfo.vue';
 
 const { open } = usePoup();
 const { copyToClipboard } = useClipboard();
-const { officialProfile, hasGuild } = storeToRefs(useUserInfoStore());
+const { hasClub } = storeToRefs(useUserInfoStore());
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
 const navigateToPage = inject('navigateToPage');
 const setReturnable = inject('setReturnable');
-const guildInfo = reactive({
+
+const clubInfo = reactive({
     id: null,
     cahbox: 0,
     code: '',
@@ -53,16 +52,12 @@ const guildInfo = reactive({
 });
 
 const isLeader = computed(() => {
-    return guildInfo.is_leader || guildInfo.is_vice_leader;
+    return clubInfo.is_leader || clubInfo.is_vice_leader;
 });
-
-const openGuildReportPopup = () => {
-    open(GuildReportPopup);
-};
 
 const shareClubInvite = async () => {
     try {
-        const res = await invitelink();
+        const res = await inviteLink();
         const shareUrl = res.data.data.link;
         const shareTitle = '金銀島娛樂城'; // 分享標題
         const shareText = `快來看看 金銀島娛樂城！`; // 分享文字
@@ -82,24 +77,21 @@ const shareClubInvite = async () => {
 
 const openMemberList = () => {
     navigateToPage({
-        content: shallowRef(
+        content: markRaw(
             defineAsyncComponent(
-                () => import('@/components/play-now/guild/GuildMemberList.vue')
+                () => import('@/components/play-now/club/ClubMemberList.vue')
             )
         ),
-        title: guildInfo.is_leader
-            ? ['最後登入', '今日', '昨日', '本周', '上週', '階級']
-            : ['最後登入', '今日', '昨日', '本周', '上週']
+        title: clubInfo.is_leader ? ['最後登入', '階級'] : ['最後登入']
     });
     setReturnable(true);
 };
 
 const openReviewList = () => {
     navigateToPage({
-        content: shallowRef(
+        content: markRaw(
             defineAsyncComponent(
-                () =>
-                    import('@/components/play-now/guild/GuildJoinRequests.vue')
+                () => import('@/components/play-now/club/ClubJoinRequests.vue')
             )
         )
     });
@@ -112,42 +104,42 @@ const getInfo = async () => {
 
         const { code, data } = resp.data;
         if (code === constant.ResponseCode.Success) {
-            Object.assign(guildInfo, data);
+            Object.assign(clubInfo, data);
         }
     } catch (error) {
         console.error('Error:', error);
     }
 };
 
-const clubCodeInput = ref('');
-const searchClubResult = ref(null);
-const searchGuild = async () => {
-    if (!clubCodeInput.value) {
-        return;
-    }
-    showLoading();
-    try {
-        const resp = await getInfoSimple({
-            code: clubCodeInput.value
-        });
-
-        const { code, data } = resp.data;
-        if (code === constant.ResponseCode.Success) {
-            searchClubResult.value = data;
+const openDonate = () => {
+    open(ClubDonatePopup, {
+        cashbox: clubInfo.cahbox,
+        onRefresh: async () => {
+            await getInfo();
         }
-
-        clubCodeInput.value = '';
-    } catch (error) {
-        showReminder('找不到公會');
-        console.error('API 錯誤:', error);
-    } finally {
-        hideLoading();
-    }
+    });
 };
 
-const openDonate = () => {
-    open(GuildDonatePopup, {
-        cashbox: guildInfo.cahbox,
+const openEdit = () => {
+    open(ClubIntroEditPopup, {
+        onRefresh: async () => {
+            await getInfo();
+        }
+    });
+};
+
+const openTreasure = () => {
+    open(ClubCasboxAccess, {
+        cashbox: clubInfo.cahbox,
+        onRefresh: async () => {
+            await getInfo();
+        }
+    });
+};
+
+const openAssing = () => {
+    open(ClubAssignAmountPropup, {
+        cashbox: clubInfo.cahbox,
         onRefresh: async () => {
             await getInfo();
         }
@@ -162,52 +154,14 @@ onMounted(async () => {
 
 <template>
     <div class="px-6">
-        <div v-if="!hasGuild">
-            <template v-if="!searchClubResult">
-                <div class="bg-white py-4 rounded-lg text-black">
-                    尚未加入公會,請輸入公會邀請碼進行查詢
-                </div>
-                <div class="flex justify-center mb-6">
-                    <div class="relative w-3/4">
-                        <input
-                            v-model.trim="clubCodeInput"
-                            type="text"
-                            placeholder="請輸入公會邀請碼"
-                            class="h-12 w-full rounded-lg px-4"
-                        />
-                        <X
-                            class="absolute right-2 text-white bg-[#6C727F] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
-                            @click="clubCodeInput = ''"
-                        />
-                    </div>
-                </div>
-                <div class="flex justify-center">
-                    <GenericBtn
-                        :btnFn="searchGuild"
-                        size="small"
-                        color="green"
-                        :text="'查詢'"
-                    />
-                </div>
-            </template>
-            <template v-else>
-                <GuildInfo :guildInfo="clubInfo" />
-                <div class="mt-10">
-                    <GenericBtn
-                        :btnFn="searchGuild"
-                        size="small"
-                        color="green"
-                        :text="'申請加入'"
-                    />
-                </div>
-            </template>
+        <div v-if="!hasClub">
+            <ClubEmpty />
         </div>
         <div v-else class="flex flex-col items-center gap-y-4">
-            <GuildInfo :guildInfo="guildInfo">
-                <template v-if="!isLeader" #inviteLink>
+            <ClubInfo :clubInfo="clubInfo">
+                <template v-if="isLeader" #inviteLink>
                     <button
-                        v-if="!isLeader"
-                        class="flex h-fit text-[#fbc232] btn-share py-2 px-2.5"
+                        class="flex h-fit text-[#fbc232] btn-share py-2 items-center px-2.5"
                         @click="shareClubInvite"
                     >
                         <Share2 />
@@ -215,32 +169,32 @@ onMounted(async () => {
                     </button>
                 </template>
                 <template #inviteCode>
-                    <div class="flex">
+                    <div class="flex w-full">
                         <span style="color: #fff8e2">公會邀請碼：</span>
-                        <span class="text-[#fbc232]">{{ guildInfo.code }}</span>
+                        <span class="text-[#fbc232]">{{ clubInfo.code }}</span>
                         <Files
                             class="ml-auto text-white cursor-pointer"
                             :size="20"
-                            @click="copyToClipboard(guildInfo.code)"
+                            @click="copyToClipboard(clubInfo.code)"
                         />
                     </div>
                 </template>
-            </GuildInfo>
+            </ClubInfo>
 
             <div
                 class="w-full bg-white py-4 px-1 rounded-md flex justify-between items-center gap-4"
             >
-                <p class="text-left text-sm">
-                    {{ guildInfo.info }}
+                <p class="text-left font-bold">
+                    {{ clubInfo.info }}
                 </p>
-                <GuildButton text="編輯" type="primary" />
+                <ClubButton text="編輯" type="primary" @click="openEdit" />
             </div>
             <div class="w-full bg-white p-2 rounded-xl">
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-3">
                         <img
                             class="w-10"
-                            src="@/assets/images/play-now/goldIcon.webp"
+                            src="@/assets/images/play-now/icon_safebox.webp"
                             alt=""
                         />
                         <div class="flex flex-col items-start gap-y-2">
@@ -248,45 +202,51 @@ onMounted(async () => {
                                 公會金庫累積金幣
                             </p>
                             <p class="text-left text-lg text-black font-bold">
-                                {{ formatWithCommas(guildInfo.cahbox, 2) }}
+                                {{ formatWithCommas(clubInfo.cahbox, 2) }}
                             </p>
                         </div>
                     </div>
-                    <div>
-                        <div v-if="isLeader" class="flex flex-col gap-y-4">
-                            <GuildButton text="存取" type="primary" />
-                            <GuildButton text="分配" type="primary" />
-                        </div>
-                        <div v-else>
-                            <GuildButton
-                                text="捐獻"
-                                type="primary"
-                                @click="openDonate"
-                            />
-                        </div>
+                    <div v-if="isLeader" class="flex flex-col gap-y-4">
+                        <ClubButton
+                            text="存取"
+                            type="primary"
+                            @click="openTreasure"
+                        />
+                        <ClubButton
+                            text="分配"
+                            type="primary"
+                            @click="openAssing"
+                        />
+                    </div>
+                    <div v-else>
+                        <ClubButton
+                            text="捐獻"
+                            type="primary"
+                            @click="openDonate"
+                        />
                     </div>
                 </div>
             </div>
             <div class="w-full text-black bg-white py-4 px-1 rounded-xl mb-5">
                 <div class="flex justify-between">
                     <div class="font-bold">會長</div>
-                    <div class="font-bold">{{ guildInfo.leader_name }}</div>
+                    <div class="font-bold">{{ clubInfo.leader_name }}</div>
                 </div>
                 <div class="flex justify-between">
                     <div class="font-bold">副會長</div>
                     <div class="font-bold">
-                        {{ guildInfo.vice_leader_name }}
+                        {{ clubInfo.vice_leader_name }}
                     </div>
                 </div>
                 <div class="flex justify-between">
                     <div class="font-bold">公會人數</div>
                     <div>
                         <span class="font-bold">
-                            {{ guildInfo.member_count }}
+                            {{ clubInfo.member_count }}
                         </span>
                         /
                         <span class="font-bold">
-                            {{ guildInfo.max_member_count }}
+                            {{ clubInfo.max_member_count }}
                         </span>
                     </div>
                 </div>
@@ -295,23 +255,38 @@ onMounted(async () => {
                 class="flex flex-wrap justify-center items-center gap-4"
                 :class="[isLeader ? 'flex-row' : 'flex-col']"
             >
-                <GuildButton
+                <ClubButton
                     text="會員列表"
                     type="primary"
                     size="md"
                     @click="openMemberList"
                 />
                 <template v-if="isLeader">
-                    <GuildButton text="待審核列表" type="primary" size="md" />
-                    <GuildButton text="輸贏報表" type="secondary" size="md" />
-                    <GuildButton text="金庫紀錄" type="secondary" size="md" />
+                    <ClubButton
+                        text="待審核列表"
+                        type="primary"
+                        size="md"
+                        @click="openReviewList"
+                    />
+                    <ClubButton
+                        text="輸贏報表"
+                        type="secondary"
+                        size="md"
+                        @click="open(ClubWinLoseReportPopup)"
+                    />
+                    <ClubButton
+                        text="金庫紀錄"
+                        type="secondary"
+                        size="md"
+                        @click="open(ClubGoldLogPopup)"
+                    />
                 </template>
                 <template v-else>
-                    <GuildButton
+                    <ClubButton
                         text="捐獻紀錄"
                         type="secondary"
                         size="md"
-                        @click="openReviewList"
+                        @click="open(ClubDonateRecordPropup)"
                     />
                 </template>
             </div>

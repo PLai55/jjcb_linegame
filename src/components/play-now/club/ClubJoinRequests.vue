@@ -1,19 +1,11 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { reviewAllow, reviewList, reviewReject } from '@/api/club';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useAvatarStore } from '@/stores/useAvatarStore';
+import { onMounted, ref } from 'vue';
 
-import { reviewlist, reviewallow, reviewreject } from '@/api/club';
 const { getAvatar } = useAvatarStore();
-const pendingReviewList = ref([]);
-onMounted(async () => {
-    try {
-        const response = await reviewlist();
-        pendingReviewList.value = response.data.data.pending_members;
-        // console.log('api回傳', response);
-    } catch (error) {
-        console.error('Error:', error);
-    }
-});
+const pendingList = ref([]);
 
 const reject = async (pendingId) => {
     const payload = {
@@ -21,7 +13,7 @@ const reject = async (pendingId) => {
         reason: '不符合資格'
     };
     try {
-        await reviewreject(payload);
+        await reviewReject(payload);
     } catch (error) {
         console.log('error');
     }
@@ -32,54 +24,72 @@ const agree = async () => {
         pending_id: pendingId
     };
     try {
-        await reviewallow(payload);
+        await reviewAllow(payload);
     } catch (error) {
         console.log('error');
     }
 };
+
+const getList = async () => {
+    showLoading();
+    try {
+        const resp = await reviewList();
+
+        const { data } = resp.data;
+        if (data.pending_members.length !== 0) {
+            pendingList.value = response.data.data.pending_members;
+        }
+    } catch (error) {
+        console.error('Error:', error);
+    } finally {
+        hideLoading();
+    }
+};
+
+onMounted(async () => {
+    await getList();
+});
 </script>
 
 <template>
     <div class="max-w-[430px] px-3">
-        <ul>
+        <ul v-if="pendingList.length !== 0">
             <li
-                v-for="reviewList in pendingReviewList"
+                v-for="item in pendingList"
                 :key="reviewList.id"
                 class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded mb-4"
             >
                 <div class="flex gap-2 items-center">
                     <img
                         class="w-10 h-10"
-                        :src="
-                            getAvatar(reviewList.user_seq_id, reviewList.avatar)
-                        "
+                        :src="getAvatar(item.user_seq_id, item.avatar)"
                         alt=""
                     />
                     <div class="w-full flex flex-col">
                         <div class="text-left">
                             <span class="text-white text-sm">
-                                {{ reviewList.nickname }}
+                                {{ item.nickname }}
                             </span>
                         </div>
                         <div class="flex gap-2 items-center">
                             <div
                                 class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
                             >
-                                vip
-                                {{ reviewList.vip }}
+                                VIP
+                                {{ item.vip }}
                             </div>
                             <div
                                 class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
                             >
                                 <span
-                                    v-if="reviewList.is_online"
+                                    v-if="item.is_online"
                                     class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
                                 ></span>
                                 <span
                                     v-else
                                     class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block"
                                 ></span>
-                                <span v-if="reviewList.is_online">在線</span>
+                                <span v-if="item.is_online">在線</span>
                                 <span v-else>離線</span>
                             </div>
                         </div>
@@ -101,5 +111,6 @@ const agree = async () => {
                 </div>
             </li>
         </ul>
+        <div v-else class="text-white text-center mt-20">無待審核列表</div>
     </div>
 </template>

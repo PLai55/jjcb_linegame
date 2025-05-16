@@ -52,7 +52,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
 
     const isFirstCharge = computed(() => officialProfile.isFirstCharge);
 
-    const hasGuild = computed(() => officialProfile.clubId !== 0);
+    const hasClub = computed(() => officialProfile.clubId !== 0);
 
     function setOfficialProfile(newProfile) {
         officialProfile.amountFree = newProfile.amount_free || 0;
@@ -157,7 +157,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         hasNewMail,
         newNotify,
         isFirstCharge,
-        hasGuild,
+        hasClub,
         setOfficialProfile,
         setLineProfile,
         userLogout,

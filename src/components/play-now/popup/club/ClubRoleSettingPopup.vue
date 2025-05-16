@@ -1,12 +1,18 @@
 <script setup>
-import { modifyvice } from '@/api/club';
+import { modifyVice } from '@/api/club';
+import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
-import { ref, watch, onUnmounted } from 'vue';
-import { ChevronDown } from 'lucide-vue-next';
 import { useAvatarStore } from '@/stores/useAvatarStore';
+import constant from '@/utils/constant';
+import { ChevronDown } from 'lucide-vue-next';
+import { ref } from 'vue';
+import { showReminder } from '../popupService';
+
 const { getAvatar } = useAvatarStore();
+const isOpen = defineModel();
 const selectedRole = ref(null);
 const dropDownOpen = ref(false);
+
 const toggleDropdown = () => {
     dropDownOpen.value = !dropDownOpen.value;
 };
@@ -16,6 +22,8 @@ const props = defineProps({
         required: true
     }
 });
+const emit = defineEmits(['refresh']);
+
 const selectRole = (role) => {
     selectedRole.value = role;
     dropDownOpen.value = false;
@@ -34,7 +42,7 @@ const roles = [
 // 目前先這樣之後請後端升級為會長在驗證
 const submitModifyVice = async () => {
     if (!selectedRole.value) {
-        alert('請先選擇階級');
+        showReminder('請先選擇階級');
         return;
     }
 
@@ -45,18 +53,23 @@ const submitModifyVice = async () => {
 
     try {
         const payload = { new_vice_leader_user_id: userId };
-        const res = await modifyvice(payload);
-        console.log('res', res);
-        alert('階級調整成功');
+        const res = await modifyVice(payload);
+
+        const { code } = res.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('操作完成').then(() => {
+                isOpen.value = false;
+                emit('refresh');
+            });
+        }
     } catch (error) {
         console.error('修改失敗:', error);
-        alert('階級調整失敗');
     }
 };
 </script>
 
 <template>
-    <BasePopup :title="'階級調整'">
+    <BasePopup :title="'階級調整'" v-model="isOpen" @close="isOpen = false">
         <template #content>
             <div class="px-6">
                 <div
@@ -64,7 +77,7 @@ const submitModifyVice = async () => {
                 >
                     <div class="flex gap-2 items-center">
                         <img
-                            class="w-10 h-10"
+                            class="w-10 h-10 rounded-full"
                             :src="
                                 getAvatar(
                                     props.selectedMember?.user_seq_id,
@@ -138,21 +151,21 @@ const submitModifyVice = async () => {
                     class="text-center bg-[#C7CBD3] rounded-md cursor-pointer"
                 >
                     <div
-                        @click="selectRole(role)"
-                        class="py-2"
                         v-for="role in roles"
                         :key="role.value"
+                        class="py-2 hover:bg-[#39292D] hover:text-white"
+                        @click="selectRole(role)"
                     >
                         {{ role.label }}
                     </div>
                 </div>
                 <div class="text-center my-4">
-                    <span
-                        class="text-sm bg-[#5BC699] text-[#fff] py-2 px-6 rounded-3xl cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl"
+                    <ClubButton
+                        type="primary"
+                        text="確定"
+                        size="sm"
                         @click="submitModifyVice"
-                    >
-                        確定
-                    </span>
+                    />
                 </div>
             </div>
         </template>

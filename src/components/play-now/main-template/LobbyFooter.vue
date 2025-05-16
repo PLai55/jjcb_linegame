@@ -19,7 +19,7 @@ import {
 import FooterExtra from '../footerExtra/FooterExtra.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
-const { newNotify, hasNewGfit, hasNewMail, isFirstCharge, hasGuild } =
+const { newNotify, hasNewGfit, hasNewMail, isFirstCharge, hasClub } =
     storeToRefs(useUserInfoStore());
 
 const menuItems = shallowRef([
@@ -57,10 +57,12 @@ const menuItems = shallowRef([
     {
         icon: 'guild',
         text: '公會',
-        content: defineAsyncComponent(
-            () => import('@/components/play-now/guild/GuildIndex.vue')
+        content: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/play-now/club/ClubIndex.vue')
+            )
         ),
-        title: hasGuild.value ? ['我的公會', '公會聲明'] : '我的公會',
+        title: hasClub.value ? ['我的公會', '公會聲明'] : '我的公會',
 
         defaultActiveIndex: 0,
         vip: 0

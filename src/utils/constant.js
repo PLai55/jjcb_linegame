@@ -139,5 +139,17 @@ export default {
         Winning: 0,
         BigWinner: 1,
         Rich: 2
+    },
+    ClubOperateType: {
+        Deposit: 1,
+        Withdraw: 2,
+        Assign: 3,
+        Donate: 4
+    },
+    ClubRecordType: {
+        1: '會長捐獻',
+        2: '會長領取',
+        3: '會長分配',
+        4: '會員捐獻'
     }
 };
