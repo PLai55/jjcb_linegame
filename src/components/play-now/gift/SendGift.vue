@@ -116,7 +116,7 @@ const openGiftPwdPopup = async () => {
         await showReminder('尚未完成手機驗證，請先完成手機驗證').then(() => {
             props.navigateToPage({
                 content: defineAsyncComponent(
-                    () => import('@/components/play-now/mine/GuildInfo.vue')
+                    () => import('@/components/play-now/mine/Mine.vue')
                 )
             });
         });

@@ -15,115 +15,114 @@ const guildLevels = [
 </script>
 
 <template>
-    <div class="px-4">
-        <div class="mb-5 gradient-divider-text">
+    <div
+        class="-translate-y-10 flex flex-col gap-y-4 px-4 pb-10 h-80dvh overflow-y-auto"
+    >
+        <div class="gradient-divider-text">
             <span
                 class="text-white bg-[#B07F61] py-1 px-6 rounded-full inset-shadow-custom"
             >
                 加入公會
             </span>
         </div>
-        <div class="text-left mb-5">
-            <ul class="list-decimal text-white text-sm pl-4">
-                <li>若是透過公會長邀請進入遊戲，便會直接所屬該公會</li>
-                <li>未透過邀請的新玩家進入遊戲會加入預設公會</li>
-                <li>若有變更公會的需求，請洽公會長或客服進行詢問</li>
-            </ul>
-        </div>
+        <ul class="list-decimal text-left text-white text-sm pl-4">
+            <li>若是透過公會長邀請進入遊戲，便會直接所屬該公會</li>
+            <li>未透過邀請的新玩家進入遊戲會加入預設公會</li>
+            <li>若有變更公會的需求，請洽公會長或客服進行詢問</li>
+        </ul>
 
-        <div class="mb-[20px] gradient-divider-text">
+        <div class="gradient-divider-text">
             <span
                 class="text-white bg-[#B07F61] py-1 px-6 rounded-full inset-shadow-custom"
             >
                 副會長
             </span>
         </div>
-        <div class="text-left mb-[20px]">
-            <div class="text-[#fff] text-[14px]">
-                1.公會長可以指派一名副會長
-            </div>
-            <div class="text-[#fff] text-[14px]">
-                2.副會長擁有剔除公會成員、群發公會站內信功能
-            </div>
-        </div>
-        <div class="mb-[20px] gradient-divider-text">
+        <ul class="list-decimal text-left text-white text-sm pl-4">
+            <li>公會長可以指派一名副會長</li>
+            <li>副會長擁有剔除公會成員、群發公會站內信功能</li>
+        </ul>
+        <div class="gradient-divider-text">
             <span
-                class="text-[#fff] bg-[#B07F61] inline-block py-[5px] px-[25px] rounded-[100px] inset-shadow-custom"
+                class="text-white bg-[#B07F61] px-4 py-2 rounded-full inset-shadow-custom"
             >
                 公會金庫
             </span>
         </div>
-        <div class="text-left mb-[20px]">
-            <div class="text-[#fff] text-[14px]">
+        <div class="text-left flex flex-col gap-y-1">
+            <div class="text-white text-sm">
                 1.每位公會會員「進行遊戲時」每一筆押注金額皆會按照「回饋金幣比例」額外返還至公會金庫中
             </div>
-            <div class="text-[#00B682] text-[14px]">累積條件:</div>
-            <div class="text-[#EBE5D4] text-[14px]">
+            <div class="text-[#00B682] text-sm">累積條件:</div>
+            <div class="text-[#EBE5D4] text-sm">
                 1.單筆遊戲押注需達 10 金幣以上才會計算回饋
             </div>
-            <div class="bg-[#C1AB9C] rounded-[10px] py-[15px] px-[10px]">
-                <div class="text-[#FFF8E2] text-[14px]">範例</div>
-
-                <div class="text-[#FFF8E2] text-[14px]">
-                    1.會員小明在金光公會，金光公會的等級為「0」小明遊玩宙斯機台，單筆遊戲押注為「10」金幣這筆押注將累積「10x0.2%=
-                    0.02」金幣到公會金庫當中
-                </div>
-                <div class="text-[#FFF8E2] text-[14px]">
-                    2.會員小美在銀光公會，銀光公會的等級為「3」但小美遊玩宙斯機台時，單筆遊戲押注為「5」金幣未達最低門檻，因此押注沒有返還
-                </div>
-                <div class="text-[#FFF8E2] text-[14px]">
-                    3.每筆返還都會即時的進入「公會金庫」中
-                </div>
+            <div class="bg-[#C1AB9C] rounded p-1">
+                <div class="text-[#FFF8E2] text-sm">範例</div>
+                <ul class="list-decimal text-left pl-4 text-[#FFF8E2] text-sm">
+                    <li>
+                        會員小明在金光公會，金光公會的等級為「0」小明遊玩宙斯機台，單筆遊戲押注為「10」金幣這筆押注將累積「10x0.2%=
+                        0.02」金幣到公會金庫當中
+                    </li>
+                    <li>
+                        會員小美在銀光公會，銀光公會的等級為「3」但小美遊玩宙斯機台時，單筆遊戲押注為「5」金幣未達最低門檻，因此押注沒有返還
+                    </li>
+                    <li>每筆返還都會即時的進入「公會金庫」中</li>
+                </ul>
             </div>
-            <div class="text-[#00B682] text-[14px]">領取與分配：</div>
-            <div class="text-[#EBE5D4] text-[14px]">
-                1.公會會長可以自由領取「公會金庫」中的金幣
-            </div>
-            <div class="text-[#EBE5D4] text-[14px]">
-                2.也能分配給「指定會員」金幣
-            </div>
-            <div class="bg-[#C1AB9C] rounded-[10px] py-[15px] px-[10px]">
-                <div class="text-[#FFF8E2] text-[14px]">備註</div>
-                <div class="text-[#FFF8E2] text-[14px]">
-                    1.公會金庫內的金幣必須超過「10萬」才可進行操作
-                </div>
-                <div class="text-[#FFF8E2] text-[14px]">
-                    2.公會金庫內的金幣 等同於 遊戲金幣
-                </div>
+            <div class="text-[#00B682] text-sm">領取與分配：</div>
+            <ul class="list-decimal text-[#EBE5D4] text-sm text-left pl-4">
+                <li>公會會長可以自由領取「公會金庫」中的金幣</li>
+                <li>也能分配給「指定會員」金幣</li>
+            </ul>
+            <div class="bg-[#C1AB9C] rounded p-1">
+                <div class="text-[#FFF8E2] text-sm">備註</div>
+                <ul class="list-decimal text-[#FFF8E2] text-sm pl-4">
+                    <li>公會金庫內的金幣必須超過「10萬」才可進行操作</li>
+                    <li>公會金庫內的金幣 等同於 遊戲金幣</li>
+                </ul>
             </div>
         </div>
-        <div class="mb-[20px] gradient-divider-text">
+        <div class="gradient-divider-text">
             <span
-                class="text-[#fff] bg-[#B07F61] inline-block py-[5px] px-[25px] rounded-[100px] inset-shadow-custom"
+                class="text-white bg-[#B07F61] py-1 px-6 rounded-full inset-shadow-custom"
             >
                 公會等級
             </span>
         </div>
-        <table
-            class="min-w-full table-auto border border-gray-300 text-center text-white mb-[100px]"
-        >
+        <table class="table-auto text-center text-white">
             <thead class="bg-[#C1AB9C]">
                 <tr>
-                    <th class="px-4 py-2 border whitespace-nowrap">等級</th>
-                    <th class="px-4 py-2 border whitespace-nowrap">人數上限</th>
-                    <th class="px-4 py-2 border">
+                    <th
+                        class="px-4 py-2 border border-gray-200 whitespace-nowrap"
+                    >
+                        等級
+                    </th>
+                    <th
+                        class="px-4 py-2 border border-gray-200 whitespace-nowrap"
+                    >
+                        人數上限
+                    </th>
+                    <th class="px-4 py-2 border border-gray-200">
                         升級條件
                         <br />
                         <span class="text-sm">(公會金庫累積金幣)</span>
                     </th>
                 </tr>
             </thead>
-            <tbody class="bg-[#fff]">
+            <tbody class="bg-white">
                 <tr
                     v-for="item in guildLevels"
                     :key="item.level"
-                    class="border-b text-[#333]"
+                    class="text-gray-800"
                 >
-                    <td class="px-3 py-2 border">{{ item.level }}</td>
-                    <td class="px-3 py-2 border">
+                    <td class="border border-gray-200 px-3 py-2">
+                        {{ item.level }}
+                    </td>
+                    <td class="border border-gray-200 px-3 py-2">
                         {{ item.maxPeople || '-' }}
                     </td>
-                    <td class="px-3 py-2 border">
+                    <td class="border border-gray-200 px-3 py-2">
                         {{ item.condition || '-' }}
                     </td>
                 </tr>

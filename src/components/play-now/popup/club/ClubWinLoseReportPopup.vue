@@ -91,16 +91,17 @@ const searchSubClub = async () => {
 
         const { data } = resp.data;
         if (data.length !== 0) {
-            const temp = data.map((d) => {
-                return {
-                    name: d.club_name,
-                    winLose: d.ya_sum - d.de_sum,
-                    donate: d.donate_sum
-                };
-            });
+            const temp = data
+                .map((d) => {
+                    return {
+                        name: d.club_name,
+                        winLose: d.ya_sum - d.de_sum,
+                        donate: d.donate_sum
+                    };
+                })
+                .filter((item) => item.name.includes(clubNameInput.value));
             subClubs.value = temp;
         }
-        activeTab.value = 2;
     } catch (err) {
         console.error(err);
     } finally {

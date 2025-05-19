@@ -153,7 +153,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="px-6">
+    <div class="-translate-y-10 px-6 h-80dvh pb-10 overflow-y-auto">
         <div v-if="!hasClub">
             <ClubEmpty />
         </div>
@@ -161,7 +161,7 @@ onMounted(async () => {
             <ClubInfo :clubInfo="clubInfo">
                 <template v-if="isLeader" #inviteLink>
                     <button
-                        class="flex h-fit text-[#fbc232] btn-share py-2 items-center px-2.5"
+                        class="flex h-fit w-fit text-[#fbc232] btn-share py-2 items-center px-2.5"
                         @click="shareClubInvite"
                     >
                         <Share2 />
@@ -169,14 +169,16 @@ onMounted(async () => {
                     </button>
                 </template>
                 <template #inviteCode>
-                    <div class="flex w-full">
+                    <div class="flex flex-col items-start xs:flex-row w-full">
                         <span style="color: #fff8e2">公會邀請碼：</span>
-                        <span class="text-[#fbc232]">{{ clubInfo.code }}</span>
-                        <Files
-                            class="ml-auto text-white cursor-pointer"
-                            :size="20"
-                            @click="copyToClipboard(clubInfo.code)"
-                        />
+                        <div class="text-[#fbc232] flex items-center gap-x-1">
+                            {{ clubInfo.code }}
+                            <Files
+                                class="text-white cursor-pointer"
+                                :size="20"
+                                @click="copyToClipboard(clubInfo.code)"
+                            />
+                        </div>
                     </div>
                 </template>
             </ClubInfo>
@@ -252,7 +254,7 @@ onMounted(async () => {
                 </div>
             </div>
             <div
-                class="flex flex-wrap justify-center items-center gap-4"
+                class="flex flex-wrap justify-center items-center gap-2"
                 :class="[isLeader ? 'flex-row' : 'flex-col']"
             >
                 <ClubButton

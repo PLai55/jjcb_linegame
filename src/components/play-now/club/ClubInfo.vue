@@ -13,7 +13,9 @@ const props = defineProps({
             <span style="color: #fff8e2" class="text-xl text-left font-bold">
                 {{ clubInfo.name }}
             </span>
-            <div class="flex justify-between items-center gap-x-2">
+            <div
+                class="flex flex-col items-start xs:flex-row xs:items-center justify-between gap-x-2"
+            >
                 <span style="color: #ffc100" class="font-bold">
                     等級：{{ clubInfo.level }}
                 </span>
