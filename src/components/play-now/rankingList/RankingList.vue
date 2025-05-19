@@ -109,11 +109,13 @@ async function getRankList() {
                 (d) => d.userId === officialProfile.userId
             );
 
-            myRankData.value = {
-                rank: myHighestScoreData.rank,
-                game: myHighestScoreData.game,
-                score: myHighestScoreData.score
-            };
+            if (myHighestScoreData) {
+                myRankData.value = {
+                    rank: myHighestScoreData.rank,
+                    game: myHighestScoreData.game,
+                    score: myHighestScoreData.score
+                };
+            }
 
             if (
                 playerRankList.value.length !== 0 &&

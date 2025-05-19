@@ -70,7 +70,7 @@ provide('activeWeek', activeWeek);
 
 function changeWeek(type = '本週') {
     if (type === '上週') {
-        timeSepc.value = getLastWeekSunday(timeSepc.value);
+        timeSepc.value = getLastWeekSunday(new Date());
         activeWeek.value = '上週';
     } else {
         timeSepc.value = new Date();
@@ -115,15 +115,17 @@ async function getRankList() {
             rankListData.value = listData;
 
             // 找排行榜內 自己分數最高的資料
-            const myHighestScoreData = playerRankList.value.find(
+            const myHighestScoreData = rankListData.value.find(
                 (d) => d.userId === officialProfile.userId
             );
 
-            myRankData.value = {
-                rank: myHighestScoreData.rank,
-                game: myHighestScoreData.game,
-                score: myHighestScoreData.score
-            };
+            if (myHighestScoreData) {
+                myRankData.value = {
+                    rank: myHighestScoreData.rank,
+                    game: myHighestScoreData.game,
+                    score: myHighestScoreData.score
+                };
+            }
 
             // 有排行榜資料，但沒有自己的
             if (
