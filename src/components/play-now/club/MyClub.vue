@@ -59,7 +59,7 @@ const shareClubInvite = async () => {
     try {
         const res = await inviteLink();
         const shareUrl = res.data.data.link;
-        const shareTitle = '金銀島娛樂城'; // 分享標題
+        const shareTitle = '金金財寶娛樂城'; // 分享標題
         const shareText = `快來看看 金銀島娛樂城！`; // 分享文字
         if (navigator.share) {
             await navigator.share({
@@ -153,8 +153,8 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="-translate-y-10 px-6 h-80dvh pb-10 overflow-y-auto">
-        <div v-if="!hasClub">
+    <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto">
+        <div v-if="hasClub">
             <ClubEmpty />
         </div>
         <div v-else class="flex flex-col items-center gap-y-4">
