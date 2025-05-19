@@ -10,7 +10,7 @@ const pendingList = ref([]);
 const reject = async (pendingId) => {
     const payload = {
         pending_id: pendingId,
-        reason: '不符合資格'
+        reason: ''
     };
     try {
         await reviewReject(payload);
@@ -19,7 +19,7 @@ const reject = async (pendingId) => {
     }
 };
 
-const agree = async () => {
+const agree = async (pendingId) => {
     const payload = {
         pending_id: pendingId
     };
@@ -37,7 +37,7 @@ const getList = async () => {
 
         const { data } = resp.data;
         if (data.pending_members.length !== 0) {
-            pendingList.value = response.data.data.pending_members;
+            pendingList.value = data.pending_members;
         }
     } catch (error) {
         console.error('Error:', error);

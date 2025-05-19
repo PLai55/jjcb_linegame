@@ -1,7 +1,8 @@
 <script setup>
-import { getInfoSimple } from '@/api/club';
+import { getInfoSimple, join } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
 import { ref } from 'vue';
 import { showReminder } from '../popup/popupService';
@@ -29,6 +30,24 @@ const searchClub = async () => {
     } catch (error) {
         showReminder('找不到公會');
         console.error('API 錯誤:', error);
+    } finally {
+        hideLoading();
+    }
+};
+
+const applyToClub = async () => {
+    showLoading();
+    try {
+        const resp = await join({
+            code: searchClubResult.value.code
+        });
+
+        const { code } = resp.data;
+        if (code === constant.ResponseCode.Success) {
+            showReminder('已申請加入公會');
+        }
+    } catch (err) {
+        console.error(err);
     } finally {
         hideLoading();
     }
@@ -66,8 +85,13 @@ const searchClub = async () => {
     </template>
     <template v-else>
         <ClubInfo :clubInfo="searchClubResult" />
-        <div class="mt-10">
-            <ClubButton type="primary" text="申請加入" />
+        <div class="mt-10 w-full">
+            <ClubButton
+                type="primary"
+                size="md"
+                text="申請加入"
+                @click="applyToClub"
+            />
         </div>
     </template>
 </template>

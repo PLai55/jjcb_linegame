@@ -5,11 +5,11 @@
 <script setup>
 import activities from '@/assets/images/play-now/icon-bottom-activities.webp';
 import chat from '@/assets/images/play-now/icon-bottom-chat.webp';
+import club from '@/assets/images/play-now/icon-bottom-club.webp';
 import gift from '@/assets/images/play-now/icon-bottom-gift.webp';
 import mail from '@/assets/images/play-now/icon-bottom-mail.webp';
 import profile from '@/assets/images/play-now/icon-bottom-profile.webp';
 import shop from '@/assets/images/play-now/icon-bottom-shop.webp';
-import guild from '@/assets/images/play-now/icon-bottom-guild.webp';
 import { computed } from 'vue';
 
 const props = defineProps({
@@ -35,7 +35,7 @@ const iconSource = computed(() => {
         profile: profile,
         shop: shop,
         mail: mail,
-        guild: guild
+        club: club
     };
 
     return sources[props.target];

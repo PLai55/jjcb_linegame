@@ -154,7 +154,7 @@ onMounted(async () => {
 
 <template>
     <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto">
-        <div v-if="hasClub">
+        <div v-if="!hasClub">
             <ClubEmpty />
         </div>
         <div v-else class="flex flex-col items-center gap-y-4">
@@ -171,10 +171,12 @@ onMounted(async () => {
                 <template #inviteCode>
                     <div class="flex flex-col items-start xs:flex-row w-full">
                         <span style="color: #fff8e2">公會邀請碼：</span>
-                        <div class="text-[#fbc232] flex items-center gap-x-1">
+                        <div
+                            class="text-[#fbc232] flex items-center justify-between flex-1 gap-x-1"
+                        >
                             {{ clubInfo.code }}
                             <Files
-                                class="text-white cursor-pointer"
+                                class="justify-self-end text-white cursor-pointer"
                                 :size="20"
                                 @click="copyToClipboard(clubInfo.code)"
                             />
@@ -397,7 +399,6 @@ onMounted(async () => {
 }
 .btn-share {
     position: relative;
-    border-radius: 100%;
     flex-direction: row;
     border-radius: 28px;
     background-image: linear-gradient(90deg, #ad3757, #bd5079);
@@ -407,7 +408,7 @@ onMounted(async () => {
         content: '';
         display: block;
         position: absolute;
-        width: 98%;
+        width: 100%;
         height: 90%;
         left: 50%;
         top: 50%;
