@@ -55,14 +55,14 @@ const menuItems = shallowRef([
         vip: 0
     },
     {
-        icon: 'guild',
+        icon: 'club',
         text: '公會',
         content: markRaw(
             defineAsyncComponent(
                 () => import('@/components/play-now/club/ClubIndex.vue')
             )
         ),
-        title: hasClub.value ? ['我的公會', '公會聲明'] : '我的公會',
+        title: hasClub.value ? ['我的公會', '公會說明'] : ['我的公會'],
 
         defaultActiveIndex: 0,
         vip: 0
@@ -240,7 +240,7 @@ onMounted(async () => {
                         :is="FooterIcon"
                         :target="item.icon.toLowerCase()"
                         v-if="item.icon !== 'shop'"
-                        class="h-[25px]"
+                        class="h-6"
                     />
                     <component
                         v-else

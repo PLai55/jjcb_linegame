@@ -10,7 +10,7 @@ const pendingList = ref([]);
 const reject = async (pendingId) => {
     const payload = {
         pending_id: pendingId,
-        reason: '不符合資格'
+        reason: ''
     };
     try {
         await reviewReject(payload);
@@ -19,7 +19,7 @@ const reject = async (pendingId) => {
     }
 };
 
-const agree = async () => {
+const agree = async (pendingId) => {
     const payload = {
         pending_id: pendingId
     };
@@ -37,7 +37,7 @@ const getList = async () => {
 
         const { data } = resp.data;
         if (data.pending_members.length !== 0) {
-            pendingList.value = response.data.data.pending_members;
+            pendingList.value = data.pending_members;
         }
     } catch (error) {
         console.error('Error:', error);
@@ -98,13 +98,13 @@ onMounted(async () => {
                 <div class="flex items-center gap-3">
                     <div
                         class="text-white text-sm bg-[#5BC699] px-4 py-2 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
-                        @click="agree(reviewList.id)"
+                        @click="agree(item.id)"
                     >
                         通過
                     </div>
                     <div
                         class="text-[#FBC232] text-sm bg-[#B03C5E] px-4 py-2 rounded-full w-[50%] font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px] whitespace-nowrap"
-                        @click="reject(reviewList.id)"
+                        @click="reject(item.id)"
                     >
                         拒絕
                     </div>

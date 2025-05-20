@@ -59,8 +59,8 @@ const shareClubInvite = async () => {
     try {
         const res = await inviteLink();
         const shareUrl = res.data.data.link;
-        const shareTitle = '金銀島娛樂城'; // 分享標題
-        const shareText = `快來看看 金銀島娛樂城！`; // 分享文字
+        const shareTitle = '金金財寶娛樂城'; // 分享標題
+        const shareText = `快來看看 金金財寶娛樂城！`; // 分享文字
         if (navigator.share) {
             await navigator.share({
                 title: shareTitle,
@@ -153,7 +153,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="-translate-y-10 px-6 h-80dvh pb-10 overflow-y-auto">
+    <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto">
         <div v-if="!hasClub">
             <ClubEmpty />
         </div>
@@ -171,10 +171,12 @@ onMounted(async () => {
                 <template #inviteCode>
                     <div class="flex flex-col items-start xs:flex-row w-full">
                         <span style="color: #fff8e2">公會邀請碼：</span>
-                        <div class="text-[#fbc232] flex items-center gap-x-1">
+                        <div
+                            class="text-[#fbc232] flex items-center justify-between flex-1 gap-x-1"
+                        >
                             {{ clubInfo.code }}
                             <Files
-                                class="text-white cursor-pointer"
+                                class="justify-self-end text-white cursor-pointer"
                                 :size="20"
                                 @click="copyToClipboard(clubInfo.code)"
                             />
@@ -189,7 +191,12 @@ onMounted(async () => {
                 <p class="text-left font-bold">
                     {{ clubInfo.info }}
                 </p>
-                <ClubButton text="編輯" type="primary" @click="openEdit" />
+                <ClubButton
+                    v-if="clubInfo.is_leader"
+                    text="編輯"
+                    type="primary"
+                    @click="openEdit"
+                />
             </div>
             <div class="w-full bg-white p-2 rounded-xl">
                 <div class="flex justify-between items-center">
@@ -397,7 +404,6 @@ onMounted(async () => {
 }
 .btn-share {
     position: relative;
-    border-radius: 100%;
     flex-direction: row;
     border-radius: 28px;
     background-image: linear-gradient(90deg, #ad3757, #bd5079);
@@ -407,7 +413,7 @@ onMounted(async () => {
         content: '';
         display: block;
         position: absolute;
-        width: 98%;
+        width: 100%;
         height: 90%;
         left: 50%;
         top: 50%;
