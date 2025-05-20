@@ -21,11 +21,11 @@ const getDonateRecords = async () => {
         const payload = {
             limit: 100,
             start_time: format(
-                startOfDay(endTime.value),
+                startOfDay(startTime.value),
                 "yyyy-MM-dd'T'HH:mm:ss'Z'"
             ),
             end_time: format(
-                endOfDay(endDate.value),
+                endOfDay(endTime.value),
                 "yyyy-MM-dd'T'HH:mm:ss'Z'"
             )
         };

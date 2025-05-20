@@ -50,24 +50,21 @@ const guildLevels = [
             </span>
         </div>
         <div class="text-left flex flex-col gap-y-1">
-            <div class="text-white text-sm">
-                1.每位公會會員「進行遊戲時」每一筆押注金額皆會按照「回饋金幣比例」額外返還至公會金庫中
-            </div>
-            <div class="text-[#00B682] text-sm">累積條件:</div>
-            <div class="text-[#EBE5D4] text-sm">
-                1.單筆遊戲押注需達 10 金幣以上才會計算回饋
-            </div>
+            <div class="text-[#00B682] text-sm">玩家捐獻：</div>
+            <ul class="list-decimal text-left text-white text-sm pl-4">
+                <li>公會會員可以自由捐獻指定金幣到「公會金庫」中</li>
+                <li>藉由捐獻來拉近與公會、公會長之間的凝聚力</li>
+            </ul>
+            <div class="text-[#00B682] text-sm">領取與分配：</div>
+            <ul class="list-decimal text-left text-white text-sm pl-4">
+                <li>公會會長可以自由領取「公會金庫」中的金幣</li>
+                <li>也能分配給「指定會員」金幣</li>
+            </ul>
             <div class="bg-[#C1AB9C] rounded p-1">
-                <div class="text-[#FFF8E2] text-sm">範例</div>
+                <div class="text-[#FFF8E2] text-sm">備註</div>
                 <ul class="list-decimal text-left pl-4 text-[#FFF8E2] text-sm">
-                    <li>
-                        會員小明在金光公會，金光公會的等級為「0」小明遊玩宙斯機台，單筆遊戲押注為「10」金幣這筆押注將累積「10x0.2%=
-                        0.02」金幣到公會金庫當中
-                    </li>
-                    <li>
-                        會員小美在銀光公會，銀光公會的等級為「3」但小美遊玩宙斯機台時，單筆遊戲押注為「5」金幣未達最低門檻，因此押注沒有返還
-                    </li>
-                    <li>每筆返還都會即時的進入「公會金庫」中</li>
+                    <li>公會金庫內的金幣必須超過「10萬」才可進行操作</li>
+                    <li>公會金庫內的金幣 等同於 遊戲金幣</li>
                 </ul>
             </div>
             <div class="text-[#00B682] text-sm">領取與分配：</div>
@@ -75,13 +72,6 @@ const guildLevels = [
                 <li>公會會長可以自由領取「公會金庫」中的金幣</li>
                 <li>也能分配給「指定會員」金幣</li>
             </ul>
-            <div class="bg-[#C1AB9C] rounded p-1">
-                <div class="text-[#FFF8E2] text-sm">備註</div>
-                <ul class="list-decimal text-[#FFF8E2] text-sm pl-4">
-                    <li>公會金庫內的金幣必須超過「10萬」才可進行操作</li>
-                    <li>公會金庫內的金幣 等同於 遊戲金幣</li>
-                </ul>
-            </div>
         </div>
         <div class="gradient-divider-text">
             <span

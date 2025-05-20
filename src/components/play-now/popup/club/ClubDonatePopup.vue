@@ -7,7 +7,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { computed, ref, useAttrs } from 'vue';
+import { computed, ref } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import { showReminder } from '../popupService';
 
@@ -21,7 +21,6 @@ const emit = defineEmits(['refresh']);
 
 const timer = ref(3);
 const { stop, reset, reminderTime } = useCountdown(timer.value);
-const { officialProfile } = storeToRefs(useUserInfoStore());
 
 const activeStep = ref(1);
 const amount = ref(0);
@@ -55,14 +54,15 @@ const submitDonate = async () => {
 
         const { code } = result.data;
         if (code === constant.ResponseCode.Success) {
-            await showReminder('金庫捐獻成功').then(() => {
-                officialProfile.value.amountPay = afterAmount.value.user;
+            const { updateCoin } = useUserInfoStore();
+            await showReminder('金庫捐獻成功').then(async () => {
                 isOpen.value = false;
+                await updateCoin();
                 emit('refresh');
             });
         }
     } catch (err) {
-        console.error('error');
+        console.error('error', err);
     }
 };
 </script>
