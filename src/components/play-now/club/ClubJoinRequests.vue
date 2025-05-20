@@ -2,6 +2,7 @@
 import { reviewAllow, reviewList, reviewReject } from '@/api/club';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useAvatarStore } from '@/stores/useAvatarStore';
+import constant from '@/utils/constant';
 import { onMounted, ref } from 'vue';
 
 const { getAvatar } = useAvatarStore();
@@ -13,7 +14,12 @@ const reject = async (pendingId) => {
         reason: ''
     };
     try {
-        await reviewReject(payload);
+        const resp = await reviewReject(payload);
+
+        const { code } = resp.data;
+        if (code === constant.ResponseCode.Success) {
+            await getList();
+        }
     } catch (error) {
         console.log('error');
     }
@@ -24,7 +30,12 @@ const agree = async (pendingId) => {
         pending_id: pendingId
     };
     try {
-        await reviewAllow(payload);
+        const resp = await reviewAllow(payload);
+
+        const { code } = resp.data;
+        if (code === constant.ResponseCode.Success) {
+            await getList();
+        }
     } catch (error) {
         console.log('error');
     }
@@ -52,7 +63,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-[430px] px-3">
+    <div class="max-w-430 px-3">
         <ul v-if="pendingList.length !== 0">
             <li
                 v-for="item in pendingList"

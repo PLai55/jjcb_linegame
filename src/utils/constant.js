@@ -19,6 +19,8 @@ export default {
         ErrorCodeInviteCodeNotFound: 80,
         ErrorCodeCantBindSelf: 81,
         ErrorCodeTargetNotFriend: 82,
+        ErrrorCodeUserAlreadyJoinClub: 85,
+        ErrorCodeJoinClubFail: 86,
         ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
         ErrorCodeCommonFailed: 813, // 通用錯誤碼
@@ -53,6 +55,8 @@ export default {
         80: '查無此邀請碼！請確認後重新輸入',
         81: '不能綁定自己，請重新輸入',
         82: '對方不是好友',
+        85: '您已加入公會',
+        86: '目前已申請加入公會，待審核中',
         429: '操作過於頻繁，請稍後再試',
         813: '操作錯誤',
         814: '參數解析錯誤',

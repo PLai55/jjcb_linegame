@@ -47,6 +47,13 @@ const applyToClub = async () => {
             showReminder('已申請加入公會');
         }
     } catch (err) {
+        const { code } = err.response.data;
+        if (
+            code === constant.ResponseCode.ErrorCodeJoinClubFail ||
+            code === constant.ResponseCode.ErrorCodeAlreadyUserByAnotherUser
+        ) {
+            showReminder(`${constant.ErrorCodeMessage[code]}`);
+        }
         console.error(err);
     } finally {
         hideLoading();
