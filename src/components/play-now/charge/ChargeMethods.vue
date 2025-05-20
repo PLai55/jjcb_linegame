@@ -1,5 +1,5 @@
 <script setup>
-import { gashWay, smseDeposit } from '@/api/payment';
+import { deposit, gashWay } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Divider from '@/components/play-now/Divider.vue';
 import ChargeType from '@/components/play-now/charge/ChargeType.vue';
@@ -63,14 +63,6 @@ const paymentImgMap = {
             '@/assets/images/play-now/store/store-payment-tai.webp',
             import.meta.url
         )
-    },
-    // 速買配
-    SMSE21: {
-        name: '速買配',
-        image: new URL(
-            '@/assets/images/play-now/store/store-smilepay.webp',
-            import.meta.url
-        )
     }
 };
 
@@ -83,7 +75,7 @@ const props = defineProps({
 
 // 取得儲值金額的付款方式
 const paymentData = ref([]);
-const getPayWay = async () => {
+const getGashWay = async () => {
     try {
         showLoading();
         const payType = props.pageData.type;
@@ -125,17 +117,6 @@ const decodeBase64 = (base64String) => {
 };
 
 const handleDeposit = async (payment) => {
-    if (payment.third_party_name === 'gash') {
-        handleGashDeposit(payment);
-        return;
-    }
-
-    if (payment.third_party_name === 'smse') {
-        handleSMSEDeposit(payment);
-    }
-};
-
-const handleGashDeposit = async (payment) => {
     try {
         const { code } = payment;
 
@@ -160,33 +141,8 @@ const handleGashDeposit = async (payment) => {
     }
 };
 
-let smseDepositWindow = null;
-const handleSMSEDeposit = async (payment) => {
-    if (smseDepositWindow && !smseDepositWindow.closed) {
-        smseDepositWindow.focus();
-        return;
-    }
-
-    try {
-        const { code: paymentCode } = payment;
-        const resp = await smseDeposit({
-            code: paymentCode
-        });
-
-        const { code, data } = resp.data;
-        if (code === constant.ResponseCode.Success) {
-            if (data.url) {
-                const parseURL = decodeBase64(data.url);
-                smseDepositWindow = window.open(parseURL, 'name=smsedeposit');
-            }
-        }
-    } catch (error) {
-        console.error('Feching API error: ', error);
-    }
-};
-
 onMounted(async () => {
-    await getPayWay();
+    await getGashWay();
 });
 </script>
 
