@@ -54,19 +54,30 @@ const menuItems = shallowRef([
         title: '信箱',
         vip: 0
     },
-    {
-        icon: 'club',
-        text: '公會',
-        content: markRaw(
-            defineAsyncComponent(
-                () => import('@/components/play-now/club/ClubIndex.vue')
-            )
-        ),
-        title: hasClub.value ? ['我的公會', '公會說明'] : ['我的公會'],
+    hasClub.value
+        ? {
+              icon: 'club',
+              text: '公會',
+              content: markRaw(
+                  defineAsyncComponent(
+                      () => import('@/components/play-now/club/ClubIndex.vue')
+                  )
+              ),
+              title: ['我的公會', '公會說明'],
 
-        defaultActiveIndex: 0,
-        vip: 0
-    }
+              defaultActiveIndex: 0,
+              vip: 0
+          }
+        : {
+              icon: 'profile',
+              text: '我的',
+              content: defineAsyncComponent(
+                  () => import('@/components/play-now/mine/Mine.vue')
+              ),
+              title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
+              defaultActiveIndex: 0,
+              vip: 0
+          }
 ]);
 
 const chatItem = shallowRef({

@@ -23,7 +23,6 @@ import ClubDonatePopup from '../popup/club/ClubDonatePopup.vue';
 import ClubGoldLogPopup from '../popup/club/ClubGoldLogPopup.vue';
 import ClubIntroEditPopup from '../popup/club/ClubIntroEditPopup.vue';
 import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
-import ClubEmpty from './ClubEmpty.vue';
 import ClubInfo from './ClubInfo.vue';
 
 const { open } = usePoup();
@@ -154,10 +153,7 @@ onMounted(async () => {
 
 <template>
     <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto">
-        <div v-if="!hasClub">
-            <ClubEmpty />
-        </div>
-        <div v-else class="flex flex-col items-center gap-y-4">
+        <div class="flex flex-col items-center gap-y-4">
             <ClubInfo :clubInfo="clubInfo">
                 <template v-if="isLeader" #inviteLink>
                     <button
@@ -215,7 +211,10 @@ onMounted(async () => {
                             </p>
                         </div>
                     </div>
-                    <div v-if="isLeader" class="flex flex-col gap-y-4">
+                    <div
+                        v-if="clubInfo.is_leader"
+                        class="flex flex-col gap-y-4"
+                    >
                         <ClubButton
                             text="存取"
                             type="primary"

@@ -29,7 +29,9 @@ const currentTab = ref('withdraw');
 const step = ref(1);
 const amount = ref(0);
 
-const safeAmount = computed(() => props.cashbox - 100000);
+const safeAmount = computed(() =>
+    props.cashbox - 100000 <= 0 ? 0 : props.cashbox - 100000
+);
 
 const popupTitle = computed(() => {
     if (currentTab.value === 'withdraw' && step.value !== 1) {
@@ -56,7 +58,7 @@ const validate = async () => {
         await showReminder('請確認提領金額');
         return false;
     }
-    if (props.cashbox - amount.value <= safeAmount.value) {
+    if (props.cashbox - amount.value < safeAmount.value) {
         await showReminder('金庫需預留10萬');
         return false;
     }
@@ -65,9 +67,11 @@ const validate = async () => {
 };
 
 const goNext = async () => {
-    const isValid = await validate();
-    if (!isValid) {
-        return;
+    if (currentTab.value === 'withdraw') {
+        const isValid = await validate();
+        if (!isValid) {
+            return;
+        }
     }
 
     step.value = 2;

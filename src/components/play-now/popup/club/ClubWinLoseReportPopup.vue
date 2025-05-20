@@ -26,9 +26,10 @@ const total = computed(() => {
         (acc, item) => {
             acc.bet += Number(item.ya_sum);
             acc.winLose += Number(item.de_sum);
+            acc.donate += Number(item.donate_sum);
             return acc;
         },
-        { bet: 0, winLose: 0 }
+        { bet: 0, winLose: 0, donate: 0 }
     );
 });
 
@@ -36,7 +37,7 @@ const subListTotal = computed(() => {
     return subClubs.value.reduce(
         (acc, item) => {
             acc.winLose += item.winLose;
-            acc.donate += item.donate;
+            acc.donate += item.donate_sum;
             return acc;
         },
         {
@@ -215,7 +216,7 @@ watchEffect(async () => {
                                     {{ formatWithCommas(item.de_sum) }}
                                 </td>
                                 <td class="px-4 py-2 border">
-                                    {{ formatWithCommas(item.de_sum) }}
+                                    {{ formatWithCommas(item.donate_sum) }}
                                 </td>
                             </tr>
                         </tbody>
@@ -231,7 +232,7 @@ watchEffect(async () => {
                                     {{ formatWithCommas(total.winLose) }}
                                 </td>
                                 <td class="text-gray-800 px-4 py-2 border-x">
-                                    {{ formatWithCommas(total.winLose) }}
+                                    {{ formatWithCommas(total.donate) }}
                                 </td>
                             </tr>
                         </tfoot>

@@ -63,87 +63,93 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-[430px] px-6">
-        <ul>
+    <div class="max-w-430 px-4">
+        <ul class="flex flex-col gap-y-2">
             <li
                 v-for="member in members"
                 :key="member.id"
-                class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded mb-4"
+                class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded"
             >
-                <div class="flex gap-2 items-center">
-                    <img
-                        class="w-10 h-10 rounded-full"
-                        :src="getAvatar(member.user_seq_id, member.avatar)"
-                        alt=""
-                    />
-                    <div class="w-full flex flex-col">
-                        <div class="text-left">
-                            <span class="text-white text-sm">
-                                {{ member.nickname }}
-                            </span>
+                <div class="flex w-full justify-between">
+                    <div class="flex gap-2 items-center">
+                        <img
+                            class="w-10 h-10 rounded-full"
+                            :src="getAvatar(member.user_seq_id, member.avatar)"
+                            alt=""
+                        />
+                        <div class="w-full flex flex-col">
+                            <div class="text-left">
+                                <span class="text-white text-sm">
+                                    {{ member.nickname }}
+                                </span>
+                            </div>
+                            <div class="flex gap-2 items-center">
+                                <div
+                                    class="text-[#452201] font-bold bg-[#FCCA43] px-2 rounded text-sm"
+                                >
+                                    VIP{{ member.vip }}
+                                </div>
+                                <div
+                                    class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
+                                >
+                                    <span
+                                        v-if="member.is_online"
+                                        class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
+                                    ></span>
+                                    <span
+                                        v-else
+                                        class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block"
+                                    ></span>
+                                    <span v-if="member.is_online">在線</span>
+                                    <span v-else>離線</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="flex gap-2 items-center">
+                    </div>
+                    <div v-if="activeTabProp === 0">
+                        <div class="text-white text-sm">最後登入</div>
+                        <div class="text-white text-sm">
+                            {{
+                                format(
+                                    member.last_login_time,
+                                    'yyyy-MM-dd HH:mm'
+                                )
+                            }}
+                        </div>
+                    </div>
+                    <div
+                        class="flex ml-auto w-32 text-center items-center gap-2"
+                        v-else-if="activeTabProp === 1"
+                    >
+                        <div class="min-w-14">
+                            <div class="text-white text-sm">階級</div>
                             <div
-                                class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
+                                class="text-[#FCCA43] text-sm whitespace-nowrap"
+                                v-if="member.is_leader"
                             >
-                                VIP
-                                {{ member.vip }}
+                                會長
                             </div>
                             <div
-                                class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
+                                class="text-[#FCCA43] text-sm whitespace-nowrap"
+                                v-else-if="member.is_vice_leader"
                             >
-                                <span
-                                    v-if="member.is_online"
-                                    class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
-                                ></span>
-                                <span
-                                    v-else
-                                    class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block"
-                                ></span>
-                                <span v-if="member.is_online">在線</span>
-                                <span v-else>離線</span>
+                                副會長
+                            </div>
+                            <div
+                                class="text-[#FCCA43] text-sm whitespace-nowrap"
+                                v-else
+                            >
+                                一般會員
                             </div>
                         </div>
+                        <ClubButton
+                            v-if="!isSelf(member.user_seq_id)"
+                            type="primary"
+                            text="調整"
+                            class="ml-auto"
+                            @click="openRoleSetting(member)"
+                        />
                     </div>
-                </div>
-                <div v-if="activeTabProp === 0">
-                    <div class="text-white text-sm">最後登入</div>
-                    <div class="text-white text-sm">
-                        {{ format(member.last_login_time, 'yyyy-MM-dd HH:mm') }}
-                    </div>
-                </div>
-                <div
-                    class="flex items-center justify-between gap-2"
-                    v-else-if="activeTabProp === 1"
-                >
-                    <div class="flex-1">
-                        <div class="text-white text-sm">階級</div>
-                        <div
-                            class="text-[#FCCA43] text-sm whitespace-nowrap"
-                            v-if="member.is_leader"
-                        >
-                            會長
-                        </div>
-                        <div
-                            class="text-[#FCCA43] text-sm whitespace-nowrap"
-                            v-else-if="member.is_vice_leader"
-                        >
-                            副會長
-                        </div>
-                        <div
-                            class="text-[#FCCA43] text-sm whitespace-nowrap"
-                            v-else
-                        >
-                            一般會員
-                        </div>
-                    </div>
-
-                    <ClubButton
-                        v-if="!isSelf(member.user_seq_id)"
-                        type="primary"
-                        text="調整"
-                        @click="openRoleSetting(member)"
-                    />
                 </div>
             </li>
         </ul>

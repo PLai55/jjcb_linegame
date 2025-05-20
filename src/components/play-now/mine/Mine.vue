@@ -3,10 +3,10 @@ import { onMounted, ref, watch } from 'vue';
 // Router & Methods
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
 
-import PersonInfo from '@/components/play-now/mine/PersonInfo.vue';
-import PaymentLog from '@/components/play-now/mine/PaymentLog.vue';
-import GameLog from '@/components/play-now/mine/GameLog.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
+import GameLog from '@/components/play-now/mine/GameLog.vue';
+import PaymentLog from '@/components/play-now/mine/PaymentLog.vue';
+import PersonInfo from '@/components/play-now/mine/PersonInfo.vue';
 import PhoneVerify from '@/components/play-now/mine/PhoneVerify';
 // Vue Hooks Loading
 import Loading from '@/components/feedback/Loading';
@@ -16,6 +16,8 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
+
+const { userLogout } = useUserInfoStore();
 
 const loading = ref(true);
 

@@ -47,9 +47,7 @@ const getList = async () => {
         const resp = await reviewList();
 
         const { data } = resp.data;
-        if (data.pending_members.length !== 0) {
-            pendingList.value = data.pending_members;
-        }
+        pendingList.value = data.pending_members;
     } catch (error) {
         console.error('Error:', error);
     } finally {
