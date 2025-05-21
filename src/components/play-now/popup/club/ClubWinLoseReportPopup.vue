@@ -4,10 +4,11 @@ import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { formatWithCommas } from '@/utils/common';
-import { endOfDay, format, startOfDay } from 'date-fns';
+import { endOfDay, format, isAfter, startOfDay } from 'date-fns';
 import { X } from 'lucide-vue-next';
-import { computed, ref, watchEffect } from 'vue';
+import { computed, ref, watch } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
+import { showReminder } from '../popupService';
 
 const props = defineProps({
     clubInfo: {
@@ -55,6 +56,10 @@ const subListTotal = computed(() => {
 });
 
 const searchRecords = async () => {
+    if (!checkDate()) {
+        return;
+    }
+
     showLoading();
     try {
         const payload = {
@@ -72,9 +77,7 @@ const searchRecords = async () => {
         const resp = await winLoseReport(payload);
 
         const { data } = resp.data;
-        if (data.length !== 0) {
-            memberBets.value = data;
-        }
+        memberBets.value = data || [];
     } catch (error) {
         console.error('Error:', error);
     } finally {
@@ -83,6 +86,10 @@ const searchRecords = async () => {
 };
 
 const searchSubClub = async () => {
+    if (!checkDate()) {
+        return;
+    }
+
     showLoading();
     try {
         const payload = {
@@ -98,8 +105,8 @@ const searchSubClub = async () => {
         const resp = await subClubList(payload);
 
         const { data } = resp.data;
-        if (data.length !== 0) {
-            const temp = data.reduce((arr, d) => {
+        const temp =
+            data.reduce((arr, d) => {
                 if (
                     d.club_name.includes(clubNameInput.value) &&
                     d.club_name !== props.clubInfo.name
@@ -111,9 +118,8 @@ const searchSubClub = async () => {
                     });
                 }
                 return arr;
-            }, []);
-            subClubs.value = temp;
-        }
+            }, []) || [];
+        subClubs.value = temp;
     } catch (err) {
         console.error(err);
     } finally {
@@ -121,13 +127,24 @@ const searchSubClub = async () => {
     }
 };
 
-watchEffect(async () => {
-    if (activeTab.value === 1) {
-        await searchRecords();
-    } else {
-        await searchSubClub();
+const checkDate = () => {
+    if (isAfter(startTime.value, endTime.value)) {
+        showReminder('開始時間不可晚於結束時間');
+        return false;
     }
-});
+    return true;
+};
+
+watch(
+    () => activeTab.value,
+    async (newVal) => {
+        if (newVal === 1) {
+            await searchRecords();
+        } else {
+            await searchSubClub();
+        }
+    }
+);
 </script>
 
 <template>
@@ -205,7 +222,7 @@ watchEffect(async () => {
                                 <th
                                     v-for="(th, index) in tableTh"
                                     :key="`winLoseTableTh__${index}`"
-                                    class="px-4 py-2 border whitespace-nowrap"
+                                    class="text-sm px-4 py-2 border whitespace-nowrap"
                                 >
                                     {{ th }}
                                 </th>
@@ -215,7 +232,7 @@ watchEffect(async () => {
                             <tr
                                 v-for="item in memberBets"
                                 :key="item.name"
-                                class="border-b text-gray-800"
+                                class="text-xs border-b text-gray-800"
                             >
                                 <td class="px-4 py-2 border">
                                     {{ item.op_nickname }}
@@ -233,16 +250,24 @@ watchEffect(async () => {
                         </tbody>
                         <tfoot class="bg-white sticky bottom-0">
                             <tr>
-                                <td class="text-white px-4 py-2 bg-[#C1AB9C]">
+                                <td
+                                    class="text-white text-sm font-bold px-4 py-2 bg-[#C1AB9C]"
+                                >
                                     總計
                                 </td>
-                                <td class="text-gray-800 px-4 py-2 border-x">
+                                <td
+                                    class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
+                                >
                                     {{ formatWithCommas(total.bet) }}
                                 </td>
-                                <td class="text-gray-800 px-4 py-2 border-x">
+                                <td
+                                    class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
+                                >
                                     {{ formatWithCommas(total.winLose) }}
                                 </td>
-                                <td class="text-gray-800 px-4 py-2 border-x">
+                                <td
+                                    class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
+                                >
                                     {{ formatWithCommas(total.donate) }}
                                 </td>
                             </tr>
@@ -259,7 +284,7 @@ watchEffect(async () => {
                                 <th
                                     v-for="(th, index) in subTableTh"
                                     :key="`subTableTh__${index}`"
-                                    class="px-4 py-2 border whitespace-nowrap"
+                                    class="text-sm px-4 py-2 border whitespace-nowrap"
                                 >
                                     {{ th }}
                                 </th>
@@ -269,7 +294,7 @@ watchEffect(async () => {
                             <tr
                                 v-for="(item, index) in subClubs"
                                 :key="`subClubItemIndex__${index}`"
-                                class="border-b text-gray-800"
+                                class="text-xs border-b text-gray-800"
                             >
                                 <td class="px-4 py-2 border">
                                     {{ item.name }}
@@ -284,13 +309,19 @@ watchEffect(async () => {
                         </tbody>
                         <tfoot class="bg-white sticky bottom-0">
                             <tr>
-                                <td class="text-white px-4 py-2 bg-[#C1AB9C]">
+                                <td
+                                    class="text-white text-sm px-4 py-2 bg-[#C1AB9C]"
+                                >
                                     總計
                                 </td>
-                                <td class="text-gray-800 px-4 py-2 border-x">
+                                <td
+                                    class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
+                                >
                                     {{ formatWithCommas(subListTotal.winLose) }}
                                 </td>
-                                <td class="text-gray-800 px-4 py-2 border-x">
+                                <td
+                                    class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
+                                >
                                     {{ formatWithCommas(subListTotal.donate) }}
                                 </td>
                             </tr>

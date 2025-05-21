@@ -158,7 +158,7 @@ onMounted(async () => {
     <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto">
         <div class="flex flex-col items-center gap-y-4">
             <ClubInfo :clubInfo="clubInfo">
-                <template v-if="isLeader" #inviteLink>
+                <template v-if="clubInfo.is_leader" #inviteLink>
                     <button
                         class="flex h-fit w-fit text-[#fbc232] btn-share py-2 items-center px-2.5"
                         @click="shareClubInvite"
@@ -167,7 +167,7 @@ onMounted(async () => {
                         <div class="text">產生邀請連結</div>
                     </button>
                 </template>
-                <template #inviteCode>
+                <template v-if="clubInfo.is_leader" #inviteCode>
                     <div class="flex flex-col items-start xs:flex-row w-full">
                         <span style="color: #fff8e2">公會邀請碼：</span>
                         <div

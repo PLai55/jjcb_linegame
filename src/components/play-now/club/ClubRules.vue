@@ -26,8 +26,8 @@ const guildLevels = [
             </span>
         </div>
         <ul class="list-decimal text-left text-[#EBE5D4] text-xs pl-4">
-            <li>若是透過公會長邀請進入遊戲，便會直接所屬該公會</li>
-            <li>未透過邀請的新玩家進入遊戲會加入預設公會</li>
+            <li>若是透過公會邀請連結進入遊戲，便會直接申請加入該公會</li>
+            <li>未透過邀請的新玩家進入遊戲需自行填寫公會推薦碼來申請</li>
             <li>若有變更公會的需求，請洽公會長或客服進行詢問</li>
         </ul>
 
