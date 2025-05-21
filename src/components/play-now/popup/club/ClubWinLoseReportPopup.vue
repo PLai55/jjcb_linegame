@@ -9,6 +9,13 @@ import { X } from 'lucide-vue-next';
 import { computed, ref, watchEffect } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
 
+const props = defineProps({
+    clubInfo: {
+        type: Object,
+        required: true
+    }
+});
+
 const tableTh = ['會員暱稱', '押注金額', '輸贏金額', '打賞金額'];
 const subTableTh = ['公會名', '輸贏金額', '打賞金額'];
 
@@ -92,15 +99,19 @@ const searchSubClub = async () => {
 
         const { data } = resp.data;
         if (data.length !== 0) {
-            const temp = data
-                .map((d) => {
-                    return {
+            const temp = data.reduce((arr, d) => {
+                if (
+                    d.club_name.includes(clubNameInput.value) &&
+                    d.club_name !== props.clubInfo.name
+                ) {
+                    arr.push({
                         name: d.club_name,
                         winLose: d.ya_sum - d.de_sum,
                         donate: d.donate_sum
-                    };
-                })
-                .filter((item) => item.name.includes(clubNameInput.value));
+                    });
+                }
+                return arr;
+            }, []);
             subClubs.value = temp;
         }
     } catch (err) {

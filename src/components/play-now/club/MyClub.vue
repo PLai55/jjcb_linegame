@@ -4,11 +4,9 @@ import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import ClubDonateRecordPropup from '@/components/play-now/popup/club/ClubDonateRecordPropup.vue';
 import { useClipboard } from '@/composables/useClipboard';
 import { usePoup } from '@/composables/usePopup';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { Files, Share2 } from 'lucide-vue-next';
-import { storeToRefs } from 'pinia';
 import {
     computed,
     defineAsyncComponent,
@@ -27,7 +25,6 @@ import ClubInfo from './ClubInfo.vue';
 
 const { open } = usePoup();
 const { copyToClipboard } = useClipboard();
-const { hasClub } = storeToRefs(useUserInfoStore());
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
@@ -142,6 +139,12 @@ const openAssing = () => {
         onRefresh: async () => {
             await getInfo();
         }
+    });
+};
+
+const openWinLoseRepost = () => {
+    open(ClubWinLoseReportPopup, {
+        clubInfo: clubInfo
     });
 };
 
@@ -280,7 +283,7 @@ onMounted(async () => {
                         text="輸贏報表"
                         type="secondary"
                         size="md"
-                        @click="open(ClubWinLoseReportPopup)"
+                        @click="openWinLoseRepost"
                     />
                     <ClubButton
                         text="金庫紀錄"

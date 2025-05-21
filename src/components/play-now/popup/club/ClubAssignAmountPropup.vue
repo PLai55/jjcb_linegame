@@ -10,6 +10,7 @@ import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 import { showReminder } from '../popupService';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const { getAvatar } = useAvatarStore();
 
@@ -22,7 +23,9 @@ const props = defineProps({
 
 const emit = defineEmits(['refresh']);
 
-const safeAmount = computed(() => props.cashbox - 100000);
+const safeAmount = computed(() =>
+    props.cashbox - 100000 < 0 ? 0 : props.cashbox - 100000
+);
 const step = ref(1);
 const amount = ref(0);
 const members = ref([]);
@@ -42,6 +45,15 @@ const handleChange = () => {
     }
 };
 
+const validate = async () => {
+    if (amount.value > safeAmount.value) {
+        await showReminder('金庫需預留10萬');
+        return false;
+    }
+
+    return true;
+};
+
 const getMemberList = async () => {
     showLoading();
     try {
@@ -49,7 +61,10 @@ const getMemberList = async () => {
         const { data } = resp.data;
 
         if (data.length !== 0) {
-            members.value = data.members;
+            const { officialProfile } = useUserInfoStore();
+            members.value = data.members.filter(
+                (member) => member.user_seq_id !== officialProfile.seqUserId
+            );
         }
     } catch (err) {
         console.error(err);
@@ -59,6 +74,11 @@ const getMemberList = async () => {
 };
 
 const confirmAssign = async () => {
+    const isValid = await validate();
+    if (!isValid) {
+        return;
+    }
+
     showLoading();
     try {
         const resp = await cashboxAssignment({
