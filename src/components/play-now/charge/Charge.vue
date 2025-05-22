@@ -53,8 +53,8 @@ const handleSelect = (type, amount) => {
 };
 
 async function getGashItems() {
+    showLoading();
     try {
-        showLoading();
         const gashItemsResult = await gashCommodity();
         // 活動的商品，有需要才會顯示
         const gashEventItemsResult = await gashEventCommodity();
