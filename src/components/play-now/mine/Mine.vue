@@ -2,7 +2,6 @@
 import { onMounted, ref, watch } from 'vue';
 // Router & Methods
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
-import { useRouter } from 'vue-router';
 
 // Components
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
@@ -21,12 +20,16 @@ import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/composables/useLoading';
 
 import { logout } from '@/api/account';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
 
 const uStore = useUserInfoStore();
+const { userLogout, officialProfile } = useUserInfoStore();
 
 const loading = ref(true);
 
@@ -69,6 +72,28 @@ const register = (tabNumber) => {
     }
 };
 
+const handleLogout = async () => {
+    showLoading();
+    try {
+        const resp = await logout({
+            amount_free: officialProfile.amountFree,
+            amount_pay: officialProfile.amountPay,
+            token: officialProfile.token,
+            trace_id: ''
+        });
+
+        const { code } = resp.data;
+        if (code === constant.ResponseCode.Success) {
+            userLogout();
+            router.push('/play-now');
+        }
+    } catch (err) {
+        console.err(err);
+    } finally {
+        hideLoading();
+    }
+};
+
 watch(
     () => props.activeTabProp,
     (newVal) => {
@@ -93,29 +118,6 @@ watch(
         }
     }
 );
-
-// 登出並導航至登入頁
-const router = useRouter();
-const userLogout = async () => {
-    try {
-        const { token } = uStore.officialProfile;
-        const params = {
-            amount_free: 0,
-            amount_pay: 0,
-            token: token,
-            trace_id: ''
-        };
-
-        const reuslt = confirm('確定要登出嗎？');
-        if (reuslt) {
-            await logout(params);
-            uStore.userLogout();
-            router.push('/play-now');
-        }
-    } catch (err) {
-        console.error(err);
-    }
-};
 
 watch(isLoaded, (newValue) => {
     if (newValue) {
@@ -153,7 +155,7 @@ onMounted(async () => {
                             :text="`登出`"
                             :color="`goldBorderPurple`"
                             :borderColor="`#f4b63f`"
-                            :btnFn="userLogout"
+                            :btnFn="handleLogout"
                         />
                     </div>
                 </div>
