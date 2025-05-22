@@ -5,6 +5,7 @@ import Divider from '@/components/play-now/Divider.vue';
 import ChargeType from '@/components/play-now/charge/ChargeType.vue';
 import constant from '@/utils/constant';
 import { onMounted, ref } from 'vue';
+import { showReminder } from '../popup/popupService';
 
 const paymentImgMap = {
     // GASH 序號
@@ -84,8 +85,8 @@ const props = defineProps({
 // 取得儲值金額的付款方式
 const paymentData = ref([]);
 const getPayWay = async () => {
+    showLoading();
     try {
-        showLoading();
         const payType = props.pageData.type;
         const result = await gashWay({
             type: payType
@@ -127,12 +128,16 @@ const decodeBase64 = (base64String) => {
 };
 
 const handleDeposit = async (payment) => {
-    if (payment.third_party_name === 'gash') {
-        handleGashDeposit(payment);
-        return;
+    const isBankTransfer = payment.name === '銀行轉帳';
+    const isSMSE = payment.third_party_name === 'smse';
+
+    if (isBankTransfer) {
+        await showReminder('儲值10分鐘內未獲得點數，請聯繫客服協助。');
     }
 
-    if (payment.third_party_name === 'smse') {
+    handleGashDeposit(payment);
+
+    if (isSMSE) {
         handleSMSEDeposit(payment);
     }
 };
