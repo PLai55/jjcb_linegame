@@ -12,12 +12,16 @@ import PhoneVerify from '@/components/play-now/mine/PhoneVerify';
 import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/composables/useLoading';
 
+import { logout } from '@/api/account';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import constant from '@/utils/constant';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
 
-const { userLogout } = useUserInfoStore();
+const { userLogout, officialProfile } = useUserInfoStore();
 
 const loading = ref(true);
 
@@ -58,6 +62,28 @@ const register = (tabNumber) => {
             registerChild('PaymentLog');
             registerChild('accountInfo');
             registerChild('phoneVerify');
+    }
+};
+
+const handleLogout = async () => {
+    showLoading();
+    try {
+        const resp = await logout({
+            amount_free: officialProfile.amountFree,
+            amount_pay: officialProfile.amountPay,
+            token: officialProfile.token,
+            trace_id: ''
+        });
+
+        const { code } = resp.data;
+        if (code === constant.ResponseCode.Success) {
+            userLogout();
+            router.push('/play-now');
+        }
+    } catch (err) {
+        console.err(err);
+    } finally {
+        hideLoading();
     }
 };
 
@@ -121,7 +147,7 @@ onMounted(async () => {
                             :text="`登出`"
                             :color="`goldBorderPurple`"
                             :borderColor="`#f4b63f`"
-                            :btnFn="userLogout"
+                            :btnFn="handleLogout"
                         />
                     </div>
                 </div>
