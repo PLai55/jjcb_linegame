@@ -45,10 +45,7 @@ const getRecords = async () => {
         });
 
         const { data } = resp.data;
-
-        if (data !== null) {
-            records.value = data;
-        }
+        records.value = data || [];
     } catch (err) {
         console.error(err);
     } finally {
