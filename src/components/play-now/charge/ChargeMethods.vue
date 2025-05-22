@@ -132,7 +132,7 @@ const handleDeposit = async (payment) => {
     const isSMSE = payment.third_party_name === 'smse';
 
     if (isBankTransfer) {
-        await showReminder('儲值10分鐘內未獲得點數，請聯繫客服協助。');
+        await showReminder('儲值15分鐘內未獲得點數，請聯繫客服協助。');
     }
 
     handleGashDeposit(payment);
