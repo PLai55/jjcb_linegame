@@ -23,9 +23,6 @@ const props = defineProps({
 
 const emit = defineEmits(['refresh']);
 
-const safeAmount = computed(() =>
-    props.cashbox - 100000 < 0 ? 0 : props.cashbox - 100000
-);
 const step = ref(1);
 const amount = ref(0);
 const members = ref([]);
@@ -37,21 +34,6 @@ const title = computed(() => (step.value === 1 ? '金庫分配' : '金庫分配�
 const assignMember = (member) => {
     selectedMember.value = member;
     step.value = 2;
-};
-
-const handleChange = () => {
-    if (amount.value > safeAmount.value) {
-        amount.value = safeAmount.value;
-    }
-};
-
-const validate = async () => {
-    if (amount.value > safeAmount.value) {
-        await showReminder('金庫需預留10萬');
-        return false;
-    }
-
-    return true;
 };
 
 const getMemberList = async () => {
@@ -74,11 +56,6 @@ const getMemberList = async () => {
 };
 
 const confirmAssign = async () => {
-    const isValid = await validate();
-    if (!isValid) {
-        return;
-    }
-
     showLoading();
     try {
         const resp = await cashboxAssignment({
@@ -251,15 +228,6 @@ onMounted(async () => {
                             />
                         </div>
                     </div>
-                    <p class="text-center text-white">
-                        請選擇要分配的會員
-                        <br />
-                        金庫需預留10萬
-                        <br />
-                        最多分配金額為
-                        <br />
-                        {{ formatWithCommas(safeAmount) }}
-                    </p>
                     <div class="mx-auto">
                         <ClubButton
                             type="primary"

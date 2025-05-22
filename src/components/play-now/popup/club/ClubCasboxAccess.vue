@@ -29,10 +29,6 @@ const currentTab = ref('withdraw');
 const step = ref(1);
 const amount = ref(0);
 
-const safeAmount = computed(() =>
-    props.cashbox - 100000 <= 0 ? 0 : props.cashbox - 100000
-);
-
 const popupTitle = computed(() => {
     if (currentTab.value === 'withdraw' && step.value !== 1) {
         return '提領確認';
@@ -44,22 +40,14 @@ const popupTitle = computed(() => {
 });
 
 const handleChange = () => {
-    if (currentTab === 'withdraw' && amount.value > props.cashbox) {
-        amount.value = safeAmount.value;
-    } else {
-        if (amount.value > officialProfile.value.amountPay) {
-            amount.value = officialProfile.value.amountPay;
-        }
+    if (amount.value > officialProfile.value.amountPay) {
+        amount.value = officialProfile.value.amountPay;
     }
 };
 
 const validate = async () => {
     if (amount.value <= 0) {
         await showReminder('請確認提領金額');
-        return false;
-    }
-    if (props.cashbox - amount.value < safeAmount.value) {
-        await showReminder('金庫需預留10萬');
         return false;
     }
 
@@ -164,17 +152,6 @@ const operateCashbox = async (operateType) => {
                                     class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"
                                     @click="amount = 0"
                                 />
-                            </div>
-                        </div>
-                        <div>
-                            <div class="text-white text-center">
-                                金庫需預留10萬
-                            </div>
-                            <div class="text-white text-center">
-                                最多提領金額為
-                            </div>
-                            <div class="text-white text-center">
-                                {{ formatWithCommas(safeAmount) }}
                             </div>
                         </div>
                         <div class="flex justify-center">

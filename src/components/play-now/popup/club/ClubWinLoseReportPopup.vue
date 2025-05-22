@@ -4,11 +4,11 @@ import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { formatWithCommas } from '@/utils/common';
-import { endOfDay, format, isAfter, startOfDay } from 'date-fns';
+import { checkDate } from '@/utils/time';
+import { endOfDay, format, startOfDay } from 'date-fns';
 import { X } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
-import { showReminder } from '../popupService';
 
 const props = defineProps({
     clubInfo: {
@@ -55,8 +55,15 @@ const subListTotal = computed(() => {
     );
 });
 
+const validate = () => {
+    if (!checkDate(startTime.value, endTime.value)) {
+        return false;
+    }
+    return true;
+};
+
 const searchRecords = async () => {
-    if (!checkDate()) {
+    if (!validate()) {
         return;
     }
 
@@ -86,7 +93,7 @@ const searchRecords = async () => {
 };
 
 const searchSubClub = async () => {
-    if (!checkDate()) {
+    if (!validate()) {
         return;
     }
 
@@ -125,14 +132,6 @@ const searchSubClub = async () => {
     } finally {
         hideLoading();
     }
-};
-
-const checkDate = () => {
-    if (isAfter(startTime.value, endTime.value)) {
-        showReminder('開始時間不可晚於結束時間');
-        return false;
-    }
-    return true;
 };
 
 watch(
