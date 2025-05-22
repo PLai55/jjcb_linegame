@@ -39,7 +39,6 @@ const roles = [
     }
 ];
 
-// 目前先這樣之後請後端升級為會長在驗證
 const submitModifyVice = async () => {
     if (!selectedRole.value) {
         showReminder('請先選擇階級');

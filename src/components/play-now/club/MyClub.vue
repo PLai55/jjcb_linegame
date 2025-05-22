@@ -4,11 +4,9 @@ import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import ClubDonateRecordPropup from '@/components/play-now/popup/club/ClubDonateRecordPropup.vue';
 import { useClipboard } from '@/composables/useClipboard';
 import { usePoup } from '@/composables/usePopup';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { Files, Share2 } from 'lucide-vue-next';
-import { storeToRefs } from 'pinia';
 import {
     computed,
     defineAsyncComponent,
@@ -27,7 +25,6 @@ import ClubInfo from './ClubInfo.vue';
 
 const { open } = usePoup();
 const { copyToClipboard } = useClipboard();
-const { hasClub } = storeToRefs(useUserInfoStore());
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
@@ -145,6 +142,12 @@ const openAssing = () => {
     });
 };
 
+const openWinLoseRepost = () => {
+    open(ClubWinLoseReportPopup, {
+        clubInfo: clubInfo
+    });
+};
+
 onMounted(async () => {
     await getInfo();
     emit('componentLoaded');
@@ -155,7 +158,7 @@ onMounted(async () => {
     <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto">
         <div class="flex flex-col items-center gap-y-4">
             <ClubInfo :clubInfo="clubInfo">
-                <template v-if="isLeader" #inviteLink>
+                <template v-if="clubInfo.is_leader" #inviteLink>
                     <button
                         class="flex h-fit w-fit text-[#fbc232] btn-share py-2 items-center px-2.5"
                         @click="shareClubInvite"
@@ -164,7 +167,7 @@ onMounted(async () => {
                         <div class="text">產生邀請連結</div>
                     </button>
                 </template>
-                <template #inviteCode>
+                <template v-if="clubInfo.is_leader" #inviteCode>
                     <div class="flex flex-col items-start xs:flex-row w-full">
                         <span style="color: #fff8e2">公會邀請碼：</span>
                         <div
@@ -280,7 +283,7 @@ onMounted(async () => {
                         text="輸贏報表"
                         type="secondary"
                         size="md"
-                        @click="open(ClubWinLoseReportPopup)"
+                        @click="openWinLoseRepost"
                     />
                     <ClubButton
                         text="金庫紀錄"

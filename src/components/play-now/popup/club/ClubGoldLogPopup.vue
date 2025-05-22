@@ -5,21 +5,33 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
+import { checkDate } from '@/utils/time';
 import { endOfDay, format, startOfDay } from 'date-fns';
 import { onMounted, ref } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
 
-const tableTh = ['異動類別', '異動金額', '異動後金額', '時間'];
+const tableTh = ['會員暱稱', '異動類別', '異動金額', '異動後金額', '時間'];
 
 const startTime = ref(new Date());
 const endTime = ref(new Date());
 
 const records = ref([]);
 
+const validate = () => {
+    if (!checkDate(startTime.value, endTime.value)) {
+        return false;
+    }
+
+    return true;
+};
+
 const getRecords = async () => {
+    if (!validate()) {
+        return;
+    }
+
     showLoading();
     try {
-        endOfDay;
         const resp = await cashboxHistory({
             limit: 100,
             start_time: format(
@@ -33,10 +45,7 @@ const getRecords = async () => {
         });
 
         const { data } = resp.data;
-
-        if (data !== null) {
-            records.value = data;
-        }
+        records.value = data || [];
     } catch (err) {
         console.error(err);
     } finally {
@@ -76,7 +85,7 @@ onMounted(async () => {
                                 <th
                                     v-for="(th, index) in tableTh"
                                     :key="`goldLogTableTh${index}`"
-                                    class="border text-sm p-1 whitespace-nowrap w-1/4"
+                                    class="border text-sm p-1 whitespace-nowrap"
                                 >
                                     {{ th }}
                                 </th>
@@ -88,16 +97,19 @@ onMounted(async () => {
                                 :key="item.type"
                                 class="border-b text-gray-800"
                             >
-                                <td class="border text-sm p-1 w-1/4">
+                                <td width="" class="border text-sm p-1">
+                                    {{ item.op_nickname }}
+                                </td>
+                                <td class="border text-sm p-1">
                                     {{ constant.ClubRecordType[item.type] }}
                                 </td>
-                                <td class="border text-sm p-1 w-1/4">
+                                <td class="border text-sm p-1">
                                     {{ formatWithCommas(item.add_amount) }}
                                 </td>
-                                <td class="border text-sm p-1 w-1/4">
+                                <td class="border text-sm p-1">
                                     {{ formatWithCommas(item.after_amount) }}
                                 </td>
-                                <td class="border text-sm p-1 w-1/4">
+                                <td class="border text-sm p-1">
                                     {{
                                         format(
                                             item.create_time,

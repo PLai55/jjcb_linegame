@@ -6,7 +6,7 @@ import { usePoup } from '@/composables/usePopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format } from 'date-fns';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import ClubRoleSettingPopup from '../popup/club/ClubRoleSettingPopup.vue';
 
 const props = defineProps({
@@ -14,6 +14,7 @@ const props = defineProps({
 });
 
 const { getAvatar } = useAvatarStore();
+const { officialProfile } = useUserInfoStore();
 const { open } = usePoup();
 
 const members = ref([]);
@@ -27,10 +28,16 @@ const openRoleSetting = (member) => {
     });
 };
 
-const isSelf = (seqId) => {
-    const { officialProfile } = useUserInfoStore();
-    return seqId === officialProfile.seqUserId;
+const isSelf = (id) => {
+    return officialProfile.seqUserId === id;
 };
+
+const isEditable = computed(() => {
+    const isSelfLeader = members.value.find(
+        (m) => m.user_seq_id === officialProfile.seqUserId && m.is_leader
+    );
+    return isSelfLeader !== null;
+});
 
 const getMemberList = async () => {
     showLoading();
@@ -122,7 +129,10 @@ onMounted(async () => {
                         v-else-if="activeTabProp === 1"
                     >
                         <div class="min-w-14">
-                            <div class="text-white text-sm">階級</div>
+                            <div class="text-white text-sm">
+                                階級
+                                {{ member.user_seq_id }}
+                            </div>
                             <div
                                 class="text-[#FCCA43] text-sm whitespace-nowrap"
                                 v-if="member.is_leader"
@@ -143,7 +153,7 @@ onMounted(async () => {
                             </div>
                         </div>
                         <ClubButton
-                            v-if="!isSelf(member.user_seq_id)"
+                            v-if="!isSelf(member.user_seq_id) && isEditable"
                             type="primary"
                             text="調整"
                             class="ml-auto"

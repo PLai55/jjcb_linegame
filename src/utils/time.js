@@ -1,4 +1,5 @@
-import { lastDayOfWeek, subDays } from 'date-fns';
+import { showReminder } from '@/components/play-now/popup/popupService';
+import { isAfter, lastDayOfWeek, subDays } from 'date-fns';
 
 export const getLastWeekSunday = (date) => {
     if (!date) {
@@ -8,4 +9,12 @@ export const getLastWeekSunday = (date) => {
     const lastDate = lastDayOfWeek(prevWeekDate, { weekStartsOn: 1 }); // 上週的周日
 
     return lastDate;
+};
+
+export const checkDate = (start, end) => {
+    if (isAfter(start, end)) {
+        showReminder('開始時間不可晚於結束時間');
+        return false;
+    }
+    return true;
 };
