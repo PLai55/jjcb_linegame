@@ -8,7 +8,6 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getUserDevice } from '@/utils/common';
-import constant from '@/utils/constant';
 import { useGtm } from '@gtm-support/vue-gtm';
 import liff from '@line/liff';
 import { useRoute } from 'vue-router';
@@ -27,30 +26,25 @@ export function useLineLogin() {
     }
 
     async function handleMobileLogin() {
+        showLoading();
         try {
-            showLoading();
             await liff.init({
                 liffId: import.meta.env.VITE_LIFF_ID,
                 withLoginOnExternalBrowser: true
             });
+            const userProfile = await liff.getProfile();
+            const idToken = liff.getIDToken();
+            const tokenResult = {
+                access_token: idToken,
+                id_token: idToken
+            };
 
-            if (!liff.isLoggedIn()) {
-                liff.login();
-            } else {
-                const userProfile = await liff.getProfile();
-                const idToken = liff.getIDToken();
-                const tokenResult = {
-                    access_token: idToken,
-                    id_token: idToken
-                };
-
-                if (userProfile) {
-                    uStore.setLineProfile(userProfile);
-                    await handleLineLogin(tokenResult, userProfile);
-                }
-
-                router.push('/play-now/lobby');
+            if (userProfile) {
+                uStore.setLineProfile(userProfile);
+                await handleLineLogin(tokenResult, userProfile);
             }
+
+            router.push('/play-now/lobby');
         } catch (err) {
             console.error(err);
         } finally {
@@ -150,11 +144,10 @@ export function useLineLogin() {
     const handleLineLogin = async (tokenResult, userProfile) => {
         // 廣告來源
         const source = sessionStorage.getItem('utm_source');
-        // const CurrentURL = window.location.href;
-        // const match = CurrentURL.match(/club_code\d+/);
+        const clubCode = sessionStorage.getItem('club_code');
 
         const payload = {
-            club_code: '',
+            club_code: clubCode,
             device_id: '',
             id_token: tokenResult.id_token,
             line_user_profile: {
@@ -166,7 +159,6 @@ export function useLineLogin() {
             platform_code: '00000000-0000-0000-0000-000000000000', // 暫時固定
             utm_source: source
         };
-        console.log('line登入資料', payload);
 
         try {
             const res = await lineLogin(payload);
@@ -211,16 +203,6 @@ export function useLineLogin() {
             }
         } catch (err) {
             console.error(err);
-            const { code } = err.response.data;
-            const path = route.path;
-            // 帳號被ban
-            if (code === constant.ResponseCode.ErrorCodeAccountDisabled) {
-                if (path.startsWith('/play-now')) {
-                    router.push('/play-now/login');
-                } else {
-                    router.push('/login');
-                }
-            }
         }
     };
 
