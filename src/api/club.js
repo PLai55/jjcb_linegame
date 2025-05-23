@@ -42,7 +42,7 @@ export const reviewAllow = async (params) => {
 };
 // 會長副會長拒絕用戶
 export const reviewReject = async (params) => {
-    return fetchService.post(`${path}/manager/reviewallow`, params);
+    return fetchService.post(`${path}/manager/reviewreject`, params);
 };
 
 // 審核人員名單
