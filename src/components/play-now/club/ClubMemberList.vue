@@ -129,10 +129,7 @@ onMounted(async () => {
                         v-else-if="activeTabProp === 1"
                     >
                         <div class="min-w-14">
-                            <div class="text-white text-sm">
-                                階級
-                                {{ member.user_seq_id }}
-                            </div>
+                            <div class="text-white text-sm">階級</div>
                             <div
                                 class="text-[#FCCA43] text-sm whitespace-nowrap"
                                 v-if="member.is_leader"

@@ -136,15 +136,24 @@ onMounted(async () => {
                                         <div
                                             class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
                                         >
-                                            <span
+                                            <div
                                                 v-if="member.is_online"
-                                                class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
-                                            ></span>
-                                            <span
+                                                class="flex items-center"
+                                            >
+                                                <span
+                                                    class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
+                                                ></span>
+                                                在線
+                                            </div>
+                                            <div
                                                 v-else
-                                                class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block"
-                                            ></span>
-                                            在線
+                                                class="flex items-center"
+                                            >
+                                                <span
+                                                    class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block"
+                                                ></span>
+                                                離線
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
