@@ -27,6 +27,7 @@ const nicknameInput = ref('');
 const clubNameInput = ref('');
 
 const memberBets = ref([]);
+
 const subClubs = ref([]);
 
 const total = computed(() => {
@@ -120,7 +121,8 @@ const searchSubClub = async () => {
                 ) {
                     arr.push({
                         name: d.club_name,
-                        winLose: d.ya_sum - d.de_sum,
+                        // winLose: d.ya_sum - d.de_sum,
+                        winLose: d.de_sum,
                         donate: d.donate_sum
                     });
                 }
