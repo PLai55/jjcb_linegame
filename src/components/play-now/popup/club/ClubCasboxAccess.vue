@@ -68,7 +68,12 @@ const goNext = async () => {
             return;
         }
     }
-
+    if (currentTab.value === 'deposit') {
+        const isValid = await validate();
+        if (!isValid) {
+            return;
+        }
+    }
     step.value = 2;
 };
 
