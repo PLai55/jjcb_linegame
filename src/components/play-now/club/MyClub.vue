@@ -256,7 +256,7 @@ onMounted(async () => {
                 <div
                     class="w-full bg-white py-4 px-1 rounded-md flex justify-between items-center gap-4"
                 >
-                    <p class="text-left font-bold">
+                    <p class="text-left font-bold break-words w-0 flex-1">
                         {{ clubInfo.info }}
                     </p>
                     <ClubButton
