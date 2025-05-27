@@ -5,7 +5,7 @@ import Divider from '@/components/play-now/Divider.vue';
 import ChargeType from '@/components/play-now/charge/ChargeType.vue';
 import constant from '@/utils/constant';
 import { onMounted, ref } from 'vue';
-
+import { showReminder } from '../popup/popupService';
 const paymentImgMap = {
     // GASH 序號
     COPGAM05: {
@@ -42,7 +42,7 @@ const paymentImgMap = {
 
     // 中華電信
     TELCHT05: {
-        namg: '中華電信',
+        name: '中華電信',
         image: new URL(
             '@/assets/images/play-now/store/store-payment-chunghwa.webp',
             import.meta.url
