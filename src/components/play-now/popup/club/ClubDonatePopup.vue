@@ -35,7 +35,11 @@ const confirmState = computed(() => {
 const title = computed(() =>
     activeStep.value === 1 ? '金庫捐獻' : '捐獻確認'
 );
-const goNextStep = () => {
+const goNextStep = async () => {
+    if (amount.value <= 0) {
+        await showReminder('請確認捐獻金額');
+        return;
+    }
     activeStep.value = 2;
     reset(timer.value);
 };
