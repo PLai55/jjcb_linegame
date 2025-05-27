@@ -379,7 +379,7 @@ onMounted(async () => {
         </div>
         <div class="element">
             <div>不可贈保底金：</div>
-            <div>{{ formatWithCommas(sendGiftInfo.todayLimit, 2) }}</div>
+            <div>100,000.00</div>
         </div>
         <div class="w-full flex justify-around mt-2 gap-x-1">
             <GenericBtn
