@@ -7,6 +7,9 @@ import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
+import { useClubStore } from '@/stores/clubStore';
+const clubStore = useClubStore();
+
 import {
     computed,
     defineAsyncComponent,
@@ -14,13 +17,20 @@ import {
     onMounted,
     provide,
     ref,
-    shallowRef
+    shallowRef,
+    watch
 } from 'vue';
 import FooterExtra from '../footerExtra/FooterExtra.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
-const { newNotify, hasNewGfit, hasNewMail, isFirstCharge, hasClub } =
-    storeToRefs(useUserInfoStore());
+const {
+    newNotify,
+    hasNewGfit,
+    hasNewMail,
+    isFirstCharge,
+    hasClub,
+    hasClubRights
+} = storeToRefs(useUserInfoStore());
 
 const menuItems = shallowRef([
     {
@@ -63,8 +73,8 @@ const menuItems = shallowRef([
                       () => import('@/components/play-now/club/ClubIndex.vue')
                   )
               ),
-              title: ['我的公會', '公會說明'],
-
+              //  使用展開運算子處理顯示問題
+              ...(hasClubRights.value && { title: ['我的公會', '公會說明'] }),
               defaultActiveIndex: 0,
               vip: 0
           }
@@ -227,6 +237,8 @@ const currentLevel = computed(() => {
 
 onMounted(async () => {
     emit('componentLoaded');
+    // 測試用的
+    // userInfoStore.officialProfile.isClubRights = false;
 });
 </script>
 

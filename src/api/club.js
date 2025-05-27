@@ -84,3 +84,8 @@ export const donateHistory = async (params) => {
 export const join = async (params) => {
     return fetchService.post(`${path}/member/join`, params);
 };
+
+// 確認是否勾選公會權益
+export const agreerights = async (params) => {
+    return fetchService.post(`${path}/member/agreerights`, params);
+};

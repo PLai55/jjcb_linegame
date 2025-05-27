@@ -1,5 +1,5 @@
 <script setup>
-import { getClubInfo, inviteLink } from '@/api/club';
+import { getClubInfo, inviteLink, agreerights } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import ClubDonateRecordPropup from '@/components/play-now/popup/club/ClubDonateRecordPropup.vue';
 import { useClipboard } from '@/composables/useClipboard';
@@ -13,7 +13,8 @@ import {
     inject,
     markRaw,
     onMounted,
-    reactive
+    reactive,
+    ref
 } from 'vue';
 import ClubAssignAmountPropup from '../popup/club/ClubAssignAmountPropup.vue';
 import ClubCasboxAccess from '../popup/club/ClubCasboxAccess.vue';
@@ -22,7 +23,8 @@ import ClubGoldLogPopup from '../popup/club/ClubGoldLogPopup.vue';
 import ClubIntroEditPopup from '../popup/club/ClubIntroEditPopup.vue';
 import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
-
+import { useClubStore } from '@/stores/clubStore';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 const { open } = usePoup();
 const { copyToClipboard } = useClipboard();
 
@@ -147,165 +149,261 @@ const openWinLoseRepost = () => {
         clubInfo: clubInfo
     });
 };
+const agreed = ref(false);
 
+const userInfoStore = useUserInfoStore();
+const agreebtn = async () => {
+    try {
+        // const res = await agreerights();
+        userInfoStore.officialProfile.isClubRights = true;
+        await userInfoStore.updateUserInformation();
+        console.log('俱樂部權益送出成功：', res);
+    } catch (error) {
+        console.log('俱樂部權益送出失敗', error);
+    }
+};
 onMounted(async () => {
     await getInfo();
     emit('componentLoaded');
+    // 測試用的
+    // userInfoStore.officialProfile.isClubRights = false;
 });
 </script>
 
 <template>
     <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto">
         <div class="flex flex-col items-center gap-y-4">
-            <ClubInfo :clubInfo="clubInfo">
-                <template v-if="clubInfo.is_leader" #inviteLink>
-                    <button
-                        class="flex h-fit w-fit text-[#fbc232] btn-share py-2 items-center px-2.5"
-                        @click="shareClubInvite"
-                    >
-                        <Share2 />
-                        <div class="text">產生邀請連結</div>
-                    </button>
-                </template>
-                <template v-if="clubInfo.is_leader" #inviteCode>
-                    <div class="flex flex-col items-start xs:flex-row w-full">
-                        <span style="color: #fff8e2">公會邀請碼：</span>
-                        <div
-                            class="text-[#fbc232] flex items-center justify-between flex-1 gap-x-1"
+            <div v-if="!userInfoStore.officialProfile.isClubRights">
+                <div>
+                    <div class="gradient-divider-text py-2 my-5">
+                        <span
+                            class="text-white bg-[#B07F61] py-2 px-6 rounded-full inset-shadow-custom"
                         >
-                            {{ clubInfo.code }}
-                            <Files
-                                class="justify-self-end text-white cursor-pointer"
-                                :size="20"
-                                @click="copyToClipboard(clubInfo.code)"
+                            公會權益
+                        </span>
+                    </div>
+                    <div class="text-[#EBE5D4] text-xs text-left mb-2">
+                        公會長的權利與義務
+                    </div>
+                    <ul
+                        class="list-decimal text-left text-[#EBE5D4] text-xs pl-4"
+                    >
+                        <li class="mb-2">
+                            維持公會名譽與團隊秩序，是公會中權利最大的靈魂人物，但若公會長行為不檢，經查證屬實處以停權者，「金金財寶」有權以副會長或最早加入公會之會員取代該公會會長職務。若無指定之人選則於會長停權起算之七天後，解散該公會組織。
+                        </li>
+                        <li class="mb-2">
+                            具有同意或拒絕新會員加入的資格、強制踢除某成員的權利。
+                        </li>
+                        <li class="mb-2">
+                            會長將是”「金金財寶」與各公會直接聯絡的對象，因此請會長務必填寫正確的聯絡方式，例如電話、EMail等。若有異動時可聯繫客服更新、修改個人資料。
+                        </li>
+                        <li class="mb-2">
+                            會長若要卸任或解散公會，可聯繫客服進行處理。
+                        </li>
+                        <li class="mb-2">
+                            超過一個月未上線者，「金金財寶」有權廢除該會長權利。
+                        </li>
+                        <li class="mb-2">
+                            公會會長領取公會金庫內金幣之後的任何操作與分配皆屬公會會長與會員之間的個人操作，「金金財寶」一概不負責任。
+                        </li>
+                    </ul>
+                </div>
+
+                <label
+                    class="flex items-center gap-2 text-sm mb-4 text-[rgba(255,248,226,1)] mt-10"
+                >
+                    <input type="checkbox" v-model="agreed" />
+                    我已閱讀並同意上述公會權益與規則
+                </label>
+                <ClubButton
+                    :disabled="!agreed"
+                    text="進入公會"
+                    type="primary"
+                    size="md"
+                    @click="agreebtn"
+                />
+            </div>
+            <div v-else class="flex flex-col items-center gap-y-4 w-full">
+                <ClubInfo :clubInfo="clubInfo">
+                    <template v-if="clubInfo.is_leader = true" #inviteLink>
+                        <button
+                            class="flex h-fit w-fit text-[#fbc232] btn-share py-2 items-center px-2.5"
+                            @click="shareClubInvite"
+                        >
+                            <Share2 />
+                            <div class="text">產生邀請連結</div>
+                        </button>
+                    </template>
+                    <template v-if="clubInfo.is_leader" #inviteCode>
+                        <div
+                            class="flex flex-col items-start xs:flex-row w-full"
+                        >
+                            <span style="color: #fff8e2">公會邀請碼：</span>
+                            <div
+                                class="text-[#fbc232] flex items-center justify-between flex-1 gap-x-1"
+                            >
+                                {{ clubInfo.code }}
+                                <Files
+                                    class="justify-self-end text-white cursor-pointer"
+                                    :size="20"
+                                    @click="copyToClipboard(clubInfo.code)"
+                                />
+                            </div>
+                        </div>
+                    </template>
+                </ClubInfo>
+
+                <div
+                    class="w-full bg-white py-4 px-1 rounded-md flex justify-between items-center gap-4"
+                >
+                    <p class="text-left font-bold">
+                        {{ clubInfo.info }}
+                    </p>
+                    <ClubButton
+                        v-if="clubInfo.is_leader"
+                        text="編輯"
+                        type="primary"
+                        @click="openEdit"
+                    />
+                </div>
+                <div class="w-full bg-white p-2 rounded-xl">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <img
+                                class="w-10"
+                                src="@/assets/images/play-now/icon_safebox.webp"
+                                alt=""
+                            />
+                            <div class="flex flex-col items-start gap-y-2">
+                                <p class="text-sm text-yellow-400">
+                                    公會金庫累積金幣
+                                </p>
+                                <p
+                                    class="text-left text-lg text-black font-bold"
+                                >
+                                    {{ formatWithCommas(clubInfo.cahbox, 2) }}
+                                </p>
+                            </div>
+                        </div>
+                        <div
+                            v-if="clubInfo.is_leader"
+                            class="flex flex-col gap-y-4"
+                        >
+                            <ClubButton
+                                text="存取"
+                                type="primary"
+                                @click="openTreasure"
+                            />
+                            <ClubButton
+                                text="分配"
+                                type="primary"
+                                @click="openAssing"
+                            />
+                        </div>
+                        <div v-else>
+                            <ClubButton
+                                text="捐獻"
+                                type="primary"
+                                @click="openDonate"
                             />
                         </div>
                     </div>
-                </template>
-            </ClubInfo>
-
-            <div
-                class="w-full bg-white py-4 px-1 rounded-md flex justify-between items-center gap-4"
-            >
-                <p class="text-left font-bold">
-                    {{ clubInfo.info }}
-                </p>
-                <ClubButton
-                    v-if="clubInfo.is_leader"
-                    text="編輯"
-                    type="primary"
-                    @click="openEdit"
-                />
-            </div>
-            <div class="w-full bg-white p-2 rounded-xl">
-                <div class="flex justify-between items-center">
-                    <div class="flex items-center gap-3">
-                        <img
-                            class="w-10"
-                            src="@/assets/images/play-now/icon_safebox.webp"
-                            alt=""
-                        />
-                        <div class="flex flex-col items-start gap-y-2">
-                            <p class="text-sm text-yellow-400">
-                                公會金庫累積金幣
-                            </p>
-                            <p class="text-left text-lg text-black font-bold">
-                                {{ formatWithCommas(clubInfo.cahbox, 2) }}
-                            </p>
+                </div>
+                <div
+                    class="w-full text-black bg-white py-4 px-1 rounded-xl mb-5"
+                >
+                    <div class="flex justify-between">
+                        <div class="font-bold">會長</div>
+                        <div class="font-bold">{{ clubInfo.leader_name }}</div>
+                    </div>
+                    <div class="flex justify-between">
+                        <div class="font-bold">副會長</div>
+                        <div class="font-bold">
+                            {{ clubInfo.vice_leader_name }}
                         </div>
                     </div>
-                    <div
-                        v-if="clubInfo.is_leader"
-                        class="flex flex-col gap-y-4"
-                    >
-                        <ClubButton
-                            text="存取"
-                            type="primary"
-                            @click="openTreasure"
-                        />
-                        <ClubButton
-                            text="分配"
-                            type="primary"
-                            @click="openAssing"
-                        />
-                    </div>
-                    <div v-else>
-                        <ClubButton
-                            text="捐獻"
-                            type="primary"
-                            @click="openDonate"
-                        />
+                    <div class="flex justify-between">
+                        <div class="font-bold">公會人數</div>
+                        <div>
+                            <span class="font-bold">
+                                {{ clubInfo.member_count }}
+                            </span>
+                            /
+                            <span class="font-bold">
+                                {{ clubInfo.max_member_count }}
+                            </span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="w-full text-black bg-white py-4 px-1 rounded-xl mb-5">
-                <div class="flex justify-between">
-                    <div class="font-bold">會長</div>
-                    <div class="font-bold">{{ clubInfo.leader_name }}</div>
-                </div>
-                <div class="flex justify-between">
-                    <div class="font-bold">副會長</div>
-                    <div class="font-bold">
-                        {{ clubInfo.vice_leader_name }}
-                    </div>
-                </div>
-                <div class="flex justify-between">
-                    <div class="font-bold">公會人數</div>
-                    <div>
-                        <span class="font-bold">
-                            {{ clubInfo.member_count }}
-                        </span>
-                        /
-                        <span class="font-bold">
-                            {{ clubInfo.max_member_count }}
-                        </span>
-                    </div>
-                </div>
-            </div>
-            <div
-                class="flex flex-wrap justify-center items-center gap-2"
-                :class="[isLeader ? 'flex-row' : 'flex-col']"
-            >
-                <ClubButton
-                    text="會員列表"
-                    type="primary"
-                    size="md"
-                    @click="openMemberList"
-                />
-                <template v-if="isLeader">
+                <div
+                    class="flex flex-wrap justify-center items-center gap-2"
+                    :class="[isLeader ? 'flex-row' : 'flex-col']"
+                >
                     <ClubButton
-                        text="待審核列表"
+                        text="會員列表"
                         type="primary"
                         size="md"
-                        @click="openReviewList"
+                        @click="openMemberList"
                     />
-                    <ClubButton
-                        text="輸贏報表"
-                        type="secondary"
-                        size="md"
-                        @click="openWinLoseRepost"
-                    />
-                    <ClubButton
-                        text="金庫紀錄"
-                        type="secondary"
-                        size="md"
-                        @click="open(ClubGoldLogPopup)"
-                    />
-                </template>
-                <template v-else>
-                    <ClubButton
-                        text="捐獻紀錄"
-                        type="secondary"
-                        size="md"
-                        @click="open(ClubDonateRecordPropup)"
-                    />
-                </template>
+                    <template v-if="isLeader">
+                        <ClubButton
+                            text="待審核列表"
+                            type="primary"
+                            size="md"
+                            @click="openReviewList"
+                        />
+                        <ClubButton
+                            text="輸贏報表"
+                            type="secondary"
+                            size="md"
+                            @click="openWinLoseRepost"
+                        />
+                        <ClubButton
+                            text="金庫紀錄"
+                            type="secondary"
+                            size="md"
+                            @click="open(ClubGoldLogPopup)"
+                        />
+                    </template>
+                    <template v-else>
+                        <ClubButton
+                            text="捐獻紀錄"
+                            type="secondary"
+                            size="md"
+                            @click="open(ClubDonateRecordPropup)"
+                        />
+                    </template>
+                </div>
             </div>
         </div>
     </div>
 </template>
 
 <style scoped>
+.gradient-divider-text {
+    position: relative;
+    z-index: 5;
+}
+.gradient-divider-text::after {
+    content: '';
+    width: 100%;
+    height: 1px;
+    background-image: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0),
+        #bc805d,
+        rgba(255, 255, 255, 0)
+    );
+    display: block;
+    position: absolute;
+    top: 50%;
+    z-index: -4;
+}
+.inset-shadow-custom {
+    box-shadow:
+        inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247),
+        inset -2px -2px 1px 0 #68343f;
+}
 .person-info-block {
     display: flex;
     justify-content: space-between;

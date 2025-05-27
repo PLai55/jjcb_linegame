@@ -39,9 +39,16 @@ const popupTitle = computed(() => {
     return '金庫存取';
 });
 
+// 存入時候判斷輸入金額是否大於會長現有金額,提領也是
 const handleChange = () => {
-    if (amount.value > officialProfile.value.amountPay) {
-        amount.value = officialProfile.value.amountPay;
+    if (currentTab.value === 'deposit') {
+        if (amount.value > officialProfile.value.amountPay) {
+            amount.value = officialProfile.value.amountPay;
+        }
+    } else if (currentTab.value === 'withdraw') {
+        if (amount.value > props.cashbox) {
+            amount.value = props.cashbox;
+        }
     }
 };
 
