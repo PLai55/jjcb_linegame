@@ -346,7 +346,7 @@ onMounted(async () => {
             </div>
         </div>
         <div class="element">
-            <div>持有分數總數：</div>
+            <div>可贈禮總分數：</div>
             <div>{{ formatWithCommas(sendGiftInfo.amount, 2) }}</div>
         </div>
         <div class="element">
@@ -378,7 +378,7 @@ onMounted(async () => {
             <div>{{ sendGiftInfo.todayCount }}</div>
         </div>
         <div class="element">
-            <div>今日贈禮額度：</div>
+            <div>不可贈保底金：</div>
             <div>{{ formatWithCommas(sendGiftInfo.todayLimit, 2) }}</div>
         </div>
         <div class="w-full flex justify-around mt-2 gap-x-1">
