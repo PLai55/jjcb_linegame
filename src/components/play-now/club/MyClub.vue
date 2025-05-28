@@ -225,7 +225,7 @@ onMounted(async () => {
             </div>
             <div v-else class="flex flex-col items-center gap-y-4 w-full">
                 <ClubInfo :clubInfo="clubInfo">
-                    <template v-if="clubInfo.is_leader = true" #inviteLink>
+                    <template v-if="clubInfo.is_leader" #inviteLink>
                         <button
                             class="flex h-fit w-fit text-[#fbc232] btn-share py-2 items-center px-2.5"
                             @click="shareClubInvite"
