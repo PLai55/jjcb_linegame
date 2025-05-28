@@ -63,7 +63,6 @@ const guildLevels = [
             <div class="bg-[#C1AB9C] rounded p-1">
                 <div class="text-[#FFF8E2]">備註</div>
                 <ul class="list-decimal text-left text-[#EBE5D4] pl-4 ]">
-                    <li>公會金庫內的金幣必須超過「10萬」才可進行操作</li>
                     <li>公會金庫內的金幣 等同於 遊戲金幣</li>
                 </ul>
             </div>
