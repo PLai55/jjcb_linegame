@@ -154,7 +154,7 @@ const agreed = ref(false);
 const userInfoStore = useUserInfoStore();
 const agreebtn = async () => {
     try {
-        // const res = await agreerights();
+        const res = await agreerights();
         userInfoStore.officialProfile.isClubRights = true;
         await userInfoStore.updateUserInformation();
         console.log('俱樂部權益送出成功：', res);
