@@ -277,7 +277,7 @@ watch(
 
                     <!-- 附屬公會 -->
                     <table
-                        v-else
+                        v-else-if="subClubs.length > 0"
                         class="w-full table-auto border border-gray-300 text-center text-white"
                     >
                         <thead class="bg-[#C1AB9C] sticky top-0">
@@ -328,6 +328,9 @@ watch(
                             </tr>
                         </tfoot>
                     </table>
+                    <div v-else class="text-black text-center py-4 bg-white">
+                        無附屬公會資料
+                    </div>
                 </div>
             </div>
         </template>

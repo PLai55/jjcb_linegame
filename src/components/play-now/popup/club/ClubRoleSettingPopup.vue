@@ -108,7 +108,13 @@ const submitModifyVice = async () => {
                                         v-else
                                         class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block"
                                     ></span>
-                                    在線
+
+                                    <span
+                                        v-if="props.selectedMember?.is_online"
+                                    >
+                                        在線
+                                    </span>
+                                    <span v-else>離線</span>
                                 </div>
                             </div>
                         </div>
