@@ -74,7 +74,7 @@ const menuItems = shallowRef([
                   )
               ),
               //  使用展開運算子處理顯示問題
-              ...(hasClubRights.value && { title: ['我的公會', '公會說明'] }),
+            //   ...(hasClubRights.value && { title: ['我的公會', '公會說明'] }),
               defaultActiveIndex: 0,
               vip: 0
           }
