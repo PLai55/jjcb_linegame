@@ -40,22 +40,34 @@ const popupTitle = computed(() => {
     return '金庫存取';
 });
 
-// 存入時候判斷輸入金額是否大於會長現有金額,提領也是
-const handleChange = () => {
-    if (currentTab.value === 'deposit') {
-        if (amount.value > officialProfile.value.amountPay) {
-            amount.value = officialProfile.value.amountPay;
-        }
-    } else if (currentTab.value === 'withdraw') {
-        if (amount.value > props.cashbox) {
-            amount.value = props.cashbox;
-        }
-    }
-};
+//先關閉
+// const handleChange = () => {
+//     if (currentTab.value === 'deposit') {
+//         if (amount.value > officialProfile.value.amountPay) {
+//             amount.value = officialProfile.value.amountPay;
+//         }
+//     } else if (currentTab.value === 'withdraw') {
+//         if (amount.value > props.cashbox) {
+//             amount.value = props.cashbox;
+//         }
+//     }
+// };
 
 const validate = async () => {
     if (amount.value <= 0) {
         await showReminder('請確認提領金額');
+        return false;
+    }
+    if (currentTab.value === 'withdraw' && amount.value > props.cashbox) {
+        await showReminder('提領金額不可超過金庫');
+        return false;
+    }
+
+    if (
+        currentTab.value === 'deposit' &&
+        amount.value > officialProfile.value.amountPay
+    ) {
+        await showReminder('存入金額不可超過餘額');
         return false;
     }
 
