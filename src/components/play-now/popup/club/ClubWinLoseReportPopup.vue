@@ -213,123 +213,136 @@ watch(
                     </div>
                 </template>
                 <div class="h-80 overflow-auto">
-                    <!-- 輸贏報表 -->
-                    <table
-                        v-if="activeTab === 1"
-                        class="w-full table-auto border border-gray-300 text-center text-white"
-                    >
-                        <thead class="bg-[#C1AB9C] sticky top-0">
-                            <tr>
-                                <th
-                                    v-for="(th, index) in tableTh"
-                                    :key="`winLoseTableTh__${index}`"
-                                    class="text-sm px-4 py-2 border whitespace-nowrap"
+                    <div class="overflow-x-auto min-w-full">
+                        <!-- 輸贏報表 -->
+                        <table
+                            v-if="activeTab === 1"
+                            class="w-full table-auto border border-gray-300 text-center text-white"
+                        >
+                            <thead class="bg-[#C1AB9C] sticky top-0">
+                                <tr>
+                                    <th
+                                        v-for="(th, index) in tableTh"
+                                        :key="`winLoseTableTh__${index}`"
+                                        class="text-sm px-4 py-2 border whitespace-nowrap"
+                                    >
+                                        {{ th }}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr
+                                    v-for="item in memberBets"
+                                    :key="item.name"
+                                    class="text-xs border-b text-gray-800"
                                 >
-                                    {{ th }}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white">
-                            <tr
-                                v-for="item in memberBets"
-                                :key="item.name"
-                                class="text-xs border-b text-gray-800"
-                            >
-                                <td class="px-4 py-2 border">
-                                    {{ item.op_nickname }}
-                                </td>
-                                <td class="px-4 py-2 border">
-                                    {{ formatWithCommas(item.ya_sum) }}
-                                </td>
-                                <td class="px-4 py-2 border">
-                                    {{ formatWithCommas(item.de_sum) }}
-                                </td>
-                                <td class="px-4 py-2 border">
-                                    {{ formatWithCommas(item.donate_sum) }}
-                                </td>
-                            </tr>
-                        </tbody>
-                        <tfoot class="bg-white sticky bottom-0">
-                            <tr>
-                                <td
-                                    class="text-white text-sm font-bold px-4 py-2 bg-[#C1AB9C]"
-                                >
-                                    總計
-                                </td>
-                                <td
-                                    class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
-                                >
-                                    {{ formatWithCommas(total.bet) }}
-                                </td>
-                                <td
-                                    class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
-                                >
-                                    {{ formatWithCommas(total.winLose) }}
-                                </td>
-                                <td
-                                    class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
-                                >
-                                    {{ formatWithCommas(total.donate) }}
-                                </td>
-                            </tr>
-                        </tfoot>
-                    </table>
+                                    <td class="px-4 py-2 border">
+                                        {{ item.op_nickname }}
+                                    </td>
+                                    <td class="px-4 py-2 border">
+                                        {{ formatWithCommas(item.ya_sum) }}
+                                    </td>
+                                    <td class="px-4 py-2 border">
+                                        {{ formatWithCommas(item.de_sum) }}
+                                    </td>
+                                    <td class="px-4 py-2 border">
+                                        {{ formatWithCommas(item.donate_sum) }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot class="bg-white sticky bottom-0">
+                                <tr>
+                                    <td
+                                        class="text-white text-sm font-bold px-4 py-2 bg-[#C1AB9C]"
+                                    >
+                                        總計
+                                    </td>
+                                    <td
+                                        class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
+                                    >
+                                        {{ formatWithCommas(total.bet) }}
+                                    </td>
+                                    <td
+                                        class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
+                                    >
+                                        {{ formatWithCommas(total.winLose) }}
+                                    </td>
+                                    <td
+                                        class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
+                                    >
+                                        {{ formatWithCommas(total.donate) }}
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
 
-                    <!-- 附屬公會 -->
-                    <table
-                        v-else-if="subClubs.length > 0"
-                        class="w-full table-auto border border-gray-300 text-center text-white"
-                    >
-                        <thead class="bg-[#C1AB9C] sticky top-0">
-                            <tr>
-                                <th
-                                    v-for="(th, index) in subTableTh"
-                                    :key="`subTableTh__${index}`"
-                                    class="text-sm px-4 py-2 border whitespace-nowrap"
+                        <!-- 附屬公會 -->
+                        <table
+                            v-else-if="subClubs.length > 0"
+                            class="w-full table-auto border border-gray-300 text-center text-white"
+                        >
+                            <thead class="bg-[#C1AB9C] sticky top-0">
+                                <tr>
+                                    <th
+                                        v-for="(th, index) in subTableTh"
+                                        :key="`subTableTh__${index}`"
+                                        class="text-sm px-4 py-2 border whitespace-nowrap"
+                                    >
+                                        {{ th }}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr
+                                    v-for="(item, index) in subClubs"
+                                    :key="`subClubItemIndex__${index}`"
+                                    class="text-xs border-b text-gray-800"
                                 >
-                                    {{ th }}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white">
-                            <tr
-                                v-for="(item, index) in subClubs"
-                                :key="`subClubItemIndex__${index}`"
-                                class="text-xs border-b text-gray-800"
-                            >
-                                <td class="px-4 py-2 border">
-                                    {{ item.name }}
-                                </td>
-                                <td class="px-4 py-2 border">
-                                    {{ formatWithCommas(item.winLose) }}
-                                </td>
-                                <td class="px-4 py-2 border">
-                                    {{ formatWithCommas(item.donate) }}
-                                </td>
-                            </tr>
-                        </tbody>
-                        <tfoot class="bg-white sticky bottom-0">
-                            <tr>
-                                <td
-                                    class="text-white text-sm px-4 py-2 bg-[#C1AB9C]"
-                                >
-                                    總計
-                                </td>
-                                <td
-                                    class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
-                                >
-                                    {{ formatWithCommas(subListTotal.winLose) }}
-                                </td>
-                                <td
-                                    class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
-                                >
-                                    {{ formatWithCommas(subListTotal.donate) }}
-                                </td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                    <div v-else class="text-black text-center py-4 bg-white">
-                        無附屬公會資料
+                                    <td class="px-4 py-2 border">
+                                        {{ item.name }}
+                                    </td>
+                                    <td class="px-4 py-2 border">
+                                        {{ formatWithCommas(item.winLose) }}
+                                    </td>
+                                    <td class="px-4 py-2 border">
+                                        {{ formatWithCommas(item.donate) }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot class="bg-white sticky bottom-0">
+                                <tr>
+                                    <td
+                                        class="text-white text-sm px-4 py-2 bg-[#C1AB9C]"
+                                    >
+                                        總計
+                                    </td>
+                                    <td
+                                        class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
+                                    >
+                                        {{
+                                            formatWithCommas(
+                                                subListTotal.winLose
+                                            )
+                                        }}
+                                    </td>
+                                    <td
+                                        class="text-gray-800 text-xs font-bold px-4 py-2 border-x"
+                                    >
+                                        {{
+                                            formatWithCommas(
+                                                subListTotal.donate
+                                            )
+                                        }}
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div
+                            v-else
+                            class="text-black text-center py-4 bg-white"
+                        >
+                            無附屬公會資料
+                        </div>
                     </div>
                 </div>
             </div>
