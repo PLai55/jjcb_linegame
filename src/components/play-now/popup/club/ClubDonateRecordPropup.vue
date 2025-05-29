@@ -61,10 +61,12 @@ onMounted(async () => {
     <BasePopup :title="'捐獻紀錄'">
         <template #content>
             <div class="flex flex-col gap-2 pb-4">
-                <DateRangePicker
-                    v-model:startTime="startTime"
-                    v-model:endTime="endTime"
-                />
+                <div class="flex justify-center">
+                    <DateRangePicker
+                        v-model:startTime="startTime"
+                        v-model:endTime="endTime"
+                    />
+                </div>
                 <div class="flex justify-center">
                     <ClubButton
                         type="primary"
