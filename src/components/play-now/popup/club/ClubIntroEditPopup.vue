@@ -11,8 +11,14 @@ import { showReminder } from '../popupService';
 const emit = defineEmits(['refresh']);
 
 const isOpen = defineModel();
-const introInput = ref('');
 
+const props = defineProps({
+    defaultValue: {
+        type: String,
+        default: ''
+    }
+});
+const introInput = ref(props.defaultValue);
 const validate = () => {
     const maxlength = 50;
     if (introInput.value.length > maxlength) {
