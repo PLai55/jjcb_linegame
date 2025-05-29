@@ -120,6 +120,7 @@ const openDonate = () => {
 
 const openEdit = () => {
     open(ClubIntroEditPopup, {
+        defaultValue: clubInfo.info,
         onRefresh: async () => {
             await getInfo();
         }
