@@ -6,7 +6,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import { X } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '../popupService';
@@ -28,6 +28,7 @@ const isOpen = defineModel();
 const currentTab = ref('withdraw');
 const step = ref(1);
 const amount = ref(0);
+const displayAmount = ref('');
 
 const popupTitle = computed(() => {
     if (currentTab.value === 'withdraw' && step.value !== 1) {
@@ -106,6 +107,17 @@ const operateCashbox = async (operateType) => {
         hideLoading();
     }
 };
+
+// 取千分位
+watch(amount, (newVal) => {
+    displayAmount.value = newVal.toLocaleString();
+});
+
+function handleInput(event) {
+    const inputnumber = event.target.value.replace(/[^0-9]/g, '');
+    // 將字串轉為數字
+    amount.value = parseFloat(inputnumber) || 0;
+}
 </script>
 
 <template>
@@ -153,13 +165,15 @@ const operateCashbox = async (operateType) => {
                         <div class="flex justify-center">
                             <div class="relative">
                                 <input
-                                    v-model="amount"
-                                    type="number"
+                                    type="text"
+                                    :value="displayAmount"
+                                    @input="handleInput"
                                     placeholder="請輸入提領金額"
                                     min="0"
                                     @change="handleChange"
                                     class="w-full rounded-lg py-2 px-4"
                                 />
+
                                 <X
                                     class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"
                                     @click="amount = 0"
@@ -222,13 +236,15 @@ const operateCashbox = async (operateType) => {
                             <div class="flex justify-center">
                                 <div class="relative">
                                     <input
-                                        v-model="amount"
-                                        type="number"
+                                        type="text"
+                                        :value="displayAmount"
+                                        @input="handleInput"
                                         placeholder="請輸入存入金額"
                                         min="0"
                                         @change="handleChange"
                                         class="w-full rounded-lg py-2 px-4"
                                     />
+
                                     <X
                                         class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"
                                         @click="amount = 0"
