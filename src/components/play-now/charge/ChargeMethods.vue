@@ -118,7 +118,7 @@ const decodeBase64 = (base64String) => {
 
 const handleDeposit = async (payment) => {
     const isBankTransfer = payment.name === '銀行轉帳';
-    // const isSMSE = payment.third_party_name === 'smse';
+    const isSMSE = payment.third_party_name === 'smse';
 
     if (isBankTransfer) {
         await showReminder('儲值15分鐘內未獲得點數，請聯繫客服協助。');
@@ -126,35 +126,35 @@ const handleDeposit = async (payment) => {
 
     handleGashDeposit(payment);
 
-    // if (isSMSE) {
-    //     handleSMSEDeposit(payment);
-    // }
+    if (isSMSE) {
+        handleSMSEDeposit(payment);
+    }
 };
 
-// let smseDepositWindow = null;
-// const handleSMSEDeposit = async (payment) => {
-//     if (smseDepositWindow && !smseDepositWindow.closed) {
-//         smseDepositWindow.focus();
-//         return;
-//     }
+let smseDepositWindow = null;
+const handleSMSEDeposit = async (payment) => {
+    if (smseDepositWindow && !smseDepositWindow.closed) {
+        smseDepositWindow.focus();
+        return;
+    }
 
-//     try {
-//         const { code: paymentCode } = payment;
-//         const resp = await smseDeposit({
-//             code: paymentCode
-//         });
+    try {
+        const { code: paymentCode } = payment;
+        const resp = await smseDeposit({
+            code: paymentCode
+        });
 
-//         const { code, data } = resp.data;
-//         if (code === constant.ResponseCode.Success) {
-//             if (data.url) {
-//                 const parseURL = decodeBase64(data.url);
-//                 smseDepositWindow = window.open(parseURL, 'name=smsedeposit');
-//             }
-//         }
-//     } catch (error) {
-//         console.error('Feching API error: ', error);
-//     }
-// };
+        const { code, data } = resp.data;
+        if (code === constant.ResponseCode.Success) {
+            if (data.url) {
+                const parseURL = decodeBase64(data.url);
+                smseDepositWindow = window.open(parseURL, 'name=smsedeposit');
+            }
+        }
+    } catch (error) {
+        console.error('Feching API error: ', error);
+    }
+};
 
 const handleGashDeposit = async (payment) => {
     try {
