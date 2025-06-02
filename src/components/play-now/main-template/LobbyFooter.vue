@@ -4,10 +4,10 @@ import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import OpenChatButton from '@/components/play-now/chat/OpenChatButton.vue';
 import FooterIcon from '@/components/play-now/FooterIcon';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
+import { useClubStore } from '@/stores/clubStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
-import { useClubStore } from '@/stores/clubStore';
 const clubStore = useClubStore();
 
 import {
@@ -17,8 +17,7 @@ import {
     onMounted,
     provide,
     ref,
-    shallowRef,
-    watch
+    shallowRef
 } from 'vue';
 import FooterExtra from '../footerExtra/FooterExtra.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
@@ -31,6 +30,47 @@ const {
     hasClub,
     hasClubRights
 } = storeToRefs(useUserInfoStore());
+
+const clubItem = computed(() => {
+    if (!hasClub.value) {
+        return {
+            icon: 'profile',
+            text: '我的',
+            content: defineAsyncComponent(
+                () => import('@/components/play-now/mine/Mine.vue')
+            ),
+            title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
+            defaultActiveIndex: 0,
+            vip: 0
+        };
+    }
+    if (hasClubRights.value) {
+        return {
+            icon: 'club',
+            text: '公會',
+            content: markRaw(
+                defineAsyncComponent(
+                    () => import('@/components/play-now/club/ClubIndex.vue')
+                )
+            ),
+            title: ['我的公會', '公會說明'],
+            defaultActiveIndex: 0,
+            vip: 0
+        };
+    }
+
+    return {
+        icon: 'club',
+        text: '公會',
+        content: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/play-now/club/ClubAgreement.vue')
+            )
+        ),
+        defaultActiveIndex: 0,
+        vip: 0
+    };
+});
 
 const menuItems = shallowRef([
     {
@@ -64,30 +104,7 @@ const menuItems = shallowRef([
         title: '信箱',
         vip: 0
     },
-    hasClub.value
-        ? {
-              icon: 'club',
-              text: '公會',
-              content: markRaw(
-                  defineAsyncComponent(
-                      () => import('@/components/play-now/club/ClubIndex.vue')
-                  )
-              ),
-              //  使用展開運算子處理顯示問題
-              ...(hasClubRights.value && { title: ['我的公會', '公會說明'] }),
-              defaultActiveIndex: 0,
-              vip: 0
-          }
-        : {
-              icon: 'profile',
-              text: '我的',
-              content: defineAsyncComponent(
-                  () => import('@/components/play-now/mine/Mine.vue')
-              ),
-              title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
-              defaultActiveIndex: 0,
-              vip: 0
-          }
+    clubItem.value
 ]);
 
 const chatItem = shallowRef({

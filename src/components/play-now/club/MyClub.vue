@@ -1,5 +1,5 @@
 <script setup>
-import { getClubInfo, inviteLink, agreerights } from '@/api/club';
+import { getClubInfo, inviteLink } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import ClubDonateRecordPropup from '@/components/play-now/popup/club/ClubDonateRecordPropup.vue';
 import { useClipboard } from '@/composables/useClipboard';
@@ -13,8 +13,7 @@ import {
     inject,
     markRaw,
     onMounted,
-    reactive,
-    ref
+    reactive
 } from 'vue';
 import ClubAssignAmountPropup from '../popup/club/ClubAssignAmountPropup.vue';
 import ClubCasboxAccess from '../popup/club/ClubCasboxAccess.vue';
@@ -23,8 +22,6 @@ import ClubGoldLogPopup from '../popup/club/ClubGoldLogPopup.vue';
 import ClubIntroEditPopup from '../popup/club/ClubIntroEditPopup.vue';
 import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
-import { useClubStore } from '@/stores/clubStore';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
 const { open } = usePoup();
 const { copyToClipboard } = useClipboard();
 
@@ -150,81 +147,17 @@ const openWinLoseRepost = () => {
         clubInfo: clubInfo
     });
 };
-const agreed = ref(false);
 
-const userInfoStore = useUserInfoStore();
-const agreebtn = async () => {
-    try {
-        const res = await agreerights();
-        userInfoStore.officialProfile.isClubRights = true;
-        await userInfoStore.updateUserInformation();
-        console.log('俱樂部權益送出成功：', res);
-    } catch (error) {
-        console.log('俱樂部權益送出失敗', error);
-    }
-};
 onMounted(async () => {
     await getInfo();
     emit('componentLoaded');
-    // 測試用的
-    // userInfoStore.officialProfile.isClubRights = false;
 });
 </script>
 
 <template>
     <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto">
         <div class="flex flex-col items-center gap-y-4">
-            <div v-if="!userInfoStore.officialProfile.isClubRights">
-                <div>
-                    <div class="gradient-divider-text py-2 my-5">
-                        <span
-                            class="text-white bg-[#B07F61] py-2 px-6 rounded-full inset-shadow-custom"
-                        >
-                            公會權益
-                        </span>
-                    </div>
-                    <div class="text-[#EBE5D4] text-xs text-left mb-2">
-                        公會長的權利與義務
-                    </div>
-                    <ul
-                        class="list-decimal text-left text-[#EBE5D4] text-xs pl-4"
-                    >
-                        <li class="mb-2">
-                            維持公會名譽與團隊秩序，是公會中權利最大的靈魂人物，但若公會長行為不檢，經查證屬實處以停權者，「金金財寶」有權以副會長或最早加入公會之會員取代該公會會長職務。若無指定之人選則於會長停權起算之七天後，解散該公會組織。
-                        </li>
-                        <li class="mb-2">
-                            具有同意或拒絕新會員加入的資格、強制踢除某成員的權利。
-                        </li>
-                        <li class="mb-2">
-                            會長將是”「金金財寶」與各公會直接聯絡的對象，因此請會長務必填寫正確的聯絡方式，例如電話、EMail等。若有異動時可聯繫客服更新、修改個人資料。
-                        </li>
-                        <li class="mb-2">
-                            會長若要卸任或解散公會，可聯繫客服進行處理。
-                        </li>
-                        <li class="mb-2">
-                            超過一個月未上線者，「金金財寶」有權廢除該會長權利。
-                        </li>
-                        <li class="mb-2">
-                            公會會長領取公會金庫內金幣之後的任何操作與分配皆屬公會會長與會員之間的個人操作，「金金財寶」一概不負責任。
-                        </li>
-                    </ul>
-                </div>
-
-                <label
-                    class="flex items-center gap-2 text-sm mb-4 text-[rgba(255,248,226,1)] mt-10"
-                >
-                    <input type="checkbox" v-model="agreed" />
-                    我已閱讀並同意上述公會權益與規則
-                </label>
-                <ClubButton
-                    :disabled="!agreed"
-                    text="進入公會"
-                    type="primary"
-                    size="md"
-                    @click="agreebtn"
-                />
-            </div>
-            <div v-else class="flex flex-col items-center gap-y-4 w-full">
+            <div class="flex flex-col items-center gap-y-4 w-full">
                 <ClubInfo :clubInfo="clubInfo">
                     <template v-if="clubInfo.is_leader" #inviteLink>
                         <button
