@@ -45,11 +45,11 @@ export function usePoup() {
 
         nextTick(() => {
             isOpen.value = true;
-            document.body.style.overflow = 'hidden';
-            document.body.style.touchAction = 'none'; // 禁止手勢滾動
-            document.addEventListener('touchmove', preventScroll, {
-                passive: false
-            });
+            // document.body.style.overflow = 'hidden';
+            // document.body.style.touchAction = 'none'; // 禁止手勢滾動
+            // document.addEventListener('touchmove', preventScroll, {
+            //     passive: false
+            // });
         });
     }
 
