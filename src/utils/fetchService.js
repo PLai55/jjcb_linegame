@@ -1,7 +1,6 @@
-import { showReminder } from '@/components/play-now/popup/popupService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import constant from '@/utils/constant';
 import axios from 'axios';
+import { handleApiError } from './handleApiError';
 
 const fetchService = axios.create({
     baseURL: '/api/v1'
@@ -19,30 +18,7 @@ fetchService.interceptors.request.use((config) => {
 fetchService.interceptors.response.use(
     (response) => response,
     (error) => {
-        const uStore = useUserInfoStore();
-        // 重複登入
-        if (
-            error.response &&
-            error.response.data.code === constant.ResponseCode.ErrorCodeErrorJWT
-        ) {
-            uStore.isDuplicateLogin = true;
-            console.error('重複登入');
-        }
-
-        if (error.status === constant.ResponseCode.ErrorCodeManyRequest) {
-            showReminder(
-                constant.ErrorCodeMessage[
-                    constant.ResponseCode.ErrorCodeManyRequest
-                ]
-            );
-        }
-
-        if (
-            error.response.data.code ===
-            constant.ResponseCode.ErrorCodeAccountDisabled
-        ) {
-            showReminder(constant.ErrorCodeMessage[error.response.data.code]);
-        }
+        handleApiError(error);
         return Promise.reject(error);
     }
 );
