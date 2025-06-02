@@ -6,6 +6,7 @@
     "scripts": {
         "dev": "vite --mode devlocal",
         "preview": "vite preview",
+        "build:jjcbdev": "vite build --mode jjcbdev --emptyOutDir",
         "build:dev": "vite build --mode dev --emptyOutDir",
         "build:uat": "vite build --mode uat --emptyOutDir",
         "build:prod": "vite build --mode production --emptyOutDir",
