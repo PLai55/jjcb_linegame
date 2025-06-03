@@ -1,5 +1,5 @@
 <script setup>
-import { deposit, gashWay } from '@/api/payment';
+import { deposit, gashWay, smseDeposit } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Divider from '@/components/play-now/Divider.vue';
 import ChargeType from '@/components/play-now/charge/ChargeType.vue';
@@ -95,7 +95,6 @@ const getGashWay = async () => {
 
         if (code === constant.ResponseCode.Success) {
             const temp = data.map((item) => {
-                console.log(item.paid);
                 item.name = paymentImgMap[item.paid].name;
                 return {
                     ...item,
