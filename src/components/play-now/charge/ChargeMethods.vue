@@ -63,6 +63,14 @@ const paymentImgMap = {
             '@/assets/images/play-now/store/store-payment-tai.webp',
             import.meta.url
         )
+    },
+    // 速買配
+    SMSE21: {
+        name: '速買配',
+        image: new URL(
+            '@/assets/images/play-now/store/store-smilepay.webp',
+            import.meta.url
+        )
     }
 };
 
@@ -87,6 +95,7 @@ const getGashWay = async () => {
 
         if (code === constant.ResponseCode.Success) {
             const temp = data.map((item) => {
+                console.log(item.paid);
                 item.name = paymentImgMap[item.paid].name;
                 return {
                     ...item,
