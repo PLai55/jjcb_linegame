@@ -6,10 +6,10 @@ import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
-import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import { showReminder } from '../popupService';
+import DecimalInput from '@/components/input/DecimalInput.vue';
 
 const props = defineProps({
     cashbox: {
@@ -81,22 +81,19 @@ const submitDonate = async () => {
                     :change-amount="amount"
                     :is-confirm="activeStep !== 1"
                 />
-
-                <div class="flex justify-center">
-                    <div class="relative">
-                        <input
-                            v-model="amount"
-                            type="number"
-                            placeholder="請輸入捐獻金額"
-                            min="0"
-                            class="w-full rounded-lg py-2 px-4"
-                        />
+                <DecimalInput
+                    v-model="amount"
+                    placeholder="請輸入捐獻金額"
+                    type="number"
+                    min="0"
+                >
+                    <template #icon>
                         <X
                             class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
                             @click="amount = 0"
                         />
-                    </div>
-                </div>
+                    </template>
+                </DecimalInput>
                 <div class="mx-auto pb-4">
                     <ClubButton
                         type="primary"

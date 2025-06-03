@@ -54,7 +54,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
     const isFirstCharge = computed(() => officialProfile.isFirstCharge);
 
     const hasClub = computed(() => officialProfile.clubId !== 0);
-    const hasClubRights = computed(() => officialProfile.isClubRights === true);
+    const hasClubRights = computed(() => officialProfile.isClubRights);
 
     function setOfficialProfile(newProfile) {
         officialProfile.amountFree = newProfile.amount_free || 0;

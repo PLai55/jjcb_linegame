@@ -4,11 +4,9 @@ import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import OpenChatButton from '@/components/play-now/chat/OpenChatButton.vue';
 import FooterIcon from '@/components/play-now/FooterIcon';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
-import { useClubStore } from '@/stores/clubStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
-const clubStore = useClubStore();
 
 import {
     computed,
@@ -72,12 +70,14 @@ const clubItem = computed(() => {
     };
 });
 
-const menuItems = shallowRef([
+const menuItems = computed(() => [
     {
         icon: 'gift',
         text: '贈禮',
-        content: defineAsyncComponent(
-            () => import('@/components/play-now/gift/Gift.vue')
+        content: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/play-now/gift/Gift.vue')
+            )
         ),
         title: '贈禮',
         vip: 0
@@ -107,7 +107,7 @@ const menuItems = shallowRef([
     clubItem.value
 ]);
 
-const chatItem = shallowRef({
+const chatItem = {
     icon: 'chat',
     text: '聊天',
     content: markRaw(
@@ -117,7 +117,7 @@ const chatItem = shallowRef({
     ),
     title: '聊天',
     vip: 0
-});
+};
 
 const emit = defineEmits(['componentLoaded']);
 

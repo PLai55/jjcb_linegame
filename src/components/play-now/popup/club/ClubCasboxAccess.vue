@@ -6,12 +6,13 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import { X } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch, watchEffect } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '../popupService';
 import constant from '@/utils/constant';
 import { cashboxOperate } from '@/api/club';
+import DecimalInput from '@/components/input/DecimalInput.vue';
 
 const props = defineProps({
     cashbox: {
@@ -28,7 +29,6 @@ const isOpen = defineModel();
 const currentTab = ref('withdraw');
 const step = ref(1);
 const amount = ref(0);
-const displayAmount = ref('');
 
 const popupTitle = computed(() => {
     if (currentTab.value === 'withdraw' && step.value !== 1) {
@@ -39,19 +39,6 @@ const popupTitle = computed(() => {
     }
     return '金庫存取';
 });
-
-//先關閉
-// const handleChange = () => {
-//     if (currentTab.value === 'deposit') {
-//         if (amount.value > officialProfile.value.amountPay) {
-//             amount.value = officialProfile.value.amountPay;
-//         }
-//     } else if (currentTab.value === 'withdraw') {
-//         if (amount.value > props.cashbox) {
-//             amount.value = props.cashbox;
-//         }
-//     }
-// };
 
 const validate = async () => {
     if (amount.value <= 0) {
@@ -122,16 +109,16 @@ const operateCashbox = async (operateType) => {
     }
 };
 
-// 取千分位
-watch(amount, (newVal) => {
-    displayAmount.value = newVal.toLocaleString();
-});
+const test = () => {
+    console.log('test');
+};
 
-function handleInput(event) {
-    const inputnumber = event.target.value.replace(/[^0-9]/g, '');
-    // 將字串轉為數字
-    amount.value = parseFloat(inputnumber) || 0;
-}
+watch(
+    () => currentTab.value,
+    () => {
+        amount.value = 0;
+    }
+);
 </script>
 
 <template>
@@ -176,24 +163,19 @@ function handleInput(event) {
                             :is-confirm="false"
                             :operate-type="constant.ClubOperateType.Withdraw"
                         />
-                        <div class="flex justify-center">
-                            <div class="relative">
-                                <input
-                                    type="text"
-                                    :value="displayAmount"
-                                    @input="handleInput"
-                                    placeholder="請輸入提領金額"
-                                    min="0"
-                                    @change="handleChange"
-                                    class="w-full rounded-lg py-2 px-4"
-                                />
-
+                        <DecimalInput
+                            v-model="amount"
+                            placeholder="請輸入提領金額"
+                            type="number"
+                            min="0"
+                        >
+                            <template #icon>
                                 <X
-                                    class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"
+                                    class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
                                     @click="amount = 0"
                                 />
-                            </div>
-                        </div>
+                            </template>
+                        </DecimalInput>
                         <div class="flex justify-center">
                             <ClubButton
                                 type="primary"
@@ -247,24 +229,19 @@ function handleInput(event) {
                                 :is-confirm="false"
                                 :operate-type="constant.ClubOperateType.Deposit"
                             />
-                            <div class="flex justify-center">
-                                <div class="relative">
-                                    <input
-                                        type="text"
-                                        :value="displayAmount"
-                                        @input="handleInput"
-                                        placeholder="請輸入存入金額"
-                                        min="0"
-                                        @change="handleChange"
-                                        class="w-full rounded-lg py-2 px-4"
-                                    />
-
+                            <DecimalInput
+                                v-model="amount"
+                                placeholder="請輸入提領金額"
+                                type="number"
+                                min="0"
+                            >
+                                <template #icon>
                                     <X
                                         class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"
                                         @click="amount = 0"
                                     />
-                                </div>
-                            </div>
+                                </template>
+                            </DecimalInput>
                             <div class="flex justify-center">
                                 <ClubButton
                                     type="primary"

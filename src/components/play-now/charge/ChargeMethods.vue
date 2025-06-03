@@ -6,6 +6,7 @@ import ChargeType from '@/components/play-now/charge/ChargeType.vue';
 import constant from '@/utils/constant';
 import { onMounted, ref } from 'vue';
 import { showReminder } from '../popup/popupService';
+
 const paymentImgMap = {
     // GASH 序號
     COPGAM05: {
@@ -28,6 +29,14 @@ const paymentImgMap = {
         name: 'LINE PAY',
         image: new URL(
             '@/assets/images/play-now/store/store-payment-linepay.webp',
+            import.meta.url
+        )
+    },
+    // 速買配
+    SMSE21: {
+        name: '銀行轉帳',
+        image: new URL(
+            '@/assets/images/play-now/store/payment-atm.webp',
             import.meta.url
         )
     },
@@ -83,9 +92,9 @@ const props = defineProps({
 
 // 取得儲值金額的付款方式
 const paymentData = ref([]);
-const getGashWay = async () => {
+const getPayWay = async () => {
+    showLoading();
     try {
-        showLoading();
         const payType = props.pageData.type;
         const result = await gashWay({
             type: payType
@@ -94,13 +103,15 @@ const getGashWay = async () => {
         const { code, data } = result.data;
 
         if (code === constant.ResponseCode.Success) {
-            const temp = data.map((item) => {
-                item.name = paymentImgMap[item.paid].name;
-                return {
-                    ...item,
-                    image: paymentImgMap[item.paid].image
-                };
-            });
+            const temp = data
+                .map((item) => {
+                    item.name = paymentImgMap[item.paid].name;
+                    return {
+                        ...item,
+                        image: paymentImgMap[item.paid].image
+                    };
+                })
+                .sort((a, b) => a.name.localeCompare(b.name));
 
             paymentData.value = temp;
         }
@@ -139,31 +150,6 @@ const handleDeposit = async (payment) => {
     handleGashDeposit(payment);
 };
 
-let smseDepositWindow = null;
-const handleSMSEDeposit = async (payment) => {
-    if (smseDepositWindow && !smseDepositWindow.closed) {
-        smseDepositWindow.focus();
-        return;
-    }
-
-    try {
-        const { code: paymentCode } = payment;
-        const resp = await smseDeposit({
-            code: paymentCode
-        });
-
-        const { code, data } = resp.data;
-        if (code === constant.ResponseCode.Success) {
-            if (data.url) {
-                const parseURL = decodeBase64(data.url);
-                smseDepositWindow = window.open(parseURL, 'name=smsedeposit');
-            }
-        }
-    } catch (error) {
-        console.error('Feching API error: ', error);
-    }
-};
-
 const handleGashDeposit = async (payment) => {
     try {
         const { code } = payment;
@@ -189,8 +175,33 @@ const handleGashDeposit = async (payment) => {
     }
 };
 
+let smseDepositWindow = null;
+const handleSMSEDeposit = async (payment) => {
+    if (smseDepositWindow && !smseDepositWindow.closed) {
+        smseDepositWindow.focus();
+        return;
+    }
+
+    try {
+        const { code: paymentCode } = payment;
+        const resp = await smseDeposit({
+            code: paymentCode
+        });
+
+        const { code, data } = resp.data;
+        if (code === constant.ResponseCode.Success) {
+            if (data.url) {
+                const parseURL = decodeBase64(data.url);
+                smseDepositWindow = window.open(parseURL, 'name=smsedeposit');
+            }
+        }
+    } catch (error) {
+        console.error('Feching API error: ', error);
+    }
+};
+
 onMounted(async () => {
-    await getGashWay();
+    await getPayWay();
 });
 </script>
 

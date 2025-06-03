@@ -1,6 +1,7 @@
 <script setup>
 import { agreerights } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { defineAsyncComponent, inject, markRaw, ref } from 'vue';
 
@@ -9,6 +10,10 @@ const userInfoStore = useUserInfoStore();
 const agreed = ref(false);
 
 const agreebtn = async () => {
+    if (!agreed.value) {
+        return;
+    }
+    showLoading();
     try {
         await agreerights();
         await userInfoStore.updateUserInformation();
@@ -26,6 +31,8 @@ const agreebtn = async () => {
         });
     } catch (error) {
         console.error('俱樂部權益送出失敗', error);
+    } finally {
+        hideLoading();
     }
 };
 </script>
