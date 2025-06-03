@@ -11,6 +11,7 @@ import { X } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 import { showReminder } from '../popupService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import DecimalInput from '@/components/input/DecimalInput.vue';
 
 const { getAvatar } = useAvatarStore();
 
@@ -220,23 +221,19 @@ onMounted(async () => {
                             </div>
                         </div>
                     </div>
-
-                    <div class="flex justify-center">
-                        <div class="relative">
-                            <input
-                                v-model="amount"
-                                type="number"
-                                placeholder="請輸入金幣數量"
-                                min="0"
-                                @change="handleChange"
-                                class="w-full rounded-lg py-2 px-4"
-                            />
+                    <DecimalInput
+                        v-model="amount"
+                        type="number"
+                        placeholder="請輸入金幣數量"
+                        min="0"
+                    >
+                        <template #icon>
                             <X
                                 class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
                                 @click="amount = 0"
                             />
-                        </div>
-                    </div>
+                        </template>
+                    </DecimalInput>
                     <div class="mx-auto">
                         <ClubButton
                             type="primary"

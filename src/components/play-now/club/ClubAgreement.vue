@@ -10,6 +10,9 @@ const userInfoStore = useUserInfoStore();
 const agreed = ref(false);
 
 const agreebtn = async () => {
+    if (!agreed.value) {
+        return;
+    }
     showLoading();
     try {
         await agreerights();
