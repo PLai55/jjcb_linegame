@@ -1,31 +1,65 @@
 <script setup>
-import { formatWithCommas } from '@/utils/common'; // 你自訂的格式化 function
-import { ref } from 'vue';
+import { formatWithCommas } from '@/utils/common';
+import { ref, watch } from 'vue';
 
 const model = defineModel();
 
-const displayValue = ref('0');
+const isExternalUpdate = ref(false);
 
-const handleChange = (e) => {
-    const value = e.target.value;
-    const formattedValue = formatWithCommas(value.replace(/[^0-9.]/g, ''), 2);
+const inputValue = ref('0');
 
-    displayValue.value = formattedValue;
-    model.value = parseFloat(formattedValue.replace(/,/g, '')) || 0;
+watch(model, (val) => {
+    if (isExternalUpdate.value) {
+        inputValue.value =
+            val === null || val === undefined || val === ''
+                ? '0'
+                : formatWithCommas(val, 2);
+    }
+});
+
+// 處理僅允許數字、一個小數點、最多兩位小數
+function cut2Decimal(val) {
+    let v = val.replace(/[^0-9.]/g, '');
+    const firstDot = v.indexOf('.');
+    if (firstDot !== -1) {
+        v =
+            v.substring(0, firstDot + 1) +
+            v.substring(firstDot + 1).replace(/\./g, '');
+    }
+    if (v.includes('.')) {
+        const [int, dec] = v.split('.');
+        v = int + '.' + dec.substring(0, 2);
+    }
+    return v;
+}
+
+const handleInput = (e) => {
+    isExternalUpdate.value = false;
+    let value = cut2Decimal(e.target.value);
+    inputValue.value = value;
+    model.value = value === '' || value === '.' ? 0 : parseFloat(value);
+};
+
+const handleBlur = () => {
+    isExternalUpdate.value = true;
+    if (inputValue.value === '' || isNaN(Number(inputValue.value))) {
+        inputValue.value = '';
+    } else {
+        inputValue.value = formatWithCommas(inputValue.value, 2);
+    }
 };
 </script>
 
 <template>
     <div class="flex justify-center">
         <div class="relative">
-            <!-- 用 text 顯示千分位和小數點 -->
             <input
                 type="text"
-                :value="displayValue"
+                :value="inputValue"
+                @input="handleInput"
+                @blur="handleBlur"
                 class="w-full rounded-lg py-2 px-4"
-                @change="handleChange"
             />
-            <!-- 實際 v-model 綁定 -->
             <input
                 v-bind="$attrs"
                 v-model="model"

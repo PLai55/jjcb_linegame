@@ -109,6 +109,10 @@ const operateCashbox = async (operateType) => {
     }
 };
 
+const test = () => {
+    console.log('test');
+};
+
 watch(
     () => currentTab.value,
     () => {
@@ -167,7 +171,7 @@ watch(
                         >
                             <template #icon>
                                 <X
-                                    class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"
+                                    class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
                                     @click="amount = 0"
                                 />
                             </template>
