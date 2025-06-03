@@ -51,6 +51,17 @@ const formattedGiftAmount = computed({
     }
 });
 
+const sendGiftTotalAmount = computed(() => {
+    const baseKeepAmount = 100000;
+    const total =
+        sendGiftInfo.amount -
+        baseKeepAmount -
+        sendGiftInfo.blockAmount -
+        sendGiftInfo.rechargeAmountLimit -
+        sendGiftInfo.todayLimit;
+    return total < 0 ? 0 : total;
+});
+
 const giftAmountFee = computed(() => {
     return giftAmount.value * (sendGiftInfo.fee / 100);
 });
@@ -347,7 +358,7 @@ onMounted(async () => {
         </div>
         <div class="element">
             <div>可贈禮總分數：</div>
-            <div>{{ formatWithCommas(sendGiftInfo.amount, 2) }}</div>
+            <div>{{ formatWithCommas(sendGiftTotalAmount, 2) }}</div>
         </div>
         <div class="element">
             <div>每日贈禮餘額：</div>

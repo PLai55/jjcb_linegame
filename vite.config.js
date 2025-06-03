@@ -72,7 +72,7 @@ export default defineConfig(({ mode }) => {
                         : 'index_base.html',
                 inject: {
                     data: {
-                        appVersion: env.VITE_APP_VERSION
+                        appVersion: buildVersion
                     }
                 }
             })
