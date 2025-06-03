@@ -43,12 +43,13 @@ const getMemberList = async () => {
         const resp = await memberList();
         const { data } = resp.data;
 
-        if (data.length !== 0) {
-            const { officialProfile } = useUserInfoStore();
-            members.value = data.members.filter(
-                (member) => member.user_seq_id !== officialProfile.seqUserId
-            );
-        }
+        const { officialProfile } = useUserInfoStore();
+        members.value =
+            data.members.filter(
+                (member) =>
+                    member.user_seq_id !== officialProfile.seqUserId &&
+                    !member.is_leader
+            ) || [];
     } catch (err) {
         console.error(err);
     } finally {
