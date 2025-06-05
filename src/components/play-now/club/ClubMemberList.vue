@@ -71,7 +71,7 @@ onMounted(async () => {
 
 <template>
     <div class="max-w-430 px-4">
-        <ul class="flex flex-col gap-y-2">
+        <ul class="h-70dvh overflow-y-auto flex flex-col gap-y-2">
             <li
                 v-for="member in members"
                 :key="member.id"
