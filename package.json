@@ -10,6 +10,8 @@
         "build:qa": "vite build --mode qa --emptyOutDir",
         "build:uat": "vite build --mode uat --emptyOutDir",
         "build:prod": "vite build --mode production --emptyOutDir",
+        "build:gs-dev": "vite build --mode gs-dev --emptyOutDir",
+        "build:gs-qa": "vite build --mode gs-qa --emptyOutDir",
         "test:unit": "vitest",
         "format": "prettier --write \"src/**/*.js\" \"src/**/*.vue\""
     },
