@@ -3,10 +3,9 @@ import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import IntervalButton from '@/components/data-entry/buttons/IntervalButton.vue';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { formatWithCommas } from '@/utils/common';
 import { X } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { computed, ref, watch, watchEffect } from 'vue';
+import { computed, ref, watch } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '../popupService';
@@ -107,10 +106,6 @@ const operateCashbox = async (operateType) => {
     } finally {
         hideLoading();
     }
-};
-
-const test = () => {
-    console.log('test');
 };
 
 watch(

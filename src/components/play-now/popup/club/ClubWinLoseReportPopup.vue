@@ -9,6 +9,7 @@ import { endOfDay, format, startOfDay } from 'date-fns';
 import { X } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
+import { showReminder } from '../popupService';
 
 const props = defineProps({
     clubInfo: {
@@ -136,6 +137,11 @@ const searchSubClub = async () => {
     }
 };
 
+const openWinLoseTips = () => {
+    showReminder(
+        '輸贏報表統計方式：<br>僅會計算會員加入公會後的遊玩紀錄<br>取加入時間的整點做為時間點<br><br>例：會員A於2025/05/05 13:14 加入公會<br>會從2025/05/05 13:15開始計算<br>該會員在2025/05/05 13:15之前的<br>遊玩紀錄皆不會被統計到輸贏報表內'
+    );
+};
 watch(
     () => activeTab.value,
     async (newVal) => {
@@ -150,6 +156,14 @@ watch(
 
 <template>
     <BasePopup :title="'輸贏報表'">
+        <template #icon>
+            <img
+                src="@/assets/images/play-now/tips.webp"
+                class="w-4 h-4 cursor-pointer relative z-10"
+                alt="Tips Icon"
+                @click="openWinLoseTips()"
+            />
+        </template>
         <template #content>
             <div class="w-full flex flex-col gap-1 px-1 pb-4">
                 <DateRangePicker
