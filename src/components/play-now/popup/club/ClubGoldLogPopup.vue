@@ -66,14 +66,14 @@ onMounted(async () => {
                     v-model:startTime="startTime"
                     v-model:endTime="endTime"
                 />
-                <div class="mb-2 flex justify-center">
+                <div class="flex justify-center">
                     <ClubButton
                         type="primary"
                         text="查詢"
                         @click="getRecords"
                     />
                 </div>
-                <div class="h-96 mx-auto overflow-auto">
+                <div class="h-96 mx-auto overflow-y-auto">
                     <table
                         class="table-auto border border-gray-300 text-center text-white"
                     >
