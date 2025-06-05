@@ -36,13 +36,10 @@ export const useChatServiceStore = defineStore('chatService', () => {
         if (chatServiceWS) return;
 
         const token = uStore.officialProfile.token;
-        const scheme = window.location.protocol === 'http:' ? 'ws' : 'wss';
         const domain = import.meta.env.VITE_CHAT_SERVICE_DOMAIN;
         const wsConnPath = 'chatservice.ws';
 
-        chatServiceWS = new WebSocket(
-            `${scheme}://${domain}/${wsConnPath}?token=${token}`
-        );
+        chatServiceWS = new WebSocket(`${domain}/${wsConnPath}?token=${token}`);
 
         // 開啟連線
         chatServiceWS.onopen = () => {
