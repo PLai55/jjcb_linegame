@@ -18,11 +18,11 @@ const handleClose = (taret) => {
 };
 </script>
 <template>
-    <div class="flex items-center gap-x-2">
+    <div class="w-full flex items-center justify-center gap-x-2 py-1">
         <Datepicker
             ref="startDateRef"
             v-model="startTime"
-            class="w-full rounded-lg text-xs font-bold px-1 py-2"
+            class="max-w-430 w-full rounded-lg text-xs font-bold px-1 py-2"
             style="color: #9da3ae"
             :upper-limit="date"
             :locale="zhTW"
@@ -33,7 +33,7 @@ const handleClose = (taret) => {
         <Datepicker
             ref="endDateRef"
             v-model="endTime"
-            class="w-full rounded-lg text-xs font-bold px-1 py-2"
+            class="max-w-430 w-full rounded-lg text-xs font-bold px-1 py-2"
             style="color: #9da3ae"
             :upper-limit="date"
             :locale="zhTW"

@@ -61,7 +61,7 @@ onMounted(async () => {
 <template>
     <BasePopup :title="'金庫紀錄'">
         <template #content>
-            <div class="px-3 flex flex-col gap-y-2 pb-4">
+            <div class="px-3 flex flex-col itemx-center gap-1 pb-4">
                 <div class="flex gap-2">
                     <DateRangePicker
                         v-model:startTime="startTime"
@@ -76,7 +76,7 @@ onMounted(async () => {
                         @click="getRecords"
                     />
                 </div>
-                <div class="h-96 overflow-auto">
+                <div class="h-96 mx-auto overflow-auto">
                     <table
                         class="table-auto border border-gray-300 text-center text-white"
                     >
