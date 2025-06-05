@@ -5,7 +5,8 @@ export default {
     theme: {
         extend: {
             screens: {
-                xs: '376px'
+                xs: '376px',
+                400: '400px'
             },
             zIndex: {
                 100: '100'
