@@ -41,9 +41,3 @@ const iconSource = computed(() => {
     return sources[props.target];
 });
 </script>
-
-<style scoped>
-.deactive {
-    filter: brightness(0.8);
-}
-</style>

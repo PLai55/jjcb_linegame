@@ -209,6 +209,7 @@ export function useLineLogin() {
     return {
         handleLineCallback,
         handleUserProfile,
+        handleMobileLogin,
         handleLineLogin,
         handleLogin
     };

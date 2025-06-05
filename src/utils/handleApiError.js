@@ -12,14 +12,7 @@ export function handleApiError(error) {
     ) {
         uStore.isDuplicateLogin = true;
         console.error('重複登入');
-    }
-
-    if (error.status === constant.ResponseCode.ErrorCodeManyRequest) {
-        showReminder(
-            constant.ErrorCodeMessage[
-                constant.ResponseCode.ErrorCodeManyRequest
-            ]
-        );
+        return;
     }
 
     if (
@@ -31,5 +24,8 @@ export function handleApiError(error) {
                 router.push('/play-now/login');
             }
         );
+        return;
     }
+
+    showReminder(constant.ErrorCodeMessage[error.response.data.code]);
 }

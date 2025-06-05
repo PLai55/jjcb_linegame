@@ -61,65 +61,66 @@ onMounted(async () => {
 <template>
     <BasePopup :title="'金庫紀錄'">
         <template #content>
-            <div class="px-3 flex flex-col gap-y-2 pb-4">
-                <div class="flex gap-2">
-                    <DateRangePicker
-                        v-model:startTime="startTime"
-                        v-model:endTime="endTime"
-                    />
-                </div>
-
-                <div class="mb-2 flex justify-center">
+            <div class="w-full flex flex-col gap-1 px-1 pb-4">
+                <DateRangePicker
+                    v-model:startTime="startTime"
+                    v-model:endTime="endTime"
+                />
+                <div class="flex justify-center">
                     <ClubButton
                         type="primary"
                         text="查詢"
                         @click="getRecords"
                     />
                 </div>
-                <div class="h-96 overflow-auto">
-                    <table
-                        class="table-auto border border-gray-300 text-center text-white"
-                    >
-                        <thead class="bg-[#C1AB9C] sticky top-0">
-                            <tr>
-                                <th
-                                    v-for="(th, index) in tableTh"
-                                    :key="`goldLogTableTh${index}`"
-                                    class="border text-sm p-1 whitespace-nowrap"
+                <div class="h-80 overflow-auto">
+                    <div class="overflow-x-auto min-w-full">
+                        <table
+                            class="table-auto border border-gray-300 text-center text-white"
+                        >
+                            <thead class="bg-[#C1AB9C] sticky top-0">
+                                <tr>
+                                    <th
+                                        v-for="(th, index) in tableTh"
+                                        :key="`goldLogTableTh${index}`"
+                                        class="border text-sm p-1 whitespace-nowrap"
+                                    >
+                                        {{ th }}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr
+                                    v-for="item in records"
+                                    :key="item.type"
+                                    class="border-b text-gray-800"
                                 >
-                                    {{ th }}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white">
-                            <tr
-                                v-for="item in records"
-                                :key="item.type"
-                                class="border-b text-gray-800"
-                            >
-                                <td width="" class="border text-sm p-1">
-                                    {{ item.op_nickname }}
-                                </td>
-                                <td class="border text-sm p-1">
-                                    {{ constant.ClubRecordType[item.type] }}
-                                </td>
-                                <td class="border text-sm p-1">
-                                    {{ formatWithCommas(item.add_amount) }}
-                                </td>
-                                <td class="border text-sm p-1">
-                                    {{ formatWithCommas(item.after_amount) }}
-                                </td>
-                                <td class="border text-sm p-1">
-                                    {{
-                                        format(
-                                            item.create_time,
-                                            'yyyy-MM-dd HH:mm:ss'
-                                        )
-                                    }}
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                                    <td width="" class="border text-sm p-1">
+                                        {{ item.op_nickname }}
+                                    </td>
+                                    <td class="border text-sm p-1">
+                                        {{ constant.ClubRecordType[item.type] }}
+                                    </td>
+                                    <td class="border text-sm p-1">
+                                        {{ formatWithCommas(item.add_amount) }}
+                                    </td>
+                                    <td class="border text-sm p-1">
+                                        {{
+                                            formatWithCommas(item.after_amount)
+                                        }}
+                                    </td>
+                                    <td class="border text-sm p-1">
+                                        {{
+                                            format(
+                                                item.create_time,
+                                                'yyyy-MM-dd HH:mm:ss'
+                                            )
+                                        }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </template>

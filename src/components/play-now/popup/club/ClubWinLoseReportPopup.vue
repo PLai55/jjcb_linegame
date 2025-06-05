@@ -151,13 +151,15 @@ watch(
 <template>
     <BasePopup :title="'輸贏報表'">
         <template #content>
-            <div class="flex flex-col gap-y-1 px-1 pb-4">
+            <div class="w-full flex flex-col gap-1 px-1 pb-4">
                 <DateRangePicker
                     v-model:startTime="startTime"
                     v-model:endTime="endTime"
                 />
                 <template v-if="activeTab === 1">
-                    <div class="flex gap-x-1 items-center justify-between">
+                    <div
+                        class="max-w-430 flex gap-x-2 items-center justify-center"
+                    >
                         <div class="relative">
                             <input
                                 v-model="nicknameInput"
