@@ -61,14 +61,11 @@ onMounted(async () => {
 <template>
     <BasePopup :title="'金庫紀錄'">
         <template #content>
-            <div class="px-3 flex flex-col itemx-center gap-1 pb-4">
-                <div class="flex gap-2">
-                    <DateRangePicker
-                        v-model:startTime="startTime"
-                        v-model:endTime="endTime"
-                    />
-                </div>
-
+            <div class="w-full flex flex-col gap-1 px-1 pb-4">
+                <DateRangePicker
+                    v-model:startTime="startTime"
+                    v-model:endTime="endTime"
+                />
                 <div class="mb-2 flex justify-center">
                     <ClubButton
                         type="primary"
