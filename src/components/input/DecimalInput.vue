@@ -63,6 +63,7 @@ const handleBlur = () => {
                 @input="handleInput"
                 @blur="handleBlur"
                 class="w-full rounded-lg py-2 px-4"
+                inputmode="numeric"
             />
             <input
                 v-bind="$attrs"
