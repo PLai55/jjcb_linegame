@@ -148,6 +148,10 @@ const openWinLoseRepost = () => {
     });
 };
 
+const openGoldLog = () => {
+    open(ClubGoldLogPopup);
+};
+
 onMounted(async () => {
     await getInfo();
     emit('componentLoaded');
@@ -296,7 +300,7 @@ onMounted(async () => {
                             text="金庫紀錄"
                             type="secondary"
                             size="md"
-                            @click="open(ClubGoldLogPopup)"
+                            @click="openGoldLog"
                         />
                     </template>
                     <template v-else>
