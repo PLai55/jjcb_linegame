@@ -95,8 +95,13 @@ onMounted(async () => {
                                     :key="item.type"
                                     class="border-b text-gray-800"
                                 >
-                                    <td width="" class="border text-sm p-1">
-                                        {{ item.op_nickname }}
+                                    <td class="border text-sm p-1">
+                                        {{
+                                            item.type ===
+                                            constant.ClubOperateType.Assign
+                                                ? item.target_nickname
+                                                : item.op_nickname
+                                        }}
                                     </td>
                                     <td class="border text-sm p-1">
                                         {{ constant.ClubRecordType[item.type] }}
