@@ -151,7 +151,7 @@ export default {
         Donate: 4
     },
     ClubRecordType: {
-        1: '會長捐獻',
+        1: '會長存入',
         2: '會長領取',
         3: '會長分配',
         4: '會員捐獻'

@@ -47,7 +47,7 @@ const subListTotal = computed(() => {
     return subClubs.value.reduce(
         (acc, item) => {
             acc.winLose += item.winLose;
-            acc.donate += item.donate_sum;
+            acc.donate += item.donate;
             return acc;
         },
         {
@@ -122,9 +122,8 @@ const searchSubClub = async () => {
                 ) {
                     arr.push({
                         name: d.club_name,
-                        // winLose: d.ya_sum - d.de_sum,
                         winLose: d.de_sum,
-                        donate: d.donate_sum
+                        donate_sum: d.donate_sum
                     });
                 }
                 return arr;
