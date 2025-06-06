@@ -47,7 +47,7 @@ const subListTotal = computed(() => {
     return subClubs.value.reduce(
         (acc, item) => {
             acc.winLose += item.winLose;
-            acc.donate += item.donate;
+            acc.donate += item.donate_sum;
             return acc;
         },
         {
@@ -320,7 +320,7 @@ watch(
                                         {{ formatWithCommas(item.winLose) }}
                                     </td>
                                     <td class="px-4 py-2 border">
-                                        {{ formatWithCommas(item.donate) }}
+                                        {{ formatWithCommas(item.donate_sum) }}
                                     </td>
                                 </tr>
                             </tbody>
