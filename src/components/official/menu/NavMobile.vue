@@ -6,7 +6,7 @@ import {
     playNowItem
 } from '@/router/index.js';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { getVIPImage } from '@/utils/common';
+import { getVIPImage, openPlayNow } from '@/utils/common';
 import { AlignJustify, Mail, X } from 'lucide-vue-next';
 import { ref } from 'vue';
 import { RouterLink } from 'vue-router';
@@ -144,7 +144,7 @@ const openLoginDialog = () => {
                         <li>
                             <button
                                 type="button"
-                                @click="handleMobileLogin()"
+                                @click="openPlayNow()"
                                 class="btn-play-now font-bold font-stretch-90"
                             >
                                 {{ playNowItem[0].label }}

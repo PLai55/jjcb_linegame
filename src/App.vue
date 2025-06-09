@@ -5,12 +5,11 @@ import { ChevronUp } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import { Vue3Lottie } from 'vue3-lottie';
-import { useLineLogin } from './composables/useLineLogin';
+import { openPlayNow } from './utils/common';
 
 const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
-const { handleLogin } = useLineLogin();
 const isReady = ref(false);
 
 const playNowButtonData = ref(null);
@@ -74,7 +73,7 @@ onMounted(async () => {
         v-if="isReady && !inPlayNowPage"
         class="z-10 flex flex-col items-center gap-y-4 fixed bottom-12 right-0 lg:right-8"
     >
-        <div class="h-28 w-28 cursor-pointer" @click="handleLogin">
+        <div class="h-28 w-28 cursor-pointer" @click="openPlayNow">
             <Vue3Lottie :animation-data="playNowButtonData" />
         </div>
         <button
