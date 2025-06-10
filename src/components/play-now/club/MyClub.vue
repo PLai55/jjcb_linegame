@@ -56,6 +56,7 @@ const shareClubInvite = async () => {
         const shareUrl = res.data.data.link;
         const shareTitle = '金金財寶娛樂城'; // 分享標題
         const shareText = `快來看看 金金財寶娛樂城！`; // 分享文字
+
         if (navigator.share) {
             await navigator.share({
                 title: shareTitle,
@@ -63,7 +64,7 @@ const shareClubInvite = async () => {
                 url: shareUrl
             });
         } else {
-            copyString(`${shareText} ${shareUrl}`);
+            copyToClipboard(`${shareText} ${shareUrl}`);
         }
     } catch (error) {
         console.error('分享取消或失敗:', error);
