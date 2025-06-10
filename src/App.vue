@@ -10,8 +10,8 @@ import { useLineLogin } from './composables/useLineLogin';
 const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
-const { handleLogin } = useLineLogin();
 const isReady = ref(false);
+const { handleLogin } = useLineLogin();
 
 const playNowButtonData = ref(null);
 
