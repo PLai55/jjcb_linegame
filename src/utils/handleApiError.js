@@ -36,5 +36,14 @@ export function handleApiError(error) {
         return;
     }
 
+    if (error.status === constant.ResponseCode.ErrorCodeManyRequest) {
+        showReminder(
+            constant.ErrorCodeMessage[
+                constant.ResponseCode.ErrorCodeManyRequest
+            ]
+        );
+        return;
+    }
+
     showReminder(constant.ErrorCodeMessage[error.response.data.code]);
 }
