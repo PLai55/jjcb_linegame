@@ -65,8 +65,9 @@ const getGameLog = async () => {
                         userId: log.user_id,
                         nickName: log.nickname,
                         gameName: log.game_name,
-                        score,
-                        isFree: log.is_free
+                        providerName: log.game_provider_name.toUpperCase(),
+                        isFree: log.is_free,
+                        score
                     };
 
                     acc.list.push(entry);
@@ -175,7 +176,7 @@ onMounted(async () => {
                 class="flex flex-row items-center justify-between text-sm text-[#452201] font-bold text-center"
             >
                 <li class="flex-1 text-center text-[#e9d9ab]">
-                    {{ item.gameName }}
+                    {{ `${item.gameName} - ${item.providerName}` }}
                 </li>
                 <li
                     class="flex-1 text-center"
