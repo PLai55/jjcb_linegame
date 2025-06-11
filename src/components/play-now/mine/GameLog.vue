@@ -66,7 +66,8 @@ const getGameLog = async () => {
                         nickName: log.nickname,
                         gameName: log.game_name,
                         providerName: log.game_provider_name.toUpperCase(),
-                        isFree: log.is_free
+                        isFree: log.is_free,
+                        score
                     };
 
                     acc.list.push(entry);
