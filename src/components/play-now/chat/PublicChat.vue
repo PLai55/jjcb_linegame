@@ -6,12 +6,14 @@ import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
+import { storeToRefs } from 'pinia';
 
 const chatStore = useChatServiceStore();
 const uStore = useUserInfoStore();
 
 const emit = defineEmits(['startPrivateChat']);
 
+const { isMuted, errorMessage } = storeToRefs(chatStore);
 const { scrollToBottom, isSelf } = useChatUtils();
 const { getAvatar } = useAvatarStore();
 const { isAlreadyFriend, addFriend } = useFriendStore();
@@ -220,6 +222,7 @@ onMounted(async () => {
         <div class="mt-2 flex gap-2 input-box">
             <div class="input-area">
                 <input
+                    v-if="!isMuted"
                     v-model="newMessage"
                     type="text"
                     placeholder="輸入訊息..."
@@ -228,9 +231,18 @@ onMounted(async () => {
                     :disabled="!chatStore.isConnected"
                     @keyup.enter="sendPublicMessage"
                 />
+                <input
+                    type="text"
+                    v-else
+                    class="flex-1 px-2 py-1 rounded border"
+                    disabled
+                    :placeholder="errorMessage"
+                />
                 <button
                     @click="sendPublicMessage"
-                    :disabled="!chatStore.isConnected || !newMessage.trim()"
+                    :disabled="
+                        !chatStore.isConnected || !newMessage.trim() || isMuted
+                    "
                 >
                     送出
                 </button>
