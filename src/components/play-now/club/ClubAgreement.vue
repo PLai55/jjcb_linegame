@@ -37,7 +37,7 @@ const agreebtn = async () => {
 };
 </script>
 <template>
-    <div class="px-4 max-h-96 overflow-y-auto pb-20">
+    <div class="px-4 max-h-[80dvh] overflow-y-auto pb-20">
         <div class="gradient-divider-text py-2 my-5">
             <span
                 class="text-white bg-[#B07F61] py-2 px-6 rounded-full inset-shadow-custom"
