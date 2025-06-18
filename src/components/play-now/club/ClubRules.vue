@@ -1,18 +1,4 @@
-<script setup>
-const guildLevels = [
-    { level: 0, maxPeople: '30人', condition: '-' },
-    { level: 1, maxPeople: '40人', condition: '累積達10萬以上' },
-    { level: 2, maxPeople: '50人', condition: '累積達30萬以上' },
-    { level: 3, maxPeople: '60人', condition: '累積達60萬以上' },
-    { level: 4, maxPeople: '70人', condition: '累積達300萬以上' },
-    { level: 5, maxPeople: '80人', condition: '累積達1000萬以上' },
-    { level: 6, maxPeople: '100人', condition: '累積達3000萬以上' },
-    { level: 7, maxPeople: '120人', condition: '累積達4500萬以上' },
-    { level: 8, maxPeople: '150人', condition: '累積達6000萬以上' },
-    { level: 9, maxPeople: '180人', condition: '累積達8000萬以上' },
-    { level: 10, maxPeople: '250人', condition: '累積達1億以上' }
-];
-</script>
+<script setup></script>
 
 <template>
     <div
@@ -67,51 +53,6 @@ const guildLevels = [
                 </ul>
             </div>
         </div>
-        <div class="gradient-divider-text py-2">
-            <span
-                class="text-white bg-[#B07F61] py-2 px-6 rounded-full inset-shadow-custom"
-            >
-                公會等級
-            </span>
-        </div>
-        <table class="table-auto text-center text-white">
-            <thead class="bg-[#C1AB9C]">
-                <tr>
-                    <th
-                        class="px-4 py-1 border border-gray-200 whitespace-nowrap"
-                    >
-                        等級
-                    </th>
-                    <th
-                        class="px-4 py-1 border border-gray-200 whitespace-nowrap"
-                    >
-                        人數上限
-                    </th>
-                    <th class="px-4 py-1 border border-gray-200">
-                        升級條件
-                        <br />
-                        <span class="text-sm">(公會金庫累積金幣)</span>
-                    </th>
-                </tr>
-            </thead>
-            <tbody class="bg-white">
-                <tr
-                    v-for="item in guildLevels"
-                    :key="item.level"
-                    class="text-gray-800"
-                >
-                    <td class="border border-gray-200 px-3 py-2">
-                        {{ item.level }}
-                    </td>
-                    <td class="border border-gray-200 px-3 py-2">
-                        {{ item.maxPeople || '-' }}
-                    </td>
-                    <td class="border border-gray-200 px-3 py-2">
-                        {{ item.condition || '-' }}
-                    </td>
-                </tr>
-            </tbody>
-        </table>
     </div>
 </template>
 
