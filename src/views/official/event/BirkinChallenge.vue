@@ -371,6 +371,16 @@ watch(
             <div
                 class="bg-gradient-purpleBlush border-2 border-lavenderBlush rounded-xl p-4 flex flex-col gap-y-2"
             >
+                <div
+                    class="flex flex-col gap-y-2 items-center px-8 my-4 text-[#0000C6]"
+                >
+                    <span class="text-3xl font-bold">得獎公告</span>
+                    <div class="text-center text-2xl font-bold leading-relaxed">
+                        <p>總積分王得獎者出爐!!</p>
+                        <p>遊戲暱稱：十五少</p>
+                        <p>請得獎者於15日內盡快聯絡客服人員申請領獎相關作業</p>
+                    </div>
+                </div>
                 <template v-if="isLoggin">
                     <div class="flex justify-between items-center px-8">
                         <span
