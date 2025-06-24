@@ -109,6 +109,7 @@ watch(
     ([firstLoad, connected]) => {
         if (firstLoad && connected) {
             getHistoryPubilcMessage();
+            isFirstLoad.value = false;
         }
     },
     { immediate: true }
