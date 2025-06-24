@@ -13,7 +13,7 @@ const uStore = useUserInfoStore();
 
 const emit = defineEmits(['startPrivateChat']);
 
-const { isMuted, errorMessage } = storeToRefs(chatStore);
+const { isMuted, errorMessage, isFirstLoad } = storeToRefs(chatStore);
 const { scrollToBottom, isSelf } = useChatUtils();
 const { getAvatar } = useAvatarStore();
 const { isAlreadyFriend, addFriend } = useFriendStore();
@@ -104,9 +104,9 @@ watch(
 );
 
 onMounted(async () => {
-    if (chatStore.isFirstLoad) {
+    if (isFirstLoad.value) {
         getHistoryPubilcMessage();
-        chatStore.isFirstLoad = false;
+        isFirstLoad.value = false;
     }
     scrollToBottom(messagesContainerRef.value);
 });
