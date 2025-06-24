@@ -2,7 +2,8 @@ import {
     getLineToken,
     getLineUserProfile,
     lineAuth,
-    lineLogin
+    lineLogin,
+    logout
 } from '@/api/account';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import router from '@/router';
@@ -206,11 +207,25 @@ export function useLineLogin() {
         }
     };
 
+    const handleLogout = async () => {
+        try {
+            await logout({
+                amount_free: uStore.officialProfile.amountFree,
+                amount_pay: uStore.officialProfile.amountPay,
+                token: uStore.officialProfile.token,
+                trace_id: ''
+            });
+        } catch (err) {
+            console.err(err);
+        }
+    };
+
     return {
         handleLineCallback,
         handleUserProfile,
         handleMobileLogin,
         handleLineLogin,
-        handleLogin
+        handleLogin,
+        handleLogout
     };
 }
