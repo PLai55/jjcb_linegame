@@ -234,20 +234,9 @@ const send = async () => {
         }
     } catch (error) {
         console.error(error);
-        if (
-            error.response.data.code ===
-            constant.ResponseCode.ErrorCodeErrorPassword
-        ) {
-            await showReminder('密碼錯誤，請重新操作');
-            return;
-        }
-
-        if (
-            error.response.data.code ===
-            constant.ResponseCode.ErrorCodeUserAmountNotEnough
-        ) {
-            await showReminder('持有分數不足');
-            return;
+        const { code } = error.response.data;
+        if (code) {
+            await showReminder(`${constant.ErrorCodeErrorPassword[code]}`);
         }
     } finally {
         hideLoading();
