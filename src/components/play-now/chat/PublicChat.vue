@@ -13,7 +13,8 @@ const uStore = useUserInfoStore();
 
 const emit = defineEmits(['startPrivateChat']);
 
-const { isMuted, errorMessage } = storeToRefs(chatStore);
+const { isMuted, errorMessage, isFirstLoad, isConnected } =
+    storeToRefs(chatStore);
 const { scrollToBottom, isSelf } = useChatUtils();
 const { getAvatar } = useAvatarStore();
 const { isAlreadyFriend, addFriend } = useFriendStore();
@@ -103,11 +104,18 @@ watch(
     }
 );
 
+watch(
+    () => [isFirstLoad.value, isConnected.value],
+    ([firstLoad, connected]) => {
+        if (firstLoad && connected) {
+            getHistoryPubilcMessage();
+            isFirstLoad.value = false;
+        }
+    },
+    { immediate: true }
+);
+
 onMounted(async () => {
-    if (chatStore.isFirstLoad) {
-        getHistoryPubilcMessage();
-        chatStore.isFirstLoad = false;
-    }
     scrollToBottom(messagesContainerRef.value);
 });
 </script>

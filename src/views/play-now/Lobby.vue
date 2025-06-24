@@ -7,10 +7,10 @@ import { useLoading } from '@/composables/useLoading';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { onMounted, ref, watch } from 'vue';
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
-const { handleUserProfile, handleLineCallback } = useLineLogin();
+const { handleUserProfile, handleLineCallback, handleLogout } = useLineLogin();
 const uStore = useUserInfoStore();
 const chatStore = useChatServiceStore();
 const friendStore = useFriendStore();
@@ -34,6 +34,13 @@ const handleGameLoading = (value) => {
     gameLoading.value = value;
 };
 
+const handleUnload = (event) => {
+    event.preventDefault();
+    handleLogout();
+};
+
+window.addEventListener('beforeunload', handleUnload);
+
 onMounted(async () => {
     // 清除localstorage內的token，只存放在session storage
     if (localStorage.getItem('token')) {
@@ -54,6 +61,10 @@ onMounted(async () => {
         chatStore.start();
         friendStore.getFriendList();
     }
+});
+
+onBeforeUnmount(() => {
+    window.removeEventListener('beforeunload', handleUnload);
 });
 </script>
 

@@ -1,5 +1,6 @@
 <script setup>
 import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
+import { useLineLogin } from '@/composables/useLineLogin';
 import { useOrientation } from '@/composables/useOrientation';
 import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -9,6 +10,7 @@ import { RouterView } from 'vue-router';
 
 const { wrapperClass } = useOrientation();
 const { open } = usePoup();
+const { handleLogout } = useLineLogin();
 const { isDuplicateLogin } = storeToRefs(useUserInfoStore());
 
 // 監聽是否有重複登入
