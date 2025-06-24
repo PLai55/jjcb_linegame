@@ -5,7 +5,7 @@ import { useOrientation } from '@/composables/useOrientation';
 import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
-import { onBeforeUnmount, watch } from 'vue';
+import { watch } from 'vue';
 import { RouterView } from 'vue-router';
 
 const { wrapperClass } = useOrientation();
@@ -22,17 +22,6 @@ watch(
         }
     }
 );
-
-const handleUnload = (event) => {
-    event.preventDefault();
-    handleLogout();
-};
-
-window.addEventListener('beforeunload', handleUnload);
-
-onBeforeUnmount(() => {
-    window.removeEventListener('beforeunload', handleUnload);
-});
 </script>
 
 <template>
