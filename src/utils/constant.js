@@ -19,6 +19,9 @@ export default {
         ErrorCodeInviteCodeNotFound: 80,
         ErrorCodeCantBindSelf: 81,
         ErrorCodeTargetNotFriend: 82,
+        ErrrorCodeUserAlreadyJoinClub: 85,
+        ErrorCodeJoinClubFail: 86,
+        ErrorCodeSendGiftDisabled: 91,
         ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
         ErrorCodeCommonFailed: 813, // 通用錯誤碼
@@ -36,16 +39,17 @@ export default {
         ErrorCodeUserNoData: 825, // 沒有資料
         ErrorCodeDatabaseParseRowsFailed: 826, // 資料庫資料解析錯誤
         ErrorCodeDidNotUpdate: 827, // 無法更新資料
-        ErrorCodeUserVipNotEnough: 828 // 用戶VIP等級不夠
+        ErrorCodeUserVipNotEnough: 828, // 用戶VIP等級不夠
+        ErrorCodeUserChatDisabled: 829
     },
     ErrorCodeMessage: {
         9: '帳號無法登入，請與客服聯繫',
         34: '玩家不存在',
         36: '資料錯誤',
-        39: '密碼錯誤',
+        39: '密碼錯誤，請重新操作',
         53: '前一次遊戲未正常退出，請重新進入遊戲',
         55: 'VIP等級不足',
-        72: '餘額不足',
+        72: '持有分數不足',
         76: '暱稱已被使用，請重新輸入',
         77: '字數超過上限，請重新輸入',
         78: '修改資料內含有敏感字詞，請重新輸入',
@@ -53,6 +57,9 @@ export default {
         80: '查無此邀請碼！請確認後重新輸入',
         81: '不能綁定自己，請重新輸入',
         82: '對方不是好友',
+        85: '您已加入公會',
+        86: '目前已申請加入公會，待審核中',
+        91: '禁止贈禮，詳情請洽客服',
         429: '操作過於頻繁，請稍後再試',
         813: '操作錯誤',
         814: '參數解析錯誤',
@@ -69,7 +76,8 @@ export default {
         825: '沒有資料',
         826: '資料庫解析錯誤',
         827: '更新資料失敗',
-        828: 'VIP等級不夠'
+        828: 'VIP等級不夠',
+        829: '您已被禁言，若有疑問請洽客服'
     },
     GameType: {
         All: 0,
@@ -139,5 +147,17 @@ export default {
         Winning: 0,
         BigWinner: 1,
         Rich: 2
+    },
+    ClubOperateType: {
+        Deposit: 1,
+        Withdraw: 2,
+        Assign: 3,
+        Donate: 4
+    },
+    ClubRecordType: {
+        1: '會長存入',
+        2: '會長領取',
+        3: '會長分配',
+        4: '會員捐獻'
     }
 };

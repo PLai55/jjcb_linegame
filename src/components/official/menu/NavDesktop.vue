@@ -1,12 +1,12 @@
 <script setup>
-import { RouterLink } from 'vue-router';
 import {
-    officialMenuItems,
     officialLoginItem,
+    officialMenuItems,
     playNowItem
 } from '@/router/index.js';
-import { openPlayNow, getVIPImage } from '@/utils/common';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { getVIPImage, openPlayNow } from '@/utils/common';
+import { RouterLink } from 'vue-router';
 
 const uStore = useUserInfoStore();
 

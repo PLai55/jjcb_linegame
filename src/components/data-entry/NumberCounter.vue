@@ -43,5 +43,5 @@ watch(
 </script>
 
 <template>
-    <span>{{ formatWithCommas(animatedValue, 2) }}</span>
+    <span :class="$attrs.class">{{ formatWithCommas(animatedValue, 2) }}</span>
 </template>

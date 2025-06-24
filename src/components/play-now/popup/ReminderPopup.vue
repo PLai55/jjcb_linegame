@@ -27,7 +27,7 @@ const confirm = () => {
             <div
                 class="flex flex-col items-center gap-y-6 p-4 text-white text-center"
             >
-                {{ content }}
+                <span v-html="content"></span>
             </div>
         </template>
         <template #footer>

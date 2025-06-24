@@ -3,7 +3,6 @@
 :root,
 html {
     background: #fff;
-    color: #452201;
     font-size: 16px;
     font-family: 'Archivo', 'PingFang TC', 'Noto Sans TC', sans-serif;
 
@@ -83,6 +82,7 @@ body {
 
     .v3dp__popout {
         width: 90% !important;
+        max-width: 430px;
         position: fixed !important;
         left: 50%;
         translate: -50%;

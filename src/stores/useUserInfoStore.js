@@ -22,10 +22,12 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         avatar: '',
         bindInviteCode: '',
         unReadMailCount: 0,
+        clubId: 0,
         isFortuneGold: null,
         isExpiredGift: null,
         isReceviedGift: null,
-        isFirstCharge: null
+        isFirstCharge: null,
+        isClubRights: false
     });
     const lineProfile = reactive({
         userId: '',
@@ -51,6 +53,9 @@ export const useUserInfoStore = defineStore('userInfo', () => {
 
     const isFirstCharge = computed(() => officialProfile.isFirstCharge);
 
+    const hasClub = computed(() => officialProfile.clubId !== 0);
+    const hasClubRights = computed(() => officialProfile.isClubRights);
+
     function setOfficialProfile(newProfile) {
         officialProfile.amountFree = newProfile.amount_free || 0;
         officialProfile.amountPay = newProfile.amount_pay || 0;
@@ -71,6 +76,8 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         officialProfile.avatar = newProfile.avatar || '';
         officialProfile.bindInviteCode = newProfile.bind_invite_code || '';
         officialProfile.unReadMailCount = newProfile.unread_mail_count || 0;
+        officialProfile.clubId = newProfile.club_id || 0;
+        officialProfile.isClubRights = newProfile.is_club_rights ?? false;
     }
 
     function setLineProfile(newProfile) {
@@ -153,6 +160,8 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         hasNewMail,
         newNotify,
         isFirstCharge,
+        hasClub,
+        hasClubRights,
         setOfficialProfile,
         setLineProfile,
         userLogout,

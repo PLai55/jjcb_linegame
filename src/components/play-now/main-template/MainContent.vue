@@ -3,13 +3,14 @@ import * as api from '@/api/game';
 import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Banner from '@/components/play-now/Banner';
+import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import { useLoading } from '@/composables/useLoading';
 import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
-import { computed, nextTick, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 
 import BaseGameIcon from '@/components/play-now/other/GameList/BaseGameIcon.vue';
 import ExperienceTag from '@/components/play-now/other/GameList/ExperienceTag.vue';
@@ -25,13 +26,24 @@ registerChild('banner');
 
 const { open } = usePoup();
 const { isCanPlay, myVIPLevel, goToGame, experienceGame } = useGameList();
-const { officialProfile } = storeToRefs(useUserInfoStore());
+const { officialProfile, isDuplicateLogin } = storeToRefs(useUserInfoStore());
 
 const isLoading = ref(false);
 
 /** 取得遊戲列表 */
 const currentGame = ref(constant.GameTypeList[0]);
 const gameList = ref([]);
+
+const gameTypeList = computed(() => {
+    const passportId = officialProfile.value.passportId;
+
+    if (passportId === 0) {
+        return constant.GameTypeList.filter(
+            (game) => game.type !== constant.GameType.Real
+        );
+    }
+    return constant.GameTypeList;
+});
 
 const currentGameList = computed(() => {
     const type = currentGame.value.type;
@@ -44,6 +56,12 @@ const currentGameList = computed(() => {
     if (type === experienceGame || type === constant.GameType.Electronic) {
         return gameList.value.filter((game) => game.type === type);
     }
+
+    // // 電子遊戲
+    // const electronicGame = constant.GameType.Electronic;
+    // if (type === electronicGame) {
+    //     return gameList.value.filter((game) => game.type === electronicGame);
+    // }
 
     // 棋牌類 顯示棋牌+真人遊戲
     if (type === constant.GameType.Chess) {
@@ -128,6 +146,16 @@ const getChargeStatus = async () => {
     }
 };
 
+// 監聽是否有重複登入
+watch(
+    () => isDuplicateLogin.value,
+    (newValue) => {
+        if (newValue) {
+            open(DuplicateLoginPopup);
+        }
+    }
+);
+
 onMounted(() => {
     isLoading.value = true;
     nextTick(async () => {
@@ -151,7 +179,7 @@ onMounted(() => {
                 class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
             >
                 <li
-                    v-for="(game, index) in constant.GameTypeList"
+                    v-for="(game, index) in gameTypeList"
                     :key="`game__${index}`"
                     class="font-semibold px-2 py-1 text-coffee text-sm cursor-pointer w-fit"
                     :class="{

@@ -42,6 +42,7 @@ function handleBack() {
         backBtnOutAnimate.value = true;
         setTimeout(() => {
             backBtnOutAnimate.value = false;
+            activeIndex.value = 0;
             props.onBack();
         }, 300);
     }
@@ -147,7 +148,7 @@ watch(
 
                     <div
                         v-if="isTitleArray"
-                        class="relative h-[90px] w-full mx-auto flex justify-center items-center gap-2"
+                        class="relative h-[90px] w-full mx-auto flex justify-around items-center gap-2"
                         :style="{ marginTop: `${title ? '20px' : '0'}` }"
                     >
                         <div
@@ -157,7 +158,7 @@ watch(
                                 active: index === activeIndex,
                                 normal: index !== activeIndex
                             }"
-                            class="hover: cursor-pointer"
+                            class="hover: cursor-pointer whitespace-nowrap"
                             @click="setActiveIndex(index)"
                         >
                             <span
@@ -167,12 +168,12 @@ watch(
                                 {{ title }}
                             </span>
                         </div>
-                        <div class="divider absolute bottom-0" />
                     </div>
                 </div>
 
                 <div class="py-4 scroll">
                     <!-- Popup 內容 -->
+
                     <component
                         :is="contentComponent"
                         :activeTabProp="activeIndex"

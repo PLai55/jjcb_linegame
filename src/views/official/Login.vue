@@ -46,15 +46,7 @@ const features = [
             import.meta.url
         ).href
     },
-    {
-        title: '美女主播互動系統，精彩陪玩！',
-        content:
-            '每週特別安排人氣美女直播主陪玩家互動遊戲，線上陪打、輕鬆聊天，讓玩家不僅能享受遊戲樂趣，還能參與各種專屬活動，領取超值直播紅包，享受雙重驚喜！',
-        images: new URL(
-            '@/assets/images/features/features_05.webp',
-            import.meta.url
-        ).href
-    },
+
     {
         title: '機台更新快速，遊戲永遠玩不膩！',
         content:
@@ -226,12 +218,12 @@ onMounted(async () => {
                     data-aos="fade-up"
                     data-aos-delay="150"
                     data-aos-duration="1500"
-                    class="lg:w-3/4 flex flex-col lg:flex-row flex-wrap justify-around mx-auto mt-12"
+                    class="lg:w-3/4 flex flex-col lg:flex-row flex-wrap justify-center mx-auto mt-12"
                 >
                     <li
                         v-for="(feature, index) in features"
                         :key="`feature__${index}`"
-                        class="lg:w-1/3 text-left flex flex-col gap-y-2 p-6"
+                        class="lg:w-1/4 text-left flex flex-col gap-y-2 p-6"
                     >
                         <img class="w-32 h-32" :src="feature.images" alt="" />
                         <h6>{{ feature.title }}</h6>

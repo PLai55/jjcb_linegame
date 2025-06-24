@@ -66,7 +66,11 @@ const requestRankingType = computed(() => {
 });
 
 const playerRankList = ref([]);
-const myRankData = ref({});
+const myRankData = ref({
+    rank: '',
+    game: '',
+    score: 0
+});
 
 async function getRankList() {
     showLoading();
@@ -88,18 +92,6 @@ async function getRankList() {
                         d.Member.split('|');
                     const rank = index + 1; // 名次
 
-                    // 如果有自己的資料 表示有上榜
-                    if (
-                        officialProfile.vip >= 2 &&
-                        userId === officialProfile.userId
-                    ) {
-                        myRankData.value = {
-                            rank,
-                            game,
-                            score: d.Score
-                        };
-                    }
-
                     return {
                         score: d.Score,
                         rank,
@@ -111,6 +103,19 @@ async function getRankList() {
                     };
                 }) || [];
             playerRankList.value = list;
+
+            // 找排行榜內 自己分數最高的資料
+            const myHighestScoreData = playerRankList.value.find(
+                (d) => d.userId === officialProfile.userId
+            );
+
+            if (myHighestScoreData) {
+                myRankData.value = {
+                    rank: myHighestScoreData.rank,
+                    game: myHighestScoreData.game,
+                    score: myHighestScoreData.score
+                };
+            }
 
             if (
                 playerRankList.value.length !== 0 &&

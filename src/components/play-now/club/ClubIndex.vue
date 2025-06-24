@@ -1,0 +1,99 @@
+<script setup>
+import Loading from '@/components/feedback/Loading';
+import ClubRules from '@/components/play-now/club/ClubRules.vue';
+import MyClub from '@/components/play-now/club/MyClub.vue';
+import { useLoading } from '@/composables/useLoading';
+import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
+import { onMounted, ref, watch } from 'vue';
+
+const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
+const { isLoaded, registerChild, setChildLoaded } = useLoading('club', emit);
+
+const loading = ref(true);
+
+const openPopupMidair = (title, component) => {
+    emit('openPopupMidair', title, component, props);
+};
+
+defineOptions({
+    inheritAttrs: false
+});
+
+// 當前選擇的 Tab
+const props = defineProps({
+    activeTabProp: Number,
+    updateTitle: Function,
+    openPopup: Function,
+    navigateToPage: Function,
+    setReturnable: Function
+});
+
+const activeTab = ref(props.activeTabProp);
+
+const register = (tabNumber) => {
+    switch (tabNumber) {
+        case 0:
+            registerChild('MyClub');
+            break;
+        case 1:
+            registerChild('ClubRules');
+            break;
+    }
+};
+
+watch(
+    () => props.activeTabProp,
+    (newVal) => {
+        // 播放按鈕音效
+        if (isSoundsOpen.value) {
+            subMenuBtnSound.currentTime = 0;
+            subMenuBtnSound.play();
+        }
+
+        // 切換頁籤時，一律先顯示 Loading 動畫
+        loading.value = true;
+        // 根據 tab 註冊
+        register(newVal);
+
+        activeTab.value = newVal;
+
+        // 加載完成，立即隱藏 Loading 動畫
+        if (isLoaded.value) {
+            setTimeout(() => {
+                loading.value = false;
+            }, 500);
+        }
+    }
+);
+
+watch(isLoaded, (newValue) => {
+    if (newValue) {
+        setTimeout(() => {
+            loading.value = false;
+        }, 700); // 強制顯示 Loading 動畫，至少播放 700 毫秒
+    }
+});
+
+onMounted(async () => {
+    register(props.activeTabProp);
+});
+</script>
+
+<template>
+    <div class="max-w-430">
+        <div v-if="activeTab === 0">
+            <MyClub
+                @componentLoaded="setChildLoaded('MyClub')"
+                @openPopupMidair="openPopupMidair"
+            />
+        </div>
+        <div v-else-if="activeTab === 1">
+            <ClubRules
+                @componentLoaded="setChildLoaded('ClubRules')"
+                @openPopupMidair="openPopupMidair"
+            />
+        </div>
+    </div>
+
+    <Loading v-if="loading" />
+</template>

@@ -39,7 +39,7 @@ const { isCanPlay, goToGame, experienceGame } = useGameList();
                     !isCanPlay(gameList[0]) &&
                     gameList[0].state === constant.GameState.Enabled
                 "
-                :vip="game.vip"
+                :vip="gameList[0].vip"
             />
         </div>
     </div>

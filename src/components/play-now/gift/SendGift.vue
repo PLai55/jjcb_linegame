@@ -51,6 +51,17 @@ const formattedGiftAmount = computed({
     }
 });
 
+const sendGiftTotalAmount = computed(() => {
+    const baseKeepAmount = 100000;
+    const total =
+        sendGiftInfo.amount -
+        baseKeepAmount -
+        sendGiftInfo.blockAmount -
+        sendGiftInfo.rechargeAmountLimit -
+        sendGiftInfo.todayLimit;
+    return total < 0 ? 0 : total;
+});
+
 const giftAmountFee = computed(() => {
     return giftAmount.value * (sendGiftInfo.fee / 100);
 });
@@ -223,20 +234,9 @@ const send = async () => {
         }
     } catch (error) {
         console.error(error);
-        if (
-            error.response.data.code ===
-            constant.ResponseCode.ErrorCodeErrorPassword
-        ) {
-            await showReminder('密碼錯誤，請重新操作');
-            return;
-        }
-
-        if (
-            error.response.data.code ===
-            constant.ResponseCode.ErrorCodeUserAmountNotEnough
-        ) {
-            await showReminder('持有分數不足');
-            return;
+        const { code } = error.response.data;
+        if (code) {
+            await showReminder(`${constant.ErrorCodeErrorPassword[code]}`);
         }
     } finally {
         hideLoading();
@@ -346,8 +346,8 @@ onMounted(async () => {
             </div>
         </div>
         <div class="element">
-            <div>持有分數總數：</div>
-            <div>{{ formatWithCommas(sendGiftInfo.amount, 2) }}</div>
+            <div>可贈禮總分數：</div>
+            <div>{{ formatWithCommas(sendGiftTotalAmount, 2) }}</div>
         </div>
         <div class="element">
             <div>每日贈禮餘額：</div>
@@ -378,8 +378,8 @@ onMounted(async () => {
             <div>{{ sendGiftInfo.todayCount }}</div>
         </div>
         <div class="element">
-            <div>今日贈禮額度：</div>
-            <div>{{ formatWithCommas(sendGiftInfo.todayLimit, 2) }}</div>
+            <div>不可贈保底金：</div>
+            <div>100,000.00</div>
         </div>
         <div class="w-full flex justify-around mt-2 gap-x-1">
             <GenericBtn

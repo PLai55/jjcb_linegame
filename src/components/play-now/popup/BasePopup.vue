@@ -72,11 +72,12 @@ watch(
                         class="popup-header absolute -top-6 left-1/2 -translate-x-1/2 w-2/3 flex justify-center items-center"
                     >
                         <div
-                            class="title-wrapper flex items-center justify-center"
+                            class="title-wrapper flex gap-x-1 items-center justify-center"
                         >
                             <span class="font-black tracking-wider py-2">
                                 {{ title }}
                             </span>
+                            <slot name="icon"></slot>
                         </div>
                     </div>
                 </div>
@@ -114,9 +115,9 @@ watch(
 </template>
 
 <style scoped>
-.popup *::-webkit-scrollbar {
+/* .popup *::-webkit-scrollbar {
     display: none;
-}
+} */
 /* 背景淡入淡出 */
 .fade-enter-active,
 .fade-leave-active {

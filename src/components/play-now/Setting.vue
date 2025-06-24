@@ -37,9 +37,6 @@ const handleLogout = async () => {
             uStore.userLogout();
             router.push('/play-now/login');
         });
-
-        if (reuslt) {
-        }
     } catch (err) {
         console.error(err);
     }

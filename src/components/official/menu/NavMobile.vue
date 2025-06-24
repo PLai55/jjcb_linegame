@@ -1,16 +1,18 @@
 <script setup>
-import { ref } from 'vue';
-import { AlignJustify, X, Mail } from 'lucide-vue-next';
-import { RouterLink } from 'vue-router';
+import { useLineLogin } from '@/composables/useLineLogin';
 import {
-    officialMenuItems,
     officialLoginItem,
+    officialMenuItems,
     playNowItem
 } from '@/router/index.js';
-import { openPlayNow, getVIPImage } from '@/utils/common';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { getVIPImage } from '@/utils/common';
+import { AlignJustify, Mail, X } from 'lucide-vue-next';
+import { ref } from 'vue';
+import { RouterLink } from 'vue-router';
 
 const uStore = useUserInfoStore();
+const { handleMobileLogin } = useLineLogin();
 
 const props = defineProps(['modelValue']);
 const emit = defineEmits(['update:modelValue']);
@@ -142,7 +144,7 @@ const openLoginDialog = () => {
                         <li>
                             <button
                                 type="button"
-                                @click="openPlayNow"
+                                @click="handleMobileLogin()"
                                 class="btn-play-now font-bold font-stretch-90"
                             >
                                 {{ playNowItem[0].label }}

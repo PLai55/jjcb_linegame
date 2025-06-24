@@ -5,6 +5,7 @@
 <script setup>
 import activities from '@/assets/images/play-now/icon-bottom-activities.webp';
 import chat from '@/assets/images/play-now/icon-bottom-chat.webp';
+import club from '@/assets/images/play-now/icon-bottom-club.webp';
 import gift from '@/assets/images/play-now/icon-bottom-gift.webp';
 import mail from '@/assets/images/play-now/icon-bottom-mail.webp';
 import profile from '@/assets/images/play-now/icon-bottom-profile.webp';
@@ -33,15 +34,10 @@ const iconSource = computed(() => {
         chat: chat,
         profile: profile,
         shop: shop,
-        mail: mail
+        mail: mail,
+        club: club
     };
 
     return sources[props.target];
 });
 </script>
-
-<style scoped>
-.deactive {
-    filter: brightness(0.8);
-}
-</style>

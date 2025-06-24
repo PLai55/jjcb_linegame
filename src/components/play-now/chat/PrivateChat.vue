@@ -20,7 +20,8 @@ const chatStore = useChatServiceStore();
 const userStore = useUserInfoStore();
 
 const { isAlreadyFriend, addFriend } = useFriendStore();
-const { messages, currentPrivateMessage } = storeToRefs(chatStore);
+const { messages, currentPrivateMessage, isMuted, errorMessage } =
+    storeToRefs(chatStore);
 
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
@@ -91,8 +92,6 @@ const openPrivateChat = (channelObj) => {
 
 // 關閉私訊
 const closePrivateChat = () => {
-    // console.log(' closePrivateChat 開始執行');
-
     if (currentPrivateMessage.value.channelId) {
         const payload = {
             id: 'CWCT_LEAVETO',
@@ -104,17 +103,6 @@ const closePrivateChat = () => {
     }
 
     if (readUnknownMessageId.value) {
-        // console.log(' 移除訊息 timestamp:', readUnknownMessageId.value);
-        // messages.value.unknownMessages.forEach((msg) => {
-        //     console.log(
-        //         ' comparing:',
-        //         msg.timestamp || msg.timstamp,
-        //         '===',
-        //         readUnknownMessageId.value,
-        //         (msg.timestamp || msg.timstamp) === readUnknownMessageId.value
-        //     );
-        // });
-
         messages.value.unknownMessages = messages.value.unknownMessages.filter(
             (msg) =>
                 (msg.timestamp || msg.timstamp) !== readUnknownMessageId.value
@@ -157,11 +145,6 @@ const showUserOptions = (message, index) => {
 const closeUserOptions = () => {
     showFriendPopup.value = false;
     activeIndex.value = null;
-};
-
-const getPageData = (num) => {
-    page.value = page.value + num;
-    getChatList();
 };
 
 const getChatList = () => {
@@ -336,6 +319,7 @@ onMounted(() => {
             >
                 <div class="input-area">
                     <input
+                        v-if="!isMuted"
                         v-model="newMessage"
                         maxlength="50"
                         type="text"
@@ -348,9 +332,20 @@ onMounted(() => {
                         "
                         @keyup.enter="sendMessage"
                     />
+                    <input
+                        type="text"
+                        v-else
+                        :placeholder="errorMessage"
+                        class="flex-1 px-2 py-1 rounded border"
+                        disabled
+                    />
                     <button
                         @click="sendMessage"
-                        :disabled="!chatStore.isConnected || !newMessage.trim()"
+                        :disabled="
+                            !chatStore.isConnected ||
+                            !newMessage.trim() ||
+                            isMuted
+                        "
                     >
                         送出
                     </button>
@@ -423,26 +418,6 @@ onMounted(() => {
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div
-                        v-if="privateChannelList.length > 10"
-                        class="absolute left-1/2 -translate-x-1/2 bottom-0 flex justify-center items-center gap-x-2"
-                    >
-                        <button
-                            class="bg-gray-400 rounded-full w-6 h-6 text-coffee"
-                            type="button"
-                            @click="getPageData(-1)"
-                            :disabled="page === 1"
-                        >
-                            <
-                        </button>
-                        <button
-                            class="bg-gray-400 rounded-full w-6 h-6 text-coffee"
-                            type="button"
-                            @click="getPageData(1)"
-                        >
-                            >
-                        </button>
                     </div>
                 </div>
             </div>

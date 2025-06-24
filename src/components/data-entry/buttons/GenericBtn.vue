@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { computed, ref } from 'vue';
 
 const btnClickOutAnimate = ref(false);
 const props = defineProps({
@@ -41,6 +41,12 @@ const btnSize = computed(() => {
             fontSize: '15px',
             '--border-color': props.borderColor
         },
+        xs: {
+            width: '70px',
+            height: '38px',
+            fontSize: '16px',
+            '--border-color': props.borderColor
+        },
         mini: {
             width: '100px',
             height: '40px',
@@ -56,6 +62,12 @@ const btnSize = computed(() => {
         medium: {
             width: '240px',
             height: '56px',
+            fontSize: '19px',
+            '--border-color': props.borderColor
+        },
+        fullwidth: {
+            width: '100%',
+            height: '50px',
             fontSize: '19px',
             '--border-color': props.borderColor
         }
@@ -163,7 +175,7 @@ const handleBtnClick = async () => {
                 >
                     <component
                         :is="props.icon"
-                        class="w-fit h-fit mr-[8px]"
+                        class="w-fit h-fit mr-2"
                         :style="iconSize"
                     />
                     {{ text }}

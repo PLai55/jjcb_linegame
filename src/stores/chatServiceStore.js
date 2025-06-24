@@ -10,6 +10,8 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
     const isConnected = ref(false);
     const isFirstLoad = ref(true);
+    const isMuted = ref(false); // 是否禁言
+
     const errorMessage = ref('');
     // 私訊：當前私訊頻道 & 訊息
     const currentPrivateId = ref(null);
@@ -36,13 +38,10 @@ export const useChatServiceStore = defineStore('chatService', () => {
         if (chatServiceWS) return;
 
         const token = uStore.officialProfile.token;
-        const scheme = window.location.protocol === 'http:' ? 'ws' : 'wss';
         const domain = import.meta.env.VITE_CHAT_SERVICE_DOMAIN;
         const wsConnPath = 'chatservice.ws';
 
-        chatServiceWS = new WebSocket(
-            `${scheme}://${domain}/${wsConnPath}?token=${token}`
-        );
+        chatServiceWS = new WebSocket(`${domain}/${wsConnPath}?token=${token}`);
 
         // 開啟連線
         chatServiceWS.onopen = () => {
@@ -301,6 +300,10 @@ export const useChatServiceStore = defineStore('chatService', () => {
             case constant.ResponseCode.ErrorCodeUserOffLine:
                 errorMessage.value = constant.ErrorCodeMessage[code];
                 break;
+            case constant.ResponseCode.ErrorCodeUserChatDisabled:
+                errorMessage.value = constant.ErrorCodeMessage[code];
+                isMuted.value = true;
+                break;
             default:
                 errorMessage.value =
                     constant.ErrorCodeMessage[code] || '未知錯誤';
@@ -311,6 +314,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
     return {
         // state
         isFirstLoad,
+        isMuted,
         isConnected,
         messages,
         currentPrivateId,

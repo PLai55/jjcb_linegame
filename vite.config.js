@@ -21,7 +21,7 @@ import { createHtmlPlugin } from 'vite-plugin-html';
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd());
-    const date = format(new Date(), 'yyyyMMdd');
+    const date = format(new Date(), 'MMddhhmmss');
 
     const buildVersion = `${env.VITE_APP_VERSION}-${date}`;
 
@@ -72,7 +72,7 @@ export default defineConfig(({ mode }) => {
                         : 'index_base.html',
                 inject: {
                     data: {
-                        appVersion: env.VITE_APP_VERSION
+                        appVersion: buildVersion
                     }
                 }
             })
