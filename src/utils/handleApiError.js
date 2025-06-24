@@ -15,6 +15,15 @@ export function handleApiError(error) {
         return;
     }
 
+    if (error.status === constant.ResponseCode.ErrorCodeManyRequest) {
+        showReminder(
+            constant.ErrorCodeMessage[
+                constant.ResponseCode.ErrorCodeManyRequest
+            ]
+        );
+        return;
+    }
+
     if (
         error.response.data.code ===
         constant.ResponseCode.ErrorCodeAccountDisabled

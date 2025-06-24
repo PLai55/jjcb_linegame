@@ -5,7 +5,6 @@ import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useAvatarStore } from '@/stores/useAvatarStore';
-import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
@@ -37,6 +36,14 @@ const assignMember = (member) => {
     step.value = 2;
 };
 
+const validate = () => {
+    if (amount.value > props.cashbox) {
+        showReminder('分配金額不可超過金庫');
+        return false;
+    }
+    return true;
+};
+
 const getMemberList = async () => {
     showLoading();
     try {
@@ -58,6 +65,9 @@ const getMemberList = async () => {
 };
 
 const confirmAssign = async () => {
+    if (!validate()) {
+        return;
+    }
     showLoading();
     try {
         const resp = await cashboxAssignment({

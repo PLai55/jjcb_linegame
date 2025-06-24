@@ -37,7 +37,7 @@ const agreebtn = async () => {
 };
 </script>
 <template>
-    <div class="px-4">
+    <div class="px-4 max-h-[80dvh] overflow-y-auto pb-20">
         <div class="gradient-divider-text py-2 my-5">
             <span
                 class="text-white bg-[#B07F61] py-2 px-6 rounded-full inset-shadow-custom"
@@ -49,7 +49,7 @@ const agreebtn = async () => {
             公會長的權利與義務
         </div>
         <ul
-            class="list-decimal flex flex-col gap-y-2 text-left text-[#EBE5D4] text-xs pl-4"
+            class="list-decimal flex flex-col gap-y-2 text-left text-[#EBE5D4] h-fit text-xs pl-4 overflow-y-auto"
         >
             <li>
                 維持公會名譽與團隊秩序，是公會中權利最大的靈魂人物，但若公會長行為不檢，經查證屬實處以停權者，「金金財寶」有權以副會長或最早加入公會之會員取代該公會會長職務。若無指定之人選則於會長停權起算之七天後，解散該公會組織。
