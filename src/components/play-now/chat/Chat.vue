@@ -1,10 +1,10 @@
 <script setup>
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import FriendsList from '@/components/play-now/chat/FriendsList.vue';
 import PrivateChat from '@/components/play-now/chat/PrivateChat.vue';
 import PublicChat from '@/components/play-now/chat/PublicChat.vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { defineAsyncComponent, onMounted, ref } from 'vue';
-import { showReminder } from '../popup/popupService';
 
 const props = defineProps({
     navigateToPage: Function,
@@ -37,9 +37,13 @@ const showVIPInfo = () => {
 };
 
 async function connectToChat() {
-    const isConnected = await chatStore.restart(3);
-    if (isConnected) {
-        showReminder('連線失敗，請重新連線或聯絡客服');
+    showLoading();
+    try {
+        await chatStore.restart(3);
+    } catch (err) {
+        console.error('error');
+    } finally {
+        hideLoading();
     }
 }
 
