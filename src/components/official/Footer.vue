@@ -19,7 +19,7 @@ import CopyRightInfo from './footer/CopyRightInfo.vue';
         </div>
         <!-- Content -->
         <div
-            class="w-full h-[120%] relative top-0 left-0 -mt-6 flex justify-center items-center flex-col bg-purpleLavender lg:px-28 text-white pt-6"
+            class="w-full h-[120%] relative top-0 left-0 -mt-6 flex justify-center items-center flex-col lg:px-28 text-white pt-6"
         >
             <AboutUsInfo />
             <ClearifyInfo />

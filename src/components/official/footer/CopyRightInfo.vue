@@ -23,10 +23,6 @@ const footerMneuItem = [
         label: '停權列表',
         tab: 'BanList'
     },
-    // {
-    //     label: '下載專區',
-    //     tab: 'Downloads'
-    // },
     {
         label: '申請文件',
         tab: 'Documents'
@@ -35,16 +31,14 @@ const footerMneuItem = [
 </script>
 
 <template>
-    <div
-        class="text-cream w-full flex flex-col xl:flex-row gap-y-3 items-center py-6"
-    >
+    <div class="w-full flex flex-col xl:flex-row gap-y-3 items-center py-6">
         <ul
             class="flex-wrap w-fit text-sm lg:text-base flex justify-center items-center mx-auto gap-y-2"
         >
             <li
                 v-for="(item, index) in footerMneuItem"
                 :key="`footer__${index}`"
-                class="text-cream text-sm px-8"
+                class="text-wine-500 text-sm px-8"
             >
                 <RouterLink
                     :to="{ path: '/service', query: { tab: item.tab } }"
@@ -58,7 +52,7 @@ const footerMneuItem = [
         </ul>
     </div>
     <div class="w-full flex justify-center items-center mb-6">
-        <p class="text-sm flex-1">
+        <p class="text-wine-500 text-sm flex-1">
             Copyright © {{ currentYear }} All right reserved
             <br class="block lg:hidden" />
             金傳科技有限公司 版權所有

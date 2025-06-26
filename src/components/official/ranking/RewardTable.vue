@@ -74,7 +74,7 @@ const otherList = computed(() => {
 <template>
     <div
         v-if="rankListData && rankListData.length"
-        class="official-table bg-gradient-softPurple w-full max-h-[400px] xs:w-3/5 border mx-auto rounded-2xl overflow-auto mb-10"
+        class="official-table bg-gradient-caramel w-full max-h-[400px] xs:w-3/5 border mx-auto rounded-2xl overflow-auto mb-10"
     >
         <div class="py-2 text-2xl text-center text-white">{{ activeWeek }}</div>
         <table class="table-auto w-full text-center text-white">
