@@ -384,7 +384,7 @@ const activePhaseContent = computed(() => {
                                         與行銷通知,並可能用於活動紀錄、報導或宣傳用途。
                                     </li>
                                     <li>
-                                        10.本活動之最終解釋權歸金金財寶娛樂城所有。如有疑問,
+                                        本活動之最終解釋權歸金金財寶娛樂城所有。如有疑問,
                                         <a
                                             href="https://lin.ee/kotW071"
                                             target="_blank"

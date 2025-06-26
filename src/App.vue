@@ -61,7 +61,7 @@ onMounted(async () => {
     >
         <RouterLink
             :to="{
-                name: 'event-birkin'
+                name: 'event-gold'
             }"
         >
             <img
