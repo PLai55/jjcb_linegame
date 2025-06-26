@@ -157,7 +157,7 @@ onMounted(async () => {
             ></div>
         </div>
         <section
-            class="flex flex-col items-center gap-y-60 w-full pt-20 relative bg-maskB bg-no-repeat bg-cover z-10"
+            class="flex flex-col items-center gap-y-60 w-full pt-20 relative bg-no-repeat bg-cover z-10"
         >
             <img
                 data-aos="fade-up"
@@ -187,7 +187,15 @@ onMounted(async () => {
                 </div>
                 <span class="text-2xl text-lightYellow">或</span>
                 <button
-                    class="px-6 py-4 bg-gradient-emerald shadow-custom-glow text-white text-shadow-custom text-2xl rounded-2xl"
+                    class="px-6 py-4 shadow-custom-glow text-wine-500 text-2xl rounded-2xl"
+                    style="
+                        background: linear-gradient(
+                            90deg,
+                            rgba(234, 205, 154, 1) 0%,
+                            rgba(247, 231, 189, 1) 50%,
+                            rgba(234, 205, 154, 1) 100%
+                        );
+                    "
                     tpye="button"
                     @click="openPlayNow"
                 >

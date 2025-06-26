@@ -10,7 +10,7 @@ const model = defineModel();
 </script>
 
 <template>
-    <div class="h-fit bg-gradient-purpleBlush px-4 rounded-xl py-4 xl:py-10">
+    <div class="h-fit bg-wine-gradient px-4 rounded-xl py-4 xl:py-10">
         <ul
             class="flex flex-col justify-start gap-y-8 h-fit rounded-xl px-2 py-4"
         >

@@ -17,7 +17,7 @@ const myRankData = inject('myRankData');
         class="official-table w-full xs:w-3/5 border mx-auto rounded-2xl overflow-hidden mb-10"
     >
         <table
-            class="bg-gradient-softPink table-auto w-full text-center text-white"
+            class="bg-gradient-caramel table-auto w-full text-center text-white"
         >
             <thead>
                 <tr>
