@@ -52,14 +52,12 @@ const week = computed(() => {
     return countdown;
 });
 
-/** 請求 api 的排行榜類型
- *  victories: 常勝排行榜
- *  winner: 大贏家排行榜
- *  rich: 富豪排行榜 */
 const requestRankingType = computed(() => {
     const rankType = {
-        [constant.RankListTab.Winning]: 'victories',
-        [constant.RankListTab.BigWinner]: 'winner',
+        [constant.RankListTab.Recommend]: 'recommend',
+        [constant.RankListTab.Recharge]: 'recharge',
+        [constant.RankListTab.Lucky]: 'lucky',
+        [constant.RankListTab.Victories]: 'victories',
         [constant.RankListTab.Rich]: 'rich'
     };
     return rankType[props.activeTabProp];
