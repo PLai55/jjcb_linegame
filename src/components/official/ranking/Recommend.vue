@@ -1,5 +1,14 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
+import RankingTable from './RankingTable.vue';
+import RewardTable from './RewardTable.vue';
+
+const rewardTheads = ['得獎排名', '暱稱', '累計贏分', '獎勵內容'];
+const rankingTheads = ['目前排名', '累計贏分'];
+
+const { isLoggin } = storeToRefs(useUserInfoStore());
 </script>
 <template>
     <div
@@ -18,11 +27,11 @@ import SectionContent from '@/components/official/event/SectionContent.vue';
                         <br />
                         每兩週結算一次,依據累積推薦積分高低決定排名,還有機會晉級金王總榜前十強!
                     </p>
-                    <!-- <RankingTable
+                    <RankingTable
                         v-if="isLoggin"
                         :table-heads="rankingTheads"
                     />
-                    <RewardTable :table-heads="rewardTheads" /> -->
+                    <RewardTable :table-heads="rewardTheads" />
                 </template>
             </SectionContent>
         </div>

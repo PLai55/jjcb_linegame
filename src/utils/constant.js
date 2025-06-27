@@ -144,9 +144,11 @@ export default {
         Disabled: 2
     },
     RankListTab: {
-        Winning: 0,
-        BigWinner: 1,
-        Rich: 2
+        Recommend: 0,
+        Recharge: 1,
+        Lucky: 2,
+        Victories: 3,
+        Rich: 4
     },
     ClubOperateType: {
         Deposit: 1,

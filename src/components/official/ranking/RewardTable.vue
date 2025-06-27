@@ -29,24 +29,19 @@ const topList = computed(() => {
 
     // 計算獎勵
     const calculateReward = (rank, score) => {
+        console.log(rank);
         switch (rank) {
             case 1:
-                if (rankType.value === constant.RankListTab.Winning) {
+                if (rankType.value === constant.RankListTab.Victories) {
                     return 200000;
-                } else if (rankType.value === constant.RankListTab.BigWinner) {
-                    return ceilTo2Decimal(score * 0.1);
                 }
             case 2:
-                if (rankType.value === constant.RankListTab.Winning) {
+                if (rankType.value === constant.RankListTab.Victories) {
                     return 100000;
-                } else if (rankType.value === constant.RankListTab.BigWinner) {
-                    return ceilTo2Decimal(score * 0.08);
                 }
             case 3:
-                if (rankType.value === constant.RankListTab.Winning) {
+                if (rankType.value === constant.RankListTab.Victories) {
                     return 50000;
-                } else if (rankType.value === constant.RankListTab.BigWinner) {
-                    return ceilTo2Decimal(score * 0.06);
                 }
             default:
                 return null;
