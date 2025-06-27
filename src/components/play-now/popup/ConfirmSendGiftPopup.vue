@@ -6,7 +6,6 @@ import { showReminder } from './popupService';
 import constant from '@/utils/constant';
 import { give } from '@/api/gift';
 import { formatWithCommas } from '@/utils/common';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const props = defineProps({
     sendInfo: {
@@ -16,7 +15,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['refresh']);
-const { updateCoin } = useUserInfoStore();
 
 const isOpen = defineModel();
 
