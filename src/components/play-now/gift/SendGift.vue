@@ -163,6 +163,10 @@ const confirmSendGift = async () => {
             receiver: receiver.value,
             giftAmount: giftAmount.value,
             fee: giftAmountFee.value
+        },
+        onRefresh: async () => {
+            await getInfo();
+            await uStore.updateCoin();
         }
     });
 };
