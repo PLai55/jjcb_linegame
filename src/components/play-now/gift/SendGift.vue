@@ -123,13 +123,6 @@ const validSendGift = async () => {
         return;
     }
 
-    if (uStore.officialProfile.giftStatus !== constant.GiftStatus.enabled) {
-        await showReminder('請先設定贈禮密碼').then(() => {
-            openSetGiftPassword();
-        });
-        return;
-    }
-
     if (giftAmount.value < sendGiftInfo.baseGiftAmount) {
         await showReminder('最低贈禮分數為20,000寶幣，請重新輸入');
         return false;
@@ -207,7 +200,7 @@ onMounted(async () => {
     }
 
     if (props?.pageData?.sender_name) {
-        reciver.value = props.pageData;
+        receiver.value = props.pageData;
     }
 });
 </script>
