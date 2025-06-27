@@ -1,15 +1,5 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { storeToRefs } from 'pinia';
-import EventNote from './EventNote.vue';
-import RankingTable from './RankingTable.vue';
-import RewardTable from './RewardTable.vue';
-
-const rewardTheads = ['得獎排名', '暱稱', '累計贏分', '獎勵內容'];
-const rankingTheads = ['目前排名', '累計贏分'];
-
-const { isLoggin } = storeToRefs(useUserInfoStore());
 </script>
 <template>
     <div
@@ -22,18 +12,49 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
             <SectionContent>
                 <template #content>
                     <p class="pl-8 mb-4 text-lg">
-                        本排行根據本週累積贏分進行排名，活動結算時，前三名玩家將獲得對應名次的寶幣獎勵！
+                        《推薦王榜》是金金財寶娛樂城推出的會員邀請挑戰賽。
                         <br />
-                        高手雲集，競爭激烈！趕緊把握機會，爭取進入排行榜，獲取豐厚獎勵！
+                        玩家只要分享個人專屬推薦碼,邀請朋友完成註冊並儲值滿100元,即可獲得推薦積分。
+                        <br />
+                        每兩週結算一次,依據累積推薦積分高低決定排名,還有機會晉級金王總榜前十強!
                     </p>
-                    <RankingTable
+                    <!-- <RankingTable
                         v-if="isLoggin"
                         :table-heads="rankingTheads"
                     />
-                    <RewardTable :table-heads="rewardTheads" />
+                    <RewardTable :table-heads="rewardTheads" /> -->
                 </template>
             </SectionContent>
         </div>
-        <EventNote />
+
+        <div class="flex flex-col text-left">
+            <span class="text-3xl font-bold pl-8">注意事項</span>
+            <SectionContent>
+                <template #content>
+                    <ul class="list-disc text-lg pl-8 leading-loose">
+                        <li>
+                            被推薦者須在活動期間內首次綁定推薦碼,並完成儲值 100
+                            元。
+                        </li>
+                        <li>每位新用戶僅能計入一次有效推薦積分。</li>
+                        <li>若積分相同,將以達成時間排序,先完成者優先排名。</li>
+                        <li>
+                            排行榜每日 00:00 更新,每兩週一 00:00
+                            結算與重置新一輪數據。
+                        </li>
+                        <li>
+                            禁止使用假帳號、重複設備、異常 IP
+                            等違規行為,經查證將取消參賽與得獎資格。
+                        </li>
+                        <li>
+                            活動獎勵將於結算後依序發送至遊戲信箱,請注意查收。
+                        </li>
+                        <li>
+                            娛樂城保留活動最終解釋權,若發現異常行為(如大量人頭帳號、異常IP、同設備註冊等),平台有權取消獎勵並凍結相關帳號。
+                        </li>
+                    </ul>
+                </template>
+            </SectionContent>
+        </div>
     </div>
 </template>
