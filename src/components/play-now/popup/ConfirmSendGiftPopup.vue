@@ -6,6 +6,7 @@ import { showReminder } from './popupService';
 import constant from '@/utils/constant';
 import { give } from '@/api/gift';
 import { formatWithCommas } from '@/utils/common';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const props = defineProps({
     sendInfo: {
@@ -13,6 +14,9 @@ const props = defineProps({
         required: true
     }
 });
+
+const emit = defineEmits(['refresh']);
+const { updateCoin } = useUserInfoStore();
 
 const isOpen = defineModel();
 
@@ -27,8 +31,7 @@ const send = async () => {
         const { code } = result.data;
         if (code === constant.ResponseCode.Success) {
             await showReminder('贈禮成功！').then(async () => {
-                await uStore.updateCoin();
-                await getInfo();
+                emit('refresh');
                 isOpen.value = false;
             });
         }
