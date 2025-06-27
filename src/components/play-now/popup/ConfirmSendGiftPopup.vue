@@ -20,9 +20,8 @@ const send = async () => {
     try {
         showLoading();
         const result = await give({
-            amount_pay: giftAmount.value * 1,
-            nickname: reciver.value.friend_nickname,
-            password: giftPassword.value
+            amount_pay: props.sendInfo.giftAmount * 1,
+            nickname: props.sendInfo.receiver
         });
 
         const { code } = result.data;
@@ -30,6 +29,7 @@ const send = async () => {
             await showReminder('贈禮成功！').then(async () => {
                 await uStore.updateCoin();
                 await getInfo();
+                isOpen.value = false;
             });
         }
     } catch (error) {
