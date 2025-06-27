@@ -1,15 +1,5 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { storeToRefs } from 'pinia';
-import EventNote from './EventNote.vue';
-import RankingTable from './RankingTable.vue';
-import RewardTable from './RewardTable.vue';
-
-const rewardTheads = ['得獎排名', '暱稱', '累計贏分', '獎勵內容'];
-const rankingTheads = ['目前排名', '累計贏分'];
-
-const { isLoggin } = storeToRefs(useUserInfoStore());
 </script>
 <template>
     <div
@@ -22,18 +12,46 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
             <SectionContent>
                 <template #content>
                     <p class="pl-8 mb-4 text-lg">
-                        本排行根據本週累積贏分進行排名，活動結算時，前三名玩家將獲得對應名次的寶幣獎勵！
+                        《儲值榜》是金金財寶娛樂城推出的儲值挑戰賽。
                         <br />
-                        高手雲集，競爭激烈！趕緊把握機會，爭取進入排行榜，獲取豐厚獎勵！
+                        活動期間內,只要玩家累積實際儲值金額,就能參與排行榜競賽。
+                        <br />
+                        每兩週結算一次,依照總儲值金額進行排名,有機會贏得豐厚獎勵與晉級資格!
                     </p>
-                    <RankingTable
+                    <!-- <RankingTable
                         v-if="isLoggin"
                         :table-heads="rankingTheads"
                     />
-                    <RewardTable :table-heads="rewardTheads" />
+                    <RewardTable :table-heads="rewardTheads" /> -->
                 </template>
             </SectionContent>
         </div>
-        <EventNote />
+        <div class="flex flex-col text-left">
+            <span class="text-3xl font-bold pl-8">注意事項</span>
+            <SectionContent>
+                <template #content>
+                    <ul class="list-disc text-lg pl-8 leading-loose">
+                        <li>
+                            僅計入活動期間內實際入帳之儲值金額,不含贈點或其他活動加碼。
+                        </li>
+                        <li>
+                            若儲值金額相同,則依完成時間排序,先達成者優先排名。
+                        </li>
+                        <li>
+                            排行榜每日 00:00 更新,每兩週一 00:00 結算並重置。
+                        </li>
+                        <li>
+                            嚴禁使用非法代儲、人頭帳號等手段參賽,平台保有審查與取消資格之權利。
+                        </li>
+                        <li>
+                            活動獎勵將於結算後依序發送至遊戲信箱,請注意查收。
+                        </li>
+                        <li>
+                            娛樂城保留活動最終解釋權,若發現異常行為(如大量人頭帳號、異常IP、同設備註冊等),平台有權取消獎勵並凍結相關帳號。
+                        </li>
+                    </ul>
+                </template>
+            </SectionContent>
+        </div>
     </div>
 </template>
