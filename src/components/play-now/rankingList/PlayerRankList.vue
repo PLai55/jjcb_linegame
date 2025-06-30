@@ -5,7 +5,6 @@ import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas, getVIPImage } from '@/utils/common';
-import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, inject, markRaw } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
@@ -48,14 +47,8 @@ const { officialProfile } = storeToRefs(useUserInfoStore());
 const chatStore = useChatServiceStore();
 
 const rankingItem = computed(() => {
-    switch (props.activeTab) {
-        case constant.RankListTab.Winning:
-            return '累計贏分';
-        case constant.RankListTab.BigWinner:
-            return '單筆最大贏分';
-        case constant.RankListTab.Rich:
-            return '寶幣餘額';
-    }
+    const rankItem = ['累計贏分', '單筆最大贏分', '寶幣餘額'];
+    return rankItem[props.activeTab];
 });
 
 const topList = computed(() => {
