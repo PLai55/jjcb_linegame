@@ -137,6 +137,11 @@ const validSendGift = async () => {
         return false;
     }
 
+    if (sendGiftTotalAmount.value <= 0) {
+        await showReminder('您目前的贈禮分數不足');
+        return false;
+    }
+
     if (!receiver.value) {
         await showReminder('請選擇收禮玩家');
         return false;
