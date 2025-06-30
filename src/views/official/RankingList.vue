@@ -14,6 +14,7 @@ import {
     ref,
     watch
 } from 'vue';
+import { useRoute } from 'vue-router';
 
 const rankTypeList = [
     {
@@ -81,8 +82,13 @@ const rankTypeList = [
 const timer = ref(2);
 const { reset, reminderTime } = useCountdown(timer.value);
 
-const activePhase = ref(rankTypeList[0].step);
-const currentRank = computed(() => rankTypeList[activePhase.value]);
+const route = useRoute();
+const tab = route.query.tab;
+const activePhase = ref(tab ? Number(tab) : rankTypeList[0].step);
+
+const currentRank = computed(() =>
+    rankTypeList.find((item) => item.step === Number(activePhase.value))
+);
 const currentRankType = computed(() => currentRank.value.type);
 
 const rankListData = ref([]);
@@ -180,9 +186,11 @@ async function getRankList() {
 
 watch(
     () => [currentRank.value, timeSepc.value],
-    async () => {
-        await getRankList();
-        reset(timer.value);
+    async ([newRank]) => {
+        if (newRank) {
+            await getRankList();
+            reset(timer.value);
+        }
     },
     { immediate: true }
 );
@@ -235,7 +243,7 @@ watch(
                 </button>
             </div>
             <!-- 排行榜內容 -->
-            <div>
+            <div v-if="currentRank">
                 <component :is="currentRank.component" />
             </div>
         </div>
