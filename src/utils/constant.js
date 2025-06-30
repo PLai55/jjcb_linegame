@@ -152,12 +152,14 @@ export default {
         Deposit: 1,
         Withdraw: 2,
         Assign: 3,
-        Donate: 4
+        Donate: 4,
+        ViceAllocation: 5
     },
     ClubRecordType: {
         1: '會長存入',
         2: '會長領取',
         3: '會長分配',
-        4: '會員捐獻'
+        4: '會員捐獻',
+        5: '副會長分配'
     }
 };
