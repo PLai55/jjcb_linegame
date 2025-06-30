@@ -204,7 +204,7 @@ watch(
                         'bg-[#4e151a] text-[#7F7C7B]': rank.isLock
                     }"
                     class="px-8 py-2 rounded-lg shadow-xl disabled:bg-gray-400"
-                    :disabled="isButtonDisable"
+                    :disabled="isButtonDisable && activePhase !== rank.step"
                     @click="activePhase = rank.step"
                 >
                     {{ rank.name }}
@@ -217,7 +217,7 @@ watch(
                     :class="[
                         activeWeek === '上週' ? 'bg-[#9b2c33]' : 'bg-[#d1ab7c]'
                     ]"
-                    :disabled="isButtonDisable"
+                    :disabled="isButtonDisable && activeWeek !== '上週'"
                     @click="changeWeek('上週')"
                 >
                     上週
@@ -228,7 +228,7 @@ watch(
                     :class="[
                         activeWeek === '本週' ? 'bg-[#9b2c33]' : 'bg-[#d1ab7c]'
                     ]"
-                    :disabled="isButtonDisable"
+                    :disabled="isButtonDisable && activeWeek !== '本週'"
                     @click="changeWeek('本週')"
                 >
                     本週
