@@ -235,9 +235,7 @@ onMounted(async () => {
                         >
                             <span class="font-bold text-3xl">受邀列表</span>
                             <small class="text-base">
-                                {{
-                                    `(邀請獎勵領取次數： ${inviteCount}  / 20)`
-                                }}
+                                {{ `（邀請成功次數：${inviteCount}）` }}
                             </small>
                         </div>
                     </div>
