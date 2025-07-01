@@ -3,8 +3,6 @@ import EventNote from '@/components/official/event/EventNote.vue';
 import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
-import RankingTable from './RankingTable.vue';
-import RewardTable from './RewardTable.vue';
 
 const rewardTheads = ['得獎排名', '暱稱', '寶幣餘額'];
 const rankingTheads = ['目前排名', '寶幣餘額'];
@@ -24,11 +22,12 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
                     <p class="pl-8 mb-4 text-lg">
                         本排行根據目前寶幣錢包餘額進行排名！
                     </p>
-                    <RankingTable
+                    <p class="text-2xl text-center">排行榜調整中，敬請期待!</p>
+                    <!-- <RankingTable
                         v-if="isLoggin"
                         :table-heads="rankingTheads"
                     />
-                    <RewardTable :table-heads="rewardTheads" />
+                    <RewardTable :table-heads="rewardTheads" /> -->
                 </template>
             </SectionContent>
         </div>

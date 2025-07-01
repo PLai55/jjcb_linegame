@@ -5,6 +5,7 @@ import SectionContent from '@/components/official/event/SectionContent.vue';
 import Table from '@/components/official/event/Table.vue';
 import Pagination from '@/components/official/Pagination.vue';
 import { useClipboard } from '@/composables/useClipboard';
+import router from '@/router';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
@@ -100,7 +101,7 @@ const eventPhase = reactive([
 
 const { getAvatar } = useAvatarStore();
 const { copyToClipboard } = useClipboard();
-const { isLoggin, officialProfile } = storeToRefs(useUserInfoStore());
+const { isLoggin, officialProfile, dialog } = storeToRefs(useUserInfoStore());
 
 const activePhase = ref(null);
 const bindInviteCode = ref(officialProfile.value.bindInviteCode);
@@ -166,6 +167,14 @@ async function submitBindInviteCode() {
         alert(`${constant.ErrorCodeMessage[errorCode]}`);
     }
 }
+
+const goPersonCenter = () => {
+    if (isLoggin.value) {
+        router.push('/personal-center');
+    } else {
+        dialog.value.register = true;
+    }
+};
 
 onMounted(async () => {
     if (isLoggin.value) {
@@ -282,35 +291,175 @@ onMounted(async () => {
                     </SectionContent>
                 </template>
                 <div class="flex flex-col gap-y-2 text-left pb-4">
-                    <div>
+                    <div class="flex flex-col text-left">
+                        <span class="text-3xl font-bold pl-8">活動簡介</span>
+                        <SectionContent>
+                            <template #content>
+                                <p class="text-lg">
+                                    《推薦王榜》是金金財寶娛樂城推出的會員邀請挑戰賽。玩家只要分享專屬推薦碼,邀請朋友完成註冊與儲值滿100元,即可獲得推薦積分。每期榜單結束時將依據推薦積分高低決定排名,贏得寶幣獎勵與金王積分,並有機會晉級總榜前十強!
+                                </p>
+                                <ul
+                                    class="list-disc text-lg pl-8 leading-loose"
+                                >
+                                    <li>
+                                        推薦王榜:分享專屬推薦碼,新用戶綁定並儲值滿100元即計一分;榜上20名贈送鉅額寶幣(不限定上榜積分)
+                                    </li>
+                                    <li>第一名: (待公開,敬請期待)</li>
+                                    <li>第二名: (待公開,敬請期待)</li>
+                                    <li>第三名: (待公開,敬請期待)</li>
+                                    <li>第4名到第10名: (待公開,敬請期待)</li>
+                                    <li>第11名到第20名: (待公開,敬請期待)</li>
+                                </ul>
+                            </template>
+                        </SectionContent>
+                    </div>
+
+                    <div class="flex flex-col text-left">
+                        <span class="text-3xl font-bold pl-8">參加資格</span>
+                        <SectionContent>
+                            <template #content>
+                                <div
+                                    class="w-2/3 bg-gradient-caramel border mx-auto rounded-2xl overflow-hidden mb-10"
+                                >
+                                    <table
+                                        class="table-auto w-full text-center text-white"
+                                    >
+                                        <thead>
+                                            <tr>
+                                                <th
+                                                    class="border-r border-white py-3 font-bold text-xl"
+                                                >
+                                                    身分
+                                                </th>
+                                                <th
+                                                    class="border-r border-white py-3 font-bold text-xl"
+                                                >
+                                                    條件說明
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td
+                                                    class="border-r border-t border-white py-3 text-lg text-shadow-md"
+                                                >
+                                                    推薦人
+                                                </td>
+                                                <td
+                                                    class="border-r border-t border-white py-3 text-lg text-shadow-md"
+                                                >
+                                                    被推薦人
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td
+                                                    class="border-r border-t border-white text-lg text-shadow-md"
+                                                >
+                                                    已註冊之有效會員帳號(無停權紀錄)
+                                                </td>
+                                                <td
+                                                    class="border-t border-white text-lg text-shadow-md"
+                                                >
+                                                    1.
+                                                    活動期間內尚未輸入過他人推薦碼者（不限第一次遊戲者，尚未綁定過推薦碼即可視為有效人次）
+                                                    <br />
+                                                    2.
+                                                    為階段性計分，到了下一個階段若還想儲值得積分必須用不同的未綁定用戶再輸入推薦碼幫推薦人累積積分
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                        </SectionContent>
+                    </div>
+
+                    <div class="flex flex-col text-left">
+                        <span class="text-3xl font-bold pl-8">活動內容</span>
+                        <SectionContent>
+                            <template #content>
+                                <span class="text-lg">📝 推薦流程</span>
+                                <ul
+                                    class="list-decimal text-lg pl-8 leading-loose"
+                                >
+                                    <li>
+                                        推薦人登入【金金財寶娛樂城官網】→ 前往
+                                        <a
+                                            class="cursor-pointer underline text-indigo-500"
+                                            @click="goPersonCenter"
+                                        >
+                                            「帳號中心」
+                                        </a>
+                                        → 取得專屬推薦碼。
+                                    </li>
+                                    <li>
+                                        分享推薦碼給親友(不限方式:社群、LINE、口頭皆可)。
+                                    </li>
+                                    <li>
+                                        (被推薦人註冊帳號) →
+                                        登入後前往「帳號設定」→ 輸入推薦碼 →
+                                        儲值達100元(可累計儲值達標)即為有效推薦。
+                                    </li>
+                                </ul>
+                                <span class="text-lg">🎯 積分認定</span>
+                                <ul
+                                    class="list-disc text-lg pl-8 leading-loose"
+                                >
+                                    <li>
+                                        每一位成功被推薦者(符合綁碼(推薦碼)+儲值條件):+1積分
+                                    </li>
+                                    <li>
+                                        每期排行榜將依據積分排序,於活動結束後公布排名。
+                                    </li>
+                                    <li>每日排行榜資訊於中午 12:00 自動更新</li>
+                                </ul>
+                                <span class="text-lg">
+                                    📌 有效推薦條件需同時符合以下三點:
+                                </span>
+                                <ul
+                                    class="list-decimal text-lg pl-8 leading-loose"
+                                >
+                                    <li>尚未輸入過推薦碼</li>
+                                    <li>成功綁定推薦碼(僅限一次,不可更改)</li>
+                                    <li>
+                                        在活動期內完成最低儲值金額滿新台幣100元(可分次儲值)
+                                    </li>
+                                </ul>
+                            </template>
+                        </SectionContent>
+                    </div>
+
+                    <div class="flex flex-col text-left">
                         <span class="text-3xl font-bold pl-8">
                             活動時程與榜單統計
                         </span>
+                        <SectionContent>
+                            <template #content>
+                                <ul
+                                    class="list-disc text-lg pl-8 leading-loose"
+                                >
+                                    <li>
+                                        每期活動時間:依主活動公告為準(如
+                                        7/1–7/14、7/15–7/31 等)
+                                    </li>
+                                    <li>
+                                        每期結束後隔日統計數據、核對有效帳號與儲值狀態,並於3日內公布榜單
+                                    </li>
+                                    <li>
+                                        新一期榜單開始後積分將歸零重新計算,舊期成績不遞延
+                                    </li>
+                                    <li>
+                                        每期榜單將於該賽段結束後2天,中午12:00 -
+                                        13:00公告於官網及社 群媒體
+                                    </li>
+                                </ul>
+                                <p class="text-lg">
+                                    ✅舉例:7/1–7/14賽段,於7/16中午12:00 -
+                                    13:00公告。
+                                </p>
+                            </template>
+                        </SectionContent>
                     </div>
-                    <SectionContent>
-                        <template #content>
-                            <ul class="list-disc text-lg pl-8 leading-loose">
-                                <li>
-                                    每期活動時間:依主活動公告為準(如
-                                    7/1–7/14、7/15–7/31 等)
-                                </li>
-                                <li>
-                                    每期結束後隔日統計數據、核對有效帳號與儲值狀態,並於3日內公布榜單
-                                </li>
-                                <li>
-                                    新一期榜單開始後積分將歸零重新計算,舊期成績不遞延
-                                </li>
-                                <li>
-                                    每期榜單將於該賽段結束後2天,中午12:00 -
-                                    13:00公告於官網及社 群媒體
-                                </li>
-                            </ul>
-                            <p class="text-lg">
-                                ✅舉例:7/1–7/14賽段,於7/16中午12:00 -
-                                13:00公告。
-                            </p>
-                        </template>
-                    </SectionContent>
 
                     <div class="flex flex-col text-left">
                         <span class="text-3xl font-bold pl-8">注意事項</span>
@@ -377,8 +526,12 @@ onMounted(async () => {
                                             <li>
                                                 ✅ 舉例:推薦 20
                                                 人,且每人單筆儲值超過(含) 100
-                                                元,你就可以額外 賺到
-                                                5萬4000寶幣!
+                                                元,你就可以額外賺到5萬4000寶幣!
+                                            </li>
+                                            <li>
+                                                ✅ 舉例:推薦 20 人,且每人儲值滿
+                                                1000 元,你就可以額外賺到
+                                                11萬4000寶幣!
                                             </li>
                                             <li>
                                                 🎁 推薦就送,最高可賺 8,200
@@ -397,8 +550,7 @@ onMounted(async () => {
                                             :table-data="eventTable[0]"
                                         />
                                         <p>
-                                            ＊推薦加碼寶幣獎勵上限為20位好友,第21位以上雖仍可綁定推薦碼與參加排行榜,但無額
-                                            外推薦寶幣回饋。
+                                            *推薦加碼寶幣獎勵上限為20位好友,第21位以上雖仍可綁定推薦碼與參加排行榜,但無額外推薦寶幣回饋。
                                         </p>
                                     </div>
                                     <div class="flex flex-col gap-y-8">
