@@ -1,14 +1,11 @@
 <script setup>
-import constant from '@/utils/constant';
 import { computed } from 'vue';
 
 const props = defineProps({
     activeTabProp: Number
 });
 
-const isWinningList = computed(
-    () => props.activeTabProp === constant.RankListTab.Winning
-);
+const isWinningList = computed(() => props.activeTabProp === 0);
 </script>
 
 <template>
