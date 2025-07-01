@@ -20,7 +20,7 @@ const uStore = useUserInfoStore();
                 />
             </RouterLink>
             <div class="text-left">
-                <p class="text-xs lg:text-sm">
+                <p class="text-wine-500 text-xs lg:text-sm">
                     ※登入並進行遊戲代表您同意並遵守隱私權條款、會員服務條款、遊戲管理規章
                     本遊戲情節涉及棋牌益智及娛樂，非現金交易賭博，使用者請勿進行非法遊戲幣交易。
                     注意使用時間、避免沉迷。遊戲為免費使用，遊戲另供購買虛擬遊戲幣、物品等付費服務。

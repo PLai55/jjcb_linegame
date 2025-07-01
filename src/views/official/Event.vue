@@ -8,19 +8,24 @@ import { useRoute, useRouter } from 'vue-router';
 
 const eventList = [
     {
-        label: '柏金積分挑戰賽',
-        name: 'BirkinChallenge',
-        path: '/event/BirkinChallenge'
+        label: '名留金金 金王爭霸賽',
+        name: 'gold',
+        path: '/event/gold'
     },
     {
-        label: '喜從天降！週週抽',
-        name: 'WeeklyLottery',
-        path: '/event/WeeklyLottery'
+        label: '推薦王榜!上榜全靠隊友狠',
+        name: 'recommend',
+        path: '/event/recommend'
     },
     {
-        label: '金寶推薦獎勵計畫',
-        name: 'InviteReward',
-        path: '/event/InviteReward'
+        label: '儲值榜! 課長無情稱霸',
+        name: 'charge',
+        path: '/event/charge'
+    },
+    {
+        label: '幸運榜!手氣爆棚歐皇在哪',
+        name: 'lucky',
+        path: '/event/lucky'
     }
 ];
 
@@ -72,7 +77,7 @@ onMounted(async () => {
         <section
             class="2xl:w-4/5 flex flex-col xl:flex-row mx-auto gap-x-4 px-4"
         >
-            <div class="w-full xl:w-1/4 xl:mt-28">
+            <div class="w-full xl:w-1/4 xl:mt-16">
                 <BaseList :list="eventList" v-model="activeEvent" />
             </div>
             <RouterView />

@@ -13,7 +13,7 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
 </script>
 <template>
     <div
-        class="bg-gradient-purpleBlush border-2 border-lavenderBlush rounded-xl p-4 flex flex-col gap-y-2"
+        class="bg-wine-gradient text-white rounded-xl p-4 flex flex-col gap-y-2"
     >
         <div class="flex flex-col gap-y-2 text-left pb-4">
             <div>

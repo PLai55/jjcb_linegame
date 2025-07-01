@@ -110,3 +110,11 @@
 .bg-neonGlow {
     background-image: linear-gradient(115deg, #ff70cd, #ff0663);
 }
+
+.bg-wine-gradient {
+    background: linear-gradient(180deg, #8e0604 0%, #fc7856 50%);
+}
+
+.bg-gradient-caramel {
+    background: linear-gradient(180deg, #e6b990 0%, #976141 50%, #e6b990 100%);
+}

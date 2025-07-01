@@ -1,7 +1,7 @@
 <script setup>
 import { officialInfo } from '@/api/leaderboard';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import EventPharse from '@/components/official/event/EventPharse.vue';
+import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';
@@ -14,13 +14,50 @@ import {
     ref,
     watch
 } from 'vue';
+import { useRoute } from 'vue-router';
 
 const rankTypeList = [
     {
-        name: '常勝排行榜',
-        type: constant.RankListTab.Winning,
-        requestType: 'victories',
+        name: '推薦王榜',
+        type: constant.RankListTab.Recommend,
+        requestType: 'recommend',
         step: 0,
+        isLock: false,
+        component: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/official/ranking/Recommend.vue')
+            )
+        )
+    },
+    {
+        name: '儲值榜',
+        type: constant.RankListTab.Recharge,
+        requestType: 'recharge',
+        step: 1,
+        isLock: false,
+        component: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/official/ranking/Charge.vue')
+            )
+        )
+    },
+    {
+        name: '幸運榜',
+        type: constant.RankListTab.Lucky,
+        requestType: 'lucky',
+        step: 2,
+        isLock: false,
+        component: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/official/ranking/Lucky.vue')
+            )
+        )
+    },
+    {
+        name: '常勝榜',
+        type: constant.RankListTab.Victories,
+        requestType: 'victories',
+        step: 3,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -29,22 +66,10 @@ const rankTypeList = [
         )
     },
     {
-        name: '大贏家排行榜',
-        type: constant.RankListTab.BigWinner,
-        requestType: 'winner',
-        step: 1,
-        isLock: false,
-        component: markRaw(
-            defineAsyncComponent(
-                () => import('@/components/official/ranking/BigWinner.vue')
-            )
-        )
-    },
-    {
-        name: '富豪排行榜',
+        name: '富豪榜',
         type: constant.RankListTab.Rich,
         requestType: 'rich',
-        step: 2,
+        step: 4,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -54,8 +79,16 @@ const rankTypeList = [
     }
 ];
 
-const activePhase = ref(rankTypeList[0].step);
-const currentRank = computed(() => rankTypeList[activePhase.value]);
+const timer = ref(2);
+const { reset, reminderTime } = useCountdown(timer.value);
+
+const route = useRoute();
+const tab = route.query.tab;
+const activePhase = ref(tab ? Number(tab) : rankTypeList[0].step);
+
+const currentRank = computed(() =>
+    rankTypeList.find((item) => item.step === Number(activePhase.value))
+);
 const currentRankType = computed(() => currentRank.value.type);
 
 const rankListData = ref([]);
@@ -63,12 +96,16 @@ const myRankData = ref([]);
 const activeWeek = ref('本週');
 const timeSepc = ref(new Date());
 
+const isButtonDisable = computed(() => reminderTime.value > 0);
+
 provide('rankListData', rankListData);
 provide('myRankData', myRankData);
 provide('currentRankType', currentRankType);
 provide('activeWeek', activeWeek);
 
-function changeWeek(type = '本週') {
+function changeWeek(type) {
+    if (activeWeek.value === type) return;
+
     if (type === '上週') {
         timeSepc.value = getLastWeekSunday(new Date());
         activeWeek.value = '上週';
@@ -149,8 +186,11 @@ async function getRankList() {
 
 watch(
     () => [currentRank.value, timeSepc.value],
-    async () => {
-        await getRankList();
+    async ([newRank]) => {
+        if (newRank) {
+            await getRankList();
+            reset(timer.value);
+        }
     },
     { immediate: true }
 );
@@ -158,39 +198,52 @@ watch(
 <template>
     <section class="w-full lg:w-2/3 mx-auto pt-[200px]">
         <div class="w-full flex flex-col gap-y-2 my-6">
-            <EventPharse
-                :pharse-list="rankTypeList"
-                :is-time-range-event="false"
-                v-model="activePhase"
-            />
+            <div
+                class="text-2xl flex flex-col xl:flex-row justify-around gap-y-4 px-4 xl:gap-y-0"
+            >
+                <button
+                    v-for="(rank, index) in rankTypeList"
+                    :key="`rankBtnIndex__${index}`"
+                    type="button"
+                    :class="{
+                        'bg-[#9b2c33] text-white': activePhase === rank.step,
+                        'bg-[#d1ab7c] text-white':
+                            activePhase !== rank.step && !rank.isLock,
+                        'bg-[#4e151a] text-[#7F7C7B]': rank.isLock
+                    }"
+                    class="px-8 py-2 rounded-lg shadow-xl disabled:bg-gray-400"
+                    :disabled="isButtonDisable && activePhase !== rank.step"
+                    @click="activePhase = rank.step"
+                >
+                    {{ rank.name }}
+                </button>
+            </div>
             <div class="my-2 flex justify-center gap-x-6">
                 <button
                     type="button"
-                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl"
+                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
                     :class="[
-                        activeWeek === '上週'
-                            ? 'bg-royalPurple'
-                            : 'bg-neutral-500'
+                        activeWeek === '上週' ? 'bg-[#9b2c33]' : 'bg-[#d1ab7c]'
                     ]"
+                    :disabled="isButtonDisable && activeWeek !== '上週'"
                     @click="changeWeek('上週')"
                 >
                     上週
                 </button>
                 <button
                     type="button"
-                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl"
+                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
                     :class="[
-                        activeWeek === '本週'
-                            ? 'bg-royalPurple'
-                            : 'bg-neutral-500'
+                        activeWeek === '本週' ? 'bg-[#9b2c33]' : 'bg-[#d1ab7c]'
                     ]"
-                    @click="changeWeek()"
+                    :disabled="isButtonDisable && activeWeek !== '本週'"
+                    @click="changeWeek('本週')"
                 >
                     本週
                 </button>
             </div>
             <!-- 排行榜內容 -->
-            <div>
+            <div v-if="currentRank">
                 <component :is="currentRank.component" />
             </div>
         </div>
