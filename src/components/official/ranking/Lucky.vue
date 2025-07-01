@@ -2,6 +2,8 @@
 import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
+import RankingTable from './RankingTable.vue';
+import RewardTable from './RewardTable.vue';
 
 const rewardTheads = ['得獎排名', '暱稱', '遊戲最大贏分', '獎勵內容'];
 const rankingTheads = ['目前排名', '遊戲最大贏分'];
@@ -26,12 +28,11 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
                         <br />
                         每兩週結算一次,一擊成名、榮登金榜,角逐金王資格!
                     </p>
-                    <p class="text-2xl text-center">排行榜調整中，敬請期待!</p>
-                    <!-- <RankingTable
+                    <RankingTable
                         v-if="isLoggin"
                         :table-heads="rankingTheads"
                     />
-                    <RewardTable :table-heads="rewardTheads" /> -->
+                    <RewardTable :table-heads="rewardTheads" />
                 </template>
             </SectionContent>
         </div>
