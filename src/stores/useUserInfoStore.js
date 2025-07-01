@@ -42,7 +42,10 @@ export const useUserInfoStore = defineStore('userInfo', () => {
     const isDuplicateLogin = ref(false);
 
     const newNotify = reactive({
-        mail: false
+        mail: false,
+        offline: false,
+        relogin: false,
+        reload: false
     });
 
     const hasNewMail = computed(() => officialProfile.unReadMailCount > 0);
@@ -162,6 +165,8 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         isFirstCharge,
         hasClub,
         hasClubRights,
+        newNotify,
+
         setOfficialProfile,
         setLineProfile,
         userLogout,

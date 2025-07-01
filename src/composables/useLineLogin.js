@@ -216,7 +216,7 @@ export function useLineLogin() {
                 trace_id: ''
             });
         } catch (err) {
-            console.err(err);
+            console.error(err);
         }
     };
 

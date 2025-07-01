@@ -1,16 +1,17 @@
 import { showReminder } from '@/components/play-now/popup/popupService';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
 import constant from './constant';
 
 export function handleApiError(error) {
-    const uStore = useUserInfoStore();
+    const { newNotify } = storeToRefs(useUserInfoStore());
     // 重複登入
     if (
         error.response &&
         error.response.data.code === constant.ResponseCode.ErrorCodeErrorJWT
     ) {
-        uStore.isDuplicateLogin = true;
+        newNotify.value.offline = true;
         console.error('重複登入');
         return;
     }

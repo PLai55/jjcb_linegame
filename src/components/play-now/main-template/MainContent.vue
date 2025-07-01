@@ -3,7 +3,6 @@ import * as api from '@/api/game';
 import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Banner from '@/components/play-now/Banner';
-import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import { useLoading } from '@/composables/useLoading';
 import { usePoup } from '@/composables/usePopup';
@@ -18,6 +17,7 @@ import HorizontalGameIcon from '@/components/play-now/other/GameList/HorizontalG
 import Maintain from '@/components/play-now/other/GameList/Maintain.vue';
 import VIPLock from '@/components/play-now/other/GameList/VIPLock.vue';
 import { useGameList } from '@/composables/useGameList';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
 const { registerChild, setChildLoaded } = useLoading('main', emit);
@@ -26,7 +26,8 @@ registerChild('banner');
 
 const { open } = usePoup();
 const { isCanPlay, myVIPLevel, goToGame, experienceGame } = useGameList();
-const { officialProfile, isDuplicateLogin } = storeToRefs(useUserInfoStore());
+const { officialProfile } = storeToRefs(useUserInfoStore());
+const { notify } = storeToRefs(useChatServiceStore());
 
 const isLoading = ref(false);
 
@@ -148,10 +149,11 @@ const getChargeStatus = async () => {
 
 // 監聽是否有重複登入
 watch(
-    () => isDuplicateLogin.value,
-    (newValue) => {
+    () => notify.value.reload,
+    async (newValue) => {
         if (newValue) {
-            open(DuplicateLoginPopup);
+            await getGameList();
+            notify.value.reload = false;
         }
     }
 );
