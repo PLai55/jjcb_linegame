@@ -114,13 +114,14 @@ const otherList = computed(() => {
                         <div
                             class="flex flex-wrap justify-center gap-x-2 items-center"
                         >
-                            <img
+                            待公開，敬請期待
+                            <!-- <img
                                 src="@/assets/images/play-now/icon-coin-01.webp"
                                 alt=""
                             />
                             <span>
                                 {{ formatWithCommas(player.reward) }}
-                            </span>
+                            </span> -->
                         </div>
                     </td>
                 </tr>
