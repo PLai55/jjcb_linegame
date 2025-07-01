@@ -3,8 +3,6 @@ import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import EventNote from './EventNote.vue';
-import RankingTable from './RankingTable.vue';
-import RewardTable from './RewardTable.vue';
 
 const rewardTheads = ['得獎排名', '暱稱', '累計贏分', '獎勵內容'];
 const rankingTheads = ['目前排名', '累計贏分'];
@@ -13,7 +11,7 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
 </script>
 <template>
     <div
-        class="bg-gradient-purpleBlush border-2 border-lavenderBlush rounded-xl p-4 flex flex-col gap-y-2"
+        class="bg-wine-gradient text-white rounded-xl p-4 flex flex-col gap-y-2"
     >
         <div class="flex flex-col gap-y-2 text-left pb-4">
             <div>
@@ -26,11 +24,12 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
                         <br />
                         高手雲集，競爭激烈！趕緊把握機會，爭取進入排行榜，獲取豐厚獎勵！
                     </p>
-                    <RankingTable
+                    <p class="text-2xl text-center">排行榜調整中，敬請期待!</p>
+                    <!-- <RankingTable
                         v-if="isLoggin"
                         :table-heads="rankingTheads"
                     />
-                    <RewardTable :table-heads="rewardTheads" />
+                    <RewardTable :table-heads="rewardTheads" /> -->
                 </template>
             </SectionContent>
         </div>

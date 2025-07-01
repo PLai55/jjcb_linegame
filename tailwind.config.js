@@ -36,7 +36,8 @@ export default {
                 mediumGray: '#9b9b9b',
                 rosewood: '#80496a',
                 chocolateWine: '#522b33',
-                warmBeige: '#a5937e'
+                warmBeige: '#a5937e',
+                'wine-500': '#9C2D33'
             },
             keyframes: {
                 zoomInOut: {
@@ -104,7 +105,7 @@ export default {
                     fontStretch: '90%'
                 },
                 '.text-stroke-title': {
-                    '-webkit-text-stroke': '1.6px #8572a6'
+                    '-webkit-text-stroke': '1.6px #89141a'
                 },
                 '.text-shadow-title': {
                     'text-shadow': '2px 2px 0 #fff8e4'

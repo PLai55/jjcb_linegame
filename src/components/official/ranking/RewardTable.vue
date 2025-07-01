@@ -29,24 +29,19 @@ const topList = computed(() => {
 
     // 計算獎勵
     const calculateReward = (rank, score) => {
+        console.log(rank);
         switch (rank) {
             case 1:
-                if (rankType.value === constant.RankListTab.Winning) {
+                if (rankType.value === constant.RankListTab.Victories) {
                     return 200000;
-                } else if (rankType.value === constant.RankListTab.BigWinner) {
-                    return ceilTo2Decimal(score * 0.1);
                 }
             case 2:
-                if (rankType.value === constant.RankListTab.Winning) {
+                if (rankType.value === constant.RankListTab.Victories) {
                     return 100000;
-                } else if (rankType.value === constant.RankListTab.BigWinner) {
-                    return ceilTo2Decimal(score * 0.08);
                 }
             case 3:
-                if (rankType.value === constant.RankListTab.Winning) {
+                if (rankType.value === constant.RankListTab.Victories) {
                     return 50000;
-                } else if (rankType.value === constant.RankListTab.BigWinner) {
-                    return ceilTo2Decimal(score * 0.06);
                 }
             default:
                 return null;
@@ -74,7 +69,7 @@ const otherList = computed(() => {
 <template>
     <div
         v-if="rankListData && rankListData.length"
-        class="official-table bg-gradient-softPurple w-full max-h-[400px] xs:w-3/5 border mx-auto rounded-2xl overflow-auto mb-10"
+        class="official-table bg-gradient-caramel w-full max-h-[400px] xs:w-3/5 border mx-auto rounded-2xl overflow-auto mb-10"
     >
         <div class="py-2 text-2xl text-center text-white">{{ activeWeek }}</div>
         <table class="table-auto w-full text-center text-white">

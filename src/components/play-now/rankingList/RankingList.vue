@@ -19,6 +19,9 @@ import EventNote from './EventNote.vue';
 import PlayerRankList from './PlayerRankList.vue';
 import Reward from './Reward.vue';
 
+const rankType = ['recommend', 'lucky', 'rich'];
+const officialUrl = import.meta.env.VITE_OFFICIAL_URL;
+
 const props = defineProps({
     activeTabProp: Number
 });
@@ -52,16 +55,7 @@ const week = computed(() => {
     return countdown;
 });
 
-/** 請求 api 的排行榜類型
- *  victories: 常勝排行榜
- *  winner: 大贏家排行榜
- *  rich: 富豪排行榜 */
 const requestRankingType = computed(() => {
-    const rankType = {
-        [constant.RankListTab.Winning]: 'victories',
-        [constant.RankListTab.BigWinner]: 'winner',
-        [constant.RankListTab.Rich]: 'rich'
-    };
     return rankType[props.activeTabProp];
 });
 
@@ -187,10 +181,22 @@ onUnmounted(() => {
         />
         <!-- 排名獎勵 -->
         <Reward
-            v-if="props.activeTabProp !== constant.RankListTab.Rich"
+            v-if="props.activeTabProp !== 1"
             :active-tab-prop="props.activeTabProp"
         />
+        <div v-else class="text-white mt-4">
+            <div class="text-left text-black text-shadow-white">排名獎勵</div>
+            【詳情請至
+            <a
+                :href="`${officialUrl}/ranking-list?tab=2`"
+                target="_blank"
+                class="text-indigo-500 underline"
+            >
+                官網
+            </a>
+            】
+        </div>
         <!-- 注意事項 -->
-        <EventNote />
+        <EventNote :acitve-tab="props.activeTabProp" />
     </div>
 </template>

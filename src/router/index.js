@@ -8,25 +8,27 @@ export const officialMenuItems = [
         name: 'event',
         component: () => import('@/views/official/Event.vue'),
         label: '最新活動',
-        redirect: '/event/BirkinChallenge',
+        redirect: '/event/gold',
         children: [
             {
-                path: 'BirkinChallenge',
-                name: 'event-birkin',
-                component: () =>
-                    import('@/views/official/event/BirkinChallenge.vue')
+                path: 'gold',
+                name: 'event-gold',
+                component: () => import('@/views/official/event/Gold.vue')
             },
             {
-                path: 'WeeklyLottery',
-                name: 'weekly-lottery',
-                component: () =>
-                    import('@/views/official/event/WeeklyLottery.vue')
+                path: 'recommend',
+                name: 'event-recommend',
+                component: () => import('@/views/official/event/Recommend.vue')
             },
             {
-                path: 'InviteReward',
-                name: 'invite-reward',
-                component: () =>
-                    import('@/views/official/event/InviteReward.vue')
+                path: 'charge',
+                name: 'event-charge',
+                component: () => import('@/views/official/event/Charge.vue')
+            },
+            {
+                path: 'lucky',
+                name: 'event-lucky',
+                component: () => import('@/views/official/event/Lucky.vue')
             }
         ]
     },
