@@ -185,6 +185,7 @@ onUnmounted(() => {
             :active-tab-prop="props.activeTabProp"
         />
         <div v-else class="text-white mt-4">
+            <div class="text-left text-black text-shadow-white">排名獎勵</div>
             【詳情請至
             <a
                 :href="`${officialUrl}/ranking-list?tab=2`"

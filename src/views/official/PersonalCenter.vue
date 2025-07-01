@@ -256,7 +256,7 @@ onMounted(async () => {
             </BaseList>
         </div>
         <div
-            class="px-4 py-6 mb-10 bg-gray-800/80 w-full h-full flex flex-col items-center justify-between text-left rounded-xl bg-gradient-purpleBlush"
+            class="px-4 py-6 mb-10 bg-gray-800/80 w-full h-full flex flex-col items-center justify-between text-left rounded-xl bg-wine-gradient text-white"
         >
             <div class="w-full">
                 <span class="font-bold text-3xl lg:text-left">

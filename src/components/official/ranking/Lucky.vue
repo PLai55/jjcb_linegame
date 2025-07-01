@@ -2,8 +2,6 @@
 import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
-import RankingTable from './RankingTable.vue';
-import RewardTable from './RewardTable.vue';
 
 const rewardTheads = ['得獎排名', '暱稱', '遊戲最大贏分', '獎勵內容'];
 const rankingTheads = ['目前排名', '遊戲最大贏分'];
@@ -21,17 +19,19 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
             <SectionContent>
                 <template #content>
                     <p class="pl-8 mb-4 text-lg">
-                        《幸運榜》是金金財寶娛樂城為 VIP玩家設計的爆擊王挑戰賽。
+                        《幸運榜》是金金財寶娛樂城為 VIP
+                        玩家設計的爆擊王挑戰賽。
                         <br />
                         只要在活動期間內,在電子遊戲(老虎機)或捕魚遊戲中達成「單次爆擊中最高獎金金額」,即可入榜爭霸!
                         <br />
                         每兩週結算一次,一擊成名、榮登金榜,角逐金王資格!
                     </p>
-                    <RankingTable
+                    <p class="text-2xl text-center">排行榜調整中，敬請期待!</p>
+                    <!-- <RankingTable
                         v-if="isLoggin"
                         :table-heads="rankingTheads"
                     />
-                    <RewardTable :table-heads="rewardTheads" />
+                    <RewardTable :table-heads="rewardTheads" /> -->
                 </template>
             </SectionContent>
         </div>
