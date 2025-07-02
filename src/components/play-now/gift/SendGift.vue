@@ -1,17 +1,16 @@
 <script setup>
-import { info } from '@/api/gift';
+import { give, info } from '@/api/gift';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { showReminder } from '@/components/play-now/popup/popupService';
-import { usePoup } from '@/composables/usePopup';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, onMounted, reactive, ref } from 'vue';
-import ConfirmSendGiftPopup from '../popup/ConfirmSendGiftPopup.vue';
 
 const props = defineProps({
     navigateToPage: Function,
@@ -23,7 +22,6 @@ const uStore = useUserInfoStore();
 const friendStore = useFriendStore();
 const { getFriendList } = friendStore;
 const { approvedOnlyFriendList } = storeToRefs(friendStore);
-const { open } = usePoup();
 
 const sendGiftInfo = reactive({
     fee: 0,
@@ -38,8 +36,10 @@ const sendGiftInfo = reactive({
 });
 
 const isShowFriendList = ref(false);
-const receiver = ref('');
+const isShowGiftPwd = ref(false);
+const reciver = ref(null);
 const giftAmount = ref(0);
+const giftPassword = ref('');
 
 const formattedGiftAmount = computed({
     get() {
@@ -66,10 +66,7 @@ const giftAmountFee = computed(() => {
     return giftAmount.value * (sendGiftInfo.fee / 100);
 });
 
-const isEnabledSendGift = computed(
-    () => uStore.officialProfile.vip >= 2 && uStore.officialProfile.phone !== ''
-);
-
+const isEnabledSendGift = computed(() => uStore.officialProfile.vip >= 2);
 const isBindPhone = computed(
     () => uStore.officialProfile.vip >= 1 && uStore.officialProfile.phone !== ''
 );
@@ -80,6 +77,37 @@ const openGiftDescription = () => {
         '贈禮說明',
         defineAsyncComponent(() => import('./GiftDescription.vue')),
         null
+    );
+};
+
+// 贈禮密碼設定
+const openGiftPwdView = () => {
+    if (uStore.officialProfile.giftStatus === constant.GiftStatus.enabled) {
+        // 有設定過贈禮密碼
+        openResetGiftPassword();
+    } else {
+        // 沒有設定過贈禮密碼
+        openSetGiftPassword();
+    }
+};
+
+// 重設贈禮密碼
+const openResetGiftPassword = () => {
+    emit(
+        'openPopupMidair',
+        ['贈禮密碼設定', '忘記密碼', '關閉密碼'],
+        defineAsyncComponent(() => import('./ResetGiftPassword.vue')),
+        null
+    );
+};
+
+// 設定贈禮密碼
+const openSetGiftPassword = () => {
+    emit(
+        'openPopupMidair',
+        '設定贈禮密碼',
+        defineAsyncComponent(() => import('./SetGiftPassword.vue')),
+        { navigateToPage: props.navigateToPage }
     );
 };
 
@@ -94,17 +122,7 @@ const openVipInfo = () => {
     );
 };
 
-const handleSelectFriend = (friend) => {
-    receiver.value = friend.friend_nickname;
-    isShowFriendList.value = false;
-};
-
-const handleInput = (e) => {
-    const value = e.target.value.replace(/[^0-9]/g, '');
-    giftAmount.value = value;
-};
-
-const validSendGift = async () => {
+const openGiftPwdPopup = async () => {
     if (!isBindPhone.value) {
         await showReminder('尚未完成手機驗證，請先完成手機驗證').then(() => {
             props.navigateToPage({
@@ -123,6 +141,13 @@ const validSendGift = async () => {
         return;
     }
 
+    if (uStore.officialProfile.giftStatus !== constant.GiftStatus.enabled) {
+        await showReminder('請先設定贈禮密碼').then(() => {
+            openSetGiftPassword();
+        });
+        return;
+    }
+
     if (giftAmount.value < sendGiftInfo.baseGiftAmount) {
         await showReminder('最低贈禮分數為20,000寶幣，請重新輸入');
         return false;
@@ -137,36 +162,96 @@ const validSendGift = async () => {
         return false;
     }
 
-    if (sendGiftTotalAmount.value <= 0) {
-        await showReminder('您目前的贈禮分數不足');
+    if (!reciver.value) {
+        await showReminder('請選擇收禮玩家');
+        return false;
+    }
+    isShowGiftPwd.value = true;
+};
+
+const handleSelectFriend = (friend) => {
+    reciver.value = friend;
+    isShowFriendList.value = false;
+};
+
+const handleInput = (e) => {
+    const value = e.target.value.replace(/[^0-9]/g, '');
+    giftAmount.value = value;
+};
+
+const validSendGift = async () => {
+    if (!giftPassword.value) {
+        await showReminder('請輸入贈禮密碼');
         return false;
     }
 
-    if (!receiver.value) {
-        await showReminder('請選擇收禮玩家');
+    if (
+        giftAmount.value > sendGiftInfo.giftAmountLimit &&
+        sendGiftInfo.giftAmountLimit !== -1
+    ) {
+        await showReminder(
+            '贈送的寶幣數量大於今日可贈禮的寶幣剩餘額度，請重新輸入'
+        ).then(() => {
+            isShowGiftPwd.value = false;
+        });
+        return false;
+    }
+
+    if (
+        giftAmount.value > sendGiftInfo.giftAmountLimit &&
+        sendGiftInfo.giftAmountLimit !== -1
+    ) {
+        await showReminder('贈禮分數不可大於每日贈禮餘額').then(() => {
+            isShowGiftPwd.value = false;
+        });
         return false;
     }
 
     return true;
 };
 
-const confirmSendGift = async () => {
+const send = async () => {
     const isValid = await validSendGift();
     if (!isValid) {
         return;
     }
 
-    open(ConfirmSendGiftPopup, {
-        sendInfo: {
-            receiver: receiver.value,
-            giftAmount: giftAmount.value,
-            fee: giftAmountFee.value
-        },
-        onRefresh: async () => {
-            await getInfo();
-            await uStore.updateCoin();
+    try {
+        isShowGiftPwd.value = false;
+        showLoading();
+        const result = await give({
+            amount_pay: giftAmount.value * 1,
+            nickname: reciver.value.friend_nickname,
+            password: giftPassword.value
+        });
+
+        const { code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('贈禮成功！').then(async () => {
+                await uStore.updateCoin();
+                await getInfo();
+            });
         }
-    });
+    } catch (error) {
+        console.error(error);
+        if (
+            error.response.data.code ===
+            constant.ResponseCode.ErrorCodeErrorPassword
+        ) {
+            await showReminder('密碼錯誤，請重新操作');
+            return;
+        }
+
+        if (
+            error.response.data.code ===
+            constant.ResponseCode.ErrorCodeUserAmountNotEnough
+        ) {
+            await showReminder('持有分數不足');
+            return;
+        }
+    } finally {
+        hideLoading();
+    }
 };
 
 const getInfo = async () => {
@@ -198,6 +283,11 @@ const getInfo = async () => {
     }
 };
 
+const closeSendGiftPasswordPopup = () => {
+    isShowGiftPwd.value = false;
+    giftPassword.value = '';
+};
+
 onMounted(async () => {
     await getFriendList();
     if (isEnabledSendGift.value) {
@@ -205,7 +295,7 @@ onMounted(async () => {
     }
 
     if (props?.pageData?.sender_name) {
-        receiver.value = props.pageData;
+        reciver.value = props.pageData;
     }
 });
 </script>
@@ -225,12 +315,10 @@ onMounted(async () => {
                 @click.stop="isShowFriendList = !isShowFriendList"
             >
                 <span class="text-gray-300 flex-1">
-                    {{ !receiver ? '請選擇好友' : receiver }}
+                    {{ !reciver ? '請選擇好友' : reciver.friend_nickname }}
                 </span>
-                <ChevronDown
-                    class="w-6 h-6 transition"
-                    :class="{ 'rotate-180': isShowFriendList }"
-                />
+                <ChevronDown v-show="!isShowFriendList" class="w-6 h-6" />
+                <ChevronUp v-show="isShowFriendList" class="w-6 h-6" />
 
                 <div>
                     <ul
@@ -313,12 +401,49 @@ onMounted(async () => {
             />
             <GenericBtn
                 :size="'mini'"
+                :color="'purple'"
+                :text="'贈禮密碼'"
+                :btn-fn="openGiftPwdView"
+            />
+            <GenericBtn
+                :size="'mini'"
                 :color="'green'"
                 :text="'贈禮'"
-                :btn-fn="confirmSendGift"
+                :btn-fn="openGiftPwdPopup"
             />
         </div>
     </div>
+    <BasePopup
+        v-model="isShowGiftPwd"
+        title="請輸入贈禮密碼"
+        @close="closeSendGiftPasswordPopup"
+    >
+        <template #content>
+            <form class="flex justify-center items-center px-10 my-4">
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    autocomplete="username"
+                    aria-hidden="true"
+                    class="hidden"
+                />
+                <input
+                    type="password"
+                    v-model="giftPassword"
+                    autocomplete="new-password"
+                    placeholder="請輸入贈禮密碼"
+                    maxlength="8"
+                    minlength="4"
+                />
+            </form>
+        </template>
+        <template #footer>
+            <div class="flex justify-center items-center my-4">
+                <GenericBtn :color="'green'" size="mini" :btn-fn="send" />
+            </div>
+        </template>
+    </BasePopup>
 </template>
 
 <style scoped>
