@@ -3,7 +3,7 @@ import { eventList } from '@/api/event';
 import { list } from '@/api/newsticker';
 import constant from '@/utils/constant';
 import { isAfter, parseISO } from 'date-fns';
-import { Volume2 } from 'lucide-vue-next';
+import { ChevronLeft, ChevronRight, Volume2 } from 'lucide-vue-next';
 import { nextTick, onMounted, ref } from 'vue';
 import { Carousel, Navigation, Slide } from 'vue3-carousel';
 import 'vue3-carousel/dist/carousel.css';
@@ -77,7 +77,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div id="banner" class="max-w-inherit w-full mt-14 h-fit">
+    <div id="banner" class="max-w-inherit w-full h-fit">
         <Carousel :autoplay="3000" :wrap-around="true">
             <Slide v-for="(banner, index) in banners" :key="`banner__${index}`">
                 <a :href="banner.event_link" target="_blank">
@@ -86,29 +86,22 @@ onMounted(async () => {
             </Slide>
 
             <template #addons>
-                <div
+                <!-- <div
                     class="left-shadow w-[58px] h-full absolute top-0 left-0"
-                ></div>
-                <div
+                ></div> -->
+                <!-- <div
                     class="right-shadow w-[58px] h-full absolute top-0 right-0"
-                ></div>
+                ></div> -->
 
                 <Navigation>
                     <template #prev>
                         <button class="custom-prev-btn">
-                            <img
-                                src="@/assets/images/play-now/left-arrow.webp"
-                                alt="Previous"
-                                class="h-[50px]"
-                            />
+                            <ChevronLeft class="text-white" :size="64" />
                         </button>
                     </template>
                     <template #next>
                         <button class="custom-next-btn">
-                            <img
-                                src="@/assets/images/play-now/right-arrow.webp"
-                                alt="Next"
-                            />
+                            <ChevronRight class="text-white" :size="64" />
                         </button>
                     </template>
                 </Navigation>
@@ -116,14 +109,14 @@ onMounted(async () => {
                 <!-- 跑馬燈 -->
                 <div class="news-ticker">
                     <div class="flex items-center">
-                        <Volume2 class="min-w-6 h-fit pl-1" />
+                        <Volume2 class="volume min-w-8 h-fit pl-2" />
                         <div class="marquee-container">
                             <div class="overlay"></div>
                             <div class="marquee">
                                 <div
                                     v-for="item in announcements"
                                     :key="item.id"
-                                    class="text"
+                                    class="text text-white text-sm"
                                 >
                                     {{ item.content }}
                                 </div>
@@ -197,22 +190,29 @@ onMounted(async () => {
     animation: marquee-scroll 20s linear infinite;
 }
 
+.volume {
+    color: #ffffff;
+    filter: drop-shadow(1px 1px 1px #000000);
+}
+
 /* 單個文字區塊 */
 .text {
     display: inline-block;
     margin-left: 20px;
-    font-size: 14px;
-    color: #fff8e4;
-    text-shadow: 1px 1px 0 rgba(69, 34, 1, 0.48);
+    text-shadow:
+        -1px 0px 0px #000000b7,
+        0px -1px 1px #000000b7,
+        1px 1px 1px #000000b7,
+        2px 2px 2px #000000b7;
 }
 
 /* 第一段：整個跑馬燈容器進場 */
 @keyframes slide-in {
     0% {
-        transform: translateX(100%); /* 初始時完全在畫面外 */
+        transform: translateX(100%);
     }
     100% {
-        transform: translateX(99%); /* 移動到畫面內 */
+        transform: translateX(99%);
     }
 }
 
@@ -235,21 +235,5 @@ onMounted(async () => {
     display: flex;
     justify-content: center;
     align-items: center;
-}
-
-.left-shadow {
-    background-image: linear-gradient(
-        to right,
-        rgba(0, 0, 0, 0.5) 0%,
-        rgba(0, 0, 0, 0.0001) 100%
-    );
-}
-
-.right-shadow {
-    background-image: linear-gradient(
-        to right,
-        rgba(0, 0, 0, 0.0001) 0%,
-        rgba(0, 0, 0, 0.5) 100%
-    );
 }
 </style>

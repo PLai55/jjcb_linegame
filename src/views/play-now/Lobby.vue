@@ -7,7 +7,7 @@ import { useLoading } from '@/composables/useLoading';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const { handleUserProfile, handleLineCallback, handleLogout } = useLineLogin();
@@ -21,14 +21,7 @@ registerChild('footer');
 const loading = ref(true);
 const gameLoading = ref(false);
 
-watch(isLoaded, (newValue) => {
-    if (newValue) {
-        // 所有組件都加載完成
-        setTimeout(() => {
-            loading.value = false;
-        }, 700); // 強制顯示 Loading 動畫，至少播放 700 毫秒
-    }
-});
+const mainContentRef = useTemplateRef('mainContentRef');
 
 const handleGameLoading = (value) => {
     gameLoading.value = value;
@@ -38,6 +31,19 @@ const handleUnload = (event) => {
     event.preventDefault();
     handleLogout();
 };
+
+const handleScrollToTop = () => {
+    mainContentRef.value?.scrollToTop();
+};
+
+watch(isLoaded, (newValue) => {
+    if (newValue) {
+        // 所有組件都加載完成
+        setTimeout(() => {
+            loading.value = false;
+        }, 700); // 強制顯示 Loading 動畫，至少播放 700 毫秒
+    }
+});
 
 window.addEventListener('beforeunload', handleUnload);
 
@@ -75,10 +81,14 @@ onBeforeUnmount(() => {
     >
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <MainContent
+            ref="mainContentRef"
             @componentLoaded="setChildLoaded('main')"
             @gameLoading="handleGameLoading"
         />
-        <LobbyFooter @componentLoaded="setChildLoaded('footer')" />
+        <LobbyFooter
+            @componentLoaded="setChildLoaded('footer')"
+            @scrollToTop="handleScrollToTop"
+        />
     </div>
 </template>
 
@@ -86,14 +96,13 @@ onBeforeUnmount(() => {
 .lobby-wrapper {
     position: relative;
     overflow: hidden;
-    /* max-width: 430px; */
-    background-image: url('@/assets/images/play-now/lobby-background.webp');
     margin: 0 auto;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     text-align: center;
+    background: #fbfbfb;
 }
 
 body::-webkit-scrollbar {

@@ -118,3 +118,7 @@
 .bg-gradient-caramel {
     background: linear-gradient(180deg, #e6b990 0%, #976141 50%, #e6b990 100%);
 }
+
+.bg-lobby {
+    background: linear-gradient(180deg, #f8f3ed 0%, #ece7e3 100%);
+}

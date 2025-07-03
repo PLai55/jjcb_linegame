@@ -10,7 +10,7 @@ import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 import BaseGameIcon from '@/components/play-now/other/GameList/BaseGameIcon.vue';
 import ExperienceTag from '@/components/play-now/other/GameList/ExperienceTag.vue';
@@ -33,6 +33,8 @@ const isLoading = ref(false);
 /** 取得遊戲列表 */
 const currentGame = ref(constant.GameTypeList[0]);
 const gameList = ref([]);
+
+const scrollParent = useTemplateRef('scrollParent');
 
 const gameTypeList = computed(() => {
     const passportId = officialProfile.value.passportId;
@@ -88,6 +90,16 @@ const smallIconGameList = computed(() => {
     }
     return list.filter((game) => !game.image_width);
 });
+
+const scrollToTop = () => {
+    if (scrollParent.value) {
+        scrollParent.value.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+};
+defineExpose({ scrollToTop });
 
 const getGameList = async () => {
     showLoading();
