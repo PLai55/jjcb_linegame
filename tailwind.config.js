@@ -37,7 +37,10 @@ export default {
                 rosewood: '#80496a',
                 chocolateWine: '#522b33',
                 warmBeige: '#a5937e',
-                'wine-500': '#9C2D33'
+                'wine-500': '#9C2D33',
+                'gray-350': '#CACACA',
+                'gray-450': '#999999',
+                'gray-850': '#333333'
             },
             keyframes: {
                 zoomInOut: {

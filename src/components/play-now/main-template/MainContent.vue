@@ -18,6 +18,7 @@ import HorizontalGameIcon from '@/components/play-now/other/GameList/HorizontalG
 import Maintain from '@/components/play-now/other/GameList/Maintain.vue';
 import VIPLock from '@/components/play-now/other/GameList/VIPLock.vue';
 import { useGameList } from '@/composables/useGameList';
+import SearchBar from '../gameList/SearchBar.vue';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
 const { registerChild, setChildLoaded } = useLoading('main', emit);
@@ -147,14 +148,13 @@ const getGameList = async () => {
 const getChargeStatus = async () => {
     try {
         const result = await first();
-
         const { code, data } = result.data;
 
         if (code === constant.ResponseCode.Success) {
             officialProfile.value.isFirstCharge = data.status;
         }
     } catch (err) {
-        console.log(err);
+        console.error(err);
     }
 };
 
@@ -186,7 +186,9 @@ onMounted(() => {
         ref="scrollParent"
     >
         <Banner @componentLoaded="setChildLoaded('banner')" />
+
         <div class="px-2">
+            <SearchBar />
             <ul
                 class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
             >
