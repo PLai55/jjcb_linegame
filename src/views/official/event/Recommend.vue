@@ -270,7 +270,7 @@ onMounted(async () => {
                                     class="w-16 xs:w-fit h-16 border border-white rounded-full p-0.5"
                                     :src="getAvatar(f.user_seq_id, f.avatar)"
                                 />
-                                <div class="flex flex-col">
+                                <div class="flex flex-col text-[#212121]">
                                     <span class="text-left font-bold">
                                         {{ f.nickname }}
                                     </span>

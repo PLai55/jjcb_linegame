@@ -1,6 +1,7 @@
 <script setup>
 import { officialInfo } from '@/api/leaderboard';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import EventPharse from '@/components/official/event/EventPharse.vue';
 import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
@@ -11,10 +12,35 @@ import {
     defineAsyncComponent,
     markRaw,
     provide,
+    reactive,
     ref,
     watch
 } from 'vue';
 import { useRoute } from 'vue-router';
+
+const integralMap = [
+    '100分',
+    '80分',
+    '60分',
+    '50分',
+    '48分',
+    '45分',
+    '42分',
+    '39分',
+    '36分',
+    '33分',
+    '30分',
+    '27分',
+    '24分',
+    '21分',
+    '18分',
+    '15分',
+    '12分',
+    '9分',
+    '6分',
+    '3分',
+    '1分'
+];
 
 const rankTypeList = [
     {
@@ -78,6 +104,56 @@ const rankTypeList = [
         )
     }
 ];
+const eventPhase = reactive([
+    {
+        step: 1,
+        isLock: true,
+        isExpired: false,
+        name: '第一階段',
+        startTime: '2025-07-01 00:00:00',
+        endTime: '2025-07-14 23:59:59'
+    },
+    {
+        step: 2,
+        isLock: true,
+        isExpired: false,
+        startTime: '2025-07-15 00:00:00',
+        endTime: '2025-07-31 23:59:59',
+        name: '第二階段'
+    },
+    {
+        step: 3,
+        isLock: true,
+        isExpired: false,
+        name: '第三階段',
+        startTime: '2025-08-01 00:00:00',
+        endTime: '2025-08-14 23:59:59'
+    },
+    {
+        step: 4,
+        isLock: true,
+        isExpired: false,
+        name: '第四階段',
+        startTime: '2025-08-15 00:00:00',
+        endTime: '2025-08-31 23:59:59'
+    },
+    {
+        step: 5,
+        isLock: true,
+        isExpired: false,
+        name: '第五階段',
+        startTime: '2025-09-01 00:00:00',
+        endTime: '2025-09-14 23:59:59'
+    },
+    {
+        step: 6,
+        isLock: true,
+        isExpired: false,
+        name: '第六階段',
+        startTime: '2025-09-14 00:00:00',
+        endTime: '2025-09-30 23:59:59'
+    }
+]);
 
 const timer = ref(2);
 const { reset, reminderTime } = useCountdown(timer.value);
@@ -94,6 +170,7 @@ const currentRankType = computed(() => currentRank.value.type);
 const rankListData = ref([]);
 const myRankData = ref([]);
 const activeWeek = ref('本週');
+const currentStep = ref(null);
 const timeSepc = ref(new Date());
 
 const isButtonDisable = computed(() => reminderTime.value > 0);
@@ -145,7 +222,8 @@ async function getRankList() {
                         name,
                         vip,
                         game,
-                        score: d.Score
+                        score: d.Score,
+                        integral: integralMap[index]
                     };
                 }) || [];
 
@@ -218,30 +296,44 @@ watch(
                     {{ rank.name }}
                 </button>
             </div>
-            <div class="my-2 flex justify-center gap-x-6">
-                <button
-                    type="button"
-                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
-                    :class="[
-                        activeWeek === '上週' ? 'bg-[#9b2c33]' : 'bg-[#d1ab7c]'
-                    ]"
-                    :disabled="isButtonDisable && activeWeek !== '上週'"
-                    @click="changeWeek('上週')"
-                >
-                    上週
-                </button>
-                <button
-                    type="button"
-                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
-                    :class="[
-                        activeWeek === '本週' ? 'bg-[#9b2c33]' : 'bg-[#d1ab7c]'
-                    ]"
-                    :disabled="isButtonDisable && activeWeek !== '本週'"
-                    @click="changeWeek('本週')"
-                >
-                    本週
-                </button>
-            </div>
+            <template v-if="activePhase <= 2">
+                <div class="mx-auto py-2">
+                    <EventPharse
+                        :pharse-list="eventPhase"
+                        v-model="currentStep"
+                    />
+                </div>
+            </template>
+            <template v-else>
+                <div class="my-2 flex justify-center gap-x-6">
+                    <button
+                        type="button"
+                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
+                        :class="[
+                            activeWeek === '上週'
+                                ? 'bg-[#9b2c33]'
+                                : 'bg-[#d1ab7c]'
+                        ]"
+                        :disabled="isButtonDisable && activeWeek !== '上週'"
+                        @click="changeWeek('上週')"
+                    >
+                        上週
+                    </button>
+                    <button
+                        type="button"
+                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
+                        :class="[
+                            activeWeek === '本週'
+                                ? 'bg-[#9b2c33]'
+                                : 'bg-[#d1ab7c]'
+                        ]"
+                        :disabled="isButtonDisable && activeWeek !== '本週'"
+                        @click="changeWeek('本週')"
+                    >
+                        本週
+                    </button>
+                </div>
+            </template>
             <!-- 排行榜內容 -->
             <div v-if="currentRank">
                 <component :is="currentRank.component" />

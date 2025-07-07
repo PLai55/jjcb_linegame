@@ -13,8 +13,28 @@ const eventTable = {
             { rankRange: '第1名', reward: '100 分' },
             { rankRange: '第2名', reward: '80 分' },
             { rankRange: '第3名', reward: '60 分' },
-            { rankRange: '第4-10名', reward: '50 分' },
-            { rankRange: '第11-20名', reward: '40 分' }
+            { rankRange: '第4名', reward: '50 分' },
+            { rankRange: '第5名', reward: '48 分' },
+            { rankRange: '第6名', reward: '45 分' },
+            { rankRange: '第7名', reward: '42 分' },
+            { rankRange: '第8名', reward: '39 分' },
+            { rankRange: '第9名', reward: '36 分' },
+            { rankRange: '第10名', reward: '33 分' }
+        ]
+    },
+    gold2: {
+        tableHead: ['排名範圍', '金王積分'],
+        rewards: [
+            { rankRange: '第11名', reward: '30 分' },
+            { rankRange: '第12名', reward: '27 分' },
+            { rankRange: '第13名', reward: '24 分' },
+            { rankRange: '第14名', reward: '21 分' },
+            { rankRange: '第15名', reward: '18 分' },
+            { rankRange: '第16名', reward: '15 分' },
+            { rankRange: '第17名', reward: '12 分' },
+            { rankRange: '第18名', reward: '9 分' },
+            { rankRange: '第19名', reward: '6 分' },
+            { rankRange: '第20名', reward: '3 分' }
         ]
     }
 };
@@ -224,10 +244,16 @@ const activePhaseContent = computed(() => {
                     </span>
                     <SectionContent>
                         <template #content>
-                            <Table
-                                class="w-2/3"
-                                :table-data="eventTable.gold"
-                            />
+                            <div class="flex">
+                                <Table
+                                    class="w-1/3"
+                                    :table-data="eventTable.gold"
+                                />
+                                <Table
+                                    class="w-1/3"
+                                    :table-data="eventTable.gold2"
+                                />
+                            </div>
                             <p class="text-center text-lg">
                                 📌
                                 每位玩家每期最多可於三榜皆上榜,分數可累加進總積分計算。

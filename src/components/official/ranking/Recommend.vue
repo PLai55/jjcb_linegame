@@ -1,14 +1,44 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { formatWithCommas } from '@/utils/common';
+import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
-import RankingTable from './RankingTable.vue';
-import RewardTable from './RewardTable.vue';
+import { computed, inject } from 'vue';
 
-const rewardTheads = ['得獎排名', '暱稱', '累計推薦積分', '獎勵內容'];
-const rankingTheads = ['目前排名', '累計推薦積分'];
+const rewardTheads = [
+    '得獎排名',
+    '暱稱',
+    '成功推薦 人數',
+    '成功推薦 儲值總金額',
+    '累計積分',
+    '寶幣獎勵',
+    '金王積分'
+];
+const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
+    eager: true,
+    import: 'default'
+});
+
+const rankType = inject('currentRankType');
+const rankListData = inject('rankListData');
 
 const { isLoggin } = storeToRefs(useUserInfoStore());
+
+const list = computed(() => {
+    if (rankListData.value.length === 0) return [];
+
+    const list = rankListData.value.slice(0, 3).map((player) => {
+        const fileName = `icon_top${player.rank}.webp`;
+        return {
+            ...player,
+            reward: '待公開，敬請期待',
+            rankImg: icons[`/src/assets/images/play-now/${fileName}`]
+        };
+    });
+
+    return list;
+});
 </script>
 <template>
     <div
@@ -28,11 +58,76 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
                         <br />
                         每兩週結算一次,依據累積推薦積分高低決定排名,還有機會晉級金王總榜前十強!
                     </p>
-                    <RankingTable
+                    <div
+                        v-if="rankListData && rankListData.length"
+                        class="official-table bg-gradient-caramel w-full max-h-[400px] xs:w-3/5 border mx-auto rounded-2xl overflow-auto mb-10"
+                    >
+                        <table class="table-auto w-full text-center text-white">
+                            <thead>
+                                <tr>
+                                    <th
+                                        v-for="(th, index) in rewardTheads"
+                                        :key="`rewardThIndex__${index}`"
+                                        class="font-bold text-xl py-3"
+                                    >
+                                        {{ th }}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="player in list" :key="player.rank">
+                                    <td class="py-3">
+                                        <img
+                                            v-if="player.rankImg"
+                                            :src="player.rankImg"
+                                            alt=""
+                                            class="min-w-10 w-10 min-h-10 h-10 mx-auto"
+                                        />
+                                        <span v-else>{{ player.rank }}</span>
+                                    </td>
+                                    <td class="text-lg px-2">
+                                        {{ player.name }}
+                                    </td>
+                                    <td
+                                        v-if="
+                                            player.game &&
+                                            rankType ===
+                                                constant.RankListTab.BigWinner
+                                        "
+                                        class="text-lg px-2"
+                                    >
+                                        {{ player.game }}
+                                    </td>
+                                    <td class="text-lg px-2">
+                                        {{ formatWithCommas(player.score) }}
+                                    </td>
+                                    <td class="text-lg px-2">
+                                        待公開，敬請期待
+                                    </td>
+                                    <td class="text-lg px-2">
+                                        待公開，敬請期待
+                                    </td>
+                                    <td class="text-lg px-2">
+                                        待公開，敬請期待
+                                    </td>
+                                    <td class="text-lg px-2">
+                                        {{ player.integral }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div
+                        v-else
+                        class="flex justify-center text-gray-500 text-3xl"
+                    >
+                        統計中...
+                    </div>
+                    <!-- <RankingTable
                         v-if="isLoggin"
                         :table-heads="rankingTheads"
                     />
-                    <RewardTable :table-heads="rewardTheads" />
+                    <RewardTable :table-heads="rewardTheads" /> -->
                 </template>
             </SectionContent>
         </div>
