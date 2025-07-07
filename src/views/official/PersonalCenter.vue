@@ -91,7 +91,7 @@ const handleLogout = async () => {
 
 const confirmModifyNickName = () => {
     if (isNicknameEditable.value) {
-        isNicknameEditable.value = false;
+        cancelModifyNickName();
         return;
     }
 
@@ -109,7 +109,7 @@ const confirmModifyNickName = () => {
 
 const confirmModifyBindInviteCode = () => {
     if (isInviteCodeEditable.value) {
-        isInviteCodeEditable.value = false;
+        cancelBindInviteCode();
         return;
     }
 
@@ -353,12 +353,6 @@ onMounted(async () => {
                             >
                                 {{ officialProfile.phone }}
                             </span>
-                            <!-- <input
-                                type="text"
-                                disabled
-                                class="rounded-lg px-2 py-1 w-full text-left disabled:text-white"
-                                :value="officialProfile.phone"
-                            /> -->
                         </li>
                         <li
                             class="flex flex-col xs:flex-row gap-2 items-center"
@@ -457,14 +451,6 @@ onMounted(async () => {
                                     formatWithCommas(officialProfile.amountPay)
                                 }}
                             </span>
-                            <!-- <input
-                                type="text"
-                                disabled
-                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left disabled:text-white"
-                                :value="
-                                    formatWithCommas(officialProfile.amountPay)
-                                "
-                            /> -->
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">
@@ -477,14 +463,6 @@ onMounted(async () => {
                                     formatWithCommas(officialProfile.amountFree)
                                 }}
                             </span>
-                            <!-- <input
-                                type="text"
-                                disabled
-                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left disabled:text-white"
-                                :value="
-                                    formatWithCommas(officialProfile.amountFree)
-                                "
-                            /> -->
                         </li>
                     </ul>
                 </div>
