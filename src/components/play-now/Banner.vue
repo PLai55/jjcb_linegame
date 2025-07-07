@@ -26,7 +26,7 @@ async function getEventList() {
                     }
                     return acc;
                 }, [])
-                .sort((a, b) => a.sid - b.sid);
+                .sort((a, b) => b.sort - a.sort);
 
             banners.value = list;
         }
