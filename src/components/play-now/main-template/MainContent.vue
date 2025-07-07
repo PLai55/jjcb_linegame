@@ -18,6 +18,8 @@ import HorizontalGameIcon from '@/components/play-now/other/GameList/HorizontalG
 import Maintain from '@/components/play-now/other/GameList/Maintain.vue';
 import VIPLock from '@/components/play-now/other/GameList/VIPLock.vue';
 import { useGameList } from '@/composables/useGameList';
+import GameSideBar from '../gameList/GameSideBar.vue';
+import GameTopTab from '../gameList/GameTopTab.vue';
 import SearchBar from '../gameList/SearchBar.vue';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
@@ -189,6 +191,12 @@ onMounted(() => {
 
         <div class="px-2">
             <SearchBar />
+            <div class="flex">
+                <GameSideBar v-model="currentGame.type" />
+                <div class="w-full px-4">
+                    <GameTopTab />
+                </div>
+            </div>
             <ul
                 class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
             >

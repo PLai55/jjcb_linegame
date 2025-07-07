@@ -38,9 +38,11 @@ export default {
                 chocolateWine: '#522b33',
                 warmBeige: '#a5937e',
                 'wine-500': '#9C2D33',
-                'gray-350': '#CACACA',
-                'gray-450': '#999999',
-                'gray-850': '#333333'
+                gray: {
+                    350: '#cacaca',
+                    450: '#999999',
+                    850: '#333333'
+                }
             },
             keyframes: {
                 zoomInOut: {

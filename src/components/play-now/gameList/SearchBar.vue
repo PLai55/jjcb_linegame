@@ -67,66 +67,68 @@ onMounted(() => {
 </script>
 
 <template>
-    <div
-        class="w-full px-4 py-2 rounded-full border flex justify-between"
-        :class="[isInputFocus ? 'border-[#8C533A]' : 'border-gray-350']"
-    >
-        <input
-            v-model="gameName"
-            ref="searchInputRef"
-            type="text"
-            placeholder="搜尋遊戲"
-            class="w-full focus:outline-none placeholder:text-gray-450 text-gray-850"
-            @focus="handleFocus"
-            @blur="handleBlur"
-        />
-        <div class="flex items-center gap-x-2">
-            <img
-                v-show="gameName.length !== 0"
-                class="w-6 h-6 cursor-pointer"
-                src="@/assets/images/play-now/delete.png"
-                alt="刪除"
-                @click="gameName = ''"
+    <div class="py-2">
+        <div
+            class="w-full px-4 py-2 rounded-full border flex justify-between"
+            :class="[isInputFocus ? 'border-[#8C533A]' : 'border-gray-350']"
+        >
+            <input
+                v-model="gameName"
+                ref="searchInputRef"
+                type="text"
+                placeholder="搜尋遊戲"
+                class="w-full focus:outline-none placeholder:text-gray-450 text-gray-850"
+                @focus="handleFocus"
+                @blur="handleBlur"
             />
-            <img
-                class="w-6 h-6 cursor-pointer"
-                src="@/assets/images/play-now/search.png"
-                alt="搜尋"
-                @mousedown.prevent
-                @click="handleSearch"
-            />
-        </div>
-    </div>
-    <div v-show="isInputFocus && gameRecords.length !== 0" class="px-2 py-2.5">
-        <div class="flex items-center gap-x-1 mb-2">
-            <img
-                class="w-5"
-                src="@/assets/images/play-now/time.png"
-                alt="最近搜尋"
-            />
-            <span class="text-gray-450">最近搜尋</span>
-            <div
-                class="flex items-center gap-x-1 ml-auto cursor-pointer"
-                @mousedown.prevent
-                @click="clearRecord"
-            >
+            <div class="flex items-center gap-x-2">
                 <img
-                    class="w-5"
-                    src="@/assets/images/play-now/delete_all.png"
-                    alt="刪除全部"
+                    v-show="gameName.length !== 0"
+                    class="w-6 h-6 cursor-pointer"
+                    src="@/assets/images/play-now/delete.png"
+                    alt="刪除"
+                    @click="gameName = ''"
                 />
-                <span class="text-[#A47B6A]">刪除全部</span>
+                <img
+                    class="w-6 h-6 cursor-pointer"
+                    src="@/assets/images/play-now/search.png"
+                    alt="搜尋"
+                    @mousedown.prevent
+                    @click="handleSearch"
+                />
             </div>
         </div>
-        <div class="flex flex-wrap gap-2">
-            <RecordItem
-                v-for="(item, index) in gameRecords"
-                :key="`gameRecordIndex__${index}`"
-                :game-item="item"
-                :records="gameRecords"
-                @refresh="getRecords"
-            />
+        <div v-show="isInputFocus && gameRecords.length !== 0" class="p-2">
+            <div class="flex items-center gap-x-1 mb-2">
+                <img
+                    class="w-5"
+                    src="@/assets/images/play-now/time.png"
+                    alt="最近搜尋"
+                />
+                <span class="text-gray-450">最近搜尋</span>
+                <div
+                    class="flex items-center gap-x-1 ml-auto cursor-pointer"
+                    @mousedown.prevent
+                    @click="clearRecord"
+                >
+                    <img
+                        class="w-5"
+                        src="@/assets/images/play-now/delete_all.png"
+                        alt="刪除全部"
+                    />
+                    <span class="text-[#A47B6A]">刪除全部</span>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <RecordItem
+                    v-for="(item, index) in gameRecords"
+                    :key="`gameRecordIndex__${index}`"
+                    :game-item="item"
+                    :records="gameRecords"
+                    @refresh="getRecords"
+                />
+            </div>
+            <hr class="my-2" />
         </div>
     </div>
-    <hr class="py-2" />
 </template>
