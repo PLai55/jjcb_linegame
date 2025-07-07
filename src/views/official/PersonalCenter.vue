@@ -272,7 +272,7 @@ onMounted(async () => {
                             <input
                                 type="text"
                                 v-model="officialProfile.inviteCode"
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                 disabled
                             />
                             <div class="flex gap-x-2 items-center">
@@ -310,7 +310,7 @@ onMounted(async () => {
                                         type="text"
                                         ref="inviteInputRef"
                                         v-model="bindInviteCode"
-                                        class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                        class="text-black rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                         :disabled="!isInviteCodeEditable"
                                     />
                                     <button
@@ -336,7 +336,7 @@ onMounted(async () => {
                             </div>
                             <p
                                 v-show="isInviteCodeEditable"
-                                class="text-red-500 font-bold py-0.5 w-full text-center"
+                                class="text-white font-bold py-0.5 w-full text-center"
                             >
                                 推薦邀請碼綁定後將無法更改！
                             </p>
@@ -346,7 +346,7 @@ onMounted(async () => {
                             <input
                                 type="text"
                                 disabled
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                 :value="officialProfile.phone"
                             />
                         </li>
@@ -357,7 +357,7 @@ onMounted(async () => {
                             <input
                                 type="text"
                                 disabled
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                 v-model="officialProfile.seqUserId"
                             />
                             <Copy
@@ -394,7 +394,7 @@ onMounted(async () => {
                                             type="text"
                                             ref="nickNameInputRef"
                                             :disabled="!isNicknameEditable"
-                                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                            class="text-black rounded-lg px-2 py-1 w-full text-center lg:text-left disabled:text-white"
                                             v-model="nickName"
                                             minlength="2"
                                             maxlength="12"
@@ -433,7 +433,7 @@ onMounted(async () => {
                             </div>
                             <p
                                 v-show="isNicknameEditable"
-                                class="text-red-500 font-bold py-0.5 w-full text-center"
+                                class="text-white font-bold py-0.5 w-full text-center"
                             >
                                 暱稱可免費修改一次，中文限2 ~ 6字、或2 ~
                                 12位英數，不可重複。輸入後請點選確定完成修改
@@ -444,7 +444,7 @@ onMounted(async () => {
                             <input
                                 type="text"
                                 disabled
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                 :value="
                                     formatWithCommas(officialProfile.amountPay)
                                 "
@@ -457,7 +457,7 @@ onMounted(async () => {
                             <input
                                 type="text"
                                 disabled
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left"
                                 :value="
                                     formatWithCommas(officialProfile.amountFree)
                                 "
