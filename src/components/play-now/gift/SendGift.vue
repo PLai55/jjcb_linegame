@@ -234,13 +234,6 @@ const send = async () => {
         }
     } catch (error) {
         console.error(error);
-<<<<<<< HEAD
-        const { code } = error.response.data;
-        if (code) {
-            await showReminder(`${constant.ErrorCodeErrorPassword[code]}`);
-        }
-=======
->>>>>>> feature/gift-pwd
     } finally {
         hideLoading();
     }
