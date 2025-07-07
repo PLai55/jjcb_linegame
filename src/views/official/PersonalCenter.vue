@@ -269,12 +269,17 @@ onMounted(async () => {
                             class="flex flex-wrap xs:flex-nowrap flex-col xs:flex-row items-center gap-2"
                         >
                             <span class="inline-block xs:w-28">邀請碼：</span>
-                            <input
+                            <span
+                                class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                            >
+                                {{ officialProfile.inviteCode }}
+                            </span>
+                            <!-- <input
                                 type="text"
                                 v-model="officialProfile.inviteCode"
-                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                class="text-white rounded-lg px-2 py-1 w-full text-left disabled:text-white"
                                 disabled
-                            />
+                            /> -->
                             <div class="flex gap-x-2 items-center">
                                 <Share2
                                     :size="32"
@@ -310,7 +315,7 @@ onMounted(async () => {
                                         type="text"
                                         ref="inviteInputRef"
                                         v-model="bindInviteCode"
-                                        class="text-black rounded-lg px-2 py-1 w-full text-left"
+                                        class="text-black rounded-lg px-2 py-1 w-full text-left disabled:text-white"
                                         :disabled="!isInviteCodeEditable"
                                     />
                                     <button
@@ -343,23 +348,27 @@ onMounted(async () => {
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">手機門號：</span>
-                            <input
+                            <span
+                                class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                            >
+                                {{ officialProfile.phone }}
+                            </span>
+                            <!-- <input
                                 type="text"
                                 disabled
                                 class="rounded-lg px-2 py-1 w-full text-left disabled:text-white"
                                 :value="officialProfile.phone"
-                            />
+                            /> -->
                         </li>
                         <li
                             class="flex flex-col xs:flex-row gap-2 items-center"
                         >
                             <span class="inline-block xs:w-28">UID：</span>
-                            <input
-                                type="text"
-                                disabled
-                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                v-model="officialProfile.seqUserId"
-                            />
+                            <span
+                                class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                            >
+                                {{ officialProfile.seqUserId }}
+                            </span>
                             <Copy
                                 :size="32"
                                 class="cursor-pointer border rounded-md p-1"
@@ -441,27 +450,41 @@ onMounted(async () => {
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">寶幣餘額：</span>
-                            <input
+                            <span
+                                class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                            >
+                                {{
+                                    formatWithCommas(officialProfile.amountPay)
+                                }}
+                            </span>
+                            <!-- <input
                                 type="text"
                                 disabled
                                 class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left disabled:text-white"
                                 :value="
                                     formatWithCommas(officialProfile.amountPay)
                                 "
-                            />
+                            /> -->
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">
                                 幸運幣餘額：
                             </span>
-                            <input
+                            <span
+                                class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                            >
+                                {{
+                                    formatWithCommas(officialProfile.amountFree)
+                                }}
+                            </span>
+                            <!-- <input
                                 type="text"
                                 disabled
                                 class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left disabled:text-white"
                                 :value="
                                     formatWithCommas(officialProfile.amountFree)
                                 "
-                            />
+                            /> -->
                         </li>
                     </ul>
                 </div>
