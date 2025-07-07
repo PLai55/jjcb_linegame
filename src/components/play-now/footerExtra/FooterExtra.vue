@@ -38,7 +38,11 @@ function open(item) {
 </script>
 <template>
     <div @click="isShowExtraMenu = !isShowExtraMenu" class="relative">
-        <img src="@/assets/images/play-now/plus.webp" alt="" class="w-6 h-6" />
+        <img
+            src="@/assets/images/play-now/plus.webp"
+            alt=""
+            class="w-6 h-6 mx-auto"
+        />
         <span class="text text-sm mt-1">更多</span>
     </div>
     <ul

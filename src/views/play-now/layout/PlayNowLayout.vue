@@ -23,7 +23,7 @@ watch(
 </script>
 
 <template>
-    <div class="play-now bg-white h-dvh w-full overflow-hidden">
+    <div class="bg-[#fbfbfb] h-dvh w-full overflow-hidden">
         <div class="mx-auto" :class="wrapperClass">
             <RouterView />
         </div>

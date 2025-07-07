@@ -1,6 +1,10 @@
 <script setup>
 import { useLocalStorage } from '@/composables/useLocalStorage';
-import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
+import {
+    isSoundsOpen,
+    menuBtnSound,
+    normalBtnSound
+} from '@/utils/soundsManager';
 import { onMounted, ref, useTemplateRef } from 'vue';
 import RecordItem from './RecordItem.vue';
 
@@ -28,8 +32,11 @@ const handleSearch = () => {
 };
 
 const handleFocus = () => {
+    if (isSoundsOpen.value) {
+        menuBtnSound.currentTime = 0;
+        menuBtnSound.play();
+    }
     isInputFocus.value = true;
-    isHistoryShow.value = true;
 };
 
 const handleBlur = () => {
