@@ -19,7 +19,7 @@ import EventNote from './EventNote.vue';
 import PlayerRankList from './PlayerRankList.vue';
 import Reward from './Reward.vue';
 
-const rankType = ['recommend', 'lucky', 'rich'];
+const rankType = ['victories', 'lucky', 'rich'];
 const officialUrl = import.meta.env.VITE_OFFICIAL_URL;
 
 const props = defineProps({
@@ -181,21 +181,10 @@ onUnmounted(() => {
         />
         <!-- 排名獎勵 -->
         <Reward
-            v-if="props.activeTabProp !== 1"
+            v-if="props.activeTabProp !== 2"
             :active-tab-prop="props.activeTabProp"
         />
-        <div v-else class="text-white mt-4">
-            <div class="text-left text-black text-shadow-white">排名獎勵</div>
-            【詳情請至
-            <a
-                :href="`${officialUrl}/ranking-list?tab=2`"
-                target="_blank"
-                class="text-indigo-500 underline"
-            >
-                官網
-            </a>
-            】
-        </div>
+
         <!-- 注意事項 -->
         <EventNote :acitve-tab="props.activeTabProp" />
     </div>
