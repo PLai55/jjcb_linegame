@@ -310,7 +310,7 @@ onMounted(async () => {
                                         type="text"
                                         ref="inviteInputRef"
                                         v-model="bindInviteCode"
-                                        class="text-black rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                        class="text-black rounded-lg px-2 py-1 w-full text-left"
                                         :disabled="!isInviteCodeEditable"
                                     />
                                     <button
@@ -346,7 +346,7 @@ onMounted(async () => {
                             <input
                                 type="text"
                                 disabled
-                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                class="rounded-lg px-2 py-1 w-full text-left disabled:text-white"
                                 :value="officialProfile.phone"
                             />
                         </li>
@@ -394,7 +394,7 @@ onMounted(async () => {
                                             type="text"
                                             ref="nickNameInputRef"
                                             :disabled="!isNicknameEditable"
-                                            class="text-black rounded-lg px-2 py-1 w-full text-center lg:text-left disabled:text-white"
+                                            class="text-black rounded-lg px-2 py-1 w-full text-left disabled:text-white"
                                             v-model="nickName"
                                             minlength="2"
                                             maxlength="12"
@@ -444,7 +444,7 @@ onMounted(async () => {
                             <input
                                 type="text"
                                 disabled
-                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left disabled:text-white"
                                 :value="
                                     formatWithCommas(officialProfile.amountPay)
                                 "
@@ -457,7 +457,7 @@ onMounted(async () => {
                             <input
                                 type="text"
                                 disabled
-                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                class="text-white rounded-lg px-2 py-1 w-full text-center lg:text-left disabled:text-white"
                                 :value="
                                     formatWithCommas(officialProfile.amountFree)
                                 "
