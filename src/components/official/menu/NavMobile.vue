@@ -122,7 +122,10 @@ const openLoginDialog = () => {
                             </a>
                         </li>
                         <li v-else>
-                            <RouterLink to="/personal-center">
+                            <RouterLink
+                                to="/personal-center"
+                                @click="closeMenu"
+                            >
                                 <div class="flex flex-col items-center">
                                     <img
                                         class="w-20 h-10"
