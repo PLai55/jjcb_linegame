@@ -219,7 +219,8 @@ const getRankList = async () => {
         const { code, data } = result.data;
 
         if (code === constant.ResponseCode.Success) {
-            const { officialProfile } = storeToRefs(useUserInfoStore());
+            const { officialProfile, isLoggin } =
+                storeToRefs(useUserInfoStore());
 
             const listData =
                 data?.map((d, index) => {
@@ -265,12 +266,13 @@ const getRankList = async () => {
                         rank: '未上榜',
                         name: officialProfile.value.nickName,
                         score: '0分',
-                        integral: '0分'
+                        integral: '0分',
+                        isSelf: true
                     }
                 ];
 
                 /** 推薦0 儲值1 幸運2 */
-                if (currentRankType.value <= 2) {
+                if (currentRankType.value <= 2 && isLoggin.value) {
                     rankListData.value.push(myRankData.value[0]);
                 }
             }

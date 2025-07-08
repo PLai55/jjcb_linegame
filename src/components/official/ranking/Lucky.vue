@@ -2,7 +2,6 @@
 import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
-import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { computed, inject } from 'vue';
 
@@ -83,29 +82,55 @@ const list = computed(() => {
                                         />
                                         <span v-else>{{ player.rank }}</span>
                                     </td>
-                                    <td class="text-lg px-2">
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
                                         {{ player.name }}
                                     </td>
                                     <td
-                                        v-if="
-                                            player.game &&
-                                            rankType ===
-                                                constant.RankListTab.BigWinner
-                                        "
                                         class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
                                     >
                                         {{ player.game }}
                                     </td>
-                                    <td class="text-lg px-2">
+
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
                                         {{ formatWithCommas(player.score) }}
                                     </td>
-                                    <td class="text-lg px-2">
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
                                         待公開，敬請期待
                                     </td>
-                                    <td class="text-lg px-2">
-                                        待公開，敬請期待
-                                    </td>
-                                    <td class="text-lg px-2">
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
                                         {{ player.integral }}
                                     </td>
                                 </tr>
