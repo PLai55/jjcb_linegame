@@ -1,9 +1,7 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
-import { storeToRefs } from 'pinia';
 import { computed, inject } from 'vue';
 
 const rewardTheads = [
@@ -20,7 +18,6 @@ const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
 
 const rankListData = inject('rankListData');
 const rankType = inject('currentRankType');
-const { isLoggin } = storeToRefs(useUserInfoStore());
 
 const list = computed(() => {
     if (rankListData.value.length === 0) return [];
