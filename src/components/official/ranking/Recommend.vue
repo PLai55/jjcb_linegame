@@ -2,14 +2,12 @@
 import SectionContent from '@/components/official/event/SectionContent.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
-import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { computed, inject } from 'vue';
 
 const rewardTheads = [
     '得獎排名',
     '暱稱',
-    '成功推薦 人數',
     '成功推薦 儲值總金額',
     '累計積分',
     '寶幣獎勵',
@@ -105,11 +103,6 @@ const list = computed(() => {
                                         {{ player.name }}
                                     </td>
                                     <td
-                                        v-if="
-                                            player.game &&
-                                            rankType ===
-                                                constant.RankListTab.BigWinner
-                                        "
                                         class="text-lg px-2"
                                         :class="[
                                             player.isSelf
@@ -117,28 +110,12 @@ const list = computed(() => {
                                                 : 'text-white'
                                         ]"
                                     >
-                                        {{ player.game }}
-                                    </td>
-
-                                    <td
-                                        class="text-lg px-2"
-                                        :class="[
-                                            player.isSelf
-                                                ? 'text-indigo-600'
-                                                : 'text-white'
-                                        ]"
-                                    >
-                                        待公開，敬請期待
-                                    </td>
-                                    <td
-                                        class="text-lg px-2"
-                                        :class="[
-                                            player.isSelf
-                                                ? 'text-indigo-600'
-                                                : 'text-white'
-                                        ]"
-                                    >
-                                        待公開，敬請期待
+                                        {{
+                                            formatWithCommas(
+                                                player.score * 100,
+                                                2
+                                            )
+                                        }}
                                     </td>
                                     <td
                                         class="text-lg px-2"
@@ -160,7 +137,6 @@ const list = computed(() => {
                                     >
                                         待公開，敬請期待
                                     </td>
-
                                     <td
                                         class="text-lg px-2"
                                         :class="[
