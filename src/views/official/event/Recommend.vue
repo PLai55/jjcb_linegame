@@ -9,7 +9,7 @@ import router from '@/router';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
-import { format } from 'date-fns';
+import { format, startOfDay } from 'date-fns';
 import { Copy } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, reactive, ref } from 'vue';
@@ -124,7 +124,20 @@ const paginatedList = computed(() => {
 
 async function getInviteList() {
     try {
-        const result = await listForEvent();
+        const { startTime, endTime } = eventPhase[activePhase.value];
+        const formatStartTime = format(
+            startOfDay(startTime),
+            "yyyy-MM-dd'T'HH:mm:ss'Z'"
+        );
+        const formatEndTime = format(
+            startOfDay(endTime),
+            "yyyy-MM-dd'T'HH:mm:ss'Z'"
+        );
+
+        const result = await listForEvent({
+            start_time: formatStartTime,
+            end_time: formatEndTime
+        });
 
         const { code, data } = result.data;
         if (code === constant.ResponseCode.Success) {
@@ -270,7 +283,7 @@ onMounted(async () => {
                                     class="w-16 xs:w-fit h-16 border border-white rounded-full p-0.5"
                                     :src="getAvatar(f.user_seq_id, f.avatar)"
                                 />
-                                <div class="flex flex-col">
+                                <div class="flex flex-col text-[#212121]">
                                     <span class="text-left font-bold">
                                         {{ f.nickname }}
                                     </span>
@@ -360,11 +373,7 @@ onMounted(async () => {
                                                 <td
                                                     class="border-t border-white text-lg text-shadow-md"
                                                 >
-                                                    1.
                                                     活動期間內尚未輸入過他人推薦碼者（不限第一次遊戲者，尚未綁定過推薦碼即可視為有效人次）
-                                                    <br />
-                                                    2.
-                                                    為階段性計分，到了下一個階段若還想儲值得積分必須用不同的未綁定用戶再輸入推薦碼幫推薦人累積積分
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -409,9 +418,12 @@ onMounted(async () => {
                                         每一位成功被推薦者(符合綁碼(推薦碼)+儲值條件):+1積分
                                     </li>
                                     <li>
+                                        活動期間內每帳號限綁定一組推薦碼，且不得更改，若需參與後續階段的推薦王榜活動，只需參與儲值即可視為積分計算有效人次，無須重新再次綁定推薦碼。
+                                    </li>
+                                    <li>
                                         每期排行榜將依據積分排序,於活動結束後公布排名。
                                     </li>
-                                    <li>每日排行榜資訊於中午 12:00 自動更新</li>
+                                    <li>排行榜資訊於每日 00:00 自動更新</li>
                                 </ul>
                                 <span class="text-lg">
                                     📌 有效推薦條件需同時符合以下三點:
