@@ -83,9 +83,25 @@ const list = computed(() => {
                                             alt=""
                                             class="min-w-10 w-10 min-h-10 h-10 mx-auto"
                                         />
-                                        <span v-else>{{ player.rank }}</span>
+                                        <span
+                                            v-else
+                                            :class="[
+                                                player.isSelf
+                                                    ? 'text-indigo-600'
+                                                    : 'text-white'
+                                            ]"
+                                        >
+                                            {{ player.rank }}
+                                        </span>
                                     </td>
-                                    <td class="text-lg px-2">
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
                                         {{ player.name }}
                                     </td>
                                     <td
@@ -95,22 +111,64 @@ const list = computed(() => {
                                                 constant.RankListTab.BigWinner
                                         "
                                         class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
                                     >
                                         {{ player.game }}
                                     </td>
-                                    <td class="text-lg px-2">
+
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        待公開，敬請期待
+                                    </td>
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        待公開，敬請期待
+                                    </td>
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
                                         {{ formatWithCommas(player.score) }}
                                     </td>
-                                    <td class="text-lg px-2">
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
                                         待公開，敬請期待
                                     </td>
-                                    <td class="text-lg px-2">
-                                        待公開，敬請期待
-                                    </td>
-                                    <td class="text-lg px-2">
-                                        待公開，敬請期待
-                                    </td>
-                                    <td class="text-lg px-2">
+
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
                                         {{ player.integral }}
                                     </td>
                                 </tr>
