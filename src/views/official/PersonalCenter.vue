@@ -274,12 +274,6 @@ onMounted(async () => {
                             >
                                 {{ officialProfile.inviteCode }}
                             </span>
-                            <!-- <input
-                                type="text"
-                                v-model="officialProfile.inviteCode"
-                                class="text-white rounded-lg px-2 py-1 w-full text-left disabled:text-white"
-                                disabled
-                            /> -->
                             <div class="flex gap-x-2 items-center">
                                 <Share2
                                     :size="32"
@@ -312,12 +306,19 @@ onMounted(async () => {
                                 </span>
                                 <div class="relative flex items-center w-full">
                                     <input
+                                        v-if="isInviteCodeEditable"
                                         type="text"
                                         ref="inviteInputRef"
                                         v-model="bindInviteCode"
                                         class="text-black rounded-lg px-2 py-1 w-full text-left disabled:text-white"
                                         :disabled="!isInviteCodeEditable"
                                     />
+                                    <span
+                                        v-else
+                                        class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                                    >
+                                        {{ bindInviteCode || '尚未綁定邀請碼' }}
+                                    </span>
                                     <button
                                         v-if="isInviteCodeEditable"
                                         type="button"
@@ -351,7 +352,7 @@ onMounted(async () => {
                             <span
                                 class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
                             >
-                                {{ officialProfile.phone }}
+                                {{ officialProfile.phone || '尚未綁定手機' }}
                             </span>
                         </li>
                         <li
