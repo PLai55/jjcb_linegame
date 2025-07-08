@@ -6,7 +6,8 @@ import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';
-import { format } from 'date-fns';
+import { format, subDays } from 'date-fns';
+import { storeToRefs } from 'pinia';
 import {
     computed,
     defineAsyncComponent,
@@ -180,7 +181,7 @@ provide('myRankData', myRankData);
 provide('currentRankType', currentRankType);
 provide('activeWeek', activeWeek);
 
-function changeWeek(type) {
+const changeWeek = (type) => {
     if (activeWeek.value === type) return;
 
     if (type === '上週') {
@@ -190,24 +191,35 @@ function changeWeek(type) {
         timeSepc.value = new Date();
         activeWeek.value = '本週';
     }
-}
+};
 
-async function getRankList() {
+const getTimeSpec = () => {
+    let endTime;
+    if (currentRankType.value <= 2) {
+        endTime = subDays(new Date(), 1);
+    } else {
+        endTime = timeSepc.value;
+    }
+
+    return format(endTime, 'yyyyMMdd');
+};
+
+const getRankList = async () => {
     showLoading();
     try {
         // 清空自己的資料
         myRankData.value = [];
-        const formatTime = format(timeSepc.value, 'yyyyMMdd');
+        const timeSpec = format(subDays(timeSepc.value, 1), 'yyyyMMdd');
 
         const result = await officialInfo({
             type: currentRank.value.requestType,
-            time_spec: formatTime
+            time_spec: timeSpec
         });
 
         const { code, data } = result.data;
 
         if (code === constant.ResponseCode.Success) {
-            const { officialProfile } = useUserInfoStore();
+            const { officialProfile } = storeToRefs(useUserInfoStore());
 
             const listData =
                 data?.map((d, index) => {
@@ -231,14 +243,15 @@ async function getRankList() {
 
             // 找排行榜內 自己分數最高的資料
             const myHighestScoreData = rankListData.value.find(
-                (d) => d.userId === officialProfile.userId
+                (d) => d.userId === officialProfile.value.userId
             );
 
             if (myHighestScoreData) {
                 myRankData.value = {
                     rank: myHighestScoreData.rank,
                     game: myHighestScoreData.game,
-                    score: myHighestScoreData.score
+                    score: myHighestScoreData.score,
+                    integral: integralMap[myHighestScoreData.rank]
                 };
             }
 
@@ -249,10 +262,17 @@ async function getRankList() {
             ) {
                 myRankData.value = [
                     {
-                        rank: officialProfile.vip < 2 ? '資格不符合' : '未上榜',
-                        score: '-'
+                        rank: '未上榜',
+                        name: officialProfile.value.nickName,
+                        score: '0分',
+                        integral: '0分'
                     }
                 ];
+
+                /** 推薦0 儲值1 幸運2 */
+                if (currentRankType.value <= 2) {
+                    rankListData.value.push(myRankData.value[0]);
+                }
             }
         }
     } catch (err) {
@@ -260,7 +280,7 @@ async function getRankList() {
     } finally {
         hideLoading();
     }
-}
+};
 
 watch(
     () => [currentRank.value, timeSepc.value],

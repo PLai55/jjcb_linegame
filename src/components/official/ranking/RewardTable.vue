@@ -29,7 +29,6 @@ const topList = computed(() => {
 
     // 計算獎勵
     const calculateReward = (rank, score) => {
-        console.log(rank);
         switch (rank) {
             case 1:
                 if (rankType.value === constant.RankListTab.Victories) {
