@@ -15,8 +15,10 @@ export const list = async (startTime, endTime) => {
 };
 
 // 找出被我邀請的活動用戶列表
-export const listForEvent = async () => {
-    return fetchService.get(`${path}/invite/listforevent`);
+export const listForEvent = async (params) => {
+    return fetchService.get(
+        `${path}/invite/listforevent?start_time=${params.start_time}&end_time=${params.end_time}`
+    );
 };
 
 // 取得活動列表
