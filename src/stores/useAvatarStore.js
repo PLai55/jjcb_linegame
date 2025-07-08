@@ -17,6 +17,7 @@ export const useAvatarStore = defineStore('avatar', () => {
     };
     /**
      * 暫時用seq_id 取得頭像
+     * 1~17 預設頭像 照id給一張
      * 直播主
      * 996 金秐希
      * 997 蘇櫻花
@@ -27,7 +28,8 @@ export const useAvatarStore = defineStore('avatar', () => {
      * @returns {string}  頭像url
      */
     const getAvatar = (id, avatarId) => {
-        if ([996, 997, 998, 999].includes(avatarId)) {
+        // 大於20有專用頭像
+        if (avatarId > 20) {
             return avatarList.value[avatarId] || avatarList.value[0];
         }
 
