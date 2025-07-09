@@ -146,15 +146,17 @@ export function useLineLogin() {
         // 廣告來源
         // const source = sessionStorage.getItem('utm_source');
         const clubCode = sessionStorage.getItem('club_code');
-        const utm_source = sessionStorage.getItem('utm_source');
-        const utm_medium = sessionStorage.getItem('utm_medium');
-        const utm_campaign = sessionStorage.getItem('utm_campaign');
-        const utm_term = sessionStorage.getItem('utm_term');
-        const utm_content =sessionStorage.getItem('utm_content');
-        const utm_id = sessionStorage.getItem('utm_id');
-        
+        const utmParams = {
+            utm_source: sessionStorage.getItem('utm_source'),
+            utm_medium: sessionStorage.getItem('utm_medium'),
+            utm_campaign: sessionStorage.getItem('utm_campaign'),
+            utm_term: sessionStorage.getItem('utm_term'),
+            utm_content: sessionStorage.getItem('utm_content'),
+            utm_id: sessionStorage.getItem('utm_id'),
+        };
 
         const payload = {
+            ...utmParams,
             club_code: clubCode,
             device_id: '',
             id_token: tokenResult.id_token,
@@ -164,13 +166,7 @@ export function useLineLogin() {
                 pictureUrl: userProfile.pictureUrl,
                 statusMessage: userProfile.statusMessage
             },
-            platform_code: '00000000-0000-0000-0000-000000000000', // 暫時固定
-            utm_source,
-            utm_medium,
-            utm_campaign,
-            utm_term,
-            utm_content,
-            utm_id
+            platform_code: '00000000-0000-0000-0000-000000000000' // 暫時固定
         };
 
         try {
@@ -193,7 +189,7 @@ export function useLineLogin() {
             });
 
             if (is_new) {
-                if (utm_source === 'x') {
+                if (utmParams.utm_source === 'x') {
                     // x tracking new register event
                     await new Promise((resolve) => {
                         useGtm().trackEvent({
