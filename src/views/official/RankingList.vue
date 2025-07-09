@@ -1,20 +1,47 @@
 <script setup>
 import { officialInfo } from '@/api/leaderboard';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import EventPharse from '@/components/official/event/EventPharse.vue';
 import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';
-import { format } from 'date-fns';
+import { format, subDays } from 'date-fns';
+import { storeToRefs } from 'pinia';
 import {
     computed,
     defineAsyncComponent,
     markRaw,
     provide,
+    reactive,
     ref,
     watch
 } from 'vue';
 import { useRoute } from 'vue-router';
+
+const integralMap = [
+    '100分',
+    '80分',
+    '60分',
+    '50分',
+    '48分',
+    '45分',
+    '42分',
+    '39分',
+    '36分',
+    '33分',
+    '30分',
+    '27分',
+    '24分',
+    '21分',
+    '18分',
+    '15分',
+    '12分',
+    '9分',
+    '6分',
+    '3分',
+    '1分'
+];
 
 const rankTypeList = [
     {
@@ -78,6 +105,56 @@ const rankTypeList = [
         )
     }
 ];
+const eventPhase = reactive([
+    {
+        step: 1,
+        isLock: true,
+        isExpired: false,
+        name: '第一階段',
+        startTime: '2025-07-01 00:00:00',
+        endTime: '2025-07-14 23:59:59'
+    },
+    {
+        step: 2,
+        isLock: true,
+        isExpired: false,
+        startTime: '2025-07-15 00:00:00',
+        endTime: '2025-07-31 23:59:59',
+        name: '第二階段'
+    },
+    {
+        step: 3,
+        isLock: true,
+        isExpired: false,
+        name: '第三階段',
+        startTime: '2025-08-01 00:00:00',
+        endTime: '2025-08-14 23:59:59'
+    },
+    {
+        step: 4,
+        isLock: true,
+        isExpired: false,
+        name: '第四階段',
+        startTime: '2025-08-15 00:00:00',
+        endTime: '2025-08-31 23:59:59'
+    },
+    {
+        step: 5,
+        isLock: true,
+        isExpired: false,
+        name: '第五階段',
+        startTime: '2025-09-01 00:00:00',
+        endTime: '2025-09-14 23:59:59'
+    },
+    {
+        step: 6,
+        isLock: true,
+        isExpired: false,
+        name: '第六階段',
+        startTime: '2025-09-14 00:00:00',
+        endTime: '2025-09-30 23:59:59'
+    }
+]);
 
 const timer = ref(2);
 const { reset, reminderTime } = useCountdown(timer.value);
@@ -94,6 +171,7 @@ const currentRankType = computed(() => currentRank.value.type);
 const rankListData = ref([]);
 const myRankData = ref([]);
 const activeWeek = ref('本週');
+const currentStep = ref(null);
 const timeSepc = ref(new Date());
 
 const isButtonDisable = computed(() => reminderTime.value > 0);
@@ -103,7 +181,7 @@ provide('myRankData', myRankData);
 provide('currentRankType', currentRankType);
 provide('activeWeek', activeWeek);
 
-function changeWeek(type) {
+const changeWeek = (type) => {
     if (activeWeek.value === type) return;
 
     if (type === '上週') {
@@ -113,24 +191,36 @@ function changeWeek(type) {
         timeSepc.value = new Date();
         activeWeek.value = '本週';
     }
-}
+};
 
-async function getRankList() {
+const getTimeSpec = () => {
+    let endTime;
+    if (currentRankType.value <= 2) {
+        endTime = subDays(new Date(), 1);
+    } else {
+        endTime = timeSepc.value;
+    }
+
+    return format(endTime, 'yyyyMMdd');
+};
+
+const getRankList = async () => {
     showLoading();
     try {
         // 清空自己的資料
         myRankData.value = [];
-        const formatTime = format(timeSepc.value, 'yyyyMMdd');
+        const timeSpec = format(subDays(timeSepc.value, 1), 'yyyyMMdd');
 
         const result = await officialInfo({
             type: currentRank.value.requestType,
-            time_spec: formatTime
+            time_spec: timeSpec
         });
 
         const { code, data } = result.data;
 
         if (code === constant.ResponseCode.Success) {
-            const { officialProfile } = useUserInfoStore();
+            const { officialProfile, isLoggin } =
+                storeToRefs(useUserInfoStore());
 
             const listData =
                 data?.map((d, index) => {
@@ -145,7 +235,8 @@ async function getRankList() {
                         name,
                         vip,
                         game,
-                        score: d.Score
+                        score: d.Score,
+                        integral: integralMap[index]
                     };
                 }) || [];
 
@@ -153,14 +244,15 @@ async function getRankList() {
 
             // 找排行榜內 自己分數最高的資料
             const myHighestScoreData = rankListData.value.find(
-                (d) => d.userId === officialProfile.userId
+                (d) => d.userId === officialProfile.value.userId
             );
 
             if (myHighestScoreData) {
                 myRankData.value = {
                     rank: myHighestScoreData.rank,
                     game: myHighestScoreData.game,
-                    score: myHighestScoreData.score
+                    score: myHighestScoreData.score,
+                    integral: integralMap[myHighestScoreData.rank]
                 };
             }
 
@@ -171,10 +263,18 @@ async function getRankList() {
             ) {
                 myRankData.value = [
                     {
-                        rank: officialProfile.vip < 2 ? '資格不符合' : '未上榜',
-                        score: '-'
+                        rank: '未上榜',
+                        name: officialProfile.value.nickName,
+                        score: '0分',
+                        integral: '0分',
+                        isSelf: true
                     }
                 ];
+
+                /** 推薦0 儲值1 幸運2 */
+                if (currentRankType.value <= 2 && isLoggin.value) {
+                    rankListData.value.push(myRankData.value[0]);
+                }
             }
         }
     } catch (err) {
@@ -182,7 +282,7 @@ async function getRankList() {
     } finally {
         hideLoading();
     }
-}
+};
 
 watch(
     () => [currentRank.value, timeSepc.value],
@@ -218,30 +318,44 @@ watch(
                     {{ rank.name }}
                 </button>
             </div>
-            <div class="my-2 flex justify-center gap-x-6">
-                <button
-                    type="button"
-                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
-                    :class="[
-                        activeWeek === '上週' ? 'bg-[#9b2c33]' : 'bg-[#d1ab7c]'
-                    ]"
-                    :disabled="isButtonDisable && activeWeek !== '上週'"
-                    @click="changeWeek('上週')"
-                >
-                    上週
-                </button>
-                <button
-                    type="button"
-                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
-                    :class="[
-                        activeWeek === '本週' ? 'bg-[#9b2c33]' : 'bg-[#d1ab7c]'
-                    ]"
-                    :disabled="isButtonDisable && activeWeek !== '本週'"
-                    @click="changeWeek('本週')"
-                >
-                    本週
-                </button>
-            </div>
+            <template v-if="activePhase <= 2">
+                <div class="mx-auto py-2">
+                    <EventPharse
+                        :pharse-list="eventPhase"
+                        v-model="currentStep"
+                    />
+                </div>
+            </template>
+            <template v-else>
+                <div class="my-2 flex justify-center gap-x-6">
+                    <button
+                        type="button"
+                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
+                        :class="[
+                            activeWeek === '上週'
+                                ? 'bg-[#9b2c33]'
+                                : 'bg-[#d1ab7c]'
+                        ]"
+                        :disabled="isButtonDisable && activeWeek !== '上週'"
+                        @click="changeWeek('上週')"
+                    >
+                        上週
+                    </button>
+                    <button
+                        type="button"
+                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
+                        :class="[
+                            activeWeek === '本週'
+                                ? 'bg-[#9b2c33]'
+                                : 'bg-[#d1ab7c]'
+                        ]"
+                        :disabled="isButtonDisable && activeWeek !== '本週'"
+                        @click="changeWeek('本週')"
+                    >
+                        本週
+                    </button>
+                </div>
+            </template>
             <!-- 排行榜內容 -->
             <div v-if="currentRank">
                 <component :is="currentRank.component" />
