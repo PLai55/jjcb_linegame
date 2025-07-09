@@ -7,6 +7,8 @@ const props = defineProps({
 });
 const emit = defineEmits(['refresh']);
 
+const model = defineModel();
+
 const removeRecord = (index) => {
     const filterRecords = [...props.records].filter(
         (item) => item.index !== index
@@ -17,7 +19,9 @@ const removeRecord = (index) => {
 </script>
 
 <template>
-    <div class="relative w-fit border border-gray-450 rounded-full px-3 py-1">
+    <div
+        class="relative w-fit border border-gray-450 rounded-full px-3 py-1 cursor-pointer"
+    >
         <p
             class="text-gray-450 max-w-40"
             :class="{ truncate: props.gameItem.name.length > 10 }"

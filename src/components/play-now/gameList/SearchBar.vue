@@ -8,27 +8,37 @@ import {
 import { onMounted, ref, useTemplateRef } from 'vue';
 import RecordItem from './RecordItem.vue';
 
+const props = defineProps({
+    isEmpty: {
+        type: Boolean,
+        default: false
+    }
+});
+const emit = defineEmits(['search']);
+
 const searchInputRef = useTemplateRef('searchInputRef');
-const gameName = ref('');
+const isInputFocus = defineModel('isSearch');
+const gameName = defineModel('gameName');
 const gameRecords = ref([]);
-const isInputFocus = ref(false);
 
 const handleSearch = () => {
     if (!gameName.value) {
         return;
     }
     if (searchInputRef.value) {
-        searchInputRef.value.focus();
-        isInputFocus.value = true;
+        handleFocus();
     }
 
     const { data: gameArr } = useLocalStorage('gameRecord', []);
-    gameArr.value.push({ name: gameName.value });
+    const hasSame = gameArr.value.some((item) => item.name === gameName.value);
+    if (!hasSame) {
+        gameArr.value.push({ name: gameName.value });
+    }
 
     // 搜尋
     useLocalStorage.write('gameRecord', gameArr.value);
     getRecords();
-    isHistoryShow.value = true;
+    emit('search');
 };
 
 const handleFocus = () => {
@@ -37,10 +47,6 @@ const handleFocus = () => {
         menuBtnSound.play();
     }
     isInputFocus.value = true;
-};
-
-const handleBlur = () => {
-    isInputFocus.value = false; // 樣式
 };
 
 const getRecords = () => {
@@ -74,7 +80,15 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="py-2">
+    <div class="py-2 flex items-center">
+        <img
+            v-show="isInputFocus"
+            src="@/assets/images/play-now/arrow-left.png"
+            alt="<"
+            class="w-8 h-8 cursor-pointer"
+            @click="isInputFocus = false"
+        />
+
         <div
             class="w-full px-4 py-2 rounded-full border flex justify-between"
             :class="[isInputFocus ? 'border-[#8C533A]' : 'border-gray-350']"
@@ -86,7 +100,7 @@ onMounted(() => {
                 placeholder="搜尋遊戲"
                 class="w-full focus:outline-none placeholder:text-gray-450 text-gray-850"
                 @focus="handleFocus"
-                @blur="handleBlur"
+                @keyup.enter="handleSearch"
             />
             <div class="flex items-center gap-x-2">
                 <img
@@ -105,37 +119,42 @@ onMounted(() => {
                 />
             </div>
         </div>
-        <div v-show="isInputFocus && gameRecords.length !== 0" class="p-2">
-            <div class="flex items-center gap-x-1 mb-2">
+    </div>
+    <div v-show="isInputFocus && gameRecords.length !== 0" class="px-4">
+        <span v-show="props.isEmpty" class="text-[#666666]">
+            搜尋不到相關遊戲
+        </span>
+        <div class="flex items-center gap-x-1 mb-2">
+            <img
+                class="w-5"
+                src="@/assets/images/play-now/time.png"
+                alt="最近搜尋"
+            />
+            <span class="text-gray-450">最近搜尋</span>
+            <div
+                class="flex items-center gap-x-1 ml-auto cursor-pointer"
+                @mousedown.prevent
+                @click="clearRecord"
+            >
                 <img
                     class="w-5"
-                    src="@/assets/images/play-now/time.png"
-                    alt="最近搜尋"
+                    src="@/assets/images/play-now/delete_all.png"
+                    alt="刪除全部"
                 />
-                <span class="text-gray-450">最近搜尋</span>
-                <div
-                    class="flex items-center gap-x-1 ml-auto cursor-pointer"
-                    @mousedown.prevent
-                    @click="clearRecord"
-                >
-                    <img
-                        class="w-5"
-                        src="@/assets/images/play-now/delete_all.png"
-                        alt="刪除全部"
-                    />
-                    <span class="text-[#A47B6A]">刪除全部</span>
-                </div>
+                <span class="text-[#A47B6A]">刪除全部</span>
             </div>
-            <div class="flex flex-wrap gap-2">
-                <RecordItem
-                    v-for="(item, index) in gameRecords"
-                    :key="`gameRecordIndex__${index}`"
-                    :game-item="item"
-                    :records="gameRecords"
-                    @refresh="getRecords"
-                />
-            </div>
-            <hr class="my-2" />
         </div>
+        <div class="flex flex-wrap gap-2">
+            <RecordItem
+                v-for="(item, index) in gameRecords"
+                :key="`gameRecordIndex__${index}`"
+                :game-item="item"
+                :records="gameRecords"
+                @refresh="getRecords"
+                @mousedown.prevent
+                @click="gameName = item.name"
+            />
+        </div>
+        <hr class="my-2" />
     </div>
 </template>

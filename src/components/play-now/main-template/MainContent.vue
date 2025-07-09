@@ -12,11 +12,6 @@ import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 
-import BaseGameIcon from '@/components/play-now/other/GameList/BaseGameIcon.vue';
-import ExperienceTag from '@/components/play-now/other/GameList/ExperienceTag.vue';
-import HorizontalGameIcon from '@/components/play-now/other/GameList/HorizontalGameIcon.vue';
-import Maintain from '@/components/play-now/other/GameList/Maintain.vue';
-import VIPLock from '@/components/play-now/other/GameList/VIPLock.vue';
 import { useGameList } from '@/composables/useGameList';
 import GameList from '../gameList/GameList.vue';
 import GameSideBar from '../gameList/GameSideBar.vue';
@@ -37,19 +32,14 @@ const isLoading = ref(false);
 /** 取得遊戲列表 */
 const currentGame = ref(constant.GameTypeList[0]);
 const gameList = ref([]);
+const gameName = ref('');
+
+const filterGameList = ref([]);
+
+const isSearch = ref(false);
+const isEmpty = ref(true);
 
 const scrollParent = useTemplateRef('scrollParent');
-
-const gameTypeList = computed(() => {
-    const passportId = officialProfile.value.passportId;
-
-    if (passportId === 0) {
-        return constant.GameTypeList.filter(
-            (game) => game.type !== constant.GameType.Real
-        );
-    }
-    return constant.GameTypeList;
-});
 
 const currentGameList = computed(() => {
     const type = currentGame.value.type;
@@ -105,6 +95,26 @@ const scrollToTop = () => {
 };
 defineExpose({ scrollToTop });
 
+const handleSearch = () => {
+    isEmpty.value = false;
+    if (!gameName.value) {
+        filterGameList.value = gameList.value;
+        return;
+    }
+    const keyword = gameName.value.toLowerCase();
+    const filtered = gameList.value.filter((g) =>
+        g.name.toLowerCase().includes(keyword)
+    );
+
+    if (!filtered.length) {
+        isEmpty.value = true;
+    }
+
+    filterGameList.value = filtered;
+
+    console.log(filterGameList.value);
+};
+
 const getGameList = async () => {
     showLoading();
     try {
@@ -139,6 +149,7 @@ const getGameList = async () => {
                 return a.id.localeCompare(b.id);
             });
             gameList.value = sortList;
+            filterGameList.value = sortList;
         }
     } catch (err) {
         console.error(err);
@@ -171,6 +182,15 @@ watch(
     }
 );
 
+watch(
+    () => isSearch.value,
+    () => {
+        gameName.value = '';
+        isEmpty.value = false;
+        filterGameList.value = gameList.value;
+    }
+);
+
 onMounted(() => {
     isLoading.value = true;
     nextTick(async () => {
@@ -190,16 +210,43 @@ onMounted(() => {
     >
         <Banner @componentLoaded="setChildLoaded('banner')" />
 
-        <div class="px-2">
-            <SearchBar />
-            <div class="flex">
-                <GameSideBar v-model="currentGame.type" />
-                <div class="w-full">
-                    <GameTopTab />
-                    <GameList :gameList="smallIconGameList" />
+        <div class="px-2 pb-20">
+            <SearchBar
+                v-model:isSearch="isSearch"
+                v-model:gameName="gameName"
+                :is-empty="isEmpty"
+                @search="handleSearch"
+            />
+            <template v-if="isSearch">
+                <div>
+                    <div class="flex items-center gap-x-4">
+                        <img
+                            src="@/assets/images/play-now/hot-game.png"
+                            alt=""
+                        />
+                        <span class="text-gray-850">
+                            {{ isEmpty ? '熱門遊戲' : '不分類遊戲' }}
+                        </span>
+                    </div>
+                    <GameList
+                        :gameList="gameList"
+                        :filterList="filterGameList"
+                        :isSearch="isSearch"
+                    />
                 </div>
-            </div>
-            <ul
+            </template>
+            <template v-if="!isSearch">
+                <div class="flex">
+                    <GameSideBar v-model="currentGame.type" />
+                    <div class="w-full">
+                        <GameTopTab />
+                        <GameList :gameList="smallIconGameList" />
+                    </div>
+                </div>
+            </template>
+            <hr class="my-2" />
+
+            <!-- <ul
                 class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
             >
                 <li
@@ -214,19 +261,16 @@ onMounted(() => {
                 >
                     {{ game.label }}
                 </li>
-            </ul>
-            <div
+            </ul> -->
+            <!-- <div
                 v-if="gameList.length"
                 class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 mb-20"
             >
-                <!-- 棋排類 頂部遊戲橫向 -->
                 <HorizontalGameIcon
                     v-if="currentGame.type === constant.GameType.Chess"
                     :gameList="currentGameList"
                 />
-                <!-- 其他類別 -->
                 <BaseGameIcon v-else :gameList="currentGameList" />
-                <!-- 其他小圖片 -->
                 <div v-for="game in smallIconGameList" :key="game.id">
                     <div
                         class="relative transition-all duration-500"
@@ -256,7 +300,7 @@ onMounted(() => {
                         />
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
 </template>
