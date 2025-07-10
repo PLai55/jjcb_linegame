@@ -3,7 +3,6 @@ import * as api from '@/api/game';
 import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Banner from '@/components/play-now/Banner';
-import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import { useLoading } from '@/composables/useLoading';
 import { usePoup } from '@/composables/usePopup';
@@ -13,6 +12,8 @@ import { storeToRefs } from 'pinia';
 import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 import { useGameList } from '@/composables/useGameList';
+import { subMenuList } from '@/utils/gameList';
+import BannerGameList from '../gameList/BannerGameList.vue';
 import GameList from '../gameList/GameList.vue';
 import GameSideBar from '../gameList/GameSideBar.vue';
 import GameTopTab from '../gameList/GameTopTab.vue';
@@ -25,7 +26,10 @@ registerChild('banner');
 
 const { open } = usePoup();
 const { isCanPlay, myVIPLevel, goToGame, experienceGame } = useGameList();
-const { officialProfile, isDuplicateLogin } = storeToRefs(useUserInfoStore());
+const { officialProfile } = storeToRefs(useUserInfoStore());
+
+const scrollParent = useTemplateRef('scrollParent');
+const bannerMenusRefs = useTemplateRef('bannerMenusRefs');
 
 const isLoading = ref(false);
 
@@ -38,8 +42,6 @@ const filterGameList = ref([]);
 
 const isSearch = ref(false);
 const isEmpty = ref(true);
-
-const scrollParent = useTemplateRef('scrollParent');
 
 const currentGameList = computed(() => {
     const type = currentGame.value.type;
@@ -111,8 +113,6 @@ const handleSearch = () => {
     }
 
     filterGameList.value = filtered;
-
-    console.log(filterGameList.value);
 };
 
 const getGameList = async () => {
@@ -172,22 +172,36 @@ const getChargeStatus = async () => {
     }
 };
 
-// 監聽是否有重複登入
-watch(
-    () => isDuplicateLogin.value,
-    (newValue) => {
-        if (newValue) {
-            open(DuplicateLoginPopup);
-        }
-    }
-);
-
 watch(
     () => isSearch.value,
     () => {
         gameName.value = '';
         isEmpty.value = false;
         filterGameList.value = gameList.value;
+    }
+);
+watch(
+    () => currentGame.value.type,
+    (newType) => {
+        if (
+            newType !== constant.GameType.All &&
+            newType !== constant.GameType.Experience
+        ) {
+            const index = subMenuList.findIndex(
+                (menu) => menu.type === newType
+            );
+            if (index !== -1) {
+                const el = bannerMenusRefs.value[index]?.menuRef;
+                if (el) {
+                    nextTick(() => {
+                        el.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    });
+                }
+            }
+        }
     }
 );
 
@@ -229,78 +243,30 @@ onMounted(() => {
                         </span>
                     </div>
                     <GameList
-                        :gameList="gameList"
-                        :filterList="filterGameList"
-                        :isSearch="isSearch"
+                        :game-list="gameList"
+                        :filter-list="filterGameList"
+                        :is-search="isSearch"
                     />
                 </div>
             </template>
             <template v-if="!isSearch">
                 <div class="flex">
-                    <GameSideBar v-model="currentGame.type" />
-                    <div class="w-full">
+                    <div>
+                        <GameSideBar v-model="currentGame.type" />
+                    </div>
+                    <div class="px-2.5">
                         <GameTopTab />
-                        <GameList :gameList="smallIconGameList" />
+                        <GameList :game-list="smallIconGameList" />
+                        <hr class="my-2" />
+                        <BannerGameList
+                            v-for="(gameMenu, index) in subMenuList"
+                            :menu="gameMenu"
+                            :key="`bannerMenuIndex__${index}`"
+                            ref="bannerMenusRefs"
+                        />
                     </div>
                 </div>
             </template>
-            <hr class="my-2" />
-
-            <!-- <ul
-                class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
-            >
-                <li
-                    v-for="(game, index) in gameTypeList"
-                    :key="`game__${index}`"
-                    class="font-semibold px-2 py-1 text-coffee text-sm cursor-pointer w-fit"
-                    :class="{
-                        'bg-gradient-blue text-white rounded-3xl shadow-2xl text-shadow-sm':
-                            game.type == currentGame.type
-                    }"
-                    @click="currentGame = game"
-                >
-                    {{ game.label }}
-                </li>
-            </ul> -->
-            <!-- <div
-                v-if="gameList.length"
-                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 mb-20"
-            >
-                <HorizontalGameIcon
-                    v-if="currentGame.type === constant.GameType.Chess"
-                    :gameList="currentGameList"
-                />
-                <BaseGameIcon v-else :gameList="currentGameList" />
-                <div v-for="game in smallIconGameList" :key="game.id">
-                    <div
-                        class="relative transition-all duration-500"
-                        :class="[
-                            game.state === constant.GameState.Enabled
-                                ? 'cursor-pointer  hover:-translate-y-2'
-                                : 'cursor-not-allowed'
-                        ]"
-                        @click="goToGame(game)"
-                    >
-                        <img
-                            loading="eager"
-                            :src="game.image"
-                            alt=""
-                            class="h-28 w-28 game-icon"
-                        />
-                        <ExperienceTag v-if="game.type === experienceGame" />
-                        <Maintain
-                            v-if="game.state === constant.GameState.Disabled"
-                        />
-                        <VIPLock
-                            v-if="
-                                !isCanPlay(game) &&
-                                game.state === constant.GameState.Enabled
-                            "
-                            :vip="game.vip"
-                        />
-                    </div>
-                </div>
-            </div> -->
         </div>
     </div>
 </template>

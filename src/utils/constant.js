@@ -81,6 +81,7 @@ export default {
     },
     GameType: {
         All: 0,
+        Hot: 1,
         Experience: 2,
         Electronic: 3,
         Chess: 4,
