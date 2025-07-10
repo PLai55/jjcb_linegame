@@ -1,7 +1,13 @@
 <script setup>
-import { gameMenuList } from '@/utils/gameList';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { watch } from 'vue';
+
+const props = defineProps({
+    menu: {
+        type: Array,
+        required: true
+    }
+});
 
 const model = defineModel();
 watch(
@@ -17,7 +23,7 @@ watch(
 <template>
     <ul class="flex flex-col gap-y-4 sticky top-2">
         <li
-            v-for="(game, index) in gameMenuList"
+            v-for="(game, index) in props.menu"
             :key="`gameTypeIndex__${index}`"
             class="flex flex-col items-center border rounded-lg px-6 py-1 shadow-md cursor-pointer"
             :class="[
@@ -27,8 +33,8 @@ watch(
             ]"
             @click="model = game.type"
         >
-            <img :src="game.image" alt="" class="w-8 h-8" />
-            <span>{{ game.text }}</span>
+            <img :src="game.type_pic" alt="" class="w-8 h-8" />
+            <span>{{ game.type_name }}</span>
         </li>
     </ul>
 </template>

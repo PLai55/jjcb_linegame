@@ -9,10 +9,17 @@ import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
-import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
+import {
+    computed,
+    nextTick,
+    onMounted,
+    reactive,
+    ref,
+    useTemplateRef,
+    watch
+} from 'vue';
 
 import { useGameList } from '@/composables/useGameList';
-import { subMenuList } from '@/utils/gameList';
 import BannerGameList from '../gameList/BannerGameList.vue';
 import GameList from '../gameList/GameList.vue';
 import GameSideBar from '../gameList/GameSideBar.vue';
@@ -33,20 +40,31 @@ const bannerMenusRefs = useTemplateRef('bannerMenusRefs');
 
 const isLoading = ref(false);
 
-/** 取得遊戲列表 */
-const currentGame = ref(constant.GameTypeList[0]);
-const gameList = ref([]);
-const gameName = ref('');
+const currentGame = ref(constant.GameType.Hot);
+const currentProvider = reactive({
+    type: null,
+    provider: ''
+});
 
-const filterGameList = ref([]);
+const gameName = ref(''); // 搜尋遊戲名稱
+const gameList = ref([]); // 遊戲列表
+
+const sideMenu = ref([]); // 側邊選單
+const filterGameList = ref([]); // 搜尋結果
+const isEmpty = ref(true); // 搜尋結果是否為空
+
+const bannerGameList = ref([]); // 大圖分類選單
 
 const isSearch = ref(false);
-const isEmpty = ref(true);
+
+const isInProviderMenu = computed(
+    () => !currentProvider.type && currentProvider.provider === ''
+);
 
 const currentGameList = computed(() => {
-    const type = currentGame.value.type;
+    const type = currentGame.value;
     // 預設全部遊戲
-    if (type === constant.GameType.All) {
+    if (type === constant.GameType.Hot) {
         return gameList.value;
     }
 
@@ -71,20 +89,6 @@ const currentGameList = computed(() => {
     }
 
     return gameList.value.filter((game) => game.type === type);
-});
-
-const smallIconGameList = computed(() => {
-    const type = currentGame.value.type;
-    const list = currentGameList.value.slice(1);
-
-    if (type === constant.GameType.Chess) {
-        return list.filter((game) => !game.image_width);
-    }
-
-    if (type === constant.GameType.All) {
-        return list;
-    }
-    return list.filter((game) => !game.image_width);
 });
 
 const scrollToTop = () => {
@@ -172,32 +176,83 @@ const getChargeStatus = async () => {
     }
 };
 
+const getSidebarMenu = async () => {
+    try {
+        const resp = await api.listGameType();
+
+        const { code, data } = resp.data;
+        if (code !== constant.ResponseCode.Success) {
+            return;
+        }
+
+        sideMenu.value = data.sort((a, b) => a.type - b.type);
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const getGameProvider = async () => {
+    try {
+        const resp = await api.listProvider();
+        const { code, data } = resp.data;
+        if (code !== constant.ResponseCode.Success) {
+            return;
+        }
+
+        const getSideMenuData = (type) => {
+            const m = sideMenu.value.find((g) => g.type === type);
+            return m
+                ? { title: `${m.type_name}遊戲`, pic: m.type_pic }
+                : { title: '', pic: '' };
+        };
+
+        const groupedByType = data.reduce((acc, cur) => {
+            // 以 type 當 key，如果還沒建立就先建立物件
+            if (!acc[cur.type]) {
+                acc[cur.type] = {
+                    type: cur.type,
+                    list: [],
+                    ...getSideMenuData(cur.type)
+                };
+            }
+            acc[cur.type].list.push(cur);
+            return acc;
+        }, {});
+
+        bannerGameList.value = Object.values(groupedByType);
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const updateMenu = async () => {};
+
 watch(
     () => isSearch.value,
     () => {
+        isEmpty.value = true;
         gameName.value = '';
-        isEmpty.value = false;
         filterGameList.value = gameList.value;
     }
 );
 watch(
-    () => currentGame.value.type,
+    () => currentGame.value,
     (newType) => {
         if (
-            newType !== constant.GameType.All &&
-            newType !== constant.GameType.Experience
+            newType === constant.GameType.Hot ||
+            newType === constant.GameType.Experience
         ) {
-            const index = subMenuList.findIndex(
+            scrollToTop();
+        } else {
+            const index = bannerGameList.value.findIndex(
                 (menu) => menu.type === newType
             );
             if (index !== -1) {
                 const el = bannerMenusRefs.value[index]?.menuRef;
                 if (el) {
-                    nextTick(() => {
-                        el.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
+                    el.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
                     });
                 }
             }
@@ -208,8 +263,11 @@ watch(
 onMounted(() => {
     isLoading.value = true;
     nextTick(async () => {
-        await getGameList();
         await getChargeStatus();
+        await getSidebarMenu();
+        await getGameProvider();
+
+        await getGameList();
 
         if (officialProfile.value.isNewRegister) {
             open(NewbieGiftPopup);
@@ -223,7 +281,6 @@ onMounted(() => {
         ref="scrollParent"
     >
         <Banner @componentLoaded="setChildLoaded('banner')" />
-
         <div class="px-2 pb-20">
             <SearchBar
                 v-model:isSearch="isSearch"
@@ -231,6 +288,7 @@ onMounted(() => {
                 :is-empty="isEmpty"
                 @search="handleSearch"
             />
+
             <template v-if="isSearch">
                 <div>
                     <div class="flex items-center gap-x-4">
@@ -238,6 +296,7 @@ onMounted(() => {
                             src="@/assets/images/play-now/hot-game.png"
                             alt=""
                         />
+                        {{ isEmpty }}
                         <span class="text-gray-850">
                             {{ isEmpty ? '熱門遊戲' : '不分類遊戲' }}
                         </span>
@@ -252,18 +311,22 @@ onMounted(() => {
             <template v-if="!isSearch">
                 <div class="flex">
                     <div>
-                        <GameSideBar v-model="currentGame.type" />
+                        <GameSideBar v-model="currentGame" :menu="sideMenu" />
                     </div>
-                    <div class="px-2.5">
+                    <div class="w-full px-2.5">
                         <GameTopTab />
-                        <GameList :game-list="smallIconGameList" />
+                        <GameList :game-list="currentGameList" />
                         <hr class="my-2" />
-                        <BannerGameList
-                            v-for="(gameMenu, index) in subMenuList"
-                            :menu="gameMenu"
-                            :key="`bannerMenuIndex__${index}`"
-                            ref="bannerMenusRefs"
-                        />
+                        <template v-if="isInProviderMenu">
+                            <BannerGameList
+                                v-for="(gameMenu, index) in bannerGameList"
+                                v-model="currentProvider"
+                                :menu="gameMenu"
+                                :key="`bannerMenuIndex__${index}`"
+                                ref="bannerMenusRefs"
+                                @update-menu="updateMenu"
+                            />
+                        </template>
                     </div>
                 </div>
             </template>

@@ -43,3 +43,13 @@ export const log = async (params) => {
         `${path}/log?start_time=${params.start_time}&end_time=${params.end_time}`
     );
 };
+
+/** 取遊戲類型列表和圖片 */
+export const listGameType = async () => {
+    return fetchService.get(`${path}/listgametype`);
+};
+
+/** 取供應商列表 */
+export const listProvider = async () => {
+    return fetchService.get(`${path}/listprovider`);
+};
