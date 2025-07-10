@@ -155,6 +155,7 @@ export function useLineLogin() {
         };
 
         const payload = {
+            ...utmParams,
             device_id: '',
             id_token: tokenResult.id_token,
             line_user_profile: {

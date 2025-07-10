@@ -1,8 +1,6 @@
 let playNowWindow = null;
 export const openPlayNow = () => {
     const isMobile = getUserDevice() === 'mobile';
-    // const utmSource = sessionStorage.getItem('utm_source');
-    // const clubCode = sessionStorage.getItem('club_code');
 
     // 取得全部 utm 資料
     const utmParams = {
@@ -12,7 +10,7 @@ export const openPlayNow = () => {
         utm_term: sessionStorage.getItem('utm_term'),
         utm_content: sessionStorage.getItem('utm_content'),
         utm_id: sessionStorage.getItem('utm_id'),
-        club_code: sessionStorage.getItem('club_code'), // 自訂參數
+        club_code: sessionStorage.getItem('club_code') // 自訂參數
     };
 
     // 組合為 URL query string
@@ -22,7 +20,6 @@ export const openPlayNow = () => {
         .join('&');
 
     if (isMobile) {
-        // window.location.href = `https://liff.line.me/${import.meta.env.VITE_LIFF_ID}?utm_soucre=${encodeURIComponent(utmSource)}&club_code=${encodeURIComponent(clubCode)}`;
         window.location.href = `https://liff.line.me/${import.meta.env.VITE_LIFF_ID}?${queryParams}`;
         return;
     }
