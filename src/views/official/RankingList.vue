@@ -12,6 +12,7 @@ import {
     computed,
     defineAsyncComponent,
     markRaw,
+    onMounted,
     provide,
     reactive,
     ref,
@@ -193,17 +194,6 @@ const changeWeek = (type) => {
     }
 };
 
-const getTimeSpec = () => {
-    let endTime;
-    if (currentRankType.value <= 2) {
-        endTime = subDays(new Date(), 1);
-    } else {
-        endTime = timeSepc.value;
-    }
-
-    return format(endTime, 'yyyyMMdd');
-};
-
 const getRankList = async () => {
     showLoading();
     try {
@@ -294,6 +284,14 @@ watch(
     },
     { immediate: true }
 );
+
+onMounted(() => {
+    const params = new URLSearchParams();
+    const tab = params.get('tab');
+    if (tab) {
+        activePhase.value = tab;
+    }
+});
 </script>
 <template>
     <section class="w-full lg:w-2/3 mx-auto pt-[200px]">
