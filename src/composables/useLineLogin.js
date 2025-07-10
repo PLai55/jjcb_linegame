@@ -144,8 +144,6 @@ export function useLineLogin() {
 
     const handleLineLogin = async (tokenResult, userProfile) => {
         // 廣告來源
-        // const source = sessionStorage.getItem('utm_source');
-        const clubCode = sessionStorage.getItem('club_code');
         const utmParams = {
             utm_source: sessionStorage.getItem('utm_source'),
             utm_medium: sessionStorage.getItem('utm_medium'),
@@ -153,11 +151,10 @@ export function useLineLogin() {
             utm_term: sessionStorage.getItem('utm_term'),
             utm_content: sessionStorage.getItem('utm_content'),
             utm_id: sessionStorage.getItem('utm_id'),
+            club_code: sessionStorage.getItem('club_code')
         };
 
         const payload = {
-            ...utmParams,
-            club_code: clubCode,
             device_id: '',
             id_token: tokenResult.id_token,
             line_user_profile: {
