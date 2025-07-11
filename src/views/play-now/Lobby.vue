@@ -90,6 +90,7 @@ onBeforeUnmount(() => {
             @scrollToTop="handleScrollToTop"
         />
     </div>
+    <div class="game-menu-back absolute left-2 bottom-20"></div>
 </template>
 
 <style scoped>

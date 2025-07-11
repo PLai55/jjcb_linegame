@@ -10,31 +10,39 @@ const props = defineProps({
 });
 
 const model = defineModel();
-watch(
-    () => model.value,
-    () => {
-        if (isSoundsOpen.value) {
-            menuBtnSound.currentTime = 0;
-            menuBtnSound.play();
-        }
+
+const isActive = (game) => {
+    if (game.menuLevel && game.menuLevel > 1) {
+        return model.value.type_name === game.type_name;
     }
-);
+    return model.value.type === game.type;
+};
+
+const handleClick = (g) => {
+    if (isSoundsOpen.value) {
+        menuBtnSound.currentTime = 0;
+        menuBtnSound.play();
+    }
+    model.value = { ...g };
+};
 </script>
 <template>
     <ul class="flex flex-col gap-y-4 sticky top-2">
         <li
-            v-for="(game, index) in props.menu"
+            v-for="(provider, index) in props.menu"
             :key="`gameTypeIndex__${index}`"
-            class="flex flex-col items-center border rounded-lg px-6 py-1 shadow-md cursor-pointer"
+            class="w-20 flex flex-col items-center border rounded-lg py-0.5 px-2 shadow-md cursor-pointer"
             :class="[
-                model === game.type
+                isActive(provider)
                     ? 'bg-active text-[#CA3045]'
                     : 'bg text-gray-850'
             ]"
-            @click="model = game.type"
+            @click="handleClick(provider)"
         >
-            <img :src="game.type_pic" alt="" class="w-8 h-8" />
-            <span>{{ game.type_name }}</span>
+            <img :src="provider.type_pic" alt="" class="h-8" />
+            <span class="tracking-wider">
+                {{ provider.type_name.toUpperCase() }}
+            </span>
         </li>
     </ul>
 </template>

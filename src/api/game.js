@@ -5,7 +5,7 @@ const path = 'game';
 /** 取得遊戲列表 */
 export const getGameList = async (params) => {
     return fetchService.get(
-        `${path}/list?type=${params.type}&page=${params.page}&size=${params.size}`
+        `${path}/list?type=${params.type}&page=${params.page}&size=${params.size}&provider=${params.provider}`
     );
 };
 

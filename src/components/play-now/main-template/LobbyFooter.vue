@@ -255,7 +255,6 @@ onMounted(async () => {
 
 <template>
     <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
-        <div class="game-menu-onback">123</div>
         <div class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20">
             <OpenMoneyTree />
             <OpenChatButton @open-chat="openPopup(chatItem)" />
