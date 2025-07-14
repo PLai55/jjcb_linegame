@@ -5,6 +5,8 @@ const props = defineProps({
     activeTabProp: Number
 });
 
+const officialUrl = import.meta.env.VITE_OFFICIAL_URL;
+
 const isWinningList = computed(() => props.activeTabProp === 0);
 </script>
 

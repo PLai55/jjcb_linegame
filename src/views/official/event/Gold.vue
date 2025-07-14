@@ -285,10 +285,12 @@ const activePhaseContent = computed(() => {
                                 <div class="flex flex-col gap-y-4 text-lg">
                                     <p class="text-xl">積分合計排名:</p>
                                     <ul class="pl-8 leading-loose">
-                                        <li>第一名:(待公開,敬請期待)</li>
-                                        <li>第二名: (待公開,敬請期待)</li>
-                                        <li>第三名:(待公開,敬請期待)</li>
-                                        <li>第4名到第10名:(待公開,敬請期待)</li>
+                                        <li>
+                                            第一名: 150萬寶幣 + 專屬純金獎牌*1
+                                        </li>
+                                        <li>第二名: 100萬寶幣</li>
+                                        <li>第三名: 50萬寶幣</li>
+                                        <li>第4名到第10名: 30萬寶幣</li>
                                     </ul>
                                     <p>
                                         加總積分前

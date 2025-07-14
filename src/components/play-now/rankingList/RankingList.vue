@@ -20,7 +20,6 @@ import PlayerRankList from './PlayerRankList.vue';
 import Reward from './Reward.vue';
 
 const rankType = ['victories', 'lucky', 'rich'];
-const officialUrl = import.meta.env.VITE_OFFICIAL_URL;
 
 const props = defineProps({
     activeTabProp: Number
