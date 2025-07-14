@@ -1,5 +1,6 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
+import PlayerRankList from '@/components/play-now/rankingList/PlayerRankList.vue';
 import { formatWithCommas } from '@/utils/common';
 import { computed, inject } from 'vue';
 
@@ -11,24 +12,79 @@ const rewardTheads = [
     '寶幣獎勵',
     '金王積分'
 ];
+
+const rewards = ['50萬寶幣', '40萬寶幣', '30萬寶幣', '10萬寶幣', '5萬寶幣'];
+const rewardMap = [
+    { maxRank: 3, indexSwitch: (playerRank) => playerRank - 1 },
+    { maxRank: 10, index: 3 },
+    { maxRank: 20, index: 4 }
+];
 const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
     eager: true,
     import: 'default'
 });
 
 const rankListData = inject('rankListData');
+const rankListItem = {
+    rank: undefined,
+    integral: undefined,
+    name: '-',
+    rankImg: undefined,
+    score: 0
+};
+
+const rankingScore = [
+    '100分',
+    '80分',
+    '60分',
+    '50分',
+    '48分',
+    '45分',
+    '42分',
+    '39分',
+    '36分',
+    '33分',
+    '30分',
+    '27分',
+    '24分',
+    '21分',
+    '18分',
+    '15分',
+    '12分',
+    '9分',
+    '6分',
+    '3分'
+];
 
 const list = computed(() => {
     if (rankListData.value.length === 0) return [];
-
-    const list = rankListData.value.slice(0, 3).map((player) => {
+    if (rankListData.value.length < 20) {
+        for (let i = rankListData.value.length; i <= 20; i++) {
+            rankListData.value.push({ ...rankListItem });
+            rankListData.value[i].rank = i + 1;
+            rankListData.value[i].integral = rankingScore[i];
+        }
+    }
+    const list = rankListData.value.slice(0, 20).map((player) => {
         const fileName = `icon_top${player.rank}.webp`;
-        return {
+        let rewardIndex;
+        for (const rule of rewardMap) {
+            if (player.rank <= rule.maxRank) {
+                rewardIndex = rule.indexSwitch
+                    ? rule.indexSwitch(player.rank)
+                    : rule.index;
+                break;
+            }
+        }
+        const listInfo = {
             ...player,
-            reward: '待公開，敬請期待',
+            reward: rewards[rewardIndex],
             rankImg: icons[`/src/assets/images/play-now/${fileName}`]
         };
+        return listInfo;
     });
+
+    console.log(list);
 
     return list;
 });
@@ -109,7 +165,12 @@ const list = computed(() => {
                                             formatWithCommas(
                                                 player.score * 100,
                                                 2
-                                            )
+                                            ) !== '0'
+                                                ? formatWithCommas(
+                                                      player.score * 100,
+                                                      2
+                                                  )
+                                                : '-'
                                         }}
                                     </td>
                                     <td
@@ -120,7 +181,12 @@ const list = computed(() => {
                                                 : 'text-white'
                                         ]"
                                     >
-                                        {{ formatWithCommas(player.score) }}
+                                        {{
+                                            formatWithCommas(player.score) !==
+                                            '0'
+                                                ? formatWithCommas(player.score)
+                                                : '-'
+                                        }}
                                     </td>
                                     <td
                                         class="text-lg px-2"
@@ -130,7 +196,7 @@ const list = computed(() => {
                                                 : 'text-white'
                                         ]"
                                     >
-                                        待公開，敬請期待
+                                        {{ player.reward }}
                                     </td>
                                     <td
                                         class="text-lg px-2"

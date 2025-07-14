@@ -32,15 +32,15 @@ const topList = computed(() => {
         switch (rank) {
             case 1:
                 if (rankType.value === constant.RankListTab.Victories) {
-                    return 200000;
+                    return '20萬寶幣';
                 }
             case 2:
                 if (rankType.value === constant.RankListTab.Victories) {
-                    return 100000;
+                    return '10萬寶幣';
                 }
             case 3:
                 if (rankType.value === constant.RankListTab.Victories) {
-                    return 50000;
+                    return '5萬寶幣';
                 }
             default:
                 return null;
@@ -55,7 +55,7 @@ const topList = computed(() => {
             rankImg: icons[`/src/assets/images/play-now/${fileName}`]
         };
     });
-
+    console.log(list);
     return list;
 });
 
@@ -113,7 +113,7 @@ const otherList = computed(() => {
                         <div
                             class="flex flex-wrap justify-center gap-x-2 items-center"
                         >
-                            待公開，敬請期待
+                            {{ player.reward }}
                             <!-- <img
                                 src="@/assets/images/play-now/icon-coin-01.webp"
                                 alt=""
