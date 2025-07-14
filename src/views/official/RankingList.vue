@@ -12,6 +12,7 @@ import {
     computed,
     defineAsyncComponent,
     markRaw,
+    onMounted,
     provide,
     reactive,
     ref,
@@ -193,17 +194,6 @@ const changeWeek = (type) => {
     }
 };
 
-const getTimeSpec = () => {
-    let endTime;
-    if (currentRankType.value <= 2) {
-        endTime = subDays(new Date(), 1);
-    } else {
-        endTime = timeSepc.value;
-    }
-
-    return format(endTime, 'yyyyMMdd');
-};
-
 const getRankList = async () => {
     showLoading();
     try {
@@ -217,6 +207,8 @@ const getRankList = async () => {
         });
 
         const { code, data } = result.data;
+
+        console.log(result);
 
         if (code === constant.ResponseCode.Success) {
             const { officialProfile, isLoggin } =
@@ -273,9 +265,11 @@ const getRankList = async () => {
 
                 /** 推薦0 儲值1 幸運2 */
                 if (currentRankType.value <= 2 && isLoggin.value) {
-                    rankListData.value.push(myRankData.value[0]);
+                    rankListData.value.push(myRankData.value);
                 }
             }
+
+            console.log(rankListData);
         }
     } catch (err) {
         console.error(err);
@@ -294,6 +288,14 @@ watch(
     },
     { immediate: true }
 );
+
+onMounted(() => {
+    const params = new URLSearchParams();
+    const tab = params.get('tab');
+    if (tab) {
+        activePhase.value = tab;
+    }
+});
 </script>
 <template>
     <section class="w-full lg:w-2/3 mx-auto pt-[200px]">
