@@ -84,10 +84,8 @@ const list = computed(() => {
     if (rankListData.value.length === 0) return [];
     let user;
     const rankingList = [...rankListData.value];
-    console.log(rankingList);
     if (isLoggin.value) {
         user = getUserRankingData(rankingList);
-        console.log(user);
     }
     const list = getAllRankList(rankingList, 20).map((player) => {
         const fileName = `icon_top${player.rank}.webp`;
@@ -108,7 +106,6 @@ const list = computed(() => {
         return listInfo;
     });
     if (user) list.push(user);
-    console.log(list);
 
     return list;
 });

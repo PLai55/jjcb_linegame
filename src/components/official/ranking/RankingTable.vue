@@ -10,8 +10,6 @@ const props = defineProps({
 });
 
 const myRankData = inject('myRankData');
-
-console.log(myRankData);
 </script>
 <template>
     <div
