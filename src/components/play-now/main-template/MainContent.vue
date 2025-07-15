@@ -227,7 +227,6 @@ const getGameProvider = async () => {
             }
             groupedByType[cur.type].list.push(cur);
         }
-        console.log(groupedByType);
 
         providerMenuList.value = Object.values(groupedByType);
     } catch (err) {
