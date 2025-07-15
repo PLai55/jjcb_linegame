@@ -6,7 +6,7 @@ import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';
-import { format, subDays } from 'date-fns';
+import { format } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import {
     computed,
@@ -173,7 +173,8 @@ const rankListData = ref([]);
 const myRankData = ref([]);
 const activeWeek = ref('本週');
 const currentStep = ref(null);
-const timeSepc = ref(new Date());
+const weekTimeSepc = ref(new Date());
+const stepTimeSepc = ref(new Date());
 
 const isButtonDisable = computed(() => reminderTime.value > 0);
 
@@ -186,10 +187,10 @@ const changeWeek = (type) => {
     if (activeWeek.value === type) return;
 
     if (type === '上週') {
-        timeSepc.value = getLastWeekSunday(new Date());
+        weekTimeSepc.value = getLastWeekSunday(new Date());
         activeWeek.value = '上週';
     } else {
-        timeSepc.value = new Date();
+        weekTimeSepc.value = new Date();
         activeWeek.value = '本週';
     }
 };
@@ -200,24 +201,29 @@ const getTimeSpace = () => {
 
     let endTime;
     if (isExpired) {
-        endTime = subDays(new Date(eventPhase[index].endTime), 1);
+        endTime = new Date(eventPhase[index].endTime);
     } else {
         endTime = new Date();
     }
 
-    return format(endTime, 'yyyyMMdd');
+    stepTimeSepc.value = endTime;
 };
 
 const getRankList = async () => {
     showLoading();
     try {
-        // 清空自己的資料
+        // 清空資料
         myRankData.value = [];
-        const timeSpec = getTimeSpace();
+        rankListData.value = [];
+
+        const timeSepc =
+            currentRankType.value <= 2
+                ? stepTimeSepc.value
+                : weekTimeSepc.value;
 
         const result = await officialInfo({
             type: currentRank.value.requestType,
-            time_spec: timeSpec
+            time_spec: format(timeSepc, 'yyyyMMdd')
         });
 
         const { code, data } = result.data;
@@ -225,12 +231,16 @@ const getRankList = async () => {
             const { officialProfile, isLoggin } =
                 storeToRefs(useUserInfoStore());
 
-            const listData =
-                data?.map((d, index) => {
+            if (!data) {
+                return [];
+            }
+
+            const listData = Array.from({ length: 20 }, (_, index) => {
+                const d = data?.[index];
+                if (d) {
                     const [userId, seqId, name, vip, game] =
                         d.Member.split('|');
                     const rank = index + 1;
-
                     return {
                         rank,
                         userId,
@@ -239,9 +249,43 @@ const getRankList = async () => {
                         vip,
                         game,
                         score: d.Score,
+                        integral: integralMap[index],
+                        isSelf: isLoggin.value
+                            ? userId === officialProfile.value.userId
+                            : false
+                    };
+                } else {
+                    // 補空資料
+                    return {
+                        rank: index + 1,
+                        userId: '-',
+                        seqId: '-',
+                        name: '-',
+                        vip: '-',
+                        game: '-',
+                        score: '-',
                         integral: integralMap[index]
                     };
-                }) || [];
+                }
+            });
+
+            // const listData =
+            //     data?.map((d, index) => {
+            //         const [userId, seqId, name, vip, game] =
+            //             d.Member.split('|');
+            //         const rank = index + 1;
+
+            //         return {
+            //             rank,
+            //             userId,
+            //             seqId,
+            //             name,
+            //             vip,
+            //             game,
+            //             score: d.Score,
+            //             integral: integralMap[index]
+            //         };
+            //     }) || [];
 
             rankListData.value = listData;
 
@@ -276,7 +320,7 @@ const getRankList = async () => {
 
                 /** 推薦0 儲值1 幸運2 */
                 if (currentRankType.value <= 2 && isLoggin.value) {
-                    rankListData.value.push(myRankData.value);
+                    rankListData.value.push(...myRankData.value);
                 }
             }
         }
@@ -287,50 +331,15 @@ const getRankList = async () => {
     }
 };
 
-const updateEventPhases = (phases) => {
-    const now = new Date();
-
-    phases.forEach((phase) => {
-        if (phase.startTime && phase.endTime) {
-            const startTime = new Date(phase.startTime);
-            const endTime = new Date(phase.endTime);
-
-            // 如果未解鎖且當前時間已超過 startTime，則解鎖
-            if (phase.isLock && now >= startTime) {
-                phase.isLock = false; // 保持解鎖狀態
-                currentStep.value = phase.step;
-            }
-            if (now > endTime) {
-                // 如果時間已超過 endTime，設置為過期
-                phase.isExpired = true;
-            }
-        } else {
-            phase.isLock = true; // 如果沒有時間，保持鎖定
-            phase.isExpired = false; // 不設為過期
-        }
-    });
-};
-
 watch(
-    () => [currentRank.value, timeSepc.value],
-    async ([newRank]) => {
-        if (newRank) {
-            updateEventPhases(eventPhase);
-            await getRankList();
-            reset(timer.value);
-        }
-    },
-    { immediate: true }
-);
-
-watch(
-    () => currentStep.value,
+    () => [currentRank.value, currentStep.value, weekTimeSepc.value],
     async () => {
+        getTimeSpace();
         await getRankList();
+        reset(timer.value);
     }
 );
-
-onMounted(() => {
+onMounted(async () => {
     const params = new URLSearchParams();
     const tab = params.get('tab');
     if (tab) {

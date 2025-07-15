@@ -1,9 +1,14 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
+import { useRankList } from '@/composables/useRankList';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
+import { storeToRefs } from 'pinia';
 import { computed, inject } from 'vue';
 
+const { getAllRankList, getUserRankingData } = useRankList();
+const { isLoggin } = storeToRefs(useUserInfoStore());
 const rewardTheads = [
     '得獎排名',
     '暱稱',
@@ -17,64 +22,37 @@ const rewardMap = [
     { maxRank: 10, index: 3 },
     { maxRank: 20, index: 4 }
 ];
-const rankListItem = {
-    rank: undefined,
-    integral: undefined,
-    name: '-',
-    rankImg: undefined,
-    score: 0
-};
-const rankingScore = [
-    '100分',
-    '80分',
-    '60分',
-    '50分',
-    '48分',
-    '45分',
-    '42分',
-    '39分',
-    '36分',
-    '33分',
-    '30分',
-    '27分',
-    '24分',
-    '21分',
-    '18分',
-    '15分',
-    '12分',
-    '9分',
-    '6分',
-    '3分'
-];
+
 const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
     eager: true,
     import: 'default'
 });
 const rankListData = inject('rankListData');
 const rankType = inject('currentRankType');
+
 const list = computed(() => {
     if (rankListData.value.length === 0) return [];
-    if (rankListData.value.length < 20) {
-        for (let i = rankListData.value.length; i <= 20; i++) {
-            rankListData.value.push({ ...rankListItem });
-            rankListData.value[i].rank = i + 1;
-            rankListData.value[i].integral = rankingScore[i];
+
+    const getRewards = (rank) => {
+        if (!Number(rank)) {
+            return '-';
         }
-    }
-    const list = rankListData.value.slice(0, 20).map((player) => {
+
+        const rankToIndex = rank - 1;
+        if (rankToIndex <= 2) {
+            return rewards[rankToIndex];
+        } else if (rankToIndex < 10) {
+            return rewards[3];
+        } else {
+            return rewards[rewards.length - 1];
+        }
+    };
+
+    const list = rankListData.value.map((player) => {
         const fileName = `icon_top${player.rank}.webp`;
-        let rewardIndex;
-        for (const rule of rewardMap) {
-            if (player.rank <= rule.maxRank) {
-                rewardIndex = rule.indexSwitch
-                    ? rule.indexSwitch(player.rank)
-                    : rule.index;
-                break;
-            }
-        }
         return {
             ...player,
-            reward: rewards[rewardIndex],
+            reward: getRewards(player.rank),
             rankImg: icons[`/src/assets/images/play-now/${fileName}`]
         };
     });
@@ -183,7 +161,9 @@ const list = computed(() => {
                                                 : 'text-white'
                                         ]"
                                     >
-                                        {{ player.reward }}
+                                        {{
+                                            player.reward ? player.reward : '-'
+                                        }}
                                     </td>
                                     <td
                                         class="text-lg px-2"

@@ -1,8 +1,13 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
+import { useRankList } from '@/composables/useRankList';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
+import { storeToRefs } from 'pinia';
 import { computed, inject } from 'vue';
 
+const { getAllRankList, getUserRankingData } = useRankList();
+const { isLoggin } = storeToRefs(useUserInfoStore());
 const rewardTheads = [
     '得獎排名',
     '暱稱',
@@ -23,60 +28,30 @@ const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
 });
 
 const rankListData = inject('rankListData');
-const rankListItem = {
-    rank: undefined,
-    integral: undefined,
-    name: '-',
-    rankImg: undefined,
-    score: 0,
-    game: '-'
-};
-const rankingScore = [
-    '100分',
-    '80分',
-    '60分',
-    '50分',
-    '48分',
-    '45分',
-    '42分',
-    '39分',
-    '36分',
-    '33分',
-    '30分',
-    '27分',
-    '24分',
-    '21分',
-    '18分',
-    '15分',
-    '12分',
-    '9分',
-    '6分',
-    '3分'
-];
 
 const list = computed(() => {
     if (rankListData.value.length === 0) return [];
-    if (rankListData.value.length < 20) {
-        for (let i = rankListData.value.length; i <= 20; i++) {
-            rankListData.value.push({ ...rankListItem });
-            rankListData.value[i].rank = i + 1;
-            rankListData.value[i].integral = rankingScore[i];
+
+    const getRewards = (rank) => {
+        if (!Number(rank)) {
+            return '-';
         }
-    }
-    const list = rankListData.value.slice(0, 20).map((player) => {
+
+        const rankToIndex = rank - 1;
+        if (rankToIndex <= 2) {
+            return rewards[rankToIndex];
+        } else if (rankToIndex < 10) {
+            return rewards[3];
+        } else {
+            return rewards[rewards.length - 1];
+        }
+    };
+
+    const list = rankListData.value.map((player) => {
         const fileName = `icon_top${player.rank}.webp`;
-        let rewardIndex;
-        for (const rule of rewardMap) {
-            if (player.rank <= rule.maxRank) {
-                rewardIndex = rule.indexSwitch
-                    ? rule.indexSwitch(player.rank)
-                    : rule.index;
-                break;
-            }
-        }
         return {
             ...player,
-            reward: rewards[rewardIndex],
+            reward: getRewards(player.rank),
             rankImg: icons[`/src/assets/images/play-now/${fileName}`]
         };
     });
@@ -127,7 +102,16 @@ const list = computed(() => {
                                             alt=""
                                             class="min-w-10 w-10 min-h-10 h-10 mx-auto"
                                         />
-                                        <span v-else>{{ player.rank }}</span>
+                                        <span
+                                            v-else
+                                            :class="[
+                                                player.isSelf
+                                                    ? 'text-indigo-600'
+                                                    : 'text-white'
+                                            ]"
+                                        >
+                                            {{ player.rank }}
+                                        </span>
                                     </td>
                                     <td
                                         class="text-lg px-2"
@@ -173,7 +157,9 @@ const list = computed(() => {
                                                 : 'text-white'
                                         ]"
                                     >
-                                        {{ player.reward }}
+                                        {{
+                                            player.reward ? player.reward : '-'
+                                        }}
                                     </td>
                                     <td
                                         class="text-lg px-2"
