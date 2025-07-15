@@ -113,15 +113,6 @@ const eventPhase = reactive([
         endTime: '2025-09-30 23:59:59'
     }
 ]);
-
-const activePhaseContent = computed(() => {
-    // 如果沒有階段，找第一個解鎖的階段
-    if (!activePhase.value) {
-        return eventPhase.find((phase) => !phase.isLock);
-    }
-    // 不然返回使用者點擊的階段
-    return eventPhase.find((phase) => phase.step === activePhase.value);
-});
 </script>
 <template>
     <section class="2xl:w-4/5 flex flex-col xl:flex-row mx-auto gap-x-4 px-4">
