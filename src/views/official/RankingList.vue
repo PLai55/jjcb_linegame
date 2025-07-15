@@ -173,7 +173,8 @@ const rankListData = ref([]);
 const myRankData = ref([]);
 const activeWeek = ref('本週');
 const currentStep = ref(null);
-const timeSepc = ref(new Date());
+const weekTimeSepc = ref(new Date());
+const stepTimeSepc = ref(new Date());
 
 const isButtonDisable = computed(() => reminderTime.value > 0);
 
@@ -186,10 +187,10 @@ const changeWeek = (type) => {
     if (activeWeek.value === type) return;
 
     if (type === '上週') {
-        timeSepc.value = getLastWeekSunday(new Date());
+        weekTimeSepc.value = getLastWeekSunday(new Date());
         activeWeek.value = '上週';
     } else {
-        timeSepc.value = new Date();
+        weekTimeSepc.value = new Date();
         activeWeek.value = '本週';
     }
 };
@@ -205,7 +206,7 @@ const getTimeSpace = () => {
         endTime = new Date();
     }
 
-    return format(endTime, 'yyyyMMdd');
+    stepTimeSepc.value = endTime;
 };
 
 const getRankList = async () => {
@@ -213,11 +214,15 @@ const getRankList = async () => {
     try {
         // 清空自己的資料
         myRankData.value = [];
-        const timeSpec = getTimeSpace();
+
+        const timeSepc =
+            currentRankType.value <= 2
+                ? stepTimeSepc.value
+                : weekTimeSepc.value;
 
         const result = await officialInfo({
             type: currentRank.value.requestType,
-            time_spec: timeSpec
+            time_spec: format(timeSepc, 'yyyyMMdd')
         });
 
         const { code, data } = result.data;
@@ -287,25 +292,24 @@ const getRankList = async () => {
     }
 };
 
-watch(
-    () => [currentRank.value, timeSepc.value],
-    async ([newRank]) => {
-        if (newRank) {
-            await getRankList();
-            reset(timer.value);
-        }
-    },
-    { immediate: true }
-);
+// watch(
+//     () => [currentRank.value, timeSepc.value],
+//     async ([newRank]) => {
+//         if (newRank) {
+//             await getRankList();
+//         }
+//     }
+// );
 
 watch(
-    () => currentStep.value,
+    () => [currentRank.value, currentStep.value, weekTimeSepc.value],
     async () => {
+        getTimeSpace();
         await getRankList();
+        reset(timer.value);
     }
 );
-
-onMounted(() => {
+onMounted(async () => {
     const params = new URLSearchParams();
     const tab = params.get('tab');
     if (tab) {
