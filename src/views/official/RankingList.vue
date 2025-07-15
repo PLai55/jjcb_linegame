@@ -208,6 +208,8 @@ const getRankList = async () => {
 
         const { code, data } = result.data;
 
+        console.log(result);
+
         if (code === constant.ResponseCode.Success) {
             const { officialProfile, isLoggin } =
                 storeToRefs(useUserInfoStore());
@@ -263,9 +265,11 @@ const getRankList = async () => {
 
                 /** 推薦0 儲值1 幸運2 */
                 if (currentRankType.value <= 2 && isLoggin.value) {
-                    rankListData.value.push(myRankData.value[0]);
+                    rankListData.value.push(myRankData.value);
                 }
             }
+
+            console.log(rankListData);
         }
     } catch (err) {
         console.error(err);
