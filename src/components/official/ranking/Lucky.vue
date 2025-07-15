@@ -1,10 +1,10 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
-import { formatWithCommas } from '@/utils/common';
-import { computed, inject } from 'vue';
-import { storeToRefs } from 'pinia';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useRankList } from '@/composables/useRankList';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { formatWithCommas } from '@/utils/common';
+import { storeToRefs } from 'pinia';
+import { computed, inject } from 'vue';
 
 const { getAllRankList, getUserRankingData } = useRankList();
 const { isLoggin } = storeToRefs(useUserInfoStore());
@@ -31,30 +31,19 @@ const rankListData = inject('rankListData');
 
 const list = computed(() => {
     if (rankListData.value.length === 0) return [];
-    let user;
-    const rankingList = [...rankListData.value];
-    if (isLoggin.value) {
-        user = getUserRankingData(rankingList);
-    }
-    const list = getAllRankList(rankingList, 20).map((player) => {
+
+    const getRewards = (rank) => {
+        return rank < 5 ? rewards[rank] : rewards[rewards.length - 1];
+    };
+
+    const list = rankListData.value.map((player, index) => {
         const fileName = `icon_top${player.rank}.webp`;
-        let rewardIndex;
-        for (const rule of rewardMap) {
-            if (player.rank <= rule.maxRank) {
-                rewardIndex = rule.indexSwitch
-                    ? rule.indexSwitch(player.rank)
-                    : rule.index;
-                break;
-            }
-        }
-        const listInfo = {
+        return {
             ...player,
-            reward: rewards[rewardIndex],
+            reward: getRewards(index),
             rankImg: icons[`/src/assets/images/play-now/${fileName}`]
         };
-        return listInfo;
     });
-    if (user) list.push(user);
 
     return list;
 });

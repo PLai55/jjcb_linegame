@@ -42,7 +42,7 @@ export function useRankList() {
 
     const getUserRankingData = (rankList) => {
         let user;
-        if (rankList[rankList.length - 1][0].rank === '未上榜') {
+        if (rankList[rankList.length - 1][0]?.rank === '未上榜') {
             user = rankList[rankList.length - 1][0];
             rankList.pop();
         } else {
