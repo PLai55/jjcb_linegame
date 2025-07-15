@@ -1,6 +1,5 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
-import PlayerRankList from '@/components/play-now/rankingList/PlayerRankList.vue';
 import { formatWithCommas } from '@/utils/common';
 import { computed, inject } from 'vue';
 
@@ -83,8 +82,6 @@ const list = computed(() => {
         };
         return listInfo;
     });
-
-    console.log(list);
 
     return list;
 });
