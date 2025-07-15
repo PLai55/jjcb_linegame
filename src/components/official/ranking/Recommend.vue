@@ -35,42 +35,28 @@ const list = computed(() => {
     if (rankListData.value.length === 0) return [];
 
     const getRewards = (rank) => {
-        return rank < 5 ? rewards[rank] : rewards[rewards.length - 1];
+        if (!Number(rank)) {
+            return '-';
+        }
+
+        const rankToIndex = rank - 1;
+        if (rankToIndex <= 2) {
+            return rewards[rankToIndex];
+        } else if (rankToIndex <= 10) {
+            return rewards[3];
+        } else {
+            return rewards[rewards.length - 1];
+        }
     };
 
-    const list = rankListData.value.map((player, index) => {
+    const list = rankListData.value.map((player) => {
         const fileName = `icon_top${player.rank}.webp`;
         return {
             ...player,
-            reward: getRewards(index),
+            reward: getRewards(player.rank),
             rankImg: icons[`/src/assets/images/play-now/${fileName}`]
         };
     });
-    // if (rankListData.value.length === 0) return [];
-    // let user;
-    // const rankingList = [...rankListData.value];
-    // if (isLoggin.value) {
-    //     user = getUserRankingData(rankingList);
-    // }
-    // const list = getAllRankList(rankingList, 20).map((player) => {
-    //     const fileName = `icon_top${player.rank}.webp`;
-    //     let rewardIndex;
-    //     for (const rule of rewardMap) {
-    //         if (player.rank <= rule.maxRank) {
-    //             rewardIndex = rule.indexSwitch
-    //                 ? rule.indexSwitch(player.rank)
-    //                 : rule.index;
-    //             break;
-    //         }
-    //     }
-    //     const listInfo = {
-    //         ...player,
-    //         reward: rewards[rewardIndex],
-    //         rankImg: icons[`/src/assets/images/play-now/${fileName}`]
-    //     };
-    //     return listInfo;
-    // });
-    // if (user) list.push(user);
 
     return list;
 });
