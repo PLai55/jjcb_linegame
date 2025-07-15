@@ -3,6 +3,8 @@ import SectionContent from '@/components/official/event/SectionContent.vue';
 import PlayerRankList from '@/components/play-now/rankingList/PlayerRankList.vue';
 import { formatWithCommas } from '@/utils/common';
 import { computed, inject } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const rewardTheads = [
     '得獎排名',
@@ -55,17 +57,41 @@ const rankingScore = [
     '6分',
     '3分'
 ];
+const { officialProfile, isLoggin } = storeToRefs(useUserInfoStore());
+
+function getAllRankList(rankingData, length) {
+    let rankingAllData = rankingData;
+    if (rankingData.length < length) {
+        for (let i = rankingData.length; i < 20; i++) {
+            rankingAllData.push({ ...rankListItem });
+            rankingAllData[i].rank = i + 1;
+            rankingAllData[i].integral = rankingScore[i];
+        }
+    }
+    return rankingAllData;
+}
+
+function getUserRankingData(rankList) {
+    let user;
+    if (rankList[rankList.length - 1][0].rank === '未上榜') {
+        user = rankList[rankList.length - 1][0];
+        rankList.pop();
+    } else {
+        user = rankList.flat().find((item) => item.isSelf);
+    }
+    return user;
+}
 
 const list = computed(() => {
     if (rankListData.value.length === 0) return [];
-    if (rankListData.value.length < 20) {
-        for (let i = rankListData.value.length; i <= 20; i++) {
-            rankListData.value.push({ ...rankListItem });
-            rankListData.value[i].rank = i + 1;
-            rankListData.value[i].integral = rankingScore[i];
-        }
+    let user;
+    const rankingList = [...rankListData.value];
+    console.log(rankingList);
+    if (isLoggin.value) {
+        user = getUserRankingData(rankingList);
+        console.log(user);
     }
-    const list = rankListData.value.slice(0, 20).map((player) => {
+    const list = getAllRankList(rankingList, 20).map((player) => {
         const fileName = `icon_top${player.rank}.webp`;
         let rewardIndex;
         for (const rule of rewardMap) {
@@ -83,7 +109,7 @@ const list = computed(() => {
         };
         return listInfo;
     });
-
+    if (user) list.push(user);
     console.log(list);
 
     return list;
@@ -196,7 +222,9 @@ const list = computed(() => {
                                                 : 'text-white'
                                         ]"
                                     >
-                                        {{ player.reward }}
+                                        {{
+                                            player.reward ? player.reward : '-'
+                                        }}
                                     </td>
                                     <td
                                         class="text-lg px-2"
