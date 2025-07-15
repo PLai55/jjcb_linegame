@@ -40,7 +40,7 @@ const list = computed(() => {
         const rankToIndex = rank - 1;
         if (rankToIndex <= 2) {
             return rewards[rankToIndex];
-        } else if (rankToIndex <= 10) {
+        } else if (rankToIndex < 10) {
             return rewards[3];
         } else {
             return rewards[rewards.length - 1];
