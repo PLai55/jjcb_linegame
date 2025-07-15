@@ -290,7 +290,6 @@ const getRankList = async () => {
 watch(
     () => [currentRank.value, timeSepc.value],
     async ([newRank]) => {
-        if (!eventPhase.length || !currentStep.value) return;
         if (newRank) {
             await getRankList();
             reset(timer.value);
