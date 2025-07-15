@@ -249,7 +249,10 @@ const getRankList = async () => {
                         vip,
                         game,
                         score: d.Score,
-                        integral: integralMap[index]
+                        integral: integralMap[index],
+                        isSelf: isLoggin.value
+                            ? userId === officialProfile.value.userId
+                            : false
                     };
                 } else {
                     // 補空資料

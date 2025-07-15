@@ -34,14 +34,25 @@ const list = computed(() => {
     if (rankListData.value.length === 0) return [];
 
     const getRewards = (rank) => {
-        return rank < 5 ? rewards[rank] : rewards[rewards.length - 1];
+        if (!Number(rank)) {
+            return '-';
+        }
+
+        const rankToIndex = rank - 1;
+        if (rankToIndex <= 2) {
+            return rewards[rankToIndex];
+        } else if (rankToIndex <= 10) {
+            return rewards[3];
+        } else {
+            return rewards[rewards.length - 1];
+        }
     };
 
-    const list = rankListData.value.map((player, index) => {
+    const list = rankListData.value.map((player) => {
         const fileName = `icon_top${player.rank}.webp`;
         return {
             ...player,
-            reward: getRewards(index),
+            reward: getRewards(player.rank),
             rankImg: icons[`/src/assets/images/play-now/${fileName}`]
         };
     });

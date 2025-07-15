@@ -33,14 +33,25 @@ const list = computed(() => {
     if (rankListData.value.length === 0) return [];
 
     const getRewards = (rank) => {
-        return rank < 5 ? rewards[rank] : rewards[rewards.length - 1];
+        if (!Number(rank)) {
+            return '-';
+        }
+
+        const rankToIndex = rank - 1;
+        if (rankToIndex <= 2) {
+            return rewards[rankToIndex];
+        } else if (rankToIndex <= 10) {
+            return rewards[3];
+        } else {
+            return rewards[rewards.length - 1];
+        }
     };
 
-    const list = rankListData.value.map((player, index) => {
+    const list = rankListData.value.map((player) => {
         const fileName = `icon_top${player.rank}.webp`;
         return {
             ...player,
-            reward: getRewards(index),
+            reward: getRewards(player.rank),
             rankImg: icons[`/src/assets/images/play-now/${fileName}`]
         };
     });
@@ -91,7 +102,16 @@ const list = computed(() => {
                                             alt=""
                                             class="min-w-10 w-10 min-h-10 h-10 mx-auto"
                                         />
-                                        <span v-else>{{ player.rank }}</span>
+                                        <span
+                                            v-else
+                                            :class="[
+                                                player.isSelf
+                                                    ? 'text-indigo-600'
+                                                    : 'text-white'
+                                            ]"
+                                        >
+                                            {{ player.rank }}
+                                        </span>
                                     </td>
                                     <td
                                         class="text-lg px-2"
