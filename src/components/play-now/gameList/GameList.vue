@@ -18,7 +18,7 @@ const props = defineProps({
         default: false
     }
 });
-const { experienceGame } = useGameList();
+const { experienceGame, goToGame } = useGameList();
 
 const visibleList = computed(() => {
     if (props.isSearch) {
@@ -50,44 +50,55 @@ const showMore = () => {
     }
 };
 
-const gameClick = () => {
+const gameClick = async (game) => {
     if (isSoundsOpen.value) {
         normalBtnSound.currentTime = 0;
         normalBtnSound.play();
     }
+    await goToGame(game);
 };
 </script>
 <template>
-    <ul
-        class="py-2 grid gap-1"
-        :class="[
-            props.isSearch
-                ? 'grid-cols-3 xs:grid-cols-4'
-                : 'grid-cols-2 xs:grid-cols-3'
-        ]"
-    >
-        <li
-            v-for="(game, index) in visibleList"
-            :key="`gameIndex__${index}`"
-            class="w-24 mx-auto relative cursor-pointer"
-            @click="gameClick"
+    <div v-if="visibleList.length">
+        <ul
+            class="py-2 grid gap-1"
+            :class="[
+                props.isSearch
+                    ? 'grid-cols-3 xs:grid-cols-4'
+                    : 'grid-cols-2 xs:grid-cols-3'
+            ]"
         >
-            <ExperienceTag v-if="game.type === experienceGame" />
-            <img :src="game.image" class="game-frame w-full pb-2" alt="" />
-            <span class="text-sm text-[#333333]">{{ game.name }}</span>
-        </li>
-    </ul>
-    <div
-        v-if="isMoreButtonShow"
-        class="flex justify-center items-center gap-x-4"
-    >
-        <p>{{ showCount }}/{{ props.gameList.length }}</p>
+            <li
+                v-for="(game, index) in visibleList"
+                :key="`gameIndex__${index}`"
+                class="max-w-24 mx-auto relative cursor-pointer"
+                @click="gameClick(game)"
+            >
+                <ExperienceTag v-if="game.type === experienceGame" />
+                <img :src="game.image" class="game-frame w-full pb-2" alt="" />
+                <span class="text-sm text-[#333333]">{{ game.name }}</span>
+            </li>
+        </ul>
+        <div
+            v-if="isMoreButtonShow"
+            class="flex justify-center items-center gap-x-4"
+        >
+            <p>{{ showCount }}/{{ props.gameList.length }}</p>
+            <img
+                src="@/assets/images/play-now/show-more.png"
+                alt=""
+                class="cursor-pointer"
+                @click="showMore"
+            />
+        </div>
+    </div>
+    <div v-else class="flex flex-col items-center gap-y-2 py-4">
         <img
-            src="@/assets/images/play-now/show-more.png"
+            class="w-20 mx-auto"
+            src="@/assets/images/play-now/game.png"
             alt=""
-            class="cursor-pointer"
-            @click="showMore"
         />
+        <span class="text-gray-450">無遊戲紀錄</span>
     </div>
 </template>
 <style scoped>

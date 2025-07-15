@@ -31,8 +31,8 @@ const selectAll = (m) => {
 </script>
 <template>
     <div ref="menuRef">
-        <div class="flex items-center gap-x-2">
-            <img class="w-10" :src="menu.pic" alt="" />
+        <div class="w-full flex items-center gap-x-2">
+            <img class="max-w-10" :src="menu.pic" alt="" />
             <span class="text-gray-850">{{ menu.title }}</span>
             <span
                 class="text-[#666666] ml-auto cursor-pointer"
@@ -44,7 +44,7 @@ const selectAll = (m) => {
         <div
             v-for="(child, index) in visibleList"
             :key="`menuIndex__${index}`"
-            class="px-4 my-4 bg-gray-100 shadow-md rounded-2xl border border-transparent flex justify-center items-center gap-4 cursor-pointer"
+            class="my-4 bg-gray-100 shadow-md rounded-2xl border border-transparent flex justify-center items-center cursor-pointer"
             @click="emit('select', child)"
         >
             <div class="flex flex-col items-center">
@@ -53,7 +53,7 @@ const selectAll = (m) => {
                     {{ child.provider_shown_name }}
                 </span>
             </div>
-            <img :src="child.doll_pic" class="max-w-40" alt="" />
+            <img :src="child.doll_pic" class="max-w-32" alt="" />
         </div>
     </div>
     <div

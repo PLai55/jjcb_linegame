@@ -12,6 +12,7 @@ import { storeToRefs } from 'pinia';
 import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 import { useGameList } from '@/composables/useGameList';
+import { useLocalStorage } from '@/composables/useLocalStorage';
 import BannerGameList from '../gameList/BannerGameList.vue';
 import GameList from '../gameList/GameList.vue';
 import GameSideBar from '../gameList/GameSideBar.vue';
@@ -43,8 +44,10 @@ const activeProvider = ref({
     type: null
 });
 
+const activeTopTab = ref(0);
 const gameName = ref(''); // 搜尋遊戲名稱
 const gameList = ref([]); // 遊戲列表
+const recentGameList = ref([]);
 
 const sideMenuList = ref([]); // 側邊選單
 const filterGameList = ref([]); // 搜尋結果
@@ -79,6 +82,19 @@ const currentSideMenu = computed(() => {
     }
     // 預設側邊欄
     return sideMenuList.value;
+});
+
+const currentGameList = computed(() => {
+    if (activeGameType.value.type === constant.GameType.Hot) {
+        return gameList.value.sort((a, b) => a.hot - b.hot);
+    }
+    if (activeGameType.value.type === constant.GameType.Experience) {
+        return gameList.value.filter(
+            (g) => g.type === constant.GameType.Experience
+        );
+    }
+
+    return gameList.value;
 });
 
 const scrollToTop = () => {
@@ -176,11 +192,7 @@ const getSidebarMenu = async () => {
             return;
         }
 
-        sideMenuList.value = data
-            .filter(
-                (g) => g.type_name !== '又是章魚哥' && g.type_name !== '章魚哥'
-            )
-            .sort((a, b) => a.type - b.type);
+        sideMenuList.value = data.sort((a, b) => a.type - b.type);
     } catch (err) {
         console.error(err);
     }
@@ -203,15 +215,19 @@ const getGameProvider = async () => {
 
         const groupedByType = {};
         for (const cur of data) {
+            const menuData = getSideMenuData(cur.type);
+            if (!menuData.title && !menuData.pic) continue;
+
             if (!groupedByType[cur.type]) {
                 groupedByType[cur.type] = {
                     type: cur.type,
                     list: [],
-                    ...getSideMenuData(cur.type)
+                    ...menuData
                 };
             }
             groupedByType[cur.type].list.push(cur);
         }
+        console.log(groupedByType);
 
         providerMenuList.value = Object.values(groupedByType);
     } catch (err) {
@@ -301,6 +317,20 @@ watch(
     }
 );
 
+watch(
+    () => activeTopTab.value,
+    (newTab) => {
+        if (newTab === constant.GameListTopTab.Recent) {
+            activeGameType.value.type = constant.GameType.Hot;
+            const list = useLocalStorage.read('recentGame');
+
+            recentGameList.value = gameList.value.filter((g) =>
+                list.includes(g.id)
+            );
+        }
+    }
+);
+
 onMounted(() => {
     isLoading.value = true;
     nextTick(async () => {
@@ -318,11 +348,11 @@ onMounted(() => {
 </script>
 <template>
     <div
-        class="main-scroll-area w-full h-full overflow-y-scroll scroll-smooth"
+        class="main-scroll-area w-full h-full overflow-x-hidden scroll-smooth"
         ref="scrollParent"
     >
         <Banner @componentLoaded="setChildLoaded('banner')" />
-        <div class="px-2 pb-20">
+        <div class="w-full px-2 pb-20">
             <SearchBar
                 v-model:isSearch="isSearch"
                 v-model:gameName="gameName"
@@ -349,16 +379,42 @@ onMounted(() => {
                 </div>
             </template>
             <template v-else>
-                <div class="flex">
+                <div class="w-full flex">
                     <div>
                         <GameSideBar
                             v-model="activeGameType"
                             :menu="currentSideMenu"
                         />
                     </div>
-                    <div class="w-full px-2.5">
-                        <GameTopTab />
-                        <GameList :game-list="gameList" />
+                    <div class="w-full overflow-auto px-2">
+                        <div class="w-full">
+                            <GameTopTab v-model="activeTopTab" />
+                        </div>
+                        <!-- TODO V2.0製作 收藏遊戲 -->
+                        <template
+                            v-if="
+                                activeTopTab === constant.GameListTopTab.Recent
+                            "
+                        >
+                            <GameList :game-list="recentGameList" />
+                        </template>
+                        <template
+                            v-else-if="
+                                activeTopTab === constant.GameListTopTab.Collect
+                            "
+                        >
+                            <div class="py-2 flex flex-col items-center">
+                                <img
+                                    src="@/assets/images/play-now/game.png"
+                                    alt="Game"
+                                    class="w-20"
+                                />
+                                <span class="text-gray-450">敬請期待</span>
+                            </div>
+                        </template>
+                        <template v-else>
+                            <GameList :game-list="currentGameList" />
+                        </template>
                         <hr class="my-2" />
                         <div v-show="!isInProviderMenu">
                             <BannerGameList

@@ -77,7 +77,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div id="banner" class="max-w-inherit w-full h-fit">
+    <div id="banner" class="w-full h-fit">
         <Carousel :autoplay="3000" :wrap-around="true">
             <Slide v-for="(banner, index) in banners" :key="`banner__${index}`">
                 <a :href="banner.event_link" target="_blank">
