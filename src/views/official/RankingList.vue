@@ -162,10 +162,10 @@ const { reset, reminderTime } = useCountdown(timer.value);
 
 const route = useRoute();
 const tab = route.query.tab;
-const activePhase = ref(tab ? Number(tab) : rankTypeList[0].step);
+const activeTab = ref(tab ? Number(tab) : rankTypeList[0].step);
 
 const currentRank = computed(() =>
-    rankTypeList.find((item) => item.step === Number(activePhase.value))
+    rankTypeList.find((item) => item.step === Number(activeTab.value))
 );
 const currentRankType = computed(() => currentRank.value.type);
 
@@ -194,12 +194,26 @@ const changeWeek = (type) => {
     }
 };
 
+const getTimeSpace = () => {
+    const index = currentStep.value - 1;
+    const isExpired = eventPhase[index].isExpired;
+
+    let endTime;
+    if (isExpired) {
+        endTime = subDays(new Date(eventPhase[index].endTime), 1);
+    } else {
+        endTime = new Date();
+    }
+
+    return format(endTime, 'yyyyMMdd');
+};
+
 const getRankList = async () => {
     showLoading();
     try {
         // 清空自己的資料
         myRankData.value = [];
-        const timeSpec = format(subDays(timeSepc.value, 1), 'yyyyMMdd');
+        const timeSpec = getTimeSpace();
 
         const result = await officialInfo({
             type: currentRank.value.requestType,
@@ -207,9 +221,6 @@ const getRankList = async () => {
         });
 
         const { code, data } = result.data;
-
-        console.log(result);
-
         if (code === constant.ResponseCode.Success) {
             const { officialProfile, isLoggin } =
                 storeToRefs(useUserInfoStore());
@@ -268,8 +279,6 @@ const getRankList = async () => {
                     rankListData.value.push(myRankData.value);
                 }
             }
-
-            console.log(rankListData);
         }
     } catch (err) {
         console.error(err);
@@ -278,10 +287,35 @@ const getRankList = async () => {
     }
 };
 
+const updateEventPhases = (phases) => {
+    const now = new Date();
+
+    phases.forEach((phase) => {
+        if (phase.startTime && phase.endTime) {
+            const startTime = new Date(phase.startTime);
+            const endTime = new Date(phase.endTime);
+
+            // 如果未解鎖且當前時間已超過 startTime，則解鎖
+            if (phase.isLock && now >= startTime) {
+                phase.isLock = false; // 保持解鎖狀態
+                currentStep.value = phase.step;
+            }
+            if (now > endTime) {
+                // 如果時間已超過 endTime，設置為過期
+                phase.isExpired = true;
+            }
+        } else {
+            phase.isLock = true; // 如果沒有時間，保持鎖定
+            phase.isExpired = false; // 不設為過期
+        }
+    });
+};
+
 watch(
     () => [currentRank.value, timeSepc.value],
     async ([newRank]) => {
         if (newRank) {
+            updateEventPhases(eventPhase);
             await getRankList();
             reset(timer.value);
         }
@@ -289,11 +323,18 @@ watch(
     { immediate: true }
 );
 
+watch(
+    () => currentStep.value,
+    async () => {
+        await getRankList();
+    }
+);
+
 onMounted(() => {
     const params = new URLSearchParams();
     const tab = params.get('tab');
     if (tab) {
-        activePhase.value = tab;
+        activeTab.value = tab;
     }
 });
 </script>
@@ -308,19 +349,19 @@ onMounted(() => {
                     :key="`rankBtnIndex__${index}`"
                     type="button"
                     :class="{
-                        'bg-[#9b2c33] text-white': activePhase === rank.step,
+                        'bg-[#9b2c33] text-white': activeTab === rank.step,
                         'bg-[#d1ab7c] text-white':
-                            activePhase !== rank.step && !rank.isLock,
+                            activeTab !== rank.step && !rank.isLock,
                         'bg-[#4e151a] text-[#7F7C7B]': rank.isLock
                     }"
                     class="px-8 py-2 rounded-lg shadow-xl disabled:bg-gray-400"
-                    :disabled="isButtonDisable && activePhase !== rank.step"
-                    @click="activePhase = rank.step"
+                    :disabled="isButtonDisable && activeTab !== rank.step"
+                    @click="activeTab = rank.step"
                 >
                     {{ rank.name }}
                 </button>
             </div>
-            <template v-if="activePhase <= 2">
+            <template v-if="activeTab <= 2">
                 <div class="mx-auto py-2">
                     <EventPharse
                         :pharse-list="eventPhase"
