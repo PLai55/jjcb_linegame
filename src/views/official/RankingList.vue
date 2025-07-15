@@ -212,8 +212,9 @@ const getTimeSpace = () => {
 const getRankList = async () => {
     showLoading();
     try {
-        // 清空自己的資料
+        // 清空資料
         myRankData.value = [];
+        rankListData.value = [];
 
         const timeSepc =
             currentRankType.value <= 2
@@ -230,12 +231,16 @@ const getRankList = async () => {
             const { officialProfile, isLoggin } =
                 storeToRefs(useUserInfoStore());
 
-            const listData =
-                data?.map((d, index) => {
+            if (!data) {
+                return [];
+            }
+
+            const listData = Array.from({ length: 20 }, (_, index) => {
+                const d = data?.[index];
+                if (d) {
                     const [userId, seqId, name, vip, game] =
                         d.Member.split('|');
                     const rank = index + 1;
-
                     return {
                         rank,
                         userId,
@@ -246,7 +251,38 @@ const getRankList = async () => {
                         score: d.Score,
                         integral: integralMap[index]
                     };
-                }) || [];
+                } else {
+                    // 補空資料
+                    return {
+                        rank: index + 1,
+                        userId: '-',
+                        seqId: '-',
+                        name: '-',
+                        vip: '-',
+                        game: '-',
+                        score: '-',
+                        integral: integralMap[index]
+                    };
+                }
+            });
+
+            // const listData =
+            //     data?.map((d, index) => {
+            //         const [userId, seqId, name, vip, game] =
+            //             d.Member.split('|');
+            //         const rank = index + 1;
+
+            //         return {
+            //             rank,
+            //             userId,
+            //             seqId,
+            //             name,
+            //             vip,
+            //             game,
+            //             score: d.Score,
+            //             integral: integralMap[index]
+            //         };
+            //     }) || [];
 
             rankListData.value = listData;
 
@@ -281,7 +317,7 @@ const getRankList = async () => {
 
                 /** 推薦0 儲值1 幸運2 */
                 if (currentRankType.value <= 2 && isLoggin.value) {
-                    rankListData.value.push(myRankData.value);
+                    rankListData.value.push(...myRankData.value);
                 }
             }
         }
