@@ -6,7 +6,7 @@ import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';
-import { format, subDays } from 'date-fns';
+import { format } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import {
     computed,
@@ -201,7 +201,7 @@ const getTimeSpace = () => {
 
     let endTime;
     if (isExpired) {
-        endTime = subDays(new Date(eventPhase[index].endTime), 1);
+        endTime = new Date(eventPhase[index].endTime);
     } else {
         endTime = new Date();
     }
@@ -291,15 +291,6 @@ const getRankList = async () => {
         hideLoading();
     }
 };
-
-// watch(
-//     () => [currentRank.value, timeSepc.value],
-//     async ([newRank]) => {
-//         if (newRank) {
-//             await getRankList();
-//         }
-//     }
-// );
 
 watch(
     () => [currentRank.value, currentStep.value, weekTimeSepc.value],
