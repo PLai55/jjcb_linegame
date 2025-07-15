@@ -1,0 +1,57 @@
+<script setup>
+import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
+import { watch } from 'vue';
+
+const props = defineProps({
+    menu: {
+        type: Array,
+        required: true
+    }
+});
+
+const model = defineModel();
+
+const isActive = (game) => {
+    if (game.menuLevel && game.menuLevel > 1) {
+        return model.value.type_name === game.type_name;
+    }
+    return model.value.type === game.type;
+};
+
+const handleClick = (g) => {
+    if (isSoundsOpen.value) {
+        menuBtnSound.currentTime = 0;
+        menuBtnSound.play();
+    }
+    model.value = { ...g };
+};
+</script>
+<template>
+    <ul class="flex flex-col gap-y-4 sticky top-2">
+        <li
+            v-for="(provider, index) in props.menu"
+            :key="`gameTypeIndex__${index}`"
+            class="w-20 flex flex-col items-center border rounded-lg py-0.5 px-2 shadow-md cursor-pointer"
+            :class="[
+                isActive(provider)
+                    ? 'bg-active text-[#CA3045]'
+                    : 'bg text-gray-850'
+            ]"
+            @click="handleClick(provider)"
+        >
+            <img :src="provider.type_pic" alt="" class="h-8" />
+            <span class="tracking-wider">
+                {{ provider.type_name.toUpperCase() }}
+            </span>
+        </li>
+    </ul>
+</template>
+<style scoped>
+.bg {
+    background: linear-gradient(180deg, #ffffff 0%, #fff2e3 100%);
+}
+
+.bg-active {
+    background: linear-gradient(180deg, #ffffff 0%, #ffdede 100%);
+}
+</style>

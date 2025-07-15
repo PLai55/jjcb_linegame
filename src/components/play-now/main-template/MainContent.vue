@@ -3,21 +3,21 @@ import * as api from '@/api/game';
 import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Banner from '@/components/play-now/Banner';
-import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import { useLoading } from '@/composables/useLoading';
 import { usePoup } from '@/composables/usePopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 
-import BaseGameIcon from '@/components/play-now/other/GameList/BaseGameIcon.vue';
-import ExperienceTag from '@/components/play-now/other/GameList/ExperienceTag.vue';
-import HorizontalGameIcon from '@/components/play-now/other/GameList/HorizontalGameIcon.vue';
-import Maintain from '@/components/play-now/other/GameList/Maintain.vue';
-import VIPLock from '@/components/play-now/other/GameList/VIPLock.vue';
 import { useGameList } from '@/composables/useGameList';
+import { useLocalStorage } from '@/composables/useLocalStorage';
+import BannerGameList from '../gameList/BannerGameList.vue';
+import GameList from '../gameList/GameList.vue';
+import GameSideBar from '../gameList/GameSideBar.vue';
+import GameTopTab from '../gameList/GameTopTab.vue';
+import SearchBar from '../gameList/SearchBar.vue';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading']);
 const { registerChild, setChildLoaded } = useLoading('main', emit);
@@ -26,74 +26,111 @@ registerChild('banner');
 
 const { open } = usePoup();
 const { isCanPlay, myVIPLevel, goToGame, experienceGame } = useGameList();
-const { officialProfile, isDuplicateLogin } = storeToRefs(useUserInfoStore());
+const { officialProfile } = storeToRefs(useUserInfoStore());
+
+const scrollParent = useTemplateRef('scrollParent');
+const providerMenuRefs = useTemplateRef('providerMenuRefs');
 
 const isLoading = ref(false);
 
-/** 取得遊戲列表 */
-const currentGame = ref(constant.GameTypeList[0]);
-const gameList = ref([]);
+const activeGameType = ref({
+    level: 1, //選單層級
+    type: constant.GameType.All,
+    type_name: ''
+});
 
-const gameTypeList = computed(() => {
-    const passportId = officialProfile.value.passportId;
+const activeProvider = ref({
+    provider_name: null,
+    type: null
+});
 
-    if (passportId === 0) {
-        return constant.GameTypeList.filter(
-            (game) => game.type !== constant.GameType.Real
+const activeTopTab = ref(0);
+const gameName = ref(''); // 搜尋遊戲名稱
+const gameList = ref([]); // 遊戲列表
+const recentGameList = ref([]);
+
+const sideMenuList = ref([]); // 側邊選單
+const filterGameList = ref([]); // 搜尋結果
+const noSearchResult = ref(true); // 搜尋結果是否為空
+
+const providerMenuList = ref([]); // 大圖分類選單
+
+const isSearch = ref(false);
+
+const isInProviderMenu = computed(() =>
+    Object.values(activeProvider.value).some((v) => v !== null)
+);
+
+const currentSideMenu = computed(() => {
+    // 非全部類型時，取對應 provider menu
+    if (isInProviderMenu.value) {
+        const providerMenu = providerMenuList.value.find(
+            (item) => item.type === activeProvider.value.type
         );
+        if (providerMenu) {
+            const list = providerMenu.list.map((menu) => ({
+                sort: menu.sort,
+                state: menu.state,
+                type: menu.type,
+                type_name: menu.provider_name,
+                type_pic: menu.logo_pic,
+                menuLevel: 2,
+                style: 'w-16'
+            }));
+            return list;
+        }
     }
-    return constant.GameTypeList;
+    // 預設側邊欄
+    return sideMenuList.value;
 });
 
 const currentGameList = computed(() => {
-    const type = currentGame.value.type;
-    // 預設全部遊戲
-    if (type === constant.GameType.All) {
-        return gameList.value;
+    if (activeGameType.value.type === constant.GameType.Hot) {
+        return gameList.value.sort((a, b) => a.hot - b.hot);
     }
-
-    // 體驗遊戲 || 電子遊戲
-    if (type === experienceGame || type === constant.GameType.Electronic) {
-        return gameList.value.filter((game) => game.type === type);
-    }
-
-    // // 電子遊戲
-    // const electronicGame = constant.GameType.Electronic;
-    // if (type === electronicGame) {
-    //     return gameList.value.filter((game) => game.type === electronicGame);
-    // }
-
-    // 棋牌類 顯示棋牌+真人遊戲
-    if (type === constant.GameType.Chess) {
-        return gameList.value.filter((game) =>
-            [constant.GameType.Chess, constant.GameType.Real].includes(
-                game.type
-            )
+    if (activeGameType.value.type === constant.GameType.Experience) {
+        return gameList.value.filter(
+            (g) => g.type === constant.GameType.Experience
         );
     }
 
-    return gameList.value.filter((game) => game.type === type);
+    return gameList.value;
 });
 
-const smallIconGameList = computed(() => {
-    const type = currentGame.value.type;
-    const list = currentGameList.value.slice(1);
+const scrollToTop = () => {
+    if (scrollParent.value) {
+        scrollParent.value.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+};
+defineExpose({ scrollToTop });
 
-    if (type === constant.GameType.Chess) {
-        return list.filter((game) => !game.image_width);
+const handleSearch = () => {
+    noSearchResult.value = false;
+    if (!gameName.value) {
+        filterGameList.value = gameList.value;
+        return;
+    }
+    const keyword = gameName.value.toLowerCase();
+    const filtered = gameList.value.filter((g) =>
+        g.name.toLowerCase().includes(keyword)
+    );
+
+    if (!filtered.length) {
+        noSearchResult.value = true;
     }
 
-    if (type === constant.GameType.All) {
-        return list;
-    }
-    return list.filter((game) => !game.image_width);
-});
+    filterGameList.value = filtered;
+};
 
-const getGameList = async () => {
+const getGameList = async (type = constant.GameType.All, provider = '') => {
     showLoading();
     try {
         const params = {
-            type: currentGame.value.type, // 預設類別: 全部
+            type: type, // 預設類別: 全部
+            provider: provider.toLowerCase(),
             page: 1,
             size: 100
         };
@@ -101,8 +138,8 @@ const getGameList = async () => {
 
         const { data } = result.data;
 
-        if (data.length) {
-            const sortList = data.sort((a, b) => {
+        const sortList =
+            data?.sort((a, b) => {
                 // 先判斷自己VIP是否小於2， 小於2就以免費遊戲優先
                 if (myVIPLevel.value < 2) {
                     if (a.is_free !== b.is_free) {
@@ -121,12 +158,13 @@ const getGameList = async () => {
 
                 // 最後以ID排序 固定列表 避免位置變動
                 return a.id.localeCompare(b.id);
-            });
-            gameList.value = sortList;
-        }
+            }) || [];
+        gameList.value = sortList;
+        filterGameList.value = sortList;
     } catch (err) {
         console.error(err);
     } finally {
+        scrollToTop();
         hideLoading();
     }
 };
@@ -135,23 +173,160 @@ const getGameList = async () => {
 const getChargeStatus = async () => {
     try {
         const result = await first();
-
         const { code, data } = result.data;
 
         if (code === constant.ResponseCode.Success) {
             officialProfile.value.isFirstCharge = data.status;
         }
     } catch (err) {
-        console.log(err);
+        console.error(err);
     }
 };
 
-// 監聽是否有重複登入
+const getSidebarMenu = async () => {
+    try {
+        const resp = await api.listGameType();
+
+        const { code, data } = resp.data;
+        if (code !== constant.ResponseCode.Success) {
+            return;
+        }
+
+        sideMenuList.value = data.sort((a, b) => a.type - b.type);
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const getGameProvider = async () => {
+    try {
+        const resp = await api.listProvider();
+        const { code, data } = resp.data;
+        if (code !== constant.ResponseCode.Success) {
+            return;
+        }
+
+        const getSideMenuData = (type) => {
+            const m = sideMenuList.value.find((g) => g.type === type);
+            return m
+                ? { title: `${m.type_name}遊戲`, pic: m.type_pic }
+                : { title: '', pic: '' };
+        };
+
+        const groupedByType = {};
+        for (const cur of data) {
+            const menuData = getSideMenuData(cur.type);
+            if (!menuData.title && !menuData.pic) continue;
+
+            if (!groupedByType[cur.type]) {
+                groupedByType[cur.type] = {
+                    type: cur.type,
+                    list: [],
+                    ...menuData
+                };
+            }
+            groupedByType[cur.type].list.push(cur);
+        }
+        console.log(groupedByType);
+
+        providerMenuList.value = Object.values(groupedByType);
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const goBack = async () => {
+    activeGameType.value.type_name = '';
+    activeGameType.value.type = constant.GameType.All;
+
+    await getGameList();
+    const index = providerMenuList.value.findIndex(
+        (menu) => menu.type === activeProvider.value.type
+    );
+    if (index !== -1) {
+        nextTick(() => {
+            const el = providerMenuRefs.value[index]?.menuRef;
+            if (el) {
+                setTimeout(() => {
+                    el.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 200);
+            }
+        });
+    }
+
+    Object.keys(activeProvider.value).forEach((key) => {
+        activeProvider.value[key] = null;
+    });
+};
+
+const getAllGame = async (m) => {
+    activeProvider.value.type = m.type;
+    await getGameList(m.type);
+};
+
 watch(
-    () => isDuplicateLogin.value,
-    (newValue) => {
-        if (newValue) {
-            open(DuplicateLoginPopup);
+    () => isSearch.value,
+    () => {
+        noSearchResult.value = true;
+        gameName.value = '';
+        filterGameList.value = gameList.value;
+    }
+);
+
+watch(
+    () => activeGameType.value,
+    async (newGame) => {
+        const type = newGame.type;
+        if (
+            type === constant.GameType.Hot ||
+            type === constant.GameType.Experience
+        ) {
+            scrollToTop();
+        } else {
+            const index = providerMenuList.value.findIndex(
+                (menu) => menu.type === type
+            );
+            if (index !== -1) {
+                nextTick(() => {
+                    const el = providerMenuRefs.value[index]?.menuRef;
+                    if (el) {
+                        setTimeout(() => {
+                            el.scrollIntoView({
+                                behavior: 'auto',
+                                block: 'start'
+                            });
+                        }, 100);
+                    }
+                });
+            }
+        }
+
+        if (newGame.menuLevel > 1) {
+            await getGameList(constant.GameType.All, newGame.type_name);
+        }
+    }
+);
+
+watch(
+    () => activeProvider.value,
+    () => {
+        scrollToTop();
+    }
+);
+
+watch(
+    () => activeTopTab.value,
+    (newTab) => {
+        if (newTab === constant.GameListTopTab.Recent) {
+            activeGameType.value.type = constant.GameType.Hot;
+            const list = useLocalStorage.read('recentGame');
+
+            recentGameList.value = gameList.value.filter((g) =>
+                list.includes(g.id)
+            );
         }
     }
 );
@@ -159,8 +334,11 @@ watch(
 onMounted(() => {
     isLoading.value = true;
     nextTick(async () => {
-        await getGameList();
         await getChargeStatus();
+        await getSidebarMenu();
+        await getGameProvider();
+
+        await getGameList();
 
         if (officialProfile.value.isNewRegister) {
             open(NewbieGiftPopup);
@@ -170,69 +348,102 @@ onMounted(() => {
 </script>
 <template>
     <div
-        class="main-scroll-area w-full h-full overflow-y-scroll scroll-smooth"
+        class="main-scroll-area w-full h-full overflow-x-hidden scroll-smooth"
         ref="scrollParent"
     >
         <Banner @componentLoaded="setChildLoaded('banner')" />
-        <div class="px-2">
-            <ul
-                class="mx-auto flex justify-around items-center px-1 py-2 my-2 sticky top-14 z-10 bg-gradient-lightGray shadow-custom-glow rounded-full gap-x-1"
-            >
-                <li
-                    v-for="(game, index) in gameTypeList"
-                    :key="`game__${index}`"
-                    class="font-semibold px-2 py-1 text-coffee text-sm cursor-pointer w-fit"
-                    :class="{
-                        'bg-gradient-blue text-white rounded-3xl shadow-2xl text-shadow-sm':
-                            game.type == currentGame.type
-                    }"
-                    @click="currentGame = game"
-                >
-                    {{ game.label }}
-                </li>
-            </ul>
-            <div
-                v-if="gameList.length"
-                class="grid grid-cols-3 justify-items-center gap-x-2 gap-y-4 mb-20"
-            >
-                <!-- 棋排類 頂部遊戲橫向 -->
-                <HorizontalGameIcon
-                    v-if="currentGame.type === constant.GameType.Chess"
-                    :gameList="currentGameList"
-                />
-                <!-- 其他類別 -->
-                <BaseGameIcon v-else :gameList="currentGameList" />
-                <!-- 其他小圖片 -->
-                <div v-for="game in smallIconGameList" :key="game.id">
-                    <div
-                        class="relative transition-all duration-500"
-                        :class="[
-                            game.state === constant.GameState.Enabled
-                                ? 'cursor-pointer  hover:-translate-y-2'
-                                : 'cursor-not-allowed'
-                        ]"
-                        @click="goToGame(game)"
-                    >
+        <div class="w-full px-2 pb-20">
+            <SearchBar
+                v-model:isSearch="isSearch"
+                v-model:gameName="gameName"
+                :is-empty="noSearchResult"
+                @search="handleSearch"
+            />
+
+            <template v-if="isSearch">
+                <div>
+                    <div class="flex items-center gap-x-4">
                         <img
-                            loading="eager"
-                            :src="game.image"
+                            src="@/assets/images/play-now/hot-game.png"
                             alt=""
-                            class="h-28 w-28 game-icon"
                         />
-                        <ExperienceTag v-if="game.type === experienceGame" />
-                        <Maintain
-                            v-if="game.state === constant.GameState.Disabled"
-                        />
-                        <VIPLock
-                            v-if="
-                                !isCanPlay(game) &&
-                                game.state === constant.GameState.Enabled
-                            "
-                            :vip="game.vip"
+                        <span class="text-gray-850">
+                            {{ noSearchResult ? '熱門遊戲' : '不分類遊戲' }}
+                        </span>
+                    </div>
+                    <GameList
+                        :game-list="gameList"
+                        :filter-list="filterGameList"
+                        :is-search="isSearch"
+                    />
+                </div>
+            </template>
+            <template v-else>
+                <div class="w-full flex">
+                    <div>
+                        <GameSideBar
+                            v-model="activeGameType"
+                            :menu="currentSideMenu"
                         />
                     </div>
+                    <div class="w-full overflow-auto px-2">
+                        <div class="w-full">
+                            <GameTopTab v-model="activeTopTab" />
+                        </div>
+                        <!-- TODO V2.0製作 收藏遊戲 -->
+                        <template
+                            v-if="
+                                activeTopTab === constant.GameListTopTab.Recent
+                            "
+                        >
+                            <GameList :game-list="recentGameList" />
+                        </template>
+                        <template
+                            v-else-if="
+                                activeTopTab === constant.GameListTopTab.Collect
+                            "
+                        >
+                            <div class="py-2 flex flex-col items-center">
+                                <img
+                                    src="@/assets/images/play-now/game.png"
+                                    alt="Game"
+                                    class="w-20"
+                                />
+                                <span class="text-gray-450">敬請期待</span>
+                            </div>
+                        </template>
+                        <template v-else>
+                            <GameList :game-list="currentGameList" />
+                        </template>
+                        <hr class="my-2" />
+                        <div v-show="!isInProviderMenu">
+                            <BannerGameList
+                                v-for="(provider, index) in providerMenuList"
+                                :menu="provider"
+                                :key="`providerMenuIndex__${index}`"
+                                ref="providerMenuRefs"
+                                @select="
+                                    (newProvider) =>
+                                        (activeProvider = {
+                                            ...newProvider
+                                        })
+                                "
+                                @select-all="getAllGame"
+                            />
+                        </div>
+                    </div>
+                    <template v-if="isInProviderMenu">
+                        <Teleport to=".game-menu-back">
+                            <img
+                                src="@/assets/images/play-now/return.png"
+                                alt="onBack"
+                                class="h-8 w-8 cursor-pointer"
+                                @click="goBack"
+                            />
+                        </Teleport>
+                    </template>
                 </div>
-            </div>
+            </template>
         </div>
     </div>
 </template>

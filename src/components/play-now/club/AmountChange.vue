@@ -47,7 +47,7 @@ const afterAmount = computed(() => {
     <template v-if="!isConfirm">
         <div class="flex flex-col gap-y-4">
             <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
-                <img src="@/assets/images/play-now/goldIcon.webp" alt="" />
+                <img src="@/assets/images/play-now/icon-coin-01.webp" alt="" />
                 <div>
                     <div class="text-[#FFC100]">遊戲幣餘額</div>
                     <NumberCounter
@@ -72,7 +72,7 @@ const afterAmount = computed(() => {
     <template v-else>
         <div class="flex flex-col gap-y-2">
             <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
-                <img src="@/assets/images/play-now/goldIcon.webp" alt="" />
+                <img src="@/assets/images/play-now/icon-coin-01.webp" alt="" />
                 <div class="flex flex-col">
                     <div class="text-[#FFC100]">遊戲幣餘額</div>
                     <NumberCounter

@@ -1,5 +1,4 @@
 <script setup>
-import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import { useLineLogin } from '@/composables/useLineLogin';
 import { useLocalStorage } from '@/composables/useLocalStorage';
@@ -96,18 +95,12 @@ if (isMobile && !liff.isInClient()) {
     >
         <div class="main-content flex justify-center items-end">
             <div class="absolute bottom-20">
-                <Transition
-                    enter-active-class="animate__animated animate__bounceIn"
-                >
-                    <GenericBtn
-                        v-show="lineBtnInAnimate"
-                        :size="'medium'"
-                        :color="'lineGreen'"
-                        :text="'馬上玩'"
-                        @click="handleLogin"
-                        :btnFn="() => {}"
-                    />
-                </Transition>
+                <img
+                    class="w-3/4 mx-auto cursor-pointer active:scale-90"
+                    src="@/assets/images/play-now/entry.webp"
+                    alt="馬上玩"
+                    @click="handleLogin"
+                />
             </div>
             <Headset
                 class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"
