@@ -276,13 +276,13 @@ onMounted(async () => {
                     @click="openPopup(item)"
                     class="menu-item relative"
                 >
-                    <img :src="item.icon" class="w-fit h-6" alt="" />
+                    <img :src="item.icon" class="w-fit h-8" alt="" />
                     <div
                         class="text relative text-[#333333] text-sm font-stretch-90"
                     >
                         {{ item.text }}
                     </div>
-                    <div
+                    <!-- <div
                         v-if="item.title === '商城' && isFirstCharge"
                         class="absolute -translate-y-16 w-44"
                     >
@@ -291,7 +291,7 @@ onMounted(async () => {
                             alt=""
                             class="w-full h-full"
                         />
-                    </div>
+                    </div> -->
                     <NotificationDot
                         v-if="item.text === '贈禮' && hasNewGfit"
                         class="top-1 right-5"
