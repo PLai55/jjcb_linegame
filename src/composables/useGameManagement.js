@@ -359,6 +359,8 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                 recentGameIdSet.has(g.id)
             );
         }
+
+        scrollToTop();
     });
 
     watch(
