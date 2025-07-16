@@ -94,7 +94,6 @@ if (isMobile && !liff.isInClient()) {
         class="main-page m-auto h-dvh bg-login bg-cover bg-no-repeat bg-center relative"
     >
         <div class="main-content flex justify-center items-end">
-<<<<<<< HEAD
             <div class="absolute bottom-20">
                 <img
                     class="w-3/4 mx-auto cursor-pointer active:scale-90"
@@ -102,15 +101,6 @@ if (isMobile && !liff.isInClient()) {
                     alt="馬上玩"
                     @click="handleLogin"
                 />
-=======
-            <div class="flex flex-col items-center gap-y-4 absolute bottom-20">
-                <button type="button" class="w-2/3" @click="handleLogin">
-                    <img src="@/assets/images/play-now/line.webp" alt="" />
-                </button>
-                <button type="button" class="w-2/3">
-                    <img src="@/assets/images/play-now/tg.webp" alt="" />
-                </button>
->>>>>>> feature/third-party-login
             </div>
             <Headset
                 class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"

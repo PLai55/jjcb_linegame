@@ -23,7 +23,6 @@ const isOpen = defineModel();
                     </button>
                 </li>
                 <li>
-                    <TelegramLoginWidget />
                     <button
                         class="flex items-center gap-x-4"
                         @click="loadTelegramWidget"
