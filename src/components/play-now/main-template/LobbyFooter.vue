@@ -1,7 +1,6 @@
 <script setup>
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
-import OpenChatButton from '@/components/play-now/chat/OpenChatButton.vue';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
@@ -17,7 +16,6 @@ import {
     shallowRef
 } from 'vue';
 import FooterExtra from '../footerExtra/FooterExtra.vue';
-import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
 const props = defineProps({
     showGoTop: {
@@ -105,17 +103,6 @@ const menuItems = computed(() => [
     },
     clubItem.value
 ]);
-
-const chatItem = {
-    text: '聊天',
-    content: markRaw(
-        defineAsyncComponent(
-            () => import('@/components/play-now/chat/Chat.vue')
-        )
-    ),
-    title: '聊天',
-    vip: 0
-};
 
 const emit = defineEmits(['componentLoaded', 'scrollToTop']);
 
@@ -252,11 +239,13 @@ const currentLevel = computed(() => {
 onMounted(async () => {
     emit('componentLoaded');
 });
+
+defineExpose({ openPopup });
 </script>
 
 <template>
     <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
-        <div class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20">
+        <!-- <div class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20">
             <OpenMoneyTree />
             <OpenChatButton @open-chat="openPopup(chatItem)" />
             <img
@@ -266,7 +255,7 @@ onMounted(async () => {
                 alt="GO TOP"
                 @click="emit('scrollToTop')"
             />
-        </div>
+        </div> -->
         <div class="bg-lobby w-full h-[70px] relative bg-top-center">
             <nav class="menu-grid">
                 <div class="menu-item text-[#333333] relative">

@@ -1,8 +1,13 @@
 <script setup>
 import constant from '@/utils/constant';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
+import { computed } from 'vue';
 
-const tabs = [
+const allTabs = [
+    {
+        text: '全部',
+        type: constant.GameListTopTab.All
+    },
     {
         text: '熱門',
         type: constant.GameListTopTab.Hot
@@ -17,6 +22,19 @@ const tabs = [
     }
 ];
 
+const props = defineProps({
+    isInProvideMenu: {
+        type: Boolean,
+        default: false
+    }
+});
+
+const tabs = computed(() =>
+    props.isInProvideMenu
+        ? allTabs
+        : allTabs.filter((t) => t.type !== constant.GameListTopTab.All)
+);
+
 const model = defineModel();
 
 const changeTab = (type) => {
@@ -29,7 +47,9 @@ const changeTab = (type) => {
 };
 </script>
 <template>
-    <ul class="flex justify-around items-center border-b">
+    <ul
+        class="flex justify-around items-center border-b sticky top-14 z-10 bg-[#fbfbfb]"
+    >
         <li
             v-for="(item, index) in tabs"
             :key="`gameTabIndex__${index}`"
