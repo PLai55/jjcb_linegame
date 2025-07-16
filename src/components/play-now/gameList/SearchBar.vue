@@ -100,7 +100,7 @@ onMounted(() => {
                 ref="searchInputRef"
                 type="text"
                 placeholder="搜尋遊戲"
-                class="w-full focus:outline-none placeholder:text-gray-450 text-gray-850"
+                class="w-full focus:outline-none placeholder:text-gray-450 text-gray-850 bg-[#fbfbfb]"
                 @focus="handleFocus"
                 @keyup.enter="handleSearch"
             />

@@ -41,7 +41,7 @@ const handleSelect = (p) => {
 };
 </script>
 <template>
-    <div ref="menuRef">
+    <div ref="menuRef" class="menu-item">
         <div class="w-full flex items-center gap-x-2">
             <img class="max-w-10" :src="menu.pic" alt="" />
             <span class="text-gray-850">{{ menu.title }}遊戲</span>
@@ -81,3 +81,8 @@ const handleSelect = (p) => {
     </div>
     <hr class="my-2" />
 </template>
+<style scoped>
+.menu-item {
+    scroll-margin-top: 100px;
+}
+</style>
