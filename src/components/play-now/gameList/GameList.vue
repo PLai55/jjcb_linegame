@@ -4,6 +4,7 @@ import constant from '@/utils/constant';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 import { computed, ref } from 'vue';
 import ExperienceTag from '../other/GameList/ExperienceTag.vue';
+import Maintain from '../other/GameList/Maintain.vue';
 
 const props = defineProps({
     gameList: {
@@ -78,7 +79,8 @@ const gameClick = async (game) => {
                 <ExperienceTag
                     v-if="game.type === constant.GameType.Experience"
                 />
-                <img :src="game.image" class="game-frame w-full pb-2" alt="" />
+                <Maintain v-if="game.state === constant.GameState.Disabled" />
+                <img :src="game.image" class="game-frame w-full" alt="" />
                 <span class="text-sm text-[#333333]">{{ game.name }}</span>
             </li>
         </ul>
@@ -95,7 +97,7 @@ const gameClick = async (game) => {
             />
         </div>
     </div>
-    <div v-else class="flex flex-col items-center gap-y-2 py-4">
+    <div v-else class="flex flex-col items-center gap-y-2 py-2">
         <img
             class="w-20 mx-auto"
             src="@/assets/images/play-now/game.png"

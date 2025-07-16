@@ -80,7 +80,9 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="py-2 h-full w-full flex items-center">
+    <div
+        class="py-2 h-full w-full flex items-center sticky top-0 z-10 bg-[#fbfbfb]"
+    >
         <img
             v-show="isInputFocus"
             src="@/assets/images/play-now/arrow-left.png"

@@ -2,28 +2,31 @@
 import { useGameManagement } from '@/composables/useGameManagement';
 import { useLoading } from '@/composables/useLoading';
 import { usePoup } from '@/composables/usePopup';
-import { nextTick, onMounted, ref, useTemplateRef } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
 
 import Banner from '@/components/play-now/Banner';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import constant from '@/utils/constant';
+import OpenChatButton from '../chat/OpenChatButton.vue';
 import BannerGameList from '../gameList/BannerGameList.vue';
 import GameList from '../gameList/GameList.vue';
 import GameSideBar from '../gameList/GameSideBar.vue';
 import GameTopTab from '../gameList/GameTopTab.vue';
 import SearchBar from '../gameList/SearchBar.vue';
+import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
-const emit = defineEmits(['componentLoaded', 'gameLoading']);
+const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 
 const scrollParent = useTemplateRef('scrollParent');
 const providerMenuRefs = useTemplateRef('providerMenuRefs');
 
 const isTeleportLogoReady = ref(false);
+const showGoTop = ref(false);
 
 const { registerChild, setChildLoaded } = useLoading('main', emit);
-const { open } = usePoup(); // 修正拼寫: usePopup
-
+const { open } = usePoup();
 const {
+    maxRecent,
     isSearch,
     gameName,
     noSearchResult,
@@ -37,6 +40,7 @@ const {
     isInProviderMenu,
     currentSideMenu,
     currentGameList,
+    isInIndex,
     initialize,
     handleSearch,
     scrollToTop,
@@ -44,7 +48,11 @@ const {
     getAllGame
 } = useGameManagement(scrollParent, providerMenuRefs);
 
-registerChild('banner');
+const handleScroll = () => {
+    if (scrollParent.value) {
+        showGoTop.value = scrollParent.value.scrollTop > 0;
+    }
+};
 
 onMounted(async () => {
     const isNewRegister = await initialize();
@@ -56,9 +64,16 @@ onMounted(async () => {
     if (document.querySelector('.header-logo')) {
         isTeleportLogoReady.value = true;
     }
+
+    if (scrollParent.value) {
+        scrollParent.value.addEventListener('scroll', handleScroll);
+    }
+    registerChild('banner');
 });
 
-defineExpose({ scrollToTop, scrollParent });
+onBeforeUnmount(() => {
+    scrollParent.value.removeEventListener('scroll', handleScroll);
+});
 </script>
 <template>
     <template v-if="isTeleportLogoReady">
@@ -107,23 +122,18 @@ defineExpose({ scrollToTop, scrollParent });
                     <div>
                         <GameSideBar
                             v-model="activeGameType"
+                            :active-provider="activeProvider"
                             :menu="currentSideMenu"
                         />
                     </div>
-                    <div class="w-full overflow-auto px-2">
-                        <div class="w-full">
-                            <GameTopTab v-model="activeTopTab" />
-                        </div>
+                    <div class="w-full px-2">
+                        <GameTopTab
+                            v-model="activeTopTab"
+                            :is-in-provide-menu="isInProviderMenu"
+                        />
                         <!-- TODO V2.0製作 收藏遊戲 -->
                         <template
                             v-if="
-                                activeTopTab === constant.GameListTopTab.Recent
-                            "
-                        >
-                            <GameList :game-list="recentGameList" />
-                        </template>
-                        <template
-                            v-else-if="
                                 activeTopTab === constant.GameListTopTab.Collect
                             "
                         >
@@ -137,6 +147,26 @@ defineExpose({ scrollToTop, scrollParent });
                             </div>
                         </template>
                         <template v-else>
+                            <div
+                                v-show="
+                                    activeTopTab ===
+                                    constant.GameListTopTab.Recent
+                                "
+                                class="flex justify-between items-center py-2"
+                            >
+                                <div class="flex items-center gap-x-2">
+                                    <img
+                                        src="@/assets/images/play-now/hot-game.png"
+                                        alt="Game"
+                                    />
+                                    <span class="text-gray-850">
+                                        不分類遊戲
+                                    </span>
+                                </div>
+                                <div>
+                                    {{ recentGameList.length }}/{{ maxRecent }}
+                                </div>
+                            </div>
                             <GameList :game-list="currentGameList" />
                         </template>
                         <hr class="my-2" />
@@ -168,6 +198,19 @@ defineExpose({ scrollToTop, scrollParent });
                     </template>
                 </div>
             </template>
+        </div>
+        <div class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20">
+            <div class="flex flex-col gap-y-4 items-end" v-show="isInIndex">
+                <OpenMoneyTree />
+                <OpenChatButton @open-chat="emit('openChat')" />
+            </div>
+            <img
+                v-show="showGoTop"
+                class="cursor-pointer h-8 w-8"
+                src="@/assets/images/play-now/gotop.webp"
+                alt="GO TOP"
+                @click="scrollToTop"
+            />
         </div>
     </div>
 </template>

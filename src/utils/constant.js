@@ -168,8 +168,9 @@ export default {
         5: '副會長分配'
     },
     GameListTopTab: {
-        Hot: 0,
-        Recent: 1,
-        Collect: 2
+        All: 0,
+        Hot: 1,
+        Recent: 2,
+        Collect: 3
     }
 };
