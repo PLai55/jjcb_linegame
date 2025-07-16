@@ -1,6 +1,5 @@
 <script setup>
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
-import { onTelegramAuth } from '@/api/account.js';
 const telegramWidgetRef = useTemplateRef('telegramWidget');
 onMounted(() => {
     const script = document.createElement('script');
@@ -10,7 +9,7 @@ onMounted(() => {
     script.setAttribute('data-radius', '10');
     // script.setAttribute('data-auth-url',); // 你的後端 callback
     script.setAttribute('data-request-access', 'write');
-    script.setAttribute('data-onauth', onTelegramAuth(user));
+    script.setAttribute('data-onauth', 'onTelegramAuth(user)');
     script.async = true;
     telegramWidgetRef.value.appendChild(script);
 });
