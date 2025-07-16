@@ -357,7 +357,6 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     watch(activeTopTab, (newTab) => {
         if (newTab === constant.GameListTopTab.Recent) {
-            activeGameType.value.type = constant.GameType.Hot;
             const recentGameIds = useLocalStorage.read('recentGame') || [];
             const recentGameIdSet = new Set(recentGameIds);
 
@@ -365,7 +364,12 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                 recentGameIdSet.has(g.id)
             );
         }
-
+        if (
+            newTab === constant.GameListTopTab.Hot ||
+            newTab === constant.GameListTopTab.Collect
+        ) {
+            activeGameType.value.type = constant.GameType.Hot;
+        }
         scrollToTop();
     });
 
