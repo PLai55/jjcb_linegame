@@ -204,10 +204,10 @@ const getTimeSpace = () => {
         endTime = new Date(eventPhase[index].endTime);
     } else {
         endTime =
-            format(new Date('2025-07-18 23:59:59'), 'yyyyMMdd') ===
+            format(new Date(), 'yyyyMMdd') ===
             format(eventPhase[index + 1].startTime, 'yyyyMMdd')
                 ? new Date(eventPhase[index + 1].startTime)
-                : subDays(new Date('2025-07-18 23:59:59'), 1);
+                : subDays(new Date(), 1);
     }
 
     stepTimeSepc.value = endTime;
