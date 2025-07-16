@@ -344,7 +344,13 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     watch(activeProvider, async (newProvider) => {
         if (newProvider.type && newProvider.provider_name) {
-            await getGameList(newProvider.type, newProvider.provider_name);
+            const active = currentSideMenu.value.find(
+                (s) =>
+                    s.type === newProvider.type &&
+                    s.type_name === newProvider.provider_name
+            );
+
+            activeGameType.value = active;
             scrollToTop();
         }
     });
