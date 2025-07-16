@@ -25,7 +25,7 @@ const { registerChild, setChildLoaded } = useLoading('main', emit);
 registerChild('banner');
 
 const { open } = usePoup();
-const { isCanPlay, myVIPLevel, goToGame, experienceGame } = useGameList();
+const { myVIPLevel } = useGameList();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 
 const scrollParent = useTemplateRef('scrollParent');
@@ -192,7 +192,7 @@ const getSidebarMenu = async () => {
             return;
         }
 
-        sideMenuList.value = data.sort((a, b) => a.type - b.type);
+        sideMenuList.value = data.sort((a, b) => a.sort - b.sort);
     } catch (err) {
         console.error(err);
     }
@@ -304,14 +304,15 @@ watch(
         }
 
         if (newGame.menuLevel > 1) {
-            await getGameList(constant.GameType.All, newGame.type_name);
+            await getGameList(newGame.type, newGame.type_name);
         }
     }
 );
 
 watch(
     () => activeProvider.value,
-    () => {
+    async (newProvider) => {
+        await getGameList(newProvider.type, newProvider.provider_name);
         scrollToTop();
     }
 );
