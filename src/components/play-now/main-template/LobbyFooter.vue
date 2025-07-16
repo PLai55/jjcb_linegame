@@ -19,14 +19,15 @@ import {
 import FooterExtra from '../footerExtra/FooterExtra.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
-const {
-    newNotify,
-    hasNewGfit,
-    hasNewMail,
-    isFirstCharge,
-    hasClub,
-    hasClubRights
-} = storeToRefs(useUserInfoStore());
+const props = defineProps({
+    showGoTop: {
+        type: Boolean,
+        default: false
+    }
+});
+
+const { newNotify, hasNewGfit, hasNewMail, hasClub, hasClubRights } =
+    storeToRefs(useUserInfoStore());
 
 const clubItem = computed(() => {
     if (!hasClub.value) {
@@ -259,6 +260,7 @@ onMounted(async () => {
             <OpenMoneyTree />
             <OpenChatButton @open-chat="openPopup(chatItem)" />
             <img
+                v-show="showGoTop"
                 class="cursor-pointer h-8 w-8"
                 src="@/assets/images/play-now/gotop.webp"
                 alt="GO TOP"

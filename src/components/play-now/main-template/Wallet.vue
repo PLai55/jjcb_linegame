@@ -17,6 +17,8 @@ const props = defineProps({
     }
 });
 
+const emit = defineEmits(['openTopup']);
+
 const { open } = usePoup();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 
@@ -70,7 +72,10 @@ onActivated(() => {
 </script>
 <template>
     <div class="bg relative w-full px-5 py-2 flex justify-between items-center">
-        <div class="flex items-center gap-x-2">
+        <div
+            class="flex items-center gap-x-2 cursor-pointer"
+            @click="emit('openTopup')"
+        >
             <img
                 src="@/assets/images/play-now/icon-coin-01.webp"
                 alt="寶幣"
@@ -79,7 +84,10 @@ onActivated(() => {
             <NumberCounter class="text-white" :end="props.amountPay" />
         </div>
 
-        <div class="flex items-center gap-x-2">
+        <div
+            class="flex items-center gap-x-2 cursor-pointer"
+            @click="emit('openTopup')"
+        >
             <img
                 src="@/assets/images/play-now/icon-coin-02.webp"
                 alt="幸運幣"
