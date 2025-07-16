@@ -344,14 +344,19 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     watch(activeProvider, async (newProvider) => {
         if (newProvider.type && newProvider.provider_name) {
-            await getGameList(newProvider.type, newProvider.provider_name);
+            const active = currentSideMenu.value.find(
+                (s) =>
+                    s.type === newProvider.type &&
+                    s.type_name === newProvider.provider_name
+            );
+
+            activeGameType.value = active;
             scrollToTop();
         }
     });
 
     watch(activeTopTab, (newTab) => {
         if (newTab === constant.GameListTopTab.Recent) {
-            activeGameType.value.type = constant.GameType.Hot;
             const recentGameIds = useLocalStorage.read('recentGame') || [];
             const recentGameIdSet = new Set(recentGameIds);
 
@@ -359,7 +364,12 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                 recentGameIdSet.has(g.id)
             );
         }
-
+        if (
+            newTab === constant.GameListTopTab.Hot ||
+            newTab === constant.GameListTopTab.Collect
+        ) {
+            activeGameType.value.type = constant.GameType.Hot;
+        }
         scrollToTop();
     });
 
