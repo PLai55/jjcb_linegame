@@ -6,7 +6,7 @@ import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';
-import { format } from 'date-fns';
+import { format, subDays } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import {
     computed,
@@ -200,12 +200,17 @@ const getTimeSpace = () => {
     const isExpired = eventPhase[index].isExpired;
 
     let endTime;
+    // 賽段第一天顯示統計中
+    // 賽段期間顯示前一天資料
     if (isExpired) {
         endTime = new Date(eventPhase[index].endTime);
     } else {
-        endTime = new Date();
+        endTime =
+            format(new Date(), 'yyyyMMdd') ===
+            format(eventPhase[index + 1].startTime, 'yyyyMMdd')
+                ? new Date(eventPhase[index + 1].startTime)
+                : subDays(new Date(), 1);
     }
-
     stepTimeSepc.value = endTime;
 };
 

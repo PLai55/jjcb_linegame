@@ -44,6 +44,17 @@ export const getLineToken = async (params) => {
     });
 };
 
+export const onTelegramAuth = async (user) => {
+    telegramLogin(user);
+};
+export const getTelegramToken = async (params) => {
+    return fetchService.post('', params, {
+        headers: {
+            'Contnent-Type': 'application/x-www-form-urlencoded'
+        }
+    });
+};
+
 export const getLineUserProfile = async (accessToken) => {
     return fetchService.get('https://api.line.me/v2/profile', {
         headers: {
@@ -54,6 +65,10 @@ export const getLineUserProfile = async (accessToken) => {
 
 export const lineLogin = async (params) => {
     return fetchService.post(`${path}/linelogin`, params);
+};
+
+export const telegramLogin = async (params) => {
+    return fetchService.post(`${path}/telegramlogin`, params);
 };
 
 export const logout = async (params) => {
