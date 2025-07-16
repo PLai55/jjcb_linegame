@@ -7,7 +7,15 @@ import { useLoading } from '@/composables/useLoading';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
+import {
+    defineAsyncComponent,
+    markRaw,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    useTemplateRef,
+    watch
+} from 'vue';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
 const { handleUserProfile, handleLineCallback, handleLogout } = useLineLogin();
@@ -23,6 +31,7 @@ const gameLoading = ref(false);
 const showGoTop = ref(false);
 
 const mainContentRef = useTemplateRef('mainContentRef');
+const lobbyFooterRef = useTemplateRef('lobbyFooterRef');
 
 const handleGameLoading = (value) => {
     gameLoading.value = value;
@@ -37,9 +46,17 @@ const handleScrollToTop = () => {
     mainContentRef.value?.scrollToTop();
 };
 
-const handleScroll = () => {
-    if (mainContentRef.value?.scrollParent) {
-        showGoTop.value = mainContentRef.value.scrollParent.scrollTop > 0;
+const handleOpenChat = () => {
+    if (lobbyFooterRef.value) {
+        lobbyFooterRef.value.openPopup({
+            text: '聊天',
+            content: markRaw(
+                defineAsyncComponent(
+                    () => import('@/components/play-now/chat/Chat.vue')
+                )
+            ),
+            title: '聊天'
+        });
     }
 };
 
@@ -74,22 +91,9 @@ onMounted(async () => {
         chatStore.start();
         friendStore.getFriendList();
     }
-
-    if (mainContentRef.value?.scrollParent) {
-        mainContentRef.value.scrollParent.addEventListener(
-            'scroll',
-            handleScroll
-        );
-    }
 });
 
 onBeforeUnmount(() => {
-    if (mainContentRef.value?.scrollParent) {
-        mainContentRef.value.scrollParent.removeEventListener(
-            'scroll',
-            handleScroll
-        );
-    }
     window.removeEventListener('beforeunload', handleUnload);
 });
 </script>
@@ -104,9 +108,10 @@ onBeforeUnmount(() => {
             ref="mainContentRef"
             @componentLoaded="setChildLoaded('main')"
             @gameLoading="handleGameLoading"
+            @openChat="handleOpenChat"
         />
         <LobbyFooter
-            :show-go-top="showGoTop"
+            ref="lobbyFooterRef"
             @componentLoaded="setChildLoaded('footer')"
             @scrollToTop="handleScrollToTop"
         />

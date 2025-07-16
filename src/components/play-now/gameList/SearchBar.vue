@@ -80,7 +80,9 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="py-2 h-full w-full flex items-center">
+    <div
+        class="py-2 h-full w-full flex items-center sticky top-0 z-10 bg-[#fbfbfb]"
+    >
         <img
             v-show="isInputFocus"
             src="@/assets/images/play-now/arrow-left.png"
@@ -98,7 +100,7 @@ onMounted(() => {
                 ref="searchInputRef"
                 type="text"
                 placeholder="搜尋遊戲"
-                class="w-full focus:outline-none placeholder:text-gray-450 text-gray-850"
+                class="w-full focus:outline-none placeholder:text-gray-450 text-gray-850 bg-[#fbfbfb]"
                 @focus="handleFocus"
                 @keyup.enter="handleSearch"
             />

@@ -1,18 +1,24 @@
 <script setup>
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
-import { watch } from 'vue';
 
 const props = defineProps({
     menu: {
         type: Array,
         required: true
+    },
+    activeProvider: {
+        type: Object,
+        default: () => {}
     }
 });
 
 const model = defineModel();
 
 const isActive = (game) => {
-    if (game.menuLevel && game.menuLevel > 1) {
+    if (
+        (game.menuLevel && game.menuLevel > 1) ||
+        game.type_name === props.activeProvider.provider_name
+    ) {
         return model.value.type_name === game.type_name;
     }
     return model.value.type === game.type;
@@ -27,7 +33,7 @@ const handleClick = (g) => {
 };
 </script>
 <template>
-    <ul class="flex flex-col gap-y-4 sticky top-2">
+    <ul class="flex flex-col gap-y-4 sticky top-14">
         <li
             v-for="(provider, index) in props.menu"
             :key="`gameTypeIndex__${index}`"
