@@ -98,7 +98,11 @@ onMounted(async () => {
                                     <td class="border text-sm p-1">
                                         {{
                                             item.type ===
-                                            constant.ClubOperateType.Assign
+                                                constant.ClubOperateType
+                                                    .Assign ||
+                                            item.type ===
+                                                constant.ClubOperateType
+                                                    .ViceAllocation
                                                 ? item.target_nickname
                                                 : item.op_nickname
                                         }}

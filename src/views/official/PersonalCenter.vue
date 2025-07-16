@@ -91,7 +91,7 @@ const handleLogout = async () => {
 
 const confirmModifyNickName = () => {
     if (isNicknameEditable.value) {
-        isNicknameEditable.value = false;
+        cancelModifyNickName();
         return;
     }
 
@@ -109,7 +109,7 @@ const confirmModifyNickName = () => {
 
 const confirmModifyBindInviteCode = () => {
     if (isInviteCodeEditable.value) {
-        isInviteCodeEditable.value = false;
+        cancelBindInviteCode();
         return;
     }
 
@@ -269,12 +269,11 @@ onMounted(async () => {
                             class="flex flex-wrap xs:flex-nowrap flex-col xs:flex-row items-center gap-2"
                         >
                             <span class="inline-block xs:w-28">邀請碼：</span>
-                            <input
-                                type="text"
-                                v-model="officialProfile.inviteCode"
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                disabled
-                            />
+                            <span
+                                class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                            >
+                                {{ officialProfile.inviteCode }}
+                            </span>
                             <div class="flex gap-x-2 items-center">
                                 <Share2
                                     :size="32"
@@ -307,12 +306,19 @@ onMounted(async () => {
                                 </span>
                                 <div class="relative flex items-center w-full">
                                     <input
+                                        v-if="isInviteCodeEditable"
                                         type="text"
                                         ref="inviteInputRef"
                                         v-model="bindInviteCode"
-                                        class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                        class="text-black rounded-lg px-2 py-1 w-full text-left disabled:text-white"
                                         :disabled="!isInviteCodeEditable"
                                     />
+                                    <span
+                                        v-else
+                                        class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                                    >
+                                        {{ bindInviteCode || '尚未綁定邀請碼' }}
+                                    </span>
                                     <button
                                         v-if="isInviteCodeEditable"
                                         type="button"
@@ -336,30 +342,28 @@ onMounted(async () => {
                             </div>
                             <p
                                 v-show="isInviteCodeEditable"
-                                class="text-red-500 font-bold py-0.5 w-full text-center"
+                                class="text-white font-bold py-0.5 w-full text-center"
                             >
                                 推薦邀請碼綁定後將無法更改！
                             </p>
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">手機門號：</span>
-                            <input
-                                type="text"
-                                disabled
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                :value="officialProfile.phone"
-                            />
+                            <span
+                                class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                            >
+                                {{ officialProfile.phone || '尚未綁定手機' }}
+                            </span>
                         </li>
                         <li
                             class="flex flex-col xs:flex-row gap-2 items-center"
                         >
                             <span class="inline-block xs:w-28">UID：</span>
-                            <input
-                                type="text"
-                                disabled
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                v-model="officialProfile.seqUserId"
-                            />
+                            <span
+                                class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                            >
+                                {{ officialProfile.seqUserId }}
+                            </span>
                             <Copy
                                 :size="32"
                                 class="cursor-pointer border rounded-md p-1"
@@ -394,7 +398,7 @@ onMounted(async () => {
                                             type="text"
                                             ref="nickNameInputRef"
                                             :disabled="!isNicknameEditable"
-                                            class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
+                                            class="text-black rounded-lg px-2 py-1 w-full text-left disabled:text-white"
                                             v-model="nickName"
                                             minlength="2"
                                             maxlength="12"
@@ -433,7 +437,7 @@ onMounted(async () => {
                             </div>
                             <p
                                 v-show="isNicknameEditable"
-                                class="text-red-500 font-bold py-0.5 w-full text-center"
+                                class="text-white font-bold py-0.5 w-full text-center"
                             >
                                 暱稱可免費修改一次，中文限2 ~ 6字、或2 ~
                                 12位英數，不可重複。輸入後請點選確定完成修改
@@ -441,27 +445,25 @@ onMounted(async () => {
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">寶幣餘額：</span>
-                            <input
-                                type="text"
-                                disabled
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                :value="
+                            <span
+                                class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                            >
+                                {{
                                     formatWithCommas(officialProfile.amountPay)
-                                "
-                            />
+                                }}
+                            </span>
                         </li>
                         <li class="flex flex-col xs:flex-row items-center">
                             <span class="inline-block xs:w-28">
                                 幸運幣餘額：
                             </span>
-                            <input
-                                type="text"
-                                disabled
-                                class="rounded-lg px-2 py-1 w-full text-center lg:text-left"
-                                :value="
+                            <span
+                                class="text-white rounded-lg px-2 py-1 w-full text-left bg-white/30"
+                            >
+                                {{
                                     formatWithCommas(officialProfile.amountFree)
-                                "
-                            />
+                                }}
+                            </span>
                         </li>
                     </ul>
                 </div>

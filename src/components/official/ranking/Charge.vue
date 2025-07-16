@@ -1,12 +1,64 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
+import { useRankList } from '@/composables/useRankList';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { formatWithCommas } from '@/utils/common';
+import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
+import { computed, inject } from 'vue';
 
-const rewardTheads = ['得獎排名', '暱稱', '累計儲值金額', '獎勵內容'];
-const rankingTheads = ['目前排名', '累計儲值金額'];
-
+const { getAllRankList, getUserRankingData } = useRankList();
 const { isLoggin } = storeToRefs(useUserInfoStore());
+const rewardTheads = [
+    '得獎排名',
+    '暱稱',
+    '儲值累計金額',
+    '寶幣獎勵',
+    '金王積分'
+];
+const rewards = ['50萬寶幣', '40萬寶幣', '30萬寶幣', '10萬寶幣', '5萬寶幣'];
+const rewardMap = [
+    { maxRank: 3, indexSwitch: (playerRank) => playerRank - 1 },
+    { maxRank: 10, index: 3 },
+    { maxRank: 20, index: 4 }
+];
+
+const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
+    eager: true,
+    import: 'default'
+});
+const rankListData = inject('rankListData');
+const rankType = inject('currentRankType');
+
+const list = computed(() => {
+    if (rankListData.value.length === 0) return [];
+
+    const getRewards = (rank) => {
+        if (!Number(rank)) {
+            return '-';
+        }
+
+        const rankToIndex = rank - 1;
+        if (rankToIndex <= 2) {
+            return rewards[rankToIndex];
+        } else if (rankToIndex < 10) {
+            return rewards[3];
+        } else {
+            return rewards[rewards.length - 1];
+        }
+    };
+
+    const list = rankListData.value.map((player) => {
+        const fileName = `icon_top${player.rank}.webp`;
+        return {
+            ...player,
+            reward: getRewards(player.rank),
+            rankImg: icons[`/src/assets/images/play-now/${fileName}`]
+        };
+    });
+
+    return list;
+});
 </script>
 <template>
     <div
@@ -25,7 +77,114 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
                         <br />
                         每兩週結算一次,依照總儲值金額進行排名,有機會贏得豐厚獎勵與晉級資格!
                     </p>
-                    <p class="text-2xl text-center">排行榜調整中，敬請期待!</p>
+                    <div
+                        v-if="rankListData && rankListData.length"
+                        class="official-table bg-gradient-caramel w-full max-h-[400px] xs:w-3/5 border mx-auto rounded-2xl overflow-auto mb-10"
+                    >
+                        <table class="table-auto w-full text-center text-white">
+                            <thead>
+                                <tr>
+                                    <th
+                                        v-for="(th, index) in rewardTheads"
+                                        :key="`rewardThIndex__${index}`"
+                                        class="font-bold text-xl py-3"
+                                    >
+                                        {{ th }}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="player in list" :key="player.rank">
+                                    <td class="py-3">
+                                        <img
+                                            v-if="player.rankImg"
+                                            :src="player.rankImg"
+                                            alt=""
+                                            class="min-w-10 w-10 min-h-10 h-10 mx-auto"
+                                        />
+                                        <span
+                                            v-else
+                                            :class="[
+                                                player.isSelf
+                                                    ? 'text-indigo-600'
+                                                    : 'text-white'
+                                            ]"
+                                        >
+                                            {{ player.rank }}
+                                        </span>
+                                    </td>
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        {{ player.name }}
+                                    </td>
+                                    <td
+                                        v-if="
+                                            player.game &&
+                                            rankType ===
+                                                constant.RankListTab.BigWinner
+                                        "
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        {{ player.game }}
+                                    </td>
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        {{
+                                            formatWithCommas(player.score) !==
+                                            '0'
+                                                ? formatWithCommas(player.score)
+                                                : '-'
+                                        }}
+                                    </td>
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        {{
+                                            player.reward ? player.reward : '-'
+                                        }}
+                                    </td>
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        {{ player.integral }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div
+                        v-else
+                        class="flex justify-center text-gray-500 text-3xl"
+                    >
+                        統計中...
+                    </div>
                     <!-- <RankingTable
                         v-if="isLoggin"
                         :table-heads="rankingTheads"

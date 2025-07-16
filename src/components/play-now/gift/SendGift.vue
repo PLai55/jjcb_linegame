@@ -234,10 +234,6 @@ const send = async () => {
         }
     } catch (error) {
         console.error(error);
-        const { code } = error.response.data;
-        if (code) {
-            await showReminder(`${constant.ErrorCodeErrorPassword[code]}`);
-        }
     } finally {
         hideLoading();
     }

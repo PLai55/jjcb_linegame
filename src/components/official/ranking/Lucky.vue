@@ -1,12 +1,63 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
+import { useRankList } from '@/composables/useRankList';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { formatWithCommas } from '@/utils/common';
 import { storeToRefs } from 'pinia';
+import { computed, inject } from 'vue';
 
-const rewardTheads = ['得獎排名', '暱稱', '遊戲最大贏分', '獎勵內容'];
-const rankingTheads = ['目前排名', '遊戲最大贏分'];
-
+const { getAllRankList, getUserRankingData } = useRankList();
 const { isLoggin } = storeToRefs(useUserInfoStore());
+const rewardTheads = [
+    '得獎排名',
+    '暱稱',
+    '遊戲名稱',
+    '單筆最大爆擊金額',
+    '寶幣獎勵',
+    '金王積分'
+];
+const rewards = ['30萬寶幣', '20萬寶幣', '10萬寶幣', '5萬寶幣', '1萬寶幣'];
+const rewardMap = [
+    { maxRank: 3, indexSwitch: (playerRank) => playerRank - 1 },
+    { maxRank: 10, index: 3 },
+    { maxRank: 20, index: 4 }
+];
+const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
+    eager: true,
+    import: 'default'
+});
+
+const rankListData = inject('rankListData');
+
+const list = computed(() => {
+    if (rankListData.value.length === 0) return [];
+
+    const getRewards = (rank) => {
+        if (!Number(rank)) {
+            return '-';
+        }
+
+        const rankToIndex = rank - 1;
+        if (rankToIndex <= 2) {
+            return rewards[rankToIndex];
+        } else if (rankToIndex < 10) {
+            return rewards[3];
+        } else {
+            return rewards[rewards.length - 1];
+        }
+    };
+
+    const list = rankListData.value.map((player) => {
+        const fileName = `icon_top${player.rank}.webp`;
+        return {
+            ...player,
+            reward: getRewards(player.rank),
+            rankImg: icons[`/src/assets/images/play-now/${fileName}`]
+        };
+    });
+
+    return list;
+});
 </script>
 <template>
     <div
@@ -26,12 +77,110 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
                         <br />
                         每兩週結算一次,一擊成名、榮登金榜,角逐金王資格!
                     </p>
-                    <p class="text-2xl text-center">排行榜調整中，敬請期待!</p>
-                    <!-- <RankingTable
-                        v-if="isLoggin"
-                        :table-heads="rankingTheads"
-                    />
-                    <RewardTable :table-heads="rewardTheads" /> -->
+                    <div
+                        v-if="rankListData && rankListData.length"
+                        class="official-table bg-gradient-caramel w-full max-h-[400px] xs:w-3/5 border mx-auto rounded-2xl overflow-auto mb-10"
+                    >
+                        <table class="table-auto w-full text-center text-white">
+                            <thead>
+                                <tr>
+                                    <th
+                                        v-for="(th, index) in rewardTheads"
+                                        :key="`rewardThIndex__${index}`"
+                                        class="font-bold text-xl py-3"
+                                    >
+                                        {{ th }}
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="player in list" :key="player.rank">
+                                    <td class="py-3">
+                                        <img
+                                            v-if="player.rankImg"
+                                            :src="player.rankImg"
+                                            alt=""
+                                            class="min-w-10 w-10 min-h-10 h-10 mx-auto"
+                                        />
+                                        <span
+                                            v-else
+                                            :class="[
+                                                player.isSelf
+                                                    ? 'text-indigo-600'
+                                                    : 'text-white'
+                                            ]"
+                                        >
+                                            {{ player.rank }}
+                                        </span>
+                                    </td>
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        {{ player.name }}
+                                    </td>
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        {{ player.game }}
+                                    </td>
+
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        {{
+                                            formatWithCommas(player.score) !==
+                                            '0'
+                                                ? formatWithCommas(player.score)
+                                                : '-'
+                                        }}
+                                    </td>
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        {{
+                                            player.reward ? player.reward : '-'
+                                        }}
+                                    </td>
+                                    <td
+                                        class="text-lg px-2"
+                                        :class="[
+                                            player.isSelf
+                                                ? 'text-indigo-600'
+                                                : 'text-white'
+                                        ]"
+                                    >
+                                        {{ player.integral }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div
+                        v-else
+                        class="flex justify-center text-gray-500 text-3xl"
+                    >
+                        統計中...
+                    </div>
                 </template>
             </SectionContent>
         </div>
@@ -48,7 +197,8 @@ const { isLoggin } = storeToRefs(useUserInfoStore());
                             排名依據為單筆中獎金額,金額相同時依爆擊時間排序。
                         </li>
                         <li>
-                            排行榜每日更新,每兩週一 00:00 結算並重置新週數據。
+                            排行榜每日 00:00 更新,每兩週一 00:00
+                            結算並重置新週數據。
                         </li>
                         <li>
                             禁止使用程式輔助、異常帳號、洗分等不當操作,平台有權取消資格。
