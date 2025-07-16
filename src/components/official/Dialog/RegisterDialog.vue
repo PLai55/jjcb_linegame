@@ -1,11 +1,11 @@
 <script setup>
 import { ref } from 'vue';
 import BaseDialog from './BaseDialog.vue';
-import ForgetPasswordDialog from './ForgetPasswordDialog.vue';
 import { lineAuth } from '@/api/account';
+import { useTelegramLogin } from '@/api/useTelegramLogin.js';
+const { loadTelegramWidget } = useTelegramLogin('jjcbdev9453');
 
 const isOpen = defineModel();
-const forgetPasswordDialogOpen = ref(false);
 </script>
 <template>
     <BaseDialog v-model="isOpen">
@@ -14,7 +14,7 @@ const forgetPasswordDialogOpen = ref(false);
         </template>
         <template #content>
             <ul
-                class="flex flex-wrap justify-center mx-auto gap-y-4 px-8 py-4 items-center"
+                class="flex flex-wrap justify-center gap-6 px-8 py-4 items-center"
             >
                 <li>
                     <button class="flex items-center gap-x-4" @click="lineAuth">
@@ -22,8 +22,17 @@ const forgetPasswordDialogOpen = ref(false);
                         <span class="text-xl text-gray-600">LINE</span>
                     </button>
                 </li>
+                <li>
+                    <TelegramLoginWidget />
+                    <button
+                        class="flex items-center gap-x-4"
+                        @click="loadTelegramWidget"
+                    >
+                        <img src="@/assets/images/official/tg.webp" alt="" />
+                        <span class="text-xl text-gray-600">Telegram</span>
+                    </button>
+                </li>
             </ul>
         </template>
     </BaseDialog>
-    <ForgetPasswordDialog v-model="forgetPasswordDialogOpen" />
 </template>
