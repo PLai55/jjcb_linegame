@@ -1,5 +1,6 @@
 <script setup>
-import { useGameList } from '@/composables/useGameList';
+import { useGameManagement } from '@/composables/useGameManagement';
+import constant from '@/utils/constant';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 import { computed, ref } from 'vue';
 import ExperienceTag from '../other/GameList/ExperienceTag.vue';
@@ -18,7 +19,7 @@ const props = defineProps({
         default: false
     }
 });
-const { experienceGame, goToGame } = useGameList();
+const { goToGame } = useGameManagement();
 
 const visibleList = computed(() => {
     if (props.isSearch) {
@@ -74,7 +75,9 @@ const gameClick = async (game) => {
                 class="max-w-24 mx-auto relative cursor-pointer"
                 @click="gameClick(game)"
             >
-                <ExperienceTag v-if="game.type === experienceGame" />
+                <ExperienceTag
+                    v-if="game.type === constant.GameType.Experience"
+                />
                 <img :src="game.image" class="game-frame w-full pb-2" alt="" />
                 <span class="text-sm text-[#333333]">{{ game.name }}</span>
             </li>

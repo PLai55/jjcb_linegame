@@ -2,6 +2,7 @@
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
 import BindPhonePopup from '@/components/play-now/popup/BindPhonePopup.vue';
+import { useGameManagement } from '@/composables/useGameManagement';
 import { useLocalStorage } from '@/composables/useLocalStorage';
 import { usePoup } from '@/composables/usePopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
@@ -28,6 +29,7 @@ import Wallet from './Wallet.vue';
 
 const { fetchAvatarList, getAvatar } = useAvatarStore();
 
+const { goBack } = useGameManagement();
 const { open } = usePoup();
 const item = shallowRef([
     {
@@ -328,11 +330,13 @@ onMounted(async () => {
             class="bg-lobby flex justify-between items-center w-full px-4 py-2.5"
         >
             <!-- LOGO -->
-            <img
+            <div class="header-logo"></div>
+            <!-- <img
                 src="@/assets/images/play-now/logo_mini.webp"
-                class="h-10 max-w-32"
+                class="h-10 max-w-32 cursor-pointer"
                 alt=""
-            />
+                @click="goBack"
+            /> -->
             <!-- Profile -->
             <div class="flex items-center gap-x-2">
                 <img
@@ -371,6 +375,7 @@ onMounted(async () => {
         <Wallet
             :amount-pay="officialProfile.amountPay"
             :amount-free="officialProfile.amountFree"
+            @open-topup="openTopup"
         />
     </header>
 

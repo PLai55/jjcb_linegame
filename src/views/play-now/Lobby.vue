@@ -20,6 +20,7 @@ registerChild('main');
 registerChild('footer');
 const loading = ref(true);
 const gameLoading = ref(false);
+const showGoTop = ref(false);
 
 const mainContentRef = useTemplateRef('mainContentRef');
 
@@ -34,6 +35,12 @@ const handleUnload = (event) => {
 
 const handleScrollToTop = () => {
     mainContentRef.value?.scrollToTop();
+};
+
+const handleScroll = () => {
+    if (mainContentRef.value?.scrollParent) {
+        showGoTop.value = mainContentRef.value.scrollParent.scrollTop > 0;
+    }
 };
 
 watch(isLoaded, (newValue) => {
@@ -67,9 +74,22 @@ onMounted(async () => {
         chatStore.start();
         friendStore.getFriendList();
     }
+
+    if (mainContentRef.value?.scrollParent) {
+        mainContentRef.value.scrollParent.addEventListener(
+            'scroll',
+            handleScroll
+        );
+    }
 });
 
 onBeforeUnmount(() => {
+    if (mainContentRef.value?.scrollParent) {
+        mainContentRef.value.scrollParent.removeEventListener(
+            'scroll',
+            handleScroll
+        );
+    }
     window.removeEventListener('beforeunload', handleUnload);
 });
 </script>
@@ -86,6 +106,7 @@ onBeforeUnmount(() => {
             @gameLoading="handleGameLoading"
         />
         <LobbyFooter
+            :show-go-top="showGoTop"
             @componentLoaded="setChildLoaded('footer')"
             @scrollToTop="handleScrollToTop"
         />
