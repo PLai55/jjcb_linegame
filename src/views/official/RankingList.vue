@@ -6,7 +6,7 @@ import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';
-import { format } from 'date-fns';
+import { format, subDays } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import {
     computed,
@@ -203,7 +203,11 @@ const getTimeSpace = () => {
     if (isExpired) {
         endTime = new Date(eventPhase[index].endTime);
     } else {
-        endTime = new Date();
+        endTime =
+            format(new Date('2025-07-18 23:59:59'), 'yyyyMMdd') ===
+            format(eventPhase[index + 1].startTime, 'yyyyMMdd')
+                ? new Date(eventPhase[index + 1].startTime)
+                : subDays(new Date('2025-07-18 23:59:59'), 1);
     }
 
     stepTimeSepc.value = endTime;
