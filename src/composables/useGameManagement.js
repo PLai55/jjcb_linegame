@@ -3,8 +3,10 @@ import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { useLocalStorage } from '@/composables/useLocalStorage';
+import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
+import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
 import { computed, nextTick, ref, watch } from 'vue';
 
@@ -89,6 +91,9 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     });
 
     const scrollToTop = () => {
+        if (isSoundsOpen.value) {
+            menuBtnSound.play();
+        }
         scrollParent.value?.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -284,10 +289,10 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             return;
         }
 
-        // router.push({
-        //     name: 'game-iframe',
-        //     query: { id: game.id, screen: game.screen, type: game.type }
-        // });
+        router.push({
+            name: 'game-iframe',
+            query: { id: game.id, screen: game.screen, type: game.type }
+        });
     };
 
     // 初始化函式，並行獲取所有初始資料
