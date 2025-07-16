@@ -221,7 +221,6 @@ onBeforeUnmount(() => {
     scrollbar-width: none;
     /* Firefox */
     -webkit-overflow-scrolling: touch;
-    /* iOS 滾動優化 */
 }
 
 /* iOS/Safari 隱藏 scrollbar */
