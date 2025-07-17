@@ -2,8 +2,7 @@
 import { ref } from 'vue';
 import BaseDialog from './BaseDialog.vue';
 import { lineAuth } from '@/api/account';
-import { useTelegramLogin } from '@/api/useTelegramLogin.js';
-const { loadTelegramWidget } = useTelegramLogin('jjcbdev9453');
+import TelegramLoginWidget from '@/components/data-entry/buttons/TelegramLoginWidget.vue';
 
 const isOpen = defineModel();
 </script>
@@ -23,14 +22,14 @@ const isOpen = defineModel();
                     </button>
                 </li>
                 <li>
-                    <TelegramLoginWidget />
-                    <button
+                    <!-- <button
                         class="flex items-center gap-x-4"
                         @click="loadTelegramWidget"
                     >
                         <img src="@/assets/images/official/tg.webp" alt="" />
                         <span class="text-xl text-gray-600">Telegram</span>
-                    </button>
+                    </button> -->
+                    <TelegramLoginWidget />
                 </li>
             </ul>
         </template>
