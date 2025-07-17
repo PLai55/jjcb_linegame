@@ -8,7 +8,7 @@ onMounted(() => {
     };
     const script = document.createElement('script');
     script.src = 'https://telegram.org/js/telegram-widget.js?22';
-    script.setAttribute('data-telegram-login', 'peter0222_bot');
+    script.setAttribute('data-telegram-login', 'jjcbdev9453bot');
     script.setAttribute('data-size', 'large');
     script.setAttribute('data-radius', '10');
     // script.setAttribute('data-auth-url',); // 你的後端 callback
