@@ -28,6 +28,7 @@ const showMore = () => {
 
 const selectAll = (m) => {
     if (isSoundsOpen.value) {
+        normalBtnSound.currentTime = 0;
         normalBtnSound.play();
     }
     emit('selectAll', m);
@@ -35,6 +36,7 @@ const selectAll = (m) => {
 
 const handleSelect = (p) => {
     if (isSoundsOpen.value) {
+        normalBtnSound.currentTime = 0;
         normalBtnSound.play();
     }
     emit('select', p);
