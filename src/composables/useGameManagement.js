@@ -3,7 +3,6 @@ import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { useLocalStorage } from '@/composables/useLocalStorage';
-import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
@@ -19,7 +18,10 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     const noSearchResult = ref(true); // 搜尋結果是否為空
 
     const gameList = ref([]); // 原始遊戲列表
+
+    const recentGameIds = ref([]);
     const recentGameList = ref([]); // 最近遊戲列表
+
     const filterGameList = ref([]); // 搜尋篩選後的遊戲列表
     const sideMenuList = ref([]); // 側邊選單
     const providerMenuList = ref([]); // 遊戲供應商選單
@@ -81,10 +83,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         }
 
         if (activeTopTab.value === constant.GameListTopTab.Recent) {
-            const recentGameIds = useLocalStorage.read('recentGame', []);
-            const gameMap = new Map(gameList.value.map((g) => [g.id, g]));
-
-            return recentGameIds.map((id) => gameMap.get(id)).filter(Boolean); // 過濾掉找不到的
+            return recentGameList.value;
         }
         return gameList.value;
     });
@@ -288,10 +287,10 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             return;
         }
 
-        router.push({
-            name: 'game-iframe',
-            query: { id: game.id, screen: game.screen, type: game.type }
-        });
+        // router.push({
+        //     name: 'game-iframe',
+        //     query: { id: game.id, screen: game.screen, type: game.type }
+        // });
     };
 
     // 初始化函式，並行獲取所有初始資料
@@ -356,12 +355,15 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     watch(activeTopTab, (newTab) => {
         if (newTab === constant.GameListTopTab.Recent) {
-            const recentGameIds = useLocalStorage.read('recentGame') || [];
-            const recentGameIdSet = new Set(recentGameIds);
+            const { data: recentGameIds } = useLocalStorage('recentGame', []);
 
-            recentGameList.value = gameList.value.filter((g) =>
-                recentGameIdSet.has(g.id)
-            );
+            const ids = Array.isArray(recentGameIds.value)
+                ? recentGameIds.value
+                : [];
+
+            recentGameList.value = ids
+                .map((id) => gameList.value.find((g) => g.id === id))
+                .filter(Boolean); // 過濾掉找不到的情況
         }
         if (
             newTab === constant.GameListTopTab.Hot ||
