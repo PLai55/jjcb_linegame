@@ -245,17 +245,6 @@ defineExpose({ openPopup });
 
 <template>
     <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
-        <!-- <div class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20">
-            <OpenMoneyTree />
-            <OpenChatButton @open-chat="openPopup(chatItem)" />
-            <img
-                v-show="showGoTop"
-                class="cursor-pointer h-8 w-8"
-                src="@/assets/images/play-now/gotop.webp"
-                alt="GO TOP"
-                @click="emit('scrollToTop')"
-            />
-        </div> -->
         <div class="bg-lobby w-full h-[70px] relative bg-top-center">
             <nav class="menu-grid">
                 <div class="menu-item text-[#333333] relative">
