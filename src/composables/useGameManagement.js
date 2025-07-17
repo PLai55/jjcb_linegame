@@ -323,6 +323,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                     : newGame.type;
             activeTopTab.value = constant.GameListTopTab.Hot;
             await getGameList(type);
+            scrollToTop();
         } else {
             const index = providerMenuList.value.findIndex(
                 (menu) => menu.type === newGame.type
