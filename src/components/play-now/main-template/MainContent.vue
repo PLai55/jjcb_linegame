@@ -26,7 +26,6 @@ const showGoTop = ref(false);
 const { registerChild, setChildLoaded } = useLoading('main', emit);
 const { open } = usePoup();
 const {
-    maxRecent,
     isSearch,
     gameName,
     noSearchResult,
@@ -130,6 +129,7 @@ onBeforeUnmount(() => {
                         <GameTopTab
                             v-model="activeTopTab"
                             :is-in-provide-menu="isInProviderMenu"
+                            :scroll-to-top="scrollToTop"
                         />
                         <!-- TODO V2.0製作 收藏遊戲 -->
                         <template
@@ -164,7 +164,9 @@ onBeforeUnmount(() => {
                                     </span>
                                 </div>
                                 <div>
-                                    {{ recentGameList.length }}/{{ maxRecent }}
+                                    {{ recentGameList.length }}/{{
+                                        constant.MaxRecentCount
+                                    }}
                                 </div>
                             </div>
                             <GameList :game-list="currentGameList" />

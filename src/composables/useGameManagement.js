@@ -11,7 +11,6 @@ import { storeToRefs } from 'pinia';
 import { computed, nextTick, ref, watch } from 'vue';
 
 export function useGameManagement(scrollParent, providerMenuRefs) {
-    const maxRecent = 30;
     const { officialProfile } = storeToRefs(useUserInfoStore());
 
     const isLoading = ref(false);
@@ -269,7 +268,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         if (index !== -1) {
             recentGameList.value.splice(index, 1);
         }
-        if (recentGameList.value.length >= maxRecent) {
+        if (recentGameList.value.length >= constant.MaxRecentCount) {
             recentGameList.value.shift();
         }
 
@@ -315,8 +314,9 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     watch(activeGameType, async (newGame) => {
         if (
-            newGame.type === constant.GameType.Hot ||
-            newGame.type === constant.GameType.Experience
+            [constant.GameType.Hot, constant.GameType.Experience].includes(
+                newGame.type
+            )
         ) {
             const type =
                 newGame.type === constant.GameType.Hot
@@ -324,7 +324,6 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                     : newGame.type;
             activeTopTab.value = constant.GameListTopTab.Hot;
             await getGameList(type);
-            scrollToTop();
         } else {
             const index = providerMenuList.value.findIndex(
                 (menu) => menu.type === newGame.type
@@ -370,7 +369,6 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         ) {
             activeGameType.value.type = constant.GameType.Hot;
         }
-        scrollToTop();
     });
 
     watch(
@@ -385,7 +383,6 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     );
 
     return {
-        maxRecent,
         isLoading,
         isSearch,
         gameName,

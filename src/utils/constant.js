@@ -170,5 +170,6 @@ export default {
         Hot: 1,
         Recent: 2,
         Collect: 3
-    }
+    },
+    MaxRecentCount: 30
 };

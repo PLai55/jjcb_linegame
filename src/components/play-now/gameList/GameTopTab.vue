@@ -1,4 +1,5 @@
 <script setup>
+import { useGameManagement } from '@/composables/useGameManagement';
 import constant from '@/utils/constant';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { computed } from 'vue';
@@ -26,6 +27,10 @@ const props = defineProps({
     isInProvideMenu: {
         type: Boolean,
         default: false
+    },
+    scrollToTop: {
+        type: Function,
+        required: true
     }
 });
 
@@ -42,8 +47,8 @@ const changeTab = (type) => {
         menuBtnSound.currentTime = 0;
         menuBtnSound.play();
     }
-
     model.value = type;
+    props.scrollToTop();
 };
 </script>
 <template>
