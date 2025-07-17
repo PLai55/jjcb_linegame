@@ -24,7 +24,7 @@ const providerMenuRefs = useTemplateRef('providerMenuRefs');
 const isTeleportLogoReady = ref(false);
 const showGoTop = ref(false);
 
-const { registerChild, setChildLoaded } = useLoading('main', emit);
+const { registerChild, setChildLoaded, setLoaded } = useLoading('main', emit);
 const { open } = usePoup();
 const {
     isSearch,
@@ -33,7 +33,6 @@ const {
     noSearchResult,
     originGameList,
     recentGameList,
-    filterGameList,
     providerMenuList,
     activeGameType,
     activeProvider,
@@ -41,6 +40,8 @@ const {
     isInProviderMenu,
     currentSideMenu,
     currentGameList,
+    hotGameList,
+    searchResults,
     isInIndex,
     initialize,
     handleSearch,
@@ -78,6 +79,9 @@ onMounted(async () => {
         scrollParent.value.addEventListener('scroll', handleScroll);
     }
     registerChild('banner');
+    
+    // initialize 完成後通知 loading 系統
+    setLoaded();
 });
 
 onBeforeUnmount(() => {
@@ -127,7 +131,7 @@ onBeforeUnmount(() => {
                     </div>
                     <GameList
                         :game-list="originGameList"
-                        :filter-list="filterGameList"
+                        :filter-list="searchResults"
                         :is-search="isSearch"
                     />
                 </div>
@@ -162,29 +166,30 @@ onBeforeUnmount(() => {
                                 <span class="text-gray-450">敬請期待</span>
                             </div>
                         </template>
-                        <template v-else>
-                            <div
-                                v-show="
-                                    activeTopTab ===
-                                    constant.GameListTopTab.Recent
-                                "
-                                class="flex justify-between items-center py-2"
-                            >
+                        <!-- 最近遊戲 -->
+                        <template v-else-if="activeTopTab === constant.GameListTopTab.Recent">
+                            <div class="flex justify-between items-center py-2">
                                 <div class="flex items-center gap-x-2">
                                     <img
                                         src="@/assets/images/play-now/hot-game.png"
                                         alt="Game"
                                     />
-                                    <span class="text-gray-850">
-                                        不分類遊戲
-                                    </span>
+                                    <span class="text-gray-850">不分類遊戲</span>
                                 </div>
                                 <div>
-                                    {{ recentGameList.length }}/{{
-                                        constant.MaxRecentCount
-                                    }}
+                                    {{ recentGameList.length }}/{{ constant.MaxRecentCount }}
                                 </div>
                             </div>
+                            <GameList :game-list="recentGameList" />
+                        </template>
+                        
+                        <!-- 熱門遊戲 -->
+                        <template v-else-if="activeTopTab === constant.GameListTopTab.Hot">
+                            <GameList :game-list="hotGameList" />
+                        </template>
+                        
+                        <!-- 其他分類 -->
+                        <template v-else>
                             <GameList :game-list="currentGameList" />
                         </template>
                         <hr class="my-2" />

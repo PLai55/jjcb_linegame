@@ -8,7 +8,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, ref, shallowRef, watch } from 'vue';
 
 export function useGameManagement(scrollParent, providerMenuRefs) {
     const { officialProfile } = storeToRefs(useUserInfoStore());
@@ -19,14 +19,14 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     const noSearchResult = ref(true); // 搜尋結果是否為空
     const isSearched = ref(false);
 
-    const originGameList = ref([]); // 原始遊戲列表
-    const gameList = ref([]);
+    const originGameList = shallowRef([]); // 原始遊戲列表
+    const gameList = shallowRef([]);
 
-    const recentGameList = ref([]); // 最近遊戲列表
+    const recentGameList = shallowRef([]); // 最近遊戲列表
 
-    const filterGameList = ref([]); // 搜尋篩選後的遊戲列表
-    const sideMenuList = ref([]); // 側邊選單
-    const providerMenuList = ref([]); // 遊戲供應商選單
+    const filterGameList = shallowRef([]); // 搜尋篩選後的遊戲列表
+    const sideMenuList = shallowRef([]); // 側邊選單
+    const providerMenuList = shallowRef([]); // 遊戲供應商選單
 
     // 當前選中的分類、供應商和頂部頁籤
     const activeGameType = ref({
@@ -39,6 +39,109 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     const myVIPLevel = computed(() => officialProfile.value.vip);
 
+    // 遊戲排序邏輯
+    const sortGameList = (data, vipLevel) => {
+        if (!data || !Array.isArray(data)) return [];
+        return data.sort((a, b) => {
+            if (vipLevel < 2) {
+                if (a.is_free !== b.is_free) return b.is_free - a.is_free;
+                if (a.vip !== b.vip) return a.vip - b.vip;
+            }
+            if (a.sort !== b.sort) return b.sort - a.sort;
+            return a.id.localeCompare(b.id);
+        });
+    };
+
+    // 處理遊戲類型變更的統一邏輯
+    const handleGameTypeChange = async (newGame) => {
+        const isHotOrExperience = [
+            constant.GameType.Hot,
+            constant.GameType.Experience
+        ].includes(newGame.type);
+
+        if (newGame.menuLevel === 1) {
+            // 主分類層級的處理
+            if (isHotOrExperience) {
+                const type =
+                    newGame.type === constant.GameType.Hot
+                        ? constant.GameType.All
+                        : newGame.type;
+                await getGameList(type);
+            } else {
+                // 其他主分類（電子、棋牌等）滾動到供應商選單
+                await scrollToProviderMenu(newGame.type);
+            }
+        } else if (newGame.menuLevel === 2) {
+            console.log('123');
+            // 子分類層級的處理（供應商選單）
+            const provider = newGame.isAll ? '' : newGame.type_name;
+            activeTopTab.value = constant.GameListTopTab.All;
+            await getGameList(newGame.type, provider);
+        }
+    };
+
+    // 滾動到指定的供應商選單
+    const scrollToProviderMenu = async (gameType) => {
+        const index = providerMenuList.value.findIndex(
+            (menu) => menu.type === gameType
+        );
+        if (index !== -1) {
+            await nextTick();
+            const el = providerMenuRefs.value[index]?.menuRef;
+            setTimeout(() => {
+                el?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 200);
+        }
+    };
+
+    // 更新最近遊戲列表
+    const updateRecentGameList = () => {
+        const { data: recentGameIds } = useLocalStorage('recentGame', []);
+        const ids = Array.isArray(recentGameIds.value)
+            ? recentGameIds.value
+            : [];
+
+        recentGameList.value = ids
+            .map((id) => {
+                return originGameList.value.find(
+                    (g) => g.type === activeGameType.value.type && g.id === id
+                );
+            })
+            .filter(Boolean);
+    };
+
+    const handleTopTabChange = (newTab) => {
+        const needsFirstMenuItem = [
+            constant.GameListTopTab.Recent,
+            constant.GameListTopTab.Collect
+        ].includes(newTab);
+
+        if (needsFirstMenuItem) {
+            // 如果切換到最近/收藏分頁，將側邊分類設為熱門
+            const hotMenuItem = currentSideMenu.value.find(
+                (item) => item.type === constant.GameType.Hot
+            );
+            if (hotMenuItem) {
+                activeGameType.value = hotMenuItem;
+            } else {
+                activeGameType.value = currentSideMenu.value[0];
+            }
+        }
+
+        if (newTab === constant.GameListTopTab.Recent) {
+            updateRecentGameList();
+        }
+    };
+
+    const handleProviderModeChange = (isInProviderMode) => {
+        activeTopTab.value = isInProviderMode
+            ? constant.GameListTopTab.All
+            : constant.GameListTopTab.Hot;
+    };
+
     // 是否處於單一遊戲供應商的檢視模式
     const isInProviderMenu = computed(() =>
         Object.values(activeProvider.value).some((v) => v !== null)
@@ -48,7 +151,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         return !isSearch.value && !isInProviderMenu.value;
     });
 
-    // 根據當前是否在供應商檢視中，動態決定側邊欄的內容
+    // 側邊欄
     const currentSideMenu = computed(() => {
         if (isInProviderMenu.value) {
             const providerMenu = providerMenuList.value.find(
@@ -78,15 +181,39 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         return sideMenuList.value;
     });
 
-    // 根據當前選擇的分類，決定要顯示的遊戲列表
+    // 熱門遊戲列表
+    const hotGameList = computed(() => {
+        return [...gameList.value].sort((a, b) => a.hot - b.hot);
+    });
+
+    // 搜尋結果
+    const searchResults = computed(() => {
+        if (!gameName.value) return originGameList.value;
+
+        const keyword = gameName.value.toLowerCase();
+        return originGameList.value.filter((g) =>
+            g.name.toLowerCase().includes(keyword)
+        );
+    });
+
+    // 根據當前分類顯示遊戲列表
     const currentGameList = computed(() => {
         if (activeTopTab.value === constant.GameListTopTab.Hot) {
-            return [...gameList.value].sort((a, b) => a.hot - b.hot);
+            return hotGameList.value;
         }
 
         if (activeTopTab.value === constant.GameListTopTab.Recent) {
             return recentGameList.value;
         }
+
+        // 如果側邊分類選擇「體驗」且在主分類層級，只顯示熱門遊戲
+        if (
+            activeGameType.value.type === constant.GameType.Experience &&
+            activeGameType.value.menuLevel === 1
+        ) {
+            return hotGameList.value;
+        }
+
         return gameList.value;
     });
 
@@ -94,25 +221,22 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         scrollParent.value?.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // 處理遊戲搜尋
+    // 處理遊戲搜尋 (優化版)
     const handleSearch = (value) => {
         isSearched.value = value;
-        noSearchResult.value = false;
-        if (!gameName.value) {
-            filterGameList.value = originGameList.value;
-            return;
-        }
-        const keyword = gameName.value.toLowerCase();
-        const filtered = originGameList.value.filter((g) =>
-            g.name.toLowerCase().includes(keyword)
-        );
-        filterGameList.value = filtered;
-        noSearchResult.value = !filtered.length;
+        filterGameList.value = searchResults.value;
+        noSearchResult.value = searchResults.value.length === 0;
     };
 
     // 獲取遊戲列表 API
-    const getGameList = async (type = constant.GameType.All, provider = '') => {
-        showLoading();
+    const getGameList = async (
+        type = constant.GameType.All,
+        provider = '',
+        showLoadingIndicator = true
+    ) => {
+        if (showLoadingIndicator) {
+            showLoading();
+        }
         try {
             const params = {
                 type,
@@ -123,16 +247,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             const result = await gameApi.getGameList(params);
             const { data } = result.data;
 
-            const sortList =
-                data?.sort((a, b) => {
-                    if (myVIPLevel.value < 2) {
-                        if (a.is_free !== b.is_free)
-                            return b.is_free - a.is_free;
-                        if (a.vip !== b.vip) return a.vip - b.vip;
-                    }
-                    if (a.sort !== b.sort) return b.sort - a.sort;
-                    return a.id.localeCompare(b.id);
-                }) || [];
+            const sortList = sortGameList(data, myVIPLevel.value);
 
             gameList.value = sortList;
 
@@ -142,7 +257,9 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         } catch (err) {
             console.error(err);
         } finally {
-            hideLoading();
+            if (showLoadingIndicator) {
+                hideLoading();
+            }
         }
     };
 
@@ -168,7 +285,8 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                     .map((d) => {
                         return {
                             ...d,
-                            isAll: true
+                            isAll: true,
+                            menuLevel: 1
                         };
                     })
                     .sort((a, b) => a.sort - b.sort);
@@ -180,24 +298,27 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     };
 
     // 獲取遊戲供應商列表 API
-    const getGameProvider = async () => {
+    const getGameProvider = async (sideMenuData = null) => {
         try {
             const resp = await gameApi.listProvider();
             if (resp.data.code !== constant.ResponseCode.Success) return;
 
+            // 如果沒有傳入 sideMenuData，使用當前的 sideMenuList
+            const menuData = sideMenuData || sideMenuList.value;
+
             const getSideMenuData = (type) => {
-                const m = sideMenuList.value.find((g) => g.type === type);
+                const m = menuData.find((g) => g.type === type);
                 return m
                     ? { title: m.type_name, pic: m.type_pic }
                     : { title: '', pic: '' };
             };
 
             const groupedByType = resp.data.data.reduce((acc, cur) => {
-                const menuData = getSideMenuData(cur.type);
-                if (!menuData.title && !menuData.pic) return acc;
+                const menuInfo = getSideMenuData(cur.type);
+                if (!menuInfo.title && !menuInfo.pic) return acc;
 
                 if (!acc[cur.type]) {
-                    acc[cur.type] = { type: cur.type, list: [], ...menuData };
+                    acc[cur.type] = { type: cur.type, list: [], ...menuInfo };
                 }
                 acc[cur.type].list.push(cur);
                 return acc;
@@ -207,13 +328,10 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                 group.list.sort((a, b) => a.sort - b.sort);
             });
 
-            const sortOrderMap = sideMenuList.value.reduce(
-                (acc, item, index) => {
-                    acc[item.type] = index;
-                    return acc;
-                },
-                {}
-            );
+            const sortOrderMap = menuData.reduce((acc, item, index) => {
+                acc[item.type] = index;
+                return acc;
+            }, {});
 
             const sortedProviderList = Object.values(groupedByType).sort(
                 (a, b) => {
@@ -230,7 +348,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     };
 
     // 返回主列表
-    const goBack = async () => {
+    const goBack = () => {
         if (isSoundsOpen.value) {
             normalBtnSound.currentTime = 0;
             normalBtnSound.play();
@@ -242,25 +360,17 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             return;
         }
 
-        const providerTypeToScrollTo = activeProvider.value.type;
-        const index = providerMenuList.value.findIndex(
-            (menu) => menu.type === providerTypeToScrollTo
-        );
-
-        activeGameType.value.type_name = '';
-        activeGameType.value.type = constant.GameType.Hot;
-        activeGameType.value.menuLevel = 1;
+        // 清除供應商選擇
         Object.keys(activeProvider.value).forEach((key) => {
             activeProvider.value[key] = null;
         });
 
-        if (index !== -1) {
-            await nextTick();
-            const el = providerMenuRefs.value[index]?.menuRef;
-            setTimeout(() => {
-                el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 200);
-        }
+        // 設為熱門分類
+        activeGameType.value = {
+            type_name: '',
+            type: constant.GameType.Hot,
+            menuLevel: 1
+        };
     };
 
     // 該類型的所有遊戲
@@ -302,132 +412,79 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         });
     };
 
-    // 初始化函式，並行獲取所有初始資料
+    // 初始化函式，優化的並行獲取所有初始資料
     const initialize = async () => {
         isLoading.value = true;
-        await Promise.all([
-            getChargeStatus(),
-            getSidebarMenu().then(getGameProvider)
-        ]);
-        await getGameList();
-        isLoading.value = false;
+
+        try {
+            // 第一波：獨立的 API 請求並行執行
+            const [chargeResult, sidebarResult, gameListResult] =
+                await Promise.all([
+                    getChargeStatus(),
+                    getSidebarMenu(),
+                    getGameList(constant.GameType.All, '', false) // 不顯示額外的 loading
+                ]);
+
+            // 第二波：使用第一波的結果執行依賴的 API
+            if (sideMenuList.value.length > 0) {
+                await getGameProvider(sideMenuList.value);
+            }
+        } catch (error) {
+            console.error('Initialize failed:', error);
+        } finally {
+            isLoading.value = false;
+        }
+
         return officialProfile.value.isNewRegister;
     };
 
+    // 優化的 watch 監聽器
     watch(isSearch, () => {
         noSearchResult.value = true;
         gameName.value = '';
         filterGameList.value = gameList.value;
     });
 
+    // 監聽 activeGameType 的特定屬性而非整個物件
     watch(
         () => activeGameType.value,
-        async (newGame) => {
-            if (
-                [constant.GameType.Hot, constant.GameType.Experience].includes(
-                    newGame.type
-                )
-            ) {
-                const type =
-                    newGame.type === constant.GameType.Hot
-                        ? constant.GameType.All
-                        : newGame.type;
-                await getGameList(type);
-                scrollToTop();
-            } else {
-                const index = providerMenuList.value.findIndex(
-                    (menu) => menu.type === newGame.type
+        () => {
+            handleGameTypeChange(activeGameType.value);
+        },
+        { flush: 'post', deep: true } // 在 DOM 更新後執行
+    );
+
+    // 監聽 activeProvider 的特定屬性而非整個物件
+    watch(
+        [
+            () => activeProvider.value.type,
+            () => activeProvider.value.provider_name
+        ],
+        ([newType, newProviderName], [oldType, oldProviderName]) => {
+            // 避免相同值的重複處理
+            if (newType === oldType && newProviderName === oldProviderName) {
+                return;
+            }
+
+            if (newType && newProviderName) {
+                const active = currentSideMenu.value.find(
+                    (s) => s.type === newType && s.type_name === newProviderName
                 );
-                if (index !== -1) {
-                    await nextTick();
-                    const el = providerMenuRefs.value[index]?.menuRef;
-                    setTimeout(() => {
-                        el?.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }, 200);
+
+                if (active) {
+                    activeGameType.value = active;
+                    scrollToTop();
                 }
             }
-
-            if (
-                ![constant.GameType.Hot, constant.GameType.Experience].includes(
-                    newGame.type
-                ) &&
-                newGame.menuLevel > 1
-            ) {
-                const provider = newGame.isAll ? '' : newGame.type_name;
-                activeTopTab.value = constant.GameListTopTab.All;
-                await getGameList(newGame.type, provider);
-            }
         },
-        { deep: true }
+        { flush: 'post' } // 在 DOM 更新後執行
     );
 
-    watch(
-        () => activeProvider.value,
-        (newProvider) => {
-            if (newProvider.type && newProvider.provider_name) {
-                const active = currentSideMenu.value.find(
-                    (s) =>
-                        s.type === newProvider.type &&
-                        s.type_name === newProvider.provider_name
-                );
+    watch(() => activeTopTab.value, handleTopTabChange, { flush: 'post' });
 
-                activeGameType.value = active;
-                scrollToTop();
-            }
-        },
-        { deep: true }
-    );
-
-    watch(
-        () => activeTopTab.value,
-        (newTab) => {
-            if (
-                [
-                    constant.GameListTopTab.Recent,
-                    constant.GameListTopTab.Collect
-                ].includes(newTab)
-            ) {
-                activeGameType.value = currentSideMenu.value[0];
-            }
-
-            if (newTab === constant.GameListTopTab.Recent) {
-                // activeGameType.value = currentSideMenu.value[0];
-                const { data: recentGameIds } = useLocalStorage(
-                    'recentGame',
-                    []
-                );
-
-                const ids = Array.isArray(recentGameIds.value)
-                    ? recentGameIds.value
-                    : [];
-                recentGameList.value = ids
-                    .map((id) => {
-                        return originGameList.value.find(
-                            (g) =>
-                                g.type === activeGameType.value.type &&
-                                g.id === id
-                        );
-                    })
-                    .filter(Boolean);
-            }
-
-            // scrollToTop();
-        }
-    );
-
-    watch(
-        () => isInProviderMenu.value,
-        (newValue) => {
-            if (newValue) {
-                activeTopTab.value = constant.GameListTopTab.All;
-            } else {
-                activeTopTab.value = constant.GameListTopTab.Hot;
-            }
-        }
-    );
+    watch(() => isInProviderMenu.value, handleProviderModeChange, {
+        flush: 'post'
+    });
 
     return {
         isLoading,
@@ -447,6 +504,8 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         isInProviderMenu,
         currentSideMenu,
         currentGameList,
+        hotGameList,
+        searchResults,
         isInIndex,
         initialize,
         handleSearch,
