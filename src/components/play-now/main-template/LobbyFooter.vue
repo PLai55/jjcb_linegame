@@ -267,7 +267,7 @@ defineExpose({ openPopup });
                     @click="openPopup(item)"
                     class="menu-item relative"
                 >
-                    <img :src="item.icon" class="w-fit h-8" alt="" />
+                    <img :src="item.icon" class="w-8 h-8" alt="" />
                     <div
                         class="text relative text-[#333333] text-sm font-stretch-90"
                     >
