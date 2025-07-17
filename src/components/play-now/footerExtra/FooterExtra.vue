@@ -41,7 +41,7 @@ function open(item) {
         <img
             src="@/assets/images/play-now/plus.webp"
             alt=""
-            class="w-6 h-6 mx-auto"
+            class="w-8 h-8 mx-auto"
         />
         <span class="text text-sm mt-1">更多</span>
     </div>
