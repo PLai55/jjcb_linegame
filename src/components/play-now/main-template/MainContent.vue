@@ -7,6 +7,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
 import Banner from '@/components/play-now/Banner';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import constant from '@/utils/constant';
+import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 import OpenChatButton from '../chat/OpenChatButton.vue';
 import BannerGameList from '../gameList/BannerGameList.vue';
 import GameList from '../gameList/GameList.vue';
@@ -27,9 +28,9 @@ const { registerChild, setChildLoaded } = useLoading('main', emit);
 const { open } = usePoup();
 const {
     isSearch,
+    isSearched,
     gameName,
     noSearchResult,
-    gameList,
     originGameList,
     recentGameList,
     filterGameList,
@@ -52,6 +53,14 @@ const handleScroll = () => {
     if (scrollParent.value) {
         showGoTop.value = scrollParent.value.scrollTop > 0;
     }
+};
+
+const handleScrollToTop = () => {
+    if (isSoundsOpen.value) {
+        normalBtnSound.currentTime = 0;
+        normalBtnSound.play();
+    }
+    scrollToTop();
 };
 
 onMounted(async () => {
@@ -96,6 +105,8 @@ onBeforeUnmount(() => {
                 v-model:isSearch="isSearch"
                 v-model:gameName="gameName"
                 :is-empty="noSearchResult"
+                :is-searched="isSearched"
+                :go-back="goBack"
                 @search="handleSearch"
             />
 
@@ -107,7 +118,11 @@ onBeforeUnmount(() => {
                             alt=""
                         />
                         <span class="text-gray-850">
-                            {{ noSearchResult ? '熱門遊戲' : '不分類遊戲' }}
+                            {{
+                                isSearched && !noSearchResult
+                                    ? '不分類遊戲'
+                                    : '熱門遊戲'
+                            }}
                         </span>
                     </div>
                     <GameList
@@ -119,7 +134,7 @@ onBeforeUnmount(() => {
             </template>
             <template v-else>
                 <div class="w-full flex">
-                    <div>
+                    <div class="">
                         <GameSideBar
                             v-model="activeGameType"
                             :active-provider="activeProvider"
@@ -212,7 +227,7 @@ onBeforeUnmount(() => {
                 class="cursor-pointer h-8 w-8"
                 src="@/assets/images/play-now/gotop.webp"
                 alt="GO TOP"
-                @click="scrollToTop"
+                @click="handleScrollToTop"
             />
         </div>
     </div>

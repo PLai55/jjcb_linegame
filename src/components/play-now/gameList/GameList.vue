@@ -40,15 +40,15 @@ const isMoreButtonShow = computed(() => {
     }
 });
 
-const showCount = ref(15);
+const showCount = ref(16);
 const showMore = () => {
     if (props.isSearch) {
         showCount.value = Math.min(
-            showCount.value + 15,
+            showCount.value + 16,
             props.filterList.length
         );
     } else {
-        showCount.value = Math.min(showCount.value + 15, props.gameList.length);
+        showCount.value = Math.min(showCount.value + 16, props.gameList.length);
     }
 };
 
@@ -80,7 +80,13 @@ const gameClick = async (game) => {
                     v-if="game.type === constant.GameType.Experience"
                 />
                 <Maintain v-if="game.state === constant.GameState.Disabled" />
-                <img :src="game.image" class="game-frame w-full" alt="" />
+                <div class="relative">
+                    <div
+                        class="game-frame bg-cover bg-center w-full h-full absolute top-0 left-0"
+                    ></div>
+
+                    <img :src="game.image" class="p-0.5" alt="" />
+                </div>
                 <span class="text-sm text-[#333333]">{{ game.name }}</span>
             </li>
         </ul>
@@ -108,8 +114,6 @@ const gameClick = async (game) => {
 </template>
 <style scoped>
 .game-frame {
-    border-width: 12px;
-    border-style: solid;
-    border-image: url('@/assets/images/play-now/game-border.png') 20 round;
+    background-image: url('@/assets/images/play-now/game-border.png');
 }
 </style>

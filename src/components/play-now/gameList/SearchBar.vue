@@ -1,27 +1,37 @@
 <script setup>
 import { useLocalStorage } from '@/composables/useLocalStorage';
-import {
-    isSoundsOpen,
-    menuBtnSound,
-    normalBtnSound
-} from '@/utils/soundsManager';
-import { onMounted, ref, useTemplateRef } from 'vue';
+import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
+import { onMounted, ref, useTemplateRef, watch } from 'vue';
 import RecordItem from './RecordItem.vue';
+import constant from '@/utils/constant';
 
 const props = defineProps({
     isEmpty: {
         type: Boolean,
         default: false
+    },
+    isSearched: {
+        type: Boolean,
+        default: false
+    },
+    goBack: {
+        type: Function,
+        required: true
     }
 });
 const emit = defineEmits(['search']);
 
 const searchInputRef = useTemplateRef('searchInputRef');
-const isInputFocus = defineModel('isSearch');
+const isSearch = defineModel('isSearch');
 const gameName = defineModel('gameName');
 const gameRecords = ref([]);
+const isInputFocus = ref(false);
 
 const handleSearch = () => {
+    if (isSoundsOpen.value) {
+        normalBtnSound.currentTime = 0;
+        normalBtnSound.play();
+    }
     if (!gameName.value) {
         return;
     }
@@ -32,21 +42,30 @@ const handleSearch = () => {
     const { data: gameArr } = useLocalStorage('gameRecord', []);
     const hasSame = gameArr.value.some((item) => item.name === gameName.value);
     if (!hasSame) {
-        gameArr.value.push({ name: gameName.value });
+        gameArr.value.unshift({ name: gameName.value });
+
+        if (gameArr.value.length > constant.MaxRecords) {
+            gameArr.value.pop();
+        }
     }
 
     // 搜尋
     useLocalStorage.write('gameRecord', gameArr.value);
     getRecords();
-    emit('search');
+    emit('search', true);
 };
 
 const handleFocus = () => {
     if (isSoundsOpen.value) {
-        menuBtnSound.currentTime = 0;
-        menuBtnSound.play();
+        normalBtnSound.currentTime = 0;
+        normalBtnSound.play();
     }
+    isSearch.value = true;
     isInputFocus.value = true;
+};
+
+const handleBlur = () => {
+    isInputFocus.value = false;
 };
 
 const getRecords = () => {
@@ -62,14 +81,14 @@ const getRecords = () => {
 };
 
 const clearRecord = () => {
-    if (!gameRecords.value.length) {
-        return;
-    }
-
     if (isSoundsOpen.value) {
         normalBtnSound.currentTime = 0;
         normalBtnSound.play();
     }
+    if (!gameRecords.value.length) {
+        return;
+    }
+
     useLocalStorage.delete('gameRecord');
     getRecords();
 };
@@ -77,6 +96,14 @@ const clearRecord = () => {
 onMounted(() => {
     getRecords();
 });
+
+watch(
+    () => isSearch.value,
+    () => {
+        emit('search', false);
+        gameName.value = '';
+    }
+);
 </script>
 
 <template>
@@ -84,11 +111,11 @@ onMounted(() => {
         class="py-2 h-full w-full flex items-center sticky top-0 z-10 bg-[#fbfbfb]"
     >
         <img
-            v-show="isInputFocus"
+            v-show="isSearch"
             src="@/assets/images/play-now/arrow-left.png"
             alt="<"
             class="w-8 h-8 cursor-pointer"
-            @click="isInputFocus = false"
+            @click="props.goBack()"
         />
 
         <div
@@ -102,6 +129,7 @@ onMounted(() => {
                 placeholder="搜尋遊戲"
                 class="w-full focus:outline-none placeholder:text-gray-450 text-gray-850 bg-[#fbfbfb]"
                 @focus="handleFocus"
+                @blur="handleBlur"
                 @keyup.enter="handleSearch"
             />
             <div class="flex items-center gap-x-2">
@@ -122,11 +150,11 @@ onMounted(() => {
             </div>
         </div>
     </div>
-    <div v-show="isInputFocus && gameRecords.length !== 0" class="px-4">
-        <span v-show="props.isEmpty" class="text-[#666666]">
+    <div v-show="isSearch && gameRecords.length !== 0" class="px-2">
+        <span v-if="props.isEmpty && isSearched" class="text-[#666666]">
             搜尋不到相關遊戲
         </span>
-        <div class="flex items-center gap-x-1 mb-2">
+        <div class="flex items-center gap-x-1">
             <img
                 class="w-5"
                 src="@/assets/images/play-now/time.png"
@@ -146,16 +174,18 @@ onMounted(() => {
                 <span class="text-[#A47B6A]">刪除全部</span>
             </div>
         </div>
-        <div class="flex flex-wrap gap-2">
-            <RecordItem
-                v-for="(item, index) in gameRecords"
-                :key="`gameRecordIndex__${index}`"
-                :game-item="item"
-                :records="gameRecords"
-                @refresh="getRecords"
-                @mousedown.prevent
-                @click="gameName = item.name"
-            />
+        <div class="max-h-[84px] overflow-hidden">
+            <div class="flex flex-wrap gap-2 py-2">
+                <RecordItem
+                    v-for="(item, index) in gameRecords"
+                    :key="`gameRecordIndex__${index}`"
+                    :game-item="item"
+                    :records="gameRecords"
+                    @refresh="getRecords"
+                    @mousedown.prevent
+                    @click="gameName = item.name"
+                />
+            </div>
         </div>
         <hr class="my-2" />
     </div>

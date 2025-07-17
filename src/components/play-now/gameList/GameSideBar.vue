@@ -33,7 +33,7 @@ const handleClick = (g) => {
 };
 </script>
 <template>
-    <ul class="flex flex-col gap-y-4 sticky top-14">
+    <ul class="flex flex-col gap-y-4 sticky top-14 h-80dvh overflow-y-auto">
         <li
             v-for="(provider, index) in props.menu"
             :key="`gameTypeIndex__${index}`"
@@ -59,5 +59,8 @@ const handleClick = (g) => {
 
 .bg-active {
     background: linear-gradient(180deg, #ffffff 0%, #ffdede 100%);
+}
+::-webkit-scrollbar {
+    display: none;
 }
 </style>

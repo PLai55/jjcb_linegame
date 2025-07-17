@@ -171,5 +171,6 @@ export default {
         Recent: 2,
         Collect: 3
     },
-    MaxRecentCount: 30
+    MaxRecentCount: 30,
+    MaxRecords: 10
 };
