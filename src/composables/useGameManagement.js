@@ -3,6 +3,7 @@ import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { useLocalStorage } from '@/composables/useLocalStorage';
+import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
@@ -17,9 +18,9 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     const gameName = ref(''); // 搜尋關鍵字
     const noSearchResult = ref(true); // 搜尋結果是否為空
 
-    const gameList = ref([]); // 原始遊戲列表
+    const originGameList = ref([]); // 原始遊戲列表
+    const gameList = ref([]);
 
-    const recentGameIds = ref([]);
     const recentGameList = ref([]); // 最近遊戲列表
 
     const filterGameList = ref([]); // 搜尋篩選後的遊戲列表
@@ -99,11 +100,11 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     const handleSearch = () => {
         noSearchResult.value = false;
         if (!gameName.value) {
-            filterGameList.value = gameList.value;
+            filterGameList.value = originGameList.value;
             return;
         }
         const keyword = gameName.value.toLowerCase();
-        const filtered = gameList.value.filter((g) =>
+        const filtered = originGameList.value.filter((g) =>
             g.name.toLowerCase().includes(keyword)
         );
         filterGameList.value = filtered;
@@ -135,7 +136,10 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                 }) || [];
 
             gameList.value = sortList;
-            filterGameList.value = sortList;
+
+            if (type === constant.GameType.All && provider === '') {
+                originGameList.value = sortList;
+            }
         } catch (err) {
             console.error(err);
         } finally {
@@ -287,10 +291,10 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             return;
         }
 
-        // router.push({
-        //     name: 'game-iframe',
-        //     query: { id: game.id, screen: game.screen, type: game.type }
-        // });
+        router.push({
+            name: 'game-iframe',
+            query: { id: game.id, screen: game.screen, type: game.type }
+        });
     };
 
     // 初始化函式，並行獲取所有初始資料
@@ -361,10 +365,19 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             const ids = Array.isArray(recentGameIds.value)
                 ? recentGameIds.value
                 : [];
-
             recentGameList.value = ids
-                .map((id) => gameList.value.find((g) => g.id === id))
-                .filter(Boolean); // 過濾掉找不到的情況
+                .map((id) => {
+                    return gameList.value.find((g) =>
+                        [
+                            constant.GameType.Hot,
+                            constant.GameType.Experience
+                        ].includes(activeGameType.value.type)
+                            ? g.id === id
+                            : g.type === activeGameType.value.type &&
+                              g.id === id
+                    );
+                })
+                .filter(Boolean);
         }
         if (
             newTab === constant.GameListTopTab.Hot ||
@@ -391,6 +404,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         gameName,
         noSearchResult,
         gameList,
+        originGameList,
         recentGameList,
         filterGameList,
         sideMenuList,
