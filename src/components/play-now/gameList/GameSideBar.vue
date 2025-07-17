@@ -37,7 +37,7 @@ const handleClick = (g) => {
         <li
             v-for="(provider, index) in props.menu"
             :key="`gameTypeIndex__${index}`"
-            class="w-20 flex flex-col items-center border rounded-lg py-0.5 px-2 shadow-md cursor-pointer"
+            class="w-20 flex flex-col items-center border rounded-lg p-0.5 shadow-md cursor-pointer"
             :class="[
                 isActive(provider)
                     ? 'bg-active text-[#CA3045]'
