@@ -30,6 +30,7 @@ const {
     gameName,
     noSearchResult,
     gameList,
+    originGameList,
     recentGameList,
     filterGameList,
     providerMenuList,
@@ -110,7 +111,7 @@ onBeforeUnmount(() => {
                         </span>
                     </div>
                     <GameList
-                        :game-list="gameList"
+                        :game-list="originGameList"
                         :filter-list="filterGameList"
                         :is-search="isSearch"
                     />
