@@ -33,9 +33,7 @@ const handleClick = (g) => {
 };
 </script>
 <template>
-    <ul
-        class="flex flex-col gap-y-4 sticky top-14 h-[calc(100vh-200px)] overflow-y-auto pb-10 scrollbar-hide"
-    >
+    <ul class="flex flex-col gap-y-4">
         <li
             v-for="(provider, index) in props.menu"
             :key="`gameTypeIndex__${index}`"
@@ -64,14 +62,5 @@ const handleClick = (g) => {
 }
 ::-webkit-scrollbar {
     display: none;
-}
-
-.scrollbar-hide {
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera */
 }
 </style>

@@ -79,7 +79,7 @@ onMounted(async () => {
         scrollParent.value.addEventListener('scroll', handleScroll);
     }
     registerChild('banner');
-    
+
     // initialize 完成後通知 loading 系統
     setLoaded();
 });
@@ -137,15 +137,17 @@ onBeforeUnmount(() => {
                 </div>
             </template>
             <template v-else>
-                <div class="w-full flex">
-                    <div class="">
+                <div class="w-full flex justify-between">
+                    <div
+                        class="sticky top-14 h-[calc(100vh-200px)] overflow-y-auto pb-10"
+                    >
                         <GameSideBar
                             v-model="activeGameType"
                             :active-provider="activeProvider"
                             :menu="currentSideMenu"
                         />
                     </div>
-                    <div class="w-full px-2">
+                    <div class="w-full flex-1 px-2">
                         <GameTopTab
                             v-model="activeTopTab"
                             :is-in-provide-menu="isInProviderMenu"
@@ -167,27 +169,39 @@ onBeforeUnmount(() => {
                             </div>
                         </template>
                         <!-- 最近遊戲 -->
-                        <template v-else-if="activeTopTab === constant.GameListTopTab.Recent">
+                        <template
+                            v-else-if="
+                                activeTopTab === constant.GameListTopTab.Recent
+                            "
+                        >
                             <div class="flex justify-between items-center py-2">
                                 <div class="flex items-center gap-x-2">
                                     <img
                                         src="@/assets/images/play-now/hot-game.png"
                                         alt="Game"
                                     />
-                                    <span class="text-gray-850">不分類遊戲</span>
+                                    <span class="text-gray-850">
+                                        不分類遊戲
+                                    </span>
                                 </div>
                                 <div>
-                                    {{ recentGameList.length }}/{{ constant.MaxRecentCount }}
+                                    {{ recentGameList.length }}/{{
+                                        constant.MaxRecentCount
+                                    }}
                                 </div>
                             </div>
                             <GameList :game-list="recentGameList" />
                         </template>
-                        
+
                         <!-- 熱門遊戲 -->
-                        <template v-else-if="activeTopTab === constant.GameListTopTab.Hot">
+                        <template
+                            v-else-if="
+                                activeTopTab === constant.GameListTopTab.Hot
+                            "
+                        >
                             <GameList :game-list="hotGameList" />
                         </template>
-                        
+
                         <!-- 其他分類 -->
                         <template v-else>
                             <GameList :game-list="currentGameList" />
@@ -248,6 +262,10 @@ onBeforeUnmount(() => {
 
 /* iOS/Safari 隱藏 scrollbar */
 .main-scroll-area::-webkit-scrollbar {
+    display: none;
+}
+
+::-webkit-scrollbar {
     display: none;
 }
 </style>
