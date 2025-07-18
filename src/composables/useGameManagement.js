@@ -58,20 +58,24 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             constant.GameType.Hot,
             constant.GameType.Experience
         ].includes(newGame.type);
+        
         if (newGame.menuLevel === 1) {
             // 主分類層級的處理
             if (isHotOrExperience) {
+                // 體驗和HOT分類需要重置滾動位置
+                scrollToTop();
                 const type =
                     newGame.type === constant.GameType.Hot
                         ? constant.GameType.All
                         : newGame.type;
                 await getGameList(type);
             } else {
-                // 其他主分類滾動到廠商選單
+                // 其他主分類滾動到廠商選單（不需要先重置滾動）
                 await scrollToProviderMenu(newGame.type);
             }
         } else if (newGame.menuLevel === 2) {
-            // 子分類層級的處理（廠商選單）
+            // 子分類層級的處理（廠商選單）- 需要重置滾動位置
+            scrollToTop();
             const provider = newGame.isAll ? '' : newGame.type_name;
             activeTopTab.value = constant.GameListTopTab.All;
             await getGameList(newGame.type, provider);
@@ -112,6 +116,9 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     };
 
     const handleTopTabChange = (newTab) => {
+        // 切換頁籤時重置滾動位置
+        scrollToTop();
+        
         const needsFirstMenuItem = [
             constant.GameListTopTab.Recent,
             constant.GameListTopTab.Collect
@@ -216,7 +223,17 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     });
 
     const scrollToTop = () => {
-        scrollParent.value?.scrollTo({ top: 0, behavior: 'smooth' });
+        if (scrollParent.value) {
+            // iOS Safari 的強制滾動重置
+            scrollParent.value.style.overflow = 'hidden';
+            scrollParent.value.scrollTop = 0;
+            
+            // 使用 requestAnimationFrame 確保滾動重置完成
+            requestAnimationFrame(() => {
+                scrollParent.value.style.overflow = '';
+                scrollParent.value?.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
     };
 
     // 處理遊戲搜尋 (優化版)
