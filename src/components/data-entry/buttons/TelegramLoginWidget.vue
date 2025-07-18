@@ -24,8 +24,9 @@ onMounted(() => {
             if (iframe) {
                 iframe.classList.add('w-full', 'cursor-pointer');
                 iframe.style.height = '64px';
+                iframe.style.opacity = 0;
             }
-        }, 300);
+        }, 100);
     });
 });
 
@@ -39,6 +40,6 @@ onBeforeUnmount(() => {
 <template>
     <div
         ref="telegramWidget"
-        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full z-1 opacity-0"
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full z-1"
     ></div>
 </template>
