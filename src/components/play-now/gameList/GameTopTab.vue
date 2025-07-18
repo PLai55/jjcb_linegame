@@ -1,27 +1,7 @@
 <script setup>
-import { useGameManagement } from '@/composables/useGameManagement';
 import constant from '@/utils/constant';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { computed } from 'vue';
-
-const allTabs = [
-    {
-        text: '全部',
-        type: constant.GameListTopTab.All
-    },
-    {
-        text: '熱門',
-        type: constant.GameListTopTab.Hot
-    },
-    {
-        text: '最近',
-        type: constant.GameListTopTab.Recent
-    },
-    {
-        text: '收藏',
-        type: constant.GameListTopTab.Collect
-    }
-];
 
 const props = defineProps({
     isInProvideMenu: {
@@ -31,13 +11,45 @@ const props = defineProps({
     scrollToTop: {
         type: Function,
         required: true
+    },
+    activeGameType: {
+        type: Number,
+        default: 0
     }
 });
 
+const firstEl = computed(() => {
+    return props.activeGameType === constant.GameType.Experience
+        ? {
+              text: '體驗',
+              type: constant.GameListTopTab.Experience
+          }
+        : {
+              text: '熱門',
+              type: constant.GameListTopTab.Hot
+          };
+});
+
+const allTabs = computed(() => [
+    {
+        text: '全部',
+        type: constant.GameListTopTab.All
+    },
+    firstEl.value,
+    {
+        text: '最近',
+        type: constant.GameListTopTab.Recent
+    },
+    {
+        text: '收藏',
+        type: constant.GameListTopTab.Collect
+    }
+]);
+
 const tabs = computed(() =>
     props.isInProvideMenu
-        ? allTabs
-        : allTabs.filter((t) => t.type !== constant.GameListTopTab.All)
+        ? allTabs.value
+        : allTabs.value.filter((t) => t.type !== constant.GameListTopTab.All)
 );
 
 const model = defineModel();
@@ -52,9 +64,7 @@ const changeTab = (type) => {
 };
 </script>
 <template>
-    <ul
-        class="flex justify-around items-center border-b sticky top-14 z-10 bg-[#fbfbfb]"
-    >
+    <ul class="flex justify-around items-center border-b bg-[#fbfbfb]">
         <li
             v-for="(item, index) in tabs"
             :key="`gameTabIndex__${index}`"

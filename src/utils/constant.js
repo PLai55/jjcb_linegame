@@ -170,8 +170,9 @@ export default {
     GameListTopTab: {
         All: 0,
         Hot: 1,
-        Recent: 2,
-        Collect: 3
+        Experience: 2,
+        Recent: 3,
+        Collect: 4
     },
     MaxRecentCount: 30,
     MaxRecords: 10

@@ -152,6 +152,7 @@ onBeforeUnmount(() => {
                             v-model="activeTopTab"
                             :is-in-provide-menu="isInProviderMenu"
                             :scroll-to-top="scrollToTop"
+                            :active-game-type="activeGameType.type"
                         />
                         <!-- TODO V2.0製作 收藏遊戲 -->
                         <template
