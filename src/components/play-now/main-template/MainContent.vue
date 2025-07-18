@@ -33,6 +33,7 @@ const {
     noSearchResult,
     originGameList,
     recentGameList,
+    filterGameList,
     providerMenuList,
     activeGameType,
     activeProvider,
@@ -41,7 +42,6 @@ const {
     currentSideMenu,
     currentGameList,
     hotGameList,
-    searchResults,
     isInIndex,
     initialize,
     handleSearch,
@@ -135,7 +135,7 @@ onBeforeUnmount(() => {
                     </div>
                     <GameList
                         :game-list="originGameList"
-                        :filter-list="searchResults"
+                        :filter-list="filterGameList"
                         :is-search="isSearch"
                     />
                 </div>
