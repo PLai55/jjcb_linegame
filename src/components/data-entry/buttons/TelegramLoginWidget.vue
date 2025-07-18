@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
 import { telegramLogin } from '@/api/account';
+import { nextTick } from 'vue';
 const telegramWidgetRef = useTemplateRef('telegramWidget');
 onMounted(() => {
     window.onTelegramAuth = function (user) {
@@ -16,6 +17,15 @@ onMounted(() => {
     script.setAttribute('data-onauth', 'onTelegramAuth(user)');
     script.async = true;
     telegramWidgetRef.value.appendChild(script);
+
+    nextTick(() => {
+        setTimeout(() => {
+            const iframe = telegramWidgetRef.value.querySelector('iframe');
+            if (iframe) {
+                iframe.classList.add('w-full', 'cursor-pointer', 'opacity-0');
+            }
+        }, 300);
+    });
 });
 
 onBeforeUnmount(() => {
@@ -26,5 +36,8 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-    <div ref="telegramWidget"></div>
+    <div
+        ref="telegramWidget"
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full z-1 cursor-pointer"
+    ></div>
 </template>
