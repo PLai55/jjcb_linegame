@@ -23,7 +23,6 @@ const isOpen = defineModel();
                 </li>
                 <li>
                     <div
-                        ref="telegramWidget"
                         class="relative flex gap-x-4 w-full z-0 cursor-pointer"
                     >
                         <img
