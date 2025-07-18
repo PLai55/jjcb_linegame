@@ -236,19 +236,19 @@ onBeforeUnmount(() => {
                 </div>
             </template>
         </div>
-        <div class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20">
-            <div class="flex flex-col gap-y-4 items-end" v-show="isInIndex">
-                <OpenMoneyTree />
-                <OpenChatButton @open-chat="emit('openChat')" />
-            </div>
-            <img
-                v-show="showGoTop"
-                class="cursor-pointer h-8 w-8"
-                src="@/assets/images/play-now/gotop.webp"
-                alt="GO TOP"
-                @click="handleScrollToTop"
-            />
+    </div>
+    <div class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20">
+        <div class="flex flex-col gap-y-4 items-end" v-show="isInIndex">
+            <OpenMoneyTree />
+            <OpenChatButton @open-chat="emit('openChat')" />
         </div>
+        <img
+            v-show="showGoTop"
+            class="cursor-pointer h-8 w-8"
+            src="@/assets/images/play-now/gotop.webp"
+            alt="GO TOP"
+            @click="handleScrollToTop"
+        />
     </div>
 </template>
 
