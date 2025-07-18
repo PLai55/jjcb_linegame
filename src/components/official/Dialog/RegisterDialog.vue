@@ -22,14 +22,19 @@ const isOpen = defineModel();
                     </button>
                 </li>
                 <li>
-                    <!-- <button
-                        class="flex items-center gap-x-4"
-                        @click="loadTelegramWidget"
+                    <div
+                        ref="telegramWidget"
+                        class="relative flex gap-x-4 w-full z-0 cursor-pointer"
                     >
-                        <img src="@/assets/images/official/tg.webp" alt="" />
-                        <span class="text-xl text-gray-600">Telegram</span>
-                    </button> -->
-                    <TelegramLoginWidget />
+                        <img
+                            src="@/assets/images/official/tg.webp"
+                            alt="telegram login icon"
+                        />
+                        <span class="self-center text-xl text-gray-600">
+                            Telegram
+                        </span>
+                        <TelegramLoginWidget />
+                    </div>
                 </li>
             </ul>
         </template>
