@@ -104,13 +104,41 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             ? recentGameIds.value
             : [];
 
-        recentGameList.value = ids
-            .map((id) => {
-                return originGameList.value.find(
-                    (g) => g.type === activeGameType.value.type && g.id === id
-                );
-            })
-            .filter(Boolean);
+        // 如果在廠商選單模式，根據 activeGameType 篩選最近遊戲
+        if (isInProviderMenu.value) {
+            if (activeGameType.value.isAll) {
+                // 如果是該類別的全部遊戲，顯示該類別的所有最近遊戲
+                recentGameList.value = ids
+                    .map((id) => {
+                        return originGameList.value.find(
+                            (g) =>
+                                g.type === activeGameType.value.type &&
+                                g.id === id
+                        );
+                    })
+                    .filter(Boolean);
+            } else {
+                // 如果是特定廠商，根據 type_name 篩選該廠商的最近遊戲
+                recentGameList.value = ids
+                    .map((id) => {
+                        return originGameList.value.find(
+                            (g) =>
+                                g.type === activeGameType.value.type &&
+                                g.provider_name ===
+                                    activeGameType.value.type_name &&
+                                g.id === id
+                        );
+                    })
+                    .filter(Boolean);
+            }
+        } else {
+            // 如果在主大廳，顯示所有類別的最近遊戲（不分類遊戲）
+            recentGameList.value = ids
+                .map((id) => {
+                    return originGameList.value.find((g) => g.id === id);
+                })
+                .filter(Boolean);
+        }
     };
 
     const handleTopTabChange = (newTab) => {
@@ -125,6 +153,11 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         activeTopTab.value = isInProviderMode
             ? constant.GameListTopTab.All
             : constant.GameListTopTab.Hot;
+
+        // 當切換模式時，如果當前在最近遊戲頁籤，重新更新最近遊戲列表
+        if (activeTopTab.value === constant.GameListTopTab.Recent) {
+            updateRecentGameList();
+        }
     };
 
     // 是否處於單一遊戲供應商的檢視模式
@@ -341,9 +374,40 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             normalBtnSound.play();
         }
 
-        isSearch.value = false;
+        // 如果是從搜尋模式返回，只關閉搜尋，保持原本的狀態
+        if (isSearch.value) {
+            isSearch.value = false;
+            return;
+        }
+        
+        // 如果在廠商選單模式，清除供應商選擇回到主大廳
+        if (isInProviderMenu.value) {
+            // 清除供應商選擇，回到主大廳
+            Object.keys(activeProvider.value).forEach((key) => {
+                activeProvider.value[key] = null;
+            });
+            
+            // 重設遊戲類型為熱門
+            activeGameType.value = {
+                type_name: '',
+                type: constant.GameType.Hot,
+                menuLevel: 1
+            };
+            
+            // 重設頁籤為熱門
+            activeTopTab.value = constant.GameListTopTab.Hot;
+            
+            // 滾動到頂部
+            scrollToTop();
+            return;
+        }
+
         if (!isInProviderMenu.value) {
             scrollToTop();
+            // 如果當前在最近遊戲頁籤，重新更新最近遊戲列表
+            if (activeTopTab.value === constant.GameListTopTab.Recent) {
+                updateRecentGameList();
+            }
             return;
         }
 
@@ -433,6 +497,9 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             if (sideMenuList.value.length > 0) {
                 await getGameProvider(sideMenuList.value);
             }
+
+            // 初始化完成後更新最近遊戲列表
+            updateRecentGameList();
         } catch (error) {
             console.error('Initialize failed:', error);
         } finally {
