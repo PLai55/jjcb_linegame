@@ -1,7 +1,7 @@
 <script setup>
 import { useLocalStorage } from '@/composables/useLocalStorage';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
-import { onMounted, ref, useTemplateRef, watch } from 'vue';
+import { onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue';
 import RecordItem from './RecordItem.vue';
 import constant from '@/utils/constant';
 
@@ -26,6 +26,8 @@ const isSearch = defineModel('isSearch');
 const gameName = defineModel('gameName');
 const gameRecords = ref([]);
 const isInputFocus = ref(false);
+const initialViewportHeight = ref(0);
+const currentViewportHeight = ref(0);
 
 const handleSearch = () => {
     if (isSoundsOpen.value) {
@@ -55,6 +57,40 @@ const handleSearch = () => {
     emit('search', true);
 };
 
+const scrollToInput = () => {
+    if (searchInputRef.value && isInputFocus.value) {
+        // 等待一個短暫的延遲讓鍵盤完全彈出
+        setTimeout(() => {
+            // 計算輸入框位置
+            const inputRect = searchInputRef.value.getBoundingClientRect();
+            const viewportHeight = window.innerHeight;
+            const keyboardHeight = initialViewportHeight.value - viewportHeight;
+
+            // 如果鍵盤遮擋了輸入框，則滾動頁面
+            if (inputRect.bottom > viewportHeight - 50) {
+                // 留50px緩衝空間
+                const scrollAmount = inputRect.bottom - (viewportHeight - 100); // 滾動到鍵盤上方100px
+                window.scrollBy({
+                    top: scrollAmount,
+                    behavior: 'smooth'
+                });
+            }
+        }, 300); // iOS鍵盤動畫通常需要300ms
+    }
+};
+
+// 監聽 viewport 變化（鍵盤彈出/收回）
+const handleViewportChange = () => {
+    currentViewportHeight.value = window.innerHeight;
+
+    // 如果 viewport 高度變小超過 150px，認為是鍵盤彈出
+    if (initialViewportHeight.value - currentViewportHeight.value > 150) {
+        setTimeout(() => {
+            scrollToInput();
+        }, 100);
+    }
+};
+
 const handleFocus = () => {
     if (isSoundsOpen.value) {
         normalBtnSound.currentTime = 0;
@@ -62,6 +98,8 @@ const handleFocus = () => {
     }
     isSearch.value = true;
     isInputFocus.value = true;
+
+    scrollToInput();
 };
 
 const handleBlur = () => {
@@ -95,6 +133,28 @@ const clearRecord = () => {
 
 onMounted(() => {
     getRecords();
+
+    // 記錄初始 viewport 高度
+    initialViewportHeight.value = window.innerHeight;
+    currentViewportHeight.value = window.innerHeight;
+
+    window.addEventListener('resize', handleViewportChange);
+
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', handleViewportChange);
+    }
+});
+
+onUnmounted(() => {
+    // 清理事件監聽器
+    window.removeEventListener('resize', handleViewportChange);
+
+    if (window.visualViewport) {
+        window.visualViewport.removeEventListener(
+            'resize',
+            handleViewportChange
+        );
+    }
 });
 
 watch(

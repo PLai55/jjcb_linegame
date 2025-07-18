@@ -58,23 +58,21 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             constant.GameType.Hot,
             constant.GameType.Experience
         ].includes(newGame.type);
-        
+
         if (newGame.menuLevel === 1) {
-            // 主分類層級的處理
             if (isHotOrExperience) {
-                // 體驗和HOT分類需要重置滾動位置
-                scrollToTop();
+                activeTopTab.value = newGame.type;
                 const type =
                     newGame.type === constant.GameType.Hot
                         ? constant.GameType.All
                         : newGame.type;
                 await getGameList(type);
+                scrollToTop();
             } else {
-                // 其他主分類滾動到廠商選單（不需要先重置滾動）
+                activeTopTab.value = constant.GameListTopTab.Hot;
                 await scrollToProviderMenu(newGame.type);
             }
         } else if (newGame.menuLevel === 2) {
-            // 子分類層級的處理（廠商選單）- 需要重置滾動位置
             scrollToTop();
             const provider = newGame.isAll ? '' : newGame.type_name;
             activeTopTab.value = constant.GameListTopTab.All;
@@ -118,24 +116,6 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     const handleTopTabChange = (newTab) => {
         // 切換頁籤時重置滾動位置
         scrollToTop();
-        
-        const needsFirstMenuItem = [
-            constant.GameListTopTab.Recent,
-            constant.GameListTopTab.Collect
-        ].includes(newTab);
-
-        if (needsFirstMenuItem) {
-            // 如果切換到最近/收藏分頁，將側邊分類設為熱門
-            const hotMenuItem = currentSideMenu.value.find(
-                (item) => item.type === constant.GameType.Hot
-            );
-            if (hotMenuItem) {
-                activeGameType.value = hotMenuItem;
-            } else {
-                activeGameType.value = currentSideMenu.value[0];
-            }
-        }
-
         if (newTab === constant.GameListTopTab.Recent) {
             updateRecentGameList();
         }
@@ -186,11 +166,6 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         return sideMenuList.value;
     });
 
-    // 熱門遊戲列表
-    const hotGameList = computed(() => {
-        return [...originGameList.value].sort((a, b) => a.hot - b.hot);
-    });
-
     // 搜尋結果
     const searchResults = computed(() => {
         if (!gameName.value) return hotGameList.value;
@@ -203,23 +178,20 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     // 根據當前分類顯示遊戲列表
     const currentGameList = computed(() => {
-        if (activeTopTab.value === constant.GameListTopTab.Hot) {
-            return hotGameList.value;
-        }
-
-        if (activeTopTab.value === constant.GameListTopTab.Recent) {
-            return recentGameList.value;
-        }
-
-        // 如果側邊分類選擇「體驗」且在主分類層級，只顯示熱門遊戲
-        if (
-            activeGameType.value.type === constant.GameType.Experience &&
-            activeGameType.value.menuLevel === 1
-        ) {
-            return hotGameList.value;
+        if (isInProviderMenu.value) {
+            return activeGameType.value.isAll
+                ? gameList.value
+                : gameList.value.filter(
+                      (g) => g.provider_name === activeGameType.value.type_name
+                  );
         }
 
         return gameList.value;
+    });
+
+    // 熱門遊戲列表
+    const hotGameList = computed(() => {
+        return [...currentGameList.value].sort((a, b) => a.hot - b.hot);
     });
 
     const scrollToTop = () => {
@@ -227,7 +199,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             // iOS Safari 的強制滾動重置
             scrollParent.value.style.overflow = 'hidden';
             scrollParent.value.scrollTop = 0;
-            
+
             // 使用 requestAnimationFrame 確保滾動重置完成
             requestAnimationFrame(() => {
                 scrollParent.value.style.overflow = '';
@@ -363,7 +335,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     };
 
     // 返回主列表
-    const goBack = () => {
+    const goBack = async () => {
         if (isSoundsOpen.value) {
             normalBtnSound.currentTime = 0;
             normalBtnSound.play();
@@ -383,17 +355,29 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         const prevGameType = isHotOrExperience
             ? constant.GameType.Hot
             : activeGameType.value.type;
+
         activeGameType.value = {
             type_name: '',
             type: prevGameType,
             menuLevel: 1
         };
-        activeTopTab.value = constant.GameListTopTab.Hot;
 
-        // 清除供應商選擇
         Object.keys(activeProvider.value).forEach((key) => {
             activeProvider.value[key] = null;
         });
+
+        if (isHotOrExperience) {
+            // 如果是熱門或體驗，重新載入遊戲列表並滾動到頂部
+            activeTopTab.value = prevGameType;
+            scrollToTop();
+            await getGameList(prevGameType);
+        } else {
+            // 如果是其他分類，重新載入所有遊戲並滾動到對應的廠商選單位置
+            activeTopTab.value = constant.GameListTopTab.Hot;
+            await getGameList(constant.GameType.All);
+            // 滾動到對應的廠商選單位置
+            await scrollToProviderMenu(prevGameType);
+        }
     };
 
     // 該類型的所有遊戲
