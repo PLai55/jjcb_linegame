@@ -108,24 +108,27 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
         // 建立遊戲查找 Map 提升效能
         const gameMap = new Map();
-        originGameList.value.forEach(game => {
+        originGameList.value.forEach((game) => {
             gameMap.set(game.id, game);
         });
 
         let filteredGames;
 
         if (isInProviderMenu.value) {
-            filteredGames = ids.map(id => gameMap.get(id))
-                .filter(game => {
+            filteredGames = ids
+                .map((id) => gameMap.get(id))
+                .filter((game) => {
                     if (!game) return false;
                     if (game.type !== activeGameType.value.type) return false;
-                    
-                    return activeGameType.value.isAll || 
-                           game.provider_name === activeGameType.value.type_name;
+
+                    return (
+                        activeGameType.value.isAll ||
+                        game.provider_name === activeGameType.value.type_name
+                    );
                 });
         } else {
             // 如果在主大廳，顯示所有類別的最近遊戲（不分類遊戲）
-            filteredGames = ids.map(id => gameMap.get(id)).filter(Boolean);
+            filteredGames = ids.map((id) => gameMap.get(id)).filter(Boolean);
         }
 
         recentGameList.value = filteredGames;
@@ -162,19 +165,19 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     // 側邊欄
     const currentSideMenu = computed(() => {
         if (!isInProviderMenu.value) return sideMenuList.value;
-        
+
         const providerMenu = providerMenuList.value.find(
             (item) => item.type === activeProvider.value.type
         );
-        
+
         if (!providerMenu) return sideMenuList.value;
-        
+
         // 快取結果避免重複計算
         const cacheKey = `${providerMenu.type}_${providerMenu.list.length}`;
         if (providerMenu._cachedMenu && providerMenu._cacheKey === cacheKey) {
             return providerMenu._cachedMenu;
         }
-        
+
         const menu = [
             {
                 type_name: providerMenu.title,
@@ -193,7 +196,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                 isAll: false
             }))
         ];
-        
+
         providerMenu._cachedMenu = menu;
         providerMenu._cacheKey = cacheKey;
         return menu;
@@ -214,7 +217,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
-        return [...currentGameList.value].sort((a, b) => b.hot - a.hot);
+        return [...originGameList.value].sort((a, b) => b.hot - a.hot);
     });
 
     const scrollToTop = () => {
