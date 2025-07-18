@@ -1,10 +1,20 @@
 <script setup>
-import { ref } from 'vue';
+import { nextTick, onMounted, ref } from 'vue';
 import BaseDialog from './BaseDialog.vue';
 import { lineAuth } from '@/api/account';
 import TelegramLoginWidget from '@/components/data-entry/buttons/TelegramLoginWidget.vue';
 
 const isOpen = defineModel();
+const TGLoginTrigger = () => {
+    const TGWidgetLoginBtn = document.querySelector(
+        '.tgme_widget_login_button'
+    );
+    if (TGWidgetLoginBtn) {
+        TGWidgetLoginBtn.dispatchEvent(new MouseEvent('click'));
+    } else {
+        return;
+    }
+};
 </script>
 <template>
     <BaseDialog v-model="isOpen">
@@ -22,8 +32,9 @@ const isOpen = defineModel();
                     </button>
                 </li>
                 <li>
-                    <div
-                        class="relative flex gap-x-4 w-full z-0 cursor-pointer"
+                    <button
+                        class="relative flex gap-x-4 w-full z-1 cursor-pointer"
+                        @click="TGLoginTrigger"
                     >
                         <img
                             src="@/assets/images/official/tg.webp"
@@ -33,7 +44,7 @@ const isOpen = defineModel();
                             Telegram
                         </span>
                         <TelegramLoginWidget />
-                    </div>
+                    </button>
                 </li>
             </ul>
         </template>
