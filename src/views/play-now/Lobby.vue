@@ -28,7 +28,6 @@ registerChild('main');
 registerChild('footer');
 const loading = ref(true);
 const gameLoading = ref(false);
-const showGoTop = ref(false);
 
 const mainContentRef = useTemplateRef('mainContentRef');
 const lobbyFooterRef = useTemplateRef('lobbyFooterRef');
@@ -39,7 +38,6 @@ const handleGameLoading = (value) => {
 
 const handleUnload = (event) => {
     event.preventDefault();
-    handleLogout();
 };
 
 const handleScrollToTop = () => {

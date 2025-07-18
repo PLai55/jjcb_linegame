@@ -23,7 +23,7 @@ const props = defineProps({
 const { goToGame } = useGameManagement();
 
 const visibleList = computed(() => {
-    if (props.isSearch && props.filterList.length !== 0) {
+    if (props.filterList.length !== 0) {
         return props.filterList.slice(0, showCount.value);
     } else {
         return props.gameList.slice(0, showCount.value);
@@ -31,7 +31,7 @@ const visibleList = computed(() => {
 });
 
 const isMoreButtonShow = computed(() => {
-    if (props.isSearch && props.filterList.length !== 0) {
+    if (props.filterList.length !== 0) {
         return props.filterList.length > showCount.value;
     } else {
         return props.gameList.length > showCount.value;
@@ -40,7 +40,7 @@ const isMoreButtonShow = computed(() => {
 
 const showCount = ref(props.isSearch ? 16 : 15);
 const showMore = () => {
-    if (props.isSearch && props.filterList.length !== 0) {
+    if (props.filterList.length !== 0) {
         showCount.value = Math.min(
             showCount.value + showCount.value,
             props.filterList.length

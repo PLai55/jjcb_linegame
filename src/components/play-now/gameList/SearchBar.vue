@@ -17,6 +17,10 @@ const props = defineProps({
     goBack: {
         type: Function,
         required: true
+    },
+    isInProviderMenu: {
+        type: Boolean,
+        default: false
     }
 });
 const emit = defineEmits(['search']);
