@@ -58,7 +58,6 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             constant.GameType.Hot,
             constant.GameType.Experience
         ].includes(newGame.type);
-
         if (newGame.menuLevel === 1) {
             // 主分類層級的處理
             if (isHotOrExperience) {
@@ -68,19 +67,18 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                         : newGame.type;
                 await getGameList(type);
             } else {
-                // 其他主分類（電子、棋牌等）滾動到供應商選單
+                // 其他主分類滾動到廠商選單
                 await scrollToProviderMenu(newGame.type);
             }
         } else if (newGame.menuLevel === 2) {
-            console.log('123');
-            // 子分類層級的處理（供應商選單）
+            // 子分類層級的處理（廠商選單）
             const provider = newGame.isAll ? '' : newGame.type_name;
             activeTopTab.value = constant.GameListTopTab.All;
             await getGameList(newGame.type, provider);
         }
     };
 
-    // 滾動到指定的供應商選單
+    // 滾動到指定的廠商選單
     const scrollToProviderMenu = async (gameType) => {
         const index = providerMenuList.value.findIndex(
             (menu) => menu.type === gameType
@@ -183,12 +181,12 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
-        return [...gameList.value].sort((a, b) => a.hot - b.hot);
+        return [...originGameList.value].sort((a, b) => a.hot - b.hot);
     });
 
     // 搜尋結果
     const searchResults = computed(() => {
-        if (!gameName.value) return originGameList.value;
+        if (!gameName.value) return hotGameList.value;
 
         const keyword = gameName.value.toLowerCase();
         return originGameList.value.filter((g) =>
@@ -360,17 +358,25 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             return;
         }
 
+        const isHotOrExperience = [
+            constant.GameType.Hot,
+            constant.GameType.Experience
+        ].includes(activeGameType.value.type);
+
+        const prevGameType = isHotOrExperience
+            ? constant.GameType.Hot
+            : activeGameType.value.type;
+        activeGameType.value = {
+            type_name: '',
+            type: prevGameType,
+            menuLevel: 1
+        };
+        activeTopTab.value = constant.GameListTopTab.Hot;
+
         // 清除供應商選擇
         Object.keys(activeProvider.value).forEach((key) => {
             activeProvider.value[key] = null;
         });
-
-        // 設為熱門分類
-        activeGameType.value = {
-            type_name: '',
-            type: constant.GameType.Hot,
-            menuLevel: 1
-        };
     };
 
     // 該類型的所有遊戲
@@ -412,20 +418,17 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         });
     };
 
-    // 初始化函式，優化的並行獲取所有初始資料
+    // 初始化
     const initialize = async () => {
         isLoading.value = true;
 
         try {
-            // 第一波：獨立的 API 請求並行執行
-            const [chargeResult, sidebarResult, gameListResult] =
-                await Promise.all([
-                    getChargeStatus(),
-                    getSidebarMenu(),
-                    getGameList(constant.GameType.All, '', false) // 不顯示額外的 loading
-                ]);
+            await Promise.all([
+                getChargeStatus(),
+                getSidebarMenu(),
+                getGameList(constant.GameType.All, '', false)
+            ]);
 
-            // 第二波：使用第一波的結果執行依賴的 API
             if (sideMenuList.value.length > 0) {
                 await getGameProvider(sideMenuList.value);
             }
@@ -438,30 +441,26 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         return officialProfile.value.isNewRegister;
     };
 
-    // 優化的 watch 監聽器
     watch(isSearch, () => {
         noSearchResult.value = true;
         gameName.value = '';
         filterGameList.value = gameList.value;
     });
 
-    // 監聽 activeGameType 的特定屬性而非整個物件
     watch(
         () => activeGameType.value,
-        () => {
-            handleGameTypeChange(activeGameType.value);
+        (newGame) => {
+            handleGameTypeChange(newGame);
         },
         { flush: 'post', deep: true } // 在 DOM 更新後執行
     );
 
-    // 監聽 activeProvider 的特定屬性而非整個物件
     watch(
         [
             () => activeProvider.value.type,
             () => activeProvider.value.provider_name
         ],
         ([newType, newProviderName], [oldType, oldProviderName]) => {
-            // 避免相同值的重複處理
             if (newType === oldType && newProviderName === oldProviderName) {
                 return;
             }
