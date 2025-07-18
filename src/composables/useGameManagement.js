@@ -106,41 +106,29 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             ? recentGameIds.value
             : [];
 
-        // 如果在廠商選單模式，根據 activeGameType 篩選最近遊戲
+        // 建立遊戲查找 Map 提升效能
+        const gameMap = new Map();
+        originGameList.value.forEach(game => {
+            gameMap.set(game.id, game);
+        });
+
+        let filteredGames;
+
         if (isInProviderMenu.value) {
-            if (activeGameType.value.isAll) {
-                // 如果是該類別的全部遊戲，顯示該類別的所有最近遊戲
-                recentGameList.value = ids
-                    .map((id) => {
-                        return originGameList.value.find(
-                            (g) =>
-                                g.type === activeGameType.value.type &&
-                                g.id === id
-                        );
-                    })
-                    .filter(Boolean);
-            } else {
-                // 如果是特定廠商，根據 type_name 篩選該廠商的最近遊戲
-                recentGameList.value = ids
-                    .map((id) => {
-                        return originGameList.value.find(
-                            (g) =>
-                                g.type === activeGameType.value.type &&
-                                g.provider_name ===
-                                    activeGameType.value.type_name &&
-                                g.id === id
-                        );
-                    })
-                    .filter(Boolean);
-            }
+            filteredGames = ids.map(id => gameMap.get(id))
+                .filter(game => {
+                    if (!game) return false;
+                    if (game.type !== activeGameType.value.type) return false;
+                    
+                    return activeGameType.value.isAll || 
+                           game.provider_name === activeGameType.value.type_name;
+                });
         } else {
             // 如果在主大廳，顯示所有類別的最近遊戲（不分類遊戲）
-            recentGameList.value = ids
-                .map((id) => {
-                    return originGameList.value.find((g) => g.id === id);
-                })
-                .filter(Boolean);
+            filteredGames = ids.map(id => gameMap.get(id)).filter(Boolean);
         }
+
+        recentGameList.value = filteredGames;
     };
 
     const handleTopTabChange = (newTab) => {
@@ -173,32 +161,42 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     // 側邊欄
     const currentSideMenu = computed(() => {
-        if (isInProviderMenu.value) {
-            const providerMenu = providerMenuList.value.find(
-                (item) => item.type === activeProvider.value.type
-            );
-            if (providerMenu) {
-                const m = providerMenu.list.map((menu) => ({
-                    sort: menu.sort,
-                    state: menu.state,
-                    type: menu.type,
-                    type_name: menu.provider_name,
-                    type_pic: menu.logo_pic,
-                    menuLevel: 2,
-                    isAll: false
-                }));
-
-                m.unshift({
-                    type_name: providerMenu.title,
-                    type: providerMenu.type,
-                    type_pic: providerMenu.pic,
-                    menuLevel: 2,
-                    isAll: true
-                });
-                return m;
-            }
+        if (!isInProviderMenu.value) return sideMenuList.value;
+        
+        const providerMenu = providerMenuList.value.find(
+            (item) => item.type === activeProvider.value.type
+        );
+        
+        if (!providerMenu) return sideMenuList.value;
+        
+        // 快取結果避免重複計算
+        const cacheKey = `${providerMenu.type}_${providerMenu.list.length}`;
+        if (providerMenu._cachedMenu && providerMenu._cacheKey === cacheKey) {
+            return providerMenu._cachedMenu;
         }
-        return sideMenuList.value;
+        
+        const menu = [
+            {
+                type_name: providerMenu.title,
+                type: providerMenu.type,
+                type_pic: providerMenu.pic,
+                menuLevel: 2,
+                isAll: true
+            },
+            ...providerMenu.list.map((menu) => ({
+                sort: menu.sort,
+                state: menu.state,
+                type: menu.type,
+                type_name: menu.provider_name,
+                type_pic: menu.logo_pic,
+                menuLevel: 2,
+                isAll: false
+            }))
+        ];
+        
+        providerMenu._cachedMenu = menu;
+        providerMenu._cacheKey = cacheKey;
+        return menu;
     });
 
     // 根據當前分類顯示遊戲列表
@@ -216,7 +214,7 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
-        return [...currentGameList.value].sort((a, b) => a.hot - b.hot);
+        return [...currentGameList.value].sort((a, b) => b.hot - a.hot);
     });
 
     const scrollToTop = () => {
