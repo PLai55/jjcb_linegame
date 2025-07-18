@@ -33,7 +33,7 @@ const handleClick = (g) => {
 };
 </script>
 <template>
-    <ul class="flex flex-col gap-y-4 sticky top-14 h-80dvh overflow-y-auto">
+    <ul class="flex flex-col gap-y-4 sticky top-14 h-dvh overflow-y-auto pb-10">
         <li
             v-for="(provider, index) in props.menu"
             :key="`gameTypeIndex__${index}`"
