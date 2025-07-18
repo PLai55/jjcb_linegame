@@ -13,8 +13,28 @@ const eventTable = {
             { rankRange: '第1名', reward: '100 分' },
             { rankRange: '第2名', reward: '80 分' },
             { rankRange: '第3名', reward: '60 分' },
-            { rankRange: '第4-10名', reward: '50 分' },
-            { rankRange: '第11-20名', reward: '40 分' }
+            { rankRange: '第4名', reward: '50 分' },
+            { rankRange: '第5名', reward: '48 分' },
+            { rankRange: '第6名', reward: '45 分' },
+            { rankRange: '第7名', reward: '42 分' },
+            { rankRange: '第8名', reward: '39 分' },
+            { rankRange: '第9名', reward: '36 分' },
+            { rankRange: '第10名', reward: '33 分' }
+        ]
+    },
+    gold2: {
+        tableHead: ['排名範圍', '金王積分'],
+        rewards: [
+            { rankRange: '第11名', reward: '30 分' },
+            { rankRange: '第12名', reward: '27 分' },
+            { rankRange: '第13名', reward: '24 分' },
+            { rankRange: '第14名', reward: '21 分' },
+            { rankRange: '第15名', reward: '18 分' },
+            { rankRange: '第16名', reward: '15 分' },
+            { rankRange: '第17名', reward: '12 分' },
+            { rankRange: '第18名', reward: '9 分' },
+            { rankRange: '第19名', reward: '6 分' },
+            { rankRange: '第20名', reward: '3 分' }
         ]
     }
 };
@@ -93,15 +113,6 @@ const eventPhase = reactive([
         endTime: '2025-09-30 23:59:59'
     }
 ]);
-
-const activePhaseContent = computed(() => {
-    // 如果沒有階段，找第一個解鎖的階段
-    if (!activePhase.value) {
-        return eventPhase.find((phase) => !phase.isLock);
-    }
-    // 不然返回使用者點擊的階段
-    return eventPhase.find((phase) => phase.step === activePhase.value);
-});
 </script>
 <template>
     <section class="2xl:w-4/5 flex flex-col xl:flex-row mx-auto gap-x-4 px-4">
@@ -147,7 +158,7 @@ const activePhaseContent = computed(() => {
                                     共計六個雙週賽段:7/1–7/14、7/15–7/31、8/1–8/14、
                                     8/15–8/31、9/1–9/14、9/15–9/30
                                 </li>
-                                <li>每日排行榜資訊於 12:00 自動更新</li>
+                                <li>排行榜資訊於每日 00:00 自動更新</li>
                                 <li>
                                     每期榜單於該賽段最後一天 23:59:59 結算,隔日
                                     00:00:00 重 啟下一期
@@ -224,10 +235,16 @@ const activePhaseContent = computed(() => {
                     </span>
                     <SectionContent>
                         <template #content>
-                            <Table
-                                class="w-2/3"
-                                :table-data="eventTable.gold"
-                            />
+                            <div class="flex">
+                                <Table
+                                    class="w-1/3"
+                                    :table-data="eventTable.gold"
+                                />
+                                <Table
+                                    class="w-1/3"
+                                    :table-data="eventTable.gold2"
+                                />
+                            </div>
                             <p class="text-center text-lg">
                                 📌
                                 每位玩家每期最多可於三榜皆上榜,分數可累加進總積分計算。
@@ -259,10 +276,12 @@ const activePhaseContent = computed(() => {
                                 <div class="flex flex-col gap-y-4 text-lg">
                                     <p class="text-xl">積分合計排名:</p>
                                     <ul class="pl-8 leading-loose">
-                                        <li>第一名:(待公開,敬請期待)</li>
-                                        <li>第二名: (待公開,敬請期待)</li>
-                                        <li>第三名:(待公開,敬請期待)</li>
-                                        <li>第4名到第10名:(待公開,敬請期待)</li>
+                                        <li>
+                                            第一名: 150萬寶幣 + 專屬純金獎牌*1
+                                        </li>
+                                        <li>第二名: 100萬寶幣</li>
+                                        <li>第三名: 50萬寶幣</li>
+                                        <li>第4名到第10名: 30萬寶幣</li>
                                     </ul>
                                     <p>
                                         加總積分前
@@ -357,8 +376,9 @@ const activePhaseContent = computed(() => {
                                         以上玩家,每期僅計入一筆最高爆擊紀錄。
                                     </li>
                                     <li>
-                                        每日榜單更新時間為中午12:00,最終結算時間以活動期末日
-                                        23:59:59 為準。
+                                        榜單更新時間為每日
+                                        00:00,最終結算時間以活動期末日 23:59:59
+                                        為準
                                     </li>
                                     <li>
                                         總榜前十名玩家需完成實名登記,方能參與頒獎典禮及秘密約會,相關

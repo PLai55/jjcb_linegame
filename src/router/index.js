@@ -167,6 +167,10 @@ const router = createRouter({
         if (savedPosition) {
             return savedPosition;
         }
+        // 如果路由以 /event 開頭，不自動滾動
+        if (to.path.startsWith('/event')) {
+            return false;
+        }
         if (to.query.link) {
             return false; // 禁止自動滾動
         }

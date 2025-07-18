@@ -3,7 +3,7 @@ export default {
         Success: 0,
         Fail: 1,
         ErrorCodeRequestData: 2,
-        ErrorCodeErrorJWT: 4,
+        ErrorCodeErrorJWT: 5,
         ErrorCodePermission: 6,
         ErrorCodeAccountDisabled: 9,
         ErrorCodeUserNotExist: 34,
@@ -22,6 +22,7 @@ export default {
         ErrrorCodeUserAlreadyJoinClub: 85,
         ErrorCodeJoinClubFail: 86,
         ErrorCodeSendGiftDisabled: 91,
+        ErrorCodeUnauthorized: 401,
         ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
         ErrorCodeCommonFailed: 813, // 通用錯誤碼
@@ -46,10 +47,10 @@ export default {
         9: '帳號無法登入，請與客服聯繫',
         34: '玩家不存在',
         36: '資料錯誤',
-        39: '密碼錯誤',
+        39: '密碼錯誤，請重新操作',
         53: '前一次遊戲未正常退出，請重新進入遊戲',
         55: 'VIP等級不足',
-        72: '餘額不足',
+        72: '持有分數不足',
         76: '暱稱已被使用，請重新輸入',
         77: '字數超過上限，請重新輸入',
         78: '修改資料內含有敏感字詞，請重新輸入',
@@ -60,6 +61,7 @@ export default {
         85: '您已加入公會',
         86: '目前已申請加入公會，待審核中',
         91: '禁止贈禮，詳情請洽客服',
+        401: '帳號已登出，請重新登入',
         429: '操作過於頻繁，請稍後再試',
         813: '操作錯誤',
         814: '參數解析錯誤',
@@ -81,6 +83,7 @@ export default {
     },
     GameType: {
         All: 0,
+        Hot: 1,
         Experience: 2,
         Electronic: 3,
         Chess: 4,
@@ -154,12 +157,23 @@ export default {
         Deposit: 1,
         Withdraw: 2,
         Assign: 3,
-        Donate: 4
+        Donate: 4,
+        ViceAllocation: 5
     },
     ClubRecordType: {
         1: '會長存入',
         2: '會長領取',
         3: '會長分配',
-        4: '會員捐獻'
-    }
+        4: '會員捐獻',
+        5: '副會長分配'
+    },
+    GameListTopTab: {
+        All: 0,
+        Hot: 1,
+        Experience: 2,
+        Recent: 3,
+        Collect: 4
+    },
+    MaxRecentCount: 30,
+    MaxRecords: 10
 };

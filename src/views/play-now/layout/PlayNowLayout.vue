@@ -14,11 +14,9 @@ const { closeAll } = usePopupStore();
 
 // 監聽是否有重複登入
 watch(
-    () => notify,
+    () => notify.value,
     async (newNotify) => {
-        const notifyKey = Object.keys(newNotify.value).find(
-            (key) => newNotify.value[key]
-        );
+        const notifyKey = Object.keys(newNotify).find((key) => newNotify[key]);
         if (notifyKey) {
             await handleNotify(notifyKey);
             newNotify[notifyKey] = false;
@@ -33,15 +31,11 @@ onBeforeRouteUpdate(() => {
 </script>
 
 <template>
-    <div class="play-now-bg h-dvh w-full overflow-hidden">
+    <div class="bg-[#fbfbfb] h-dvh w-full overflow-hidden">
         <div class="mx-auto" :class="wrapperClass">
             <RouterView />
         </div>
     </div>
 </template>
 
-<style scoped>
-.play-now-bg {
-    background-image: url('@/assets/images/official/official-bg.jpg');
-}
-</style>
+<style scoped></style>

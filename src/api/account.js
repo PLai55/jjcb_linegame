@@ -56,6 +56,10 @@ export const lineLogin = async (params) => {
     return fetchService.post(`${path}/linelogin`, params);
 };
 
+export const telegramLogin = async (params) => {
+    return fetchService.post(`${path}/telegramlogin`, params);
+};
+
 export const logout = async (params) => {
     return fetchService.post(`${path}/logout`, params);
 };

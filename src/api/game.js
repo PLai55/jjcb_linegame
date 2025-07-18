@@ -5,7 +5,7 @@ const path = 'game';
 /** 取得遊戲列表 */
 export const getGameList = async (params) => {
     return fetchService.get(
-        `${path}/list?type=${params.type}&page=${params.page}&size=${params.size}`
+        `${path}/list?type=${params.type}&page=${params.page}&size=${params.size}&provider=${params.provider}`
     );
 };
 
@@ -42,4 +42,14 @@ export const log = async (params) => {
     return fetchService.get(
         `${path}/log?start_time=${params.start_time}&end_time=${params.end_time}`
     );
+};
+
+/** 取遊戲類型列表和圖片 */
+export const listGameType = async () => {
+    return fetchService.get(`${path}/listgametype`);
+};
+
+/** 取供應商列表 */
+export const listProvider = async () => {
+    return fetchService.get(`${path}/listprovider`);
 };

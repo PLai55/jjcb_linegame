@@ -1,0 +1,51 @@
+<script setup>
+import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
+
+const props = defineProps({
+    menu: {
+        type: Array,
+        required: true
+    },
+    activeProvider: {
+        type: Object,
+        default: () => {}
+    }
+});
+
+const model = defineModel();
+
+const handleClick = (g) => {
+    if (isSoundsOpen.value) {
+        menuBtnSound.currentTime = 0;
+        menuBtnSound.play();
+    }
+    model.value = { ...g };
+};
+</script>
+<template>
+    <ul class="flex flex-col gap-y-4">
+        <li
+            v-for="(provider, index) in props.menu"
+            :key="`gameTypeIndex__${index}`"
+            class="bg text-gray-850 w-20 flex flex-col items-center border rounded-lg p-0.5 shadow-md cursor-pointer"
+            @click="handleClick(provider)"
+        >
+            <img :src="provider.type_pic" alt="" class="h-8" />
+            <span class="tracking-wider">
+                {{ provider.type_name.toUpperCase() }}
+            </span>
+        </li>
+    </ul>
+</template>
+<style scoped>
+.bg {
+    background: linear-gradient(180deg, #ffffff 0%, #fff2e3 100%);
+}
+
+.bg-active {
+    background: linear-gradient(180deg, #ffffff 0%, #ffdede 100%);
+}
+::-webkit-scrollbar {
+    display: none;
+}
+</style>

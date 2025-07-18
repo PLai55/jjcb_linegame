@@ -1,5 +1,5 @@
 <script setup>
-import { computed, defineAsyncComponent, ref } from 'vue';
+import { defineAsyncComponent, ref } from 'vue';
 
 const emit = defineEmits(['openPopup']);
 
@@ -31,18 +31,6 @@ const menuItems = [
 ];
 const isShowExtraMenu = ref(false);
 
-const activeIcon = computed(() => {
-    return isShowExtraMenu.value
-        ? new URL(
-              '@/assets/images/play-now/icon_more_active.webp',
-              import.meta.url
-          )
-        : new URL(
-              '@/assets/images/play-now/icon_more_normal.webp',
-              import.meta.url
-          );
-});
-
 function open(item) {
     emit('openPopup', item);
     isShowExtraMenu.value = false;
@@ -50,8 +38,12 @@ function open(item) {
 </script>
 <template>
     <div @click="isShowExtraMenu = !isShowExtraMenu" class="relative">
-        <img :src="activeIcon" alt="" class="w-6 h-6" />
-        <span class="text text-xs mt-1">更多</span>
+        <img
+            src="@/assets/images/play-now/plus.webp"
+            alt=""
+            class="w-8 h-8 mx-auto"
+        />
+        <span class="text text-sm mt-1">更多</span>
     </div>
     <ul
         v-show="isShowExtraMenu"
@@ -71,40 +63,40 @@ function open(item) {
 
 <style scoped lang="scss">
 /** 獨立樣式，只在這組件使用，不另外寫在TailwindCSS utilities */
-.extra-menu {
-    background:
-        linear-gradient(white, white) padding-box,
-        linear-gradient(
-                180deg,
-                rgba(234, 120, 31, 1) 0%,
-                rgba(188, 41, 40, 1) 99%
-            )
-            border-box;
-    border: 2px solid transparent;
-    color: #665238;
-}
+// .extra-menu {
+//     background:
+//         linear-gradient(white, white) padding-box,
+//         linear-gradient(
+//                 180deg,
+//                 rgba(234, 120, 31, 1) 0%,
+//                 rgba(188, 41, 40, 1) 99%
+//             )
+//             border-box;
+//     border: 2px solid transparent;
+//     color: #665238;
+// }
 
-.extra-menu::before {
-    content: '';
-    position: absolute;
-    bottom: -12px;
-    left: 25%;
-    transform: translateX(-50%);
-    border-left: 12px solid transparent;
-    border-right: 12px solid transparent;
-    border-top: 12px solid rgba(188, 41, 40, 1);
-    z-index: 1;
-}
+// .extra-menu::before {
+//     content: '';
+//     position: absolute;
+//     bottom: -12px;
+//     left: 25%;
+//     transform: translateX(-50%);
+//     border-left: 12px solid transparent;
+//     border-right: 12px solid transparent;
+//     border-top: 12px solid rgba(188, 41, 40, 1);
+//     z-index: 1;
+// }
 
-.extra-menu::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 25%;
-    transform: translateX(-50%);
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 10px solid white;
-    z-index: 1;
-}
+// .extra-menu::after {
+//     content: '';
+//     position: absolute;
+//     bottom: -10px;
+//     left: 25%;
+//     transform: translateX(-50%);
+//     border-left: 10px solid transparent;
+//     border-right: 10px solid transparent;
+//     border-top: 10px solid white;
+//     z-index: 1;
+// }
 </style>

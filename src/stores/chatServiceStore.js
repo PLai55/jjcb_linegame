@@ -1,10 +1,10 @@
 import constant from '@/utils/constant';
-import { defineStore } from 'pinia';
+import { defineStore, storeToRefs } from 'pinia';
 import { reactive, ref } from 'vue';
 import { useUserInfoStore } from './useUserInfoStore';
 
 export const useChatServiceStore = defineStore('chatService', () => {
-    const uStore = useUserInfoStore();
+    const { isLoggin, officialProfile } = storeToRefs(useUserInfoStore());
     let isRestarting = false;
     let chatServiceWS = null;
 
@@ -45,7 +45,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
     function start() {
         if (chatServiceWS) return;
 
-        const token = uStore.officialProfile.token;
+        const token = officialProfile.value.token;
         const domain = import.meta.env.VITE_CHAT_SERVICE_DOMAIN;
         const wsConnPath = 'chatservice.ws';
 
@@ -242,6 +242,9 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
     function processNotifyMessage(data) {
         const subject = data.subject;
+        // if (subject === 'offline' || subject === 'relogin') {
+        //     isLoggin.value = false;
+        // }
         notify[subject] = true;
     }
 

@@ -3,10 +3,12 @@ import * as api from '@/api/game';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { useOrientation } from '@/composables/useOrientation';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMStop } from '@/utils/bgmManager';
 import constant from '@/utils/constant';
 import { Expand } from 'lucide-vue-next';
+import { storeToRefs } from 'pinia';
 import {
     computed,
     onMounted,
@@ -23,6 +25,7 @@ const uStore = useUserInfoStore();
 const gameIframe = useTemplateRef('gameIframe');
 
 const { updateOrientation } = useOrientation();
+const { notify } = storeToRefs(useChatServiceStore());
 
 const isMobile = computed(() => uStore.deviceType === 'mobile');
 const originalWidth = ref(window.outerWidth);
@@ -178,7 +181,8 @@ onUnmounted(() => {
 });
 
 onBeforeRouteLeave(async (to, from, next) => {
-    if (isRedirecting.value) {
+    console.log(notify.value);
+    if (isRedirecting.value || notify.value.offline || notify.value.relogin) {
         next();
         return;
     }

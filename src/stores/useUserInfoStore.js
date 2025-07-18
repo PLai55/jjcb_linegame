@@ -41,13 +41,6 @@ export const useUserInfoStore = defineStore('userInfo', () => {
     const isLoggin = ref(false);
     const isDuplicateLogin = ref(false);
 
-    const newNotify = reactive({
-        mail: false,
-        offline: false,
-        relogin: false,
-        reload: false
-    });
-
     const hasNewMail = computed(() => officialProfile.unReadMailCount > 0);
 
     const hasNewGfit = computed(
@@ -137,11 +130,6 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         return officialProfile.vip;
     }
 
-    // websocket 通知
-    function getNewNotify(type) {
-        newNotify[type] = true;
-    }
-
     function updateUnReadMailCount(count) {
         if (officialProfile.unReadMailCount - count < 0) {
             officialProfile.unReadMailCount = 0;
@@ -161,11 +149,9 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         isDuplicateLogin,
         hasNewGfit,
         hasNewMail,
-        newNotify,
         isFirstCharge,
         hasClub,
         hasClubRights,
-        newNotify,
 
         setOfficialProfile,
         setLineProfile,
@@ -173,7 +159,6 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         updateUserInformation,
         updateCoin,
         getVIPLevel,
-        getNewNotify,
         updateUnReadMailCount
     };
 });

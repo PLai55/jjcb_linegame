@@ -8,10 +8,6 @@ export function useNotify() {
     const { open } = usePoup();
 
     const notifyActions = {
-        mail: async () => {
-            await handleLogout();
-            open(NotifyPopup, { message: notifyTitle.mail });
-        },
         offline: async () => {
             await handleLogout();
             open(NotifyPopup, { message: notifyTitle.offline });
