@@ -9,7 +9,7 @@ onMounted(() => {
     };
     const script = document.createElement('script');
     script.src = 'https://telegram.org/js/telegram-widget.js?22';
-    script.setAttribute('data-telegram-login', 'peter0222_bot');
+    script.setAttribute('data-telegram-login', 'jjcbdev9453bot');
     script.setAttribute('data-size', 'large');
     script.setAttribute('data-radius', '10');
     // script.setAttribute('data-auth-url',); // 你的後端 callback
@@ -38,6 +38,6 @@ onBeforeUnmount(() => {
 <template>
     <div
         ref="telegramWidget"
-        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full z-[-1] opacity-0"
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full z-1"
     ></div>
 </template>
