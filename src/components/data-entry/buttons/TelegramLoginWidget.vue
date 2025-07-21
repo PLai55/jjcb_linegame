@@ -2,10 +2,13 @@
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
 import { telegramLogin } from '@/api/account';
 import { nextTick } from 'vue';
+import { useTelegramLogin } from '@/api/useTelegramLogin.js';
+
+const { handleTelegramLogin } = useTelegramLogin();
 const telegramWidgetRef = useTemplateRef('telegramWidget');
 onMounted(() => {
     window.onTelegramAuth = function (user) {
-        telegramLogin(user);
+        handleTelegramLogin(user);
     };
     const script = document.createElement('script');
     script.src = 'https://telegram.org/js/telegram-widget.js?22';

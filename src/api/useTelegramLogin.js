@@ -1,25 +1,76 @@
-import { telegramLogin } from '@/api/account.js';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import router from '@/router';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { getUserDevice } from '@/utils/common';
+import { useGtm } from '@gtm-support/vue-gtm';
+import { useRoute } from 'vue-router';
+import { telegramLogin } from '@/api/account';
 
-export function useTelegramLogin(botUsername) {
-    window.handleTelegramLogin = (user) => {
-        telegramLogin(user);
+export function useTelegramLogin() {
+    const route = useRoute();
+    const uStore = useUserInfoStore();
+
+    const handleTelegramLogin = async (userProfile) => {
+        // 廣告來源
+        const utmParams = {
+            utm_source: sessionStorage.getItem('utm_source'),
+            club_code: sessionStorage.getItem('club_code')
+        };
+
+        const payload = {
+            ...utmParams,
+            device_id: '',
+            telegram_user_profile: userProfile,
+            platform_code: '00000000-0000-0000-0000-000000000000' // 暫時固定
+        };
+
+        try {
+            const res = await telegramLogin(payload);
+            uStore.setOfficialProfile(res.data.data);
+            uStore.isLoggin = true;
+
+            if (!import.meta.env.PROD) return;
+            const { is_new } = res.data.data;
+
+            // x test event
+            await new Promise((resolve) => {
+                useGtm().trackEvent({
+                    event: 'login',
+                    category: 'login',
+                    uid: userProfile.userId
+                });
+
+                resolve();
+            });
+
+            if (is_new) {
+                if (utmParams.utm_source === 'x') {
+                    // x tracking new register event
+                    await new Promise((resolve) => {
+                        useGtm().trackEvent({
+                            event: 'new_register',
+                            category: 'register',
+                            uid: userProfile.userId
+                        });
+                        resolve();
+                    });
+                } else {
+                    // fb tracking new register event
+                    await new Promise((resolve) => {
+                        fbq('track', 'CompleteRegistration', {
+                            content_name: '會員註冊',
+                            status: '成功'
+                        });
+                        resolve();
+                    });
+                }
+            }
+        } catch (err) {
+            console.error(err);
+        }
     };
 
-    const loadTelegramWidget = () => {
-        const existing = document.getElementById('telegram-widget');
-        if (existing) existing.remove();
-
-        const script = document.createElement('script');
-        script.id = 'telegram-widget';
-        script.src = 'https://telegram.org/js/telegram-widget.js?22';
-        script.setAttribute('data-telegram-login', botUsername);
-        script.setAttribute('data-size', 'large');
-        script.setAttribute('data-userpic', 'false');
-        script.setAttribute('data-radius', '10');
-        script.setAttribute('data-onauth', 'handleTelegramLogin(user)');
-        script.setAttribute('data-request-access', 'write');
-        script.async = true;
-        document.body.appendChild(script);
+    return {
+        handleTelegramLogin
     };
-    return { loadTelegramWidget };
 }
