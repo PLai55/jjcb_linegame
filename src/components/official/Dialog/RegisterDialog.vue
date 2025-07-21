@@ -3,20 +3,8 @@ import { nextTick, onMounted, ref } from 'vue';
 import BaseDialog from './BaseDialog.vue';
 import { lineAuth } from '@/api/account';
 import TelegramLoginWidget from '@/components/data-entry/buttons/TelegramLoginWidget.vue';
-import { TelegramAuth } from '@/api/account';
 
-const { openTelegramLogin } = TelegramAuth();
 const isOpen = defineModel();
-const TGLoginTrigger = () => {
-    const TGWidgetLoginBtn = document.querySelector(
-        '.tgme_widget_login_button'
-    );
-    if (TGWidgetLoginBtn) {
-        TGWidgetLoginBtn.dispatchEvent(new MouseEvent('click'));
-    } else {
-        return;
-    }
-};
 </script>
 <template>
     <BaseDialog v-model="isOpen">
@@ -34,7 +22,7 @@ const TGLoginTrigger = () => {
                     </button>
                 </li>
                 <li>
-                    <button
+                    <!-- <button
                         class="relative flex gap-x-4 w-full z-0 cursor-pointer"
                         @click="openTelegramLogin"
                     >
@@ -44,10 +32,10 @@ const TGLoginTrigger = () => {
                         />
                         <span class="self-center text-xl text-gray-600">
                             Telegram
-                        </span>
-                        <!-- 使用官方預設登入按鈕下 -->
-                        <!-- <TelegramLoginWidget /> -->
-                    </button>
+                        </span> 
+                    </button>-->
+                    <!-- 使用官方預設登入按鈕下 -->
+                    <TelegramLoginWidget />
                 </li>
             </ul>
         </template>
