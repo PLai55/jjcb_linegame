@@ -33,7 +33,7 @@ const TGLoginTrigger = () => {
                         <span class="text-xl text-gray-600">LINE</span>
                     </button>
                 </li>
-                <li>
+                <!--<li>
                     <button
                         class="relative flex gap-x-4 w-full z-0 cursor-pointer"
                         @click="openTelegramLogin"
@@ -45,10 +45,9 @@ const TGLoginTrigger = () => {
                         <span class="self-center text-xl text-gray-600">
                             Telegram
                         </span>
-                        <!-- 使用官方預設登入按鈕下 -->
-                        <!-- <TelegramLoginWidget /> -->
-                    </button>
-                </li>
+                        使用官方預設登入按鈕下 -->
+                <!-- <TelegramLoginWidget /> -->
+                <!-- </button></li> -->
             </ul>
         </template>
     </BaseDialog>
