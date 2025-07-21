@@ -173,7 +173,7 @@ const rankListData = ref([]);
 const myRankData = ref([]);
 const activeWeek = ref('本週');
 const currentStep = ref(null);
-const weekTimeSepc = ref(new Date());
+const weekTimeSepc = ref(new Date(subDays(new Date(), 1))); // 若activeTab為常勝榜或富豪榜時，需要抓取前一天的stepTimeSepc
 const stepTimeSepc = ref(new Date());
 
 const isButtonDisable = computed(() => reminderTime.value > 0);
@@ -190,7 +190,7 @@ const changeWeek = (type) => {
         weekTimeSepc.value = getLastWeekSunday(new Date());
         activeWeek.value = '上週';
     } else {
-        weekTimeSepc.value = new Date();
+        weekTimeSepc.value = subDays(new Date(), 1);
         activeWeek.value = '本週';
     }
 };
@@ -203,8 +203,10 @@ const getTimeSpace = () => {
     // 賽段第一天顯示統計中
     // 賽段期間顯示前一天資料
     if (isExpired) {
+        // 若活動過期後，該階段stepTimeSepc為該階段的endTime
         endTime = new Date(eventPhase[index].endTime);
     } else {
+        // 若活動未過期，判斷目前是否為該階段的startTime。是，stepTimeSepc為當天日期，否，為當天日期減一天。
         endTime =
             format(new Date(), 'yyyyMMdd') ===
             format(eventPhase[index + 1].startTime, 'yyyyMMdd')
