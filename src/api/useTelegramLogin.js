@@ -1,7 +1,4 @@
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { getUserDevice } from '@/utils/common';
 import { useGtm } from '@gtm-support/vue-gtm';
 import { useRoute } from 'vue-router';
 import { telegramLogin } from '@/api/account';
@@ -11,34 +8,6 @@ export function useTelegramLogin() {
     const uStore = useUserInfoStore();
 
     const handleTelegramLogin = async (userProfile) => {
-        const currentUrl = encodeURIComponent(window.location.href);
-        const clientId = import.meta.env.VITE_LINE_CLIENT_ID;
-        const state = encodeURIComponent(currentUrl);
-        const scope = 'profile openid email';
-        const origin = window.location.origin;
-        const pathname = window.location.pathname;
-
-        const isProduction = import.meta.env.VITE_APP_ENV === 'production';
-        const isPlayNow = pathname.includes('/play-now');
-        let redirectUri;
-
-        if (isProduction) {
-            const redirectMap = {
-                'https://linegame.9453vip.com': isPlayNow
-                    ? import.meta.env.VITE_LINE_REDIRECT_FOR_LINEGAME_URI
-                    : import.meta.env.VITE_LINE_LINEGAME_REDIRECT_URI,
-                'https://9453vip.com': isPlayNow
-                    ? import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI
-                    : import.meta.env.VITE_LINE_9453VIP_REDIRECT_URI
-            };
-
-            redirectUri =
-                redirectMap[origin] || import.meta.env.VITE_LINE_REDIRECT_URI;
-        } else {
-            redirectUri = isPlayNow
-                ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
-                : import.meta.env.VITE_LINE_REDIRECT_URI;
-        }
         // 廣告來源
         const utmParams = {
             utm_source: sessionStorage.getItem('utm_source'),
@@ -57,7 +26,6 @@ export function useTelegramLogin() {
             if (res.data.data) {
                 uStore.setOfficialProfile(res.data.data);
                 uStore.isLoggin = true;
-                window.location.href.redirectUri;
             }
 
             if (!import.meta.env.PROD) return;

@@ -1,10 +1,20 @@
 <script setup>
-import { nextTick, onMounted, ref } from 'vue';
+import { nextTick, onMounted, ref, watch } from 'vue';
 import BaseDialog from './BaseDialog.vue';
 import { lineAuth } from '@/api/account';
 import TelegramLoginWidget from '@/components/data-entry/buttons/TelegramLoginWidget.vue';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const isOpen = defineModel();
+const uStore = useUserInfoStore();
+watch(
+    () => uStore.isLoggin,
+    (newVal) => {
+        if (newVal) {
+            isOpen.value = false;
+        }
+    }
+);
 </script>
 <template>
     <BaseDialog v-model="isOpen">

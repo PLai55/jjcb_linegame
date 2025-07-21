@@ -1,7 +1,5 @@
 <script setup>
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
-import { telegramLogin } from '@/api/account';
-import { nextTick } from 'vue';
 import { useTelegramLogin } from '@/api/useTelegramLogin.js';
 
 const { handleTelegramLogin } = useTelegramLogin();
@@ -15,20 +13,10 @@ onMounted(() => {
     script.setAttribute('data-telegram-login', 'jjcbdev9453bot');
     script.setAttribute('data-size', 'large');
     script.setAttribute('data-radius', '10');
-    // script.setAttribute('data-auth-url',); // 你的後端 callback
     script.setAttribute('data-request-access', 'write');
     script.setAttribute('data-onauth', 'onTelegramAuth(user)');
     script.async = true;
     telegramWidgetRef.value.appendChild(script);
-
-    nextTick(() => {
-        setTimeout(() => {
-            const iframe = telegramWidgetRef.value.querySelector('iframe');
-            if (iframe) {
-                iframe.classList.add('w-full', 'cursor-pointer');
-            }
-        }, 100);
-    });
 });
 
 onBeforeUnmount(() => {
