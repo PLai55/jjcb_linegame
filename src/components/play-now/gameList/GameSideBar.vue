@@ -14,6 +14,16 @@ const props = defineProps({
 
 const model = defineModel();
 
+const isActive = (game) => {
+    if (
+        (game.menuLevel && game.menuLevel > 1) ||
+        game.type_name === props.activeProvider.provider_name
+    ) {
+        return model.value.type_name === game.type_name;
+    }
+    return false;
+};
+
 const handleClick = (g) => {
     if (isSoundsOpen.value) {
         menuBtnSound.currentTime = 0;
@@ -28,6 +38,11 @@ const handleClick = (g) => {
             v-for="(provider, index) in props.menu"
             :key="`gameTypeIndex__${index}`"
             class="bg text-gray-850 w-20 flex flex-col items-center border rounded-lg p-0.5 shadow-md cursor-pointer"
+            :class="[
+                isActive(provider)
+                    ? 'bg-active text-[#CA3045]'
+                    : 'bg text-gray-850'
+            ]"
             @click="handleClick(provider)"
         >
             <img :src="provider.type_pic" alt="" class="h-8" />

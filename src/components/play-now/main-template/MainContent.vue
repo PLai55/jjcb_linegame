@@ -33,6 +33,7 @@ const {
     noSearchResult,
     originGameList,
     recentGameList,
+    filterGameList,
     providerMenuList,
     activeGameType,
     activeProvider,
@@ -41,7 +42,6 @@ const {
     currentSideMenu,
     currentGameList,
     hotGameList,
-    searchResults,
     isInIndex,
     initialize,
     handleSearch,
@@ -103,13 +103,17 @@ onBeforeUnmount(() => {
         class="main-scroll-area w-full h-full overflow-x-hidden scroll-smooth"
         ref="scrollParent"
     >
-        <Banner @componentLoaded="setChildLoaded('banner')" />
+        <Banner
+            v-show="!isSearch"
+            @componentLoaded="setChildLoaded('banner')"
+        />
         <div class="w-full px-2 pb-20">
             <SearchBar
                 v-model:isSearch="isSearch"
                 v-model:gameName="gameName"
                 :is-empty="noSearchResult"
                 :is-searched="isSearched"
+                :is-in-provider-menu="isInProviderMenu"
                 :go-back="goBack"
                 @search="handleSearch"
             />
@@ -131,7 +135,7 @@ onBeforeUnmount(() => {
                     </div>
                     <GameList
                         :game-list="originGameList"
-                        :filter-list="searchResults"
+                        :filter-list="filterGameList"
                         :is-search="isSearch"
                     />
                 </div>
@@ -175,7 +179,10 @@ onBeforeUnmount(() => {
                                 activeTopTab === constant.GameListTopTab.Recent
                             "
                         >
-                            <div class="flex justify-between items-center py-2">
+                            <div
+                                v-if="!isInProviderMenu"
+                                class="flex justify-between items-center py-2"
+                            >
                                 <div class="flex items-center gap-x-2">
                                     <img
                                         src="@/assets/images/play-now/hot-game.png"
