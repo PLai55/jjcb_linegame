@@ -11,7 +11,6 @@ import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 import OpenChatButton from '../chat/OpenChatButton.vue';
 import BannerGameList from '../gameList/BannerGameList.vue';
 import GameList from '../gameList/GameList.vue';
-import GameSideBar from '../gameList/GameSideBar.vue';
 import GameTopTab from '../gameList/GameTopTab.vue';
 import SearchBar from '../gameList/SearchBar.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
@@ -20,6 +19,7 @@ const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 
 const scrollParent = useTemplateRef('scrollParent');
 const providerMenuRefs = useTemplateRef('providerMenuRefs');
+const sidebarRefs = useTemplateRef('sidebarRefs');
 
 const isTeleportLogoReady = ref(false);
 const showGoTop = ref(false);
@@ -33,7 +33,6 @@ const {
     noSearchResult,
     originGameList,
     recentGameList,
-    favoriteGameList,
     filterGameList,
     providerMenuList,
     activeGameType,
@@ -46,10 +45,13 @@ const {
     isInIndex,
     initialize,
     handleSearch,
+    isActive,
     scrollToTop,
     goBack,
-    getAllGame
-} = useGameManagement(scrollParent, providerMenuRefs);
+    goIndex,
+    getAllGame,
+    handleSidebarClick
+} = useGameManagement(scrollParent, providerMenuRefs, sidebarRefs);
 
 const handleScroll = () => {
     if (scrollParent.value) {
@@ -96,7 +98,7 @@ onBeforeUnmount(() => {
                 src="@/assets/images/play-now/logo_mini.webp"
                 class="h-10 max-w-32 cursor-pointer"
                 alt=""
-                @click="goBack"
+                @click="goIndex"
             />
         </Teleport>
     </template>
@@ -144,92 +146,116 @@ onBeforeUnmount(() => {
             <template v-else>
                 <div class="w-full flex justify-between">
                     <div
-                        class="sticky top-14 h-[calc(100vh-200px)] overflow-y-auto pb-10"
+                        class="sidebar-menu sticky top-16 h-[calc(100vh-200px)] overflow-y-auto pb-10"
                     >
-                        <GameSideBar
-                            v-model="activeGameType"
-                            :active-provider="activeProvider"
-                            :menu="currentSideMenu"
-                        />
+                        <ul class="flex flex-col gap-y-4">
+                            <li
+                                v-for="(provider, index) in currentSideMenu"
+                                :key="`gameTypeIndex__${index}`"
+                                ref="sidebarRefs"
+                                class="bg text-gray-850 w-20 flex flex-col items-center border rounded-lg p-0.5 shadow-md cursor-pointer"
+                                :class="[
+                                    isActive(provider)
+                                        ? 'bg-active text-[#CA3045]'
+                                        : 'bg text-gray-850'
+                                ]"
+                                @click="handleSidebarClick(provider)"
+                            >
+                                <img
+                                    :src="provider.type_pic"
+                                    alt=""
+                                    class="h-8"
+                                />
+                                <span class="tracking-wider">
+                                    {{ provider.type_name.toUpperCase() }}
+                                </span>
+                            </li>
+                        </ul>
                     </div>
                     <div class="w-full flex-1 px-2">
-                        <GameTopTab
-                            v-model="activeTopTab"
-                            :is-in-provide-menu="isInProviderMenu"
-                            :scroll-to-top="scrollToTop"
-                            :active-game-type="activeGameType.type"
-                        />
-                        <!-- TODO V2.0製作 收藏遊戲 -->
-                        <template
-                            v-if="
-                                activeTopTab === constant.GameListTopTab.Collect
-                            "
-                        >
-                            <div class="py-2 flex flex-col items-center">
-                                <img
-                                    src="@/assets/images/play-now/game.png"
-                                    alt="Game"
-                                    class="w-20"
-                                />
-                                <span class="text-gray-450">敬請期待</span>
-                            </div>
-                        </template>
-                        <!-- 最近遊戲 -->
-                        <template
-                            v-else-if="
-                                activeTopTab === constant.GameListTopTab.Recent
-                            "
-                        >
-                            <div
-                                v-if="!isInProviderMenu"
-                                class="flex justify-between items-center py-2"
-                            >
-                                <div class="flex items-center gap-x-2">
-                                    <img
-                                        src="@/assets/images/play-now/hot-game.png"
-                                        alt="Game"
-                                    />
-                                    <span class="text-gray-850">
-                                        不分類遊戲
-                                    </span>
-                                </div>
-                                <div>
-                                    {{ recentGameList.length }}/{{
-                                        constant.MaxRecentCount
-                                    }}
-                                </div>
-                            </div>
-                            <GameList :game-list="recentGameList" />
-                        </template>
-
-                        <!-- 熱門遊戲 -->
-                        <template
-                            v-else-if="
-                                activeTopTab === constant.GameListTopTab.Hot
-                            "
-                        >
-                            <GameList :game-list="hotGameList" />
-                        </template>
-
-                        <!-- 其他分類 -->
-                        <template v-else>
-                            <GameList :game-list="currentGameList" />
-                        </template>
-                        <hr class="my-2" />
-                        <div v-show="!isInProviderMenu">
-                            <BannerGameList
-                                v-for="(provider, index) in providerMenuList"
-                                :menu="provider"
-                                :key="`providerMenuIndex__${index}`"
-                                ref="providerMenuRefs"
-                                @select="
-                                    (newProvider) =>
-                                        (activeProvider = {
-                                            ...newProvider
-                                        })
-                                "
-                                @select-all="getAllGame"
+                        <div class="game-content-area">
+                            <GameTopTab
+                                v-model="activeTopTab"
+                                :is-in-provide-menu="isInProviderMenu"
+                                :scroll-to-top="scrollToTop"
+                                :active-game-type="activeGameType.type"
                             />
+                            <!-- TODO V2.0製作 收藏遊戲 -->
+                            <template
+                                v-if="
+                                    activeTopTab ===
+                                    constant.GameListTopTab.Collect
+                                "
+                            >
+                                <div class="py-2 flex flex-col items-center">
+                                    <img
+                                        src="@/assets/images/play-now/game.png"
+                                        alt="Game"
+                                        class="w-20"
+                                    />
+                                    <span class="text-gray-450">敬請期待</span>
+                                </div>
+                            </template>
+                            <!-- 最近遊戲 -->
+                            <template
+                                v-else-if="
+                                    activeTopTab ===
+                                    constant.GameListTopTab.Recent
+                                "
+                            >
+                                <div
+                                    v-if="!isInProviderMenu"
+                                    class="flex justify-between items-center py-2"
+                                >
+                                    <div class="flex items-center gap-x-2">
+                                        <img
+                                            src="@/assets/images/play-now/hot-game.png"
+                                            alt="Game"
+                                        />
+                                        <span class="text-gray-850">
+                                            不分類遊戲
+                                        </span>
+                                    </div>
+                                    <div>
+                                        {{ recentGameList.length }}/{{
+                                            constant.MaxRecentCount
+                                        }}
+                                    </div>
+                                </div>
+                                <GameList :game-list="recentGameList" />
+                            </template>
+
+                            <!-- 熱門遊戲 -->
+                            <template
+                                v-else-if="
+                                    activeTopTab === constant.GameListTopTab.Hot
+                                "
+                            >
+                                <GameList :game-list="hotGameList" />
+                            </template>
+
+                            <!-- 其他分類 -->
+                            <template v-else>
+                                <GameList :game-list="currentGameList" />
+                            </template>
+                            <hr class="my-2" />
+                            <div v-show="!isInProviderMenu">
+                                <BannerGameList
+                                    v-for="(
+                                        provider, index
+                                    ) in providerMenuList"
+                                    :menu="provider"
+                                    :key="`providerMenuIndex__${index}`"
+                                    ref="providerMenuRefs"
+                                    @select="
+                                        (newProvider) =>
+                                            (activeProvider = {
+                                                ...newProvider
+                                            })
+                                    "
+                                    @select-all="getAllGame"
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -273,6 +299,14 @@ onBeforeUnmount(() => {
 /* iOS/Safari 隱藏 scrollbar */
 .main-scroll-area::-webkit-scrollbar {
     display: none;
+}
+
+.bg {
+    background: linear-gradient(180deg, #ffffff 0%, #fff2e3 100%);
+}
+
+.bg-active {
+    background: linear-gradient(180deg, #ffffff 0%, #ffdede 100%);
 }
 
 ::-webkit-scrollbar {
