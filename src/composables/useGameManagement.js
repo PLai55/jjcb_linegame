@@ -6,11 +6,15 @@ import { useLocalStorage } from '@/composables/useLocalStorage';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
-import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
+import {
+    isSoundsOpen,
+    menuBtnSound,
+    normalBtnSound
+} from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
 import { computed, nextTick, ref, shallowRef, watch } from 'vue';
 
-export function useGameManagement(scrollParent, providerMenuRefs) {
+export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
     const { officialProfile } = storeToRefs(useUserInfoStore());
 
     const isLoading = ref(false);
@@ -67,35 +71,64 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                         ? constant.GameType.All
                         : newGame.type;
                 await getGameList(type);
-                scrollToTop();
+                scrollToTop(); // 註解避免衝突
             } else {
                 activeTopTab.value = constant.GameListTopTab.Hot;
                 await scrollToProviderMenu(newGame.type);
             }
-        } else if (newGame.menuLevel === 2) {
-            scrollToTop();
-            const provider = newGame.isAll ? '' : newGame.type_name;
-            activeTopTab.value = constant.GameListTopTab.All;
-            await getGameList(newGame.type, provider);
         }
     };
-
     // 滾動到指定的廠商選單
-    const scrollToProviderMenu = async (gameType) => {
+    const scrollToProviderMenu = async (gameType, retryCount = 0) => {
         const index = providerMenuList.value.findIndex(
             (menu) => menu.type === gameType
         );
+
         if (index !== -1) {
+            // 等待 DOM 更新完成
             await nextTick();
-            const el = providerMenuRefs.value[index]?.menuRef;
-            if (el) {
-                requestAnimationFrame(() => {
+
+            // 使用 requestAnimationFrame 確保渲染完成後再滾動
+            requestAnimationFrame(() => {
+                const providerMenuRef = providerMenuRefs.value?.[index];
+                const el = providerMenuRef?.menuRef;
+
+                if (el && el.offsetParent !== null) {
                     el.scrollIntoView({
                         behavior: 'smooth',
                         block: 'start'
                     });
-                });
-            }
+                    return;
+                }
+
+                // 備選方案：使用 DOM 查詢
+                const targetProvider = providerMenuList.value[index];
+                const allMenuItems = document.querySelectorAll('.menu-item');
+
+                for (const item of allMenuItems) {
+                    const titleElement = item.querySelector('span');
+                    if (
+                        titleElement &&
+                        titleElement.textContent.includes(
+                            targetProvider.title
+                        ) &&
+                        item.offsetParent !== null
+                    ) {
+                        item.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        return;
+                    }
+                }
+
+                // 如果元素還沒準備好，重試幾次（最多3次）
+                if (retryCount < 3) {
+                    setTimeout(() => {
+                        scrollToProviderMenu(gameType, retryCount + 1);
+                    }, 30); // 短時間重試
+                }
+            });
         }
     };
 
@@ -135,8 +168,16 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     };
 
     const handleTopTabChange = (newTab) => {
-        // 切換頁籤時重置滾動位置
-        scrollToTop();
+        // 切換頁籤時重置滾動位置 (暫時註解避免衝突)
+        // scrollToTop();
+        const isCollectOrRecent = [
+            constant.GameListTopTab.Recent,
+            constant.GameListTopTab.Collect
+        ];
+
+        if (isInProviderMenu.value && isCollectOrRecent.includes(newTab)) {
+            activeGameType.value = currentSideMenu.value[0];
+        }
         if (newTab === constant.GameListTopTab.Recent) {
             updateRecentGameList();
         }
@@ -206,9 +247,13 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
     const currentGameList = computed(() => {
         if (isInProviderMenu.value) {
             return activeGameType.value.isAll
-                ? gameList.value
+                ? gameList.value.filter(
+                      (g) => g.type === activeGameType.value.type
+                  )
                 : gameList.value.filter(
-                      (g) => g.provider_name === activeGameType.value.type_name
+                      (g) =>
+                          g.provider_name === activeGameType.value.type_name &&
+                          g.type === activeGameType.value.type
                   );
         }
 
@@ -217,6 +262,11 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
+        if (isInProviderMenu.value) {
+            return [...currentGameList.value]
+                .filter((g) => g.type === activeGameType.value.type)
+                .sort((a, b) => b.hot - a.hot);
+        }
         return [...originGameList.value].sort((a, b) => b.hot - a.hot);
     });
 
@@ -225,11 +275,17 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             // iOS Safari 的強制滾動重置
             scrollParent.value.style.overflow = 'hidden';
             scrollParent.value.scrollTop = 0;
-
             // 使用 requestAnimationFrame 確保滾動重置完成
             requestAnimationFrame(() => {
                 scrollParent.value.style.overflow = '';
                 scrollParent.value?.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        const sideBarEl = document.querySelector('.sidebar-menu');
+        if (sideBarEl) {
+            requestAnimationFrame(() => {
+                sideBarEl.scrollTo({ top: 0, behavior: 'smooth' });
             });
         }
     };
@@ -396,6 +452,24 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         }
     };
 
+    // 滾動到頂部的統一函數
+    const scrollBothToTop = () => {
+        if (scrollParent.value) {
+            scrollParent.value.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        const sidebarContainer = document.querySelector('.sidebar-menu');
+        if (sidebarContainer) {
+            sidebarContainer.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    };
+
     // 返回主列表
     const goBack = async () => {
         if (isSoundsOpen.value) {
@@ -403,29 +477,29 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             normalBtnSound.play();
         }
 
-        // 如果是從搜尋模式返回，只關閉搜尋，保持原本的狀態
+        // 從搜尋模式返回
         if (isSearch.value) {
             isSearch.value = false;
+            scrollToTop();
             return;
         }
 
-        // 如果在廠商選單模式，清除供應商選擇回到主大廳
+        // 從廠商選單模式返回主大廳
         if (isInProviderMenu.value) {
-            // 保存當前廠商類型，用於滾動回到對應位置
             const currentProviderType = activeProvider.value.type;
-            
-            // 清除供應商選擇，回到主大廳
+
+            // 清除供應商選擇狀態
             Object.keys(activeProvider.value).forEach((key) => {
                 activeProvider.value[key] = null;
             });
 
-            // 判斷原本的遊戲類型是否為熱門或體驗
+            // 判斷是否為熱門或體驗類型
             const isHotOrExperience = [
                 constant.GameType.Hot,
                 constant.GameType.Experience
             ].includes(activeGameType.value.type);
 
-            // 如果是熱門或體驗類型，重設為熱門，否則保持原類型
+            // 重設遊戲類型和頁籤
             const prevGameType = isHotOrExperience
                 ? constant.GameType.Hot
                 : currentProviderType || activeGameType.value.type;
@@ -435,32 +509,31 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
                 type: prevGameType,
                 menuLevel: 1
             };
-
-            // 重設頁籤為熱門
             activeTopTab.value = constant.GameListTopTab.Hot;
 
-            // 如果不是熱門或體驗類型，滾動到對應的廠商位置
-            if (!isHotOrExperience && currentProviderType) {
-                await scrollToProviderMenu(currentProviderType);
-            } else {
-                scrollToTop();
+            await nextTick();
+            if (isHotOrExperience) {
+                // 熱門或體驗類型：滾動到頂部
+                setTimeout(scrollBothToTop, 50);
+            } else if (currentProviderType) {
+                // 其他類型：滾動到廠商位置
+                setTimeout(async () => {
+                    await scrollToProviderMenu(currentProviderType);
+                }, 100);
             }
             return;
         }
 
-        // 如果已在主大廳且不在搜尋模式，只需滾動到頂部
-        if (!isInProviderMenu.value) {
-            scrollToTop();
-            // 如果當前在最近遊戲頁籤，重新更新最近遊戲列表
-            if (activeTopTab.value === constant.GameListTopTab.Recent) {
-                updateRecentGameList();
-            }
-            return;
+        // 已在主大廳：滾動到頂部
+        scrollBothToTop();
+        if (activeTopTab.value === constant.GameListTopTab.Recent) {
+            updateRecentGameList();
         }
     };
 
     // 該類型的所有遊戲
     const getAllGame = async (m) => {
+        // 直接設置 activeProvider，不觸發額外的滾動
         activeProvider.value.provider_name = m.title;
         activeProvider.value.type = m.type;
     };
@@ -496,6 +569,35 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             name: 'game-iframe',
             query: { id: game.id, screen: game.screen, type: game.type }
         });
+    };
+
+    const isActive = (game) => {
+        // 廠商模式下的選中邏輯
+        if (game.menuLevel && game.menuLevel > 1) {
+            return activeGameType.value.type_name === game.type_name;
+        }
+
+        // 主大廳模式下，如果當前有選中的廠商，高亮顯示對應的廠商類型
+        if (activeProvider.value && activeProvider.value.type) {
+            return game.type === activeProvider.value.type;
+        }
+
+        // 預設選中狀態
+        return activeGameType.value.type_name === game.type_name;
+    };
+
+    const handleSidebarClick = (g) => {
+        if (isSoundsOpen.value) {
+            menuBtnSound.currentTime = 0;
+            menuBtnSound.play();
+        }
+        activeGameType.value = { ...g };
+    };
+
+    const goIndex = () => {
+        activeGameType.value = sideMenuList.value[0];
+        activeTopTab.value = constant.GameListTopTab.Hot;
+        scrollToTop();
     };
 
     // 初始化
@@ -543,25 +645,157 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
             () => activeProvider.value.type,
             () => activeProvider.value.provider_name
         ],
-        ([newType, newProviderName], [oldType, oldProviderName]) => {
+        async ([newType, newProviderName], [oldType, oldProviderName]) => {
             if (newType === oldType && newProviderName === oldProviderName) {
                 return;
             }
 
+            // 當進入廠商模式時，先處理sidebar滾動，再處理主內容滾動
+            if (newType && newProviderName) {
+                await nextTick();
+
+                // 找到目標項目索引（重複使用）
+                const targetIndex = currentSideMenu.value.findIndex(
+                    (menu) => menu.type_name === newProviderName
+                );
+
+                // 第一步：先處理sidebar滾動到選取位置
+                if (
+                    sidebarRefs.value &&
+                    targetIndex !== -1 &&
+                    sidebarRefs.value[targetIndex]
+                ) {
+                    const targetElement = sidebarRefs.value[targetIndex];
+
+                    if (targetElement) {
+                        const sidebarContainer =
+                            targetElement.closest('.overflow-y-auto');
+
+                        if (sidebarContainer) {
+                            const targetRect =
+                                targetElement.getBoundingClientRect();
+                            const containerRect =
+                                sidebarContainer.getBoundingClientRect();
+                            const relativeTop =
+                                targetRect.top - containerRect.top;
+
+                            const targetScrollTop =
+                                sidebarContainer.scrollTop +
+                                relativeTop -
+                                containerRect.height / 2 +
+                                targetRect.height / 2;
+                            const maxScroll = Math.max(
+                                0,
+                                sidebarContainer.scrollHeight -
+                                    sidebarContainer.clientHeight
+                            );
+                            const finalScrollTop = Math.min(
+                                Math.max(0, targetScrollTop),
+                                maxScroll
+                            );
+
+                            // 使用瞬間滾動避免影響後續主內容滾動
+                            sidebarContainer.scrollTop = finalScrollTop;
+                        }
+                    }
+                }
+
+                // 第二步：直接計算並滾動到最終位置
+                setTimeout(() => {
+                    const mainScrollContainer =
+                        scrollParent.value ||
+                        document.querySelector('.main-scroll-area');
+
+                    if (
+                        mainScrollContainer &&
+                        sidebarRefs.value &&
+                        newProviderName &&
+                        targetIndex !== -1
+                    ) {
+                        if (sidebarRefs.value[targetIndex]) {
+                            const targetElement =
+                                sidebarRefs.value[targetIndex];
+
+                            if (targetElement) {
+                                const sidebarContainer =
+                                    targetElement.closest('.overflow-y-auto');
+                                const maxScroll = Math.max(
+                                    0,
+                                    sidebarContainer.scrollHeight -
+                                        sidebarContainer.clientHeight
+                                );
+
+                                let finalScrollTop = 0; // 預設滾動到頂部
+
+                                if (maxScroll === 0) {
+                                    // sidebar 沒有滾動空間，檢查目標元素位置
+                                    const targetRect =
+                                        targetElement.getBoundingClientRect();
+                                    const viewportHeight = window.innerHeight;
+
+                                    // 如果目標元素在視窗下半部，直接滾動到合適位置
+                                    if (targetRect.top > viewportHeight * 0.6) {
+                                        finalScrollTop = Math.min(
+                                            100,
+                                            targetRect.top -
+                                                viewportHeight * 0.4
+                                        );
+                                    }
+                                }
+
+                                // 一次性滾動到最終位置
+                                mainScrollContainer.scrollTo({
+                                    top: finalScrollTop,
+                                    behavior: 'smooth'
+                                });
+
+                                setTimeout(() => {
+                                    // 如果 sidebar 有滾動空間，再處理 sidebar 滾動
+                                    if (maxScroll > 0) {
+                                        const targetRect =
+                                            targetElement.getBoundingClientRect();
+                                        const containerRect =
+                                            sidebarContainer.getBoundingClientRect();
+                                        const relativeTop =
+                                            targetRect.top - containerRect.top;
+
+                                        const targetScrollTop =
+                                            sidebarContainer.scrollTop +
+                                            relativeTop -
+                                            containerRect.height / 2 +
+                                            targetRect.height / 2;
+                                        const finalSidebarScrollTop = Math.min(
+                                            Math.max(0, targetScrollTop),
+                                            maxScroll
+                                        );
+
+                                        sidebarContainer.scrollTo({
+                                            top: finalSidebarScrollTop,
+                                            behavior: 'smooth'
+                                        });
+                                    }
+                                }, 150);
+                            }
+                        }
+                    }
+                }, 50);
+            }
+
             if (newType && newProviderName) {
                 const active = currentSideMenu.value.find(
-                    (s) => s.type === newType && s.type_name === newProviderName
+                    (s) => s.type_name === newProviderName
                 );
 
                 if (active) {
                     activeGameType.value = active;
-                    scrollToTop();
+                    // activeGameType 更新後，主內容滾動已經在上面處理了
                 }
             }
         },
         { flush: 'post' } // 在 DOM 更新後執行
     );
 
+    // 暫時禁用這些 watcher 來診斷滾動問題
     watch(() => activeTopTab.value, handleTopTabChange, { flush: 'post' });
 
     watch(() => isInProviderMenu.value, handleProviderModeChange, {
@@ -589,10 +823,13 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
         hotGameList,
         isInIndex,
         initialize,
+        handleSidebarClick,
         handleSearch,
         scrollToTop,
         goBack,
+        goIndex,
         getAllGame,
+        isActive,
         goToGame
     };
 }

@@ -31,8 +31,10 @@ const clubItem = computed(() => {
     if (!hasClub.value) {
         return {
             text: '我的',
-            content: defineAsyncComponent(
-                () => import('@/components/play-now/mine/Mine.vue')
+            content: markRaw(
+                defineAsyncComponent(
+                    () => import('@/components/play-now/mine/Mine.vue')
+                )
             ),
             title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
             defaultActiveIndex: 0,
@@ -63,7 +65,8 @@ const clubItem = computed(() => {
             )
         ),
         defaultActiveIndex: 0,
-        vip: 0
+        vip: 0,
+        icon: new URL('@/assets/images/play-now/club.webp', import.meta.url)
     };
 });
 
