@@ -5,9 +5,13 @@ export function TGLoginWidget() {
         const currentUrl = new URL(window.location.href).href.toString();
         console.log(currentUrl);
         let url;
-        currentUrl.includes('play-now')
-            ? (url = 'telegram-login')
-            : (url = 'telegram-login');
+        if (currentUrl.includes('play-now')) {
+            url = 'telegram-login';
+            localStorage.setItem('isPlayNow', true);
+        } else {
+            url = 'telegram-login';
+            localStorage.setItem('isPlayNow', false);
+        }
         const windowHeight = 450;
         const windowWidth = 450;
         const left = (screen.width - windowWidth) / 2;
