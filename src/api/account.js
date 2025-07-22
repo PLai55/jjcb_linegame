@@ -36,21 +36,6 @@ export const lineAuth = async () => {
     window.location.href = loginUrl;
 };
 
-export const TelegramAuth = () => {
-    const botId = 7813707382;
-    const redirectUri = encodeURIComponent(
-        'https://domain.com/api/telegram-auth-callback'
-    ); // 後端 callback url網址將帶入登入驗證成功後user資訊參數
-
-    const openTelegramLogin = () => {
-        const url = `https://oauth.telegram.org/auth?bot_id=${botId}&origin=${location.origin}&embed=0&request_access=write&redirect_uri=${redirectUri}`;
-        window.open(url, '_blank', 'width=500,height=500');
-    };
-    return {
-        openTelegramLogin
-    };
-};
-
 export const getLineToken = async (params) => {
     return fetchService.post('https://api.line.me/oauth2/v2.1/token', params, {
         headers: {

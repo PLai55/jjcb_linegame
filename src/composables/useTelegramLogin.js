@@ -2,10 +2,14 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useGtm } from '@gtm-support/vue-gtm';
 import { useRoute } from 'vue-router';
 import { telegramLogin } from '@/api/account';
+import router from '@/router';
 
 export function useTelegramLogin() {
     const route = useRoute();
     const uStore = useUserInfoStore();
+
+    // 判斷目前是由play-now或是officail登入
+    const currentUrl = new URL(window.location.href).href.toString();
 
     const handleTelegramLogin = async (userProfile) => {
         // 廣告來源
@@ -23,7 +27,11 @@ export function useTelegramLogin() {
 
         try {
             const res = await telegramLogin(payload);
-            if (res.data.data) {
+            if (currentUrl.includes('play-now') && res.data.data) {
+                uStore.setLineProfile(res.data.data);
+                uStore.isLoggin = true;
+                router.push('/play-now/lobby');
+            } else {
                 uStore.setOfficialProfile(res.data.data);
                 uStore.isLoggin = true;
             }
