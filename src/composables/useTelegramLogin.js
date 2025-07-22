@@ -7,7 +7,6 @@ import router from '@/router';
 export function useTelegramLogin() {
     const route = useRoute();
     const uStore = useUserInfoStore();
-
     const handleTelegramLogin = async (userProfile, isPlayNow) => {
         // 廣告來源
         const utmParams = {

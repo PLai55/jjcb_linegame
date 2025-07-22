@@ -5,11 +5,9 @@ import { useTelegramLogin } from '@/api/useTelegramLogin.js';
 const { handleTelegramLogin } = useTelegramLogin();
 const telegramWidgetRef = useTemplateRef('telegramWidget');
 onMounted(() => {
-    const currentUrl = new URL(window.location.href).href.toString();
+    let isPlayNow = localStorage.getItem('isPlayNow');
     window.onTelegramAuth = function (user) {
-        currentUrl.includes('play-now')
-            ? handleTelegramLogin(user, true)
-            : handleTelegramLogin(user, false);
+        handleTelegramLogin(user, isPlayNow);
     };
     const script = document.createElement('script');
     script.src = 'https://telegram.org/js/telegram-widget.js?22';
