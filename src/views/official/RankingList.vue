@@ -6,7 +6,7 @@ import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';
-import { format } from 'date-fns';
+import { format, subDays } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import {
     computed,
@@ -173,7 +173,7 @@ const rankListData = ref([]);
 const myRankData = ref([]);
 const activeWeek = ref('本週');
 const currentStep = ref(null);
-const weekTimeSepc = ref(new Date());
+const weekTimeSepc = ref(new Date(subDays(new Date(), 1))); // 若activeTab為常勝榜或富豪榜時，需要抓取前一天的stepTimeSepc
 const stepTimeSepc = ref(new Date());
 
 const isButtonDisable = computed(() => reminderTime.value > 0);
@@ -190,7 +190,7 @@ const changeWeek = (type) => {
         weekTimeSepc.value = getLastWeekSunday(new Date());
         activeWeek.value = '上週';
     } else {
-        weekTimeSepc.value = new Date();
+        weekTimeSepc.value = subDays(new Date(), 1);
         activeWeek.value = '本週';
     }
 };
@@ -201,9 +201,15 @@ const getTimeSpace = () => {
 
     let endTime;
     if (isExpired) {
+        // 若活動過期後，該階段stepTimeSepc為該階段的endTime
         endTime = new Date(eventPhase[index].endTime);
     } else {
-        endTime = new Date();
+        // 若活動未過期，判斷目前是否為該階段的startTime。是，stepTimeSepc為當天日期，否，為當天日期減一天。
+        endTime =
+            format(new Date(), 'yyyyMMdd') ===
+            format(eventPhase[index + 1].startTime, 'yyyyMMdd')
+                ? new Date(eventPhase[index + 1].startTime)
+                : subDays(new Date(), 1);
     }
 
     stepTimeSepc.value = endTime;
