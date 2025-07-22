@@ -38,16 +38,18 @@ const isMoreButtonShow = computed(() => {
     }
 });
 
+const count = computed(() => (props.isSearch ? 16 : 15));
+
 const showCount = ref(props.isSearch ? 16 : 15);
 const showMore = () => {
     if (props.filterList.length !== 0) {
         showCount.value = Math.min(
-            showCount.value + showCount.value,
+            showCount.value + count.value,
             props.filterList.length
         );
     } else {
         showCount.value = Math.min(
-            showCount.value + showCount.value,
+            showCount.value + count.value,
             props.gameList.length
         );
     }

@@ -33,6 +33,7 @@ const {
     noSearchResult,
     originGameList,
     recentGameList,
+    favoriteGameList,
     filterGameList,
     providerMenuList,
     activeGameType,
@@ -231,20 +232,18 @@ onBeforeUnmount(() => {
                             />
                         </div>
                     </div>
-                    <template v-if="isInProviderMenu">
-                        <Teleport to=".game-menu-back">
-                            <img
-                                src="@/assets/images/play-now/return.png"
-                                alt="onBack"
-                                class="h-8 w-8 cursor-pointer"
-                                @click="goBack"
-                            />
-                        </Teleport>
-                    </template>
                 </div>
             </template>
         </div>
     </div>
+    <template v-if="isInProviderMenu">
+        <img
+            src="@/assets/images/play-now/return.png"
+            alt="onBack"
+            class="h-8 w-8 cursor-pointer absolute left-2 bottom-20"
+            @click="goBack"
+        />
+    </template>
     <div class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20">
         <div class="flex flex-col gap-y-4 items-end" v-show="isInIndex">
             <OpenMoneyTree />

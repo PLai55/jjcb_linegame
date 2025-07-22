@@ -51,7 +51,7 @@ const clubItem = computed(() => {
             title: ['我的公會', '公會說明'],
             defaultActiveIndex: 0,
             vip: 0,
-            icon: new URL('@/assets/images/play-now/user.webp', import.meta.url)
+            icon: new URL('@/assets/images/play-now/club.webp', import.meta.url)
         };
     }
 
