@@ -1,5 +1,5 @@
-let LoginWindow = null;
 export function TGLoginWidget() {
+    let LoginWindow = null;
     const openWidget = () => {
         const url = 'play-now/telegram-login';
         const windowHeight = 450;
