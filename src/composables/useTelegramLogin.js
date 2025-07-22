@@ -8,10 +8,7 @@ export function useTelegramLogin() {
     const route = useRoute();
     const uStore = useUserInfoStore();
 
-    // 判斷目前是由play-now或是officail登入
-    const currentUrl = new URL(window.location.href).href.toString();
-
-    const handleTelegramLogin = async (userProfile) => {
+    const handleTelegramLogin = async (userProfile, isPlayNow) => {
         // 廣告來源
         const utmParams = {
             utm_source: sessionStorage.getItem('utm_source'),
@@ -27,14 +24,19 @@ export function useTelegramLogin() {
 
         try {
             const res = await telegramLogin(payload);
-            if (currentUrl.includes('play-now') && res.data.data) {
-                uStore.setLineProfile(res.data.data);
-                uStore.isLoggin = true;
+            // play now登入下
+            if (isPlayNow && res.data.data) {
+                uStore.setOfficialProfile(res.data.data);
                 router.push('/play-now/lobby');
+                // official登入下
             } else {
                 uStore.setOfficialProfile(res.data.data);
                 uStore.isLoggin = true;
             }
+            localStorage.setItem(
+                'TGResponseData',
+                JSON.stringify(res.data.data)
+            );
 
             if (!import.meta.env.PROD) return;
             const { is_new } = res.data.data;

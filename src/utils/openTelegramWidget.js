@@ -1,5 +1,5 @@
+import router from '@/router';
 let LoginWindow = null;
-
 export function TGLoginWidget() {
     const openWidget = () => {
         const currentUrl = new URL(window.location.href).href.toString();
