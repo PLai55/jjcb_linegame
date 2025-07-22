@@ -29,6 +29,6 @@ onBeforeUnmount(() => {
 <template>
     <div
         ref="telegramWidget"
-        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full z-1"
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full flex justify-center bg-white"
     ></div>
 </template>

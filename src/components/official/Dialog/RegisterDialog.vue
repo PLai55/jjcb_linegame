@@ -4,6 +4,7 @@ import BaseDialog from './BaseDialog.vue';
 import { lineAuth } from '@/api/account';
 import TelegramLoginWidget from '@/components/data-entry/buttons/TelegramLoginWidget.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { openTGLoginWidget } from '@/utils/openTelegramWidget';
 
 const isOpen = defineModel();
 const uStore = useUserInfoStore();
@@ -32,19 +33,20 @@ watch(
                     </button>
                 </li>
                 <li>
-                    <div
-                        ref="telegramWidget"
+                    <button
                         class="relative flex gap-x-4 w-full z-0 cursor-pointer"
+                        @click="openTGLoginWidget"
                     >
-                        <!-- <img
+                        <img
                             src="@/assets/images/official/tg.webp"
                             alt="telegram login icon"
                         />
                         <span class="self-center text-xl text-gray-600">
                             Telegram
-                        </span> -->
-                        <TelegramLoginWidget />
-                    </div>
+                        </span>
+                    </button>
+                    <!-- 使用官方預設登入按鈕下 -->
+                    <!-- <TelegramLoginWidget /> -->
                 </li>
             </ul>
         </template>

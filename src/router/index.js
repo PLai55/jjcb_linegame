@@ -1,4 +1,5 @@
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { comment } from 'postcss';
 import { createRouter, createWebHistory } from 'vue-router';
 
 // Official 頁面的選單
@@ -119,6 +120,11 @@ export const playNowItem = [
         path: 'charge/wait-credit',
         name: 'charge-wait-credit',
         component: () => import('@/views/play-now/WaitCredit.vue')
+    },
+    {
+        path: 'telegram-login',
+        name: 'telegramLogin',
+        component: () => import('@/views/play-now/TelegramLogin.vue')
     }
 ];
 
