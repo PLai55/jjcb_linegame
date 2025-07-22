@@ -411,26 +411,44 @@ export function useGameManagement(scrollParent, providerMenuRefs) {
 
         // 如果在廠商選單模式，清除供應商選擇回到主大廳
         if (isInProviderMenu.value) {
+            // 保存當前廠商類型，用於滾動回到對應位置
+            const currentProviderType = activeProvider.value.type;
+            
             // 清除供應商選擇，回到主大廳
             Object.keys(activeProvider.value).forEach((key) => {
                 activeProvider.value[key] = null;
             });
 
-            // 重設遊戲類型為熱門
+            // 判斷原本的遊戲類型是否為熱門或體驗
+            const isHotOrExperience = [
+                constant.GameType.Hot,
+                constant.GameType.Experience
+            ].includes(activeGameType.value.type);
+
+            // 如果是熱門或體驗類型，重設為熱門，否則保持原類型
+            const prevGameType = isHotOrExperience
+                ? constant.GameType.Hot
+                : currentProviderType || activeGameType.value.type;
+
             activeGameType.value = {
                 type_name: '',
-                type: constant.GameType.Hot,
+                type: prevGameType,
                 menuLevel: 1
             };
 
             // 重設頁籤為熱門
             activeTopTab.value = constant.GameListTopTab.Hot;
 
-            // 滾動到頂部
-            scrollToTop();
+            // 如果不是熱門或體驗類型，滾動到對應的廠商位置
+            if (!isHotOrExperience && currentProviderType) {
+                await scrollToProviderMenu(currentProviderType);
+            } else {
+                scrollToTop();
+            }
             return;
         }
 
+        // 如果已在主大廳且不在搜尋模式，只需滾動到頂部
         if (!isInProviderMenu.value) {
             scrollToTop();
             // 如果當前在最近遊戲頁籤，重新更新最近遊戲列表
