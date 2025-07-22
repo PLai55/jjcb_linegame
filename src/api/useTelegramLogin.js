@@ -23,10 +23,11 @@ export function useTelegramLogin() {
 
         try {
             const res = await telegramLogin(payload);
-            if (res.data.data) {
-                uStore.setOfficialProfile(res.data.data);
-                uStore.isLoggin = true;
-            }
+            const resultData = res.data?.data;
+            if (!resultData) return;
+            localStorage.setItem('TGResponseData', JSON.stringify(resultData));
+            uStore.setOfficialProfile(resultData);
+            uStore.isLoggin = true;
 
             if (!import.meta.env.PROD) return;
             const { is_new } = res.data.data;
