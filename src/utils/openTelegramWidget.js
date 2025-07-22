@@ -1,23 +1,34 @@
+let LoginWindow = null;
+
 export function TGLoginWidget() {
-    let LoginWindow = null;
     const openWidget = () => {
         const url = 'play-now/telegram-login';
         const windowHeight = 450;
         const windowWidth = 450;
+
         const left = (screen.width - windowWidth) / 2;
-        const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=300,left=${left}`;
+        const top = (screen.height - windowHeight) / 2;
+        const options = `menubar=0,toolbar=0,resizable=1,scrollbars=1,width=${windowWidth},height=${windowHeight},top=${top},left=${left}`;
 
         if (LoginWindow && !LoginWindow.closed) {
-            // 如果視窗存在，直接聚焦
             LoginWindow.focus();
         } else {
-            // 如果視窗不存在或已關閉，重新打開並保存引用
-            LoginWindow = window.open(url, 'name=play-now', options);
+            LoginWindow = window.open(url, 'play-now', options);
+
+            // 若開啟失敗（可能被瀏覽器阻擋），避免後續錯誤
+            if (!LoginWindow) {
+                console.warn('無法開啟登入視窗');
+            }
         }
     };
+
     const closeWidget = () => {
-        LoginWindow.close();
+        if (LoginWindow && !LoginWindow.closed) {
+            LoginWindow.close();
+            LoginWindow = null;
+        }
     };
+
     return {
         openWidget,
         closeWidget

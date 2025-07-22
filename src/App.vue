@@ -23,6 +23,16 @@ const inPlayNowPage = computed(() => {
     );
 });
 
+window.addEventListener('storage', (e) => {
+    if (e.key === 'TGResponseData' && e.newValue) {
+        const data = JSON.parse(e.newValue);
+        const uStore = useUserInfoStore();
+        uStore.setOfficialProfile(data);
+        uStore.isLoggin = true;
+        localStorage.removeItem('TGResponseData');
+    }
+});
+
 const scrollToTop = () => {
     window.scrollTo({
         top: 0,
