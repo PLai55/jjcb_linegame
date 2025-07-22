@@ -23,7 +23,6 @@ watch(
     () => uStore.isLoggin,
     (newVal) => {
         if (newVal) {
-            isOpen.value = false;
             closeWidget();
         }
     }
