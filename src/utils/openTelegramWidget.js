@@ -3,10 +3,11 @@ let LoginWindow = null;
 export function TGLoginWidget() {
     const openWidget = () => {
         const currentUrl = new URL(window.location.href).href.toString();
+        console.log(currentUrl);
         let url;
         currentUrl.includes('play-now')
             ? (url = 'telegram-login')
-            : (url = 'play-now/telegram-login');
+            : (url = 'telegram-login');
         const windowHeight = 450;
         const windowWidth = 450;
         const left = (screen.width - windowWidth) / 2;

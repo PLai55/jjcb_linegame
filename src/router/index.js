@@ -85,6 +85,11 @@ export const officialOthers = [
         path: '/personal-center',
         name: 'personal-center',
         component: () => import('@/views/official/PersonalCenter.vue')
+    },
+    {
+        path: 'telegram-login',
+        name: 'telegramLogin',
+        component: () => import('@/views/play-now/TelegramLogin.vue')
     }
 ];
 
@@ -123,7 +128,7 @@ export const playNowItem = [
     },
     {
         path: 'telegram-login',
-        name: 'telegramLogin',
+        name: 'playNowTelegramLogin',
         component: () => import('@/views/play-now/TelegramLogin.vue')
     }
 ];

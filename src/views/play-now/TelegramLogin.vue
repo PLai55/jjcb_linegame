@@ -1,5 +1,9 @@
 <script setup>
 import TelegramLoginWidget from '@/components/data-entry/buttons/TelegramLoginWidget.vue';
+import { onMounted } from 'vue';
+onMounted(() => {
+    console.log(new URL(window.location.href).href.toString());
+});
 </script>
 <template>
     <div
