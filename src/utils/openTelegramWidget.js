@@ -4,7 +4,7 @@ export function TGLoginWidget() {
         const url = 'play-now/telegram-login';
         const windowHeight = 450;
         const windowWidth = 450;
-        const left = 300;
+        const left = (screen.width - windowWidth) / 2;
         const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=300,left=${left}`;
 
         if (LoginWindow && !LoginWindow.closed) {
