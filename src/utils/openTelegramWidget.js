@@ -8,9 +8,11 @@ export function TGLoginWidget() {
         if (currentUrl.includes('play-now')) {
             url = 'telegram-login';
             localStorage.setItem('isPlayNow', true);
+            console.log(localStorage.getItem('isPlayNow'));
         } else {
             url = 'telegram-login';
             localStorage.setItem('isPlayNow', false);
+            console.log(localStorage.getItem('isPlayNow'));
         }
         const windowHeight = 450;
         const windowWidth = 450;

@@ -5,7 +5,7 @@ import { useTelegramLogin } from '@/api/useTelegramLogin.js';
 const { handleTelegramLogin } = useTelegramLogin();
 const telegramWidgetRef = useTemplateRef('telegramWidget');
 onMounted(() => {
-    let isPlayNow = localStorage.getItem('isPlayNow');
+    let isPlayNow = JSON.parse(localStorage.getItem('isPlayNow'));
     window.onTelegramAuth = function (user) {
         handleTelegramLogin(user, isPlayNow);
     };
