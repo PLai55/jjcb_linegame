@@ -6,7 +6,28 @@ import { useUTMSource } from '@/composables/useUTMSource';
 import { getUserDevice } from '@/utils/common';
 import liff from '@line/liff';
 import { Headset } from 'lucide-vue-next';
-import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
+import {
+    defineAsyncComponent,
+    onMounted,
+    provide,
+    ref,
+    shallowRef,
+    watch
+} from 'vue';
+import { TGLoginWidget } from '@/utils/openTelegramWidget';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+const { openWidget, closeWidget } = TGLoginWidget();
+const uStore = useUserInfoStore();
+watch(
+    () => uStore.isLoggin,
+    (newVal) => {
+        if (newVal) {
+            isOpen.value = false;
+            closeWidget();
+        }
+    }
+);
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 const { handleLogin } = useLineLogin();
@@ -98,7 +119,7 @@ if (isMobile && !liff.isInClient()) {
                 <button type="button" class="w-2/3" @click="handleLogin">
                     <img src="@/assets/images/play-now/line.webp" alt="" />
                 </button>
-                <button type="button" class="w-2/3">
+                <button type="button" class="w-2/3" @click="openWidget">
                     <img src="@/assets/images/play-now/tg.webp" alt="" />
                 </button>
             </div>
