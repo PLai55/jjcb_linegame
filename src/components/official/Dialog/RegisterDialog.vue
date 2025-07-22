@@ -1,11 +1,11 @@
 <script setup>
-import { nextTick, onMounted, ref, watch } from 'vue';
+import { watch } from 'vue';
 import BaseDialog from './BaseDialog.vue';
 import { lineAuth } from '@/api/account';
-import TelegramLoginWidget from '@/components/data-entry/buttons/TelegramLoginWidget.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { openTGLoginWidget } from '@/utils/openTelegramWidget';
+import { TGLoginWidget } from '@/utils/openTelegramWidget';
 
+const { openWidget, closeWidget } = TGLoginWidget();
 const isOpen = defineModel();
 const uStore = useUserInfoStore();
 watch(
@@ -13,6 +13,7 @@ watch(
     (newVal) => {
         if (newVal) {
             isOpen.value = false;
+            closeWidget();
         }
     }
 );
@@ -35,7 +36,7 @@ watch(
                 <li>
                     <button
                         class="relative flex gap-x-4 w-full z-0 cursor-pointer"
-                        @click="openTGLoginWidget"
+                        @click="openWidget"
                     >
                         <img
                             src="@/assets/images/official/tg.webp"
