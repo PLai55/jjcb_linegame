@@ -174,7 +174,8 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
         scrollToTop();
         const isCollectOrRecent = [
             constant.GameListTopTab.Recent,
-            constant.GameListTopTab.Collect
+            constant.GameListTopTab.Collect,
+            constant.GameListTopTab.Hot
         ];
 
         if (isInProviderMenu.value && isCollectOrRecent.includes(newTab)) {
@@ -579,13 +580,7 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
             return activeGameType.value.type_name === game.type_name;
         }
 
-        // 主大廳模式下，如果當前有選中的廠商，高亮顯示對應的廠商類型
-        if (activeProvider.value && activeProvider.value.type) {
-            return game.type === activeProvider.value.type;
-        }
-
-        // 預設選中狀態
-        return activeGameType.value.type_name === game.type_name;
+        return false;
     };
 
     const handleSidebarClick = (g) => {
@@ -634,8 +629,16 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
     };
 
     const goIndex = () => {
+        if (isSoundsOpen.value) {
+            normalBtnSound.currentTime = 0;
+            normalBtnSound.play();
+        }
         activeGameType.value = sideMenuList.value[0];
         activeTopTab.value = constant.GameListTopTab.Hot;
+
+        Object.keys(activeProvider.value).forEach((key) => {
+            activeProvider.value[key] = null;
+        });
         scrollToTop();
     };
 
@@ -698,11 +701,9 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
                         const matchingProvider = currentSideMenu.value.find(
                             (menu) => menu.type_name === newProviderName
                         );
-
                         const targetProvider =
                             matchingProvider || currentSideMenu.value[0];
                         activeGameType.value = targetProvider;
-
                         // 滾動到選中的廠商位置
                         await nextTick();
                         setTimeout(() => {
