@@ -3,10 +3,12 @@ import { useGtm } from '@gtm-support/vue-gtm';
 import { useRoute } from 'vue-router';
 import { telegramLogin } from '@/api/account';
 import router from '@/router';
+import { showLoading, hideLoading } from '@/components/feedback/loadingService';
 
 export function useTelegramLogin() {
     const route = useRoute();
     const uStore = useUserInfoStore();
+    const gtm = useGtm();
 
     const handleTelegramLogin = async (telegramUserProfile, isPlayNow) => {
         showLoading();
