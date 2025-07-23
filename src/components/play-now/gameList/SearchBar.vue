@@ -114,7 +114,7 @@ watch(
 
 <template>
     <div
-        class="py-2 h-full w-full flex items-center sticky top-0 z-10 bg-[#fbfbfb]"
+        class="py-2 h-fit w-full flex items-center sticky top-0 z-20 bg-[#fbfbfb]"
     >
         <img
             v-show="isSearch"

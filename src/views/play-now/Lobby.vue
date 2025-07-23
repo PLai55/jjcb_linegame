@@ -120,12 +120,12 @@ onBeforeUnmount(() => {
 <style scoped>
 .lobby-wrapper {
     position: relative;
-    overflow: hidden;
+    /* overflow: hidden; */
     margin: 0 auto;
-    display: flex;
+    /* display: flex;
     justify-content: center;
     align-items: center;
-    flex-direction: column;
+    flex-direction: column; */
     text-align: center;
     background: #fbfbfb;
 }

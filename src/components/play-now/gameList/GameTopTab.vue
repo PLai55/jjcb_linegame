@@ -64,10 +64,7 @@ const changeTab = (type) => {
 };
 </script>
 <template>
-    <ul
-        class="flex justify-around items-center border-b bg-[#fbfbfb]"
-        :class="[props.isInProvideMenu ? 'sticky top-14 z-10' : '']"
-    >
+    <ul class="flex justify-around items-center border-b bg-[#fbfbfb]">
         <li
             v-for="(item, index) in tabs"
             :key="`gameTabIndex__${index}`"
