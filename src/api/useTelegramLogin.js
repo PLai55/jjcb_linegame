@@ -2,6 +2,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useGtm } from '@gtm-support/vue-gtm';
 import { useRoute } from 'vue-router';
 import { telegramLogin } from '@/api/account';
+import router from '@/router';
 
 export function useTelegramLogin() {
     const route = useRoute();
@@ -28,7 +29,7 @@ export function useTelegramLogin() {
             localStorage.setItem('TGResponseData', JSON.stringify(resultData));
             uStore.setOfficialProfile(resultData);
             uStore.isLoggin = true;
-
+            router.push('/play-now/lobby');
             if (!import.meta.env.PROD) return;
             const { is_new } = res.data.data;
 

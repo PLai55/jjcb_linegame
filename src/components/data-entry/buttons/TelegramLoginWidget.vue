@@ -31,5 +31,5 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-    <div ref="telegramWidget"></div>
+    <div ref="telegramWidget" class="flex justify-center px-8 py-6"></div>
 </template>
