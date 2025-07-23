@@ -30,7 +30,7 @@ const openWidget = () => {
         </template>
         <template #content>
             <ul
-                class="flex flex-wrap justify-center gap-6 px-8 py-4 items-center"
+                class="flex flex-wrap justify-center gap-6 px-8 py-4 items-center max-[540px]:justify-start"
             >
                 <li>
                     <button class="flex items-center gap-x-4" @click="lineAuth">
