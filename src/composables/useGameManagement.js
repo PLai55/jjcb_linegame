@@ -14,7 +14,11 @@ import {
 import { storeToRefs } from 'pinia';
 import { computed, nextTick, ref, shallowRef, watch } from 'vue';
 
-export function useGameManagement(gameContentRef, providerMenuRefs, sidebarRefs) {
+export function useGameManagement(
+    gameContentRef,
+    providerMenuRefs,
+    sidebarRefs
+) {
     const { officialProfile } = storeToRefs(useUserInfoStore());
 
     const isLoading = ref(false);
@@ -82,75 +86,22 @@ export function useGameManagement(gameContentRef, providerMenuRefs, sidebarRefs)
         }
     };
     // 滾動到指定的廠商選單
-    const scrollToProviderMenu = async (gameType, retryCount = 0) => {
+    const scrollToProviderMenu = async (gameType) => {
         const index = providerMenuList.value.findIndex(
             (menu) => menu.type === gameType
         );
+        if (index === -1 || !gameContentRef.value) return;
 
-        if (index !== -1) {
-            // 等待 DOM 更新完成
-            await nextTick();
+        await nextTick();
 
-            // 使用 requestAnimationFrame 確保渲染完成後再滾動
-            requestAnimationFrame(() => {
-                const gameContentArea = gameContentRef.value;
-                
-                if (!gameContentArea) return;
+        // 優先使用 ref 元素
+        const providerMenuRef = providerMenuRefs.value?.[index];
+        const targetElement = providerMenuRef?.menuRef;
 
-                const providerMenuRef = providerMenuRefs.value?.[index];
-                const el = providerMenuRef?.menuRef;
-
-                if (el && el.offsetParent !== null) {
-                    // 計算元素相對於 game-content-area 的位置
-                    const containerRect = gameContentArea.getBoundingClientRect();
-                    const elementRect = el.getBoundingClientRect();
-                    const scrollTop = gameContentArea.scrollTop;
-                    
-                    // 計算需要滾動的距離
-                    const targetScrollTop = scrollTop + (elementRect.top - containerRect.top);
-                    
-                    gameContentArea.scrollTo({
-                        top: targetScrollTop,
-                        behavior: 'smooth'
-                    });
-                    return;
-                }
-
-                // 備選方案：使用 DOM 查詢
-                const targetProvider = providerMenuList.value[index];
-                const allMenuItems = gameContentArea.querySelectorAll('.menu-item');
-
-                for (const item of allMenuItems) {
-                    const titleElement = item.querySelector('span');
-                    if (
-                        titleElement &&
-                        titleElement.textContent.includes(
-                            targetProvider.title
-                        ) &&
-                        item.offsetParent !== null
-                    ) {
-                        // 計算元素相對於 game-content-area 的位置
-                        const containerRect = gameContentArea.getBoundingClientRect();
-                        const elementRect = item.getBoundingClientRect();
-                        const scrollTop = gameContentArea.scrollTop;
-                        
-                        // 計算需要滾動的距離
-                        const targetScrollTop = scrollTop + (elementRect.top - containerRect.top);
-                        
-                        gameContentArea.scrollTo({
-                            top: targetScrollTop,
-                            behavior: 'smooth'
-                        });
-                        return;
-                    }
-                }
-
-                // 如果元素還沒準備好，重試幾次（最多3次）
-                if (retryCount < 3) {
-                    setTimeout(() => {
-                        scrollToProviderMenu(gameType, retryCount + 1);
-                    }, 50); // 增加重試間隔
-                }
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
             });
         }
     };
@@ -628,17 +579,20 @@ export function useGameManagement(gameContentRef, providerMenuRefs, sidebarRefs)
         if (targetIndex !== -1) {
             // 使用 requestAnimationFrame 確保 DOM 已更新
             requestAnimationFrame(() => {
-                const sidebarContainer = document.querySelector('.sidebar-menu');
+                const sidebarContainer =
+                    document.querySelector('.sidebar-menu');
 
                 if (sidebarContainer) {
                     const totalItems = currentSideMenu.value.length;
                     const halfPoint = Math.floor(totalItems / 2);
-                    
+
                     // 如果選中的項目超過一半，直接滾動到最底部
                     if (targetIndex > halfPoint) {
                         // 使用 setTimeout 確保內容已渲染完成
                         setTimeout(() => {
-                            const maxScrollTop = sidebarContainer.scrollHeight - sidebarContainer.clientHeight;
+                            const maxScrollTop =
+                                sidebarContainer.scrollHeight -
+                                sidebarContainer.clientHeight;
                             sidebarContainer.scrollTo({
                                 top: maxScrollTop,
                                 behavior: 'smooth'
@@ -722,9 +676,6 @@ export function useGameManagement(gameContentRef, providerMenuRefs, sidebarRefs)
                         // 滾動到選中的廠商位置
                         await nextTick();
                         setTimeout(() => {
-                            const gameEl =
-                                document.querySelector('.game-content-area');
-                            gameEl.scroll({ top: 0 });
                             scrollToSelectedSidebarItem(targetProvider);
                         }, 100);
                     }
