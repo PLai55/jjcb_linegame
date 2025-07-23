@@ -455,24 +455,6 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
         }
     };
 
-    // 滾動到頂部的統一函數
-    // const scrollBothToTop = () => {
-    //     if (scrollParent.value) {
-    //         scrollParent.value.scrollTo({
-    //             top: 0,
-    //             behavior: 'smooth'
-    //         });
-    //     }
-
-    //     const sidebarContainer = document.querySelector('.sidebar-menu');
-    //     if (sidebarContainer) {
-    //         sidebarContainer.scrollTo({
-    //             top: 0,
-    //             behavior: 'smooth'
-    //         });
-    //     }
-    // };
-
     // 返回主列表
     const goBack = async () => {
         if (isSoundsOpen.value) {
@@ -532,6 +514,24 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
         if (activeTopTab.value === constant.GameListTopTab.Recent) {
             updateRecentGameList();
         }
+    };
+
+    const goIndex = () => {
+        if (isSoundsOpen.value) {
+            normalBtnSound.currentTime = 0;
+            normalBtnSound.play();
+        }
+
+        if (isSearch.value) {
+            isSearch.value = false;
+        }
+        activeGameType.value = sideMenuList.value[0];
+        activeTopTab.value = constant.GameListTopTab.Hot;
+
+        Object.keys(activeProvider.value).forEach((key) => {
+            activeProvider.value[key] = null;
+        });
+        scrollToTop();
     };
 
     // 該類型的所有遊戲 - 從 BannerGameList 進入廠商模式
@@ -626,20 +626,6 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
                 inline: 'nearest'
             });
         }
-    };
-
-    const goIndex = () => {
-        if (isSoundsOpen.value) {
-            normalBtnSound.currentTime = 0;
-            normalBtnSound.play();
-        }
-        activeGameType.value = sideMenuList.value[0];
-        activeTopTab.value = constant.GameListTopTab.Hot;
-
-        Object.keys(activeProvider.value).forEach((key) => {
-            activeProvider.value[key] = null;
-        });
-        scrollToTop();
     };
 
     // 初始化
