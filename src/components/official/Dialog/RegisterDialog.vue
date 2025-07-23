@@ -18,6 +18,7 @@ watch(
     }
 );
 const openWidget = () => {
+    localStorage.setItem('isplaynow', 'false');
     isOpen.value = false;
     isTGLogin.value = !isTGLogin.value;
 };
