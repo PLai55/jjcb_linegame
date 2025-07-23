@@ -2,7 +2,7 @@
 import { useGameManagement } from '@/composables/useGameManagement';
 import { useLoading } from '@/composables/useLoading';
 import { usePoup } from '@/composables/usePopup';
-import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 import Banner from '@/components/play-now/Banner';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
@@ -18,12 +18,12 @@ import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 
 const gameContentRef = useTemplateRef('gameContentRef');
+const searchAreaRef = useTemplateRef('searchAreaRef');
 const providerMenuRefs = useTemplateRef('providerMenuRefs');
 const sidebarRefs = useTemplateRef('sidebarRefs');
 
 const isTeleportLogoReady = ref(false);
 const showGoTop = ref(false);
-const sidebarHeight = ref('calc(100vh - 120px)');
 
 const { registerChild, setChildLoaded, setLoaded } = useLoading('main', emit);
 const { open } = usePoup();
@@ -55,7 +55,9 @@ const {
 } = useGameManagement(gameContentRef, providerMenuRefs, sidebarRefs);
 
 const handleScroll = () => {
-    if (gameContentRef.value) {
+    if (isSearch.value && searchAreaRef.value) {
+        showGoTop.value = searchAreaRef.value.scrollTop > 0;
+    } else if (gameContentRef.value) {
         showGoTop.value = gameContentRef.value.scrollTop > 0;
     }
 };
@@ -65,20 +67,13 @@ const handleScrollToTop = () => {
         normalBtnSound.currentTime = 0;
         normalBtnSound.play();
     }
-    scrollToTop();
-};
-
-const calculateSidebarHeight = () => {
-    // 計算sidebar的動態高度
-    // 考慮header高度、搜尋列高度、底部按鈕區域高度等
-    const headerHeight = 60; // 預估header高度
-    const searchBarHeight = isSearch.value ? 0 : 50; // 搜尋列高度
-    const bottomButtonsHeight = 100; // 底部按鈕區域高度（增加空間）
-    const padding = 70; // 額外padding（增加空間）
-
-    const totalOffset =
-        headerHeight + searchBarHeight + bottomButtonsHeight + padding;
-    sidebarHeight.value = `calc(100vh - ${totalOffset}px)`;
+    
+    // 根據當前模式選擇正確的滾動目標
+    if (isSearch.value && searchAreaRef.value) {
+        searchAreaRef.value.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+        scrollToTop();
+    }
 };
 
 onMounted(async () => {
@@ -95,17 +90,37 @@ onMounted(async () => {
     if (gameContentRef.value) {
         gameContentRef.value.addEventListener('scroll', handleScroll);
     }
+    if (searchAreaRef.value) {
+        searchAreaRef.value.addEventListener('scroll', handleScroll);
+    }
     registerChild('banner');
-
-    // 初始化sidebar高度
-    calculateSidebarHeight();
-
     // initialize 完成後通知 loading 系統
     setLoaded();
 });
 
+// 監聽搜尋狀態變化，更新滾動事件監聽
+watch(isSearch, async (newValue) => {
+    await nextTick();
+    if (newValue && searchAreaRef.value) {
+        searchAreaRef.value.addEventListener('scroll', handleScroll);
+    } else if (!newValue) {
+        // 從搜尋模式返回大廳時，重新為gameContentRef添加滾動監聽
+        if (gameContentRef.value) {
+            gameContentRef.value.removeEventListener('scroll', handleScroll);
+            gameContentRef.value.addEventListener('scroll', handleScroll);
+            // 立即檢查當前滾動位置並更新showGoTop狀態
+            showGoTop.value = gameContentRef.value.scrollTop > 0;
+        }
+    }
+});
+
 onBeforeUnmount(() => {
-    gameContentRef.value.removeEventListener('scroll', handleScroll);
+    if (gameContentRef.value) {
+        gameContentRef.value.removeEventListener('scroll', handleScroll);
+    }
+    if (searchAreaRef.value) {
+        searchAreaRef.value.removeEventListener('scroll', handleScroll);
+    }
 });
 </script>
 <template>
@@ -130,7 +145,12 @@ onBeforeUnmount(() => {
         @search="handleSearch"
     />
     <div class="w-full px-2 pb-20">
-        <div v-if="isSearch">
+        <div
+            v-if="isSearch"
+            class="overflow-y-auto pb-8"
+            :style="{ height: 'calc(100vh - 350px)' }"
+            ref="searchAreaRef"
+        >
             <div class="flex items-center gap-x-4">
                 <img src="@/assets/images/play-now/hot-game.png" alt="" />
                 <span class="text-gray-850">
@@ -173,8 +193,8 @@ onBeforeUnmount(() => {
                 </ul>
             </div>
             <div
-                class="game-content-area w-full flex-1 px-2 overflow-y-scroll"
-                :style="{ height: 'calc(100vh - 450px)' }"
+                class="game-content-area w-full flex-1 px-2 pb-8 overflow-y-scroll"
+                :style="{ height: 'calc(100vh - 400px)' }"
                 ref="gameContentRef"
             >
                 <div :class="[isInProviderMenu ? 'sticky top-0 z-10' : '']">

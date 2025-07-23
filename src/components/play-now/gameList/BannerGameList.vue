@@ -83,8 +83,3 @@ const handleSelect = (p) => {
     </div>
     <hr class="my-2" />
 </template>
-<style scoped>
-.menu-item {
-    scroll-margin-top: 60px;
-}
-</style>
