@@ -4,7 +4,9 @@ import { useRoute } from 'vue-router';
 import { telegramLogin } from '@/api/account';
 import router from '@/router';
 import { logout } from '@/api/account';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
+const uStore = useUserInfoStore();
 const handleLogout = async () => {
     try {
         const params = {
