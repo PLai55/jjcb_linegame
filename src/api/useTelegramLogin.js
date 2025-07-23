@@ -30,7 +30,6 @@ export function useTelegramLogin() {
             uStore.isLoggin = true;
             if (isPlayNow === 'true') {
                 router.push('/play-now/lobby');
-                uStore.isLoggin = false;
             }
             if (!import.meta.env.PROD) return;
             const { is_new } = res.data.data;
