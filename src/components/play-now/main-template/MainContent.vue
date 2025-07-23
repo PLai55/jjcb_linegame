@@ -17,12 +17,13 @@ import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 
-const scrollParent = useTemplateRef('scrollParent');
+const gameContentRef = useTemplateRef('gameContentRef');
 const providerMenuRefs = useTemplateRef('providerMenuRefs');
 const sidebarRefs = useTemplateRef('sidebarRefs');
 
 const isTeleportLogoReady = ref(false);
 const showGoTop = ref(false);
+const sidebarHeight = ref('calc(100vh - 120px)');
 
 const { registerChild, setChildLoaded, setLoaded } = useLoading('main', emit);
 const { open } = usePoup();
@@ -51,11 +52,11 @@ const {
     goIndex,
     getAllGame,
     handleSidebarClick
-} = useGameManagement(scrollParent, providerMenuRefs, sidebarRefs);
+} = useGameManagement(gameContentRef, providerMenuRefs, sidebarRefs);
 
 const handleScroll = () => {
-    if (scrollParent.value) {
-        showGoTop.value = scrollParent.value.scrollTop > 0;
+    if (gameContentRef.value) {
+        showGoTop.value = gameContentRef.value.scrollTop > 0;
     }
 };
 
@@ -65,6 +66,19 @@ const handleScrollToTop = () => {
         normalBtnSound.play();
     }
     scrollToTop();
+};
+
+const calculateSidebarHeight = () => {
+    // 計算sidebar的動態高度
+    // 考慮header高度、搜尋列高度、底部按鈕區域高度等
+    const headerHeight = 60; // 預估header高度
+    const searchBarHeight = isSearch.value ? 0 : 50; // 搜尋列高度
+    const bottomButtonsHeight = 100; // 底部按鈕區域高度（增加空間）
+    const padding = 70; // 額外padding（增加空間）
+
+    const totalOffset =
+        headerHeight + searchBarHeight + bottomButtonsHeight + padding;
+    sidebarHeight.value = `calc(100vh - ${totalOffset}px)`;
 };
 
 onMounted(async () => {
@@ -78,17 +92,20 @@ onMounted(async () => {
         isTeleportLogoReady.value = true;
     }
 
-    if (scrollParent.value) {
-        scrollParent.value.addEventListener('scroll', handleScroll);
+    if (gameContentRef.value) {
+        gameContentRef.value.addEventListener('scroll', handleScroll);
     }
     registerChild('banner');
+
+    // 初始化sidebar高度
+    calculateSidebarHeight();
 
     // initialize 完成後通知 loading 系統
     setLoaded();
 });
 
 onBeforeUnmount(() => {
-    scrollParent.value.removeEventListener('scroll', handleScroll);
+    gameContentRef.value.removeEventListener('scroll', handleScroll);
 });
 </script>
 <template>
@@ -102,164 +119,141 @@ onBeforeUnmount(() => {
             />
         </Teleport>
     </template>
-    <div
-        class="main-scroll-area w-full h-full overflow-x-hidden scroll-smooth"
-        ref="scrollParent"
-    >
-        <Banner
-            v-show="!isSearch"
-            @componentLoaded="setChildLoaded('banner')"
-        />
-        <div class="w-full px-2 pb-20">
-            <SearchBar
-                v-model:isSearch="isSearch"
-                v-model:gameName="gameName"
-                :is-empty="noSearchResult"
-                :is-searched="isSearched"
-                :is-in-provider-menu="isInProviderMenu"
-                :go-back="goBack"
-                @search="handleSearch"
+    <Banner v-show="!isSearch" @componentLoaded="setChildLoaded('banner')" />
+    <SearchBar
+        v-model:isSearch="isSearch"
+        v-model:gameName="gameName"
+        :is-empty="noSearchResult"
+        :is-searched="isSearched"
+        :is-in-provider-menu="isInProviderMenu"
+        :go-back="goBack"
+        @search="handleSearch"
+    />
+    <div class="w-full px-2 pb-20">
+        <div v-if="isSearch">
+            <div class="flex items-center gap-x-4">
+                <img src="@/assets/images/play-now/hot-game.png" alt="" />
+                <span class="text-gray-850">
+                    {{
+                        isSearched && !noSearchResult
+                            ? '不分類遊戲'
+                            : '熱門遊戲'
+                    }}
+                </span>
+            </div>
+            <GameList
+                :game-list="originGameList"
+                :filter-list="filterGameList"
+                :is-search="isSearch"
             />
-
-            <template v-if="isSearch">
-                <div>
-                    <div class="flex items-center gap-x-4">
-                        <img
-                            src="@/assets/images/play-now/hot-game.png"
-                            alt=""
-                        />
-                        <span class="text-gray-850">
-                            {{
-                                isSearched && !noSearchResult
-                                    ? '不分類遊戲'
-                                    : '熱門遊戲'
-                            }}
+        </div>
+        <div v-else class="w-full flex justify-between">
+            <div
+                class="sidebar-menu overflow-y-scroll pb-20"
+                :style="{ height: 'calc(100vh - 400px)' }"
+            >
+                <ul class="flex flex-col gap-y-4">
+                    <li
+                        v-for="(provider, index) in currentSideMenu"
+                        :key="`gameTypeIndex__${index}`"
+                        ref="sidebarRefs"
+                        class="bg text-gray-850 w-20 flex flex-col items-center border rounded-lg p-0.5 shadow-md cursor-pointer"
+                        :class="[
+                            isActive(provider)
+                                ? 'bg-active text-[#CA3045]'
+                                : 'bg text-gray-850'
+                        ]"
+                        @click="handleSidebarClick(provider)"
+                    >
+                        <img :src="provider.type_pic" alt="" class="h-8" />
+                        <span class="tracking-wider">
+                            {{ provider.type_name.toUpperCase() }}
                         </span>
-                    </div>
-                    <GameList
-                        :game-list="originGameList"
-                        :filter-list="filterGameList"
-                        :is-search="isSearch"
+                    </li>
+                </ul>
+            </div>
+            <div
+                class="game-content-area w-full flex-1 px-2 overflow-y-scroll"
+                :style="{ height: 'calc(100vh - 450px)' }"
+                ref="gameContentRef"
+            >
+                <div :class="[isInProviderMenu ? 'sticky top-0 z-10' : '']">
+                    <GameTopTab
+                        v-model="activeTopTab"
+                        :is-in-provide-menu="isInProviderMenu"
+                        :scroll-to-top="scrollToTop"
+                        :active-game-type="activeGameType.type"
                     />
                 </div>
-            </template>
-            <template v-else>
-                <div class="w-full flex justify-between">
-                    <div
-                        class="sidebar-menu sticky top-16 h-[calc(100vh-200px)] overflow-y-auto pb-10"
+                <div ref="game-list-area" class="">
+                    <!-- TODO V2.0製作 收藏遊戲 -->
+                    <template
+                        v-if="activeTopTab === constant.GameListTopTab.Collect"
                     >
-                        <ul class="flex flex-col gap-y-4">
-                            <li
-                                v-for="(provider, index) in currentSideMenu"
-                                :key="`gameTypeIndex__${index}`"
-                                ref="sidebarRefs"
-                                class="bg text-gray-850 w-20 flex flex-col items-center border rounded-lg p-0.5 shadow-md cursor-pointer"
-                                :class="[
-                                    isActive(provider)
-                                        ? 'bg-active text-[#CA3045]'
-                                        : 'bg text-gray-850'
-                                ]"
-                                @click="handleSidebarClick(provider)"
-                            >
-                                <img
-                                    :src="provider.type_pic"
-                                    alt=""
-                                    class="h-8"
-                                />
-                                <span class="tracking-wider">
-                                    {{ provider.type_name.toUpperCase() }}
-                                </span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="w-full flex-1 px-2">
-                        <div class="game-content-area">
-                            <GameTopTab
-                                v-model="activeTopTab"
-                                :is-in-provide-menu="isInProviderMenu"
-                                :scroll-to-top="scrollToTop"
-                                :active-game-type="activeGameType.type"
+                        <div class="py-2 flex flex-col items-center">
+                            <img
+                                src="@/assets/images/play-now/game.png"
+                                alt="Game"
+                                class="w-20"
                             />
-                            <!-- TODO V2.0製作 收藏遊戲 -->
-                            <template
-                                v-if="
-                                    activeTopTab ===
-                                    constant.GameListTopTab.Collect
-                                "
-                            >
-                                <div class="py-2 flex flex-col items-center">
-                                    <img
-                                        src="@/assets/images/play-now/game.png"
-                                        alt="Game"
-                                        class="w-20"
-                                    />
-                                    <span class="text-gray-450">敬請期待</span>
-                                </div>
-                            </template>
-                            <!-- 最近遊戲 -->
-                            <template
-                                v-else-if="
-                                    activeTopTab ===
-                                    constant.GameListTopTab.Recent
-                                "
-                            >
-                                <div
-                                    v-if="!isInProviderMenu"
-                                    class="flex justify-between items-center py-2"
-                                >
-                                    <div class="flex items-center gap-x-2">
-                                        <img
-                                            src="@/assets/images/play-now/hot-game.png"
-                                            alt="Game"
-                                        />
-                                        <span class="text-gray-850">
-                                            不分類遊戲
-                                        </span>
-                                    </div>
-                                    <div>
-                                        {{ recentGameList.length }}/{{
-                                            constant.MaxRecentCount
-                                        }}
-                                    </div>
-                                </div>
-                                <GameList :game-list="recentGameList" />
-                            </template>
-
-                            <!-- 熱門遊戲 -->
-                            <template
-                                v-else-if="
-                                    activeTopTab === constant.GameListTopTab.Hot
-                                "
-                            >
-                                <GameList :game-list="hotGameList" />
-                            </template>
-
-                            <!-- 其他分類 -->
-                            <template v-else>
-                                <GameList :game-list="currentGameList" />
-                            </template>
-                            <hr class="my-2" />
-                            <div v-show="!isInProviderMenu">
-                                <BannerGameList
-                                    v-for="(
-                                        provider, index
-                                    ) in providerMenuList"
-                                    :menu="provider"
-                                    :key="`providerMenuIndex__${index}`"
-                                    ref="providerMenuRefs"
-                                    @select="
-                                        (newProvider) =>
-                                            (activeProvider = {
-                                                ...newProvider
-                                            })
-                                    "
-                                    @select-all="getAllGame"
+                            <span class="text-gray-450">敬請期待</span>
+                        </div>
+                    </template>
+                    <!-- 最近遊戲 -->
+                    <template
+                        v-else-if="
+                            activeTopTab === constant.GameListTopTab.Recent
+                        "
+                    >
+                        <div
+                            v-if="!isInProviderMenu"
+                            class="flex justify-between items-center py-2"
+                        >
+                            <div class="flex items-center gap-x-2">
+                                <img
+                                    src="@/assets/images/play-now/hot-game.png"
+                                    alt="Game"
                                 />
+                                <span class="text-gray-850">不分類遊戲</span>
+                            </div>
+                            <div>
+                                {{ recentGameList.length }}/{{
+                                    constant.MaxRecentCount
+                                }}
                             </div>
                         </div>
+                        <GameList :game-list="recentGameList" />
+                    </template>
+
+                    <!-- 熱門遊戲 -->
+                    <template
+                        v-else-if="activeTopTab === constant.GameListTopTab.Hot"
+                    >
+                        <GameList :game-list="hotGameList" />
+                    </template>
+
+                    <!-- 其他分類 -->
+                    <template v-else>
+                        <GameList :game-list="currentGameList" />
+                    </template>
+                    <hr class="my-2" />
+                    <div v-show="!isInProviderMenu">
+                        <BannerGameList
+                            v-for="(provider, index) in providerMenuList"
+                            :menu="provider"
+                            :key="`providerMenuIndex__${index}`"
+                            ref="providerMenuRefs"
+                            @select="
+                                (newProvider) =>
+                                    (activeProvider = {
+                                        ...newProvider
+                                    })
+                            "
+                            @select-all="getAllGame"
+                        />
                     </div>
                 </div>
-            </template>
+            </div>
         </div>
     </div>
     <template v-if="isInProviderMenu">
