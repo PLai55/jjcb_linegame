@@ -28,7 +28,7 @@ export function useTelegramLogin() {
             if (!resultData) return;
             localStorage.setItem('TGResponseData', JSON.stringify(resultData));
             uStore.setOfficialProfile(resultData);
-            uStore.isLoggin = true;
+            // uStore.isLoggin = true;
             router.push('/play-now/lobby');
             if (!import.meta.env.PROD) return;
             const { is_new } = res.data.data;
