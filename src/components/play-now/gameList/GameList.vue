@@ -30,6 +30,12 @@ const visibleList = computed(() => {
     }
 });
 
+const totalLength = computed(() =>
+    props.filterList.length !== 0
+        ? props.filterList.length
+        : props.gameList.length
+);
+
 const isMoreButtonShow = computed(() => {
     if (props.filterList.length !== 0) {
         return props.filterList.length > showCount.value;
@@ -97,7 +103,7 @@ const gameClick = async (game) => {
             v-if="isMoreButtonShow"
             class="flex justify-center items-center gap-x-4"
         >
-            <p>{{ showCount }}/{{ props.gameList.length }}</p>
+            <p>{{ showCount }}/{{ totalLength }}</p>
             <img
                 src="@/assets/images/play-now/show-more.png"
                 alt=""

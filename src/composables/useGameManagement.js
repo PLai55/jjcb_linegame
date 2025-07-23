@@ -71,7 +71,7 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
                         ? constant.GameType.All
                         : newGame.type;
                 await getGameList(type);
-                scrollToTop(); // 註解避免衝突
+                scrollToTop();
             } else {
                 activeTopTab.value = constant.GameListTopTab.Hot;
                 await scrollToProviderMenu(newGame.type);
@@ -171,11 +171,10 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
     };
 
     const handleTopTabChange = (newTab) => {
-        scrollToTop();
+        // scrollToTop();
         const isCollectOrRecent = [
             constant.GameListTopTab.Recent,
-            constant.GameListTopTab.Collect,
-            constant.GameListTopTab.Hot
+            constant.GameListTopTab.Collect
         ];
 
         if (isInProviderMenu.value && isCollectOrRecent.includes(newTab)) {
@@ -195,6 +194,7 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
         if (activeTopTab.value === constant.GameListTopTab.Recent) {
             updateRecentGameList();
         }
+        scrollToTop();
     };
 
     // 是否處於單一遊戲供應商的檢視模式
@@ -250,10 +250,10 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
     const currentGameList = computed(() => {
         if (isInProviderMenu.value) {
             return activeGameType.value.isAll
-                ? gameList.value.filter(
+                ? originGameList.value.filter(
                       (g) => g.type === activeGameType.value.type
                   )
-                : gameList.value.filter(
+                : originGameList.value.filter(
                       (g) =>
                           g.provider_name === activeGameType.value.type_name &&
                           g.type === activeGameType.value.type
@@ -267,30 +267,43 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
     const hotGameList = computed(() => {
         if (isInProviderMenu.value && !isSearch.value) {
             return [...currentGameList.value]
-                .filter((g) => g.type === activeGameType.value.type)
+                .filter(
+                    (g) => g.type === activeGameType.value.type && g.hot !== 0
+                )
                 .sort((a, b) => b.hot - a.hot);
         }
         return [...originGameList.value].sort((a, b) => b.hot - a.hot);
     });
 
     const scrollToTop = () => {
+        // 滾動主容器到頂部
         if (scrollParent.value) {
-            // iOS Safari 的強制滾動重置
             scrollParent.value.style.overflow = 'hidden';
             scrollParent.value.scrollTop = 0;
-            // 使用 requestAnimationFrame 確保滾動重置完成
             requestAnimationFrame(() => {
                 scrollParent.value.style.overflow = '';
                 scrollParent.value?.scrollTo({ top: 0, behavior: 'smooth' });
             });
         }
 
-        const sideBarEl = document.querySelector('.sidebar-menu');
-        if (sideBarEl) {
-            requestAnimationFrame(() => {
+        // 滾動 sidebar 和遊戲內容區域到頂部
+        requestAnimationFrame(() => {
+            const sideBarEl = document.querySelector('.sidebar-menu');
+            const gameContentEl = document.querySelector('.game-content-area');
+            const gameListEl = document.querySelector('.game-list');
+
+            if (sideBarEl) {
                 sideBarEl.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-        }
+            }
+
+            if (gameContentEl) {
+                gameContentEl.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            if (gameListEl) {
+                gameListEl.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
     };
 
     const handleSearch = (value) => {
@@ -592,10 +605,6 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
 
         // 如果在廠商模式下點擊特定廠商類別（不是廠商總覽），需要滾動到對應位置
         if (isInProviderMenu.value && g.menuLevel === 2 && !g.isAll) {
-            console.log(
-                'clicking specific provider category, scrolling to:',
-                g
-            );
             setTimeout(() => {
                 scrollToSelectedSidebarItem(g);
             }, 50);
@@ -618,13 +627,24 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
             sidebarRefs.value[targetIndex]
         ) {
             const targetElement = sidebarRefs.value[targetIndex];
+            const sidebarContainer = document.querySelector('.sidebar-menu');
 
-            // 滾動到目標元素
-            targetElement.scrollIntoView({
-                behavior: 'smooth',
-                block: 'center',
-                inline: 'nearest'
-            });
+            if (sidebarContainer && targetElement) {
+                // 計算目標元素相對於 sidebar 容器的位置
+                const containerRect = sidebarContainer.getBoundingClientRect();
+                const targetRect = targetElement.getBoundingClientRect();
+                const scrollTop = sidebarContainer.scrollTop;
+
+                // 計算需要滾動的距離
+                const targetOffsetTop =
+                    targetRect.top - containerRect.top + scrollTop;
+
+                // 滾動 sidebar 容器到目標位置
+                sidebarContainer.scrollTo({
+                    top: targetOffsetTop,
+                    behavior: 'smooth'
+                });
+            }
         }
     };
 
@@ -694,6 +714,9 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
                         // 滾動到選中的廠商位置
                         await nextTick();
                         setTimeout(() => {
+                            const gameEl =
+                                document.querySelector('.game-content-area');
+                            gameEl.scroll({ top: 0 });
                             scrollToSelectedSidebarItem(targetProvider);
                         }, 100);
                     }

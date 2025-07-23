@@ -102,10 +102,7 @@ onBeforeUnmount(() => {
             />
         </Teleport>
     </template>
-    <div
-        class="main-scroll-area w-full h-full overflow-x-hidden scroll-smooth"
-        ref="scrollParent"
-    >
+    <div class="w-full h-full flex flex-col overflow-y-auto" ref="scrollParent">
         <Banner
             v-show="!isSearch"
             @componentLoaded="setChildLoaded('banner')"
@@ -144,9 +141,9 @@ onBeforeUnmount(() => {
                 </div>
             </template>
             <template v-else>
-                <div class="w-full flex justify-between">
+                <div class="w-full h-full flex justify-between">
                     <div
-                        class="sidebar-menu sticky top-16 h-[calc(100vh-200px)] overflow-y-auto pb-10"
+                        class="sidebar-menu sticky top-0 h-[500px] overflow-y-auto pb-10"
                     >
                         <ul class="flex flex-col gap-y-4">
                             <li
@@ -172,14 +169,18 @@ onBeforeUnmount(() => {
                             </li>
                         </ul>
                     </div>
-                    <div class="w-full flex-1 px-2">
-                        <div class="game-content-area">
+                    <div
+                        class="game-content-area w-full flex-1 px-2 h-dvh overflow-auto"
+                    >
+                        <div class="sticky top-0 z-10">
                             <GameTopTab
                                 v-model="activeTopTab"
                                 :is-in-provide-menu="isInProviderMenu"
                                 :scroll-to-top="scrollToTop"
                                 :active-game-type="activeGameType.type"
                             />
+                        </div>
+                        <div class="top-14 h-full overflow-y-auto">
                             <!-- TODO V2.0製作 收藏遊戲 -->
                             <template
                                 v-if="
