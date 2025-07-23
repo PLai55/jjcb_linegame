@@ -3,6 +3,7 @@ import { useGtm } from '@gtm-support/vue-gtm';
 import { useRoute } from 'vue-router';
 import { telegramLogin } from '@/api/account';
 import router from '@/router';
+import { logout } from '@/api/account';
 
 const handleLogout = async () => {
     try {
