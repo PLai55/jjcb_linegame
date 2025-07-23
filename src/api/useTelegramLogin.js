@@ -8,7 +8,7 @@ export function useTelegramLogin() {
     const route = useRoute();
     const uStore = useUserInfoStore();
 
-    const handleTelegramLogin = async (userProfile) => {
+    const handleTelegramLogin = async (userProfile, isPlayNow) => {
         // 廣告來源
         const utmParams = {
             utm_source: sessionStorage.getItem('utm_source'),
@@ -29,7 +29,7 @@ export function useTelegramLogin() {
             localStorage.setItem('TGResponseData', JSON.stringify(resultData));
             uStore.setOfficialProfile(resultData);
             uStore.isLoggin = true;
-            router.push('/play-now/lobby');
+            if (isPlayNow === 'true') router.push('/play-now/lobby');
             if (!import.meta.env.PROD) return;
             const { is_new } = res.data.data;
 

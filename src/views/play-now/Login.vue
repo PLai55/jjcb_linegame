@@ -35,6 +35,7 @@ const openAdultAlert = () => {
 };
 
 const openTelegramWidget = () => {
+    localStorage.setItem('isplaynow', 'true');
     isOpen.value = true;
 };
 

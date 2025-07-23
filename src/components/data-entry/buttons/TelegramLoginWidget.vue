@@ -6,8 +6,8 @@ import { showLoading, hideLoading } from '@/components/feedback/loadingService';
 const { handleTelegramLogin } = useTelegramLogin();
 const telegramWidgetRef = useTemplateRef('telegramWidget');
 onMounted(() => {
-    let isPlayNow = JSON.parse(localStorage.getItem('isPlayNow'));
-    window.onTelegramAuth = function (user) {
+    let isPlayNow = localStorage.getItem('isPlayNow');
+    window.onTelegramAuth = function (user, isPlayNow) {
         handleTelegramLogin(user, isPlayNow);
     };
     showLoading();
