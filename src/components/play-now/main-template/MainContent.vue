@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
             <template v-else>
                 <div class="w-full h-full flex justify-between">
                     <div
-                        class="sidebar-menu sticky top-0 h-[500px] overflow-y-auto pb-10"
+                        class="sidebar-menu sticky top-0 h-[400px] overflow-y-auto pb-10"
                     >
                         <ul class="flex flex-col gap-y-4">
                             <li
@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
                         </ul>
                     </div>
                     <div
-                        class="game-content-area w-full flex-1 px-2 h-dvh overflow-auto"
+                        class="game-content-area w-full flex-1 px-2 h-full overflow-auto"
                     >
                         <div class="sticky top-0 z-10">
                             <GameTopTab
@@ -180,7 +180,9 @@ onBeforeUnmount(() => {
                                 :active-game-type="activeGameType.type"
                             />
                         </div>
-                        <div class="top-14 h-full overflow-y-auto">
+                        <div
+                            class="game-list-area top-14 h-full overflow-y-auto"
+                        >
                             <!-- TODO V2.0製作 收藏遊戲 -->
                             <template
                                 v-if="

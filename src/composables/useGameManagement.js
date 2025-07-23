@@ -290,7 +290,7 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
         requestAnimationFrame(() => {
             const sideBarEl = document.querySelector('.sidebar-menu');
             const gameContentEl = document.querySelector('.game-content-area');
-            const gameListEl = document.querySelector('.game-list');
+            const gameListEl = document.querySelector('.game-list-area');
 
             if (sideBarEl) {
                 sideBarEl.scrollTo({ top: 0, behavior: 'smooth' });
