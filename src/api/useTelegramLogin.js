@@ -4,6 +4,22 @@ import { useRoute } from 'vue-router';
 import { telegramLogin } from '@/api/account';
 import router from '@/router';
 
+const handleLogout = async () => {
+    try {
+        const params = {
+            amount_free: 0,
+            amount_pay: 0,
+            token: uStore.officialProfile.token,
+            trace_id: ''
+        };
+        await logout(params);
+        uStore.userLogout();
+        sessionStorage.removeItem('token');
+    } catch (err) {
+        console.error(err);
+    }
+};
+
 export function useTelegramLogin() {
     const route = useRoute();
     const uStore = useUserInfoStore();
@@ -31,6 +47,7 @@ export function useTelegramLogin() {
             uStore.isLoggin = true;
             if (isPlayNow === 'true') {
                 router.push('/play-now/lobby');
+                await handleLogout();
             }
             if (!import.meta.env.PROD) return;
             const { is_new } = res.data.data;
