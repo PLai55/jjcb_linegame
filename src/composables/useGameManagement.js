@@ -456,22 +456,22 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
     };
 
     // 滾動到頂部的統一函數
-    const scrollBothToTop = () => {
-        if (scrollParent.value) {
-            scrollParent.value.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        }
+    // const scrollBothToTop = () => {
+    //     if (scrollParent.value) {
+    //         scrollParent.value.scrollTo({
+    //             top: 0,
+    //             behavior: 'smooth'
+    //         });
+    //     }
 
-        const sidebarContainer = document.querySelector('.sidebar-menu');
-        if (sidebarContainer) {
-            sidebarContainer.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        }
-    };
+    //     const sidebarContainer = document.querySelector('.sidebar-menu');
+    //     if (sidebarContainer) {
+    //         sidebarContainer.scrollTo({
+    //             top: 0,
+    //             behavior: 'smooth'
+    //         });
+    //     }
+    // };
 
     // 返回主列表
     const goBack = async () => {
@@ -517,7 +517,7 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
             await nextTick();
             if (isHotOrExperience) {
                 // 熱門或體驗類型：滾動到頂部
-                setTimeout(scrollBothToTop, 50);
+                setTimeout(scrollToTop, 50);
             } else if (currentProviderType) {
                 // 其他類型：滾動到廠商位置
                 setTimeout(async () => {
@@ -528,7 +528,7 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
         }
 
         // 已在主大廳：滾動到頂部
-        scrollBothToTop();
+        scrollToTop();
         if (activeTopTab.value === constant.GameListTopTab.Recent) {
             updateRecentGameList();
         }
@@ -672,6 +672,7 @@ export function useGameManagement(scrollParent, providerMenuRefs, sidebarRefs) {
         noSearchResult.value = true;
         gameName.value = '';
         filterGameList.value = gameList.value;
+        scrollToTop();
     });
 
     watch(
