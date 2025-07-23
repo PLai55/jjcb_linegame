@@ -129,7 +129,7 @@ onActivated(() => {
         <Transition name="fade">
             <div
                 v-if="showRefreshTip"
-                class="absolute -bottom-10 right-2 cursor-pointer"
+                class="absolute -bottom-10 right-2 z-10 cursor-pointer"
                 @click="refreshCoin"
             >
                 <div
