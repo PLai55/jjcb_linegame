@@ -3,6 +3,7 @@ import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { useLocalStorage } from '@/composables/useLocalStorage';
+import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import {
@@ -554,10 +555,10 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
             return;
         }
 
-        // router.push({
-        //     name: 'game-iframe',
-        //     query: { id: game.id, screen: game.screen, type: game.type }
-        // });
+        router.push({
+            name: 'game-iframe',
+            query: { id: game.id, screen: game.screen, type: game.type }
+        });
     };
 
     const isActive = (game) => {
