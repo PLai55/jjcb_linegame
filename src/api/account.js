@@ -36,6 +36,20 @@ export const lineAuth = async () => {
     window.location.href = loginUrl;
 };
 
+export const TelegramAuth = () => {
+    const origin = window.location.origin;
+    const pathname = window.location.pathname;
+    const isPlayNow = pathname.includes('/play-now');
+    const baseRedirectUri = isPlayNow
+        ? `${origin}/play-now/telegram/callback`
+        : `${origin}/telegram/callback`;
+    console.log(baseRedirectUri);
+    const telegramBotId = import.meta.env.VITE_TELEGRAM_BOT_ID;
+    const telegramUrl = `https://oauth.telegram.org/auth?bot_id=${telegramBotId}&origin=${origin}&request_access=write&redirect_uri=${encodeURI(baseRedirectUri)}`;
+
+    window.open(telegramUrl, '_blank', 'width=500,height=600');
+};
+
 export const getLineToken = async (params) => {
     return fetchService.post('https://api.line.me/oauth2/v2.1/token', params, {
         headers: {
