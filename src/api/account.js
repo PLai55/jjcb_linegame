@@ -1,4 +1,5 @@
 import fetchService from '@/utils/fetchService';
+import { handleTelegramLogin } from '@/utils/useTelegramLogin';
 const path = 'account';
 
 export const lineAuth = async () => {
@@ -36,7 +37,7 @@ export const lineAuth = async () => {
     window.location.href = loginUrl;
 };
 
-export const TelegramAuth = () => {
+export const TelegramAuth = async () => {
     const origin = window.location.origin;
     const pathname = window.location.pathname;
     const isPlayNow = pathname.includes('/play-now');
@@ -51,6 +52,7 @@ export const TelegramAuth = () => {
     // console.log(telegramUrl);
     // window.open(telegramUrl, '_blank', 'width=500,height=600');
     window.location.href = telegramUrl;
+    await handleTelegramLogin();
 };
 
 export const getLineToken = async (params) => {
