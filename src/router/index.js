@@ -93,7 +93,7 @@ export const officialOthers = [
     },
     {
         path: '/telegram/callback',
-        name: 'TelegramCallback',
+        name: 'telegram-callback-official',
         component: () => import('@/views/official/TelegramCallback.vue'),
         label: 'Telegram Callback'
     }
