@@ -1,25 +1,10 @@
-import { onMounted, ref } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRouter } from 'vue-router';
 import { telegramLogin } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
-export const handleTelegramLogin = async () => {
+export const handleTelegramLogin = async (user) => {
     const router = useRouter();
-    const route = useRoute();
-    const error = ref('');
     const uStore = useUserInfoStore();
-
-    const query = route.query;
-    console.log('Telegram 回傳內容:', query);
-    const user = {
-        id: query.id,
-        first_name: query.first_name,
-        last_name: query.last_name,
-        username: query.username,
-        photo_url: query.photo_url,
-        auth_date: query.auth_date,
-        hash: query.hash
-    };
 
     // utm 與 club 參數
     const utmParams = {
@@ -31,12 +16,6 @@ export const handleTelegramLogin = async () => {
         utm_id: sessionStorage.getItem('utm_id'),
         club_code: sessionStorage.getItem('club_code')
     };
-
-    console.log(query);
-    if (!query.id || !query.hash) {
-        error.value = '登入失敗';
-        return;
-    }
 
     const payload = {
         ...utmParams,
@@ -85,6 +64,7 @@ export const handleTelegramLogin = async () => {
                 });
             }
         }
+        router.push('/');
     } catch (e) {
         console.error(e);
     }
