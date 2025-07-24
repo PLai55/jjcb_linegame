@@ -3,6 +3,7 @@ import { useGameManagement } from '@/composables/useGameManagement';
 import { useLoading } from '@/composables/useLoading';
 import { usePoup } from '@/composables/usePopup';
 import {
+    computed,
     nextTick,
     onBeforeUnmount,
     onMounted,
@@ -27,7 +28,6 @@ const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 const gameContentRef = useTemplateRef('gameContentRef');
 const searchAreaRef = useTemplateRef('searchAreaRef');
 const providerMenuRefs = useTemplateRef('providerMenuRefs');
-const sidebarRefs = useTemplateRef('sidebarRefs');
 
 const isTeleportLogoReady = ref(false);
 const showGoTop = ref(false);
@@ -59,7 +59,19 @@ const {
     goIndex,
     getAllGame,
     handleSidebarClick
-} = useGameManagement(gameContentRef, providerMenuRefs, sidebarRefs);
+} = useGameManagement(gameContentRef, providerMenuRefs);
+
+const searchContentHeight = computed(() => {
+    // SearchBar高度 + header高度 + 底部按鈕安全區域
+    const searchBarHeight = 170; // SearchBar組件高度
+    const bottomSafeArea = 70; // 底部按鈕安全區域
+    const hasNoResult = noSearchResult.value;
+
+    if (hasNoResult) {
+        return searchBarHeight + bottomSafeArea + 30; // 270px
+    }
+    return searchBarHeight + bottomSafeArea; // 240px
+});
 
 const handleScroll = () => {
     if (isSearch.value && searchAreaRef.value) {
@@ -154,8 +166,8 @@ onBeforeUnmount(() => {
     <div class="w-full px-2">
         <div
             v-if="isSearch"
-            class="overflow-y-auto pb-8"
-            :style="{ height: 'calc(100vh - 320px)' }"
+            class="overflow-y-auto pb-24"
+            :style="{ height: `calc(100vh - ${searchContentHeight}px)` }"
             ref="searchAreaRef"
         >
             <div class="flex items-center gap-x-4">
