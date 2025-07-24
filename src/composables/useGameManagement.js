@@ -297,6 +297,10 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
         }
 
         noSearchResult.value = filterGameList.value.length === 0;
+
+        if (noSearchResult.value) {
+            filterGameList.value = hotGameList.value;
+        }
     };
 
     // API 快取機制
