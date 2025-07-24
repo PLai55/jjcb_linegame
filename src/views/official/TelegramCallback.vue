@@ -39,6 +39,7 @@ onMounted(async () => {
 
     try {
         const res = await telegramLogin(payload);
+        console.log(res.data.data);
         if (!res.data.data) return;
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
