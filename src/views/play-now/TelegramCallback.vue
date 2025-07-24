@@ -1,14 +1,27 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { telegramLogin } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const router = useRouter();
+const route = useRoute();
 const error = ref('');
 const uStore = useUserInfoStore();
 
 onMounted(async () => {
+    const query = route.query;
+    console.log('Telegram 回傳內容:', query);
+    const user = {
+        id: query.id,
+        first_name: query.first_name,
+        last_name: query.last_name,
+        username: query.username,
+        photo_url: query.photo_url,
+        auth_date: query.auth_date,
+        hash: query.hash
+    };
+
     // utm 與 club 參數
     const utmParams = {
         utm_source: sessionStorage.getItem('utm_source'),
@@ -19,11 +32,8 @@ onMounted(async () => {
         utm_id: sessionStorage.getItem('utm_id'),
         club_code: sessionStorage.getItem('club_code')
     };
-    // 處理Telegram驗證成功後傳回的參數
-    const query = Object.fromEntries(
-        new URLSearchParams(window.location.search)
-    );
 
+    console.log(query);
     if (!query.id || !query.hash) {
         error.value = '登入失敗';
         return;
@@ -32,7 +42,7 @@ onMounted(async () => {
     const payload = {
         ...utmParams,
         device_id: '', // 若有裝置ID可填，否則空
-        telegram_user_profile: query,
+        telegram_user_profile: user,
         platform_code: '00000000-0000-0000-0000-000000000000' // 暫定固定 UUID
     };
 
@@ -42,9 +52,7 @@ onMounted(async () => {
         if (!res.data.data) return;
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
-        // 若來自 play-now 分流，導入大廳
         router.push('/play-now/lobby');
-
         if (!import.meta.env.PROD) return;
 
         const { is_new } = resultData;

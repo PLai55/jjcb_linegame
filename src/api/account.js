@@ -42,9 +42,10 @@ export const TelegramAuth = () => {
     const isPlayNow = pathname.includes('/play-now');
     const redirectUri = encodeURIComponent(
         isPlayNow
-            ? `${origin}/play-now/telegram/callback`
+            ? `${origin}/play-now/telegram-login`
             : `${origin}/telegram/callback`
     );
+
     const telegramBotId = import.meta.env.VITE_TELEGRAM_BOT_ID;
     const telegramUrl = `https://oauth.telegram.org/auth?bot_id=${telegramBotId}&origin=${origin}&request_access=write&redirect_uri=${redirectUri}`;
     console.log(telegramUrl);
