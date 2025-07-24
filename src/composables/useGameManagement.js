@@ -153,7 +153,11 @@ export function useGameManagement(
         }
 
         // 當切換到熱門標籤時，確保當前選中的廠商按鈕在可視範圍內
-        if (newTab === constant.GameListTopTab.Hot && isInProviderMenu.value) {
+        if (
+            (newTab === constant.GameListTopTab.All ||
+                newTab === constant.GameListTopTab.Hot) &&
+            isInProviderMenu.value
+        ) {
             // 使用 setTimeout 確保 DOM 更新後再執行滾動
             setTimeout(() => {
                 scrollToSelectedSidebarItem(activeGameType.value);
@@ -245,15 +249,19 @@ export function useGameManagement(
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
-        const list = originGameList.value.filter((g) => g.hot !== 0);
+        const list = originGameList.value
+            .filter((g) => g.hot !== 0)
+            .sort((a, b) => b.hot - a.hot);
         if (isInProviderMenu.value && !isSearch.value) {
-            return [...list]
-                .filter(
-                    (g) => g.type === activeGameType.value.type && g.hot !== 0
-                )
-                .sort((a, b) => b.hot - a.hot);
+            if (activeGameType.value.isAll) {
+                return list.filter((g) => g.type === activeGameType.value.type);
+            } else {
+                return list.filter(
+                    (g) => g.provider_name === activeGameType.value.type_name
+                );
+            }
         }
-        return [...list].sort((a, b) => b.hot - a.hot);
+        return list;
     });
 
     const scrollToTop = () => {
