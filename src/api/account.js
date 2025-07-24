@@ -37,7 +37,7 @@ export const lineAuth = async () => {
     window.location.href = loginUrl;
 };
 
-export const TelegramAuth = async () => {
+export const TelegramAuth = () => {
     const origin = window.location.origin;
     const pathname = window.location.pathname;
     const isPlayNow = pathname.includes('/play-now');
@@ -52,7 +52,6 @@ export const TelegramAuth = async () => {
     // console.log(telegramUrl);
     // window.open(telegramUrl, '_blank', 'width=500,height=600');
     window.location.href = telegramUrl;
-    await handleTelegramLogin();
 };
 
 export const getLineToken = async (params) => {
