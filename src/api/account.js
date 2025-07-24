@@ -45,7 +45,7 @@ export const TelegramAuth = () => {
         : `${origin}/telegram/callback`;
     console.log(baseRedirectUri);
     const telegramBotId = import.meta.env.VITE_TELEGRAM_BOT_ID;
-    const telegramUrl = `https://oauth.telegram.org/auth?bot_id=${telegramBotId}&origin=${origin}&request_access=write&redirect_uri=${encodeURI(baseRedirectUri)}`;
+    const telegramUrl = `https://oauth.telegram.org/auth?bot_id=${telegramBotId}&origin=${origin}&request_access=write&redirect_uri=${baseRedirectUri}`;
 
     window.open(telegramUrl, '_blank', 'width=500,height=600');
 };
