@@ -151,6 +151,15 @@ export function useGameManagement(
         if (isInProviderMenu.value && isCollectOrRecent.includes(newTab)) {
             activeGameType.value = currentSideMenu.value[0];
         }
+        
+        // 當切換到熱門標籤時，確保當前選中的廠商按鈕在可視範圍內
+        if (newTab === constant.GameListTopTab.Hot && isInProviderMenu.value) {
+            // 使用 setTimeout 確保 DOM 更新後再執行滾動
+            setTimeout(() => {
+                scrollToSelectedSidebarItem(activeGameType.value);
+            }, 100);
+        }
+        
         if (newTab === constant.GameListTopTab.Recent) {
             updateRecentGameList();
         }
@@ -583,27 +592,56 @@ export function useGameManagement(
                     document.querySelector('.sidebar-menu');
 
                 if (sidebarContainer) {
-                    const totalItems = currentSideMenu.value.length;
-                    const halfPoint = Math.floor(totalItems / 2);
+                    // 尋找目標按鈕元素
+                    const sidebarItems = sidebarContainer.querySelectorAll('.sidebar-item');
+                    const targetItem = sidebarItems[targetIndex];
 
-                    // 如果選中的項目超過一半，直接滾動到最底部
-                    if (targetIndex > halfPoint) {
-                        // 使用 setTimeout 確保內容已渲染完成
-                        setTimeout(() => {
-                            const maxScrollTop =
-                                sidebarContainer.scrollHeight -
-                                sidebarContainer.clientHeight;
+                    if (targetItem) {
+                        // 獲取容器和目標項目的位置信息
+                        const containerRect = sidebarContainer.getBoundingClientRect();
+                        const itemRect = targetItem.getBoundingClientRect();
+                        
+                        // 檢查目標項目是否在可視範圍內
+                        const isVisible = 
+                            itemRect.top >= containerRect.top &&
+                            itemRect.bottom <= containerRect.bottom;
+                        
+                        // 如果不在可視範圍內，則滾動到該項目
+                        if (!isVisible) {
+                            // 計算需要滾動的距離，讓目標項目在容器中央
+                            const itemOffsetTop = targetItem.offsetTop;
+                            const containerHeight = sidebarContainer.clientHeight;
+                            const itemHeight = targetItem.offsetHeight;
+                            
+                            // 將目標項目滾動到容器中央位置
+                            const scrollTop = itemOffsetTop - (containerHeight / 2) + (itemHeight / 2);
+                            
                             sidebarContainer.scrollTo({
-                                top: maxScrollTop,
+                                top: Math.max(0, scrollTop),
                                 behavior: 'smooth'
                             });
-                        }, 100);
+                        }
                     } else {
-                        // 否則滾動到頂部
-                        sidebarContainer.scrollTo({
-                            top: 0,
-                            behavior: 'smooth'
-                        });
+                        // 如果無法找到具體的項目元素，使用原有邏輯作為備選
+                        const totalItems = currentSideMenu.value.length;
+                        const halfPoint = Math.floor(totalItems / 2);
+
+                        if (targetIndex > halfPoint) {
+                            setTimeout(() => {
+                                const maxScrollTop =
+                                    sidebarContainer.scrollHeight -
+                                    sidebarContainer.clientHeight;
+                                sidebarContainer.scrollTo({
+                                    top: maxScrollTop,
+                                    behavior: 'smooth'
+                                });
+                            }, 100);
+                        } else {
+                            sidebarContainer.scrollTo({
+                                top: 0,
+                                behavior: 'smooth'
+                            });
+                        }
                     }
                 }
             });

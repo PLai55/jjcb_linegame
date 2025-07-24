@@ -2,7 +2,14 @@
 import { useGameManagement } from '@/composables/useGameManagement';
 import { useLoading } from '@/composables/useLoading';
 import { usePoup } from '@/composables/usePopup';
-import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
+import {
+    nextTick,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    useTemplateRef,
+    watch
+} from 'vue';
 
 import Banner from '@/components/play-now/Banner';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
@@ -67,7 +74,7 @@ const handleScrollToTop = () => {
         normalBtnSound.currentTime = 0;
         normalBtnSound.play();
     }
-    
+
     // 根據當前模式選擇正確的滾動目標
     if (isSearch.value && searchAreaRef.value) {
         searchAreaRef.value.scrollTo({ top: 0, behavior: 'smooth' });
@@ -144,11 +151,11 @@ onBeforeUnmount(() => {
         :go-back="goBack"
         @search="handleSearch"
     />
-    <div class="w-full px-2 pb-20">
+    <div class="w-full px-2">
         <div
             v-if="isSearch"
             class="overflow-y-auto pb-8"
-            :style="{ height: 'calc(100vh - 350px)' }"
+            :style="{ height: 'calc(100vh - 320px)' }"
             ref="searchAreaRef"
         >
             <div class="flex items-center gap-x-4">
