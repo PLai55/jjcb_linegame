@@ -3,7 +3,6 @@ import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { useLocalStorage } from '@/composables/useLocalStorage';
-import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import {
@@ -245,15 +244,19 @@ export function useGameManagement(
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
-        const list = originGameList.value.filter((g) => g.hot !== 0);
+        const list = originGameList.value
+            .filter((g) => g.hot !== 0)
+            .sort((a, b) => b.hot - a.hot);
         if (isInProviderMenu.value && !isSearch.value) {
-            return [...list]
-                .filter(
-                    (g) => g.type === activeGameType.value.type && g.hot !== 0
-                )
-                .sort((a, b) => b.hot - a.hot);
+            if (activeGameType.value.isAll) {
+                return list.filter((g) => g.type === activeGameType.value.type);
+            } else {
+                return list.filter(
+                    (g) => g.provider_name === activeGameType.value.type_name
+                );
+            }
         }
-        return [...list].sort((a, b) => b.hot - a.hot);
+        return list;
     });
 
     const scrollToTop = () => {
@@ -546,10 +549,10 @@ export function useGameManagement(
             return;
         }
 
-        router.push({
-            name: 'game-iframe',
-            query: { id: game.id, screen: game.screen, type: game.type }
-        });
+        // router.push({
+        //     name: 'game-iframe',
+        //     query: { id: game.id, screen: game.screen, type: game.type }
+        // });
     };
 
     const isActive = (game) => {
