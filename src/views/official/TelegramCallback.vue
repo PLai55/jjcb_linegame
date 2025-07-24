@@ -25,6 +25,7 @@ onMounted(async () => {
         new URLSearchParams(window.location.search)
     );
 
+    console.log(query);
     if (!query.id || !query.hash) {
         error.value = '登入失敗';
         return;
