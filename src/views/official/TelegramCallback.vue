@@ -12,6 +12,7 @@ const uStore = useUserInfoStore();
 onMounted(async () => {
     const query = route.query;
     console.log('Telegram 回傳內容:', query);
+
     const user = {
         id: query.id,
         first_name: query.first_name,
@@ -22,7 +23,11 @@ onMounted(async () => {
         hash: query.hash
     };
 
-    // utm 與 club 參數
+    if (!query.id || !query.hash) {
+        error.value = '登入失敗';
+        return;
+    }
+
     const utmParams = {
         utm_source: sessionStorage.getItem('utm_source'),
         utm_medium: sessionStorage.getItem('utm_medium'),
@@ -33,62 +38,51 @@ onMounted(async () => {
         club_code: sessionStorage.getItem('club_code')
     };
 
-    console.log(query);
-    if (!query.id || !query.hash) {
-        error.value = '登入失敗';
-        return;
-    }
-
     const payload = {
         ...utmParams,
-        device_id: '', // 若有裝置ID可填，否則空
+        device_id: '', // 若有裝置 ID 可加
         telegram_user_profile: user,
-        platform_code: '00000000-0000-0000-0000-000000000000' // 暫定固定 UUID
+        platform_code: '00000000-0000-0000-0000-000000000000'
     };
 
     try {
         const res = await telegramLogin(payload);
-        console.log(res.data.data);
-        if (!res.data.data) return;
-        uStore.setOfficialProfile(res.data.data);
+        const resultData = res?.data?.data;
+        if (!resultData) return;
+
+        uStore.setOfficialProfile(resultData);
         uStore.isLoggin = true;
-        if (!import.meta.env.PROD) return;
 
         const { is_new } = resultData;
 
-        // Google Tag Manager 登入事件
-        await new Promise((resolve) => {
+        // Google Tag Manager 追蹤登入事件
+        if (import.meta.env.PROD) {
             gtm.trackEvent({
                 event: 'login',
                 category: 'login',
-                uid: telegramUserProfile.id || telegramUserProfile.userId
+                uid: user.id
             });
-            resolve();
-        });
 
-        // 若為新用戶，追蹤註冊事件
-        if (is_new) {
-            if (utmParams.utm_source === 'x') {
-                await new Promise((resolve) => {
+            if (is_new) {
+                if (utmParams.utm_source === 'x') {
                     gtm.trackEvent({
                         event: 'new_register',
                         category: 'register',
-                        uid: telegramUserProfile.id
+                        uid: user.id
                     });
-                    resolve();
-                });
-            } else {
-                await new Promise((resolve) => {
+                } else {
                     fbq('track', 'CompleteRegistration', {
                         content_name: '會員註冊',
                         status: '成功'
                     });
-                    resolve();
-                });
+                }
             }
         }
-    } catch (e) {
-        console.error(e);
+
+        // 登入完成後導回首頁
+        router.push('/');
+    } catch (err) {
+        console.error('登入錯誤:', err);
     }
 });
 </script>
