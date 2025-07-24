@@ -4,6 +4,7 @@ import { useUTMSource } from '@/composables/useUTMSource';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { onMounted } from 'vue';
+import { handleTelegramLogin } from '@/utils/useTelegramLogin';
 
 const images = [
     new URL('@/assets/images/official/slogan_01.webp', import.meta.url).href
@@ -131,6 +132,7 @@ onMounted(async () => {
         await handleLineCallback();
     }
     AOS.init();
+    await handleTelegramLogin();
 });
 </script>
 
