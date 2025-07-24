@@ -59,6 +59,8 @@ const handleSearch = () => {
     useLocalStorage.write('gameRecord', filteredArr);
     getRecords();
     emit('search', true);
+
+    handleBlur();
 };
 
 const handleFocus = () => {
