@@ -87,9 +87,10 @@ export const officialOthers = [
         component: () => import('@/views/official/PersonalCenter.vue')
     },
     {
-        path: 'telegram-login',
-        name: 'telegramLogin',
-        component: () => import('@/views/play-now/TelegramLogin.vue')
+        path: '/telegram/callback',
+        name: 'TelegramCallback',
+        component: () => import('@/views/official/TelegramCallback.vue'),
+        label: 'Telegram Callback'
     }
 ];
 

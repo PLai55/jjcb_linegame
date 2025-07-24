@@ -1,27 +1,8 @@
 <script setup>
-import { onBeforeUnmount, ref, watch } from 'vue';
 import BaseDialog from './BaseDialog.vue';
-import { lineAuth } from '@/api/account';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import TelegramLoginWidget from '@/components/data-entry/buttons/TelegramLoginWidget.vue';
+import { lineAuth, TelegramAuth } from '@/api/account';
 
 const isOpen = defineModel();
-const uStore = useUserInfoStore();
-const isTGLogin = ref(false);
-
-watch(
-    () => uStore.isLoggin,
-    (newVal) => {
-        if (newVal) {
-            isTGLogin.value = false;
-        }
-    }
-);
-const openWidget = () => {
-    localStorage.setItem('isplaynow', 'false');
-    isOpen.value = false;
-    isTGLogin.value = !isTGLogin.value;
-};
 </script>
 <template>
     <BaseDialog v-model="isOpen">
@@ -41,7 +22,7 @@ const openWidget = () => {
                 <li>
                     <button
                         class="relative flex gap-x-4 w-full z-0 cursor-pointer"
-                        @click="openWidget"
+                        @click="TelegramAuth"
                     >
                         <img
                             src="@/assets/images/official/tg.webp"
@@ -53,16 +34,6 @@ const openWidget = () => {
                     </button>
                 </li>
             </ul>
-        </template>
-    </BaseDialog>
-
-    <!-- Telegram Login Dialog -->
-    <BaseDialog v-model="isTGLogin">
-        <template #title>
-            <div class="text-xl text-center font-bold">Telegram登入</div>
-        </template>
-        <template #content>
-            <TelegramLoginWidget />
         </template>
     </BaseDialog>
 </template>

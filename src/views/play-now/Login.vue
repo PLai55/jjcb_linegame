@@ -4,15 +4,11 @@ import { useLineLogin } from '@/composables/useLineLogin';
 import { useLocalStorage } from '@/composables/useLocalStorage';
 import { useUTMSource } from '@/composables/useUTMSource';
 import { getUserDevice } from '@/utils/common';
-import BaseDialog from '@/components/official/Dialog/BaseDialog';
-import TelegramLoginWidget from '@/components/data-entry/buttons/TelegramLoginWidget.vue';
 import liff from '@line/liff';
 import { Headset } from 'lucide-vue-next';
 import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
+import { TelegramAuth } from '@/api/account';
 
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-
-const isOpen = defineModel();
 const appVersion = import.meta.env.VITE_APP_VERSION;
 const { handleLogin } = useLineLogin();
 const { updateUTMSource } = useUTMSource();
@@ -32,12 +28,6 @@ const openAdultAlert = () => {
     currentContent.value = defineAsyncComponent(
         () => import('@/components/play-now/popup/AdultAlertPopup.vue')
     );
-};
-
-const openTelegramWidget = () => {
-    console.log(localStorage.getItem('isplayNow'));
-    localStorage.setItem('isplaynow', 'true');
-    isOpen.value = true;
 };
 
 const closeAdultAlert = () => {
@@ -109,7 +99,7 @@ if (isMobile && !liff.isInClient()) {
                 <button type="button" class="w-2/3" @click="handleLogin">
                     <img src="@/assets/images/play-now/line.webp" alt="" />
                 </button>
-                <button type="button" class="w-2/3" @click="openTelegramWidget">
+                <button type="button" class="w-2/3" @click="TelegramAuth">
                     <img src="@/assets/images/play-now/tg.webp" alt="" />
                 </button>
             </div>
@@ -119,15 +109,6 @@ if (isMobile && !liff.isInClient()) {
             />
             <span class="text-gray-700 ml-auto pr-0.5">{{ appVersion }}</span>
         </div>
-
-        <BaseDialog v-model="isOpen">
-            <template #title>
-                <div class="text-xl text-center font-bold">Telegram登入</div>
-            </template>
-            <template #content>
-                <TelegramLoginWidget />
-            </template>
-        </BaseDialog>
 
         <PopupBoxMidair
             :isOpen="showAdultAlert"
