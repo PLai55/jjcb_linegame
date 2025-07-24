@@ -1,11 +1,10 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRouter } from 'vue-router';
 import { telegramLogin } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const router = useRouter();
-const route = useRoute();
 const error = ref('');
 const uStore = useUserInfoStore();
 
@@ -43,9 +42,7 @@ onMounted(async () => {
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
         // 若來自 play-now 分流，導入大廳
-        if (route.path.startsWith('/play-now')) {
-            router.push('/play-now/lobby');
-        }
+        router.push('/play-now/lobby');
 
         if (!import.meta.env.PROD) return;
 
@@ -83,7 +80,7 @@ onMounted(async () => {
             }
         }
     } catch (e) {
-        error.value = '登入失敗，請稍後再試';
+        console.error(e);
     }
 });
 </script>
