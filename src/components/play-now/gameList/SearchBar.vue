@@ -60,7 +60,9 @@ const handleSearch = () => {
     getRecords();
     emit('search', true);
 
-    handleBlur();
+    if (searchInputRef.value) {
+        searchInputRef.value.blur();
+    }
 };
 
 const handleFocus = () => {

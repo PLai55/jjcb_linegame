@@ -151,7 +151,7 @@ export function useGameManagement(
         if (isInProviderMenu.value && isCollectOrRecent.includes(newTab)) {
             activeGameType.value = currentSideMenu.value[0];
         }
-        
+
         // 當切換到熱門標籤時，確保當前選中的廠商按鈕在可視範圍內
         if (newTab === constant.GameListTopTab.Hot && isInProviderMenu.value) {
             // 使用 setTimeout 確保 DOM 更新後再執行滾動
@@ -159,7 +159,7 @@ export function useGameManagement(
                 scrollToSelectedSidebarItem(activeGameType.value);
             }, 100);
         }
-        
+
         if (newTab === constant.GameListTopTab.Recent) {
             updateRecentGameList();
         }
@@ -245,14 +245,15 @@ export function useGameManagement(
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
+        const list = originGameList.value.filter((g) => g.hot !== 0);
         if (isInProviderMenu.value && !isSearch.value) {
-            return [...currentGameList.value]
+            return [...list]
                 .filter(
                     (g) => g.type === activeGameType.value.type && g.hot !== 0
                 )
                 .sort((a, b) => b.hot - a.hot);
         }
-        return [...originGameList.value].sort((a, b) => b.hot - a.hot);
+        return [...list].sort((a, b) => b.hot - a.hot);
     });
 
     const scrollToTop = () => {
@@ -593,29 +594,35 @@ export function useGameManagement(
 
                 if (sidebarContainer) {
                     // 尋找目標按鈕元素
-                    const sidebarItems = sidebarContainer.querySelectorAll('.sidebar-item');
+                    const sidebarItems =
+                        sidebarContainer.querySelectorAll('.sidebar-item');
                     const targetItem = sidebarItems[targetIndex];
 
                     if (targetItem) {
                         // 獲取容器和目標項目的位置信息
-                        const containerRect = sidebarContainer.getBoundingClientRect();
+                        const containerRect =
+                            sidebarContainer.getBoundingClientRect();
                         const itemRect = targetItem.getBoundingClientRect();
-                        
+
                         // 檢查目標項目是否在可視範圍內
-                        const isVisible = 
+                        const isVisible =
                             itemRect.top >= containerRect.top &&
                             itemRect.bottom <= containerRect.bottom;
-                        
+
                         // 如果不在可視範圍內，則滾動到該項目
                         if (!isVisible) {
                             // 計算需要滾動的距離，讓目標項目在容器中央
                             const itemOffsetTop = targetItem.offsetTop;
-                            const containerHeight = sidebarContainer.clientHeight;
+                            const containerHeight =
+                                sidebarContainer.clientHeight;
                             const itemHeight = targetItem.offsetHeight;
-                            
+
                             // 將目標項目滾動到容器中央位置
-                            const scrollTop = itemOffsetTop - (containerHeight / 2) + (itemHeight / 2);
-                            
+                            const scrollTop =
+                                itemOffsetTop -
+                                containerHeight / 2 +
+                                itemHeight / 2;
+
                             sidebarContainer.scrollTo({
                                 top: Math.max(0, scrollTop),
                                 behavior: 'smooth'
