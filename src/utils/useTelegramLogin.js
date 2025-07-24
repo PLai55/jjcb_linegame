@@ -1,10 +1,12 @@
 import { useRouter } from 'vue-router';
 import { telegramLogin } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useRoute } from 'vue-router';
 
 export const handleTelegramLogin = async (user) => {
     const router = useRouter();
     const uStore = useUserInfoStore();
+    const route = useRoute();
 
     // utm 與 club 參數
     const utmParams = {
@@ -64,7 +66,9 @@ export const handleTelegramLogin = async (user) => {
                 });
             }
         }
-        router.push('/');
+        route.path.startsWith('/play-now')
+            ? router.push('/play-now/lobby')
+            : router.push('/');
     } catch (e) {
         console.error(e);
     }

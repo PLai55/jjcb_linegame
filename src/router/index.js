@@ -62,11 +62,6 @@ export const officialMenuItems = [
         name: 'personal-center',
         component: () => import('@/views/official/PersonalCenter.vue'),
         label: '序號兌換'
-    },
-    {
-        path: '/telegram/callback',
-        name: 'telegram-callback-official',
-        component: () => import('@/views/official/TelegramCallback.vue')
     }
 ];
 
@@ -90,12 +85,6 @@ export const officialOthers = [
         path: '/personal-center',
         name: 'personal-center',
         component: () => import('@/views/official/PersonalCenter.vue')
-    },
-    {
-        path: '/telegram/callback',
-        name: 'telegram-callback-official',
-        component: () => import('@/views/official/TelegramCallback.vue'),
-        label: 'Telegram Callback'
     }
 ];
 
@@ -131,11 +120,6 @@ export const playNowItem = [
         path: 'charge/wait-credit',
         name: 'charge-wait-credit',
         component: () => import('@/views/play-now/WaitCredit.vue')
-    },
-    {
-        path: 'telegram-login',
-        name: 'playNowTelegramLogin',
-        component: () => import('@/views/play-now/TelegramCallback.vue')
     }
 ];
 
