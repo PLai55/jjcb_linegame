@@ -3,7 +3,6 @@ import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { showReminder } from '@/components/play-now/popup/popupService';
 import { useLocalStorage } from '@/composables/useLocalStorage';
-import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import {
@@ -14,11 +13,7 @@ import {
 import { storeToRefs } from 'pinia';
 import { computed, nextTick, ref, shallowRef, watch } from 'vue';
 
-export function useGameManagement(
-    gameContentRef,
-    providerMenuRefs,
-    sidebarRefs
-) {
+export function useGameManagement(gameContentRef, providerMenuRefs) {
     const { officialProfile } = storeToRefs(useUserInfoStore());
 
     const isLoading = ref(false);
@@ -138,7 +133,7 @@ export function useGameManagement(
             filteredGames = ids.map((id) => gameMap.get(id)).filter(Boolean);
         }
 
-        recentGameList.value = filteredGames;
+        recentGameList.value = filteredGames.reverse();
     };
 
     const handleTopTabChange = (newTab) => {
@@ -234,11 +229,14 @@ export function useGameManagement(
     const currentGameList = computed(() => {
         if (isInProviderMenu.value) {
             return activeGameType.value.isAll
-                ? originGameList.value.filter(
-                      (g) => g.type === activeGameType.value.type
-                  )
-                : originGameList.value.filter(
+                ? gameList.value.filter(
                       (g) =>
+                          g.type !== constant.GameType.Experience &&
+                          g.type === activeGameType.value.type
+                  )
+                : gameList.value.filter(
+                      (g) =>
+                          g.type !== constant.GameType.Experience &&
                           g.provider_name === activeGameType.value.type_name &&
                           g.type === activeGameType.value.type
                   );
@@ -249,7 +247,7 @@ export function useGameManagement(
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
-        const list = originGameList.value
+        const list = gameList.value
             .filter((g) => g.hot !== 0)
             .sort((a, b) => b.hot - a.hot);
         if (isInProviderMenu.value && !isSearch.value) {
@@ -257,7 +255,9 @@ export function useGameManagement(
                 return list.filter((g) => g.type === activeGameType.value.type);
             } else {
                 return list.filter(
-                    (g) => g.provider_name === activeGameType.value.type_name
+                    (g) =>
+                        g.type === activeGameType.value.type &&
+                        g.provider_name === activeGameType.value.type_name
                 );
             }
         }
@@ -538,7 +538,7 @@ export function useGameManagement(
             recentGameList.value.shift();
         }
 
-        recentGameList.value.unshift(game.id);
+        recentGameList.value.push(game.id);
         useLocalStorage.write('recentGame', recentGameList.value);
 
         // 維護中
@@ -554,10 +554,10 @@ export function useGameManagement(
             return;
         }
 
-        router.push({
-            name: 'game-iframe',
-            query: { id: game.id, screen: game.screen, type: game.type }
-        });
+        // router.push({
+        //     name: 'game-iframe',
+        //     query: { id: game.id, screen: game.screen, type: game.type }
+        // });
     };
 
     const isActive = (game) => {
