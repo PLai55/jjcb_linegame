@@ -153,7 +153,11 @@ export function useGameManagement(
         }
 
         // 當切換到熱門標籤時，確保當前選中的廠商按鈕在可視範圍內
-        if (newTab === constant.GameListTopTab.Hot && isInProviderMenu.value) {
+        if (
+            (newTab === constant.GameListTopTab.All ||
+                newTab === constant.GameListTopTab.Hot) &&
+            isInProviderMenu.value
+        ) {
             // 使用 setTimeout 確保 DOM 更新後再執行滾動
             setTimeout(() => {
                 scrollToSelectedSidebarItem(activeGameType.value);
