@@ -1,4 +1,10 @@
 <script setup>
+import { onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import { useRouter } from 'vue-router';
+import { handleTelegramLogin } from '@/utils/useTelegramLogin';
+const router = useRouter();
+const route = useRoute();
 onMounted(async () => {
     // 取得TG回傳參數
     const hash = window.location.hash; // e.g. "#tgAuthResult=eyJpZCI6NjAw..."

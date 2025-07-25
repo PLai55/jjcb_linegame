@@ -125,6 +125,11 @@ export const playNowItem = [
         path: 'charge/wait-credit',
         name: 'charge-wait-credit',
         component: () => import('@/views/play-now/WaitCredit.vue')
+    },
+    {
+        path: '/telegram-login',
+        name: 'telegram-login',
+        component: () => import('@/components/play-now/auth/end.vue')
     }
 ];
 
