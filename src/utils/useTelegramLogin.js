@@ -1,5 +1,6 @@
 import { telegramLogin } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useGtm } from '@gtm-support/vue-gtm';
 
 export const handleTelegramLogin = async (user, route, router) => {
     const uStore = useUserInfoStore();
@@ -39,7 +40,7 @@ export const handleTelegramLogin = async (user, route, router) => {
 
         // Google Tag Manager 登入事件
         await new Promise((resolve) => {
-            gtm.trackEvent({
+            useGtm().trackEvent({
                 event: 'login',
                 category: 'login',
                 uid: telegramUserProfile.id || telegramUserProfile.userId
@@ -51,7 +52,7 @@ export const handleTelegramLogin = async (user, route, router) => {
         if (is_new) {
             if (utmParams.utm_source === 'x') {
                 await new Promise((resolve) => {
-                    gtm.trackEvent({
+                    useGtm().trackEvent({
                         event: 'new_register',
                         category: 'register',
                         uid: telegramUserProfile.id
