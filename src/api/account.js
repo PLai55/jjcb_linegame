@@ -57,6 +57,8 @@ export const TelegramAuth = () => {
         try {
             const eventData = JSON.parse(event.data);
             if (eventData.event === 'auth_result' && eventData.result) {
+                console.log(eventData.result);
+                const authResul = JSON.stringify(eventData.result);
                 this.localStorage.setItem('auth', eventData.result);
                 window.removeEventListener('message', handleMessage);
                 authWindow?.close();
