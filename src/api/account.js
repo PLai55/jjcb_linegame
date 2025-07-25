@@ -47,8 +47,9 @@ export const TelegramAuth = () => {
 
     const telegramBotId = import.meta.env.VITE_TELEGRAM_BOT_ID;
     const telegramUrl = `https://oauth.telegram.org/auth?bot_id=${telegramBotId}&origin=${origin}&request_access=write&return_to=${redirectUri}`;
-    // console.log(telegramUrl);
-    window.location.href = telegramUrl;
+    isPlayNow
+        ? window.open(telegramUrl, '_blank', 'width=500,height=600')
+        : (window.location.href = telegramUrl);
 };
 
 export const getLineToken = async (params) => {
