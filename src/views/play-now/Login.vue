@@ -8,6 +8,10 @@ import liff from '@line/liff';
 import { Headset } from 'lucide-vue-next';
 import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
 import { TelegramAuth } from '@/api/account';
+import { useRoute } from 'vue-router';
+import { useRouter } from 'vue-router';
+const router = useRouter();
+const route = useRoute();
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 const { handleLogin } = useLineLogin();
@@ -60,7 +64,7 @@ const openCustomerService = () => {
     }
 };
 
-onMounted(() => {
+onMounted(async () => {
     // 處理動畫
     setTimeout(() => {
         lineBtnInAnimate.value = true;
@@ -73,6 +77,21 @@ onMounted(() => {
     // 預設打開成年提醒，若已存入 localStorage 則不再打開
     if (!isAdult.value || isAdult.value !== true) {
         openAdultAlert();
+    }
+
+    // 取得TG回傳參數
+    const hash = window.location.hash; // e.g. "#tgAuthResult=eyJpZCI6NjAw..."
+    const params = new URLSearchParams(hash.slice(1)); // 移除 '#' 再 parse
+
+    const tgAuthResult = params.get('tgAuthResult');
+    if (tgAuthResult) {
+        try {
+            const jsonStr = atob(tgAuthResult);
+            const user = JSON.parse(jsonStr);
+            await handleTelegramLogin(user, route, router);
+        } catch (err) {
+            console.error(err);
+        }
     }
 });
 
