@@ -66,6 +66,7 @@ export const TelegramAuth = () => {
                     JSON.stringify(eventData.result)
                 );
                 authWindow?.close();
+                window.location.reload();
             }
         } catch (error) {
             console.error('Error processing Telegram auth message:', error);
