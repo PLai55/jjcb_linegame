@@ -85,6 +85,11 @@ export const officialOthers = [
         path: '/personal-center',
         name: 'personal-center',
         component: () => import('@/views/official/PersonalCenter.vue')
+    },
+    {
+        path: '/telegram-login',
+        name: 'telegram-login',
+        component: () => import('@/components/auth/end.vue')
     }
 ];
 

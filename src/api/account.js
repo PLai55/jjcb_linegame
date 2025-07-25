@@ -42,12 +42,12 @@ export const TelegramAuth = () => {
     const pathname = window.location.pathname;
     const isPlayNow = pathname.includes('/play-now');
     const redirectUri = encodeURIComponent(
-        isPlayNow ? `${origin}/play-now/login` : `${origin}/login`
+        isPlayNow ? `${origin}/play-now/login` : `${origin}/telegram-login`
     );
 
     const telegramBotId = import.meta.env.VITE_TELEGRAM_BOT_ID;
-    const telegramUrl = `https://oauth.telegram.org/auth/push?bot_id=${telegramBotId}&origin=${origin}&request_access=true&return_to=${redirectUri}`;
-    window.open(telegramUrl, '_blank', 'width=500,height=600');
+    const telegramUrl = `https://oauth.telegram.org/auth?bot_id=${telegramBotId}&origin=${encodeURIComponent(origin)}&request_access=write&return_to=${redirectUri}`;
+    window.open(telegramUrl, '_top', 'width=600,height=700');
 };
 
 export const getLineToken = async (params) => {
