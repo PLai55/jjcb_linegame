@@ -5,7 +5,11 @@ import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { onMounted } from 'vue';
 import { handleTelegramLogin } from '@/utils/useTelegramLogin';
+import { useRoute } from 'vue-router';
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
+const route = useRoute();
 const images = [
     new URL('@/assets/images/official/slogan_01.webp', import.meta.url).href
 ];
@@ -141,7 +145,7 @@ onMounted(async () => {
         try {
             const jsonStr = atob(tgAuthResult);
             const user = JSON.parse(jsonStr);
-            await handleTelegramLogin(user);
+            await handleTelegramLogin(user, route, router);
         } catch (err) {
             console.error(err);
         }

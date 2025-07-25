@@ -1,12 +1,8 @@
-import { useRouter } from 'vue-router';
 import { telegramLogin } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useRoute } from 'vue-router';
 
-export const handleTelegramLogin = async (user) => {
-    const router = useRouter();
+export const handleTelegramLogin = async (user, route, router) => {
     const uStore = useUserInfoStore();
-    const route = useRoute();
 
     // utm 與 club 參數
     const utmParams = {
