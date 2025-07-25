@@ -79,6 +79,20 @@ onMounted(async () => {
     if (!isAdult.value || isAdult.value !== true) {
         openAdultAlert();
     }
+    console.log();
+    window.addEventListener('message', async function handleMessage(event) {
+        if (!event.data) return;
+        try {
+            const eventData = JSON.parse(event.data);
+            if (eventData.event === 'auth_result' && eventData.result) {
+                await handleTelegramLogin(eventData.event, route, router);
+                window.removeEventListener('message', handleMessage);
+                authWindow?.close();
+            }
+        } catch (error) {
+            console.error('Error processing Telegram auth message:', error);
+        }
+    });
 });
 
 updateUTMSource();

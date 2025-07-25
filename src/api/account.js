@@ -49,24 +49,19 @@ export const TelegramAuth = () => {
 
     const telegramBotId = import.meta.env.VITE_TELEGRAM_BOT_ID;
     const telegramUrl = `https://oauth.telegram.org/auth?bot_id=${telegramBotId}&origin=${encodeURIComponent(origin)}&request_access=write&return_to=${redirectUri}`;
-    window.open(telegramUrl, '_blink', 'width=600,height=700');
+    const authWindow = window.open(
+        telegramUrl,
+        '_blink',
+        'width=600,height=700'
+    );
 
-    window.addEventListener('message', async function handleMessage(event) {
-        if (!event.data) return;
-
-        try {
-            const eventData = JSON.parse(event.data);
-            if (eventData.event === 'auth_result' && eventData.result) {
-                console.log(eventData.result);
-                const authResul = JSON.stringify(eventData.result);
-                this.localStorage.setItem('auth', eventData.result);
-                window.removeEventListener('message', handleMessage);
-                authWindow?.close();
-            }
-        } catch (error) {
-            console.error('Error processing Telegram auth message:', error);
-        }
-    });
+    window.opener.postMessage(
+        JSON.stringify({
+            event: 'auth_result',
+            result: authData
+        }),
+        window.location.origin
+    );
 };
 
 export const getLineToken = async (params) => {
