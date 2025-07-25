@@ -1,4 +1,5 @@
 <script setup>
+import { onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { useRouter } from 'vue-router';
 import { handleTelegramLogin } from '@/utils/useTelegramLogin';
