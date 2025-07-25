@@ -88,7 +88,21 @@ onMounted(async () => {
         try {
             const jsonStr = atob(tgAuthResult);
             const user = JSON.parse(jsonStr);
-            await handleTelegramLogin(user, route, router);
+            // 傳回主頁（opener）登入資料
+            if (window.opener) {
+                window.opener.postMessage(
+                    {
+                        type: 'telegram-login',
+                        data: user
+                    },
+                    window.location.origin
+                ); // 指定安全的來源
+
+                window.close(); // 登入完成自動關閉視窗
+            } else {
+                // fallback：如果不是跳窗方式，就自己處理登入
+                await handleTelegramLogin(user, route, router);
+            }
         } catch (err) {
             console.error(err);
         }

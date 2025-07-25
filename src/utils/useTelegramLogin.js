@@ -43,7 +43,7 @@ export const handleTelegramLogin = async (user, route, router) => {
             useGtm().trackEvent({
                 event: 'login',
                 category: 'login',
-                uid: telegramUserProfile.id || telegramUserProfile.userId
+                uid: user.id || user.userId
             });
             resolve();
         });
@@ -55,7 +55,7 @@ export const handleTelegramLogin = async (user, route, router) => {
                     useGtm().trackEvent({
                         event: 'new_register',
                         category: 'register',
-                        uid: telegramUserProfile.id
+                        uid: user.id
                     });
                     resolve();
                 });
