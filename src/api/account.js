@@ -42,9 +42,7 @@ export const TelegramAuth = () => {
     const pathname = window.location.pathname;
     const isPlayNow = pathname.includes('/play-now');
     const redirectUri = encodeURIComponent(
-        isPlayNow
-            ? `${origin}/play-now/telegram-login`
-            : `${origin}/telegram/callback`
+        isPlayNow ? `${origin}/play-now/login` : `${origin}/login`
     );
 
     const telegramBotId = import.meta.env.VITE_TELEGRAM_BOT_ID;
