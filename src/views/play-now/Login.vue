@@ -80,14 +80,9 @@ onMounted(async () => {
         openAdultAlert();
     }
     let authData = JSON.parse(localStorage.getItem('auth_result'));
-    window.opener.postMessage(
-        JSON.stringify({
-            event: 'auth_result',
-            result: authData
-        }),
-        window.location.origin
-    );
-    handleTelegramLogin(authData, route, router);
+    if (authData) {
+        handleTelegramLogin(authData, route, router);
+    }
 });
 
 updateUTMSource();
