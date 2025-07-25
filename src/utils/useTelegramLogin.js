@@ -31,6 +31,11 @@ export const handleTelegramLogin = async (user) => {
         if (!res.data.data) return;
         uStore.setOfficialProfile(res.data.data);
         uStore.isLoggin = true;
+
+        route.path.startsWith('/play-now')
+            ? router.push('/play-now/lobby')
+            : router.push('/');
+
         if (!import.meta.env.PROD) return;
 
         const { is_new } = resultData;
@@ -66,9 +71,6 @@ export const handleTelegramLogin = async (user) => {
                 });
             }
         }
-        route.path.startsWith('/play-now')
-            ? router.push('/play-now/lobby')
-            : router.push('/');
     } catch (e) {
         console.error(e);
     }
