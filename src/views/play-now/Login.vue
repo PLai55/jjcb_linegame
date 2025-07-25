@@ -81,7 +81,8 @@ onMounted(async () => {
     }
     let authData = JSON.parse(localStorage.getItem('auth_result'));
     if (authData) {
-        handleTelegramLogin(authData, route, router);
+        await handleTelegramLogin(authData, route, router);
+        localStorage.removeItem('auth_result');
     }
 });
 
