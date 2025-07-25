@@ -35,10 +35,11 @@ export const handleTelegramLogin = async (user) => {
         route.path.startsWith('/play-now')
             ? router.push('/play-now/lobby')
             : router.push('/');
+        console.log(route.path.startsWith('/play-now'), route.path);
 
         if (!import.meta.env.PROD) return;
 
-        const { is_new } = resultData;
+        const { is_new } = res.data.data;
 
         // Google Tag Manager 登入事件
         await new Promise((resolve) => {
