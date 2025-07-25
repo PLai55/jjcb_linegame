@@ -55,13 +55,22 @@ export const TelegramAuth = () => {
         'width=600,height=700'
     );
 
-    window.opener.postMessage(
-        JSON.stringify({
-            event: 'auth_result',
-            result: authData
-        }),
-        window.location.origin
-    );
+    window.addEventListener('message', async function handleMessage(event) {
+        if (!event.data) return;
+        try {
+            const eventData = JSON.parse(event.data);
+            if (eventData.event === 'auth_result' && eventData.result) {
+                window.removeEventListener('message', handleMessage);
+                this.localStorage.setItem(
+                    'auth_result',
+                    JSON.stringify(eventData.result)
+                );
+                authWindow?.close();
+            }
+        } catch (error) {
+            console.error('Error processing Telegram auth message:', error);
+        }
+    });
 };
 
 export const getLineToken = async (params) => {
