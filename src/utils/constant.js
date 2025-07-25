@@ -81,6 +81,7 @@ export default {
     },
     GameType: {
         All: 0,
+        Hot: 1,
         Experience: 2,
         Electronic: 3,
         Chess: 4,
@@ -163,5 +164,14 @@ export default {
         3: '會長分配',
         4: '會員捐獻',
         5: '副會長分配'
-    }
+    },
+    GameListTopTab: {
+        All: 0,
+        Hot: 1,
+        Experience: 2,
+        Recent: 3,
+        Collect: 4
+    },
+    MaxRecentCount: 30,
+    MaxRecords: 10
 };

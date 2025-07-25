@@ -1,8 +1,6 @@
 <script setup>
 import PopupBox from '@/components/feedback/PopupBox';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
-import OpenChatButton from '@/components/play-now/chat/OpenChatButton.vue';
-import FooterIcon from '@/components/play-now/FooterIcon';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
@@ -18,33 +16,34 @@ import {
     shallowRef
 } from 'vue';
 import FooterExtra from '../footerExtra/FooterExtra.vue';
-import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 
-const {
-    newNotify,
-    hasNewGfit,
-    hasNewMail,
-    isFirstCharge,
-    hasClub,
-    hasClubRights
-} = storeToRefs(useUserInfoStore());
+const props = defineProps({
+    showGoTop: {
+        type: Boolean,
+        default: false
+    }
+});
+
+const { newNotify, hasNewGfit, hasNewMail, hasClub, hasClubRights } =
+    storeToRefs(useUserInfoStore());
 
 const clubItem = computed(() => {
     if (!hasClub.value) {
         return {
-            icon: 'profile',
             text: '我的',
-            content: defineAsyncComponent(
-                () => import('@/components/play-now/mine/Mine.vue')
+            content: markRaw(
+                defineAsyncComponent(
+                    () => import('@/components/play-now/mine/Mine.vue')
+                )
             ),
             title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
             defaultActiveIndex: 0,
-            vip: 0
+            vip: 0,
+            icon: new URL('@/assets/images/play-now/user.webp', import.meta.url)
         };
     }
     if (hasClubRights.value) {
         return {
-            icon: 'club',
             text: '公會',
             content: markRaw(
                 defineAsyncComponent(
@@ -53,12 +52,12 @@ const clubItem = computed(() => {
             ),
             title: ['我的公會', '公會說明'],
             defaultActiveIndex: 0,
-            vip: 0
+            vip: 0,
+            icon: new URL('@/assets/images/play-now/club.webp', import.meta.url)
         };
     }
 
     return {
-        icon: 'club',
         text: '公會',
         content: markRaw(
             defineAsyncComponent(
@@ -66,13 +65,13 @@ const clubItem = computed(() => {
             )
         ),
         defaultActiveIndex: 0,
-        vip: 0
+        vip: 0,
+        icon: new URL('@/assets/images/play-now/club.webp', import.meta.url)
     };
 });
 
 const menuItems = computed(() => [
     {
-        icon: 'gift',
         text: '贈禮',
         content: markRaw(
             defineAsyncComponent(
@@ -80,10 +79,10 @@ const menuItems = computed(() => [
             )
         ),
         title: '贈禮',
-        vip: 0
+        vip: 0,
+        icon: new URL('@/assets/images/play-now/gift.webp', import.meta.url)
     },
     {
-        icon: 'shop',
         text: '商城',
         content: markRaw(
             defineAsyncComponent(
@@ -91,10 +90,10 @@ const menuItems = computed(() => [
             )
         ),
         title: '商城',
-        vip: 0
+        vip: 0,
+        icon: new URL('@/assets/images/play-now/shop.webp', import.meta.url)
     },
     {
-        icon: 'mail',
         text: '信箱',
         content: markRaw(
             defineAsyncComponent(
@@ -102,24 +101,13 @@ const menuItems = computed(() => [
             )
         ),
         title: '信箱',
-        vip: 0
+        vip: 0,
+        icon: new URL('@/assets/images/play-now/mail.webp', import.meta.url)
     },
     clubItem.value
 ]);
 
-const chatItem = {
-    icon: 'chat',
-    text: '聊天',
-    content: markRaw(
-        defineAsyncComponent(
-            () => import('@/components/play-now/chat/Chat.vue')
-        )
-    ),
-    title: '聊天',
-    vip: 0
-};
-
-const emit = defineEmits(['componentLoaded']);
+const emit = defineEmits(['componentLoaded', 'scrollToTop']);
 
 const currentTitleText = ref(null);
 const currentTitle = ref(null);
@@ -251,23 +239,18 @@ const currentLevel = computed(() => {
     if (pageStack.value.length === 0) return 1;
     return pageStack.value[pageStack.value.length - 1].level;
 });
-
 onMounted(async () => {
     emit('componentLoaded');
-    // 測試用的
-    // userInfoStore.officialProfile.isClubRights = false;
 });
+
+defineExpose({ openPopup });
 </script>
 
 <template>
     <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
-        <div class="flex flex-col gap-y-8 absolute right-0 bottom-20">
-            <OpenMoneyTree />
-            <OpenChatButton @open-chat="openPopup(chatItem)" />
-        </div>
-        <div class="footer-menu w-full h-[70px] relative bg-top-center">
+        <div class="bg-lobby w-full h-[70px] relative bg-top-center">
             <nav class="menu-grid">
-                <div class="menu-item text-[#a5937e] relative">
+                <div class="menu-item text-[#333333] relative">
                     <FooterExtra @open-popup="(item) => openPopup(item)" />
                 </div>
                 <div
@@ -276,25 +259,13 @@ onMounted(async () => {
                     @click="openPopup(item)"
                     class="menu-item relative"
                 >
-                    <component
-                        :is="FooterIcon"
-                        :target="item.icon.toLowerCase()"
-                        v-if="item.icon !== 'shop'"
-                        class="h-6"
-                    />
-                    <component
-                        v-else
-                        :is="FooterIcon"
-                        :active="true"
-                        :target="item.icon.toLowerCase()"
-                        class="h-[55px] mt-[-29px]"
-                    />
+                    <img :src="item.icon" class="w-8 h-8" alt="" />
                     <div
-                        class="text relative font-bold text-[#a5937e] text-[12px] font-stretch-90"
+                        class="text relative text-[#333333] text-sm font-stretch-90"
                     >
                         {{ item.text }}
                     </div>
-                    <div
+                    <!-- <div
                         v-if="item.title === '商城' && isFirstCharge"
                         class="absolute -translate-y-16 w-44"
                     >
@@ -303,7 +274,7 @@ onMounted(async () => {
                             alt=""
                             class="w-full h-full"
                         />
-                    </div>
+                    </div> -->
                     <NotificationDot
                         v-if="item.text === '贈禮' && hasNewGfit"
                         class="top-1 right-5"
@@ -349,17 +320,6 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.footer-menu {
-    background-image: linear-gradient(
-        180deg,
-        rgba(151, 12, 12, 1) 0%,
-        rgba(69, 21, 21, 1) 100%
-    );
-    background-size: 100% 100%;
-    border-bottom-width: 1px;
-    border-color: #70412d;
-}
-
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);

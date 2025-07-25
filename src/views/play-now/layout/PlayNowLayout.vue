@@ -1,31 +1,12 @@
 <script setup>
-import DuplicateLoginPopup from '@/components/play-now/popup/DuplicateLoginPopup.vue';
-import { useLineLogin } from '@/composables/useLineLogin';
 import { useOrientation } from '@/composables/useOrientation';
-import { usePoup } from '@/composables/usePopup';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { storeToRefs } from 'pinia';
-import { watch } from 'vue';
 import { RouterView } from 'vue-router';
 
 const { wrapperClass } = useOrientation();
-const { open } = usePoup();
-const { handleLogout } = useLineLogin();
-const { isDuplicateLogin } = storeToRefs(useUserInfoStore());
-
-// 監聽是否有重複登入
-watch(
-    () => isDuplicateLogin.value,
-    (newValue) => {
-        if (newValue) {
-            open(DuplicateLoginPopup);
-        }
-    }
-);
 </script>
 
 <template>
-    <div class="play-now-bg h-dvh w-full overflow-hidden">
+    <div class="bg h-dvh w-full overflow-hidden">
         <div class="mx-auto" :class="wrapperClass">
             <RouterView />
         </div>
@@ -33,7 +14,12 @@ watch(
 </template>
 
 <style scoped>
-.play-now-bg {
-    background-image: url('@/assets/images/official/official-bg.jpg');
+.bg {
+    background: #8b6d5f;
+    background: linear-gradient(
+        180deg,
+        rgba(139, 109, 95, 1) 0%,
+        rgba(77, 52, 41, 1) 100%
+    );
 }
 </style>
