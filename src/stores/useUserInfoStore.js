@@ -1,9 +1,8 @@
 import { information, nowCoin } from '@/api/member';
 import { getUserDevice } from '@/utils/common';
 import constant from '@/utils/constant';
-import { defineStore, storeToRefs } from 'pinia';
+import { defineStore } from 'pinia';
 import { computed, reactive, ref } from 'vue';
-import { useChatServiceStore } from './chatServiceStore';
 
 export const useUserInfoStore = defineStore('userInfo', () => {
     const deviceType = ref(getUserDevice());
@@ -40,11 +39,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         register: false
     });
     const isLoggin = ref(false);
-    const isDuplicateLogin = computed(() => {
-        const { notify } = storeToRefs(useChatServiceStore());
-
-        return notify.value.relogin || notify.value.offline;
-    });
+    const isReLogin = ref(false);
 
     const hasNewMail = computed(() => officialProfile.unReadMailCount > 0);
 
@@ -151,7 +146,7 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         lineProfile,
         dialog,
         isLoggin,
-        isDuplicateLogin,
+        isReLogin,
         hasNewGfit,
         hasNewMail,
         isFirstCharge,

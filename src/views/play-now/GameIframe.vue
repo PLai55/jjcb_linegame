@@ -24,7 +24,6 @@ const uStore = useUserInfoStore();
 const gameIframe = useTemplateRef('gameIframe');
 
 const { updateOrientation } = useOrientation();
-const { isDuplicateLogin } = storeToRefs(uStore);
 
 const isMobile = computed(() => uStore.deviceType === 'mobile');
 const originalWidth = ref(window.outerWidth);
@@ -111,7 +110,6 @@ const leaveGame = async () => {
         };
 
         restoreWindowSize();
-        // await api.exchangeCoin();
         await api.leaveGame(params);
     } catch (err) {
         console.error(err);
@@ -180,8 +178,9 @@ onUnmounted(() => {
 });
 
 onBeforeRouteLeave(async (to, from, next) => {
-    console.log(isDuplicateLogin.value);
-    if (isRedirecting.value) {
+    const { isReLogin } = storeToRefs(useUserInfoStore());
+
+    if (isRedirecting.value || isReLogin.value) {
         next();
         return;
     }
