@@ -22,7 +22,7 @@ export default {
         ErrrorCodeUserAlreadyJoinClub: 85,
         ErrorCodeJoinClubFail: 86,
         ErrorCodeSendGiftDisabled: 91,
-        ErrorCodeUnauthorized: 410,
+        ErrorCodeUnauthorized: 401,
         ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
         ErrorCodeCommonFailed: 813, // 通用錯誤碼
