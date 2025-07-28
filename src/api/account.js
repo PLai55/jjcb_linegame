@@ -1,6 +1,6 @@
 import { getUserDevice } from '@/utils/common';
 import fetchService from '@/utils/fetchService';
-import { handleTelegramLogin } from '@/utils/useTelegramLogin';
+import { handleTelegramLogin } from '@/composables/useTelegramLogin';
 const path = 'account';
 
 export const lineAuth = async () => {
@@ -37,11 +37,12 @@ export const lineAuth = async () => {
 
     window.location.href = loginUrl;
 };
-
+// 處裡TG登入驗證
 export const TelegramAuth = () => {
     const origin = window.location.origin;
     const pathname = window.location.pathname;
     const isPlayNow = pathname.includes('/play-now');
+    // 判斷目前所在的網址，並依據網址設定重新導向的CallBack頁面
     const redirectUri = encodeURIComponent(
         isPlayNow
             ? `${origin}/play-now/telegram-login`
@@ -56,14 +57,14 @@ export const TelegramAuth = () => {
         'width=600,height=700'
     );
 
-    // 若是play-now登入時，監聽驗證彈窗並將user資料存入localStorage裡
+    // 透過Message事件，將驗證完的data(user)存入localStorage裡
     window.addEventListener('message', async function handleMessage(event) {
         if (!event.data) return;
         try {
             const eventData = JSON.parse(event.data);
             if (eventData.event === 'auth_result' && eventData.result) {
                 window.removeEventListener('message', handleMessage);
-                this.localStorage.setItem(
+                localStorage.setItem(
                     'auth_result',
                     JSON.stringify(eventData.result)
                 );

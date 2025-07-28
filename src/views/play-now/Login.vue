@@ -10,7 +10,7 @@ import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
 import { TelegramAuth } from '@/api/account';
 import { useRoute } from 'vue-router';
 import { useRouter } from 'vue-router';
-import { handleTelegramLogin } from '@/utils/useTelegramLogin';
+import { handleTelegramLogin } from '@/composables/useTelegramLogin';
 const router = useRouter();
 const route = useRoute();
 

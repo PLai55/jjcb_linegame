@@ -2,9 +2,10 @@
 import { onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { useRouter } from 'vue-router';
-import { handleTelegramLogin } from '@/utils/useTelegramLogin';
+import { handleTelegramLogin } from '@/composables/useTelegramLogin';
 const router = useRouter();
 const route = useRoute();
+// 為TG驗證完play-now重新導向callback頁面
 onMounted(async () => {
     // 取得TG回傳參數
     const hash = window.location.hash; // e.g. "#tgAuthResult=eyJpZCI6NjAw..."
