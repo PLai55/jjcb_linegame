@@ -1,8 +1,33 @@
 <script setup>
+import { useNotify } from '@/composables/useNotify';
 import { useOrientation } from '@/composables/useOrientation';
-import { RouterView } from 'vue-router';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { usePopupStore } from '@/stores/usePopupStore';
+import { storeToRefs } from 'pinia';
+import { watch } from 'vue';
+import { onBeforeRouteUpdate, RouterView } from 'vue-router';
 
 const { wrapperClass } = useOrientation();
+const { notify } = storeToRefs(useChatServiceStore());
+const { handleNotify } = useNotify();
+const { closeAll } = usePopupStore();
+
+// 監聽是否有重複登入
+watch(
+    () => notify.value,
+    async (newNotify) => {
+        const notifyKey = Object.keys(newNotify).find((key) => newNotify[key]);
+        if (notifyKey) {
+            await handleNotify(notifyKey);
+            newNotify[notifyKey] = false;
+        }
+    },
+    { immediate: true, deep: true }
+);
+
+onBeforeRouteUpdate(() => {
+    closeAll();
+});
 </script>
 
 <template>

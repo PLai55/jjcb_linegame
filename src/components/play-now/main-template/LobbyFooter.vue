@@ -6,6 +6,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
 
+import { useChatServiceStore } from '@/stores/chatServiceStore';
 import {
     computed,
     defineAsyncComponent,
@@ -24,8 +25,10 @@ const props = defineProps({
     }
 });
 
-const { newNotify, hasNewGfit, hasNewMail, hasClub, hasClubRights } =
+const { hasNewGfit, hasNewMail, hasClub, hasClubRights } =
     storeToRefs(useUserInfoStore());
+
+const { notify } = storeToRefs(useChatServiceStore());
 
 const clubItem = computed(() => {
     if (!hasClub.value) {
@@ -281,8 +284,7 @@ defineExpose({ openPopup });
                     />
                     <NotificationDot
                         v-if="
-                            item.text === '信箱' &&
-                            (newNotify.mail || hasNewMail)
+                            item.text === '信箱' && (notify.mail || hasNewMail)
                         "
                         class="top-1 right-5"
                     />

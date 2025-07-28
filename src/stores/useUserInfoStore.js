@@ -1,8 +1,9 @@
 import { information, nowCoin } from '@/api/member';
 import { getUserDevice } from '@/utils/common';
 import constant from '@/utils/constant';
-import { defineStore } from 'pinia';
+import { defineStore, storeToRefs } from 'pinia';
 import { computed, reactive, ref } from 'vue';
+import { useChatServiceStore } from './chatServiceStore';
 
 export const useUserInfoStore = defineStore('userInfo', () => {
     const deviceType = ref(getUserDevice());
@@ -39,10 +40,10 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         register: false
     });
     const isLoggin = ref(false);
-    const isDuplicateLogin = ref(false);
+    const isDuplicateLogin = computed(() => {
+        const { notify } = storeToRefs(useChatServiceStore());
 
-    const newNotify = reactive({
-        mail: false
+        return notify.value.relogin || notify.value.offline;
     });
 
     const hasNewMail = computed(() => officialProfile.unReadMailCount > 0);
@@ -134,11 +135,6 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         return officialProfile.vip;
     }
 
-    // websocket 通知
-    function getNewNotify(type) {
-        newNotify[type] = true;
-    }
-
     function updateUnReadMailCount(count) {
         if (officialProfile.unReadMailCount - count < 0) {
             officialProfile.unReadMailCount = 0;
@@ -158,17 +154,16 @@ export const useUserInfoStore = defineStore('userInfo', () => {
         isDuplicateLogin,
         hasNewGfit,
         hasNewMail,
-        newNotify,
         isFirstCharge,
         hasClub,
         hasClubRights,
+
         setOfficialProfile,
         setLineProfile,
         userLogout,
         updateUserInformation,
         updateCoin,
         getVIPLevel,
-        getNewNotify,
         updateUnReadMailCount
     };
 });

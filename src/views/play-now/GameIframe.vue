@@ -7,6 +7,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMStop } from '@/utils/bgmManager';
 import constant from '@/utils/constant';
 import { Expand } from 'lucide-vue-next';
+import { storeToRefs } from 'pinia';
 import {
     computed,
     onMounted,
@@ -23,6 +24,7 @@ const uStore = useUserInfoStore();
 const gameIframe = useTemplateRef('gameIframe');
 
 const { updateOrientation } = useOrientation();
+const { isDuplicateLogin } = storeToRefs(uStore);
 
 const isMobile = computed(() => uStore.deviceType === 'mobile');
 const originalWidth = ref(window.outerWidth);
@@ -178,6 +180,7 @@ onUnmounted(() => {
 });
 
 onBeforeRouteLeave(async (to, from, next) => {
+    console.log(isDuplicateLogin.value);
     if (isRedirecting.value) {
         next();
         return;

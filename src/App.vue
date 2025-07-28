@@ -28,7 +28,7 @@ window.addEventListener('storage', (e) => {
         const data = JSON.parse(e.newValue);
         const uStore = useUserInfoStore();
         uStore.setOfficialProfile(data);
-        uStore.isLoggin = true;
+        // uStore.isLoggin = true;
         localStorage.removeItem('TGResponseData');
     }
 });

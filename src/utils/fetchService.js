@@ -54,7 +54,7 @@ fetchService.request = async function (
 
         return response.data;
     } catch (error) {
-        handleApiError(error);
+        console.error(error);
     }
 };
 

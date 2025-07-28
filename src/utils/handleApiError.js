@@ -1,12 +1,15 @@
 import { showReminder } from '@/components/play-now/popup/popupService';
 import router from '@/router';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { storeToRefs } from 'pinia';
 import constant from './constant';
 
 export async function handleApiError(error) {
+    const { notify } = storeToRefs(useChatServiceStore());
+
     if (error.status === constant.ResponseCode.ErrorCodeUnauthorized) {
-        await showReminder(constant.ErrorCodeMessage[error.status]).then(() => {
-            router.push('/play-now/login');
-        });
+        notify.value.relogin = true;
+        console.error('重複登入');
         return;
     }
 
