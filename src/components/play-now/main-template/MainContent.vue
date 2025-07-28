@@ -36,18 +36,13 @@ const showGoTop = ref(false);
 const { registerChild, setChildLoaded, setLoaded } = useLoading('main', emit);
 const { open } = usePoup();
 const {
-    isLoading,
-    isSearch,
-    isSearched,
-    gameName,
-    noSearchResult,
-    originGameList,
-    recentGameList,
-    filterGameList,
-    providerMenuList,
+    // 主要狀態結構
+    searchState,
+    uiState,
+
+    // 計算屬性和方法
     activeGameType,
     activeProvider,
-    activeTopTab,
     isInProviderMenu,
     currentSideMenu,
     currentGameList,
@@ -57,17 +52,28 @@ const {
     handleSearch,
     isActive,
     scrollToTop,
-    goBack,
-    goIndex,
+    navigate,
     getAllGame,
-    handleSidebarClick
+    handleSidebarClick,
+
+    // 向後相容
+    isLoading,
+    isSearch,
+    isSearched,
+    gameName,
+    noSearchResult,
+    originGameList,
+    recentGameList,
+    filterGameList,
+    providerMenuList,
+    activeTopTab
 } = useGameManagement(gameContentRef, providerMenuRefs);
 
 const searchContentHeight = computed(() => {
     // SearchBar高度 + header高度 + 底部按鈕安全區域
-    const searchBarHeight = 170; // SearchBar組件高度
+    const searchBarHeight = 160; // SearchBar組件高度
     const bottomSafeArea = 70; // 底部按鈕安全區域
-    const hasNoResult = noSearchResult.value;
+    const hasNoResult = !searchState.hasResults;
 
     if (hasNoResult) {
         return searchBarHeight + bottomSafeArea + 30; // 270px
@@ -89,7 +95,7 @@ const handleScrollToTop = () => {
         normalBtnSound.play();
     }
 
-    // 根據當前模式選擇正確的滾動目標
+    // 根據當前模式選擇正確的滾動目標;
     if (isSearch.value && searchAreaRef.value) {
         searchAreaRef.value.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
@@ -151,7 +157,7 @@ onBeforeUnmount(() => {
                 src="@/assets/images/play-now/logo_mini.webp"
                 class="h-10 max-w-32 cursor-pointer"
                 alt=""
-                @click="goIndex"
+                @click="() => navigate('index')"
             />
         </Teleport>
     </template>
@@ -162,13 +168,13 @@ onBeforeUnmount(() => {
         :is-empty="noSearchResult"
         :is-searched="isSearched"
         :is-in-provider-menu="isInProviderMenu"
-        :go-back="goBack"
+        :go-back="() => navigate('back')"
         @search="handleSearch"
     />
     <div class="w-full px-2">
         <div
             v-if="isSearch"
-            class="overflow-y-auto pb-24"
+            class="overflow-y-auto pb-32"
             :style="{ height: `calc(100vh - ${searchContentHeight}px)` }"
             ref="searchAreaRef"
         >
@@ -198,7 +204,7 @@ onBeforeUnmount(() => {
                         v-for="(provider, index) in currentSideMenu"
                         :key="`gameTypeIndex__${index}`"
                         ref="sidebarRefs"
-                        class="bg text-gray-850 w-20 flex flex-col items-center border rounded-lg p-0.5 shadow-md cursor-pointer"
+                        class="sidebar-item bg text-gray-850 w-20 flex flex-col items-center border rounded-lg p-0.5 shadow-md cursor-pointer"
                         :class="[
                             isActive(provider)
                                 ? 'bg-active text-[#CA3045]'
@@ -302,7 +308,7 @@ onBeforeUnmount(() => {
             src="@/assets/images/play-now/return.png"
             alt="onBack"
             class="h-8 w-8 cursor-pointer absolute left-2 bottom-20"
-            @click="goBack"
+            @click="() => navigate('back')"
         />
     </template>
     <div class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20">
@@ -334,6 +340,23 @@ onBeforeUnmount(() => {
 
 /* iOS/Safari 隱藏 scrollbar */
 .main-scroll-area::-webkit-scrollbar {
+    display: none;
+}
+
+/* 確保滾動容器正常工作 */
+.sidebar-menu,
+.game-content-area {
+    -webkit-overflow-scrolling: touch;
+    /* iOS 優化 */
+    overflow-scrolling: touch;
+    /* 標準屬性 */
+}
+
+/* 確保滾動平滑 */
+.sidebar-menu::-webkit-scrollbar,
+.game-content-area::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar,
+.overflow-y-scroll::-webkit-scrollbar {
     display: none;
 }
 
