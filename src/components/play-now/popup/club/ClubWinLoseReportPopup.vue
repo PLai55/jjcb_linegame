@@ -90,6 +90,7 @@ const searchRecords = async () => {
     } catch (error) {
         console.error('Error:', error);
     } finally {
+        nicknameInput.value = '';
         hideLoading();
     }
 };
@@ -144,9 +145,7 @@ const openWinLoseTips = () => {
 watch(
     () => activeTab.value,
     async (newVal) => {
-        if (newVal === 1) {
-            await searchRecords();
-        } else {
+        if (newVal === 2) {
             await searchSubClub();
         }
     }
