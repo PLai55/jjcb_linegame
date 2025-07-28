@@ -1,3 +1,4 @@
+import { getUserDevice } from '@/utils/common';
 import fetchService from '@/utils/fetchService';
 import { handleTelegramLogin } from '@/utils/useTelegramLogin';
 const path = 'account';
@@ -55,7 +56,7 @@ export const TelegramAuth = () => {
         'width=600,height=700'
     );
 
-    if (isPlayNow) {
+    if (isPlayNow && getUserDevice() !== 'mobile') {
         // 若是play-now登入時，監聽驗證彈窗並將user資料存入localStorage裡
         window.addEventListener('message', async function handleMessage(event) {
             if (!event.data) return;
