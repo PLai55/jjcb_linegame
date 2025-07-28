@@ -107,7 +107,7 @@ watch(
     <!-- Mask -->
     <div
         v-if="isOpen"
-        class="w-full h-dvh fixed inset-0 z-20 flex flex-col items-center justify-center text-center left-1/2 -translate-x-1/2 bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
+        class="w-full h-dvh fixed inset-0 z-30 flex flex-col items-center justify-center text-center left-1/2 -translate-x-1/2 bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
         <div class="max-w-430 w-full h-full">
             <div
