@@ -73,8 +73,11 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
                 await getGameList(type);
                 scrollToTop();
             } else {
+                gameList.value = originGameList.value;
                 activeTopTab.value = constant.GameListTopTab.Hot;
-                await scrollToProviderMenu(newGame.type);
+                setTimeout(() => {
+                    scrollToProviderMenu(newGame.type);
+                }, 100);
             }
         } else if (isInProviderMenu.value && !newGame.isAll) {
             scrollToTop();

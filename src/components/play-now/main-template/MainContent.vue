@@ -12,6 +12,7 @@ import {
     watch
 } from 'vue';
 
+import Loading from '@/components/feedback/Loading.vue';
 import Banner from '@/components/play-now/Banner';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import constant from '@/utils/constant';
@@ -35,6 +36,7 @@ const showGoTop = ref(false);
 const { registerChild, setChildLoaded, setLoaded } = useLoading('main', emit);
 const { open } = usePoup();
 const {
+    isLoading,
     isSearch,
     isSearched,
     gameName,
@@ -316,6 +318,7 @@ onBeforeUnmount(() => {
             @click="handleScrollToTop"
         />
     </div>
+    <Loading v-show="isLoading" />
 </template>
 
 <style scoped>
