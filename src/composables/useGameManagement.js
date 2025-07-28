@@ -90,7 +90,6 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
 
         await nextTick();
 
-        // 優先使用 ref 元素
         const providerMenuRef = providerMenuRefs.value?.[index];
         const targetElement = providerMenuRef?.menuRef;
 
@@ -109,7 +108,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
             ? recentGameIds.value
             : [];
 
-        // 建立遊戲查找 Map 提升效能
+        // 建立遊戲查找 Map
         const gameMap = new Map();
         originGameList.value.forEach((game) => {
             gameMap.set(game.id, game);
@@ -138,7 +137,6 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
     };
 
     const handleTopTabChange = (newTab) => {
-        // scrollToTop();
         const isCollectOrRecent = [
             constant.GameListTopTab.Recent,
             constant.GameListTopTab.Collect
@@ -612,25 +610,20 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
                     const targetItem = sidebarItems[targetIndex];
 
                     if (targetItem) {
-                        // 獲取容器和目標項目的位置信息
                         const containerRect =
                             sidebarContainer.getBoundingClientRect();
                         const itemRect = targetItem.getBoundingClientRect();
 
-                        // 檢查目標項目是否在可視範圍內
                         const isVisible =
                             itemRect.top >= containerRect.top &&
                             itemRect.bottom <= containerRect.bottom;
 
-                        // 如果不在可視範圍內，則滾動到該項目
                         if (!isVisible) {
-                            // 計算需要滾動的距離，讓目標項目在容器中央
                             const itemOffsetTop = targetItem.offsetTop;
                             const containerHeight =
                                 sidebarContainer.clientHeight;
                             const itemHeight = targetItem.offsetHeight;
 
-                            // 將目標項目滾動到容器中央位置
                             const scrollTop =
                                 itemOffsetTop -
                                 containerHeight / 2 +
@@ -642,7 +635,6 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
                             });
                         }
                     } else {
-                        // 如果無法找到具體的項目元素，使用原有邏輯作為備選
                         const totalItems = currentSideMenu.value.length;
                         const halfPoint = Math.floor(totalItems / 2);
 
@@ -706,7 +698,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
         (newGame) => {
             handleGameTypeChange(newGame);
         },
-        { flush: 'post', deep: true } // 在 DOM 更新後執行
+        { flush: 'post', deep: true }
     );
 
     watch(
@@ -740,10 +732,9 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
                 }, 50);
             }
         },
-        { flush: 'post' } // 在 DOM 更新後執行
+        { flush: 'post' }
     );
 
-    // 暫時禁用這些 watcher 來診斷滾動問題
     watch(() => activeTopTab.value, handleTopTabChange, { flush: 'post' });
 
     watch(() => isInProviderMenu.value, handleProviderModeChange, {
