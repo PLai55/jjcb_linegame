@@ -56,29 +56,24 @@ export const TelegramAuth = () => {
         'width=600,height=700'
     );
 
-    if (isPlayNow && getUserDevice() !== 'mobile') {
-        // 若是play-now登入時，監聽驗證彈窗並將user資料存入localStorage裡
-        window.addEventListener('message', async function handleMessage(event) {
-            if (!event.data) return;
-            try {
-                const eventData = JSON.parse(event.data);
-                if (eventData.event === 'auth_result' && eventData.result) {
-                    window.removeEventListener('message', handleMessage);
-                    this.localStorage.setItem(
-                        'auth_result',
-                        JSON.stringify(eventData.result)
-                    );
-                    authWindow?.close();
-                    window.location.reload();
-                }
-            } catch (error) {
-                console.error('Error processing Telegram auth message:', error);
+    // 若是play-now登入時，監聽驗證彈窗並將user資料存入localStorage裡
+    window.addEventListener('message', async function handleMessage(event) {
+        if (!event.data) return;
+        try {
+            const eventData = JSON.parse(event.data);
+            if (eventData.event === 'auth_result' && eventData.result) {
+                window.removeEventListener('message', handleMessage);
+                this.localStorage.setItem(
+                    'auth_result',
+                    JSON.stringify(eventData.result)
+                );
+                authWindow?.close();
+                window.location.reload();
             }
-        });
-    } else {
-        // 若official時直接跳轉驗證
-        window.location.href = telegramUrl;
-    }
+        } catch (error) {
+            console.error('Error processing Telegram auth message:', error);
+        }
+    });
 };
 
 export const getLineToken = async (params) => {
