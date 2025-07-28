@@ -1,6 +1,4 @@
-import { getUserDevice } from '@/utils/common';
 import fetchService from '@/utils/fetchService';
-import { handleTelegramLogin } from '@/composables/useTelegramLogin';
 const path = 'account';
 
 export const lineAuth = async () => {

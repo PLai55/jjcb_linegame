@@ -32,7 +32,6 @@ export const handleTelegramLogin = async (user, route, router) => {
         route.path.startsWith('/play-now')
             ? router.push('/play-now/lobby')
             : router.push('/');
-        console.log(route.path.startsWith('/play-now'), route.path);
 
         if (!import.meta.env.PROD) return;
 
