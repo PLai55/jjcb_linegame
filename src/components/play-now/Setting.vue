@@ -2,7 +2,7 @@
 import giftIcon from '@/assets/images/play-now/gift-icon.webp';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
-import { useLineLogin } from '@/composables/useLineLogin';
+import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMPlay, BGMStop } from '@/utils/bgmManager';
 import { isSoundsOpen } from '@/utils/soundsManager';
@@ -16,7 +16,7 @@ const appVersion = import.meta.env.VITE_APP_VERSION;
 const logoutBtnOutAnimate = ref(false);
 
 const emit = defineEmits(['openPopupMidair']);
-const { handleLogout } = useLineLogin();
+const { handleLogout } = useThirdPartyLogin();
 const uStore = useUserInfoStore();
 const router = useRouter();
 
