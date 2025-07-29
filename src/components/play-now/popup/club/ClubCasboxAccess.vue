@@ -8,10 +8,10 @@ import { storeToRefs } from 'pinia';
 import { computed, ref, watch } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { showReminder } from '../popupService';
 import constant from '@/utils/constant';
 import { cashboxOperate } from '@/api/club';
 import DecimalInput from '@/components/input/DecimalInput.vue';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
     cashbox: {
@@ -22,6 +22,8 @@ const props = defineProps({
 
 const emit = defineEmits(['refresh']);
 const { officialProfile } = storeToRefs(useUserInfoStore());
+const { showReminder } = useReminderPopup();
+
 const uStore = useUserInfoStore();
 const isOpen = defineModel();
 

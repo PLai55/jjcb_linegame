@@ -1,7 +1,7 @@
 <script setup>
 import { list, recycle } from '@/api/gift';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
@@ -9,6 +9,7 @@ import { format } from 'date-fns';
 import { onMounted, ref } from 'vue';
 
 const { updateCoin } = useUserInfoStore();
+const { showReminder } = useReminderPopup();
 const myGivenGiftList = ref([]);
 
 const getGiftList = async () => {

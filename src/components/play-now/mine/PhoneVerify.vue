@@ -3,7 +3,7 @@ import * as api from '@/api/member';
 import InputSideLabel from '@/components/data-entry/InputSideLabel';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useCountdownStore } from '@/stores/useCountdownStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
@@ -14,8 +14,10 @@ const emit = defineEmits(['componentLoaded']);
 const uStore = useUserInfoStore();
 const countdownStore = useCountdownStore();
 const { countdown, countdownTimer } = storeToRefs(countdownStore);
-
 const { officialProfile } = storeToRefs(uStore);
+
+const { showReminder } = useReminderPopup();
+
 // 傳送綁定的資料
 const newPhone = ref('');
 const verifyCode = ref('');

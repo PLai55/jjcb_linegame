@@ -1,7 +1,7 @@
 <script setup>
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { showReminder } from '@/components/play-now/popup/popupService';
 import { useDynamicPopup } from '@/composables/useDynamicPopup';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
@@ -21,6 +21,7 @@ const props = defineProps({
 const emit = defineEmits(['startPrivateChat', 'openPopupMidair']);
 
 const { openPopup } = useDynamicPopup();
+const { showReminder } = useReminderPopup();
 
 const chatStore = useChatServiceStore();
 const friendStore = useFriendStore();

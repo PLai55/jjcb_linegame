@@ -9,7 +9,7 @@ import { isSoundsOpen } from '@/utils/soundsManager';
 import { ChevronDown, ChevronRight } from 'lucide-vue-next';
 import { defineAsyncComponent, inject, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import { showReminder } from './popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 
@@ -19,6 +19,7 @@ const emit = defineEmits(['openPopupMidair']);
 const { handleLogout } = useLineLogin();
 const uStore = useUserInfoStore();
 const router = useRouter();
+const { showReminder } = useReminderPopup();
 
 const logout = async () => {
     await showReminder('確定要登出嗎', {

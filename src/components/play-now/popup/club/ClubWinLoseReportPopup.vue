@@ -3,13 +3,13 @@ import { subClubList, winLoseReport } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { formatWithCommas } from '@/utils/common';
 import { checkDate } from '@/utils/time';
 import { endOfDay, format, startOfDay } from 'date-fns';
 import { X } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
-import { showReminder } from '../popupService';
 
 const props = defineProps({
     clubInfo: {
@@ -17,6 +17,8 @@ const props = defineProps({
         required: true
     }
 });
+
+const { showReminder } = useReminderPopup();
 
 const tableTh = ['會員暱稱', '押注金額', '輸贏金額', '打賞金額'];
 const subTableTh = ['公會名', '輸贏金額', '打賞金額'];

@@ -1,7 +1,7 @@
 import * as gameApi from '@/api/game';
 import { first } from '@/api/payment';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useLocalStorage } from '@/composables/useLocalStorage';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -34,6 +34,7 @@ import {
 
 export function useGameManagement(gameContentRef, providerMenuRefs) {
     const { officialProfile } = storeToRefs(useUserInfoStore());
+    const { showReminder } = useReminderPopup();
 
     // 搜尋狀態
     const searchState = shallowReactive({
