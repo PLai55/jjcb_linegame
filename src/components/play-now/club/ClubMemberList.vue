@@ -2,7 +2,7 @@
 import { memberList } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { usePoup } from '@/composables/usePopup';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format } from 'date-fns';
@@ -15,12 +15,12 @@ const props = defineProps({
 
 const { getAvatar } = useAvatarStore();
 const { officialProfile } = useUserInfoStore();
-const { open } = usePoup();
+const { openPopup } = useDynamicPopup();
 
 const members = ref([]);
 
 const openRoleSetting = (member) => {
-    open(ClubRoleSettingPopup, {
+    openPopup(ClubRoleSettingPopup, {
         selectedMember: member,
         onRefresh: async () => {
             await getMemberList();

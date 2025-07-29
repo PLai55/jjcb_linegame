@@ -5,7 +5,8 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { defineAsyncComponent, inject, markRaw, ref } from 'vue';
 
-const navigateToPage = inject('navigateToPage');
+const popupManager = inject('popupManager');
+const { navigateToPage } = popupManager;
 const userInfoStore = useUserInfoStore();
 const agreed = ref(false);
 

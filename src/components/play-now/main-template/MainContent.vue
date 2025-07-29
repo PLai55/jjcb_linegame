@@ -1,7 +1,7 @@
 <script setup>
 import { useGameManagement } from '@/composables/useGameManagement';
 import { useLoading } from '@/composables/useLoading';
-import { usePoup } from '@/composables/usePopup';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import {
     computed,
     nextTick,
@@ -34,7 +34,7 @@ const isTeleportLogoReady = ref(false);
 const showGoTop = ref(false);
 
 const { registerChild, setChildLoaded, setLoaded } = useLoading('main', emit);
-const { open } = usePoup();
+const { openPopup } = useDynamicPopup();
 const {
     // 主要狀態結構
     searchState,
@@ -115,7 +115,7 @@ const handleScrollToTop = () => {
 onMounted(async () => {
     const isNewRegister = await initialize();
     if (isNewRegister) {
-        open(NewbieGiftPopup);
+        openPopup(NewbieGiftPopup);
     }
 
     await nextTick();

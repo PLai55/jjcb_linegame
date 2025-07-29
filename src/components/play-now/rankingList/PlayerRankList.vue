@@ -1,5 +1,5 @@
 <script setup>
-import { usePoup } from '@/composables/usePopup';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
@@ -37,10 +37,10 @@ const props = defineProps({
 
 const emit = defineEmits(['searchUser']);
 
-const navigateToPage = inject('navigateToPage');
-const setReturnable = inject('setReturnable');
+const popupManager = inject('popupManager');
+const { navigateToPage, setReturnable } = popupManager;
 
-const { open } = usePoup();
+const { openPopup } = useDynamicPopup();
 const { getAvatar } = useAvatarStore();
 const { isAlreadyFriend } = useFriendStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
@@ -107,7 +107,7 @@ async function handleClick(player) {
             showReminder(err);
         }
     } else {
-        open(AddFriendPopup, {
+        openPopup(AddFriendPopup, {
             searchUserName: player.name
         });
     }
