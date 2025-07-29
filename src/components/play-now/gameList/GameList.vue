@@ -11,8 +11,8 @@ import {
     toRef,
     watchEffect
 } from 'vue';
-import ExperienceTag from '../other/GameList/ExperienceTag.vue';
-import Maintain from '../other/GameList/Maintain.vue';
+import ExperienceTag from '@/components/play-now/gameList/ExperienceTag.vue';
+import Maintain from '@/components/play-now/gameList/Maintain.vue';
 import { f } from 'vue-carousel-3d';
 
 const props = defineProps({

@@ -44,9 +44,12 @@ const handleSelect = async (p, index) => {
         normalBtnSound.play();
     }
     if (BannerGameTitle === '真人') {
-        await goToGame(props.menu.list[index].id);
+        p.id = props.menu.list[index].game_id;
+        p.screen = 1;
+        await goToGame(p);
+    } else {
+        emit('select', p);
     }
-    emit('select', p);
 };
 </script>
 <template>
