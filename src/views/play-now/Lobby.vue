@@ -2,7 +2,7 @@
 import LobbyFooter from '@/components/play-now/main-template/LobbyFooter';
 import LobbyHeader from '@/components/play-now/main-template/LobbyHeader';
 import MainContent from '@/components/play-now/main-template/MainContent';
-import { useLineLogin } from '@/composables/useLineLogin';
+import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { useLoading } from '@/composables/useLoading';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useFriendStore } from '@/stores/useFriendStore';
@@ -19,7 +19,7 @@ import {
 } from 'vue';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
-const { handleUserProfile, handleLineCallback, handleLogout } = useLineLogin();
+const { handleUserProfile, handleLineCallback, handleLogout } = useThirdPartyLogin();
 const uStore = useUserInfoStore();
 const chatStore = useChatServiceStore();
 const friendStore = useFriendStore();
