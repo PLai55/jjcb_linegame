@@ -2,7 +2,7 @@
 import { useGameManagement } from '@/composables/useGameManagement';
 import constant from '@/utils/constant';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
-import { computed, onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref, toRef, watchEffect } from 'vue';
 import ExperienceTag from '../other/GameList/ExperienceTag.vue';
 import Maintain from '../other/GameList/Maintain.vue';
 import { f } from 'vue-carousel-3d';
@@ -25,17 +25,17 @@ const props = defineProps({
 const { goToGame } = useGameManagement();
 
 const myfavoriteList = ref([]);
+const visibleGameList = ref([]);
 
-const toggleFavorit = (index) => {
-    visibleList.value[index].my_favorite =
-        !visibleList.value[index].my_favorite;
-    myfavoriteList.value.push(visibleList.value[index]);
-    console.log(myfavoriteList.value);
+const toggleFavorit = (game) => {
+    game.my_favorite = !game.my_favorite;
+    myfavoriteList.value.push(game);
+    myfavoriteList.value = myfavoriteList.value.filter(
+        (item) => item.my_favorite
+    );
 };
 
-const visibleList = reactive({});
-
-visibleList.value = computed(() => {
+const visibleList = computed(() => {
     if (props.filterList.length !== 0) {
         return props.filterList.slice(0, showCount.value);
     } else {
@@ -81,13 +81,13 @@ const gameClick = async (game) => {
     }
     await goToGame(game);
 };
-onMounted(() => {
-    console.log(visibleList.value);
-    console.log(myfavoriteList.value);
+
+watchEffect(() => {
+    visibleGameList.value = [...visibleList.value];
 });
 </script>
 <template>
-    <div v-if="visibleList.length">
+    <div v-if="visibleGameList.length">
         <ul
             class="py-2 grid gap-1"
             :class="[
@@ -97,7 +97,7 @@ onMounted(() => {
             ]"
         >
             <li
-                v-for="(game, index) in visibleList"
+                v-for="(game, index) in visibleGameList"
                 :key="`gameIndex__${index}`"
                 class="max-w-24 mx-auto relative cursor-pointer"
                 @click="gameClick(game)"
@@ -109,7 +109,8 @@ onMounted(() => {
                 <div class="relative">
                     <button
                         class="absolute right-2 top-2 z-1"
-                        @click.stop="toggleFavorit(index)"
+                        @click.stop="toggleFavorit(game)"
+                        style="z-index: 2"
                     >
                         <img
                             :src="`/src/assets/images/play-now/${game.my_favorite ? 'like-pressed.png' : 'like-normal.png'}`"
