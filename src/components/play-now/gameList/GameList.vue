@@ -2,9 +2,10 @@
 import { useGameManagement } from '@/composables/useGameManagement';
 import constant from '@/utils/constant';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
-import { computed, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 import ExperienceTag from '../other/GameList/ExperienceTag.vue';
 import Maintain from '../other/GameList/Maintain.vue';
+import { f } from 'vue-carousel-3d';
 
 const props = defineProps({
     gameList: {
@@ -20,9 +21,21 @@ const props = defineProps({
         default: false
     }
 });
+
 const { goToGame } = useGameManagement();
 
-const visibleList = computed(() => {
+const myfavoriteList = ref([]);
+
+const toggleFavorit = (index) => {
+    visibleList.value[index].my_favorite =
+        !visibleList.value[index].my_favorite;
+    myfavoriteList.value.push(visibleList.value[index]);
+    console.log(myfavoriteList.value);
+};
+
+const visibleList = reactive({});
+
+visibleList.value = computed(() => {
     if (props.filterList.length !== 0) {
         return props.filterList.slice(0, showCount.value);
     } else {
@@ -68,6 +81,10 @@ const gameClick = async (game) => {
     }
     await goToGame(game);
 };
+onMounted(() => {
+    console.log(visibleList.value);
+    console.log(myfavoriteList.value);
+});
 </script>
 <template>
     <div v-if="visibleList.length">
@@ -90,10 +107,19 @@ const gameClick = async (game) => {
                 />
                 <Maintain v-if="game.state === constant.GameState.Disabled" />
                 <div class="relative">
-                    <div
-                        class="game-frame bg-cover bg-center w-full h-full absolute top-0 left-0"
-                    ></div>
+                    <button
+                        class="absolute right-2 top-2 z-1"
+                        @click.stop="toggleFavorit(index)"
+                    >
+                        <img
+                            :src="`/src/assets/images/play-now/${game.my_favorite ? 'like-pressed.png' : 'like-normal.png'}`"
+                            alt="收藏按鈕"
+                        />
+                    </button>
 
+                    <div
+                        class="game-frame bg-cover bg-center w-full h-full absolute top-0 left-0 z-0"
+                    ></div>
                     <img :src="game.image" class="p-0.5" alt="" />
                 </div>
                 <span class="text-sm text-[#333333]">{{ game.name }}</span>
