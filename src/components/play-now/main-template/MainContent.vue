@@ -89,10 +89,6 @@ const handleScroll = () => {
     }
 };
 
-const simulationGameList = computed(() =>
-    originGameList.value.filter((game) => game.type === 5).reverse()
-);
-
 const handleScrollToTop = () => {
     if (isSoundsOpen.value) {
         normalBtnSound.currentTime = 0;
@@ -293,7 +289,6 @@ onBeforeUnmount(() => {
                             v-for="(provider, index) in providerMenuList"
                             :menu="provider"
                             :key="`providerMenuIndex__${index}`"
-                            :realGame="simulationGameList"
                             ref="providerMenuRefs"
                             @select="
                                 (newProvider) =>

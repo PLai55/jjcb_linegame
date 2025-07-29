@@ -2,7 +2,15 @@
 import { useGameManagement } from '@/composables/useGameManagement';
 import constant from '@/utils/constant';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
-import { computed, onMounted, reactive, ref, toRef, watchEffect } from 'vue';
+import {
+    computed,
+    onBeforeMount,
+    onMounted,
+    reactive,
+    ref,
+    toRef,
+    watchEffect
+} from 'vue';
 import ExperienceTag from '../other/GameList/ExperienceTag.vue';
 import Maintain from '../other/GameList/Maintain.vue';
 import { f } from 'vue-carousel-3d';
@@ -29,9 +37,13 @@ const visibleGameList = ref([]);
 
 const toggleFavorit = (game) => {
     game.my_favorite = !game.my_favorite;
-    myfavoriteList.value.push(game);
-    myfavoriteList.value = myfavoriteList.value.filter(
-        (item) => item.my_favorite
+    myfavoriteList.value.push(game.id);
+    // myfavoriteList.value = myfavoriteList.value.filter(
+    //     (item) =>
+    // );
+    localStorage.setItem(
+        'favoriteGameList',
+        JSON.stringify(myfavoriteList.value)
     );
 };
 
