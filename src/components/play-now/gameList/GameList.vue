@@ -2,10 +2,9 @@
 import { useGameManagement } from '@/composables/useGameManagement';
 import constant from '@/utils/constant';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
-import { computed, onMounted, reactive, ref, toRef, watchEffect } from 'vue';
-import ExperienceTag from '../other/GameList/ExperienceTag.vue';
-import Maintain from '../other/GameList/Maintain.vue';
-import { f } from 'vue-carousel-3d';
+import { computed, ref, watchEffect } from 'vue';
+import ExperienceTag from './ExperienceTag.vue';
+import Maintain from './Maintain.vue';
 
 const props = defineProps({
     gameList: {
