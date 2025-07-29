@@ -2,9 +2,18 @@
 import { useGameManagement } from '@/composables/useGameManagement';
 import constant from '@/utils/constant';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
-import { computed, ref } from 'vue';
-import ExperienceTag from '../other/GameList/ExperienceTag.vue';
-import Maintain from '../other/GameList/Maintain.vue';
+import {
+    computed,
+    onBeforeMount,
+    onMounted,
+    reactive,
+    ref,
+    toRef,
+    watchEffect
+} from 'vue';
+import ExperienceTag from '@/components/play-now/gameList/ExperienceTag.vue';
+import Maintain from '@/components/play-now/gameList/Maintain.vue';
+import { f } from 'vue-carousel-3d';
 
 const props = defineProps({
     gameList: {
@@ -20,7 +29,23 @@ const props = defineProps({
         default: false
     }
 });
+
 const { goToGame } = useGameManagement();
+
+const myfavoriteList = ref([]);
+const visibleGameList = ref([]);
+
+const toggleFavorit = (game) => {
+    game.my_favorite = !game.my_favorite;
+    myfavoriteList.value.push(game.id);
+    // myfavoriteList.value = myfavoriteList.value.filter(
+    //     (item) =>
+    // );
+    localStorage.setItem(
+        'favoriteGameList',
+        JSON.stringify(myfavoriteList.value)
+    );
+};
 
 const visibleList = computed(() => {
     if (props.filterList.length !== 0) {
@@ -68,9 +93,13 @@ const gameClick = async (game) => {
     }
     await goToGame(game);
 };
+
+watchEffect(() => {
+    visibleGameList.value = [...visibleList.value];
+});
 </script>
 <template>
-    <div v-if="visibleList.length">
+    <div v-if="visibleGameList.length">
         <ul
             class="py-2 grid gap-1"
             :class="[
@@ -80,7 +109,7 @@ const gameClick = async (game) => {
             ]"
         >
             <li
-                v-for="(game, index) in visibleList"
+                v-for="(game, index) in visibleGameList"
                 :key="`gameIndex__${index}`"
                 class="max-w-24 mx-auto relative cursor-pointer"
                 @click="gameClick(game)"
@@ -90,10 +119,20 @@ const gameClick = async (game) => {
                 />
                 <Maintain v-if="game.state === constant.GameState.Disabled" />
                 <div class="relative">
-                    <div
-                        class="game-frame bg-cover bg-center w-full h-full absolute top-0 left-0"
-                    ></div>
+                    <button
+                        class="absolute right-2 top-2 z-1"
+                        @click.stop="toggleFavorit(game)"
+                        style="z-index: 2"
+                    >
+                        <img
+                            :src="`/src/assets/images/play-now/${game.my_favorite ? 'like-pressed.png' : 'like-normal.png'}`"
+                            alt="收藏按鈕"
+                        />
+                    </button>
 
+                    <div
+                        class="game-frame bg-cover bg-center w-full h-full absolute top-0 left-0 z-0"
+                    ></div>
                     <img :src="game.image" class="p-0.5" alt="" />
                 </div>
                 <span class="text-sm text-[#333333]">{{ game.name }}</span>

@@ -1,6 +1,7 @@
 <script setup>
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 import { computed, ref, useTemplateRef } from 'vue';
+import { useGameManagement } from '@/composables/useGameManagement';
 
 const props = defineProps({
     menu: {
@@ -9,7 +10,10 @@ const props = defineProps({
     }
 });
 
+const { goToGame } = useGameManagement();
+
 const emit = defineEmits(['select', 'selectAll']);
+const BannerGameTitle = props.menu.title;
 
 const menuRef = useTemplateRef('menuRef');
 defineExpose({ menuRef });
@@ -34,12 +38,18 @@ const selectAll = (m) => {
     emit('selectAll', m);
 };
 
-const handleSelect = (p) => {
+const handleSelect = async (p, index) => {
     if (isSoundsOpen.value) {
         normalBtnSound.currentTime = 0;
         normalBtnSound.play();
     }
-    emit('select', p);
+    if (BannerGameTitle === '真人') {
+        p.id = props.menu.list[index].game_id;
+        p.screen = 1;
+        await goToGame(p);
+    } else {
+        emit('select', p);
+    }
 };
 </script>
 <template>
@@ -58,7 +68,7 @@ const handleSelect = (p) => {
             v-for="(child, index) in visibleList"
             :key="`menuIndex__${index}`"
             class="my-4 bg-gray-100 shadow-md rounded-2xl border border-transparent flex justify-center items-center cursor-pointer"
-            @click="handleSelect(child)"
+            @click="handleSelect(child, index)"
         >
             <div class="flex flex-col items-center">
                 <img class="max-w-32" :src="child.logo_pic" alt="" />
@@ -68,18 +78,6 @@ const handleSelect = (p) => {
             </div>
             <img :src="child.doll_pic" class="max-w-32" alt="" />
         </div>
-    </div>
-    <div
-        v-if="isMoreButtonShow"
-        class="flex justify-center items-center gap-x-4"
-    >
-        <p>{{ showCount }}/ {{ props.menu.list.length }}</p>
-        <img
-            src="@/assets/images/play-now/show-more.png"
-            alt=""
-            class="cursor-pointer"
-            @click="showMore"
-        />
     </div>
     <hr class="my-2" />
 </template>
