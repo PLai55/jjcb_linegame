@@ -103,6 +103,15 @@ const handleScrollToTop = () => {
     }
 };
 
+// 監聽是否有重複登入
+// watch(
+//     () => notify.value.reload,
+//     async (newValue) => {
+//         if (newValue) {
+//             notify.value.reload = false;
+//         }
+//     }
+// );
 onMounted(async () => {
     const isNewRegister = await initialize();
     if (isNewRegister) {

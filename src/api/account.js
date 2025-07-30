@@ -1,4 +1,6 @@
+import { getUserDevice } from '@/utils/common';
 import fetchService from '@/utils/fetchService';
+import { handleTelegramLogin } from '@/composables/useTelegramLogin';
 const path = 'account';
 
 export const lineAuth = async () => {
@@ -35,6 +37,45 @@ export const lineAuth = async () => {
 
     window.location.href = loginUrl;
 };
+// 處裡TG登入驗證
+export const TelegramAuth = () => {
+    const origin = window.location.origin;
+    const pathname = window.location.pathname;
+    const isPlayNow = pathname.includes('/play-now');
+    // 判斷目前所在的網址，並依據網址設定重新導向的CallBack頁面
+    const redirectUri = encodeURIComponent(
+        isPlayNow
+            ? `${origin}/play-now/telegram-login`
+            : `${origin}/telegram-login`
+    );
+
+    const telegramBotId = import.meta.env.VITE_TELEGRAM_BOT_ID;
+    const telegramUrl = `https://oauth.telegram.org/auth?bot_id=${telegramBotId}&origin=${encodeURIComponent(origin)}&request_access=write&return_to=${redirectUri}`;
+    const authWindow = window.open(
+        telegramUrl,
+        '_blink',
+        'width=600,height=700'
+    );
+
+    // 透過Message事件，將驗證完的data(user)存入localStorage裡
+    window.addEventListener('message', async function handleMessage(event) {
+        if (!event.data) return;
+        try {
+            const eventData = JSON.parse(event.data);
+            if (eventData.event === 'auth_result' && eventData.result) {
+                window.removeEventListener('message', handleMessage);
+                localStorage.setItem(
+                    'auth_result',
+                    JSON.stringify(eventData.result)
+                );
+                authWindow?.close();
+                window.location.reload();
+            }
+        } catch (error) {
+            console.error('Error processing Telegram auth message:', error);
+        }
+    });
+};
 
 export const getLineToken = async (params) => {
     return fetchService.post('https://api.line.me/oauth2/v2.1/token', params, {
@@ -54,6 +95,10 @@ export const getLineUserProfile = async (accessToken) => {
 
 export const lineLogin = async (params) => {
     return fetchService.post(`${path}/linelogin`, params);
+};
+
+export const telegramLogin = async (params) => {
+    return fetchService.post(`${path}/telegramlogin`, params);
 };
 
 export const logout = async (params) => {

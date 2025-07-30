@@ -1,4 +1,5 @@
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { comment } from 'postcss';
 import { createRouter, createWebHistory } from 'vue-router';
 
 // Official 頁面的選單
@@ -84,6 +85,11 @@ export const officialOthers = [
         path: '/personal-center',
         name: 'personal-center',
         component: () => import('@/views/official/PersonalCenter.vue')
+    },
+    {
+        path: '/telegram-login',
+        name: 'telegram-login',
+        component: () => import('@/components/auth/end.vue')
     }
 ];
 
@@ -119,6 +125,11 @@ export const playNowItem = [
         path: 'charge/wait-credit',
         name: 'charge-wait-credit',
         component: () => import('@/views/play-now/WaitCredit.vue')
+    },
+    {
+        path: 'telegram-login',
+        name: 'telegram-login',
+        component: () => import('@/components/play-now/auth/end.vue')
     }
 ];
 

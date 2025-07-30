@@ -45,7 +45,7 @@ const validate = async () => {
         return false;
     }
     if (currentTab.value === 'withdraw' && amount.value > props.cashbox) {
-        await showReminder('提領金額不可超過金庫');
+        await showReminder('提領金額不可超過金庫金額');
         amount.value = props.cashbox;
         return false;
     }

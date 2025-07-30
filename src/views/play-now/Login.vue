@@ -7,6 +7,12 @@ import { getUserDevice } from '@/utils/common';
 import liff from '@line/liff';
 import { Headset } from 'lucide-vue-next';
 import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
+import { TelegramAuth } from '@/api/account';
+import { useRoute } from 'vue-router';
+import { useRouter } from 'vue-router';
+import { handleTelegramLogin } from '@/composables/useTelegramLogin';
+const router = useRouter();
+const route = useRoute();
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 const { handleLogin } = useLineLogin();
@@ -59,7 +65,7 @@ const openCustomerService = () => {
     }
 };
 
-onMounted(() => {
+onMounted(async () => {
     // 處理動畫
     setTimeout(() => {
         lineBtnInAnimate.value = true;
@@ -72,6 +78,11 @@ onMounted(() => {
     // 預設打開成年提醒，若已存入 localStorage 則不再打開
     if (!isAdult.value || isAdult.value !== true) {
         openAdultAlert();
+    }
+    let authData = JSON.parse(localStorage.getItem('auth_result'));
+    if (authData) {
+        await handleTelegramLogin(authData, route, router);
+        localStorage.removeItem('auth_result');
     }
 });
 
@@ -94,13 +105,13 @@ if (isMobile && !liff.isInClient()) {
         class="main-page m-auto h-dvh bg-login bg-cover bg-no-repeat bg-center relative"
     >
         <div class="main-content flex justify-center items-end">
-            <div class="absolute bottom-20">
-                <img
-                    class="w-3/4 mx-auto cursor-pointer active:scale-90"
-                    src="@/assets/images/play-now/entry.webp"
-                    alt="馬上玩"
-                    @click="handleLogin"
-                />
+            <div class="flex flex-col items-center gap-y-4 absolute bottom-20">
+                <button type="button" class="w-2/3" @click="handleLogin">
+                    <img src="@/assets/images/play-now/line.webp" alt="" />
+                </button>
+                <button type="button" class="w-2/3" @click="TelegramAuth">
+                    <img src="@/assets/images/play-now/tg.webp" alt="" />
+                </button>
             </div>
             <Headset
                 class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"

@@ -7,6 +7,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMStop } from '@/utils/bgmManager';
 import constant from '@/utils/constant';
 import { Expand } from 'lucide-vue-next';
+import { storeToRefs } from 'pinia';
 import {
     computed,
     onMounted,
@@ -109,7 +110,6 @@ const leaveGame = async () => {
         };
 
         restoreWindowSize();
-        // await api.exchangeCoin();
         await api.leaveGame(params);
     } catch (err) {
         console.error(err);
@@ -178,7 +178,9 @@ onUnmounted(() => {
 });
 
 onBeforeRouteLeave(async (to, from, next) => {
-    if (isRedirecting.value) {
+    const { isReLogin } = storeToRefs(useUserInfoStore());
+
+    if (isRedirecting.value || isReLogin.value) {
         next();
         return;
     }

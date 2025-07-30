@@ -4,7 +4,12 @@ import { useUTMSource } from '@/composables/useUTMSource';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { onMounted } from 'vue';
+import { handleTelegramLogin } from '@/composables/useTelegramLogin';
+import { useRoute } from 'vue-router';
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
+const route = useRoute();
 const images = [
     new URL('@/assets/images/official/slogan_01.webp', import.meta.url).href
 ];
@@ -131,6 +136,14 @@ onMounted(async () => {
         await handleLineCallback();
     }
     AOS.init();
+    // 處理TG驗證完回傳的User參數，並存放在localStorage裡
+    let authData = JSON.parse(localStorage.getItem('auth_result'));
+    if (authData) {
+        // 處裡TG登入
+        await handleTelegramLogin(authData, route, router);
+        // 移除TG驗證完回傳的User參數
+        localStorage.removeItem('auth_result');
+    }
 });
 </script>
 

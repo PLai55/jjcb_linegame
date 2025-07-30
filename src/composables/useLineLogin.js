@@ -7,10 +7,13 @@ import {
 } from '@/api/account';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import router from '@/router';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { getUserDevice } from '@/utils/common';
+import constant from '@/utils/constant';
 import { useGtm } from '@gtm-support/vue-gtm';
 import liff from '@line/liff';
+import { storeToRefs } from 'pinia';
 import { useRoute } from 'vue-router';
 
 export function useLineLogin() {
@@ -215,14 +218,25 @@ export function useLineLogin() {
 
     const handleLogout = async () => {
         try {
-            await logout({
+            const { stop } = useChatServiceStore();
+            stop();
+
+            const resp = await logout({
                 amount_free: uStore.officialProfile.amountFree,
                 amount_pay: uStore.officialProfile.amountPay,
                 token: uStore.officialProfile.token,
                 trace_id: ''
             });
+
+            const { code } = resp.data;
+            if (code === constant.ResponseCode.Success) {
+                const { isLoggin } = storeToRefs(uStore);
+                uStore.userLogout();
+                isLoggin.value = false;
+                router.push('/play-now/login');
+            }
         } catch (err) {
-            console.err(err);
+            console.error(err);
         }
     };
 

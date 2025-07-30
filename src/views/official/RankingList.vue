@@ -200,6 +200,8 @@ const getTimeSpace = () => {
     const isExpired = eventPhase[index].isExpired;
 
     let endTime;
+    // 賽段第一天顯示統計中
+    // 賽段期間顯示前一天資料
     if (isExpired) {
         // 若活動過期後，該階段stepTimeSepc為該階段的endTime
         endTime = new Date(eventPhase[index].endTime);
@@ -211,7 +213,6 @@ const getTimeSpace = () => {
                 ? new Date(eventPhase[index + 1].startTime)
                 : subDays(new Date(), 1);
     }
-
     stepTimeSepc.value = endTime;
 };
 

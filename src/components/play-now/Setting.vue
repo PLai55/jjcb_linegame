@@ -1,8 +1,8 @@
 <script setup>
-import { logout } from '@/api/account';
 import giftIcon from '@/assets/images/play-now/gift-icon.webp';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
+import { useLineLogin } from '@/composables/useLineLogin';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMPlay, BGMStop } from '@/utils/bgmManager';
 import { isSoundsOpen } from '@/utils/soundsManager';
@@ -16,30 +16,17 @@ const appVersion = import.meta.env.VITE_APP_VERSION;
 const logoutBtnOutAnimate = ref(false);
 
 const emit = defineEmits(['openPopupMidair']);
+const { handleLogout } = useLineLogin();
 const uStore = useUserInfoStore();
 const router = useRouter();
 
-const handleLogout = async () => {
-    try {
-        await showReminder('確定要登出嗎', {
-            showCancel: true
-        }).then(async () => {
-            logoutBtnOutAnimate.value = true;
-
-            const { amountFree, amountPay, token } = uStore.officialProfile;
-            const params = {
-                amount_free: amountFree,
-                amount_pay: amountPay,
-                token: token,
-                trace_id: ''
-            };
-            await logout(params);
-            uStore.userLogout();
-            router.push('/play-now/login');
-        });
-    } catch (err) {
-        console.error(err);
-    }
+const logout = async () => {
+    await showReminder('確定要登出嗎', {
+        showCancel: true
+    }).then(async () => {
+        logoutBtnOutAnimate.value = true;
+        await handleLogout();
+    });
 };
 
 const isSoundSettingsOpen = ref(false);
@@ -163,7 +150,7 @@ watch(isBGMPlaying, (newVal) => {
             >
                 <GenericBtn
                     size="small"
-                    @click="handleLogout"
+                    :btn-fn="logout"
                     color="green"
                     text="登出"
                 />
