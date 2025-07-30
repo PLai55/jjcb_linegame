@@ -5,10 +5,11 @@ import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 import { computed, onMounted, ref, watchEffect, watch } from 'vue';
 import ExperienceTag from '@/components/play-now/gameList/ExperienceTag.vue';
 import Maintain from '@/components/play-now/gameList/Maintain.vue';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { usePoup } from '@/composables/usePopup';
 import likePressed from '@/assets/images/play-now/like-pressed.png';
 import likeNormal from '@/assets/images/play-now/like-normal.png';
 
+const { showReminder } = usePoup();
 const props = defineProps({
     gameList: {
         type: Array,
