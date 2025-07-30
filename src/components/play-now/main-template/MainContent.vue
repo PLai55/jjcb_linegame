@@ -81,6 +81,12 @@ const searchContentHeight = computed(() => {
     return searchBarHeight + bottomSafeArea; // 240px
 });
 
+let favoriteGameList = [];
+const favoriteCount = ref(0);
+
+const handleFavoriteCount = (count) => {
+    favoriteCount.value = count;
+};
 const handleScroll = () => {
     if (isSearch.value && searchAreaRef.value) {
         showGoTop.value = searchAreaRef.value.scrollTop > 0;
@@ -237,14 +243,27 @@ onBeforeUnmount(() => {
                     <template
                         v-if="activeTopTab === constant.GameListTopTab.Collect"
                     >
-                        <div class="py-2 flex flex-col items-center">
-                            <img
-                                src="@/assets/images/play-now/game.png"
-                                alt="Game"
-                                class="w-20"
-                            />
-                            <span class="text-gray-450">敬請期待</span>
+                        <div
+                            v-if="!isInProviderMenu"
+                            class="flex justify-between items-center py-2"
+                        >
+                            <div class="flex items-center gap-x-2">
+                                <img
+                                    src="@/assets/images/play-now/hot-game.png"
+                                    alt="Game"
+                                />
+                                <span class="text-gray-850">不分類遊戲</span>
+                            </div>
+                            <div>
+                                {{ favoriteCount }}/{{
+                                    constant.MaxRecentCount
+                                }}
+                            </div>
                         </div>
+                        <GameList
+                            :game-list="favoriteGameList"
+                            @update-favorite-count="handleFavoriteCount"
+                        />
                     </template>
                     <!-- 最近遊戲 -->
                     <template
@@ -311,7 +330,9 @@ onBeforeUnmount(() => {
             @click="() => navigate('back')"
         />
     </template>
-    <div class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20">
+    <div
+        class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20 z-10"
+    >
         <div class="flex flex-col gap-y-4 items-end" v-show="isInIndex">
             <OpenMoneyTree />
             <OpenChatButton @open-chat="emit('openChat')" />

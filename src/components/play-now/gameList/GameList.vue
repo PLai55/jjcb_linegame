@@ -2,18 +2,12 @@
 import { useGameManagement } from '@/composables/useGameManagement';
 import constant from '@/utils/constant';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
-import {
-    computed,
-    onBeforeMount,
-    onMounted,
-    reactive,
-    ref,
-    toRef,
-    watchEffect
-} from 'vue';
+import { computed, onMounted, ref, watchEffect, watch } from 'vue';
 import ExperienceTag from '@/components/play-now/gameList/ExperienceTag.vue';
 import Maintain from '@/components/play-now/gameList/Maintain.vue';
-import { f } from 'vue-carousel-3d';
+import { showReminder } from '@/components/play-now/popup/popupService';
+import likePressed from '@/assets/images/play-now/like-pressed.png';
+import likeNormal from '@/assets/images/play-now/like-normal.png';
 
 const props = defineProps({
     gameList: {
@@ -34,28 +28,50 @@ const { goToGame } = useGameManagement();
 
 const myfavoriteList = ref([]);
 const visibleGameList = ref([]);
-const getFavoriteImageSrc = new URL(
-    `@/assets/images/play-now/like-pressed.png`,
-    import.meta.url
-);
-const getNormalImageSrc = new URL(
-    `@/assets/images/play-now/like-normal.png`,
-    import.meta.url
-);
+const emit = defineEmits(['update-favorite-count']);
+
+// 收藏遊戲最多數量
+const maxFavoriteCount = 30;
+const reminderMsg = `收藏遊戲已達上限30個
+　                  請刪除後再進行新的收藏`;
 
 const toggleFavorit = (game) => {
     game.my_favorite = !game.my_favorite;
-    myfavoriteList.value.push(game.id);
-    // myfavoriteList.value = myfavoriteList.value.filter(
-    //     (item) =>
-    // );
+
+    if (game.my_favorite) {
+        // 加入收藏
+        myfavoriteList.value.unshift(game); // 最新的放前面
+    } else {
+        // 取消收藏：從列表移除
+        myfavoriteList.value = myfavoriteList.value.filter(
+            (item) => item.id !== game.id
+        );
+    }
+    // 同步儲存
     localStorage.setItem(
         'favoriteGameList',
         JSON.stringify(myfavoriteList.value)
     );
 };
 
+const addFavoritList = (game) => {
+    const isAlreadyFavorited = game.my_favorite === true;
+    const currentCount = myfavoriteList.value.length;
+
+    if (!isAlreadyFavorited && currentCount >= maxFavoriteCount) {
+        // 想新增，但已超過最大數，阻止
+        showReminder(reminderMsg);
+        return;
+    }
+
+    toggleFavorit(game); // 正常切換
+};
+
 const visibleList = computed(() => {
+    // 判斷是否為收藏
+    if (props.gameList.length === 0 && myfavoriteList.value.length !== 0) {
+        return myfavoriteList.value;
+    }
     if (props.filterList.length !== 0) {
         return props.filterList.slice(0, showCount.value);
     } else {
@@ -94,6 +110,13 @@ const showMore = () => {
     }
 };
 
+// 讀取loadStorage資料，並回傳一個由加入收藏的遊戲id所組成的array
+const loadFavoriteList = () => {
+    const saved = JSON.parse(localStorage.getItem('favoriteGameList')) || [];
+    myfavoriteList.value = saved;
+    return new Set(saved.map((game) => game.id));
+};
+
 const gameClick = async (game) => {
     if (isSoundsOpen.value) {
         normalBtnSound.currentTime = 0;
@@ -103,6 +126,41 @@ const gameClick = async (game) => {
 };
 
 watchEffect(() => {
+    visibleGameList.value = [...visibleList.value];
+});
+
+// 在tab切換之間去監測收藏遊戲數量變化，記錄並顯示已加入收藏的遊戲
+watch(
+    () => props.gameList,
+    (newList) => {
+        const saved =
+            JSON.parse(localStorage.getItem('favoriteGameList')) || [];
+        const favoriteIds = new Set(saved.map((game) => game.id));
+
+        newList.forEach((game) => {
+            game.my_favorite = favoriteIds.has(game.id);
+        });
+
+        visibleGameList.value = [...visibleList.value]; // 重新更新畫面
+    },
+    { immediate: true, deep: true }
+);
+
+watch(
+    () => myfavoriteList.value.length,
+    (newCount) => {
+        emit('update-favorite-count', newCount);
+    },
+    { immediate: true }
+);
+
+onMounted(() => {
+    const favoriteIds = loadFavoriteList();
+
+    props.gameList.forEach((game) => {
+        game.my_favorite = favoriteIds.has(game.id);
+    });
+
     visibleGameList.value = [...visibleList.value];
 });
 </script>
@@ -129,15 +187,11 @@ watchEffect(() => {
                 <div class="relative">
                     <button
                         class="absolute right-2 top-2 z-1"
-                        @click.stop="toggleFavorit(game)"
+                        @click.stop="addFavoritList(game)"
                         style="z-index: 2"
                     >
                         <img
-                            :src="
-                                game.my_favorite
-                                    ? getFavoriteImageSrc
-                                    : getNormalImageSrc
-                            "
+                            :src="game.my_favorite ? likePressed : likeNormal"
                             alt="收藏按鈕"
                         />
                     </button>
