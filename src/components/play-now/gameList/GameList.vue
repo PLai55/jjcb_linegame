@@ -35,7 +35,7 @@ const visibleGameList = ref([]);
 const emit = defineEmits(['update-favorite-count']);
 
 // 收藏遊戲最多數量
-const maxFavoriteCount = 30;
+const maxFavoriteCount = 3;
 const reminderMsg = `收藏遊戲已達上限30個\n請刪除後再進行新的收藏`;
 
 const toggleFavorit = (game) => {
