@@ -1,20 +1,20 @@
 import NotifyPopup from '@/components/play-now/popup/NotifyPopup.vue';
 import { notifyTitle } from '@/utils/notify';
-import { useLineLogin } from './useLineLogin';
-import { usePoup } from './usePopup';
+import { useDynamicPopup } from './useDynamicPopup';
+import { useThirdPartyLogin } from './useThirdPartyLogin';
 
 export function useNotify() {
-    const { handleLogout } = useLineLogin();
-    const { open } = usePoup();
+    const { handleLogout } = useThirdPartyLogin();
+    const { openPopup } = useDynamicPopup();
 
     const notifyActions = {
         offline: async () => {
             await handleLogout();
-            open(NotifyPopup, { message: notifyTitle.offline });
+            openPopup(NotifyPopup, { message: notifyTitle.offline });
         },
         relogin: async () => {
             await handleLogout();
-            open(NotifyPopup, { message: notifyTitle.relogin });
+            openPopup(NotifyPopup, { message: notifyTitle.relogin });
         }
     };
 

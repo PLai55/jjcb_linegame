@@ -1,10 +1,9 @@
 <script setup>
-import { useLineLogin } from '@/composables/useLineLogin';
+import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { useUTMSource } from '@/composables/useUTMSource';
 import { openPlayNow } from '@/utils/common';
 import AOS from 'aos';
 import { onMounted } from 'vue';
-import { handleTelegramLogin } from '@/composables/useTelegramLogin';
 import { useRoute } from 'vue-router';
 import { useRouter } from 'vue-router';
 
@@ -123,7 +122,7 @@ const games = [
     }
 ];
 
-const { handleLineCallback, handleUserProfile } = useLineLogin();
+const { handleLineCallback, handleUserProfile, handleTelegramLogin } = useThirdPartyLogin();
 const { updateUTMSource } = useUTMSource();
 
 updateUTMSource();
@@ -140,7 +139,7 @@ onMounted(async () => {
     let authData = JSON.parse(localStorage.getItem('auth_result'));
     if (authData) {
         // 處裡TG登入
-        await handleTelegramLogin(authData, route, router);
+        await handleTelegramLogin(authData);
         // 移除TG驗證完回傳的User參數
         localStorage.removeItem('auth_result');
     }
