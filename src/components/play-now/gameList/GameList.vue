@@ -6,7 +6,6 @@ import Maintain from '@/components/play-now/gameList/Maintain.vue';
 import { useGameManagement } from '@/composables/useGameManagement';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import constant from '@/utils/constant';
-import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 import { computed, onMounted, ref, watch, watchEffect } from 'vue';
 
 const { showReminder } = useReminderPopup();

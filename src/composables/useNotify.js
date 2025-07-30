@@ -1,10 +1,10 @@
 import NotifyPopup from '@/components/play-now/popup/NotifyPopup.vue';
 import { notifyTitle } from '@/utils/notify';
 import { useDynamicPopup } from './useDynamicPopup';
-import { useLineLogin } from './useLineLogin';
+import { useThirdPartyLogin } from './useThirdPartyLogin';
 
 export function useNotify() {
-    const { handleLogout } = useLineLogin();
+    const { handleLogout } = useThirdPartyLogin();
     const { openPopup } = useDynamicPopup();
 
     const notifyActions = {
