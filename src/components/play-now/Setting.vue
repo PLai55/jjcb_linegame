@@ -2,14 +2,13 @@
 import giftIcon from '@/assets/images/play-now/gift-icon.webp';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
+import { useLocalStorage } from '@/composables/useLocalStorage';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMPlay, BGMStop } from '@/utils/bgmManager';
 import { isSoundsOpen } from '@/utils/soundsManager';
 import { ChevronDown, ChevronRight } from 'lucide-vue-next';
-import { defineAsyncComponent, inject, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
-import { useReminderPopup } from '@/composables/useReminderPopup';
+import { defineAsyncComponent, onMounted, ref, watch } from 'vue';
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
 
@@ -17,8 +16,6 @@ const logoutBtnOutAnimate = ref(false);
 
 const emit = defineEmits(['openPopupMidair']);
 const { handleLogout } = useThirdPartyLogin();
-const uStore = useUserInfoStore();
-const router = useRouter();
 const { showReminder } = useReminderPopup();
 
 const logout = async () => {
@@ -31,6 +28,7 @@ const logout = async () => {
 };
 
 const isSoundSettingsOpen = ref(false);
+const isBGMOpen = ref(false);
 const toggleSoundSettings = () => {
     isSoundSettingsOpen.value = !isSoundSettingsOpen.value;
 };
@@ -63,16 +61,23 @@ const openGiftCode = () => {
     );
 };
 
-// 從祖父層組件中傳遞下來的 isBGMPlayingRef
-const isBGMPlaying = inject('isBGMPlaying');
-
-watch(isBGMPlaying, (newVal) => {
+watch(isBGMOpen, (newVal) => {
+    useLocalStorage.write('is_bgm_playing', newVal);
     if (newVal) {
         // 背景音樂播放
         BGMPlay();
     } else {
         // 背景音樂停止
         BGMStop();
+    }
+});
+
+onMounted(() => {
+    if (localStorage.getItem('is_bgm_playing') === null) {
+        const { data: defaultVal } = useLocalStorage('is_bgm_playing', true); // 默認設置為 true
+        isBGMOpen.value = defaultVal.value;
+    } else {
+        isBGMOpen.value = useLocalStorage.read('is_bgm_playing');
     }
 });
 </script>
@@ -106,7 +111,7 @@ watch(isBGMPlaying, (newVal) => {
                             name="music-switch"
                             class="switch-checkbox"
                             id="music-switch"
-                            v-model="isBGMPlaying"
+                            v-model="isBGMOpen"
                         />
                         <label class="switch-label" for="music-switch">
                             <div class="switch-inner"></div>

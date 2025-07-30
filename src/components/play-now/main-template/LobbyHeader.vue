@@ -18,7 +18,6 @@ import {
     markRaw,
     nextTick,
     onMounted,
-    provide,
     ref,
     shallowRef,
     watch
@@ -96,9 +95,6 @@ const openVIP = () => {
 };
 
 const isBGMPlayingRef = ref(null);
-
-// 提供背景音樂狀態給子組件
-provide('isBGMPlaying', isBGMPlayingRef);
 
 // 處理背景音樂的初始狀態
 const handleBGMPlayingDefault = () => {
