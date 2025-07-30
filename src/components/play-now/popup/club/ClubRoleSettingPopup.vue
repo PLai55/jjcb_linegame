@@ -6,9 +6,12 @@ import { useAvatarStore } from '@/stores/useAvatarStore';
 import constant from '@/utils/constant';
 import { ChevronDown } from 'lucide-vue-next';
 import { ref } from 'vue';
-import { showReminder } from '../popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const { getAvatar } = useAvatarStore();
+
+const { showReminder } = useReminderPopup();
+
 const isOpen = defineModel();
 const selectedRole = ref(null);
 const dropDownOpen = ref(false);

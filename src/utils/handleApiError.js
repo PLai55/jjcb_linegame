@@ -1,4 +1,4 @@
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
@@ -6,6 +6,7 @@ import constant from './constant';
 
 export async function handleApiError(error) {
     const { isReLogin } = storeToRefs(useUserInfoStore());
+    const { showReminder } = useReminderPopup();
 
     if (error.status === constant.ResponseCode.ErrorCodeUnauthorized) {
         isReLogin.value = true;

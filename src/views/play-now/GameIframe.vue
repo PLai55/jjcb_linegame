@@ -1,7 +1,7 @@
 <script setup>
 import * as api from '@/api/game';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useOrientation } from '@/composables/useOrientation';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMStop } from '@/utils/bgmManager';
@@ -22,6 +22,7 @@ const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
 const gameIframe = useTemplateRef('gameIframe');
+const { showReminder } = useReminderPopup();
 
 const { updateOrientation } = useOrientation();
 

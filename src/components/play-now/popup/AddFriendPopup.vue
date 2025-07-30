@@ -5,9 +5,9 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { ref, watch } from 'vue';
-import { showReminder } from './popupService';
 import constant from '@/utils/constant';
 import { useFriendStore } from '@/stores/useFriendStore';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
     searchUserName: String
@@ -19,6 +19,8 @@ const {
     isWaitToBeConfirmFriend,
     addFriend
 } = useFriendStore();
+
+const { showReminder } = useReminderPopup();
 
 const isOpen = defineModel();
 const searchExecuted = ref(false);

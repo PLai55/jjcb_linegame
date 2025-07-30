@@ -6,7 +6,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { setPassword, sendverificationCode } from '@/api/gift';
 import constant from '@/utils/constant';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { validateGiftPassword } from '@/utils/common';
 
@@ -15,6 +15,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['openPopupMidair', 'close']);
+const { showReminder } = useReminderPopup();
 
 // 設定贈禮密碼的條件: 金鑰/簡訊驗證碼/新密碼/新密碼確認
 const verificationCode = defineModel('verificationCode', {

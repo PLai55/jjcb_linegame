@@ -3,7 +3,7 @@ import { getClubInfo, inviteLink } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import ClubDonateRecordPropup from '@/components/play-now/popup/club/ClubDonateRecordPropup.vue';
 import { useClipboard } from '@/composables/useClipboard';
-import { usePoup } from '@/composables/usePopup';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { Files, Share2 } from 'lucide-vue-next';
@@ -22,13 +22,13 @@ import ClubGoldLogPopup from '../popup/club/ClubGoldLogPopup.vue';
 import ClubIntroEditPopup from '../popup/club/ClubIntroEditPopup.vue';
 import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
-const { open } = usePoup();
+const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
-const navigateToPage = inject('navigateToPage');
-const setReturnable = inject('setReturnable');
+const popupManager = inject('popupManager');
+const { navigateToPage, setReturnable } = popupManager;
 
 const clubInfo = reactive({
     id: null,
@@ -108,7 +108,7 @@ const getInfo = async () => {
 };
 
 const openDonate = () => {
-    open(ClubDonatePopup, {
+    openPopup(ClubDonatePopup, {
         cashbox: clubInfo.cahbox,
         onRefresh: async () => {
             await getInfo();
@@ -117,7 +117,7 @@ const openDonate = () => {
 };
 
 const openEdit = () => {
-    open(ClubIntroEditPopup, {
+    openPopup(ClubIntroEditPopup, {
         defaultValue: clubInfo.info,
         onRefresh: async () => {
             await getInfo();
@@ -126,7 +126,7 @@ const openEdit = () => {
 };
 
 const openTreasure = () => {
-    open(ClubCasboxAccess, {
+    openPopup(ClubCasboxAccess, {
         cashbox: clubInfo.cahbox,
         onRefresh: async () => {
             await getInfo();
@@ -135,7 +135,7 @@ const openTreasure = () => {
 };
 
 const openAssing = () => {
-    open(ClubAssignAmountPropup, {
+    openPopup(ClubAssignAmountPropup, {
         cashbox: clubInfo.cahbox,
         onRefresh: async () => {
             await getInfo();
@@ -144,13 +144,13 @@ const openAssing = () => {
 };
 
 const openWinLoseRepost = () => {
-    open(ClubWinLoseReportPopup, {
+    openPopup(ClubWinLoseReportPopup, {
         clubInfo: clubInfo
     });
 };
 
 const openGoldLog = () => {
-    open(ClubGoldLogPopup);
+    openPopup(ClubGoldLogPopup);
 };
 
 onMounted(async () => {

@@ -5,9 +5,10 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
 import { ref } from 'vue';
-import { showReminder } from '../popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import ClubInfo from './ClubInfo.vue';
 
+const { showReminder } = useReminderPopup();
 const clubCodeInput = ref('');
 const searchClubResult = ref(null);
 

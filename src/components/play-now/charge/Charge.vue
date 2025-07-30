@@ -6,7 +6,7 @@ import CurrentCoin from '@/components/play-now/charge/CurrentCoin.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { defineAsyncComponent, markRaw, onMounted, reactive, ref } from 'vue';
-import { showReminder } from '../popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const selections = ref([]);
 
@@ -21,6 +21,7 @@ const props = defineProps({
 });
 
 const uStore = useUserInfoStore();
+const { showReminder } = useReminderPopup();
 
 const selectedTopup = reactive({
     type: '',

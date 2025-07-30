@@ -1,12 +1,13 @@
 // import { list } from '@/api/friend';
 import { add, confrim, del, list } from '@/api/friend';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import constant from '@/utils/constant';
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
 export const useFriendStore = defineStore('friend', () => {
+    const { showReminder } = useReminderPopup();
     const friendList = ref([]);
 
     const newFriendList = computed(() => {
