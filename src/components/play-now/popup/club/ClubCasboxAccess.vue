@@ -41,7 +41,8 @@ const popupTitle = computed(() => {
 
 const validate = async () => {
     if (amount.value <= 0) {
-        await showReminder('請確認提領金額');
+        const type = currentTab.value === 'withdraw' ? '提領' : '存入';
+        await showReminder(`請確認${type}金額`);
         return false;
     }
     if (currentTab.value === 'withdraw' && amount.value > props.cashbox) {
