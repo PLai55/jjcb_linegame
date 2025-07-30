@@ -34,6 +34,14 @@ const { goToGame } = useGameManagement();
 
 const myfavoriteList = ref([]);
 const visibleGameList = ref([]);
+const getFavoriteImageSrc = new URL(
+    `@/assets/images/play-now/like-pressed.png`,
+    import.meta.url
+);
+const getNormalImageSrc = new URL(
+    `@/assets/images/play-now/like-normal.png`,
+    import.meta.url
+);
 
 const toggleFavorit = (game) => {
     game.my_favorite = !game.my_favorite;
@@ -125,7 +133,11 @@ watchEffect(() => {
                         style="z-index: 2"
                     >
                         <img
-                            :src="`/src/assets/images/play-now/${game.my_favorite ? 'like-pressed.png' : 'like-normal.png'}`"
+                            :src="
+                                game.my_favorite
+                                    ? getFavoriteImageSrc
+                                    : getNormalImageSrc
+                            "
                             alt="收藏按鈕"
                         />
                     </button>
