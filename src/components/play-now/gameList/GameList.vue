@@ -22,6 +22,9 @@ const props = defineProps({
     isSearch: {
         type: Boolean,
         default: false
+    },
+    activeGameType: {
+        type: Number
     }
 });
 
@@ -33,10 +36,13 @@ const emit = defineEmits(['update-favorite-count']);
 
 // 收藏遊戲最多數量
 const maxFavoriteCount = 30;
-const reminderMsg = `收藏遊戲已達上限30個
-　                  請刪除後再進行新的收藏`;
+const reminderMsg = `收藏遊戲已達上限30個\n請刪除後再進行新的收藏`;
 
 const toggleFavorit = (game) => {
+    if (isSoundsOpen.value) {
+        normalBtnSound.currentTime = 0;
+        normalBtnSound.play();
+    }
     game.my_favorite = !game.my_favorite;
 
     if (game.my_favorite) {
@@ -71,7 +77,7 @@ const addFavoritList = (game) => {
 const visibleList = computed(() => {
     // 判斷是否為收藏
     if (props.gameList.length === 0 && myfavoriteList.value.length !== 0) {
-        return myfavoriteList.value;
+        return myfavoriteList.value.slice(0, showCount.value);
     }
     if (props.filterList.length !== 0) {
         return props.filterList.slice(0, showCount.value);
@@ -80,17 +86,23 @@ const visibleList = computed(() => {
     }
 });
 
-const totalLength = computed(() =>
-    props.filterList.length !== 0
-        ? props.filterList.length
-        : props.gameList.length
-);
+const totalLength = computed(() => {
+    if (props.filterList.length !== 0) {
+        return props.filterList.length;
+    } else if (props.gameList.length !== 0) {
+        return props.gameList.length;
+    } else {
+        return false;
+    }
+});
 
 const isMoreButtonShow = computed(() => {
     if (props.filterList.length !== 0) {
         return props.filterList.length > showCount.value;
-    } else {
+    } else if (props.gameList.length !== 0) {
         return props.gameList.length > showCount.value;
+    } else {
+        return myfavoriteList.value.length > showCount.value;
     }
 });
 
@@ -103,17 +115,29 @@ const showMore = () => {
             showCount.value + count.value,
             props.filterList.length
         );
-    } else {
+    } else if (props.gameList.length !== 0) {
         showCount.value = Math.min(
             showCount.value + count.value,
             props.gameList.length
+        );
+    } else {
+        showCount.value = Math.min(
+            showCount.value + count.value,
+            myfavoriteList.value.length
         );
     }
 };
 
 // 讀取loadStorage資料，並回傳一個由加入收藏的遊戲id所組成的array
 const loadFavoriteList = () => {
-    const saved = JSON.parse(localStorage.getItem('favoriteGameList')) || [];
+    let saved = JSON.parse(localStorage.getItem('favoriteGameList')) || [];
+    console.log(props.activeGameType);
+    if (props.activeGameType > 2) {
+        saved = saved.filter((favoriteItme) => {
+            return favoriteItme.type === props.activeGameType;
+        });
+    }
+    console.log(saved);
     myfavoriteList.value = saved;
     return new Set(saved.map((game) => game.id));
 };
@@ -134,10 +158,8 @@ watchEffect(() => {
 watch(
     () => props.gameList,
     (newList) => {
-        const saved =
-            JSON.parse(localStorage.getItem('favoriteGameList')) || [];
+        let saved = JSON.parse(localStorage.getItem('favoriteGameList')) || [];
         const favoriteIds = new Set(saved.map((game) => game.id));
-
         newList.forEach((game) => {
             game.my_favorite = favoriteIds.has(game.id);
         });
@@ -157,7 +179,6 @@ watch(
 
 onMounted(() => {
     const favoriteIds = loadFavoriteList();
-
     props.gameList.forEach((game) => {
         game.my_favorite = favoriteIds.has(game.id);
     });
@@ -209,7 +230,11 @@ onMounted(() => {
             v-if="isMoreButtonShow"
             class="flex justify-center items-center gap-x-4"
         >
-            <p>{{ showCount }}/{{ totalLength }}</p>
+            <p>
+                {{ showCount }}/{{
+                    totalLength ? totalLength : myfavoriteList.length
+                }}
+            </p>
             <img
                 src="@/assets/images/play-now/show-more.png"
                 alt=""
