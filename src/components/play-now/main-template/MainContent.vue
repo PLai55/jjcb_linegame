@@ -271,6 +271,7 @@ onBeforeUnmount(() => {
                         </div>
                         <GameList
                             :game-list="favoriteGameList"
+                            :is-favorite-tab="true"
                             :active-game-type="activeGameType.type"
                             @update-favorite-count="handleFavoriteCount"
                         />
