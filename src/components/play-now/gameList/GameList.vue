@@ -26,6 +26,9 @@ const props = defineProps({
     activeGameType: {
         type: Number,
         default: 1
+    },
+    isFavoriteTab: {
+        type: Boolean
     }
 });
 
@@ -91,7 +94,7 @@ const addFavoritList = (game) => {
 
 const visibleList = computed(() => {
     // 判斷是否為收藏
-    if (props.gameList.length === 0 && myfavoriteList.value.length !== 0) {
+    if (props.isFavoriteTab) {
         return myfavoriteList.value.slice(0, showCount.value);
     }
     if (props.filterList.length !== 0) {
