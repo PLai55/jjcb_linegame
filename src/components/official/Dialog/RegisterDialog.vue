@@ -20,7 +20,7 @@ const isOpen = defineModel();
                     </button>
                 </li>
                 <li>
-                    <button
+                    <!-- <button
                         class="relative flex gap-x-4 w-full z-0 cursor-pointer"
                         @click="TelegramAuth"
                     >
@@ -31,7 +31,7 @@ const isOpen = defineModel();
                         <span class="self-center text-xl text-gray-600">
                             Telegram
                         </span>
-                    </button>
+                    </button> -->
                 </li>
             </ul>
         </template>
