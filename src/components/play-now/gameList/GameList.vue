@@ -24,7 +24,8 @@ const props = defineProps({
         default: false
     },
     activeGameType: {
-        type: Number
+        type: Number,
+        default: 1
     }
 });
 
