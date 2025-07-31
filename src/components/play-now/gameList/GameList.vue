@@ -274,7 +274,8 @@ onMounted(() => {
             src="@/assets/images/play-now/game.png"
             alt=""
         />
-        <span class="text-gray-450">無遊戲紀錄</span>
+        <span v-if="props.isFavoriteTab" class="text-gray-450">無收藏紀錄</span>
+        <span v-else class="text-gray-450">無遊戲紀錄</span>
     </div>
 </template>
 <style scoped>
