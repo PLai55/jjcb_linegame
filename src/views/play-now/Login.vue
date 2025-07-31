@@ -108,9 +108,9 @@ if (isMobile && !liff.isInClient()) {
                 <button type="button" class="w-2/3" @click="handleLogin">
                     <img src="@/assets/images/play-now/line.webp" alt="" />
                 </button>
-                <button type="button" class="w-2/3" @click="TelegramAuth">
+                <!-- <button type="button" class="w-2/3" @click="TelegramAuth">
                     <img src="@/assets/images/play-now/tg.webp" alt="" />
-                </button>
+                </button> -->
             </div>
             <Headset
                 class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"
