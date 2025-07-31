@@ -79,5 +79,17 @@ const handleSelect = async (p, index) => {
             <img :src="child.doll_pic" class="max-w-32" alt="" />
         </div>
     </div>
+    <div
+        v-if="isMoreButtonShow"
+        class="flex justify-center items-center gap-x-4"
+    >
+        <p>{{ showCount }}/ {{ props.menu.list.length }}</p>
+        <img
+            src="@/assets/images/play-now/show-more.png"
+            alt=""
+            class="cursor-pointer"
+            @click="showMore"
+        />
+    </div>
     <hr class="my-2" />
 </template>

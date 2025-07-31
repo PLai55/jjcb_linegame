@@ -519,6 +519,8 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
                         scrollToTop();
                     } else if (currentProviderType) {
                         scrollToProviderMenu(currentProviderType);
+                        // 返回lobby並scroll到目標遊戲banner時，更新目前activeGameType為熱門分類(收藏)
+                        activeGameType.value = 1;
                     }
                     return;
                 }
@@ -552,6 +554,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
         } else {
             console.warn(`Unknown navigation type: ${type}`);
         }
+        activeGameType.type = 1;
     };
 
     // 該類型的所有遊戲 - 從 BannerGameList 進入廠商模式
