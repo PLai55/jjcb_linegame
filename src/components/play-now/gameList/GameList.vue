@@ -39,26 +39,40 @@ const maxFavoriteCount = 30;
 const reminderMsg = `收藏遊戲已達上限30個\n請刪除後再進行新的收藏`;
 
 const toggleFavorit = (game) => {
+    // 處裡收藏遊戲點擊音效
     if (isSoundsOpen.value) {
         normalBtnSound.currentTime = 0;
         normalBtnSound.play();
     }
-    game.my_favorite = !game.my_favorite;
-
-    if (game.my_favorite) {
-        // 加入收藏
-        myfavoriteList.value.unshift(game); // 最新的放前面
-    } else {
-        // 取消收藏：從列表移除
-        myfavoriteList.value = myfavoriteList.value.filter(
-            (item) => item.id !== game.id
-        );
+    // 判斷是否加入收藏
+    const isAdding = !game.my_favorite;
+    // 當超過最大數量時，跳出警示彈窗
+    if (isAdding && myfavoriteList.value.length >= maxFavoriteCount) {
+        showReminder(reminderMsg);
+        return;
     }
-    // 同步儲存
-    localStorage.setItem(
-        'favoriteGameList',
-        JSON.stringify(myfavoriteList.value)
-    );
+
+    game.my_favorite = isAdding;
+
+    let updatedFavorites = [];
+
+    if (isAdding) {
+        myfavoriteList.value.unshift(game);
+        updatedFavorites = [...myfavoriteList.value];
+    } else {
+        myfavoriteList.value = myfavoriteList.value.filter(
+            (g) => g.id !== game.id
+        );
+        // 若目前非熱門或是體驗時，取消收藏需要從LocalStorage取得全部收藏資料，並過濾掉目前取消的遊戲，並將更新後的Array重新存入LocalStorage
+        updatedFavorites =
+            props.activeGameType > 2
+                ? (
+                      JSON.parse(localStorage.getItem('favoriteGameList')) || []
+                  ).filter((g) => g.id !== game.id)
+                : [...myfavoriteList.value];
+    }
+
+    localStorage.setItem('favoriteGameList', JSON.stringify(updatedFavorites));
 };
 
 const addFavoritList = (game) => {
@@ -131,13 +145,13 @@ const showMore = () => {
 // 讀取loadStorage資料，並回傳一個由加入收藏的遊戲id所組成的array
 const loadFavoriteList = () => {
     let saved = JSON.parse(localStorage.getItem('favoriteGameList')) || [];
-    console.log(props.activeGameType);
+
+    // 目前分類非熱門或是體驗時，需要按照目前分類顯示該分類的遊戲
     if (props.activeGameType > 2) {
         saved = saved.filter((favoriteItme) => {
             return favoriteItme.type === props.activeGameType;
         });
     }
-    console.log(saved);
     myfavoriteList.value = saved;
     return new Set(saved.map((game) => game.id));
 };
@@ -159,16 +173,19 @@ watch(
     () => props.gameList,
     (newList) => {
         let saved = JSON.parse(localStorage.getItem('favoriteGameList')) || [];
+        // 將目前收藏遊戲id取出來並存在favoriteIds陣列裡
         const favoriteIds = new Set(saved.map((game) => game.id));
+        // 切換非收藏tab時，將有加入收藏的遊戲屬性my_favorite改為true
         newList.forEach((game) => {
             game.my_favorite = favoriteIds.has(game.id);
         });
-
-        visibleGameList.value = [...visibleList.value]; // 重新更新畫面
+        // 重新更新畫面
+        visibleGameList.value = [...visibleList.value];
     },
     { immediate: true, deep: true }
 );
 
+// 將myfavoriteList.value.length傳給父層
 watch(
     () => myfavoriteList.value.length,
     (newCount) => {
@@ -177,12 +194,16 @@ watch(
     { immediate: true }
 );
 
+// 確認是否有收藏遊戲
 onMounted(() => {
     const favoriteIds = loadFavoriteList();
-    props.gameList.forEach((game) => {
-        game.my_favorite = favoriteIds.has(game.id);
-    });
+    if (favoriteIds) {
+        props.gameList.forEach((game) => {
+            game.my_favorite = favoriteIds.has(game.id);
+        });
+    }
 
+    // 更新畫面
     visibleGameList.value = [...visibleList.value];
 });
 </script>
