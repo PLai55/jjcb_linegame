@@ -1,7 +1,7 @@
 <script setup>
 import { exchangeCoin } from '@/api/game';
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
-import { usePoup } from '@/composables/usePopup';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { onActivated, onMounted, ref, useTemplateRef } from 'vue';
@@ -19,7 +19,7 @@ const props = defineProps({
 
 const emit = defineEmits(['openTopup']);
 
-const { open } = usePoup();
+const { openPopup } = useDynamicPopup();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 
 const refreshButton = useTemplateRef('refreshButton');
@@ -110,12 +110,12 @@ onActivated(() => {
                 src="@/assets/images/play-now/lucky-notice.webp"
                 class="w-20 cursor-pointer animate__animated animate__pulse animate__infinite"
                 alt=""
-                @click="open(FortuneGoldPopup)"
+                @click="openPopup(FortuneGoldPopup)"
             />
         </div>
         <div
             class="will-change-transform absolute -left-12 -bottom-8 z-10 w-48 gap-x-1 cursor-pointer flex flex-nowrap items-center bg-gray-800 rounded-lg p-0.5 animate__animated animate__pulse animate__infinite"
-            @click="open(FortuneGoldPopup)"
+            @click="openPopup(FortuneGoldPopup)"
         >
             <img
                 src="@/assets/images/play-now/icon-attention.webp"
@@ -129,7 +129,7 @@ onActivated(() => {
         <Transition name="fade">
             <div
                 v-if="showRefreshTip"
-                class="absolute -bottom-10 right-2 cursor-pointer"
+                class="absolute -bottom-10 right-2 z-10 cursor-pointer"
                 @click="refreshCoin"
             >
                 <div

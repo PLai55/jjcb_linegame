@@ -246,7 +246,7 @@ const handleIndexNavigation = (deps, options = {}) => {
 };
 
 // 搜尋導航處理邏輯
-const handleSearchNavigation = (deps, options = {}) => {
+const handleSearchNavigation = (deps) => {
     const { searchState, scrollToTop } = deps;
 
     searchState.hasResults = true;

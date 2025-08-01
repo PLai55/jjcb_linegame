@@ -1,6 +1,11 @@
 <script setup>
 import { ref, watch, onMounted, computed } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
+import { useReminderPopup } from '@/composables/useReminderPopup';
+import { endOfDay, format, isAfter, startOfDay, subMonths } from 'date-fns';
+import { zhTW } from 'date-fns/locale';
+import { CalendarFold } from 'lucide-vue-next';
+import { computed, onMounted, ref } from 'vue';
 import Datepicker from 'vue3-datepicker';
 import { zhTW } from 'date-fns/locale';
 import { format, startOfDay, endOfDay, subMonths, isAfter } from 'date-fns';
@@ -39,10 +44,6 @@ const currentActivedLog = () => {
 
 const pickStartDate = ref(new Date());
 const pickEndDate = ref(new Date());
-
-// pickStartDate &  pickEndDate Format for API
-const startTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 00:00:00`);
-const endTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 23:59:59`);
 
 // 搜尋結果
 const searchList = ref([]);

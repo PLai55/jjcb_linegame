@@ -3,7 +3,7 @@ import BGMPath from '@/assets/media/background.mp3';
 let isBGMAlreadyPlaying = false;
 
 const BGM = new Audio(BGMPath);
-BGM.loop = false;
+BGM.loop = true;
 
 // 監聽頁面可見性變化 (當使用者切換或退出畫面)
 document.addEventListener('visibilitychange', () => {

@@ -1,18 +1,17 @@
 import constant from '@/utils/constant';
-import { defineStore } from 'pinia';
+import { defineStore, storeToRefs } from 'pinia';
 import { reactive, ref } from 'vue';
 import { useUserInfoStore } from './useUserInfoStore';
 
 export const useChatServiceStore = defineStore('chatService', () => {
-    const uStore = useUserInfoStore();
     let isRestarting = false;
     let chatServiceWS = null;
 
     const isConnected = ref(false);
     const isFirstLoad = ref(true);
+    const errorMessage = ref('');
     const isMuted = ref(false); // 是否禁言
 
-    const errorMessage = ref('');
     // 私訊：當前私訊頻道 & 訊息
     const currentPrivateId = ref(null);
     const currentPrivateMessage = reactive({
@@ -21,6 +20,14 @@ export const useChatServiceStore = defineStore('chatService', () => {
         isLeave: false, // 離開私訊
         isHistory: false, // 是否是歷史訊息
         messages: []
+    });
+
+    // 即時通知
+    const notify = reactive({
+        mail: false,
+        relogin: false,
+        offline: false,
+        reload: false
     });
 
     // 聊天訊息總集
@@ -37,7 +44,8 @@ export const useChatServiceStore = defineStore('chatService', () => {
     function start() {
         if (chatServiceWS) return;
 
-        const token = uStore.officialProfile.token;
+        const { officialProfile } = storeToRefs(useUserInfoStore());
+        const token = officialProfile.value.token;
         const domain = import.meta.env.VITE_CHAT_SERVICE_DOMAIN;
         const wsConnPath = 'chatservice.ws';
 
@@ -107,6 +115,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
     /** 處理收到的訊息 */
     function processMessage(data) {
         const msg = JSON.parse(data);
+
         // 錯誤
         if (msg.subject === 'error') {
             processErrorMessage(msg);
@@ -166,11 +175,6 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
                 currentPrivateMessage.isLeave = false;
                 messages.unknownMessages = [];
-                console.log('Received confirmation for channel', channelId);
-                console.log(
-                    'Updated isConfirm',
-                    currentPrivateMessage.isConfirm
-                );
                 break;
             // 私訊歷史訊息
             case 'cwct_privatechatcontent':
@@ -238,18 +242,8 @@ export const useChatServiceStore = defineStore('chatService', () => {
 
     function processNotifyMessage(data) {
         const subject = data.subject;
-        switch (subject) {
-            // 信件通知
-            case 'mail':
-                uStore.getNewNotify(subject);
-                break;
-            // 後台踢下線
-            case 'offline':
-                uStore.isDuplicateLogin = true;
-            default:
-                console.warn(`[ChatService]: 未知的通知事件: ${subject}`);
-                break;
-        }
+        notify[subject] = true;
+        console.log(notify);
     }
 
     function invitePrivateChat(targetUserId) {
@@ -311,6 +305,12 @@ export const useChatServiceStore = defineStore('chatService', () => {
         }
     }
 
+    function resetNotify() {
+        Object.keys(notify).forEach((key) => {
+            notify[key] = false;
+        });
+    }
+
     return {
         // state
         isFirstLoad,
@@ -320,6 +320,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
         currentPrivateId,
         currentPrivateMessage,
         errorMessage,
+        notify,
 
         // actions
         start,
@@ -327,6 +328,7 @@ export const useChatServiceStore = defineStore('chatService', () => {
         restart,
         sendMessage,
         setCurrentPriavteChat,
-        invitePrivateChat
+        invitePrivateChat,
+        resetNotify
     };
 });

@@ -3,7 +3,7 @@ import { log } from '@/api/game';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import Loading from '@/components/feedback/Loading.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { endOfDay, format, isAfter, startOfDay, subMonths } from 'date-fns';
@@ -40,6 +40,8 @@ const emit = defineEmits(['activedLog']);
 const currentActivedLog = () => {
     emit('activedLog', activedDropdownItem.value.label);
 };
+
+const { showReminder } = useReminderPopup();
 
 const pickStartDate = ref(startOfDay(new Date()));
 const pickEndDate = ref(endOfDay(new Date()));

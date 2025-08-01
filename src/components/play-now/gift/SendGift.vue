@@ -3,7 +3,7 @@ import { give, info } from '@/api/gift';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
@@ -18,6 +18,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['openPopupMidair', 'close', 'refreshCoin']);
+const { showReminder } = useReminderPopup();
 const uStore = useUserInfoStore();
 const friendStore = useFriendStore();
 const { getFriendList } = friendStore;
@@ -234,21 +235,6 @@ const send = async () => {
         }
     } catch (error) {
         console.error(error);
-        if (
-            error.response.data.code ===
-            constant.ResponseCode.ErrorCodeErrorPassword
-        ) {
-            await showReminder('密碼錯誤，請重新操作');
-            return;
-        }
-
-        if (
-            error.response.data.code ===
-            constant.ResponseCode.ErrorCodeUserAmountNotEnough
-        ) {
-            await showReminder('持有分數不足');
-            return;
-        }
     } finally {
         hideLoading();
     }

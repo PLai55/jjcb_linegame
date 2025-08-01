@@ -1,19 +1,16 @@
 <script setup>
-import PopupBox from '@/components/feedback/PopupBox';
-import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
 
+import { useChatServiceStore } from '@/stores/chatServiceStore';
 import {
     computed,
     defineAsyncComponent,
+    inject,
     markRaw,
-    onMounted,
-    provide,
-    ref,
-    shallowRef
+    onMounted
 } from 'vue';
 
 const props = defineProps({
@@ -23,8 +20,13 @@ const props = defineProps({
     }
 });
 
-const { newNotify, hasNewGfit, hasNewMail, hasClub, hasClubRights } =
+const { hasNewGfit, hasNewMail, hasClub, hasClubRights } =
     storeToRefs(useUserInfoStore());
+
+const { notify } = storeToRefs(useChatServiceStore());
+
+// 使用統一的 popup 管理
+const popupManager = inject('popupManager');
 
 const clubItem = computed(() => {
     if (!hasClub.value) {
@@ -121,33 +123,7 @@ const menuItems = computed(() => [
 
 const emit = defineEmits(['componentLoaded', 'scrollToTop']);
 
-const currentTitleText = ref(null);
-const currentTitle = ref(null);
-const currentPageData = ref(null);
-const currentContent = shallowRef(null);
-const showPopup = ref(false);
-const setReturnable = ref(false);
-const activeIndex = ref(0);
-const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
-
-const showPopupMidair = ref(false);
-const midairCurrentTitle = ref(null);
-const midairCurrentContent = shallowRef(null);
-const midairCurrentProps = ref(null);
-
-provide('navigateToPage', navigateToPage);
-provide('setReturnable', setReturnableStatus);
-provide('updateTitle', updateTitle);
-provide('onBack', handleBack);
-provide('openPopupMidair', openPopupMidair);
-
-function updateTitle(newTitle) {
-    currentTitle.value = newTitle;
-}
-
-function setReturnableStatus(bool) {
-    setReturnable.value = bool;
-}
+// provide 功能已統一在 PlayNowLayout 中處理
 
 async function openPopup(item) {
     if (isSoundsOpen.value) {
@@ -155,102 +131,9 @@ async function openPopup(item) {
         menuBtnSound.play();
     }
 
-    // 清空 PopupBox 的頁面堆疊並加入第一頁
-    pageStack.value = [
-        {
-            title: item.title,
-            titleText: item.titleText,
-            content: item.content,
-            defaultActiveIndex: item.defaultActiveIndex,
-            level: 1 // 第一層 (PopupBox 第一頁)
-        }
-    ];
-
-    currentTitleText.value = item.titleText;
-    currentTitle.value = item.title;
-    currentContent.value = item.content;
-
-    if (Array.isArray(item.title) && item.defaultActiveIndex !== undefined) {
-        activeIndex.value = item.defaultActiveIndex;
-    } else {
-        activeIndex.value = 0;
-    }
-
-    showPopup.value = true;
+    popupManager.openPopup(item);
 }
 
-// 處理 PopupBox 的頁面導航
-function navigateToPage(pageInfo) {
-    const currentLevel =
-        pageStack.value.length > 0
-            ? pageStack.value[pageStack.value.length - 1].level
-            : 0;
-
-    pageStack.value.push({
-        ...pageInfo,
-        level: currentLevel + 1 // 新頁面的層級為當前層級 + 1
-    });
-
-    currentTitleText.value = pageInfo.titleText;
-    currentTitle.value = pageInfo.title;
-    currentContent.value = pageInfo.content;
-    if (pageInfo.pageData) {
-        currentPageData.value = pageInfo.pageData;
-    }
-
-    if (
-        Array.isArray(pageInfo.title) &&
-        pageInfo.defaultActiveIndex !== undefined
-    ) {
-        activeIndex.value = pageInfo.defaultActiveIndex;
-    } else {
-        activeIndex.value = 0;
-    }
-}
-
-function handleBack() {
-    // 如果堆疊中有多於一頁
-    if (pageStack.value.length > 1) {
-        // 移除當前頁面
-        pageStack.value.pop();
-        // 獲取上一頁的信息
-        const previousPage = pageStack.value[pageStack.value.length - 1];
-
-        // 更新顯示內容
-        currentTitleText.value = previousPage.titleText;
-        currentTitle.value = previousPage.title;
-        currentContent.value = previousPage.content;
-
-        if (
-            Array.isArray(previousPage.title) &&
-            previousPage.defaultActiveIndex !== undefined
-        ) {
-            activeIndex.value = previousPage.defaultActiveIndex;
-        } else {
-            activeIndex.value = 0;
-        }
-    } else {
-        // 如果只有一頁，則關閉整個 PopupBox
-        showPopup.value = false;
-    }
-}
-
-function openPopupMidair(title, content, props) {
-    midairCurrentTitle.value = title;
-    midairCurrentContent.value = content;
-    midairCurrentProps.value = props;
-    showPopupMidair.value = true;
-}
-
-function closePopup() {
-    showPopup.value = false;
-    currentPageData.value = null;
-}
-
-const currentLevel = computed(() => {
-    if (pageStack.value.length === 0) return 1;
-    return pageStack.value[pageStack.value.length - 1].level;
-});
 onMounted(async () => {
     emit('componentLoaded');
 });
@@ -282,33 +165,6 @@ defineExpose({ openPopup });
             </nav>
         </div>
     </footer>
-
-    <PopupBox
-        :isOpen="showPopup"
-        :titleComponent="currentTitle"
-        :contentComponent="currentContent"
-        :title="currentTitleText"
-        :returnable="setReturnable"
-        :activeTab="activeIndex"
-        :currentLevel="currentLevel"
-        @close="closePopup"
-        :updateTitle="updateTitle"
-        :openPopup="openPopup"
-        :navigateToPage="navigateToPage"
-        :onBack="handleBack"
-        @openPopupMidair="openPopupMidair"
-        :setReturnable="setReturnableStatus"
-        :pageData="currentPageData"
-    />
-
-    <PopupBoxMidair
-        :isOpen="showPopupMidair"
-        :titleComponent="midairCurrentTitle"
-        :contentComponent="midairCurrentContent"
-        :contentProps="midairCurrentProps"
-        @openPopupMidair="openPopupMidair"
-        @close="showPopupMidair = false"
-    />
 </template>
 
 <style scoped>

@@ -9,7 +9,7 @@ const props = defineProps({
     receiveItems: Array
 });
 
-const emit = defineEmits(['refreshMailList']);
+const emit = defineEmits(['refreshList']);
 
 const isOpen = defineModel();
 

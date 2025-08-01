@@ -1,4 +1,4 @@
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { isAfter, lastDayOfWeek, subDays } from 'date-fns';
 
 export const getLastWeekSunday = (date) => {
@@ -12,6 +12,7 @@ export const getLastWeekSunday = (date) => {
 };
 
 export const checkDate = (start, end) => {
+    const { showReminder } = useReminderPopup();
     if (isAfter(start, end)) {
         showReminder('開始時間不可晚於結束時間');
         return false;

@@ -4,9 +4,10 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { verifyRewardCode } from '@/api/reward';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { showReminder } from './popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
+const { showReminder } = useReminderPopup();
 const isOpen = defineModel();
 
 const getNewbieGift = async () => {

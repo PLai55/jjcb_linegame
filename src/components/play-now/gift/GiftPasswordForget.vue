@@ -3,13 +3,14 @@ import { ref, watch, defineAsyncComponent, computed } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { useCountdownStore } from '@/stores/useCountdownStore';
 import { setPassword, sendverificationCode } from '@/api/gift';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { validateGiftPassword } from '@/utils/common';
 
 const emit = defineEmits(['openPopupMidair', 'close']);
+const { showReminder } = useReminderPopup();
 
 const verificationCode = defineModel('verificationCode', {
     default: ''

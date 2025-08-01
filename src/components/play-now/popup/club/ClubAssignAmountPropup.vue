@@ -8,11 +8,9 @@ import { useAvatarStore } from '@/stores/useAvatarStore';
 import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
-import { showReminder } from '../popupService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import DecimalInput from '@/components/input/DecimalInput.vue';
-
-const { getAvatar } = useAvatarStore();
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
     cashbox: {
@@ -22,6 +20,9 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['refresh']);
+
+const { getAvatar } = useAvatarStore();
+const { showReminder } = useReminderPopup();
 
 const step = ref(1);
 const amount = ref(0);

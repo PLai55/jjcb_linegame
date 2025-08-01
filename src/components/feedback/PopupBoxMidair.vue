@@ -109,9 +109,9 @@ watch(
     <!-- Mask -->
     <div
         v-if="isOpen"
-        class="max-w-inherit w-full h-full z-30 fixed top-0 left-0 right-0 bottom-0 m-auto flex flex-col items-center justify-center text-center backdrop-blur-[5px] bg-[rgba(69,34,1,0.16)] text-gray-200"
+        class="w-full h-dvh fixed inset-0 z-30 m-auto flex flex-col items-center justify-center text-center backdrop-blur-[5px] bg-[rgba(69,34,1,0.16)] text-gray-200"
     >
-        <div class="w-full h-full m-auto relative">
+        <div class="max-w-430 w-full h-full m-auto relative">
             <Transition enter-active-class="animate__animated animate__zoomIn">
                 <div
                     v-show="contentInAnimate"
@@ -187,7 +187,7 @@ watch(
                 <div
                     v-if="withCloseUI"
                     v-show="footerInAnimate"
-                    class="close-footer w-full h-[80px] fixed bottom-0 left-0 flex justify-center items-center flex-row z-50"
+                    class="close-footer w-full max-w-inherit h-20 absolute bottom-0 mx-auto flex justify-center items-center"
                 >
                     <Transition
                         leave-active-class="animate__animated animate__bounceOut"

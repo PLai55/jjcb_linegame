@@ -36,11 +36,8 @@ const updateEventPhases = (phases) => {
     });
 };
 
-onMounted(() => {
-    if (props.isTimeRangeEvent) {
-        updateEventPhases(props.pharseList);
-    }
-});
+updateEventPhases(props.pharseList);
+onMounted(() => {});
 </script>
 
 <template>
