@@ -170,7 +170,10 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
                 }, GAME_CONSTANTS.SCROLL_DELAYS);
             }
         } else if (isInProviderMenu.value && !newGame.isAll) {
-            scrollToTop();
+            scrollToTarget({
+                element: targetElement,
+                position: 'view'
+            });
             uiState.activeTopTab = constant.GameListTopTab.All;
         }
     };
@@ -638,7 +641,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
         const sidebarItems = sidebarContainer.querySelectorAll('.sidebar-item');
         const targetItem = sidebarItems[targetIndex];
 
-        if (targetItem) {
+        if (!targetItem) {
             // 檢查元素是否在可視範圍內
             const containerRect = sidebarContainer.getBoundingClientRect();
             const itemRect = targetItem.getBoundingClientRect();
