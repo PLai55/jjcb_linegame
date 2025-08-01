@@ -5,6 +5,8 @@ import { useLocalStorage } from '@/composables/useLocalStorage';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMPlay, BGMStop, isBGMPlaying } from '@/utils/bgmManager';
+import { useGameManagement } from '@/composables/useGameManagement';
+import { usePopupManager } from '@/composables/usePopupManager';
 import {
     defaultInit,
     isSoundsOpen,
@@ -23,11 +25,13 @@ import {
     watch
 } from 'vue';
 import Wallet from './Wallet.vue';
+import NotificationDot from '@/components/play-now/NotificationDot.vue';
 
 const { fetchAvatarList, getAvatar } = useAvatarStore();
 
+const { goBack } = useGameManagement();
+const { hasNewMail } = storeToRefs(useUserInfoStore());
 const { openPopup } = useDynamicPopup();
-
 // 使用統一的 popup 管理
 const popupManager = inject('popupManager');
 const item = shallowRef([
@@ -37,7 +41,7 @@ const item = shallowRef([
                 () => import('@/components/play-now/mine/Mine.vue')
             )
         ),
-        title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
+        title: ['個人', '好友', '信箱', '紀錄'],
         defaultActiveIndex: 0
     },
     {
@@ -183,7 +187,7 @@ onMounted(async () => {
                 @click="goBack"
             /> -->
             <!-- Profile -->
-            <div class="flex items-center gap-x-2">
+            <div class="flex items-center gap-x-2 relative">
                 <img
                     :src="
                         getAvatar(
@@ -195,6 +199,7 @@ onMounted(async () => {
                     class="w-10 h-10 border-4 border-[#A47B6A] rounded-full cursor-pointer"
                     @click="openMyProfile"
                 />
+                <NotificationDot v-if="hasNewMail" class="top-0 left-0" />
                 <div class="flex flex-col">
                     <div class="text-sm font-medium tracking-widest">
                         {{ officialProfile.nickName }}
