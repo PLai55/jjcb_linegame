@@ -5,6 +5,8 @@ import { useLocalStorage } from '@/composables/useLocalStorage';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMPlay, BGMStop, isBGMPlaying } from '@/utils/bgmManager';
+import { useGameManagement } from '@/composables/useGameManagement';
+import { usePopupManager } from '@/composables/usePopupManager';
 import {
     defaultInit,
     isSoundsOpen,
@@ -29,7 +31,9 @@ const { fetchAvatarList, getAvatar } = useAvatarStore();
 
 const { goBack } = useGameManagement();
 const { hasNewMail } = storeToRefs(useUserInfoStore());
-const { open } = usePoup();
+const { openPopup } = useDynamicPopup();
+// 使用統一的 popup 管理
+const popupManager = inject('popupManager');
 const item = shallowRef([
     {
         content: markRaw(

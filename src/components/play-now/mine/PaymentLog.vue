@@ -3,14 +3,9 @@ import { ref, watch, onMounted, computed } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { endOfDay, format, isAfter, startOfDay, subMonths } from 'date-fns';
-import { zhTW } from 'date-fns/locale';
-import { CalendarFold } from 'lucide-vue-next';
-import { computed, onMounted, ref } from 'vue';
 import Datepicker from 'vue3-datepicker';
 import { zhTW } from 'date-fns/locale';
-import { format, startOfDay, endOfDay, subMonths, isAfter } from 'date-fns';
 import { paymentLog } from '@/api/member';
-import { showReminder } from '@/components/play-now/popup/popupService';
 import Dropdown from '../other/Dropdown.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
@@ -18,6 +13,8 @@ const locale = { zhTW };
 defineOptions({
     inheritAttrs: false
 });
+
+const { showReminder } = useReminderPopup();
 
 const dropdownItems = [
     {
