@@ -175,5 +175,6 @@ export default {
         Collect: 4
     },
     MaxRecentCount: 30,
-    MaxRecords: 10
+    MaxRecords: 10,
+    MaxCountMsg: `收藏遊戲已達上限30個\n請刪除後再進行新的收藏`
 };

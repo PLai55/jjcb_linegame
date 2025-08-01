@@ -39,8 +39,23 @@ const visibleGameList = ref([]);
 const emit = defineEmits(['update-favorite-count']);
 
 // 收藏遊戲最多數量
-const maxFavoriteCount = 30;
-const reminderMsg = `收藏遊戲已達上限30個\n請刪除後再進行新的收藏`;
+const maxFavoriteCount = constant.MaxRecentCount;
+const reminderMsg = constant.MaxCountMsg;
+
+const addFavorites = (game) => {
+    myfavoriteList.value.unshift(game);
+    return [...myfavoriteList.value];
+};
+
+// 若目前非熱門或是體驗時，取消收藏需要從LocalStorage取得全部收藏資料，並過濾掉目前取消的遊戲，並將更新後的Array重新存入LocalStorage
+const removeFavorites = (game, activedGameType) => {
+    myfavoriteList.value = myfavoriteList.value.filter((g) => g.id !== game.id);
+    return activedGameType > 2
+        ? (JSON.parse(localStorage.getItem('favoriteGameList')) || []).filter(
+              (g) => g.id !== game.id
+          )
+        : [...myfavoriteList.value];
+};
 
 const toggleFavorit = (game) => {
     // 處裡收藏遊戲點擊音效
@@ -60,36 +75,11 @@ const toggleFavorit = (game) => {
 
     let updatedFavorites = [];
 
-    if (isAdding) {
-        myfavoriteList.value.unshift(game);
-        updatedFavorites = [...myfavoriteList.value];
-    } else {
-        myfavoriteList.value = myfavoriteList.value.filter(
-            (g) => g.id !== game.id
-        );
-        // 若目前非熱門或是體驗時，取消收藏需要從LocalStorage取得全部收藏資料，並過濾掉目前取消的遊戲，並將更新後的Array重新存入LocalStorage
-        updatedFavorites =
-            props.activeGameType > 2
-                ? (
-                      JSON.parse(localStorage.getItem('favoriteGameList')) || []
-                  ).filter((g) => g.id !== game.id)
-                : [...myfavoriteList.value];
-    }
+    updatedFavorites = isAdding
+        ? addFavorites(game)
+        : removeFavorites(game, props.activeGameType);
 
     localStorage.setItem('favoriteGameList', JSON.stringify(updatedFavorites));
-};
-
-const addFavoritList = (game) => {
-    const isAlreadyFavorited = game.my_favorite === true;
-    const currentCount = myfavoriteList.value.length;
-
-    if (!isAlreadyFavorited && currentCount >= maxFavoriteCount) {
-        // 想新增，但已超過最大數，阻止
-        showReminder(reminderMsg);
-        return;
-    }
-
-    toggleFavorit(game); // 正常切換
 };
 
 const visibleList = computed(() => {
@@ -234,7 +224,7 @@ onMounted(() => {
                 <div class="relative">
                     <button
                         class="absolute right-2 top-2 z-1"
-                        @click.stop="addFavoritList(game)"
+                        @click.stop="toggleFavorit(game)"
                         style="z-index: 2"
                     >
                         <img
