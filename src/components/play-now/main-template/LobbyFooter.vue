@@ -3,7 +3,6 @@ import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
-
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import {
     computed,
@@ -37,7 +36,7 @@ const clubItem = computed(() => {
                     () => import('@/components/play-now/mine/Mine.vue')
                 )
             ),
-            title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
+            title: ['個人', '好友', '信箱', '紀錄'],
             defaultActiveIndex: 0,
             vip: 0,
             icon: new URL('@/assets/images/play-now/user.webp', import.meta.url)

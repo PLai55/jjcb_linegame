@@ -130,6 +130,8 @@ watch(
     () => [props.activeTabProp, activeWeek.value],
     async () => {
         myRankData.value = {}; // 清空我的資料
+        // 切換activeTab reset activeWeek
+        activeWeek.value = weekType[0];
         await getRankList();
     },
     {
