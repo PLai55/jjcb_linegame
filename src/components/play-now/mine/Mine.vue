@@ -4,8 +4,6 @@ import { onMounted, ref, watch } from 'vue';
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
 
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
-import GameLog from '@/components/play-now/mine/GameLog.vue';
-import PaymentLog from '@/components/play-now/mine/PaymentLog.vue';
 import PersonInfo from '@/components/play-now/mine/PersonInfo.vue';
 import PhoneVerify from '@/components/play-now/mine/PhoneVerify';
 // Vue Hooks Loading
@@ -17,6 +15,9 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
+import FriendsList from '../chat/FriendsList.vue';
+import Mail from '../mail/Mail.vue';
+import GameLog from './GameLog.vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
@@ -43,6 +44,12 @@ const props = defineProps({
 });
 
 const activeTab = ref(props.activeTabProp);
+const currentLog = ref({});
+
+const handleActivedLog = (log) => {
+    currentLog.value = log;
+    console.log('Emit is working');
+};
 
 const register = (tabNumber) => {
     switch (tabNumber) {
@@ -52,12 +59,13 @@ const register = (tabNumber) => {
             registerChild('phoneVerify');
             break;
         case 1:
-            registerChild('PaymentLog');
-
+            registerChild('friendsList');
             break;
         case 2:
-            registerChild('gameLog');
+            registerChild('mail');
             break;
+        case 3:
+            registerChild('gameLog');
         default:
             registerChild('PaymentLog');
             registerChild('accountInfo');
@@ -153,15 +161,18 @@ onMounted(async () => {
                 </div>
             </div>
             <div v-else-if="activeTab === 1">
-                <GameLog
-                    @componentLoaded="setChildLoaded('GameLog')"
+                <FriendsList
+                    @componentLoaded="setChildLoaded('FriendsList')"
                     @openPopupMidair="openPopupMidair"
                 />
             </div>
             <div v-else-if="activeTab === 2">
-                <PaymentLog
-                    @componentLoaded="setChildLoaded('PaymentLog')"
+                <Mail @openPopupMidair="openPopupMidair" />
+            </div>
+            <div v-else-if="activeTab === 3">
+                <GameLog
                     @openPopupMidair="openPopupMidair"
+                    @activedLog="handleActivedLog"
                 />
             </div>
         </div>

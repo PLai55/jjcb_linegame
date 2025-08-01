@@ -11,14 +11,32 @@ import { zhTW } from 'date-fns/locale';
 import { CalendarFold } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 import Datepicker from 'vue3-datepicker';
+import Dropdown from '../other/Dropdown.vue';
 
 const locale = { zhTW };
+
+const dropdownItems = [
+    {
+        label: '遊戲',
+        isActived: true
+    },
+    {
+        label: '儲值',
+        isActived: false
+    }
+];
+
+const activedDropdownItem = ref(dropdownItems[0]);
 
 defineOptions({
     inheritAttrs: false
 });
 
-const emit = defineEmits(['componentLoaded']);
+const emit = defineEmits(['activedLog']);
+
+const currentActivedLog = () => {
+    emit('activedLog', activedDropdownItem.value);
+};
 
 const pickStartDate = ref(startOfDay(new Date()));
 const pickEndDate = ref(endOfDay(new Date()));
@@ -104,7 +122,7 @@ const checkDate = () => {
 
 onMounted(async () => {
     await getGameLog();
-    emit('componentLoaded');
+    emit('activedLog');
 });
 </script>
 
@@ -142,7 +160,11 @@ onMounted(async () => {
                     <p class="text-[14px]">23:59:59</p>
                 </div>
 
-                <CalendarFold />
+                <Dropdown
+                    :dropdown-list="dropdownItems"
+                    v-model="activedDropdownItem"
+                    @select="currentActivedLog"
+                />
             </div>
         </li>
         <li>

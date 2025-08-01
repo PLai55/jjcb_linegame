@@ -36,7 +36,7 @@ const item = shallowRef([
         content: defineAsyncComponent(
             () => import('@/components/play-now/mine/Mine.vue')
         ),
-        title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
+        title: ['個人', '好友', '信箱', '紀錄'],
         defaultActiveIndex: 0
     },
     {
