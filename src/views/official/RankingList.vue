@@ -205,10 +205,11 @@ const getTimeSpace = () => {
         endTime = new Date(eventPhase[index].endTime);
     } else {
         // 若活動未過期，判斷目前是否為該階段的startTime。是，stepTimeSepc為當天日期，否，為當天日期減一天。
+        console.log(eventPhase[index].startTime);
         endTime =
             format(new Date(), 'yyyyMMdd') ===
-            format(eventPhase[index + 1].startTime, 'yyyyMMdd')
-                ? new Date(eventPhase[index + 1].startTime)
+            format(eventPhase[index].startTime, 'yyyyMMdd')
+                ? new Date(eventPhase[index].startTime)
                 : subDays(new Date(), 1);
     }
 
