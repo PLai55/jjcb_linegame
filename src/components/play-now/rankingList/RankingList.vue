@@ -40,6 +40,18 @@ const weekType = [
 
 const now = ref(new Date());
 const activeWeek = ref(weekType[0]);
+const isChangeTab = ref(false);
+
+const handleChangeWeek = async (isChangingTab) => {
+    myRankData.value = {}; // 清空我的資料
+    let defaultWeek = weekType[0];
+    if (isChangingTab) {
+        await getRankList(defaultWeek);
+        activeWeek.value = defaultWeek;
+    } else {
+        await getRankList(activeWeek.value);
+    }
+};
 
 const week = computed(() => {
     const start = startOfWeek(now.value, { weekStartsOn: 1 }); // 週一開始
@@ -65,13 +77,13 @@ const myRankData = ref({
     score: 0
 });
 
-async function getRankList() {
+async function getRankList(acitveWeek) {
     showLoading();
     try {
         const params = {
-            is_snapshot: activeWeek.value.isSanpShot,
+            is_snapshot: acitveWeek.isSanpShot,
             type: requestRankingType.value,
-            time_spec: format(activeWeek.value.date, 'yyyyMMdd')
+            time_spec: format(acitveWeek.date, 'yyyyMMdd')
         };
         const result = await info(params);
 
@@ -127,12 +139,25 @@ async function getRankList() {
 }
 
 watch(
-    () => [props.activeTabProp, activeWeek.value],
+    () => props.activeTabProp,
     async () => {
-        myRankData.value = {}; // 清空我的資料
-        // 切換activeTab reset activeWeek
-        activeWeek.value = weekType[0];
-        await getRankList();
+        // 判斷目前是否為切換排行榜分頁
+        isChangeTab.value = true;
+        await handleChangeWeek(isChangeTab.value);
+        isChangeTab.value = false;
+    },
+    {
+        immediate: true
+    }
+);
+
+watch(
+    () => activeWeek.value,
+    async () => {
+        // 若目前不是切換分頁，則進行週的切換
+        if (!isChangeTab.value) {
+            await handleChangeWeek(isChangeTab.value);
+        }
     },
     {
         immediate: true
