@@ -9,7 +9,6 @@ import PhoneVerify from '@/components/play-now/mine/PhoneVerify';
 // Vue Hooks Loading
 import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/composables/useLoading';
-
 import { logout } from '@/api/account';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import router from '@/router';
@@ -18,6 +17,8 @@ import constant from '@/utils/constant';
 import FriendsList from '../chat/FriendsList.vue';
 import Mail from '../mail/Mail.vue';
 import GameLog from './GameLog.vue';
+import Charge from '../charge/Charge.vue';
+import PaymentLog from './PaymentLog.vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
@@ -44,11 +45,11 @@ const props = defineProps({
 });
 
 const activeTab = ref(props.activeTabProp);
-const currentLog = ref({});
+const currentLog = ref(0);
 
 const handleActivedLog = (log) => {
-    currentLog.value = log;
-    console.log('Emit is working');
+    let currentLogIndex = log === '儲值' ? 1 : 0;
+    currentLog.value = currentLogIndex;
 };
 
 const register = (tabNumber) => {
@@ -171,8 +172,16 @@ onMounted(async () => {
             </div>
             <div v-else-if="activeTab === 3">
                 <GameLog
+                    v-if="currentLog === 0"
                     @openPopupMidair="openPopupMidair"
                     @activedLog="handleActivedLog"
+                    :current-log="currentLog"
+                />
+                <PaymentLog
+                    v-else
+                    @openPopupMidair="openPopupMidair"
+                    @activedLog="handleActivedLog"
+                    :current-log="currentLog"
                 />
             </div>
         </div>

@@ -8,8 +8,7 @@ import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { endOfDay, format, isAfter, startOfDay, subMonths } from 'date-fns';
 import { zhTW } from 'date-fns/locale';
-import { CalendarFold } from 'lucide-vue-next';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import Datepicker from 'vue3-datepicker';
 import Dropdown from '../other/Dropdown.vue';
 
@@ -17,16 +16,20 @@ const locale = { zhTW };
 
 const dropdownItems = [
     {
-        label: '遊戲',
-        isActived: true
+        label: '遊戲'
     },
     {
-        label: '儲值',
-        isActived: false
+        label: '儲值'
     }
 ];
 
-const activedDropdownItem = ref(dropdownItems[0]);
+const props = defineProps({
+    currentLog: {
+        type: Number
+    }
+});
+
+const activedDropdownItem = ref(dropdownItems[props.currentLog]);
 
 defineOptions({
     inheritAttrs: false
@@ -35,7 +38,7 @@ defineOptions({
 const emit = defineEmits(['activedLog']);
 
 const currentActivedLog = () => {
-    emit('activedLog', activedDropdownItem.value);
+    emit('activedLog', activedDropdownItem.value.label);
 };
 
 const pickStartDate = ref(startOfDay(new Date()));
@@ -119,6 +122,13 @@ const checkDate = () => {
     }
     return true;
 };
+
+watch(
+    () => activedDropdownItem.value,
+    () => {
+        currentActivedLog();
+    }
+);
 
 onMounted(async () => {
     await getGameLog();
