@@ -26,10 +26,12 @@ import {
     watch
 } from 'vue';
 import Wallet from './Wallet.vue';
+import NotificationDot from '@/components/play-now/NotificationDot.vue';
 
 const { fetchAvatarList, getAvatar } = useAvatarStore();
 
 const { goBack } = useGameManagement();
+const { hasNewMail } = storeToRefs(useUserInfoStore());
 const { open } = usePoup();
 const item = shallowRef([
     {
@@ -338,7 +340,7 @@ onMounted(async () => {
                 @click="goBack"
             /> -->
             <!-- Profile -->
-            <div class="flex items-center gap-x-2">
+            <div class="flex items-center gap-x-2 relative">
                 <img
                     :src="
                         getAvatar(
@@ -350,6 +352,7 @@ onMounted(async () => {
                     class="w-10 h-10 border-4 border-[#A47B6A] rounded-full cursor-pointer"
                     @click="openMyProfile"
                 />
+                <NotificationDot v-if="hasNewMail" class="top-0 left-0" />
                 <div class="flex flex-col">
                     <div class="text-sm font-medium tracking-widest">
                         {{ officialProfile.nickName }}

@@ -167,7 +167,7 @@ onUnmounted(() => {
                 v-if="activeTabProp !== constant.RankListTab.Rich"
                 class="tracking-widest text-white"
             >
-                剩餘：{{ week }}
+                剩餘：{{ activeWeek.label === '本週' ? week : '已結算' }}
             </span>
             <Dropdown :dropdown-list="weekType" v-model="activeWeek" />
         </div>

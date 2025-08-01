@@ -15,7 +15,6 @@ import {
     ref,
     shallowRef
 } from 'vue';
-import FooterExtra from '../footerExtra/FooterExtra.vue';
 
 const props = defineProps({
     showGoTop: {
@@ -275,25 +274,8 @@ defineExpose({ openPopup });
                     >
                         {{ item.text }}
                     </div>
-                    <!-- <div
-                        v-if="item.title === '商城' && isFirstCharge"
-                        class="absolute -translate-y-16 w-44"
-                    >
-                        <img
-                            src="@/assets/images/play-now/event/hint.webp"
-                            alt=""
-                            class="w-full h-full"
-                        />
-                    </div> -->
                     <NotificationDot
                         v-if="item.text === '贈禮' && hasNewGfit"
-                        class="top-1 right-5"
-                    />
-                    <NotificationDot
-                        v-if="
-                            item.text === '信箱' &&
-                            (newNotify.mail || hasNewMail)
-                        "
                         class="top-1 right-5"
                     />
                 </div>

@@ -17,7 +17,6 @@ import constant from '@/utils/constant';
 import FriendsList from '../chat/FriendsList.vue';
 import Mail from '../mail/Mail.vue';
 import GameLog from './GameLog.vue';
-import Charge from '../charge/Charge.vue';
 import PaymentLog from './PaymentLog.vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
