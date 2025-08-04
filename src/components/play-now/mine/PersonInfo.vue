@@ -190,7 +190,7 @@ onMounted(async () => {
                                     "
                                 />
                                 <SquarePen
-                                    v-if="officialProfile.modifyCount === 1"
+                                    v-if="officialProfile.modifyCount === 0"
                                     :size="16"
                                     class="cursor-pointer"
                                     @click="openPopup(EditNickNamePopup)"
