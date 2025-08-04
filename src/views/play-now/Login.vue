@@ -11,6 +11,7 @@ import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
 import { TelegramAuth } from '@/api/account';
 import { useRoute } from 'vue-router';
 import { useRouter } from 'vue-router';
+import iconLoginLine from '@/assets/images/play-now/icon-login-line.png';
 const router = useRouter();
 const route = useRoute();
 
@@ -115,7 +116,7 @@ if (isMobile && !liff.isInClient()) {
                         :color="'lineGreen'"
                         :text="'Line登入'"
                         :btnFn="handleLogin"
-                        :icon-src="'../src/assets/images/play-now/icon-login-line.png'"
+                        :icon-src="iconLoginLine"
                     />
                 </Transition>
             </div>
