@@ -24,7 +24,7 @@ const removeRecord = (index) => {
     >
         <p
             class="text-gray-450 max-w-40"
-            :class="{ truncate: props.gameItem.name.length > 10 }"
+            :class="{ truncate: props.gameItem.name?.length > 10 }"
         >
             {{ props.gameItem.name }}
         </p>
