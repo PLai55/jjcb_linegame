@@ -3,7 +3,6 @@ import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
-
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import {
     computed,
@@ -12,7 +11,6 @@ import {
     markRaw,
     onMounted
 } from 'vue';
-import FooterExtra from '../footerExtra/FooterExtra.vue';
 
 const props = defineProps({
     showGoTop: {
@@ -38,7 +36,7 @@ const clubItem = computed(() => {
                     () => import('@/components/play-now/mine/Mine.vue')
                 )
             ),
-            title: ['個人中心', '遊戲紀錄', '儲值紀錄'],
+            title: ['個人', '好友', '信箱', '紀錄'],
             defaultActiveIndex: 0,
             vip: 0,
             icon: new URL('@/assets/images/play-now/user.webp', import.meta.url)
@@ -85,6 +83,18 @@ const menuItems = computed(() => [
         icon: new URL('@/assets/images/play-now/gift.webp', import.meta.url)
     },
     {
+        icon: new URL(
+            '@/assets/images/play-now/icon_event.webp',
+            import.meta.url
+        ),
+        text: '活動',
+        content: defineAsyncComponent(
+            () => import('@/components/play-now/promotions/Promotions.vue')
+        ),
+        title: ['活動', '公告'],
+        vip: 0
+    },
+    {
         text: '商城',
         content: markRaw(
             defineAsyncComponent(
@@ -96,15 +106,16 @@ const menuItems = computed(() => [
         icon: new URL('@/assets/images/play-now/shop.webp', import.meta.url)
     },
     {
-        text: '信箱',
-        content: markRaw(
-            defineAsyncComponent(
-                () => import('@/components/play-now/mail/Mail.vue')
-            )
+        icon: new URL(
+            '@/assets/images/play-now/icon_ranking.webp',
+            import.meta.url
         ),
-        title: '信箱',
-        vip: 0,
-        icon: new URL('@/assets/images/play-now/mail.webp', import.meta.url)
+        text: '排行榜',
+        content: defineAsyncComponent(
+            () => import('@/components/play-now/rankingList/RankingList.vue')
+        ),
+        title: ['常勝排行榜', '幸運排行榜', '富豪排行榜'],
+        vip: 0
     },
     clubItem.value
 ]);
@@ -133,9 +144,6 @@ defineExpose({ openPopup });
     <footer class="w-full max-w-450 fixed bottom-0 z-10 p-0 translate-z-0">
         <div class="bg-lobby w-full h-[70px] relative bg-top-center">
             <nav class="menu-grid">
-                <div class="menu-item text-[#333333] relative">
-                    <FooterExtra @open-popup="(item) => openPopup(item)" />
-                </div>
                 <div
                     v-for="item in menuItems"
                     :key="item.text"
@@ -148,24 +156,8 @@ defineExpose({ openPopup });
                     >
                         {{ item.text }}
                     </div>
-                    <!-- <div
-                        v-if="item.title === '商城' && isFirstCharge"
-                        class="absolute -translate-y-16 w-44"
-                    >
-                        <img
-                            src="@/assets/images/play-now/event/hint.webp"
-                            alt=""
-                            class="w-full h-full"
-                        />
-                    </div> -->
                     <NotificationDot
                         v-if="item.text === '贈禮' && hasNewGfit"
-                        class="top-1 right-5"
-                    />
-                    <NotificationDot
-                        v-if="
-                            item.text === '信箱' && (notify.mail || hasNewMail)
-                        "
                         class="top-1 right-5"
                     />
                 </div>

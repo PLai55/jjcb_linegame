@@ -40,6 +40,14 @@ const weekType = [
 
 const now = ref(new Date());
 const activeWeek = ref(weekType[0]);
+const isSwitchingTab = ref(false);
+
+const handleTabOrWeekChange = async (changingTab = false) => {
+    myRankData.value = {};
+    const targetWeek = changingTab ? weekType[0] : activeWeek.value;
+    await getRankList(targetWeek);
+    if (changingTab) activeWeek.value = weekType[0];
+};
 
 const week = computed(() => {
     const start = startOfWeek(now.value, { weekStartsOn: 1 }); // 週一開始
@@ -65,13 +73,13 @@ const myRankData = ref({
     score: 0
 });
 
-async function getRankList() {
+async function getRankList(acitveWeek) {
     showLoading();
     try {
         const params = {
-            is_snapshot: activeWeek.value.isSanpShot,
+            is_snapshot: acitveWeek.isSanpShot,
             type: requestRankingType.value,
-            time_spec: format(activeWeek.value.date, 'yyyyMMdd')
+            time_spec: format(acitveWeek.date, 'yyyyMMdd')
         };
         const result = await info(params);
 
@@ -127,10 +135,25 @@ async function getRankList() {
 }
 
 watch(
-    () => [props.activeTabProp, activeWeek.value],
+    () => props.activeTabProp,
     async () => {
-        myRankData.value = {}; // 清空我的資料
-        await getRankList();
+        // 判斷目前是否為切換排行榜分頁
+        isSwitchingTab.value = true;
+        await handleTabOrWeekChange(isSwitchingTab);
+        isSwitchingTab.value = false;
+    },
+    {
+        immediate: true
+    }
+);
+
+watch(
+    () => activeWeek.value,
+    async () => {
+        // 若目前不是切換分頁，則進行週的切換
+        if (!isSwitchingTab.value) {
+            await handleTabOrWeekChange(isSwitchingTab.value);
+        }
     },
     {
         immediate: true
@@ -166,7 +189,7 @@ onUnmounted(() => {
                 v-if="activeTabProp !== constant.RankListTab.Rich"
                 class="tracking-widest text-white"
             >
-                剩餘：{{ week }}
+                剩餘：{{ activeWeek.label === '本週' ? week : '已結算' }}
             </span>
             <Dropdown :dropdown-list="weekType" v-model="activeWeek" />
         </div>
