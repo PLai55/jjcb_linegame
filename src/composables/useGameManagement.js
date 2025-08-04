@@ -170,7 +170,6 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
                 }, GAME_CONSTANTS.SCROLL_DELAYS);
             }
         } else if (isInProviderMenu.value && !newGame.isAll) {
-            scrollToTop();
             uiState.activeTopTab = constant.GameListTopTab.All;
         }
     };
@@ -618,7 +617,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
         // 如果在廠商模式下點擊特定廠商類別（不是廠商總覽），需要滾動到對應位置
         if (isInProviderMenu.value && g.menuLevel === 2 && !g.isAll) {
             nextTick(() => {
-                scrollToSelectedSidebarItem(g);
+                scrollToSelectedSidebarItem(g, true);
             });
         }
     };
@@ -640,7 +639,6 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
 
         const sidebarItems = sidebarContainer.querySelectorAll('.sidebar-item');
         const targetItem = sidebarItems[targetIndex];
-
         if (!targetItem) {
             // 檢查元素是否在可視範圍內
             const containerRect = sidebarContainer.getBoundingClientRect();
