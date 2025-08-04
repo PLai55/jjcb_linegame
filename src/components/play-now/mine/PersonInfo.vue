@@ -1,7 +1,7 @@
 <script setup>
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
-import { usePoup } from '@/composables/usePopup';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
@@ -10,7 +10,7 @@ import { defineAsyncComponent, onMounted, ref } from 'vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
-const { open } = usePoup();
+const { openPopup } = useDynamicPopup();
 const { updateCoin } = useUserInfoStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { getAvatar } = useAvatarStore();
@@ -190,10 +190,10 @@ onMounted(async () => {
                                     "
                                 />
                                 <SquarePen
-                                    v-if="officialProfile.modifyCount === 0"
+                                    v-if="officialProfile.modifyCount === 1"
                                     :size="16"
                                     class="cursor-pointer"
-                                    @click="open(EditNickNamePopup)"
+                                    @click="openPopup(EditNickNamePopup)"
                                 />
                             </div>
                         </div>
