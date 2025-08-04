@@ -1,7 +1,7 @@
 <script setup>
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
-import { useDynamicPopup } from '@/composables/useDynamicPopup';
+import { usePoup } from '@/composables/usePopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
@@ -10,7 +10,7 @@ import { defineAsyncComponent, onMounted, ref } from 'vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
-const { openPopup } = useDynamicPopup();
+const { open } = usePoup();
 const { updateCoin } = useUserInfoStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { getAvatar } = useAvatarStore();
@@ -193,7 +193,7 @@ onMounted(async () => {
                                     v-if="officialProfile.modifyCount === 0"
                                     :size="16"
                                     class="cursor-pointer"
-                                    @click="openPopup(EditNickNamePopup)"
+                                    @click="open(EditNickNamePopup)"
                                 />
                             </div>
                         </div>

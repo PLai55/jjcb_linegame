@@ -1,5 +1,6 @@
 <script setup>
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
+import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { useLocalStorage } from '@/composables/useLocalStorage';
 import { useUTMSource } from '@/composables/useUTMSource';
@@ -105,12 +106,18 @@ if (isMobile && !liff.isInClient()) {
     >
         <div class="main-content flex justify-center items-end">
             <div class="flex flex-col items-center gap-y-4 absolute bottom-20">
-                <button type="button" class="w-2/3" @click="handleLogin">
-                    <img src="@/assets/images/play-now/line.webp" alt="" />
-                </button>
-                <!-- <button type="button" class="w-2/3" @click="TelegramAuth">
-                    <img src="@/assets/images/play-now/tg.webp" alt="" />
-                </button> -->
+                <Transition
+                    enter-active-class="animate__animated animate__bounceIn"
+                >
+                    <GenericBtn
+                        v-show="lineBtnInAnimate"
+                        :size="'medium'"
+                        :color="'lineGreen'"
+                        :text="'Line登入'"
+                        :btnFn="handleLogin"
+                        :icon-src="'../src/assets/images/play-now/icon-login-line.png'"
+                    />
+                </Transition>
             </div>
             <Headset
                 class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"
