@@ -69,6 +69,14 @@ const {
     activeTopTab
 } = useGameManagement(gameContentRef, providerMenuRefs);
 
+const handleRemoveRecentGameList = () => {
+    const recentGame = [];
+
+    if (JSON.parse(localStorage.getItem('recentGame'))) {
+        localStorage.setItem('recentGame', JSON.stringify(recentGame));
+    }
+};
+
 const searchContentHeight = computed(() => {
     // SearchBar高度 + header高度 + 底部按鈕安全區域
     const searchBarHeight = 160; // SearchBar組件高度
@@ -298,6 +306,13 @@ onBeforeUnmount(() => {
                                     constant.MaxRecentCount
                                 }}
                             </div>
+                            <!-- for testing btn -->
+                            <button
+                                class="bg-red-500 text-white px-2 py-2 text-sm rounded-full hover:bg-[#DC143C]"
+                                @click="handleRemoveRecentGameList"
+                            >
+                                清除最近
+                            </button>
                         </div>
                         <GameList :game-list="recentGameList" />
                     </template>
