@@ -300,9 +300,12 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
-        const list = gameState.currentList.value
-            .filter((g) => g.hot !== 0)
-            .sort((a, b) => b.hot - a.hot);
+        const list =
+            activeGameType.value.type === 2
+                ? gameState.filteredList.value
+                : gameState.currentList.value
+                      .filter((g) => g.hot !== 0)
+                      .sort((a, b) => b.hot - a.hot);
 
         if (isInProviderMenu.value && !searchState.isActive) {
             return filterGamesByProvider(list, activeGameType.value);
