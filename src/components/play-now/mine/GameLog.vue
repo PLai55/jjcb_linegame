@@ -8,17 +8,38 @@ import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { endOfDay, format, isAfter, startOfDay, subMonths } from 'date-fns';
 import { zhTW } from 'date-fns/locale';
-import { CalendarFold } from 'lucide-vue-next';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import Datepicker from 'vue3-datepicker';
+import Dropdown from '../other/Dropdown.vue';
 
 const locale = { zhTW };
+
+const dropdownItems = [
+    {
+        label: '遊戲'
+    },
+    {
+        label: '儲值'
+    }
+];
+
+const props = defineProps({
+    currentLog: {
+        type: Number
+    }
+});
+
+const activedDropdownItem = ref(dropdownItems[props.currentLog]);
 
 defineOptions({
     inheritAttrs: false
 });
 
-const emit = defineEmits(['componentLoaded']);
+const emit = defineEmits(['activedLog']);
+
+const currentActivedLog = () => {
+    emit('activedLog', activedDropdownItem.value.label);
+};
 
 const { showReminder } = useReminderPopup();
 
@@ -104,9 +125,16 @@ const checkDate = () => {
     return true;
 };
 
+watch(
+    () => activedDropdownItem.value,
+    () => {
+        currentActivedLog();
+    }
+);
+
 onMounted(async () => {
     await getGameLog();
-    emit('componentLoaded');
+    emit('activedLog');
 });
 </script>
 
@@ -144,7 +172,11 @@ onMounted(async () => {
                     <p class="text-[14px]">23:59:59</p>
                 </div>
 
-                <CalendarFold />
+                <Dropdown
+                    :dropdown-list="dropdownItems"
+                    v-model="activedDropdownItem"
+                    @select="currentActivedLog"
+                />
             </div>
         </li>
         <li>

@@ -170,7 +170,6 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
                 }, GAME_CONSTANTS.SCROLL_DELAYS);
             }
         } else if (isInProviderMenu.value && !newGame.isAll) {
-            scrollToTop();
             uiState.activeTopTab = constant.GameListTopTab.All;
         }
     };
@@ -301,9 +300,16 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
-        const list = gameState.currentList.value
-            .filter((g) => g.hot !== 0)
-            .sort((a, b) => b.hot - a.hot);
+        // 若目前Tab為體驗時，搜尋列表為originList去篩選出熱門類別
+        // 其他則是由currentList篩選出熱門類別
+        const list =
+            activeGameType.value.type === 2
+                ? gameState.originList.value
+                      .filter((g) => g.hot !== 0)
+                      .sort((a, b) => b.hot - a.hot)
+                : gameState.currentList.value
+                      .filter((g) => g.hot !== 0)
+                      .sort((a, b) => b.hot - a.hot);
 
         if (isInProviderMenu.value && !searchState.isActive) {
             return filterGamesByProvider(list, activeGameType.value);
@@ -611,11 +617,14 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
             menuBtnSound.play();
         }
         activeGameType.value = { ...g };
+        if (isInProviderMenu.value && g.isAll) {
+            uiState.activeTopTab = 0;
+        }
 
         // 如果在廠商模式下點擊特定廠商類別（不是廠商總覽），需要滾動到對應位置
         if (isInProviderMenu.value && g.menuLevel === 2 && !g.isAll) {
             nextTick(() => {
-                scrollToSelectedSidebarItem(g);
+                scrollToSelectedSidebarItem(g, true);
             });
         }
     };
@@ -637,8 +646,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
 
         const sidebarItems = sidebarContainer.querySelectorAll('.sidebar-item');
         const targetItem = sidebarItems[targetIndex];
-
-        if (targetItem) {
+        if (!targetItem) {
             // 檢查元素是否在可視範圍內
             const containerRect = sidebarContainer.getBoundingClientRect();
             const itemRect = targetItem.getBoundingClientRect();

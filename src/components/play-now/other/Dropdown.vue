@@ -1,6 +1,7 @@
 <script setup>
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
+import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 
 const props = defineProps({
     dropdownList: {
@@ -29,6 +30,14 @@ function handleClickOutside(event) {
     }
 }
 
+const handleDropDownCliclk = () => {
+    if (isSoundsOpen.value) {
+        normalBtnSound.currentTime = 0;
+        normalBtnSound.play();
+    }
+    isShowMenu.value = !isShowMenu.value;
+};
+
 onMounted(() => {
     window.addEventListener('click', handleClickOutside);
 });
@@ -41,7 +50,7 @@ onBeforeUnmount(() => {
     <div
         ref="dropdownEl"
         class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
-        @click.stop="isShowMenu = !isShowMenu"
+        @click.stop="handleDropDownCliclk"
     >
         <span class="text-gray-300 flex-1">
             {{ !model ? props.unselectedText : model.label }}
