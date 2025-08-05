@@ -29,8 +29,8 @@ const eventList = [
     },
     {
         label: '女神榜!',
-        name: 'star',
-        path: '/event/star'
+        name: 'morisawa_kana',
+        path: '/event/morisawa_kana'
     }
 ];
 

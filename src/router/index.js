@@ -31,8 +31,8 @@ export const officialMenuItems = [
                 component: () => import('@/views/official/event/Lucky.vue')
             },
             {
-                path: 'star',
-                name: 'event-star',
+                path: 'morisawa_kana',
+                name: 'event-morisawa_kana',
                 component: () => import('@/views/official/event/Star.vue')
             }
         ]

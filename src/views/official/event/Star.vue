@@ -22,8 +22,8 @@ const eventPhase = reactive([
         isLock: true,
         isExpired: false,
         name: '活動期間',
-        startTime: '2025-08-05 00:00:00',
-        endTime: '2025-08-31 23:59:59'
+        startTime: '2025-08-08 00:00:00',
+        endTime: '2025-09-08 23:59:59'
     }
 ]);
 

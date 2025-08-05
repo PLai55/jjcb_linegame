@@ -83,6 +83,22 @@ onMounted(async () => {
     </div>
     <div
         v-if="isReady && !inPlayNowPage"
+        class="flex flex-col gap-y-2 fixed z-21 bottom-[27%]"
+    >
+        <RouterLink
+            :to="{
+                name: 'event-morisawa_kana'
+            }"
+        >
+            <img
+                class="h-44 w-44 xl:h-4/5 xl:w-4/5 xl:pl-4"
+                src="@/assets/images/event/birkin/event.webp"
+                alt=""
+            />
+        </RouterLink>
+    </div>
+    <div
+        v-if="isReady && !inPlayNowPage"
         class="z-10 flex flex-col items-center gap-y-4 fixed bottom-12 right-0 lg:right-8"
     >
         <div class="h-28 w-28 cursor-pointer" @click="openPlayNow">
