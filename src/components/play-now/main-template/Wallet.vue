@@ -5,6 +5,8 @@ import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { onActivated, onMounted, ref, useTemplateRef } from 'vue';
+import FortuneGoldPopup from '../popup/FortuneGoldPopup.vue';
+import NotificationDot from '../NotificationDot.vue';
 
 const props = defineProps({
     amountPay: {
@@ -105,25 +107,18 @@ onActivated(() => {
         />
 
         <!-- TODO 發財金提示訊息 -->
-        <!-- <div class="will-change-transform absolute z-10">
+        <div
+            v-if="officialProfile.isFortuneGold"
+            class="will-change-transform absolute z-5 right-[50%]"
+        >
+            <NotificationDot />
             <img
                 src="@/assets/images/play-now/lucky-notice.webp"
-                class="w-20 cursor-pointer animate__animated animate__pulse animate__infinite"
+                class="w-16 cursor-pointer animate__animated animate__pulse animate__infinite"
                 alt=""
                 @click="openPopup(FortuneGoldPopup)"
             />
         </div>
-        <div
-            class="will-change-transform absolute -left-12 -bottom-8 z-10 w-48 gap-x-1 cursor-pointer flex flex-nowrap items-center bg-gray-800 rounded-lg p-0.5 animate__animated animate__pulse animate__infinite"
-            @click="openPopup(FortuneGoldPopup)"
-        >
-            <img
-                src="@/assets/images/play-now/icon-attention.webp"
-                class="w-5"
-                alt=""
-            />
-            <p class="text-white text-xs">您有發財金，立即點擊領取！</p>
-        </div> -->
 
         <!-- Refresh Tip Toast -->
         <Transition name="fade">
