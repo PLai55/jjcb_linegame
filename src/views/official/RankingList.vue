@@ -46,10 +46,22 @@ const integralMap = [
 
 const rankTypeList = [
     {
+        name: '女神榜',
+        type: constant.RankListTab.Star,
+        requestType: 'joyuu',
+        step: 0,
+        isLock: false,
+        component: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/official/ranking/Star.vue')
+            )
+        )
+    },
+    {
         name: '推薦王榜',
         type: constant.RankListTab.Recommend,
         requestType: 'recommend',
-        step: 0,
+        step: 1,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -61,7 +73,7 @@ const rankTypeList = [
         name: '儲值榜',
         type: constant.RankListTab.Recharge,
         requestType: 'recharge',
-        step: 1,
+        step: 2,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -73,7 +85,7 @@ const rankTypeList = [
         name: '幸運榜',
         type: constant.RankListTab.Lucky,
         requestType: 'lucky',
-        step: 2,
+        step: 3,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -85,7 +97,7 @@ const rankTypeList = [
         name: '常勝榜',
         type: constant.RankListTab.Victories,
         requestType: 'victories',
-        step: 3,
+        step: 4,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -97,7 +109,7 @@ const rankTypeList = [
         name: '富豪榜',
         type: constant.RankListTab.Rich,
         requestType: 'rich',
-        step: 4,
+        step: 5,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -276,24 +288,6 @@ const getRankList = async () => {
                 }
             });
 
-            // const listData =
-            //     data?.map((d, index) => {
-            //         const [userId, seqId, name, vip, game] =
-            //             d.Member.split('|');
-            //         const rank = index + 1;
-
-            //         return {
-            //             rank,
-            //             userId,
-            //             seqId,
-            //             name,
-            //             vip,
-            //             game,
-            //             score: d.Score,
-            //             integral: integralMap[index]
-            //         };
-            //     }) || [];
-
             rankListData.value = listData;
 
             // 找排行榜內 自己分數最高的資料
@@ -377,12 +371,22 @@ onMounted(async () => {
                     {{ rank.name }}
                 </button>
             </div>
-            <template v-if="activeTab <= 2">
+            <template v-if="activeTab <= 2 && activeTab !== 0">
                 <div class="mx-auto py-2">
                     <EventPharse
                         :pharse-list="eventPhase"
                         v-model="currentStep"
                     />
+                </div>
+            </template>
+            <template v-else-if="activeTab === 0">
+                <div class="my-2 flex justify-center gap-x-6">
+                    <button
+                        type="button"
+                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400 bg-[#9b2c33]"
+                    >
+                        儲值階段(08/08 ~ 09/08)
+                    </button>
                 </div>
             </template>
             <template v-else>
