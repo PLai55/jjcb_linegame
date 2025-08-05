@@ -5,14 +5,14 @@ import { ChevronUp } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import { Vue3Lottie } from 'vue3-lottie';
-import { useLineLogin } from './composables/useLineLogin';
+import { useThirdPartyLogin } from './composables/useThirdPartyLogin';
 import { openPlayNow } from './utils/common';
 
 const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
 const isReady = ref(false);
-const { handleLogin } = useLineLogin();
+const { handleLogin } = useThirdPartyLogin();
 
 const playNowButtonData = ref(null);
 
@@ -21,6 +21,16 @@ const inPlayNowPage = computed(() => {
     return (
         route.path.startsWith('/play-now') || route.path.startsWith('/NotFound')
     );
+});
+
+window.addEventListener('storage', (e) => {
+    if (e.key === 'TGResponseData' && e.newValue) {
+        const data = JSON.parse(e.newValue);
+        const uStore = useUserInfoStore();
+        uStore.setOfficialProfile(data);
+        // uStore.isLoggin = true;
+        localStorage.removeItem('TGResponseData');
+    }
 });
 
 const scrollToTop = () => {

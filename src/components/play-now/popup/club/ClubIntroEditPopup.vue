@@ -6,11 +6,7 @@ import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
 import { ref } from 'vue';
-import { showReminder } from '../popupService';
-
-const emit = defineEmits(['refresh']);
-
-const isOpen = defineModel();
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
     defaultValue: {
@@ -18,6 +14,13 @@ const props = defineProps({
         default: ''
     }
 });
+
+const emit = defineEmits(['refresh']);
+
+const { showReminder } = useReminderPopup();
+
+const isOpen = defineModel();
+
 const introInput = ref(props.defaultValue);
 const validate = () => {
     const maxlength = 50;

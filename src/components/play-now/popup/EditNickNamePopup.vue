@@ -4,12 +4,14 @@ import { X } from 'lucide-vue-next';
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { modify } from '@/api/member';
-import { showReminder } from './popupService';
 import constant from '@/utils/constant';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { validateNickName } from '@/utils/common';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const uStore = useUserInfoStore();
+
+const { showReminder } = useReminderPopup();
 
 const isOpen = defineModel();
 const newNickName = ref('');

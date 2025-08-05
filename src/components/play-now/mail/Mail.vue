@@ -5,13 +5,13 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import Pagination from '@/components/official/Pagination.vue';
 import MailContent from '@/components/play-now/mail/MailContent.vue';
 import Divider from '@/components/play-now/other/Divider.vue';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useMailUtils } from '@/composables/useMailUtils';
-import { showReceivePopup } from '@/composables/useReceivePopup';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { format } from 'date-fns';
 import { onMounted, reactive, ref, watch } from 'vue';
-import { showReminder } from '../popup/popupService';
 import MailItem from './MailItem.vue';
 
 defineProps({
@@ -28,6 +28,8 @@ defineEmits(['openPopupMidair', 'close', 'emitParent']);
 const { hasAttacheds } = useMailUtils();
 
 const { updateUnReadMailCount, updateCoin } = useUserInfoStore();
+const { openReceivePopup } = useDynamicPopup();
+const { showReminder } = useReminderPopup();
 
 const mailList = ref([]);
 const handleMailId = ref('');
@@ -102,7 +104,7 @@ function handleReceiveRewards(rewards) {
     );
     receiveMailItems.value = rewardList;
     // isReceivePopup.value = true;
-    showReceivePopup(receiveMailItems.value).then(async () => {
+    openReceivePopup(receiveMailItems.value).then(async () => {
         await getMailList();
         await updateCoin();
     });
@@ -156,9 +158,6 @@ watch(
 
 onMounted(async () => {
     await getMailList();
-
-    const uStore = useUserInfoStore();
-    uStore.newNotify.mail = false;
 });
 </script>
 <template>

@@ -1,12 +1,13 @@
 <script setup>
 import * as api from '@/api/game';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useOrientation } from '@/composables/useOrientation';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMStop } from '@/utils/bgmManager';
 import constant from '@/utils/constant';
 import { Expand } from 'lucide-vue-next';
+import { storeToRefs } from 'pinia';
 import {
     computed,
     onMounted,
@@ -21,6 +22,7 @@ const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
 const gameIframe = useTemplateRef('gameIframe');
+const { showReminder } = useReminderPopup();
 
 const { updateOrientation } = useOrientation();
 
@@ -109,7 +111,6 @@ const leaveGame = async () => {
         };
 
         restoreWindowSize();
-        // await api.exchangeCoin();
         await api.leaveGame(params);
     } catch (err) {
         console.error(err);
@@ -178,7 +179,9 @@ onUnmounted(() => {
 });
 
 onBeforeRouteLeave(async (to, from, next) => {
-    if (isRedirecting.value) {
+    const { isReLogin } = storeToRefs(useUserInfoStore());
+
+    if (isRedirecting.value || isReLogin.value) {
         next();
         return;
     }

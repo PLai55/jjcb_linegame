@@ -2,10 +2,10 @@
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
-import { showReminder } from './popupService';
 import constant from '@/utils/constant';
 import { give } from '@/api/gift';
 import { formatWithCommas } from '@/utils/common';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
     sendInfo: {
@@ -15,6 +15,8 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['refresh']);
+
+const { showReminder } = useReminderPopup();
 
 const isOpen = defineModel();
 

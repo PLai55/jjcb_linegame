@@ -1,8 +1,7 @@
 <script setup>
 import { moneyTreeInfo, moneyTreeReceive } from '@/api/event';
 import { useCountdown } from '@/composables/useCountdown';
-import { usePoup } from '@/composables/usePopup';
-import { showReceivePopup } from '@/composables/useReceivePopup';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { onMounted } from 'vue';
@@ -10,7 +9,7 @@ import MoneyTree from './MoneyTree.vue';
 
 const { updateCoin } = useUserInfoStore();
 const { reminderTime, formatTime, reset } = useCountdown();
-const { open, close } = usePoup();
+const { openPopup, openReceivePopup, closePopup } = useDynamicPopup();
 
 async function getMoneyTreeInfo() {
     try {
@@ -40,11 +39,11 @@ async function receiveMoney() {
                     amount_pay: add_amount_pay
                 }
             ];
-            showReceivePopup(attached).then(async () => {
+            openReceivePopup(attached).then(async () => {
                 await updateCoin();
                 reminderTime.value = next_receive_sec;
                 reset(reminderTime.value);
-                close();
+                closePopup();
             });
         }
     } catch (error) {
@@ -53,7 +52,7 @@ async function receiveMoney() {
 }
 
 function openMoneyTree() {
-    open(MoneyTree, {
+    openPopup(MoneyTree, {
         reminderTime: reminderTime.value,
         onReceive: () => receiveMoney()
     });
