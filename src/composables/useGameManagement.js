@@ -291,7 +291,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
     const currentGameList = computed(() => {
         if (isInProviderMenu.value) {
             return filterGamesByProvider(
-                gameState.currentList.value,
+                gameState.originList.value,
                 activeGameType.value
             );
         }

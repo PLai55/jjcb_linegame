@@ -143,6 +143,7 @@ onMounted(async () => {
 // 監聽搜尋狀態變化，更新滾動事件監聽
 watch(isSearch, async (newValue) => {
     await nextTick();
+    showGoTop.value = false;
     if (newValue && searchAreaRef.value) {
         searchAreaRef.value.addEventListener('scroll', handleScroll);
     } else if (!newValue) {
