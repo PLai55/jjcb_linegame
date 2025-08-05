@@ -291,7 +291,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
     const currentGameList = computed(() => {
         if (isInProviderMenu.value) {
             return filterGamesByProvider(
-                gameState.currentList.value,
+                gameState.originList.value,
                 activeGameType.value
             );
         }
@@ -300,9 +300,16 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
-        const list = gameState.currentList.value
-            .filter((g) => g.hot !== 0)
-            .sort((a, b) => b.hot - a.hot);
+        // 若目前Tab為體驗時，搜尋列表為originList去篩選出熱門類別
+        // 其他則是由currentList篩選出熱門類別
+        const list =
+            activeGameType.value.type === 2
+                ? gameState.originList.value
+                      .filter((g) => g.hot !== 0)
+                      .sort((a, b) => b.hot - a.hot)
+                : gameState.currentList.value
+                      .filter((g) => g.hot !== 0)
+                      .sort((a, b) => b.hot - a.hot);
 
         if (isInProviderMenu.value && !searchState.isActive) {
             return filterGamesByProvider(list, activeGameType.value);

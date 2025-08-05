@@ -11,6 +11,7 @@ export const lineAuth = async () => {
 
     const isProduction = import.meta.env.VITE_APP_ENV === 'production';
     const isPlayNow = pathname.includes('/play-now');
+    const versionNum = import.meta.env.VITE_APP_VERSION;
     let redirectUri;
 
     if (isProduction) {
@@ -31,7 +32,7 @@ export const lineAuth = async () => {
             : import.meta.env.VITE_LINE_REDIRECT_URI;
     }
 
-    const loginUrl = `https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=${clientId}&redirect_uri=${redirectUri}&state=${state}&scope=${scope}`;
+    const loginUrl = `https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=${clientId}&redirect_uri=${redirectUri}&state=${state}&scope=${scope}&version=${versionNum}`;
 
     window.location.href = loginUrl;
 };
