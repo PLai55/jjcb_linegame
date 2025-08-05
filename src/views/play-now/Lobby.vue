@@ -2,24 +2,59 @@
 import LobbyFooter from '@/components/play-now/main-template/LobbyFooter';
 import LobbyHeader from '@/components/play-now/main-template/LobbyHeader';
 import MainContent from '@/components/play-now/main-template/MainContent';
-import { useLineLogin } from '@/composables/useLineLogin';
+import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { useLoading } from '@/composables/useLoading';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { storeToRefs } from 'pinia';
+import {
+    defineAsyncComponent,
+    markRaw,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    useTemplateRef,
+    watch
+} from 'vue';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
-const { handleUserProfile, handleLineCallback, handleLogout } = useLineLogin();
+const { handleUserProfile, handleLineCallback, handleLogout } = useThirdPartyLogin();
 const uStore = useUserInfoStore();
 const chatStore = useChatServiceStore();
 const friendStore = useFriendStore();
+
+const { isLoggin } = storeToRefs(uStore);
 
 registerChild('header');
 registerChild('main');
 registerChild('footer');
 const loading = ref(true);
 const gameLoading = ref(false);
+
+const lobbyFooterRef = useTemplateRef('lobbyFooterRef');
+
+const handleGameLoading = (value) => {
+    gameLoading.value = value;
+};
+
+const handleUnload = (event) => {
+    event.preventDefault();
+};
+
+const handleOpenChat = () => {
+    if (lobbyFooterRef.value) {
+        lobbyFooterRef.value.openPopup({
+            text: '聊天',
+            content: markRaw(
+                defineAsyncComponent(
+                    () => import('@/components/play-now/chat/Chat.vue')
+                )
+            ),
+            title: '聊天'
+        });
+    }
+};
 
 watch(isLoaded, (newValue) => {
     if (newValue) {
@@ -30,24 +65,10 @@ watch(isLoaded, (newValue) => {
     }
 });
 
-const handleGameLoading = (value) => {
-    gameLoading.value = value;
-};
-
-const handleUnload = (event) => {
-    event.preventDefault();
-    handleLogout();
-};
-
 window.addEventListener('beforeunload', handleUnload);
 
 onMounted(async () => {
-    // 清除localstorage內的token，只存放在session storage
-    if (localStorage.getItem('token')) {
-        localStorage.removeItem('token');
-    }
-
-    if (!uStore.isLoggin) {
+    if (!isLoggin.value) {
         const token = sessionStorage.getItem('token');
         if (token) {
             const parseToken = JSON.parse(token);
@@ -57,7 +78,7 @@ onMounted(async () => {
         }
     }
 
-    if (uStore.isLoggin) {
+    if (isLoggin.value) {
         chatStore.start();
         friendStore.getFriendList();
     }
@@ -75,25 +96,30 @@ onBeforeUnmount(() => {
     >
         <LobbyHeader @componentLoaded="setChildLoaded('header')" />
         <MainContent
+            ref="mainContentRef"
             @componentLoaded="setChildLoaded('main')"
             @gameLoading="handleGameLoading"
+            @openChat="handleOpenChat"
         />
-        <LobbyFooter @componentLoaded="setChildLoaded('footer')" />
+        <LobbyFooter
+            ref="lobbyFooterRef"
+            @componentLoaded="setChildLoaded('footer')"
+        />
     </div>
+    <div class="game-menu-back absolute left-2 bottom-20"></div>
 </template>
 
 <style scoped>
 .lobby-wrapper {
     position: relative;
-    overflow: hidden;
-    /* max-width: 430px; */
-    background-image: url('@/assets/images/play-now/lobby-background.webp');
+    /* overflow: hidden; */
     margin: 0 auto;
-    display: flex;
+    /* display: flex;
     justify-content: center;
     align-items: center;
-    flex-direction: column;
+    flex-direction: column; */
     text-align: center;
+    background: #fbfbfb;
 }
 
 body::-webkit-scrollbar {

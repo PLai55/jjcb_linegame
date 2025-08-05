@@ -5,7 +5,9 @@ import Divider from '@/components/play-now/Divider.vue';
 import ChargeType from '@/components/play-now/charge/ChargeType.vue';
 import constant from '@/utils/constant';
 import { onMounted, ref } from 'vue';
-import { showReminder } from '../popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
+
+const { showReminder } = useReminderPopup();
 
 const paymentImgMap = {
     // GASH 序號

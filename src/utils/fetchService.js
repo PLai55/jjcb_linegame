@@ -54,22 +54,7 @@ fetchService.request = async function (
 
         return response.data;
     } catch (error) {
-        if (error.response && error.response.status === 401) {
-            console.error(
-                `${method.toUpperCase()} ${url} API Error 401: Unauthorized`
-            );
-            // API 401 皆強制登出，導向登入頁
-            console.log('loign-error');
-            //window.location.href = '/play-now/login';
-        } else if (error.response && error.response.status === 413) {
-            console.error(
-                `${method.toUpperCase()} ${url} API Error 413: Payload Too Large`
-            );
-            throw error;
-        } else {
-            console.error(`${method.toUpperCase()} ${url} API Error:`, error);
-            throw error;
-        }
+        console.error(error);
     }
 };
 

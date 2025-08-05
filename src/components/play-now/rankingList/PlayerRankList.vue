@@ -1,5 +1,6 @@
 <script setup>
-import { usePoup } from '@/composables/usePopup';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
@@ -8,7 +9,6 @@ import { formatWithCommas, getVIPImage } from '@/utils/common';
 import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, inject, markRaw } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
-import { showReminder } from '../popup/popupService';
 
 const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
     eager: true,
@@ -37,10 +37,11 @@ const props = defineProps({
 
 const emit = defineEmits(['searchUser']);
 
-const navigateToPage = inject('navigateToPage');
-const setReturnable = inject('setReturnable');
+const popupManager = inject('popupManager');
+const { navigateToPage, setReturnable } = popupManager;
 
-const { open } = usePoup();
+const { showReminder } = useReminderPopup();
+const { openPopup } = useDynamicPopup();
 const { getAvatar } = useAvatarStore();
 const { isAlreadyFriend } = useFriendStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
@@ -107,7 +108,7 @@ async function handleClick(player) {
             showReminder(err);
         }
     } else {
-        open(AddFriendPopup, {
+        openPopup(AddFriendPopup, {
             searchUserName: player.name
         });
     }

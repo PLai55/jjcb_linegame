@@ -1,26 +1,46 @@
 <script setup>
 import { ref, watch, onMounted, computed } from 'vue';
-import { CalendarFold } from 'lucide-vue-next';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
+import { useReminderPopup } from '@/composables/useReminderPopup';
+import { endOfDay, format, isAfter, startOfDay, subMonths } from 'date-fns';
 import Datepicker from 'vue3-datepicker';
 import { zhTW } from 'date-fns/locale';
-import { format, startOfDay, endOfDay, subMonths, isAfter } from 'date-fns';
 import { paymentLog } from '@/api/member';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import Dropdown from '../other/Dropdown.vue';
+import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 
 const locale = { zhTW };
 defineOptions({
     inheritAttrs: false
 });
 
-const emit = defineEmits(['componentLoaded']);
+const { showReminder } = useReminderPopup();
+
+const dropdownItems = [
+    {
+        label: '遊戲',
+        isActived: true
+    },
+    {
+        label: '儲值',
+        isActived: false
+    }
+];
+
+const props = defineProps({
+    currentLog: {
+        type: Number
+    }
+});
+
+const activedDropdownItem = ref(dropdownItems[props.currentLog]);
+const emit = defineEmits(['activedLog']);
+const currentActivedLog = () => {
+    emit('activedLog', activedDropdownItem.value.label);
+};
 
 const pickStartDate = ref(new Date());
 const pickEndDate = ref(new Date());
-
-// pickStartDate &  pickEndDate Format for API
-const startTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 00:00:00`);
-const endTime = ref(`${format(new Date(), 'yyyy-MM-dd')} 23:59:59`);
 
 // 搜尋結果
 const searchList = ref([]);
@@ -33,6 +53,7 @@ const searchPaymentLog = async () => {
         return;
     }
     try {
+        showLoading();
         const startTime = format(
             startOfDay(pickStartDate.value),
             'yyyy-MM-dd HH:mm:ss'
@@ -53,6 +74,8 @@ const searchPaymentLog = async () => {
         }
     } catch (error) {
         console.error('Fetching API Error:', error);
+    } finally {
+        hideLoading();
     }
 };
 
@@ -63,6 +86,13 @@ const checkDate = () => {
     }
     return true;
 };
+
+watch(
+    () => activedDropdownItem.value,
+    () => {
+        currentActivedLog();
+    }
+);
 
 onMounted(async () => {
     await searchPaymentLog();
@@ -98,7 +128,11 @@ onMounted(async () => {
                     <p class="text-[14px]">23:59:59</p>
                 </div>
 
-                <CalendarFold />
+                <Dropdown
+                    :dropdown-list="dropdownItems"
+                    v-model="activedDropdownItem"
+                    @select="currentActivedLog"
+                />
             </div>
         </li>
 

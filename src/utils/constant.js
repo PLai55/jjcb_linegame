@@ -3,7 +3,7 @@ export default {
         Success: 0,
         Fail: 1,
         ErrorCodeRequestData: 2,
-        ErrorCodeErrorJWT: 4,
+        ErrorCodeErrorJWT: 5,
         ErrorCodePermission: 6,
         ErrorCodeAccountDisabled: 9,
         ErrorCodeUserNotExist: 34,
@@ -22,6 +22,7 @@ export default {
         ErrrorCodeUserAlreadyJoinClub: 85,
         ErrorCodeJoinClubFail: 86,
         ErrorCodeSendGiftDisabled: 91,
+        ErrorCodeUnauthorized: 401,
         ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
         ErrorCodeCommonFailed: 813, // 通用錯誤碼
@@ -60,6 +61,7 @@ export default {
         85: '您已加入公會',
         86: '目前已申請加入公會，待審核中',
         91: '禁止贈禮，詳情請洽客服',
+        401: '帳號已登出，請重新登入',
         429: '操作過於頻繁，請稍後再試',
         813: '操作錯誤',
         814: '參數解析錯誤',
@@ -81,6 +83,7 @@ export default {
     },
     GameType: {
         All: 0,
+        Hot: 1,
         Experience: 2,
         Electronic: 3,
         Chess: 4,
@@ -163,5 +166,15 @@ export default {
         3: '會長分配',
         4: '會員捐獻',
         5: '副會長分配'
-    }
+    },
+    GameListTopTab: {
+        All: 0,
+        Hot: 1,
+        Experience: 2,
+        Recent: 3,
+        Collect: 4
+    },
+    MaxRecentCount: 30,
+    MaxRecords: 10,
+    MaxCountMsg: `收藏遊戲已達上限30個\n請刪除後再進行新的收藏`
 };

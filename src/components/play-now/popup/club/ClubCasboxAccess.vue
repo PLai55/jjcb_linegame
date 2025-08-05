@@ -8,10 +8,10 @@ import { storeToRefs } from 'pinia';
 import { computed, ref, watch } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { showReminder } from '../popupService';
 import constant from '@/utils/constant';
 import { cashboxOperate } from '@/api/club';
 import DecimalInput from '@/components/input/DecimalInput.vue';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
     cashbox: {
@@ -22,6 +22,8 @@ const props = defineProps({
 
 const emit = defineEmits(['refresh']);
 const { officialProfile } = storeToRefs(useUserInfoStore());
+const { showReminder } = useReminderPopup();
+
 const uStore = useUserInfoStore();
 const isOpen = defineModel();
 
@@ -41,11 +43,12 @@ const popupTitle = computed(() => {
 
 const validate = async () => {
     if (amount.value <= 0) {
-        await showReminder('請確認提領金額');
+        const type = currentTab.value === 'withdraw' ? '提領' : '存入';
+        await showReminder(`請確認${type}金額`);
         return false;
     }
     if (currentTab.value === 'withdraw' && amount.value > props.cashbox) {
-        await showReminder('提領金額不可超過金庫');
+        await showReminder('提領金額不可超過金庫金額');
         amount.value = props.cashbox;
         return false;
     }

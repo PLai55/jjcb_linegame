@@ -2,6 +2,9 @@
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import { ChevronLeftIcon, X } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
+import NotificationDot from '@/components/play-now/NotificationDot.vue';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
@@ -36,6 +39,8 @@ const emits = defineEmits(['close', 'openPopupMidair', 'emitParent']);
 const openPopupMidair = (title, content, props) => {
     emits('openPopupMidair', title, content, props);
 };
+
+const { hasNewMail } = storeToRefs(useUserInfoStore());
 
 function handleBack() {
     if (props.onBack && props.returnable) {
@@ -107,7 +112,7 @@ watch(
     <!-- Mask -->
     <div
         v-if="isOpen"
-        class="w-full h-dvh fixed inset-0 z-20 flex flex-col items-center justify-center text-center left-1/2 -translate-x-1/2 bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
+        class="w-full h-dvh fixed inset-0 z-30 flex flex-col items-center justify-center text-center left-1/2 -translate-x-1/2 bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
         <div class="max-w-430 w-full h-full">
             <div
@@ -158,7 +163,7 @@ watch(
                                 active: index === activeIndex,
                                 normal: index !== activeIndex
                             }"
-                            class="hover: cursor-pointer whitespace-nowrap"
+                            class="hover: cursor-pointer whitespace-nowrap relative"
                             @click="setActiveIndex(index)"
                         >
                             <span
@@ -167,6 +172,10 @@ watch(
                             >
                                 {{ title }}
                             </span>
+                            <NotificationDot
+                                v-if="title === '信箱' && hasNewMail"
+                                class="top-1 right-0"
+                            />
                         </div>
                     </div>
                 </div>

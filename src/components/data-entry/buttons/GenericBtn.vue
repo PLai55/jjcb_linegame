@@ -24,7 +24,8 @@ const props = defineProps({
     disabled: {
         type: Boolean,
         default: false
-    }
+    },
+    iconSrc: String
 });
 
 const btnSize = computed(() => {
@@ -170,9 +171,15 @@ const handleBtnClick = async () => {
                 :disabled="props.disabled"
             >
                 <div
-                    class="w-full h-full flex justify-center items-center flex-row font-extrabold rounded-[28px]"
+                    class="w-full h-full flex justify-center items-center flex-row font-extrabold rounded-[28px] relative"
                     :style="btnColor"
                 >
+                    <img
+                        :src="props.iconSrc"
+                        :alt="`${text}圖片`"
+                        v-if="props.iconSrc"
+                        class="w-[25px] absolute top-[50%] left-6 translate-y-[-50%]"
+                    />
                     <component
                         :is="props.icon"
                         class="w-fit h-fit mr-2"

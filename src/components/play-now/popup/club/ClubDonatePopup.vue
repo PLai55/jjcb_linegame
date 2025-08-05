@@ -8,8 +8,8 @@ import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
-import { showReminder } from '../popupService';
 import DecimalInput from '@/components/input/DecimalInput.vue';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
     cashbox: {
@@ -21,6 +21,7 @@ const emit = defineEmits(['refresh']);
 
 const timer = ref(3);
 const { stop, reset, reminderTime } = useCountdown(timer.value);
+const { showReminder } = useReminderPopup();
 
 const activeStep = ref(1);
 const amount = ref(0);

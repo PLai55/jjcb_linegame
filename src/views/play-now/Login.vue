@@ -1,16 +1,22 @@
 <script setup>
-import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
-import { useLineLogin } from '@/composables/useLineLogin';
+import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { useLocalStorage } from '@/composables/useLocalStorage';
 import { useUTMSource } from '@/composables/useUTMSource';
 import { getUserDevice } from '@/utils/common';
 import liff from '@line/liff';
 import { Headset } from 'lucide-vue-next';
 import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
+import { TelegramAuth } from '@/api/account';
+import { useRoute } from 'vue-router';
+import { useRouter } from 'vue-router';
+import iconLoginLine from '@/assets/images/play-now/icon-login-line.png';
+const router = useRouter();
+const route = useRoute();
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
-const { handleLogin } = useLineLogin();
+const { handleLogin, handleTelegramLogin } = useThirdPartyLogin();
 const { updateUTMSource } = useUTMSource();
 
 const lineBtnInAnimate = ref(false);
@@ -60,7 +66,7 @@ const openCustomerService = () => {
     }
 };
 
-onMounted(() => {
+onMounted(async () => {
     // 處理動畫
     setTimeout(() => {
         lineBtnInAnimate.value = true;
@@ -73,6 +79,11 @@ onMounted(() => {
     // 預設打開成年提醒，若已存入 localStorage 則不再打開
     if (!isAdult.value || isAdult.value !== true) {
         openAdultAlert();
+    }
+    let authData = JSON.parse(localStorage.getItem('auth_result'));
+    if (authData) {
+        await handleTelegramLogin(authData, route, router);
+        localStorage.removeItem('auth_result');
     }
 });
 
@@ -95,7 +106,7 @@ if (isMobile && !liff.isInClient()) {
         class="main-page m-auto h-dvh bg-login bg-cover bg-no-repeat bg-center relative"
     >
         <div class="main-content flex justify-center items-end">
-            <div class="absolute bottom-20">
+            <div class="flex flex-col items-center gap-y-4 absolute bottom-20">
                 <Transition
                     enter-active-class="animate__animated animate__bounceIn"
                 >
@@ -103,9 +114,9 @@ if (isMobile && !liff.isInClient()) {
                         v-show="lineBtnInAnimate"
                         :size="'medium'"
                         :color="'lineGreen'"
-                        :text="'馬上玩'"
-                        @click="handleLogin"
-                        :btnFn="() => {}"
+                        :text="'Line登入'"
+                        :btnFn="handleLogin"
+                        :icon-src="iconLoginLine"
                     />
                 </Transition>
             </div>

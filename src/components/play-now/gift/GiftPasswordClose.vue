@@ -2,10 +2,11 @@
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { modifyPasswordstatus } from '@/api/gift';
 import constant from '@/utils/constant';
-import { showReminder } from '@/components/play-now/popup/popupService';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const emit = defineEmits(['openPopupMidair', 'close']);
+const { showReminder } = useReminderPopup();
 const password = defineModel('password');
 
 const confirm = async () => {

@@ -2,7 +2,6 @@
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import Divider from '@/components/play-now/other/Divider.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { showReminder } from '../popup/popupService';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { computed, reactive, watch } from 'vue';
 import { del, info, read } from '@/api/mail';
@@ -11,6 +10,7 @@ import constant from '@/utils/constant';
 import { format } from 'date-fns';
 import { useMailUtils } from '@/composables/useMailUtils';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
     mailId: {
@@ -22,6 +22,7 @@ const props = defineProps({
 const emit = defineEmits(['close', 'refreshMailList', 'receiveMail']);
 
 const { hasAttacheds } = useMailUtils();
+const { showReminder } = useReminderPopup();
 
 const { updateUnReadMailCount } = useUserInfoStore();
 
