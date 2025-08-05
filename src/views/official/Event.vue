@@ -26,6 +26,11 @@ const eventList = [
         label: '幸運榜!手氣爆棚歐皇在哪',
         name: 'lucky',
         path: '/event/lucky'
+    },
+    {
+        label: '女神榜!',
+        name: 'star',
+        path: '/event/star'
     }
 ];
 
