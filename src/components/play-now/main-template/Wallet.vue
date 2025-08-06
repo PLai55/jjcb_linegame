@@ -87,7 +87,7 @@ onActivated(() => {
         </div>
 
         <div
-            class="flex items-center gap-x-2 cursor-pointer"
+            class="flex items-center gap-x-2 cursor-pointer relative"
             @click="emit('openTopup')"
         >
             <img
@@ -96,6 +96,19 @@ onActivated(() => {
                 class="h-6 w-6"
             />
             <NumberCounter class="text-white" :end="props.amountFree" />
+            <!-- TODO 發財金提示訊息 -->
+            <div
+                v-if="officialProfile.isFortuneGold"
+                class="w-20 will-change-transform absolute z-20 left-[-4rem]"
+            >
+                <NotificationDot />
+                <img
+                    src="@/assets/images/play-now/lucky-notice.webp"
+                    class="w-16 cursor-pointer animate__animated animate__pulse animate__infinite"
+                    alt=""
+                    @click.stop="openPopup(FortuneGoldPopup)"
+                />
+            </div>
         </div>
 
         <img
@@ -105,20 +118,6 @@ onActivated(() => {
             class="w-6 h-6 cursor-pointer"
             @click="refreshCoin"
         />
-
-        <!-- TODO 發財金提示訊息 -->
-        <div
-            v-if="officialProfile.isFortuneGold"
-            class="will-change-transform absolute z-20 right-[50%]"
-        >
-            <NotificationDot />
-            <img
-                src="@/assets/images/play-now/lucky-notice.webp"
-                class="w-16 cursor-pointer animate__animated animate__pulse animate__infinite"
-                alt=""
-                @click="openPopup(FortuneGoldPopup)"
-            />
-        </div>
 
         <!-- Refresh Tip Toast -->
         <Transition name="fade">
