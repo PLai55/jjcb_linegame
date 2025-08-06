@@ -28,7 +28,7 @@ const getFortuneGold = async () => {
             await showReminder('領取成功');
             return;
         }
-
+        officialProfile.value.isFortuneGold = false;
         await showReminder('領取失敗');
     } catch (err) {
         console.error(err);
