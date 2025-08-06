@@ -25,7 +25,11 @@ const props = defineProps({
         type: Boolean,
         default: false
     },
-    iconSrc: String
+    iconSrc: String,
+    isPlatinumBtn: {
+        type: Boolean,
+        default: false
+    }
 });
 
 const btnSize = computed(() => {
@@ -135,6 +139,14 @@ const btnColor = computed(() => {
             backgroundImage: `linear-gradient(135deg, #c23c59, #d15c79)`,
             color: '#fff',
             textShadow: `1px 1px 2px rgba(0, 0, 0, 0.8)`
+        },
+        yellow: {
+            backgroundImage: `linear-gradient(to bottom, #FFE9BB, #FFB44C)`,
+            color: '#000'
+        },
+        newRed: {
+            backgroundImage: `linear-gradient(to bottom, #FE9A9A, #E23B3E)`,
+            color: '#fff'
         }
     };
 
@@ -161,6 +173,7 @@ const handleBtnClick = async () => {
         leave-active-class="animate__animated animate__bounceOut"
     >
         <div
+            v-if="isPlatinumBtn"
             class="flex justify-center items-center flex-col hover:cursor-pointer"
         >
             <button
@@ -172,6 +185,41 @@ const handleBtnClick = async () => {
             >
                 <div
                     class="w-full h-full flex justify-center items-center flex-row font-extrabold rounded-[28px] relative"
+                    :style="btnColor"
+                >
+                    <img
+                        :src="props.iconSrc"
+                        :alt="`${text}圖片`"
+                        v-if="props.iconSrc"
+                        class="w-[25px] absolute top-[50%] left-6 translate-y-[-50%]"
+                    />
+                    <component
+                        :is="props.icon"
+                        class="w-fit h-fit mr-2"
+                        :style="iconSize"
+                    />
+                    {{ text }}
+                </div>
+
+                <div
+                    v-if="props.disabled"
+                    class="mask absolute inset-0 bg-[#fafafa] opacity-50 flex justify-center items-center rounded-[8px]"
+                ></div>
+            </button>
+        </div>
+        <div
+            v-else
+            class="flex justify-center items-center flex-col hover:cursor-pointer"
+        >
+            <button
+                type="button"
+                class="w-full main-platinum-btn relative flex justify-center items-center flex-row rounded-[8px]"
+                :style="btnSize"
+                @click="handleBtnClick"
+                :disabled="props.disabled"
+            >
+                <div
+                    class="w-full h-full flex justify-center items-center flex-row font-extrabold rounded-[8px] relative"
                     :style="btnColor"
                 >
                     <img
@@ -212,5 +260,9 @@ const handleBtnClick = async () => {
         border: 1px solid var(--border-color);
         border-radius: 28px;
     }
+}
+
+.main-platinum-btn {
+    box-shadow: 0 3px 5px 0 rgba(0, 0, 0, 0.32);
 }
 </style>

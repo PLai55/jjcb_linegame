@@ -116,7 +116,7 @@ watch(
     >
         <div class="max-w-430 w-full h-full">
             <div
-                class="background w-[90vw] h-full max-w-[400px] rounded-3xl absolute bottom-0 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
+                class="background w-[95vw] h-[93vh] max-w-[450px] rounded-3xl absolute bottom-0 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
             >
                 <!-- Popup 標題 -->
                 <div
@@ -166,10 +166,7 @@ watch(
                             class="hover: cursor-pointer whitespace-nowrap relative"
                             @click="setActiveIndex(index)"
                         >
-                            <span
-                                class="text-[#fff8e4] mt-2"
-                                :class="textClass"
-                            >
+                            <span class="text-white mt-2" :class="textClass">
                                 {{ title }}
                             </span>
                             <NotificationDot
@@ -182,7 +179,6 @@ watch(
 
                 <div class="py-4 scroll">
                     <!-- Popup 內容 -->
-
                     <component
                         :is="contentComponent"
                         :activeTabProp="activeIndex"
@@ -250,8 +246,9 @@ watch(
     display: none;
 }
 .background {
-    border-image: url(@/assets/images/play-now/login-board.webp) 40 fill/ 24px;
-    background-image: url(@/assets/images/play-now/login-board.webp);
+    border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
+        40 fill/ 24px;
+    background-image: url(@/assets/images/play-now/platinum-style-login-boarder.png);
     background-size: 100% 100%;
 }
 
@@ -268,6 +265,23 @@ watch(
 
 .popup-header {
     background-size: 100% 100%;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        display: block;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-image: linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0),
+            #bc805d,
+            rgba(255, 255, 255, 0)
+        );
+    }
 
     .normal {
         flex: 1 1;
@@ -277,13 +291,10 @@ watch(
     .normal span {
         display: block;
         padding: 10px 5px;
-        border-radius: 100px;
+        border-radius: 8px;
         -webkit-backdrop-filter: blur(2px);
         backdrop-filter: blur(2px);
-        box-shadow:
-            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247),
-            inset -2px -2px 1px 0 #68343f;
-        background-color: #a55365;
+        background-image: linear-gradient(to bottom, #c69f88, #b48069);
     }
 
     .active {
@@ -294,13 +305,13 @@ watch(
     .active span {
         display: block;
         padding: 10px 5px;
-        border-radius: 100px;
+        border-radius: 8px;
         -webkit-backdrop-filter: blur(2px);
         backdrop-filter: blur(2px);
         box-shadow:
             inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
             inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
-        background-color: #4b2b31;
+        background-image: linear-gradient(to bottom, #4c2615, #ac692e);
     }
 
     .title-wrapper-single {

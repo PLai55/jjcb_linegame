@@ -52,14 +52,14 @@ const updateValue = (event) => {
     >
         <label
             v-if="!hideLabel"
-            class="label flex justify-start items-start flex-col text-[18px] text-[#bc8299] font-extrabold"
+            class="label flex justify-start items-start flex-col text-[18px] text-black font-extrabold"
         >
             {{ label }}
         </label>
         <input
             :type="type"
             :placeholder="`${placeholder}`"
-            class="w-full h-full p-2 text-[12px] font-normal text-center tracking-[1px] text-[#bc8299] rounded-[4px] border border-[#bc8299] bg-[#522b33] placeholder:text-[#bc8299] placeholder:text-center"
+            class="w-full h-full p-2 text-[12px] font-normal text-center tracking-[1px] text-black rounded-[100px] border border-[#8C533A] bg-[#fffff] placeholder:text-black placeholder:text-center"
             v-model="inputValue"
             @input="updateValue"
             :disabled="disabled"
@@ -78,6 +78,6 @@ input:focus {
 }
 
 input::placeholder {
-    color: #bc8299;
+    color: #999999;
 }
 </style>

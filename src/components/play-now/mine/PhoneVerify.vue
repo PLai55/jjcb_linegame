@@ -194,18 +194,20 @@ onMounted(async () => {
                     />
                     <GenericBtn
                         :size="'small'"
-                        :color="'purple'"
+                        :color="'newRed'"
                         :text="btnText"
                         :btnFn="getPhoneSMS"
                         :disabled="isCountdownStart"
+                        :is-platinum-btn="false"
                     />
                 </div>
                 <GenericBtn
                     :size="'small'"
-                    :color="'green'"
+                    :color="'yellow'"
                     text="綁定"
                     class="mt-4"
                     :btnFn="verifyPhoneHandler"
+                    :is-platinum-btn="false"
                 />
             </div>
         </div>
@@ -221,7 +223,7 @@ onMounted(async () => {
     align-items: flex-center;
     flex-direction: column;
     position: relative;
-    padding-top: 10px;
+    padding-top: 30px;
     padding-bottom: 10px;
 
     .info-header {
