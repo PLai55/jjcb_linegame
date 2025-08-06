@@ -109,7 +109,7 @@ onActivated(() => {
         <!-- TODO 發財金提示訊息 -->
         <div
             v-if="officialProfile.isFortuneGold"
-            class="will-change-transform absolute z-5 right-[50%]"
+            class="will-change-transform absolute z-20 right-[50%]"
         >
             <NotificationDot />
             <img
