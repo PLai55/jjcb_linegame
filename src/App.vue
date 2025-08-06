@@ -83,7 +83,7 @@ onMounted(async () => {
     </div>
     <div
         v-if="isReady && !inPlayNowPage"
-        class="flex flex-col gap-y-2 fixed z-[100] bottom-[27%]"
+        class="flex flex-col gap-y-2 fixed z-[10] bottom-[27%]"
     >
         <RouterLink
             :to="{

@@ -170,7 +170,7 @@ const eventPhase = reactive([
 ]);
 
 const timer = ref(2);
-const { reset, reminderTime } = useCountdown(timer.value);
+const { reset, reminderTime, start } = useCountdown(timer.value);
 
 const route = useRoute();
 const tab = route.query.tab;
@@ -341,6 +341,7 @@ watch(
     }
 );
 onMounted(async () => {
+    start();
     const params = new URLSearchParams();
     const tab = params.get('tab');
     if (tab) {
@@ -383,7 +384,7 @@ onMounted(async () => {
                 <div class="my-2 flex justify-center gap-x-6">
                     <button
                         type="button"
-                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400 bg-[#9b2c33]"
+                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400 bg-[#9b2c33] cursor-default"
                     >
                         儲值階段(08/08 ~ 09/08)
                     </button>
