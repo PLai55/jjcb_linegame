@@ -27,7 +27,10 @@ const props = defineProps({
         type: Number,
         default: 1
     },
-    pageData: Object || null
+    pageData: Object || null,
+    isPlatinumVersion: {
+        type: Boolean
+    }
 });
 
 const textClass = computed(() => {
@@ -111,7 +114,7 @@ watch(
 <template>
     <!-- Mask -->
     <div
-        v-if="isOpen"
+        v-if="isOpen && !isPlatinumVersion"
         class="w-full h-dvh fixed inset-0 z-30 flex flex-col items-center justify-center text-center left-1/2 -translate-x-1/2 bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
         <div class="max-w-430 w-full h-full">
@@ -239,6 +242,136 @@ watch(
             </Transition>
         </div>
     </div>
+    <!-- 白金版 -->
+    <div
+        v-if="isOpen && isPlatinumVersion"
+        class="w-full h-dvh fixed inset-0 z-30 flex flex-col items-center justify-center text-center left-1/2 -translate-x-1/2 bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
+    >
+        <div class="max-w-430 w-full h-full">
+            <div
+                class="platinum-background w-[95vw] h-[93vh] max-w-[450px] rounded-3xl absolute bottom-0 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
+            >
+                <!-- Popup 標題 -->
+                <div
+                    class="popup-header w-[90%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-sm font-extrabold mb-2"
+                >
+                    <div
+                        v-if="!isTitleArray"
+                        class="absolute w-[70%] mt-6 flex justify-center items-center flex-row"
+                    >
+                        <div
+                            v-if="typeof titleComponent === 'string'"
+                            class="title-wrapper-single"
+                        >
+                            <span :class="textClass">
+                                {{ titleComponent }}
+                            </span>
+                        </div>
+                        <component
+                            v-else-if="typeof titleComponent === 'object'"
+                            :is="titleComponent"
+                        />
+                    </div>
+
+                    <div
+                        v-else-if="title"
+                        class="absolute w-[70%] mt-6 flex justify-center items-center flex-row"
+                    >
+                        <div class="title-wrapper-single">
+                            <span :class="'text-medium'">
+                                {{ title }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div
+                        v-if="isTitleArray"
+                        class="relative h-[90px] w-full mx-auto flex justify-around items-center gap-2"
+                        :style="{ marginTop: `${title ? '20px' : '0'}` }"
+                    >
+                        <div
+                            v-for="(title, index) in titleComponent"
+                            :key="index"
+                            :class="{
+                                active: index === activeIndex,
+                                normal: index !== activeIndex
+                            }"
+                            class="hover: cursor-pointer whitespace-nowrap relative"
+                            @click="setActiveIndex(index)"
+                        >
+                            <span class="text-white mt-2" :class="textClass">
+                                {{ title }}
+                            </span>
+                            <NotificationDot
+                                v-if="title === '信箱' && hasNewMail"
+                                class="top-1 right-0"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="py-4 scroll">
+                    <!-- Popup 內容 -->
+                    <component
+                        :is="contentComponent"
+                        :activeTabProp="activeIndex"
+                        :updateTitle="props.updateTitle"
+                        :openPopup="openPopup"
+                        :navigateToPage="props.navigateToPage"
+                        @openPopupMidair="openPopupMidair"
+                        @close="handleClose"
+                        @emitParent="
+                            (name, ...args) => {
+                                emits('emitParent', name, args);
+                            }
+                        "
+                        :setReturnable="setReturnable"
+                        :pageData="props.pageData"
+                    ></component>
+                </div>
+            </div>
+
+            <!-- 關閉按鈕 -->
+            <Transition
+                enter-active-class="animate__animated animate__fadeInUp"
+            >
+                <div
+                    v-show="footerInAnimate"
+                    class="platinum-close-footer w-full max-w-inherit h-20 absolute bottom-0 mx-auto flex justify-center items-center"
+                >
+                    <Transition
+                        leave-active-class="animate__animated animate__bounceOut"
+                    >
+                        <div
+                            v-if="props.returnable && props.currentLevel > 1"
+                            v-show="!backBtnOutAnimate"
+                            class="platinum-btn-close font-extrabold w-32 h-12 mt-0 mb-4 mx-2 flex justify-center items-center flex-row text-[#452201] rounded-full"
+                        >
+                            <button @click="handleBack">
+                                <ChevronLeftIcon :class="'inline -ml-2 mb-1'" />
+                                上一步
+                            </button>
+                        </div>
+                    </Transition>
+                    <Transition
+                        leave-active-class="animate__animated animate__bounceOut"
+                    >
+                        <div
+                            v-show="!closeBtnOutAnimate"
+                            class="platinum-btn-close w-[60px] h-[60px] mt-0 mb-[70px] mx-2 flex justify-center items-center flex-row text-[#452201] rounded-full"
+                        >
+                            <button @click="handleClose" class="">
+                                <X
+                                    :stroke-width="4"
+                                    class="w-8 h-8 text-white"
+                                />
+                            </button>
+                        </div>
+                    </Transition>
+                </div>
+            </Transition>
+        </div>
+    </div>
 </template>
 
 <style scoped>
@@ -246,6 +379,12 @@ watch(
     display: none;
 }
 .background {
+    border-image: url(@/assets/images/play-now/login-boarder.webp) 40 fill/ 24px;
+    background-image: url(@/assets/images/play-now/login-boarder.webp);
+    background-size: 100% 100%;
+}
+
+.platinum-background {
     border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
         40 fill/ 24px;
     background-image: url(@/assets/images/play-now/platinum-style-login-boarder.png);
@@ -362,5 +501,9 @@ watch(
             mask-image: linear-gradient(90deg, #ffffff00 0%, #ffffff 100%);
         }
     }
+}
+.platinum-btn-close {
+    background-image: linear-gradient(to bottom, #ca3045, #990000);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 </style>

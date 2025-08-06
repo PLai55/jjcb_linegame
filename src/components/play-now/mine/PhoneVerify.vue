@@ -198,17 +198,19 @@ onMounted(async () => {
                         :text="btnText"
                         :btnFn="getPhoneSMS"
                         :disabled="isCountdownStart"
-                        :is-platinum-btn="false"
+                        :is-platinum-btn="true"
                     />
                 </div>
-                <GenericBtn
-                    :size="'small'"
-                    :color="'yellow'"
-                    text="綁定"
-                    class="mt-4"
-                    :btnFn="verifyPhoneHandler"
-                    :is-platinum-btn="false"
-                />
+                <div class="mt-8">
+                    <GenericBtn
+                        :size="'normal'"
+                        :color="'yellow'"
+                        text="綁定"
+                        class="mt-4"
+                        :btnFn="verifyPhoneHandler"
+                        :is-platinum-btn="true"
+                    />
+                </div>
             </div>
         </div>
     </div>

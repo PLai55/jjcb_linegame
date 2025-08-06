@@ -1,10 +1,4 @@
-import {
-    computed,
-    provide,
-    reactive,
-    ref,
-    shallowRef
-} from 'vue';
+import { computed, provide, reactive, ref, shallowRef } from 'vue';
 
 export function usePopupManager() {
     // PopupBox 相關狀態
@@ -16,6 +10,7 @@ export function usePopupManager() {
     const currentPageData = ref(null);
     const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
     const activeIndex = ref(0);
+    const isPlatinumVersion = ref(false);
 
     // PopupBoxMidair 相關狀態
     const showPopupMidair = ref(false);
@@ -55,8 +50,11 @@ export function usePopupManager() {
         currentTitleText.value = item.titleText;
         currentTitle.value = item.title;
         currentContent.value = item.content;
-
-        if (Array.isArray(item.title) && item.defaultActiveIndex !== undefined) {
+        isPlatinumVersion.value = item.isPlatinumVersion;
+        if (
+            Array.isArray(item.title) &&
+            item.defaultActiveIndex !== undefined
+        ) {
             activeIndex.value = item.defaultActiveIndex;
         } else {
             activeIndex.value = 0;

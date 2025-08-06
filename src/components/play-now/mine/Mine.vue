@@ -151,11 +151,12 @@ onMounted(async () => {
                 >
                     <div>
                         <GenericBtn
-                            :size="`small`"
+                            :size="`normal`"
                             :text="`登出`"
-                            :color="`goldBorderPurple`"
+                            :color="`gray`"
                             :borderColor="`#f4b63f`"
                             :btnFn="handleLogout"
+                            :is-platinum-btn="true"
                         />
                     </div>
                 </div>

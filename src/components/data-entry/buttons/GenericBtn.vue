@@ -64,6 +64,12 @@ const btnSize = computed(() => {
             fontSize: '16px',
             '--border-color': props.borderColor
         },
+        normal: {
+            width: '180px',
+            height: '45px',
+            fontSize: '16px',
+            '--border-color': props.borderColor
+        },
         medium: {
             width: '240px',
             height: '56px',
@@ -142,11 +148,15 @@ const btnColor = computed(() => {
         },
         yellow: {
             backgroundImage: `linear-gradient(to bottom, #FFE9BB, #FFB44C)`,
-            color: '#000'
+            color: '#333'
         },
         newRed: {
             backgroundImage: `linear-gradient(to bottom, #FE9A9A, #E23B3E)`,
             color: '#fff'
+        },
+        gray: {
+            backgroundImage: `linear-gradient(to bottom, #F8EADA, #E7CCB0)`,
+            color: '#333333'
         }
     };
 
@@ -173,7 +183,7 @@ const handleBtnClick = async () => {
         leave-active-class="animate__animated animate__bounceOut"
     >
         <div
-            v-if="isPlatinumBtn"
+            v-if="!isPlatinumBtn"
             class="flex justify-center items-center flex-col hover:cursor-pointer"
         >
             <button
@@ -213,7 +223,7 @@ const handleBtnClick = async () => {
         >
             <button
                 type="button"
-                class="w-full main-platinum-btn relative flex justify-center items-center flex-row rounded-[8px]"
+                class="main-platinum-btn relative flex justify-center items-center flex-row rounded-[8px]"
                 :style="btnSize"
                 @click="handleBtnClick"
                 :disabled="props.disabled"

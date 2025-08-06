@@ -42,7 +42,8 @@ const item = shallowRef([
             )
         ),
         title: ['個人', '好友', '信箱', '紀錄'],
-        defaultActiveIndex: 0
+        defaultActiveIndex: 0,
+        isPlatinumVersion: true
     },
     {
         icon: 'shop',
