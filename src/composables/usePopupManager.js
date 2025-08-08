@@ -43,7 +43,8 @@ export function usePopupManager() {
                 titleText: item.titleText,
                 content: item.content,
                 defaultActiveIndex: item.defaultActiveIndex,
-                level: 1 // 第一層 (PopupBox 第一頁)
+                level: 1, // 第一層 (PopupBox 第一頁)
+                isPlatinumVersion: item.isPlatinumVersion
             }
         ];
 
@@ -153,7 +154,8 @@ export function usePopupManager() {
         navigateToPage: navigateToPage,
         onBack: handleBack,
         setReturnable: setReturnableStatus,
-        pageData: currentPageData.value
+        pageData: currentPageData.value,
+        isPlatinumVersion: isPlatinumVersion.value
     }));
 
     // PopupBoxMidair 的 props

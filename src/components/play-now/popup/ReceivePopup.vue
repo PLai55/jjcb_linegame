@@ -77,7 +77,7 @@ watch(
 <template>
     <BasePopup :title="'領取成功'" v-model="isOpen" @close="closePopup">
         <template #content>
-            <div class="text-white text-sm text-center">
+            <div class="text-black text-sm text-center text-bold">
                 <div>已領取以下獎勵：</div>
                 <div
                     ref="rewardList"
@@ -104,6 +104,7 @@ watch(
                     size="small"
                     color="green"
                     text="確定"
+                    :is-border-exist="true"
                     :btn-fn="closePopup"
                 />
             </div>

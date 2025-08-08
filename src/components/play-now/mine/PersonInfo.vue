@@ -7,6 +7,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { defineAsyncComponent, onMounted, ref } from 'vue';
+import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
@@ -133,7 +134,7 @@ onMounted(async () => {
 
 <template>
     <div class="person-info-block">
-        <div class="user-box flex-1">
+        <div class="user-box flex-1 pt-4">
             <div class="user-img">
                 <img
                     :src="
@@ -143,6 +144,11 @@ onMounted(async () => {
                         )
                     "
                     alt="頭像"
+                />
+                <img
+                    class="avatarFrame"
+                    :src="userAvatarFrame"
+                    alt="頭像外框"
                 />
             </div>
             <div class="name-box-wrapper flex flex-col gap-y-1">
@@ -170,11 +176,11 @@ onMounted(async () => {
                                 VIP{{ officialProfile.vip }}
                             </button>
                             <div
-                                class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
+                                class="flex h-fit btn-share px-1 py-2 ml-2 cursor-pointer"
                                 @click="handleShare"
                             >
                                 <div class="text flex gap-1">
-                                    <Share2 stroke="#873D00" :size="18" />
+                                    <Share2 stroke="#fff" :size="18" />
                                     分享
                                 </div>
                             </div>
@@ -295,7 +301,14 @@ onMounted(async () => {
             height: 96px;
             border-radius: 100%;
             margin-right: 8px;
-            border: 2px solid #f4b63f;
+            position: relative;
+            .avatarFrame {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+            }
 
             .change-img {
                 background-image: linear-gradient(90deg, #ad3757, #bd5079);
@@ -379,19 +392,18 @@ onMounted(async () => {
     flex-direction: row;
     border-radius: 8px;
     padding: 5px 10px;
-    background-image: linear-gradient(to bottom, #ffe9bb, #ffb44c);
+    background-image: linear-gradient(to bottom, #de853c, #982300);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     white-space: nowrap;
 
     .text {
         width: 100%;
         height: 100%;
-        color: #333333;
-        font-size: 18px;
-        font-weight: 500;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
         border-radius: 100px;
         display: flex;
-        font-weight: 800;
         justify-content: center;
         align-items: center;
         flex-direction: row;

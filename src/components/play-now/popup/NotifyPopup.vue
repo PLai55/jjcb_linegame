@@ -36,15 +36,16 @@ const confirm = () => {
                     src="@/assets/images/play-now/big-alert.webp"
                     alt=""
                 />
-                <p class="text-white font-bold py-4 text-sm text-center">
+                <p class="text-[#333333] font-bold py-4 text-sm text-center">
                     {{ message }}
                     <br />
                     如有任何登入問題，請與客服聯繫，謝謝。
                 </p>
                 <GenericBtn
                     size="small"
-                    color="green"
+                    color="newLightGreen"
                     text="確定"
+                    :is-border-exist="true"
                     :btn-fn="confirm"
                 />
             </div>

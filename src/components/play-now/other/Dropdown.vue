@@ -1,6 +1,6 @@
 <script setup>
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
-import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 
 const props = defineProps({
@@ -11,7 +11,8 @@ const props = defineProps({
     unselectedText: {
         type: String,
         default: '請選擇'
-    }
+    },
+    bgColor: String
 });
 
 const model = defineModel();
@@ -29,6 +30,12 @@ function handleClickOutside(event) {
         isShowMenu.value = false;
     }
 }
+
+const bgColor = computed(() => {
+    return props.bgColor
+        ? { backgroundColor: props.bgColor }
+        : { backgroundColor: chocolateWine };
+});
 
 const handleDropDownCliclk = () => {
     if (isSoundsOpen.value) {
@@ -49,7 +56,8 @@ onBeforeUnmount(() => {
 <template>
     <div
         ref="dropdownEl"
-        class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
+        class="relative p-2 rounded-md flex items-center cursor-pointer"
+        :style="bgColor"
         @click.stop="handleDropDownCliclk"
     >
         <span class="text-gray-300 flex-1">
@@ -61,13 +69,12 @@ onBeforeUnmount(() => {
         <div>
             <ul
                 v-show="isShowMenu"
-                class="absolute z-20 left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-1 outline-rosewood"
-                style="outline: 1px solid #80496a"
+                class="absolute z-20 left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden"
             >
                 <li
                     v-for="(dropdownItem, index) in props.dropdownList"
                     :key="`dropdownItem__${index}`"
-                    class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
+                    class="text-white w-full cursor-pointer py-2 border-b hover:text-white bg-[#A07A6A] hover:bg-[#E36D3A]"
                     @click.stop="updateModel(dropdownItem)"
                 >
                     {{ dropdownItem.label }}

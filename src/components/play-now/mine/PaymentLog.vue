@@ -108,29 +108,30 @@ onMounted(async () => {
                 <div class="date-picker-wrapper">
                     <Datepicker
                         v-model="pickStartDate"
-                        class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center font-extra-bold"
+                        class="w-[100px] px-[6px] rounded-[6px] bg-[#FFEECB] text-[15px] text-center font-extra-bold text-black focus:outline-[#FFE69C]"
                         :upper-limit="new Date()"
                         :lower-limit="oneMonthAgo"
                         :locale="zhTW"
                     />
-                    <p class="text-[14px]">00:00:00</p>
+                    <p class="text-[14px] text-black">00:00:00</p>
                 </div>
 
-                <p>～</p>
+                <p class="text-black">～</p>
                 <div class="date-picker-wrapper">
                     <Datepicker
                         v-model="pickEndDate"
-                        class="date-picker-input w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center"
+                        class="w-[100px] px-[6px] rounded-[6px] bg-[#FFEECB] text-[15px] text-center text-black focus:outline-[#FFE69C]"
                         :upper-limit="new Date()"
                         :lower-limit="oneMonthAgo"
                         :locale="zhTW"
                     />
-                    <p class="text-[14px]">23:59:59</p>
+                    <p class="text-[14px] text-black">23:59:59</p>
                 </div>
 
                 <Dropdown
                     :dropdown-list="dropdownItems"
                     v-model="activedDropdownItem"
+                    :bg-color="'#9A5D2A'"
                     @select="currentActivedLog"
                 />
             </div>
@@ -138,65 +139,12 @@ onMounted(async () => {
 
         <li>
             <div class="flex justify-center items-start">
-                <!-- <div class="info-box">
-                    <div class="content-wrapper dropdown">
-                        <dropdown-menu
-                            class="w-full relative"
-                            closeOnClickOutside
-                            @opened="isConditionDropdownOpen = true"
-                            @closed="isConditionDropdownOpen = false"
-                        >
-                            <template #trigger>
-                                <button
-                                    class="w-full min-h-[40px] flex justify-between items-center flex-row"
-                                >
-                                    <span>{{ displayCondition }}</span>
-                                    <ChevronDown
-                                        v-show="
-                                            isConditionDropdownOpen === false
-                                        "
-                                    />
-                                    <ChevronUp
-                                        v-show="
-                                            isConditionDropdownOpen === true
-                                        "
-                                    />
-                                </button>
-                            </template>
-                            <template #body>
-                                <ul class="text-left pt-2 pb-2">
-                                    <li
-                                        v-for="(
-                                            item, index
-                                        ) in searchConditionList"
-                                        class="min-h-[24px]"
-                                        @click="
-                                            () => {
-                                                handleConditionSelected(item);
-                                            }
-                                        "
-                                    >
-                                        <p
-                                            :class="
-                                                searchCondition === item.value
-                                                    ? `current px-[12px]`
-                                                    : ' px-[12px]'
-                                            "
-                                        >
-                                            {{ item.label }}
-                                        </p>
-                                    </li>
-                                </ul>
-                            </template>
-                        </dropdown-menu>
-                    </div>
-                </div> -->
-
                 <GenericBtn
                     class="mt-[6px] hover:cursor-pointer min-h-[40px]"
                     :size="`small`"
                     :text="`搜尋`"
-                    :color="`green`"
+                    :color="`newLightGreen`"
+                    :is-border-exist="true"
                     :btnFn="searchPaymentLog"
                 />
             </div>
@@ -205,46 +153,50 @@ onMounted(async () => {
     <!-- 搜尋結果: 遊戲投注統計 -->
     <div
         v-if="searchList.length !== 0"
-        class="mt-[24px] mb-[24px] px-[8px] py-[8px] rounded-[8px] bg-[#53333a] border-[1px] border-[#ad98a1]"
+        class="mt-[24px] mb-[24px] px-[8px] py-[8px] rounded-[8px] bg-[#E5D5CB] border-[1px] border-[#ad98a1]"
     >
         <div
-            class="flex flex-row items-center justify-between text-[18px] text- font-bold text-white text-center"
+            class="flex flex-row items-center justify-between text-[16px] text-[#333333] font-bold text-center pb-1"
         >
             <span class="flex-1 text-center">儲值</span>
             <span class="flex-1 text-center">點數</span>
         </div>
         <div
-            class="w-full h-full bg-[#723e4b] rounded-[8px] py-[12px] mb-[12px]"
+            class="w-full h-full bg-[#F5ECE4] rounded-[8px] py-[12px] mb-[12px]"
         >
             <ul
                 v-for="item in searchList"
                 class="flex flex-row items-center justify-between text-[14px] text-[#452201] font-bold text-center"
             >
-                <li class="flex-1 text-center text-[#e9d9ab]">
+                <li class="flex-1 text-center text-[#7D523D]">
                     {{ item.name }}
                 </li>
-                <li
-                    class="flex-1 text-center"
-                    :class="item.amount >= 0 ? 'text-white' : 'text-[#ff4040]'"
-                >
+                <li class="flex-1 text-center text-[#7D523D]">
                     {{ item.amount }}
                 </li>
             </ul>
         </div>
         <div
-            class="flex flex-row items-center justify-between text-[13px] text- font-bold text-white text-center"
+            class="flex flex-col-reverse items-center justify-between text-[13px] text- font-bold text-center text-[#333333]"
         >
-            <span class="flex-1 text-center">
-                僅供查詢
-                <p></p>
-                30天儲值記錄,
-                <p></p>
+            <p class="flex-1 text-center text-[#7D523D]">
+                30天儲值記錄
+                <br />
                 最多能顯示100筆
-            </span>
-            <span class="flex-1 text-center text-[#e9d9ab] text-[15px]">
-                筆數：{{ totalWinAmount }}
-            </span>
+            </p>
+            <div
+                class="w-full flex flex-row justify-between text-center text-[#333333] text-[15px] items-center"
+            >
+                <p class="w-[50%]">筆數：</p>
+                <p class="w-[50%] text-[#7D523D]">
+                    {{ totalWinAmount }}
+                </p>
+            </div>
         </div>
+    </div>
+    <div v-else class="mt-5 flex-col flex gap-5">
+        <p class="text-[#333333]">查無資料</p>
+        <p class="text-[#333333]">僅供查詢近30天遊戲紀錄</p>
     </div>
 </template>
 
@@ -270,9 +222,9 @@ onMounted(async () => {
 .info-box {
     color: #ffffff;
     width: 100%;
-    padding: 8px 16px;
-    border-radius: 32px;
+    border-radius: 8px;
     list-style-type: none;
+    background-image: linear-gradient(to bottom, #e1cec2, #d5bdaf);
 
     .content-wrapper {
         display: flex;
@@ -280,6 +232,7 @@ onMounted(async () => {
         align-items: center;
         flex-direction: row;
         min-height: 40px;
+        margin: 20px 10px;
 
         .date-picker-wrapper {
             display: flex;

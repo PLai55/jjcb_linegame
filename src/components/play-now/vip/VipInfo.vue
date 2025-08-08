@@ -115,7 +115,11 @@ const vipElements = [
 </script>
 <template>
     <!-- VIP資訊 -->
-    <Divider :text="'VIP說明'" :style="{ marginTop: '10px' }" />
+    <Divider
+        :text="'VIP說明'"
+        :style="{ marginTop: '10px' }"
+        :isNewStyleTitle="true"
+    />
     <div class="info px-5 text-[13px]">
         <div
             v-for="(question, index) in questions"
@@ -130,8 +134,8 @@ const vipElements = [
             </ul>
         </div>
     </div>
-    <Divider :text="'VIP等級禮遇'" />
-    <div class="flex flex-col gap-3 px-0 overflow-x-auto">
+    <Divider :text="'VIP等級禮遇'" :isNewStyleTitle="true" />
+    <div class="flex flex-col gap-3 px-2 overflow-x-auto">
         <VipinfoElement
             v-for="(vipElement, index) in vipElements"
             :active="index === activeTabProp"
@@ -149,10 +153,11 @@ const vipElements = [
 
 <style scoped>
 .info {
-    color: #fff5d7;
+    color: #333333;
     text-align: left;
     span {
-        color: #8ceeb3;
+        color: #7d523d;
+        font-weight: 700;
     }
 }
 

@@ -106,7 +106,6 @@ watch(
 </script>
 
 <template>
-    <!-- Mask -->
     <div
         v-if="isOpen"
         class="w-full h-dvh fixed inset-0 z-30 m-auto flex flex-col items-center justify-center text-center backdrop-blur-[5px] bg-[rgba(69,34,1,0.16)] text-gray-200"
@@ -115,13 +114,13 @@ watch(
             <Transition enter-active-class="animate__animated animate__zoomIn">
                 <div
                     v-show="contentInAnimate"
-                    :class="`popup w-[83%] h-fit max-w-[430px] bg-[#5c4264] p-2 ${titleComponent ? 'pt-5 pb-5' : ''}  `"
+                    :class="`popup w-[95%] h-fit max-w-[430px] p-2 ${titleComponent ? 'pt-5 pb-5' : ''}  `"
                 >
                     <!-- Popup 標題 -->
                     <div v-if="titleComponent" class="popup-header">
                         <div
                             v-if="!isTitleArray"
-                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row absolute left-[50%] top-[-22px] z-10 transform translate-x-[-50%] translate-y-[0] rounded-full"
+                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row"
                         >
                             <div class="title-wrapper p-5">
                                 <span
@@ -194,12 +193,12 @@ watch(
                     >
                         <div
                             v-show="!closeBtnOutAnimate"
-                            class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
+                            class="btn-close w-[50px] h-[50px] mt-5 mb-[70px] mx-10 flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
                             <button @click="closePopup">
                                 <X
                                     :stroke-width="4"
-                                    class="w-[24px] h-[24px] text-[#7f3f02]"
+                                    class="w-8 h-8 text-white"
                                 />
                             </button>
                         </div>
@@ -242,8 +241,8 @@ watch(
 }
 
 .popup {
-    border-image: url(@/assets/images/play-now/popup-frame.webp) 50
-        fill/38px/8px;
+    border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
+        50 fill/38px/8px;
     display: inline-block;
     position: relative;
     margin: 0 auto;
@@ -290,25 +289,20 @@ watch(
         justify-content: center;
         align-items: center;
         flex-direction: row;
-        background-color: #935eaa;
+        background-image: linear-gradient(
+            to right,
+            #fbf7f200 0%,
+            #ffd889 50%,
+            #fbf7f200 100%
+        );
         border-radius: 100px;
         span {
-            background: linear-gradient(0deg, #e7c761 0%, #ffffff 100%);
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            white-space: nowrap;
-        }
-        position: relative;
-
-        &::after {
-            content: '';
-            position: absolute;
-            width: 98%;
-            height: 94%;
-            border-radius: 1000px;
-            border-color: #da90b7;
-            border-width: 1px;
+            color: #513225;
         }
     }
+}
+.btn-close {
+    background-image: linear-gradient(to bottom, #ca3045, #990000);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 </style>

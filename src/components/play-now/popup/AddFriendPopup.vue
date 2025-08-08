@@ -80,11 +80,11 @@ watch(
     <BasePopup :title="'新增好友'" v-model="isOpen" @close="isOpen = false">
         <template #content>
             <div class="py-4">
-                <div class="flex flex-col items-center gap-y-4 mb-8">
+                <div class="flex flex-col items-center gap-y-4 mb-5">
                     <div class="flex flex-col items-center">
                         <input
                             type="text"
-                            class="text-center px-4 py-2 rounded-md text-[#877191] bg-[#d5c1e4]"
+                            class="text-center px-4 py-2 text-[#877191] rounded-[100px] border-[#8C533A] focus:outline-[#F16327] border-[1px]"
                             placeholder="請輸入暱稱搜尋"
                             v-model.trim="searchName"
                         />
@@ -97,9 +97,10 @@ watch(
                     </div>
                     <GenericBtn
                         size="small"
-                        color="green"
+                        color="newLightGreen"
                         text="搜尋"
                         :btn-fn="searchUser"
+                        :is-border-exist="true"
                     />
                 </div>
                 <div
@@ -139,8 +140,9 @@ watch(
                             <GenericBtn
                                 v-else
                                 size="small"
-                                color="green"
+                                color="newLightGreen"
                                 text="加入好友"
+                                :is-border-exist="true"
                                 @click="addFriend(u)"
                                 :btn-fn="() => {}"
                             />
@@ -149,7 +151,7 @@ watch(
                 </div>
                 <div
                     v-if="searchExecuted && !searchList.length"
-                    class="flex justify-center text-white"
+                    class="flex justify-center text-red-500"
                 >
                     找不到玩家
                 </div>

@@ -29,6 +29,10 @@ const props = defineProps({
     isPlatinumBtn: {
         type: Boolean,
         default: false
+    },
+    isBorderExist: {
+        type: Boolean,
+        default: false
     }
 });
 
@@ -157,6 +161,18 @@ const btnColor = computed(() => {
         gray: {
             backgroundImage: `linear-gradient(to bottom, #F8EADA, #E7CCB0)`,
             color: '#333333'
+        },
+        newLightGreen: {
+            backgroundImage: `linear-gradient(to bottom, #05B974, #00894E)`,
+            color: '#fff'
+        },
+        newCoffee: {
+            backgroundImage: `linear-gradient(to bottom, #DE853C, #982300)`,
+            color: '#fff'
+        },
+        newBrown: {
+            backgroundImage: `linear-gradient(to bottom, #CCAC9C, #7F4726)`,
+            color: '#fff'
         }
     };
 
@@ -188,7 +204,11 @@ const handleBtnClick = async () => {
         >
             <button
                 type="button"
-                class="main-btn relative flex justify-center items-center flex-row rounded-[28px]"
+                class="relative flex justify-center items-center flex-row rounded-[28px]"
+                :class="{
+                    'main-btn': !isBorderExist && !isPlatinumBtn,
+                    'main-platinum-btn': !(!isBorderExist && !isPlatinumBtn)
+                }"
                 :style="btnSize"
                 @click="handleBtnClick"
                 :disabled="props.disabled"
@@ -248,7 +268,7 @@ const handleBtnClick = async () => {
 
                 <div
                     v-if="props.disabled"
-                    class="mask absolute inset-0 bg-[#fafafa] opacity-50 flex justify-center items-center rounded-[28px]"
+                    class="mask absolute inset-0 bg-[#fafafa] opacity-50 flex justify-center items-center rounded-[8px]"
                 ></div>
             </button>
         </div>

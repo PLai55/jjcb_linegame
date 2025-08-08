@@ -25,7 +25,7 @@ const confirm = () => {
     <BasePopup v-model="isOpen" :withCloseUI="false" :title="title">
         <template #content>
             <div
-                class="flex flex-col items-center gap-y-6 p-4 text-white text-center"
+                class="flex flex-col items-center gap-y-6 p-4 text-black text-center"
             >
                 <span v-html="content" class="whitespace-pre-line"></span>
             </div>
@@ -36,6 +36,7 @@ const confirm = () => {
                     v-if="showCancel"
                     size="small"
                     color="red"
+                    :is-border-exist="true"
                     :text="cancelText"
                     :btn-fn="() => (isOpen = false)"
                 />
@@ -44,6 +45,7 @@ const confirm = () => {
                     color="green"
                     :text="confirmText"
                     :btn-fn="confirm"
+                    :is-border-exist="true"
                 />
             </div>
         </template>

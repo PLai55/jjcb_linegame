@@ -204,7 +204,7 @@ onMounted(async () => {
                 <div class="mt-8">
                     <GenericBtn
                         :size="'normal'"
-                        :color="'yellow'"
+                        :color="'newCoffee'"
                         text="綁定"
                         class="mt-4"
                         :btnFn="verifyPhoneHandler"
