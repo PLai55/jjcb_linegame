@@ -49,27 +49,27 @@ export function useThirdPartyLogin() {
             resolve();
         });
 
-        // 新用戶註冊追蹤
-        if (isNew) {
-            if (utmParams.utm_source === 'x') {
-                await new Promise((resolve) => {
-                    useGtm().trackEvent({
-                        event: 'new_register',
-                        category: 'register',
-                        uid: userId
-                    });
-                    resolve();
-                });
-            } else {
-                await new Promise((resolve) => {
-                    fbq('track', 'CompleteRegistration', {
-                        content_name: '會員註冊',
-                        status: '成功'
-                    });
-                    resolve();
-                });
-            }
-        }
+        // // 新用戶註冊追蹤
+        // if (isNew) {
+        //     if (utmParams.utm_source === 'x') {
+        //         await new Promise((resolve) => {
+        //             useGtm().trackEvent({
+        //                 event: 'new_register',
+        //                 category: 'register',
+        //                 uid: userId
+        //             });
+        //             resolve();
+        //         });
+        //     } else {
+        //         await new Promise((resolve) => {
+        //             fbq('track', 'CompleteRegistration', {
+        //                 content_name: '會員註冊',
+        //                 status: '成功'
+        //             });
+        //             resolve();
+        //         });
+        //     }
+        // }
     };
 
     // ===== LINE 登入相關方法 =====
