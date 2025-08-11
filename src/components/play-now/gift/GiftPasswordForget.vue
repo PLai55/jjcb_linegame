@@ -150,10 +150,11 @@ const confirm = async () => {
         </form>
         <GenericBtn
             class="mt-10"
-            color="green"
+            color="newLightGreen"
             size="mini"
             text="確定"
             :btn-fn="confirm"
+            :is-border-exist="true"
             :disabled="!!passwordError || verificationCode === ''"
         />
     </div>

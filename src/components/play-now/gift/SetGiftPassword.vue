@@ -184,8 +184,9 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
         <div class="flex px-2 justify-end">
             <GenericBtn
                 color="newRed"
-                :size="'mini'"
+                :size="'small '"
                 :text="btnText"
+                :is-platinum-btn="true"
                 :btn-fn="sendVerificationCode"
                 :disabled="countdown > 0"
                 :is-border-exist="true"
@@ -199,10 +200,12 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
         </ul>
         <GenericBtn
             class="mt-2"
-            color="green"
-            size="mini"
+            color="newCoffee"
+            :size="'normal'"
             text="確定"
             :btn-fn="confirm"
+            :is-platinum-btn="true"
+            :is-border-exist="true"
             :disabled="!!passwordError || verificationCode === ''"
         />
     </form>

@@ -48,7 +48,7 @@ const confirm = async () => {
         </div>
         <GenericBtn
             class="mt-2"
-            color="green"
+            color="newLightGreen"
             size="mini"
             text="確定"
             :btn-fn="confirm"
