@@ -181,10 +181,10 @@ onMounted(() => {
         >
             <!-- 標題 / 返回按鈕 -->
             <div
-                class="flex items-center px-2 py-1 bg-gray-400 sticky top-0 z-10"
+                class="flex items-center px-2 py-1 bg-[#A59A91] sticky top-0 z-10"
             >
                 <button
-                    class="bg-gray-800 text-white px-3 py-1 rounded mr-2"
+                    class="bg-[#5C5754] text-white px-3 py-1 rounded-[100px] mr-2"
                     @click="closePrivateChat"
                 >
                     返回
@@ -198,7 +198,7 @@ onMounted(() => {
             <div class="px-2">
                 <p
                     v-if="!currentPrivateMessage.isHistory"
-                    class="text-sm text-gray-400 pb-1"
+                    class="text-sm text-[#7D523D] pb-1"
                 >
                     {{
                         currentPrivateMessage.isConfirm

@@ -131,7 +131,7 @@ onMounted(async () => {
             <div
                 v-for="(message, index) in publicMessages"
                 :key="`msgIndex__${index}`"
-                class="message-wrapper flex-col"
+                class="message-wrapper flex-col p-1"
                 :class="{
                     'justify-end': isSelf(message)
                 }"
@@ -152,11 +152,11 @@ onMounted(async () => {
                                 isSelf(message) ? 'items-end' : 'items-start'
                             ]"
                         >
-                            <span class="text-xs text-white font-bold">
+                            <span class="text-xs text-[#333333] font-[400]">
                                 {{ message.sender_name }}
                             </span>
                             <div
-                                class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
+                                class="bg-[#7F6A60] text-white rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
                             >
                                 <span class="">
                                     {{ message.m }}
@@ -217,7 +217,7 @@ onMounted(async () => {
                     </div>
 
                     <div
-                        class="text-[10px] mt-1 text-gray-400"
+                        class="text-[10px] mt-1 text-[#7D523D]"
                         :class="[isSelf(message) ? 'text-right' : 'text-left']"
                     >
                         {{ new Date(message.timstamp).toLocaleString() }}
@@ -227,7 +227,7 @@ onMounted(async () => {
         </div>
 
         <!-- 輸入框 -->
-        <div class="mt-2 flex gap-2 input-box">
+        <div class="mt-2 flex gap-2 input-box w-[95%]">
             <div class="input-area">
                 <input
                     v-if="!isMuted"

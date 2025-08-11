@@ -184,7 +184,7 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
         <div class="flex px-2 justify-end">
             <GenericBtn
                 color="newRed"
-                :size="'small '"
+                :size="'small'"
                 :text="btnText"
                 :is-platinum-btn="true"
                 :btn-fn="sendVerificationCode"
