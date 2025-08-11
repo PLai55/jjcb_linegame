@@ -6,9 +6,9 @@ const props = defineProps({
 
 <template>
     <div
-        class="max-w-[430px] w-full h-full content-wrapper text-[#fff] text-[13px]"
+        class="max-w-[430px] w-full h-full content-wrapper text-[#7D523D] text-[14px] mt-4"
     >
-        <ul class="flex flex-col text-left gap-2 px-5 pl-10 list-decimal">
+        <ul class="flex flex-col text-left gap-1 px-5 pl-10 list-decimal">
             <li>需完成手機綁定才可使用收禮與贈禮功能。</li>
             <li>每日贈禮額度於凌晨 00 : 00 : 00 重置。</li>
             <li>單筆贈禮最低數量為 20,000 寶幣。</li>

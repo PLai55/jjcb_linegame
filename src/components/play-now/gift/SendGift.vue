@@ -10,7 +10,14 @@ import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { computed, defineAsyncComponent, onMounted, reactive, ref } from 'vue';
+import {
+    computed,
+    defineAsyncComponent,
+    nextTick,
+    onMounted,
+    reactive,
+    ref
+} from 'vue';
 
 const props = defineProps({
     navigateToPage: Function,
@@ -288,7 +295,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full mx-auto h-70dvh text-white text-[13px] flex flex-col gap-1 overflow-y-scroll pb-24"
+        class="w-full mx-auto h-70dvh text-[#7D523D] font-medium text-[14px] flex flex-col gap-1 overflow-y-scroll pb-24 px-6"
         @click="isShowFriendList = false"
     >
         <div class="element">
@@ -303,8 +310,14 @@ onMounted(async () => {
                 <span class="text-gray-300 flex-1">
                     {{ !reciver ? '請選擇好友' : reciver.friend_nickname }}
                 </span>
-                <ChevronDown v-show="!isShowFriendList" class="w-6 h-6" />
-                <ChevronUp v-show="isShowFriendList" class="w-6 h-6" />
+                <ChevronDown
+                    v-show="!isShowFriendList"
+                    class="w-6 h-6 text-[#B48069]"
+                />
+                <ChevronUp
+                    v-show="isShowFriendList"
+                    class="w-6 h-6 text-[#B48069]"
+                />
 
                 <div>
                     <ul
@@ -336,7 +349,7 @@ onMounted(async () => {
                     :disabled="!isEnabledSendGift"
                     @input="handleInput"
                 />
-                <div class="text-[#ec8a0c]">
+                <div class="text-[#DC723E]">
                     贈禮手續費：
                     {{ formatWithCommas(giftAmountFee, 2) }}
                 </div>
@@ -384,18 +397,21 @@ onMounted(async () => {
                 :color="'blue'"
                 :text="'贈禮說明'"
                 :btn-fn="openGiftDescription"
+                :is-border-exist="true"
             />
             <GenericBtn
                 :size="'mini'"
                 :color="'purple'"
                 :text="'贈禮密碼'"
                 :btn-fn="openGiftPwdView"
+                :is-border-exist="true"
             />
             <GenericBtn
                 :size="'mini'"
-                :color="'green'"
+                :color="'newLightGreen'"
                 :text="'贈禮'"
                 :btn-fn="openGiftPwdPopup"
+                :is-border-exist="true"
             />
         </div>
     </div>
@@ -451,15 +467,16 @@ onMounted(async () => {
 
 input {
     flex: 1 1 60%;
-    background-color: #522b33;
+    background-color: #fff;
     border-radius: 5px;
-    padding: 10px 20px;
-    color: #fff;
+    padding: 5px 10px;
+    color: #7d523d;
     width: 100%;
-    outline: 1px solid #80496a;
+    outline: 1px solid #c59d87;
     text-align: center;
+    margin-bottom: 5px;
     &::placeholder {
-        color: #a87286;
+        color: #7d523d;
     }
 }
 
@@ -473,9 +490,11 @@ input {
     }
     /* 第二個div（底下沒有子物件的話）直接做成框 */
     & > div:nth-child(2):not(:has(*)) {
-        background-color: #522b33;
+        background-color: #fff;
         border-radius: 5px;
-        padding: 10px 20px;
+        padding: 5px 10px;
+        border: 1px solid #c59d87;
+        margin-bottom: 10px;
     }
     /* 第二個div */
     & > div:nth-child(2) {

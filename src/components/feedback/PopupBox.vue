@@ -128,13 +128,13 @@ watch(
                 >
                     <div
                         v-if="!isTitleArray"
-                        class="absolute w-[70%] mt-6 flex justify-center items-center flex-row"
+                        class="w-[70%] mt-3 flex justify-center items-center flex-row"
                     >
                         <div
                             v-if="typeof titleComponent === 'string'"
                             class="title-wrapper-single"
                         >
-                            <span :class="textClass">
+                            <span :class="textClass" class="text-[#513225]">
                                 {{ titleComponent }}
                             </span>
                         </div>
@@ -278,18 +278,6 @@ watch(
         max-width: 120px;
     }
 
-    .normal span {
-        display: block;
-        padding: 10px 5px;
-        border-radius: 8px;
-        -webkit-backdrop-filter: blur(2px);
-        backdrop-filter: blur(2px);
-        box-shadow:
-            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247),
-            inset -2px -2px 1px 0 #68343f;
-        background-color: #a55365;
-    }
-
     .active {
         flex: 1 1;
         max-width: 120px;
@@ -310,50 +298,16 @@ watch(
     .title-wrapper-single {
         flex: 1 1;
         display: block;
-        background-color: #bd5079;
+        background-image: linear-gradient(
+            to left,
+            #fdfbf900,
+            #ffe7c2,
+            #fdfbf900
+        );
         border-radius: 100px;
         white-space: nowrap;
         position: relative;
-        padding: 12px;
-
-        span {
-            font-weight: 800;
-            background-image: linear-gradient(0deg, #f2c511, #dde6e8);
-            background-clip: text;
-            -webkit-text-fill-color: transparent !important;
-            color: transparent !important;
-        }
-
-        &::before {
-            content: '';
-            position: absolute;
-            display: block;
-            bottom: 50%;
-            left: 50%;
-            transform: translate(-50%, 50%);
-            width: calc(100% - 4px);
-            height: calc(100% - 4px);
-
-            border-radius: 100px;
-            border-color: #d59860;
-            border-width: 1px;
-        }
-
-        &&:after {
-            content: '';
-            position: absolute;
-            display: block;
-            bottom: 50%;
-            left: 50%;
-            transform: translate(-50%, 50%);
-            width: calc(100% - 4px);
-            height: calc(100% - 4px);
-
-            border-radius: 100px;
-            border-color: #eed3dc;
-            border-width: 1px;
-            mask-image: linear-gradient(90deg, #ffffff00 0%, #ffffff 100%);
-        }
+        padding: 8px;
     }
 }
 /* 白金版 */
@@ -363,25 +317,8 @@ watch(
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
-.platinum-first-popup-header {
-    &::before {
-        content: '';
-        position: absolute;
-        display: block;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 1px;
-        background-image: linear-gradient(
-            to right,
-            rgba(255, 255, 255, 0),
-            #bc805d,
-            rgba(255, 255, 255, 0)
-        );
-    }
-}
-
-.platinum-popup-header {
+.platinum-popup-header,
+.popup-header {
     .normal,
     .active {
         span {
@@ -390,6 +327,12 @@ watch(
     }
     .normal span {
         background-image: linear-gradient(to bottom, #c69f88, #b48069);
+        display: block;
+        padding: 10px 5px;
+        border-radius: 8px;
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+        box-shadow: inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247);
     }
 
     .active span {

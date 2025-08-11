@@ -70,7 +70,7 @@ ul {
         color: #333333;
         margin-right: 20px;
         span {
-            color: #f16327;
+            color: #fb9f7e;
         }
     }
 }

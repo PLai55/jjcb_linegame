@@ -114,41 +114,34 @@ const btnColor = computed(() => {
     const customColor = {
         green: {
             backgroundImage: `linear-gradient(-90deg, #00dda4, #03a57b)`,
-            color: '#fff8e4',
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+            color: '#fff8e4'
         },
         lineGreen: {
             backgroundColor: '#06c755',
             boxShadow: `0 8px 16px 0 rgba(6, 199, 85, .48), inset -2px -4px 6px 0 rgba(6, 199, 85, .72), inset 0 2px 1px 0 rgba(255, 253, 247, .48)`,
-            color: '#fafafa',
-            textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
+            color: '#fafafa'
         },
         purple: {
-            backgroundImage: `linear-gradient(-90deg, #d4008c, #ae0274)`,
-            color: '#fff8e4',
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+            backgroundImage: `linear-gradient(to bottom, #E04988, #A01668)`,
+            color: '#fff8e4'
         },
         blue: {
-            backgroundImage: `linear-gradient(90deg, #0271af, #0088d4)`,
-            color: '#fff8e4',
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+            backgroundImage: `linear-gradient(to bottom, #1789DA, #0058A5)`,
+            color: '#fff8e4'
         },
         goldBorderPurple: {
             backgroundImage: `linear-gradient(90deg, #ad3757, #bd5079)`,
             '--border-color': '#f4b63f',
-            color: '#f4b63f',
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+            color: '#f4b63f'
         },
         gray: {
             backgroundImage: `linear-gradient(135deg, #7d7d7d, #525252)`,
             boxShadow: `0 8px 16px 0 rgba(125, 125, 125, .48), inset -2px -4px 2px 0 rgba(82, 82, 82, .72), inset 0 2px 1px 0 rgba(255, 255, 255, .32)`,
-            color: '#f5f5f5',
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+            color: '#f5f5f5'
         },
         red: {
             backgroundImage: `linear-gradient(135deg, #c23c59, #d15c79)`,
-            color: '#fff',
-            textShadow: `1px 1px 2px rgba(0, 0, 0, 0.8)`
+            color: '#fff'
         },
         yellow: {
             backgroundImage: `linear-gradient(to bottom, #FFE9BB, #FFB44C)`,
