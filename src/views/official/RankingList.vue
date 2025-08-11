@@ -46,7 +46,7 @@ const integralMap = [
 
 const rankTypeList = [
     {
-        name: '女神榜',
+        name: '森澤專屬榜',
         type: constant.RankListTab.Star,
         requestType: 'joyuu',
         step: 0,
@@ -169,6 +169,12 @@ const eventPhase = reactive([
     }
 ]);
 
+const newEventInfo = {
+    isLock: false,
+    isExpired: false,
+    startTime: '2025-08-08 00:00:00',
+    endTime: '2025-09-08 23:59:59'
+};
 const timer = ref(2);
 const { reset, reminderTime, start } = useCountdown(timer.value);
 
@@ -209,27 +215,37 @@ const changeWeek = (type) => {
 
 const getTimeSpace = () => {
     const index = currentStep.value - 1;
-    const isExpired = eventPhase[index].isExpired;
-
     let endTime;
-    // 賽段第一天顯示統計中
-    // 賽段期間顯示前一天資料
-    if (isExpired) {
-        // 若活動過期後，該階段stepTimeSepc為該階段的endTime
-        endTime = new Date(eventPhase[index].endTime);
-    } else {
-        // 若活動未過期，判斷目前是否為該階段的startTime。是，stepTimeSepc為當天日期，否，為當天日期減一天。
+    if (index === -1) {
+        // 代表目前為女優排行榜
         endTime =
             format(new Date(), 'yyyyMMdd') ===
-            format(eventPhase[index].startTime, 'yyyyMMdd')
-                ? new Date(eventPhase[index].startTime)
+            format(newEventInfo.endTime, 'yyyyMMdd')
+                ? new Date(newEventInfo.endTime)
                 : subDays(new Date(), 1);
+    } else {
+        const isExpired = eventPhase[index].isExpired;
+        // 賽段第一天顯示統計中
+        // 賽段期間顯示前一天資料
+        if (isExpired) {
+            // 若活動過期後，該階段stepTimeSepc為該階段的endTime
+            endTime = new Date(eventPhase[index].endTime);
+        } else {
+            // 若活動未過期，判斷目前是否為該階段的startTime。是，stepTimeSepc為當天日期，否，為當天日期減一天。
+            endTime =
+                format(new Date(), 'yyyyMMdd') ===
+                format(eventPhase[index].startTime, 'yyyyMMdd')
+                    ? new Date(eventPhase[index].startTime)
+                    : subDays(new Date(), 1);
+        }
     }
+
     stepTimeSepc.value = endTime;
 };
 
-const getRankList = async () => {
+const getRankList = async (length = 20) => {
     showLoading();
+    getTimeSpace();
     try {
         // 清空資料
         myRankData.value = [];
@@ -254,7 +270,7 @@ const getRankList = async () => {
                 return [];
             }
 
-            const listData = Array.from({ length: 20 }, (_, index) => {
+            const listData = Array.from({ length: length }, (_, index) => {
                 const d = data?.[index];
                 if (d) {
                     const [userId, seqId, name, vip, game] =
@@ -335,13 +351,13 @@ const getRankList = async () => {
 watch(
     () => [currentRank.value, currentStep.value, weekTimeSepc.value],
     async () => {
-        getTimeSpace();
-        await getRankList();
+        activeTab.value === 0 ? await getRankList(50) : await getRankList();
         reset(timer.value);
     }
 );
 onMounted(async () => {
     start();
+    await getRankList(50);
     const params = new URLSearchParams();
     const tab = params.get('tab');
     if (tab) {

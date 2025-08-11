@@ -38,123 +38,99 @@ const activePhase = ref(null);
             >
                 <div class="flex flex-col gap-y-2 text-left pb-4">
                     <div>
-                        <span class="text-3xl font-bold pl-8">活動簡介</span>
+                        <span class="text-3xl font-bold pl-8">活動方式</span>
                     </div>
                     <SectionContent>
                         <template #content>
                             <div class="flex flex-col gap-y-6">
                                 <p class="text-xl">
-                                    《幸運榜》是金金財寶娛樂城為VIP玩家設計的爆擊挑戰賽。只要在活動
-                                    期間內達成單次遊戲中最高爆獎金額,即可進入排行榜,贏得寶幣獎勵
-                                    與金王積分,並有機會晉級總榜前十強!
+                                    《10
+                                    月限定・性感女優森澤佳奈親臨台灣，只為金金
+                                    VIP 玩家獻上神秘邀約
+                                    這不是普通的簽名會，也不是線上的影片互動這是一場由森澤佳奈本人親自出席的實體活動只邀請金金財寶娛樂城的頂尖玩家參加——真正的玩家，才能獲得參與這場「禁忌之夜」的資格
                                 </p>
                                 <ul class="text-lg pl-8 leading-loose">
                                     <li>
-                                        幸運榜:單次遊戲爆獎最高的玩家(遊戲類型:電子遊戲(老虎機)、捕魚遊戲(其餘遊戲類型不包含在榜單計算範圍內)),榜上20名贈送鉅額寶幣。(限
-                                        VIP2 以上玩家參加)
+                                        只要完成以下條件，即有機會取得活動門票：
                                     </li>
-                                    <li>第一名:30萬寶幣</li>
-                                    <li>第二名:20萬寶幣</li>
-                                    <li>第三名:10萬寶幣</li>
-                                    <li>第4名到第10名:5萬寶幣</li>
-                                    <li>第11名到第20名:1萬寶幣</li>
+                                    <li>1. 活動期間內完成儲值</li>
+                                    <li>2. 進入「森澤專屬排行榜」前 50 名</li>
+                                    <li>
+                                        3. 等待活動資格條件公開（8/14 公告）
+                                    </li>
+                                    <li>
+                                        4. 達成排名＋門檻雙重標準，成功獲得門票
+                                    </li>
+                                    <li>
+                                        ※
+                                        活動採雙門檻制度：僅進榜不足以獲票，需同時達到指定儲值金額門檻（詳見
+                                        8/14 公告）
+                                    </li>
                                 </ul>
                             </div>
                         </template>
                     </SectionContent>
 
                     <div class="flex flex-col text-left">
-                        <span class="text-3xl font-bold pl-8">參加資格</span>
-                        <SectionContent>
-                            <template #content>
-                                <Table
-                                    class="w-full xs:w-2/3"
-                                    :table-data="eventTable[0]"
-                                ></Table>
-                            </template>
-                        </SectionContent>
-                    </div>
-
-                    <div class="flex flex-col text-left">
-                        <span class="text-3xl font-bold pl-8">活動內容</span>
+                        <span class="text-3xl font-bold pl-8">
+                            門票名額分佈
+                        </span>
                         <SectionContent>
                             <template #content>
                                 <div class="flex flex-col gap-y-6">
-                                    <div class="flex flex-col gap-y-2">
-                                        <p class="text-xl">📝 參賽流程</p>
-                                        <ul
-                                            class="list-decimal text-lg pl-8 leading-loose"
-                                        >
-                                            <li>
-                                                玩家登入遊戲平台,並選擇電子遊戲(老虎機)、捕魚遊戲進行投注(其餘遊戲類型不包含在榜單計算範圍內)
-                                            </li>
-                                            <li>
-                                                系統自動記錄每位玩家於活動期間的「單次爆擊中獎金額」
-                                            </li>
-                                            <li>
-                                                每日 00:00
-                                                系統更新排行榜資訊,顯示爆擊前20名玩家與中獎金額
-                                            </li>
-                                        </ul>
-                                        <p class="text-lg">
-                                            📌單次爆擊定義:同一局遊戲內之單筆中獎金額(非多局累加)
-                                        </p>
-                                    </div>
-
-                                    <div class="flex flex-col gap-y-2">
-                                        <p class="text-xl">🎯 積分認定</p>
-                                        <ul
-                                            class="list-disc text-lg pl-8 leading-loose"
-                                        >
-                                            <li>
-                                                每期排行榜依據玩家在活動期間內達成的「最高單筆爆擊金額」排序
-                                            </li>
-                                            <li>
-                                                排名前20名可獲得寶幣獎勵與對應金王積分
-                                            </li>
-                                            <li>
-                                                每位玩家每期僅採計一筆最高紀錄,不得累計多筆
-                                            </li>
-                                        </ul>
-                                        <p class="text-lg">
-                                            📌單次爆擊定義:同一局遊戲內之單筆中獎金額(非多局累加)
-                                        </p>
-                                    </div>
+                                    <ul class="text-lg pl-8 leading-loose">
+                                        <li>🎖金王專屬卡（額外 10 名）</li>
+                                        <li>
+                                            *
+                                            至尊禁忌卡｜僅限《名留金金》活動最終總積分前
+                                            10 名玩家獲得
+                                        </li>
+                                        <li>* 不開放抽籤、不接受轉讓</li>
+                                    </ul>
+                                    <ul class="text-lg pl-8 leading-loose">
+                                        <li>🏆 森澤專屬排行榜（限量 50 名）</li>
+                                        <li>* 限量魅惑卡｜排行榜第 1–10 名</li>
+                                        <li>* 幻想告白卡｜排行榜第 11–25 名</li>
+                                        <li>* 入場特選卡｜排行榜第 26–50 名</li>
+                                    </ul>
+                                    <ul class="text-lg pl-8 leading-loose">
+                                        <li>
+                                            📌「至尊禁忌卡」為限定名額，僅限《名留金金》活動最終總積分前10名玩家獲得，不開放抽籤、不接受轉讓
+                                        </li>
+                                        <li>
+                                            📌
+                                            每位玩家限得一張門票，不得重複、轉讓或冒名出席📌
+                                            現場禁止錄音、錄影、直播
+                                        </li>
+                                        <li>
+                                            📌
+                                            所有門票等級皆需達到對應金額門檻方可生效（8/14
+                                            公布）
+                                        </li>
+                                    </ul>
                                 </div>
                             </template>
                         </SectionContent>
                     </div>
 
                     <div class="flex flex-col text-left">
-                        <span class="text-3xl font-bold pl-8">
-                            活動時程與榜單統計
-                        </span>
+                        <span class="text-3xl font-bold pl-8">活動時程</span>
                         <SectionContent>
                             <template #content>
-                                <ul
-                                    class="list-disc text-lg pl-8 leading-loose"
-                                >
-                                    <li>
-                                        每期活動時間:依主活動公告為準(如
-                                        7/1–7/14、7/15–7/31 等)
-                                    </li>
-                                    <li>
-                                        每期結束後隔日當期最高爆擊紀錄、數據、核對有效帳號與儲值狀
-                                        態,並於3日內公布榜單
-                                    </li>
-                                    <li>
-                                        新一期榜單開始後積分將歸零重新計算,舊期成績不遞延
-                                    </li>
-                                    <li>
-                                        每期榜單將於該賽段結束後2天,中午12:00 -
-                                        13:00公告於官網及社 群媒體
-                                    </li>
-                                </ul>
-
-                                <p class="text-lg">
-                                    ✅舉例:7/1–7/14賽段,於7/16中午12:00 -
-                                    13:00公告。
-                                </p>
+                                <div class="flex flex-col gap-y-6">
+                                    <div class="flex flex-col gap-y-2">
+                                        <ul class="text-lg pl-8 leading-loose">
+                                            <li>
+                                                活動期間｜2025/08/14（週四）～
+                                                2025/09/20（週日）榜單更新｜每日更新榜單一次、每週公告榜單一次
+                                            </li>
+                                            <li>
+                                                約會時間｜預計於
+                                                2025/10/19晚間，於台北舉行名單公告｜最終名單將於活動結束後公佈，並致電通知本人
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </template>
                         </SectionContent>
                     </div>
@@ -163,42 +139,157 @@ const activePhase = ref(null);
                         <span class="text-3xl font-bold pl-8">注意事項</span>
                         <SectionContent>
                             <template #content>
-                                <ul
-                                    class="list-decimal text-lg pl-8 leading-loose"
-                                >
+                                <ul class="text-lg pl-8 leading-loose">
                                     <li>
-                                        僅統計單局爆擊結果,不計多局合併或長時間累積中獎金額
+                                        * 詳細互動內容、現場流程與門票門檻，將於
+                                        2025/08/14 當天公開
                                     </li>
                                     <li>
-                                        同帳號多次爆擊將擇其最高金額進入排行
+                                        *
+                                        本活動為限量參與，門票不得轉讓、兌換或延後使用
                                     </li>
                                     <li>
-                                        系統若偵測以下異常操作,將取消資格:
-                                        <ul class="list-disc">
-                                            <li>
-                                                掛機、自動程式操作、異常輪播
-                                            </li>
-                                            <li>
-                                                跨帳號控制或利用漏洞操縱結果
-                                            </li>
-                                        </ul>
+                                        *
+                                        若排名進榜但未達儲值門檻，將不具備參與資格
                                     </li>
                                     <li>
-                                        爆擊紀錄如遇系統或遊戲異常,以金金財寶娛樂城伺服器後台紀錄為
-                                        唯一依據
+                                        *
+                                        本活動為限量參與，門票不得轉讓、兌換、轉售或延後使用，僅限得獎本人參與
                                     </li>
                                     <li>
-                                        活動主辦方保留以下權利:
-                                        <ul class="list-disc">
-                                            <li>審查玩家紀錄與身份驗證</li>
-                                            <li>排除異常操作與取消獲獎資格</li>
-                                            <li>
-                                                修改、暫停或終止活動之全部內容
-                                            </li>
-                                        </ul>
+                                        *
+                                        每位玩家限得一張門票資格，如同時符合多項資格，僅擇最高等級者保留
                                     </li>
                                     <li>
-                                        本活動純屬平台娛樂推廣,與現金賭博行為無關
+                                        *
+                                        活動當天須出示有效身份證件與帳號驗證資料以完成報到
+                                    </li>
+                                    <li>
+                                        *
+                                        若經查證資格不符或冒名頂替，將立即取消資格，並不另行補發名額
+                                    </li>
+                                    <li>
+                                        *
+                                        活動現場全程禁止錄音、錄影、直播，違者將強制退場，且帳號永久停權
+                                    </li>
+                                    <li>
+                                        *
+                                        活動當天如未準時出席者，視同放棄，不提供延期或替代方案
+                                    </li>
+                                    <li>
+                                        *
+                                        每位玩家限得一張門票資格，如同時符合多項資格，僅擇最高等級者保留
+                                    </li>
+                                    <li>
+                                        *
+                                        如因不可抗力（疫情、天災等）需延期或變更活動時間地點，將另行公告
+                                    </li>
+                                    <li>
+                                        *
+                                        若經系統偵測發現有任何不當行為（如刷榜、異常儲值、虛假帳號操作），平台有權取消資格
+                                    </li>
+                                    <li>
+                                        *所有活動最終解釋權歸金金財寶娛樂城所有
+                                    </li>
+                                </ul>
+                            </template>
+                        </SectionContent>
+                    </div>
+
+                    <div class="event-QA-section flex flex-col text-left">
+                        <span class="text-3xl font-bold pl-8">活動QA</span>
+                        <SectionContent>
+                            <template #content>
+                                <ul class="text-lg pl-8 leading-loose">
+                                    <li>
+                                        Q1｜我儲值滿了門檻，但沒有進排行榜，可以參加活動嗎？
+                                    </li>
+                                    <li>
+                                        ❌
+                                        不行。本活動採「雙門檻制度」：必須同時進榜＋達標儲值金額，才有資格參與。未進榜者，即使達到金額門檻，也不具備參加資格。
+                                    </li>
+                                </ul>
+
+                                <ul class="text-lg pl-8 leading-loose">
+                                    <li>
+                                        Q2｜我進榜了，但儲值金額還沒達門檻，可以參加嗎？
+                                    </li>
+                                    <li>
+                                        ❌
+                                        不行。進榜只是第一步，還需達成對應門票的最低儲值門檻，才能領取門票。詳細門檻條件將於
+                                        8/14 正式公開。
+                                    </li>
+                                </ul>
+                                <ul class="text-lg pl-8 leading-loose">
+                                    <li>
+                                        Q3｜榜單什麼時候更新？我要怎麼看自己有沒有進榜？
+                                    </li>
+                                    <li>
+                                        📊
+                                        榜單每日內部更新一次，每週公告一次遮碼排行榜。請密切關注金金財寶娛樂城官方網站、粉絲團與
+                                        LINE 群訊息。
+                                    </li>
+                                </ul>
+                                <ul class="text-lg pl-8 leading-loose">
+                                    <li>
+                                        Q4｜我可以幫朋友參加嗎？門票可以送人嗎？
+                                    </li>
+                                    <li>
+                                        ❌
+                                        不可以。本活動門票限得獎者本人參與，不得轉讓、代理或冒名出席。入場當天需出示有效身份證件與帳號驗證資料。
+                                    </li>
+                                </ul>
+                                <ul class="text-lg pl-8 leading-loose">
+                                    <li>
+                                        Q5｜我中了兩個門票資格，可以都參加嗎？
+                                    </li>
+                                    <li>
+                                        🚫
+                                        不行。每位玩家限得一張門票，若同時符合多項資格，僅保留等級最高者。
+                                    </li>
+                                </ul>
+                                <ul class="text-lg pl-8 leading-loose">
+                                    <li>
+                                        Q6｜我臨時無法出席，可以保留資格或退換嗎？
+                                    </li>
+                                    <li>
+                                        ❌
+                                        無法保留或轉讓。活動為一次性限定，若未能如期報到，將視同放棄，恕不另做補償或保留。
+                                    </li>
+                                </ul>
+                                <ul class="text-lg pl-8 leading-loose">
+                                    <li>Q7｜活動現場可以拍照／錄影嗎？</li>
+                                    <li>
+                                        📵
+                                        全面禁止自行錄音、錄影、直播。現場如有違規情事，將立刻退場並永久停權帳號。
+                                    </li>
+                                </ul>
+                                <ul class="text-lg pl-8 leading-loose">
+                                    <li>
+                                        Q8｜門票會以什麼形式通知？我怎麼知道我中獎了？
+                                    </li>
+                                    <li>
+                                        📩 活動結束後，官方將以
+                                        電話／LINE／系統訊息通知得獎者本人，同時在網站公告遮碼名單。請確保聯絡方式填寫正確並保持暢通。
+                                    </li>
+                                </ul>
+                                <ul class="text-lg pl-8 leading-loose">
+                                    <li>
+                                        Q9｜如果發現有玩家作弊或異常儲值，會怎麼處理？
+                                    </li>
+                                    <li>
+                                        🔎
+                                        若經系統判定有異常（如：刷帳號、人頭儲值、異常裝置操作等），平台保留
+                                        取消其活動參與資格與帳號處理權利，以維護活動公平性。
+                                    </li>
+                                </ul>
+                                <ul class="text-lg pl-8 leading-loose">
+                                    <li>
+                                        Q10｜我在哪裡可以看到互動內容、門票福利細節？
+                                    </li>
+                                    <li>
+                                        🗓 請鎖定
+                                        8/14（週四）活動公開日，屆時將公布所有門票等級的福利內容與現場互動設計。
                                     </li>
                                 </ul>
                             </template>
@@ -209,3 +300,8 @@ const activePhase = ref(null);
         </div>
     </section>
 </template>
+<style scoped>
+.event-QA-section ul {
+    margin-bottom: 10px;
+}
+</style>

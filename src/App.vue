@@ -83,7 +83,7 @@ onMounted(async () => {
     </div>
     <div
         v-if="isReady && !inPlayNowPage"
-        class="flex flex-col gap-y-2 fixed z-[10] bottom-[27%]"
+        class="flex flex-col gap-y-2 fixed z-[10] xl:bottom-[30%] bottom-[23%]"
     >
         <RouterLink
             :to="{
@@ -92,7 +92,7 @@ onMounted(async () => {
         >
             <img
                 class="h-44 w-44 xl:h-4/5 xl:w-4/5 xl:pl-4"
-                src="@/assets/images/event/birkin/event.webp"
+                src="@/assets/images/event/birkin/event-icon.webp"
                 alt=""
             />
         </RouterLink>
