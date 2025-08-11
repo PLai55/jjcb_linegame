@@ -13,13 +13,13 @@ const props = defineProps({
 <template>
     <div
         v-if="isBannerGame && isRealGameType"
-        class="banner-game-maitain-effect absolute z-[1] w-full h-full rounded-2xl"
+        class="banner-game-maitain-effect absolute w-full h-full rounded-2xl"
     >
         <img
-            src="@/assets/images/play-now/maintain_horizon.webp"
+            src="@/assets/images/play-now/maintain-repair-icon.png"
             alt=""
             :class="$attrs.class"
-            class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] w-[200px] z-10"
+            class="z-10 w-[60px] absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]"
         />
     </div>
     <div
@@ -36,6 +36,6 @@ const props = defineProps({
 
 <style scoped>
 .banner-game-maitain-effect {
-    background-color: rgba(0, 0, 0, 0.55);
+    background-color: rgba(0, 0, 0, 0.75);
 }
 </style>
