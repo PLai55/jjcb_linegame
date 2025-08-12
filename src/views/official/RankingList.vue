@@ -172,8 +172,8 @@ const eventPhase = reactive([
 const newEventInfo = {
     isLock: false,
     isExpired: false,
-    startTime: '2025-08-08 00:00:00',
-    endTime: '2025-09-08 23:59:59'
+    startTime: '2025-08-14 00:00:00',
+    endTime: '2025-09-20 23:59:59'
 };
 const timer = ref(2);
 const { reset, reminderTime, start } = useCountdown(timer.value);
@@ -216,13 +216,22 @@ const changeWeek = (type) => {
 const getTimeSpace = () => {
     const index = currentStep.value - 1;
     let endTime;
-    if (index === -1) {
+    if (activeTab.value === 0) {
         // 代表目前為女優排行榜
-        endTime =
-            format(new Date(), 'yyyyMMdd') ===
-            format(newEventInfo.endTime, 'yyyyMMdd')
-                ? new Date(newEventInfo.endTime)
-                : subDays(new Date(), 1);
+        let now = new Date();
+        let isStartYet =
+            format(now, 'yyyyMMdd') ===
+            format(newEventInfo.startTime, 'yyyyMMdd');
+        if (isStartYet) {
+            endTime =
+                format(now, 'yyyyMMdd') ===
+                format(newEventInfo.endTime, 'yyyyMMdd')
+                    ? new Date(newEventInfo.endTime)
+                    : subDays(now, 1);
+        } else {
+            stepTimeSepc.value = null;
+            return;
+        }
     } else {
         const isExpired = eventPhase[index].isExpired;
         // 賽段第一天顯示統計中
@@ -406,7 +415,7 @@ onMounted(async () => {
                         type="button"
                         class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400 bg-[#9b2c33] cursor-default"
                     >
-                        儲值階段(08/08 ~ 09/08)
+                        儲值階段(08/14 ~ 09/20)
                     </button>
                 </div>
             </template>

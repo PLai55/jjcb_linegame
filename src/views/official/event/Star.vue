@@ -19,20 +19,18 @@ const eventTable = [
 const eventPhase = reactive([
     {
         step: 1,
-        isLock: true,
+        isLock: false,
         isExpired: false,
         name: '活動期間',
-        startTime: '2025-08-08 00:00:00',
-        endTime: '2025-09-08 23:59:59'
+        startTime: '2025-08-14 00:00:00',
+        endTime: '2025-09-20 23:59:59'
     }
 ]);
-
-const activePhase = ref(null);
 </script>
 <template>
     <section class="2xl:w-4/5 flex flex-col xl:flex-row mx-auto gap-x-4 px-4">
         <div class="w-full flex flex-col gap-y-4">
-            <EventPharse :pharseList="eventPhase" v-model="activePhase" />
+            <EventPharse :pharseList="eventPhase" :is-single-pharse="true" />
             <div
                 class="bg-wine-gradient text-white rounded-xl p-4 flex flex-col gap-y-2"
             >

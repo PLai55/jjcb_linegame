@@ -6,6 +6,7 @@ import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { computed, inject } from 'vue';
+import EventNote from './EventNote.vue';
 
 const rewardTheads = ['得獎排名', '暱稱', '儲值累計金額', '獎勵'];
 const rewards = ['限量魅惑卡', ' 幻想告白卡', '入場特選卡'];
