@@ -351,7 +351,11 @@ const getRankList = async (length = 20) => {
 watch(
     () => [currentRank.value, currentStep.value, weekTimeSepc.value],
     async () => {
-        activeTab.value === 0 ? await getRankList(50) : await getRankList();
+        if (activeTab.value === 0) {
+            await getRankList(50);
+        } else if (currentStep.value !== null) {
+            await getRankList();
+        }
         reset(timer.value);
     }
 );
