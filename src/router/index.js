@@ -8,8 +8,13 @@ export const officialMenuItems = [
         name: 'event',
         component: () => import('@/views/official/Event.vue'),
         label: '最新活動',
-        redirect: '/event/gold',
+        redirect: '/event/morisawa_kana',
         children: [
+            {
+                path: 'morisawa_kana',
+                name: 'event-morisawa_kana',
+                component: () => import('@/views/official/event/Star.vue')
+            },
             {
                 path: 'gold',
                 name: 'event-gold',
@@ -29,11 +34,6 @@ export const officialMenuItems = [
                 path: 'lucky',
                 name: 'event-lucky',
                 component: () => import('@/views/official/event/Lucky.vue')
-            },
-            {
-                path: 'morisawa_kana',
-                name: 'event-morisawa_kana',
-                component: () => import('@/views/official/event/Star.vue')
             }
         ]
     },

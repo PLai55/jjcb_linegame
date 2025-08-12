@@ -57,7 +57,7 @@ const list = computed(() => {
             </div>
             <SectionContent>
                 <template #content>
-                    <ul class="mb-5">
+                    <ul class="mb-5 text-lg">
                         <li>
                             •
                             活動採雙門檻制度：必須同時達成指定排名＋達到對應儲值金額門檻，才具資格獲得門票。
@@ -156,7 +156,7 @@ const list = computed(() => {
             <SectionContent>
                 <template #content>
                     <div class="ranking-rules-display-area">
-                        <ul>
+                        <ul class="text-lg">
                             <li>1. 榜單計算單位</li>
                             <li>
                                 •
@@ -166,18 +166,18 @@ const list = computed(() => {
                                 • 若使用外幣支付，將以入帳時的匯率換算後計入。
                             </li>
                         </ul>
-                        <ul>
+                        <ul class="text-lg">
                             <li>2. 支付方式限制</li>
                             <li>
                                 • 「電信小額付費」儲值不計入排行榜累積金額。
                             </li>
                         </ul>
-                        <ul>
+                        <ul class="text-lg">
                             <li>3. 異常交易排除</li>
                             <li>
-                                <ul>
+                                <ul class="text-lg">
                                     <li>
-                                        <ul>
+                                        <ul class="text-lg">
                                             <li>以下交易將不計入排行榜：</li>
                                             <li>• 退款或部分退款的交易</li>
                                             <li>
@@ -193,7 +193,7 @@ const list = computed(() => {
                                 </ul>
                             </li>
                         </ul>
-                        <ul>
+                        <ul class="text-lg">
                             <li>4. 榜單更新規則</li>
                             <li>
                                 •
@@ -205,7 +205,7 @@ const list = computed(() => {
                                 公告榜單僅供參考，最終排名將依活動結束後的實際入帳金額計算。
                             </li>
                         </ul>
-                        <ul>
+                        <ul class="text-lg">
                             <li>5. 名額判定</li>
                             <li>
                                 •
@@ -216,7 +216,7 @@ const list = computed(() => {
                                 如最終排名因退款或違規等原因產生變動，以平台結算後名單為準。
                             </li>
                         </ul>
-                        <ul>
+                        <ul class="text-lg">
                             <li>6. 平台最終解釋權</li>
                             <li>
                                 •

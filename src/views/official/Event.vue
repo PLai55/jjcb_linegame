@@ -8,6 +8,11 @@ import { useRoute, useRouter } from 'vue-router';
 
 const eventList = [
     {
+        label: '禁忌之夜：佳奈的邀約',
+        name: 'morisawa_kana',
+        path: '/event/morisawa_kana'
+    },
+    {
         label: '名留金金 金王爭霸賽',
         name: 'gold',
         path: '/event/gold'
@@ -26,11 +31,6 @@ const eventList = [
         label: '幸運榜!手氣爆棚歐皇在哪',
         name: 'lucky',
         path: '/event/lucky'
-    },
-    {
-        label: '禁忌之夜：佳奈的邀約',
-        name: 'morisawa_kana',
-        path: '/event/morisawa_kana'
     }
 ];
 
