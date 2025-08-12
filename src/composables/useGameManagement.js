@@ -291,7 +291,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
     const currentGameList = computed(() => {
         if (isInProviderMenu.value) {
             return filterGamesByProvider(
-                gameState.currentList.value,
+                gameState.originList.value,
                 activeGameType.value
             );
         }
@@ -300,7 +300,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
 
     // 熱門遊戲列表
     const hotGameList = computed(() => {
-        const list = gameState.currentList.value
+        const list = gameState.originList.value
             .filter((g) => g.hot !== 0)
             .sort((a, b) => b.hot - a.hot);
 
@@ -563,7 +563,7 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
     };
 
     // 進入遊戲
-    const goToGame = async (game) => {
+    const goToGame = async (game, bannerGameState = null) => {
         const { data: recentGameList } = useLocalStorage('recentGame', []);
         const index = recentGameList.value.indexOf(game.id);
         if (index !== -1) {
@@ -577,7 +577,10 @@ export function useGameManagement(gameContentRef, providerMenuRefs) {
         useLocalStorage.write('recentGame', recentGameList.value);
 
         // 維護中
-        if (game.state === constant.GameState.Disabled) {
+        if (
+            game.state === constant.GameState.Disabled ||
+            bannerGameState === constant.GameState.Disabled
+        ) {
             await showReminder('遊戲維護中，請稍後再試');
             return;
         }
