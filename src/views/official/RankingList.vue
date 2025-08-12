@@ -46,10 +46,22 @@ const integralMap = [
 
 const rankTypeList = [
     {
+        name: '森澤專屬榜',
+        type: constant.RankListTab.Star,
+        requestType: 'joyuu',
+        step: 0,
+        isLock: false,
+        component: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/official/ranking/Star.vue')
+            )
+        )
+    },
+    {
         name: '推薦王榜',
         type: constant.RankListTab.Recommend,
         requestType: 'recommend',
-        step: 0,
+        step: 1,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -61,7 +73,7 @@ const rankTypeList = [
         name: '儲值榜',
         type: constant.RankListTab.Recharge,
         requestType: 'recharge',
-        step: 1,
+        step: 2,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -73,7 +85,7 @@ const rankTypeList = [
         name: '幸運榜',
         type: constant.RankListTab.Lucky,
         requestType: 'lucky',
-        step: 2,
+        step: 3,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -85,7 +97,7 @@ const rankTypeList = [
         name: '常勝榜',
         type: constant.RankListTab.Victories,
         requestType: 'victories',
-        step: 3,
+        step: 4,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -97,7 +109,7 @@ const rankTypeList = [
         name: '富豪榜',
         type: constant.RankListTab.Rich,
         requestType: 'rich',
-        step: 4,
+        step: 5,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -157,8 +169,14 @@ const eventPhase = reactive([
     }
 ]);
 
+const newEventInfo = {
+    isLock: false,
+    isExpired: false,
+    startTime: '2025-08-14 00:00:00',
+    endTime: '2025-09-20 23:59:59'
+};
 const timer = ref(2);
-const { reset, reminderTime } = useCountdown(timer.value);
+const { reset, reminderTime, start } = useCountdown(timer.value);
 
 const route = useRoute();
 const tab = route.query.tab;
@@ -197,27 +215,46 @@ const changeWeek = (type) => {
 
 const getTimeSpace = () => {
     const index = currentStep.value - 1;
-    const isExpired = eventPhase[index].isExpired;
-
     let endTime;
-    // 賽段第一天顯示統計中
-    // 賽段期間顯示前一天資料
-    if (isExpired) {
-        // 若活動過期後，該階段stepTimeSepc為該階段的endTime
-        endTime = new Date(eventPhase[index].endTime);
+    if (activeTab.value === 0) {
+        // 代表目前為女優排行榜
+        let now = new Date();
+        let isStartYet =
+            format(now, 'yyyyMMdd') ===
+            format(newEventInfo.startTime, 'yyyyMMdd');
+        if (isStartYet) {
+            endTime =
+                format(now, 'yyyyMMdd') ===
+                format(newEventInfo.endTime, 'yyyyMMdd')
+                    ? new Date(newEventInfo.endTime)
+                    : subDays(now, 1);
+        } else {
+            stepTimeSepc.value = null;
+            return;
+        }
     } else {
-        // 若活動未過期，判斷目前是否為該階段的startTime。是，stepTimeSepc為當天日期，否，為當天日期減一天。
-        endTime =
-            format(new Date(), 'yyyyMMdd') ===
-            format(eventPhase[index + 1].startTime, 'yyyyMMdd')
-                ? new Date(eventPhase[index + 1].startTime)
-                : subDays(new Date(), 1);
+        const isExpired = eventPhase[index].isExpired;
+        // 賽段第一天顯示統計中
+        // 賽段期間顯示前一天資料
+        if (isExpired) {
+            // 若活動過期後，該階段stepTimeSepc為該階段的endTime
+            endTime = new Date(eventPhase[index].endTime);
+        } else {
+            // 若活動未過期，判斷目前是否為該階段的startTime。是，stepTimeSepc為當天日期，否，為當天日期減一天。
+            endTime =
+                format(new Date(), 'yyyyMMdd') ===
+                format(eventPhase[index].startTime, 'yyyyMMdd')
+                    ? new Date(eventPhase[index].startTime)
+                    : subDays(new Date(), 1);
+        }
     }
+
     stepTimeSepc.value = endTime;
 };
 
-const getRankList = async () => {
+const getRankList = async (length = 20) => {
     showLoading();
+    getTimeSpace();
     try {
         // 清空資料
         myRankData.value = [];
@@ -242,7 +279,7 @@ const getRankList = async () => {
                 return [];
             }
 
-            const listData = Array.from({ length: 20 }, (_, index) => {
+            const listData = Array.from({ length: length }, (_, index) => {
                 const d = data?.[index];
                 if (d) {
                     const [userId, seqId, name, vip, game] =
@@ -275,24 +312,6 @@ const getRankList = async () => {
                     };
                 }
             });
-
-            // const listData =
-            //     data?.map((d, index) => {
-            //         const [userId, seqId, name, vip, game] =
-            //             d.Member.split('|');
-            //         const rank = index + 1;
-
-            //         return {
-            //             rank,
-            //             userId,
-            //             seqId,
-            //             name,
-            //             vip,
-            //             game,
-            //             score: d.Score,
-            //             integral: integralMap[index]
-            //         };
-            //     }) || [];
 
             rankListData.value = listData;
 
@@ -341,12 +360,17 @@ const getRankList = async () => {
 watch(
     () => [currentRank.value, currentStep.value, weekTimeSepc.value],
     async () => {
-        getTimeSpace();
-        await getRankList();
+        if (activeTab.value === 0) {
+            await getRankList(50);
+        } else if (currentStep.value !== null) {
+            await getRankList();
+        }
         reset(timer.value);
     }
 );
 onMounted(async () => {
+    start();
+    await getRankList(50);
     const params = new URLSearchParams();
     const tab = params.get('tab');
     if (tab) {
@@ -377,12 +401,22 @@ onMounted(async () => {
                     {{ rank.name }}
                 </button>
             </div>
-            <template v-if="activeTab <= 2">
+            <template v-if="activeTab <= 2 && activeTab !== 0">
                 <div class="mx-auto py-2">
                     <EventPharse
                         :pharse-list="eventPhase"
                         v-model="currentStep"
                     />
+                </div>
+            </template>
+            <template v-else-if="activeTab === 0">
+                <div class="my-2 flex justify-center gap-x-6">
+                    <button
+                        type="button"
+                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400 bg-[#9b2c33] cursor-default"
+                    >
+                        儲值階段(08/14 ~ 09/20)
+                    </button>
                 </div>
             </template>
             <template v-else>

@@ -1,3 +1,5 @@
+import Star from '@/views/official/event/Star.vue';
+
 export default {
     ResponseCode: {
         Success: 0,
@@ -147,11 +149,12 @@ export default {
         Disabled: 2
     },
     RankListTab: {
-        Recommend: 0,
-        Recharge: 1,
-        Lucky: 2,
-        Victories: 3,
-        Rich: 4
+        Star: 0,
+        Recommend: 1,
+        Recharge: 2,
+        Lucky: 3,
+        Victories: 4,
+        Rich: 5
     },
     ClubOperateType: {
         Deposit: 1,
