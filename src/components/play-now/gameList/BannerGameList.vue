@@ -2,6 +2,8 @@
 import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 import { computed, ref, useTemplateRef } from 'vue';
 import { useGameManagement } from '@/composables/useGameManagement';
+import Maintain from './Maintain.vue';
+import constant from '@/utils/constant';
 
 const props = defineProps({
     menu: {
@@ -46,7 +48,10 @@ const handleSelect = async (p, index) => {
     if (BannerGameTitle === '真人') {
         p.id = props.menu.list[index].game_id;
         p.screen = 1;
-        await goToGame(p);
+        // 判斷真人banner遊戲是否為維修中
+        p.game_state === constant.GameState.Disabled
+            ? await goToGame(p, p.game_state)
+            : await goToGame(p);
     } else {
         emit('select', p);
     }
@@ -67,9 +72,14 @@ const handleSelect = async (p, index) => {
         <div
             v-for="(child, index) in visibleList"
             :key="`menuIndex__${index}`"
-            class="my-4 bg-gray-100 shadow-md rounded-2xl border border-transparent flex justify-center items-center cursor-pointer"
+            class="my-4 bg-gray-100 shadow-md rounded-2xl border border-transparent flex justify-center items-center cursor-pointer relative"
             @click="handleSelect(child, index)"
         >
+            <Maintain
+                v-if="child.game_state === constant.GameState.Disabled"
+                :is-banner-game="true"
+                :is-real-game-type="menu.title === '真人'"
+            />
             <div class="flex flex-col items-center">
                 <img class="max-w-32" :src="child.logo_pic" alt="" />
                 <span class="text-gray-850 tracking-wider">

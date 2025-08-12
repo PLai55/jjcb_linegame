@@ -1,13 +1,13 @@
 <script setup>
-import { useGameManagement } from '@/composables/useGameManagement';
-import constant from '@/utils/constant';
-import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
-import { computed, onMounted, ref, watchEffect, watch } from 'vue';
+import likeNormal from '@/assets/images/play-now/like-normal.png';
+import likePressed from '@/assets/images/play-now/like-pressed.png';
 import ExperienceTag from '@/components/play-now/gameList/ExperienceTag.vue';
 import Maintain from '@/components/play-now/gameList/Maintain.vue';
+import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
+import { useGameManagement } from '@/composables/useGameManagement';
 import { useReminderPopup } from '@/composables/useReminderPopup';
-import likePressed from '@/assets/images/play-now/like-pressed.png';
-import likeNormal from '@/assets/images/play-now/like-normal.png';
+import constant from '@/utils/constant';
+import { computed, onMounted, ref, watch, watchEffect } from 'vue';
 
 const { showReminder } = useReminderPopup();
 const props = defineProps({
