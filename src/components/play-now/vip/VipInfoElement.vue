@@ -59,7 +59,7 @@ const activeBox = computed(() => {
 </template>
 <style scoped>
 .active {
-    box-shadow: inset 0 0 10px 0 #f16327;
+    box-shadow: inset 0 0 10px 0 #fb9f7e;
 }
 .background {
     background-color: white;

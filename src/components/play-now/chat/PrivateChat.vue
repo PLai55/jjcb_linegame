@@ -315,7 +315,7 @@ onMounted(() => {
             <!-- 私訊輸入 -->
             <div
                 v-if="!currentPrivateMessage.isHistory"
-                class="mt-2 flex gap-2 input-box"
+                class="mt-2 flex gap-2 input-box w-[95%]"
             >
                 <div class="input-area">
                     <input

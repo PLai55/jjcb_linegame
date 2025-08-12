@@ -99,7 +99,7 @@ onMounted(async () => {
         <div class="flex justify-end pb-4">
             <GenericBtn
                 size="small"
-                color="newLightGreen"
+                :color="'newLightGreen'"
                 text="加好友"
                 :is-border-exist="true"
                 :btn-fn="() => openPopup(AddFriendPopup)"
@@ -218,7 +218,7 @@ onMounted(async () => {
                                         friend.state ===
                                             constant.FriendState.Approved
                                     "
-                                    class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                    class="w-full px-4 py-2 text-sm hover:bg-gray-100 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
                                     type="button"
                                     @click="goSendGiftPage(friend)"
                                 >

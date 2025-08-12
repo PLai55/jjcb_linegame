@@ -40,6 +40,7 @@
         border: 1px solid #b37d66;
         border-radius: 8px;
         scroll-behavior: smooth;
+        height: 85%;
         /* 隱藏滾動條但保持滾動功能 */
         scrollbar-width: none;
         /* Firefox */
@@ -50,7 +51,7 @@
             display: none;
             /* Chrome, Safari and Opera */
         }
-        @apply overflow-y-auto flex flex-1 flex-col gap-y-1.5 h-full;
+        @apply overflow-y-auto flex flex-1 flex-col gap-y-1.5;
     }
     .input-box {
         height: 150px;

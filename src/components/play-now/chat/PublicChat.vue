@@ -2,7 +2,7 @@
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
+import { computed, onMounted, ref, useTemplateRef, watch, nextTick } from 'vue';
 
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
@@ -117,6 +117,11 @@ watch(
 
 onMounted(async () => {
     scrollToBottom(messagesContainerRef.value);
+    await nextTick();
+    const chatContainer = document.querySelector('.chat-container ');
+    chatContainer.addEventListener('scroll', () => {
+        showFriendPopup.value = false;
+    });
 });
 </script>
 <template>
@@ -195,7 +200,7 @@ onMounted(async () => {
                                     :style="popupPosition"
                                 >
                                     <button
-                                        class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                        class="w-[60px] px-4 py-2 text-sm hover:bg-gray-100 absolute top-[100%] left-0 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
                                         @click="startPrivateChat(message)"
                                     >
                                         私訊

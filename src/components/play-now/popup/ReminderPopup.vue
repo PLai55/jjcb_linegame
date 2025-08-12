@@ -42,7 +42,7 @@ const confirm = () => {
                 />
                 <GenericBtn
                     size="small"
-                    color="green"
+                    :color="'newLightGreen'"
                     :text="confirmText"
                     :btn-fn="confirm"
                     :is-border-exist="true"

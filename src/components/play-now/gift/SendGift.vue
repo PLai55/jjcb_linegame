@@ -304,7 +304,7 @@ onMounted(async () => {
                 v-if="
                     approvedOnlyFriendList && approvedOnlyFriendList.length > 0
                 "
-                class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
+                class="relative p-2 rounded-md flex items-center cursor-pointer bg-white outline outline-1 outline-[#C59D87] my-3"
                 @click.stop="isShowFriendList = !isShowFriendList"
             >
                 <span class="text-gray-300 flex-1">
@@ -322,13 +322,13 @@ onMounted(async () => {
                 <div>
                     <ul
                         v-show="isShowFriendList"
-                        class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-1 outline-rosewood"
-                        style="outline: 1px solid #80496a"
+                        class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden border-[#C59D87]"
+                        style="border: 1px solid #c59d87"
                     >
                         <li
                             v-for="f in approvedOnlyFriendList"
                             :key="f.user_seq_id"
-                            class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
+                            class="bg-white text-[#333333] w-full cursor-pointer py-2 border-[#C59D87] hover:bg-[#C59D87]"
                             @click.stop="handleSelectFriend(f)"
                         >
                             {{ f.friend_nickname }}

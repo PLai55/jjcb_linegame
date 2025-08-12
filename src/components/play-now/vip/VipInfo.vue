@@ -9,6 +9,11 @@ import vip6 from '@/assets/images/play-now/vip/vip-06.webp';
 import Divider from '@/components/play-now/Divider.vue';
 import { formatWithCommas } from '@/utils/common';
 import VipinfoElement from './VipInfoElement.vue';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+const { officialProfile } = useUserInfoStore();
+
+const currentVipLevel = officialProfile.vip;
 
 const props = defineProps({
     activeTabProp: Number
@@ -138,7 +143,7 @@ const vipElements = [
     <div class="flex flex-col gap-3 px-2 overflow-x-auto">
         <VipinfoElement
             v-for="(vipElement, index) in vipElements"
-            :active="index === activeTabProp"
+            :active="index === currentVipLevel"
             :image="vipElement.image"
             :require-amount="vipElement.requireAmount"
             :vip-coin="vipElement.vipCoin"
