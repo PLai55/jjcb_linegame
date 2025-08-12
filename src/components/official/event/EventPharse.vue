@@ -7,6 +7,10 @@ const props = defineProps({
     isTimeRangeEvent: {
         type: Boolean,
         default: true
+    },
+    isSinglePharse: {
+        type: Boolean,
+        default: false
     }
 });
 
@@ -51,9 +55,10 @@ onMounted(() => {});
             :key="`step__${index}`"
             class="w-fit flex items-center justify-center gap-x-2 px-2 py-2 rounded-xl shadow-xl"
             :class="{
-                'bg-[#9b2c33] text-white': model === phase.step,
+                'bg-[#9b2c33] text-white':
+                    model === phase.step || isSinglePharse,
                 'bg-[#d1ab7c] text-white':
-                    model !== phase.step && !phase.isLock,
+                    model !== phase.step && !phase.isLock && !isSinglePharse,
                 'bg-[#4e151a] text-[#7F7C7B]': phase.isLock
             }"
             :disabled="phase.isLock"
