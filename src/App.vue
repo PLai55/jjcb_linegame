@@ -2,7 +2,7 @@
 import RegisterDialog from '@/components/official/Dialog/RegisterDialog.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { ChevronUp } from 'lucide-vue-next';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, nextTick } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import { Vue3Lottie } from 'vue3-lottie';
 import { useThirdPartyLogin } from './composables/useThirdPartyLogin';
@@ -67,7 +67,7 @@ onMounted(async () => {
     </div>
     <div
         v-if="isReady && !inPlayNowPage"
-        class="flex flex-col gap-y-2 fixed z-20 bottom-4"
+        class="flex flex-col gap-y-2 fixed z-20 bottom-[16px] left-[16px]"
     >
         <RouterLink
             :to="{
@@ -83,7 +83,7 @@ onMounted(async () => {
     </div>
     <div
         v-if="isReady && !inPlayNowPage"
-        class="flex flex-col gap-y-2 fixed z-[10] xl:bottom-[30%] bottom-[23%]"
+        class="flex flex-col gap-y-2 fixed z-[10] left-[16px] bottom-[200px] xl:bottom-[250px]"
     >
         <RouterLink
             :to="{
