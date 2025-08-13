@@ -75,7 +75,7 @@ onMounted(async () => {
             }"
         >
             <img
-                class="h-44 w-44 xl:h-4/5 xl:w-4/5 xl:pl-4"
+                class="event-hyper-link-img h-[40%] w-[40%] sm:h-4/5 sm:w-4/5 sm:pl-4"
                 src="@/assets/images/event/birkin/event.webp"
                 alt=""
             />
@@ -83,7 +83,7 @@ onMounted(async () => {
     </div>
     <div
         v-if="isReady && !inPlayNowPage"
-        class="flex flex-col gap-y-2 fixed z-[10] left-[16px] bottom-[200px] xl:bottom-[250px]"
+        class="event-hyper-link-img flex flex-col gap-y-2 fixed z-[10] left-[16px] bottom-[135px] sm:bottom-[250px]"
     >
         <RouterLink
             :to="{
@@ -91,7 +91,7 @@ onMounted(async () => {
             }"
         >
             <img
-                class="h-44 w-44 xl:h-4/5 xl:w-4/5 xl:pl-4"
+                class="h-[40%] w-[40%] sm:h-4/5 sm:w-4/5 sm:pl-4"
                 src="@/assets/images/event/birkin/event-icon.webp"
                 alt=""
             />

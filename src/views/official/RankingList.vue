@@ -7,6 +7,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';
 import { format, subDays } from 'date-fns';
+import { es } from 'date-fns/locale';
 import { storeToRefs } from 'pinia';
 import {
     computed,
@@ -169,12 +170,14 @@ const eventPhase = reactive([
     }
 ]);
 
-const newEventInfo = {
-    isLock: false,
-    isExpired: false,
-    startTime: '2025-08-14 00:00:00',
-    endTime: '2025-09-20 23:59:59'
-};
+const newEventInfo = [
+    {
+        isLock: false,
+        isExpired: false,
+        startTime: '2025-08-14 00:00:00',
+        endTime: '2025-09-20 23:59:59'
+    }
+];
 const timer = ref(2);
 const { reset, reminderTime, start } = useCountdown(timer.value);
 
@@ -186,12 +189,14 @@ const currentRank = computed(() =>
     rankTypeList.find((item) => item.step === Number(activeTab.value))
 );
 const currentRankType = computed(() => currentRank.value.type);
-
+const isMonday = ref(new Date().getDay() === 1);
 const rankListData = ref([]);
 const myRankData = ref([]);
 const activeWeek = ref('本週');
-const currentStep = ref(null);
-const weekTimeSepc = ref(new Date(subDays(new Date(), 1))); // 若activeTab為常勝榜或富豪榜時，需要抓取前一天的stepTimeSepc
+const currentStep = ref(1);
+const weekTimeSepc = ref(
+    isMonday.value ? null : new Date(subDays(new Date(), 1))
+); // 若activeTab為常勝榜或富豪榜時，需要抓取前一天的stepTimeSepc
 const stepTimeSepc = ref(new Date());
 
 const isButtonDisable = computed(() => reminderTime.value > 0);
@@ -203,53 +208,57 @@ provide('activeWeek', activeWeek);
 
 const changeWeek = (type) => {
     if (activeWeek.value === type) return;
-
-    if (type === '上週') {
-        weekTimeSepc.value = getLastWeekSunday(new Date());
-        activeWeek.value = '上週';
-    } else {
-        weekTimeSepc.value = subDays(new Date(), 1);
-        activeWeek.value = '本週';
+    activeWeek.value = type;
+    if (activeWeek.value === '本週' && isMonday.value) {
+        weekTimeSepc.value = null;
+        return;
     }
+    weekTimeSepc.value =
+        activeWeek.value === '上週'
+            ? getLastWeekSunday(new Date())
+            : subDays(new Date(), 1);
+};
+
+const singleStepEventTimeSpace = (newEventInfo) => {
+    let endTime;
+    let now = new Date();
+    let isStartYet =
+        format(now, 'yyyyMMdd') === format(newEventInfo.startTime, 'yyyyMMdd');
+    if (isStartYet) {
+        endTime =
+            format(now, 'yyyyMMdd') === format(newEventInfo.endTime, 'yyyyMMdd')
+                ? new Date(newEventInfo.endTime)
+                : subDays(now, 1);
+    } else {
+        endTime = null;
+    }
+    stepTimeSepc.value = endTime;
+};
+
+const mutipleStepEventTimeSpace = () => {
+    let endTime;
+    const index = currentStep.value - 1;
+    const isExpired = eventPhase[index].isExpired;
+    // 賽段第一天顯示統計中
+    // 賽段期間顯示前一天資料
+    if (isExpired) {
+        // 若活動過期後，該階段stepTimeSepc為該階段的endTime
+        endTime = new Date(eventPhase[index].endTime);
+    } else {
+        // 若活動未過期，判斷目前是否為該階段的startTime。是，stepTimeSepc為當天日期，否，為當天日期減一天。
+        endTime =
+            format(new Date(), 'yyyyMMdd') ===
+            format(eventPhase[index].startTime, 'yyyyMMdd')
+                ? new Date(eventPhase[index].startTime)
+                : subDays(new Date(), 1);
+    }
+    stepTimeSepc.value = endTime;
 };
 
 const getTimeSpace = () => {
-    const index = currentStep.value - 1;
-    let endTime;
-    if (activeTab.value === 0) {
-        // 代表目前為女優排行榜
-        let now = new Date();
-        let isStartYet =
-            format(now, 'yyyyMMdd') ===
-            format(newEventInfo.startTime, 'yyyyMMdd');
-        if (isStartYet) {
-            endTime =
-                format(now, 'yyyyMMdd') ===
-                format(newEventInfo.endTime, 'yyyyMMdd')
-                    ? new Date(newEventInfo.endTime)
-                    : subDays(now, 1);
-        } else {
-            stepTimeSepc.value = null;
-            return;
-        }
-    } else {
-        const isExpired = eventPhase[index].isExpired;
-        // 賽段第一天顯示統計中
-        // 賽段期間顯示前一天資料
-        if (isExpired) {
-            // 若活動過期後，該階段stepTimeSepc為該階段的endTime
-            endTime = new Date(eventPhase[index].endTime);
-        } else {
-            // 若活動未過期，判斷目前是否為該階段的startTime。是，stepTimeSepc為當天日期，否，為當天日期減一天。
-            endTime =
-                format(new Date(), 'yyyyMMdd') ===
-                format(eventPhase[index].startTime, 'yyyyMMdd')
-                    ? new Date(eventPhase[index].startTime)
-                    : subDays(new Date(), 1);
-        }
-    }
-
-    stepTimeSepc.value = endTime;
+    activeTab.value === 0
+        ? singleStepEventTimeSpace(newEventInfo[activeTab.value])
+        : mutipleStepEventTimeSpace();
 };
 
 const getRankList = async (length = 20) => {
@@ -362,7 +371,7 @@ watch(
     async () => {
         if (activeTab.value === 0) {
             await getRankList(50);
-        } else if (currentStep.value !== null) {
+        } else {
             await getRankList();
         }
         reset(timer.value);
