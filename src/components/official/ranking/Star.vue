@@ -1,12 +1,9 @@
 <script setup>
 import SectionContent from '@/components/official/event/SectionContent.vue';
-import { useRankList } from '@/composables/useRankList';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
-import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { computed, inject } from 'vue';
-import EventNote from './EventNote.vue';
 
 const rewardTheads = ['得獎排名', '暱稱', '儲值累計金額', '獎勵'];
 const rewards = ['限量魅惑卡', ' 幻想告白卡', '入場特選卡'];
@@ -199,7 +196,7 @@ const list = computed(() => {
                             <li>
                                 •
                                 排行榜每日更新一次（供系統計算使用），每週公告一次前
-                                50 名匿榜單。
+                                50 名榜單。
                             </li>
                             <li>
                                 •
@@ -228,7 +225,6 @@ const list = computed(() => {
                 </template>
             </SectionContent>
         </div>
-        <EventNote />
     </div>
 </template>
 
