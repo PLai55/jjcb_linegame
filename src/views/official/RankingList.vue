@@ -193,7 +193,7 @@ const isMonday = ref(new Date().getDay() === 1);
 const rankListData = ref([]);
 const myRankData = ref([]);
 const activeWeek = ref('本週');
-const currentStep = computed(() => currentRank.value.step);
+const currentStep = ref(1);
 const weekTimeSepc = ref(
     isMonday.value ? null : new Date(subDays(new Date(), 1))
 ); // 若activeTab為常勝榜或富豪榜時，需要抓取前一天的stepTimeSepc
