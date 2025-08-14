@@ -200,7 +200,7 @@ onMounted(async () => {
                                     showPopupMenu &&
                                     activeIndex === friend.friend_user_seq_id
                                 "
-                                class="flex flex-col items-center w-20 bg-white absolute left-0 top-14 rounded shadow-lg z-20 text-transparent bg-clip-text"
+                                class="flex flex-col items-center w-20 bg-white absolute left-0 top-12 rounded shadow-lg z-20 text-transparent bg-clip-text"
                             >
                                 <button
                                     class="w-full px-4 py-2 text-sm bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
@@ -256,6 +256,7 @@ onMounted(async () => {
     letter-spacing: normal;
     font-size: 14px;
     font-weight: 900;
+    text-align: start;
     background: linear-gradient(to bottom, #ce7d36, #884900);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

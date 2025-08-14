@@ -133,11 +133,11 @@ watch(
                         </div>
                         <div
                             v-else-if="titleComponentComputed"
-                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row absolute left-[50%] top-[-22px] z-10 transform translate-x-[-50%] translate-y-[0] rounded-full"
+                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row rounded-full mb-4"
                         >
                             <div class="title-wrapper p-5">
                                 <span
-                                    class="font-black tracking-wider"
+                                    class="text-[22px] tracking-wider font-bold"
                                     :class="textClass"
                                 >
                                     {{ titleComponent[0] }}
@@ -224,20 +224,6 @@ watch(
     &::-webkit-scrollbar {
         display: none;
     }
-
-    /* &::-webkit-scrollbar {
-        height: 4px;
-        width: 7px;
-    }
-    &::-webkit-scrollbar-track {
-        background-color: transparent;
-        margin: 20px;
-    }
-    &::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        width: 4px;
-        background-color: #b199a6;
-    } */
 }
 
 .popup {
@@ -258,13 +244,11 @@ watch(
     }
 
     .normal span {
-        padding: 10px 20px;
+        padding: 10px 30px;
         height: 28px;
-        border-radius: 100px;
-        box-shadow:
-            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247),
-            inset -2px -2px 1px 0 #56405b;
-        background-color: #8a6691;
+        border-radius: 8px;
+        box-shadow: 0, 2px, 5px, 0, rgba(0, 0, 0, 0.2);
+        background-image: linear-gradient(to bottom, #c69f88, #b48069);
     }
 
     .active {
@@ -274,12 +258,10 @@ watch(
 
     .active span {
         height: 28px;
-        padding: 10px 20px;
-        border-radius: 100px;
-        box-shadow:
-            inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
-            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
-        background-color: #413243;
+        padding: 10px 30px;
+        border-radius: 8px;
+        box-shadow: 0, 2px, 5px, 0, rgba(0, 0, 0, 0.2);
+        background-image: linear-gradient(to bottom, #4c2615, #ac692e);
     }
 
     .title-wrapper {

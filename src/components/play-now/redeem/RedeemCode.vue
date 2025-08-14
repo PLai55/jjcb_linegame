@@ -96,7 +96,7 @@ const submitRewardCode = async () => {
             :color="'newCoffee'"
             text="確定"
             class="mt-4"
-            :btnFn="verifyPhoneHandler"
+            :btn-fn="submitRewardCode"
             :is-platinum-btn="true"
         />
     </div>
@@ -117,7 +117,7 @@ input {
     box-sizing: border-box;
     background-color: #fff;
     text-align: center;
-    color: #fff;
+    color: #000;
     &::placeholder {
         text-align: center;
         color: #999999;

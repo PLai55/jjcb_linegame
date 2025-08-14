@@ -216,10 +216,12 @@ watch(
                         <div
                             v-if="props.returnable && props.currentLevel > 1"
                             v-show="!backBtnOutAnimate"
-                            class="platinum-btn-close font-extrabold w-32 h-12 mt-5 mb-4 mx-10 flex justify-center items-center flex-row text-[#452201] rounded-full"
+                            class="platinum-btn-close font-extrabold w-32 text-white h-12 mt-5 mb-[70px] mx-10 flex justify-center items-center flex-row rounded-full"
                         >
                             <button @click="handleBack">
-                                <ChevronLeftIcon :class="'inline -ml-2 mb-1'" />
+                                <ChevronLeftIcon
+                                    :class="'inline -ml-2 mb-1 text-white'"
+                                />
                                 上一步
                             </button>
                         </div>

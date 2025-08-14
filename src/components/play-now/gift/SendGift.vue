@@ -307,7 +307,7 @@ onMounted(async () => {
                 class="relative p-2 rounded-md flex items-center cursor-pointer bg-white outline outline-1 outline-[#C59D87] my-3"
                 @click.stop="isShowFriendList = !isShowFriendList"
             >
-                <span class="text-gray-300 flex-1">
+                <span class="text-[#7D523D] flex-1">
                     {{ !reciver ? '請選擇好友' : reciver.friend_nickname }}
                 </span>
                 <ChevronDown
@@ -442,7 +442,12 @@ onMounted(async () => {
         </template>
         <template #footer>
             <div class="flex justify-center items-center my-4">
-                <GenericBtn :color="'green'" size="mini" :btn-fn="send" />
+                <GenericBtn
+                    :color="'newLightGreen'"
+                    size="mini"
+                    :btn-fn="send"
+                    :is-border-exist="true"
+                />
             </div>
         </template>
     </BasePopup>

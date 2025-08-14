@@ -91,7 +91,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="h-dvh flex flex-col">
+    <div class="h-[90vh] flex flex-col">
         <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
             <ChargeSelections :data="selections" :class="'mt-5'" />
         </div>
@@ -113,17 +113,13 @@ onMounted(async () => {
         transparent 100%
     );
     &::-webkit-scrollbar {
-        height: 4px;
-        width: 5px;
+        display: none;
     }
     &::-webkit-scrollbar-track {
-        background-color: transparent;
-        margin: 20px;
+        display: none;
     }
     &::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        width: 4px;
-        background-color: #aa5364;
+        display: none;
     }
 }
 </style>

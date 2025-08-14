@@ -200,7 +200,7 @@ onMounted(async () => {
                                     :style="popupPosition"
                                 >
                                     <button
-                                        class="w-[60px] px-4 py-2 text-sm hover:bg-gray-100 absolute top-[100%] left-0 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
+                                        class="w-[60px] px-2 py-2 text-sm hover:bg-gray-100 absolute -bottom-[4.5rem] left-0 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
                                         @click="startPrivateChat(message)"
                                     >
                                         私訊
@@ -211,7 +211,7 @@ onMounted(async () => {
                                                 message.sender_id
                                             ) && isEnabledPrivateMessage
                                         "
-                                        class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                        class="w-[60px] px-2 py-2 text-sm hover:bg-gray-100 absolute top-[100%] left-0 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
                                         @click="addFriend(message)"
                                     >
                                         加好友

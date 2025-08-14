@@ -355,11 +355,11 @@ onMounted(() => {
 
         <!-- 若未選擇對象，顯示私訊列表(陌生訊息 & 歷史私訊) -->
         <template v-else>
-            <div
-                class="chat-container relative text-white rounded overflow-y-auto"
-            >
+            <div class="chat-container relative text-white overflow-y-auto">
                 <div v-if="unknownMessagesList.length">
-                    <div class="font-bold py-1 text-white bg-green-400">
+                    <div
+                        class="font-bold py-2 text-white bg-[#00C66A] rounded-t-[8px]"
+                    >
                         未讀訊息
                     </div>
                     <div
@@ -371,10 +371,10 @@ onMounted(() => {
                         <div class="flex items-center">
                             <div class="flex-1">
                                 <div class="flex justify-between items-center">
-                                    <span class="font-medium">
+                                    <span class="font-medium text-[#333333]">
                                         {{ unknownMsg.sender_name }}
                                     </span>
-                                    <span class="text-sm text-gray-500">
+                                    <span class="text-sm text-[#7D523D]">
                                         {{
                                             format(
                                                 fromUnixTime(
@@ -391,7 +391,7 @@ onMounted(() => {
                 </div>
                 <div v-if="privateChannelList.length">
                     <div
-                        class="font-bold py-1 sticky top-0 text-stone-800 bg-gray-400"
+                        class="font-bold sticky top-0 text-white bg-[#A59A91] py-2"
                     >
                         歷史訊息
                     </div>
@@ -404,10 +404,10 @@ onMounted(() => {
                         <div class="flex items-center">
                             <div class="flex-1">
                                 <div class="flex justify-between items-center">
-                                    <span class="font-medium">
+                                    <span class="font-medium text-[#333333]">
                                         {{ channelObj.sender_name }}
                                     </span>
-                                    <span class="text-sm text-gray-500">
+                                    <span class="text-sm text-[#7D523D]">
                                         {{
                                             format(
                                                 parseISO(channelObj.timstamp),
