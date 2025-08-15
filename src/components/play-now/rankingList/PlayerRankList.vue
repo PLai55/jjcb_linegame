@@ -138,7 +138,9 @@ async function handleClick(player) {
         </div>
     </div>
     <div class="h-full">
-        <ul class="flex flex-col gap-y-2 max-h-80 overflow-y-auto font-bold">
+        <ul
+            class="play-now-ranking-content flex flex-col gap-y-2 max-h-80 overflow-y-auto font-bold"
+        >
             <li
                 v-for="player in topList"
                 :key="player.rank"

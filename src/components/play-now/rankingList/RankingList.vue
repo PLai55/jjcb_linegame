@@ -29,7 +29,7 @@ const weekType = [
     {
         label: '本週',
         isSanpShot: false,
-        date: new Date()
+        date: subDays(new Date(), 1)
     },
     {
         label: '上週',

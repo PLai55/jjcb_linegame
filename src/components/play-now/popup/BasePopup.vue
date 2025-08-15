@@ -66,7 +66,7 @@ watch(
         >
             <div
                 v-if="visible"
-                class="platinum-popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 h-fit m-auto"
+                class="platinum-popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 h-fit m-auto py-3"
             >
                 <div class="flex justify-center my-5">
                     <div
@@ -76,7 +76,7 @@ watch(
                             class="platinum-title-wrapper flex gap-x-1 items-center justify-center"
                         >
                             <span
-                                class="font-[#513225] tracking-wider py-2 font-semibold text-[24px]"
+                                class="font-[#513225] tracking-wider py-2 font-semibold text-[20px]"
                             >
                                 {{ title }}
                             </span>

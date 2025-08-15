@@ -26,16 +26,6 @@ const startPrivateChat = (user) => {
     activeTab.value = 1; // 切換到私訊頁
 };
 
-const showVIPInfo = () => {
-    emit(
-        'openPopupMidair',
-        'VIP',
-        defineAsyncComponent(
-            () => import('@/components/play-now/vip/VipInfo.vue')
-        )
-    );
-};
-
 async function connectToChat() {
     showLoading();
     try {
@@ -112,6 +102,7 @@ onMounted(() => {
             :setReturnable="props.setReturnable"
             @startPrivateChat="startPrivateChat"
             @openPopupMidair="showVIPInfo"
+            :location="'chat'"
         />
     </div>
 </template>

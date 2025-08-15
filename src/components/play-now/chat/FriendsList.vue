@@ -10,12 +10,14 @@ import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
+import { previousDay } from 'date-fns';
 
 const { getAvatar } = useAvatarStore();
 
 const props = defineProps({
     navigateToPage: Function,
-    setReturnable: Function
+    setReturnable: Function,
+    location: String
 });
 
 const emit = defineEmits(['startPrivateChat', 'openPopupMidair']);
@@ -43,7 +45,14 @@ const isPrivateChatEnabled = computed(() => {
 const startPrivateChat = async (friend) => {
     if (!isPrivateChatEnabled.value) {
         await showReminder('VIP等級不足').then(() => {
-            emit('openPopupMidair');
+            emit(
+                'openPopupMidair',
+                'VIP',
+                defineAsyncComponent(
+                    () => import('@/components/play-now/vip/VipInfo.vue')
+                ),
+                null
+            );
         });
         return;
     }
@@ -84,7 +93,8 @@ const goSendGiftPage = (friend) => {
         content: defineAsyncComponent(
             () => import('@/components/play-now/gift/Gift.vue')
         ),
-        pageData: friend
+        pageData: friend,
+        previousActivedTab: props.location === 'chat' ? 2 : 1
     });
     props.setReturnable(true);
 };
@@ -112,7 +122,7 @@ onMounted(async () => {
             @click="closeUserOptions"
         >
             <template v-if="newFriendList.length">
-                <p class="font-bold py-1 text-stone-800 bg-gray-400">
+                <p class="font-bold py-1 text-white bg-[#D77A68]">
                     新的好友邀請
                 </p>
                 <div class="px-3">
@@ -131,11 +141,11 @@ onMounted(async () => {
                                 alt="avatar"
                                 class="w-12 h-12 rounded-full mr-2 object-cover"
                             />
-                            <div class="">
-                                <div class="font-bold">
+                            <div>
+                                <div class="font-bold text-[#333333]">
                                     {{ friend.friend_nickname || '暱稱' }}
                                 </div>
-                                <div class="text-xs text-gray-400">
+                                <div class="text-xs vip-level-title">
                                     VIP {{ friend.friend_vip || 0 }}
                                 </div>
                             </div>
@@ -143,14 +153,14 @@ onMounted(async () => {
                         <div class="ml-auto flex gap-x-2">
                             <button
                                 type="button"
-                                class="bg-green-500 text-white px-3 py-1 rounded-lg"
+                                class="bg-gradient-to-b from-[#05B974] to-[#00894E] text-white px-5 py-1 rounded-[100px]"
                                 @click="confrimFriend(friend)"
                             >
                                 確認
                             </button>
                             <button
                                 type="button"
-                                class="bg-red-500 text-whitep px-3 py-1 rounded-lg"
+                                class="bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] text-whitep px-5 py-1 rounded-[100px]"
                                 @click="removeFriend(friend)"
                             >
                                 刪除

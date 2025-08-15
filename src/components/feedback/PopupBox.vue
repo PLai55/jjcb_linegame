@@ -49,6 +49,7 @@ function handleBack() {
         setTimeout(() => {
             backBtnOutAnimate.value = false;
             activeIndex.value = 0;
+            console.log(activeIndex.value);
             props.onBack();
         }, 300);
     }

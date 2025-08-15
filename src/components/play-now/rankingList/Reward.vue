@@ -65,7 +65,7 @@ const isWinningList = computed(() => props.activeTabProp === 0);
                     />
                     <span>第三名</span>
                 </div>
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-4 w-[110px]">
                     <img
                         src="@/assets/images/play-now/icon-coin-01.webp"
                         alt=""
@@ -85,7 +85,7 @@ const isWinningList = computed(() => props.activeTabProp === 0);
         <a
             :href="`${officialUrl}/ranking-list?tab=2`"
             target="_blank"
-            class="text-indigo-500 underline"
+            class="text-[#FF4646]"
         >
             官網
         </a>
