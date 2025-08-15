@@ -224,7 +224,8 @@ const singleStepEventTimeSpace = (newEventInfo) => {
     let endTime;
     let now = new Date();
     let isStartYet =
-        format(now, 'yyyyMMdd') === format(newEventInfo.startTime, 'yyyyMMdd');
+        format(now, 'yyyyMMdd') >= format(newEventInfo.startTime, 'yyyyMMdd');
+    console.log(isStartYet);
     if (isStartYet) {
         endTime =
             format(now, 'yyyyMMdd') === format(newEventInfo.endTime, 'yyyyMMdd')
