@@ -20,6 +20,7 @@ import {
     watch
 } from 'vue';
 import { useRoute } from 'vue-router';
+import { debounce } from '@/utils/common';
 
 const integralMap = [
     '100分',
@@ -193,7 +194,7 @@ const isMonday = ref(new Date().getDay() === 1);
 const rankListData = ref([]);
 const myRankData = ref([]);
 const activeWeek = ref('本週');
-const currentStep = ref(1);
+const currentStep = ref(null);
 const weekTimeSepc = ref(
     isMonday.value ? null : new Date(subDays(new Date(), 1))
 ); // 若activeTab為常勝榜或富豪榜時，需要抓取前一天的stepTimeSepc
@@ -253,6 +254,19 @@ const mutipleStepEventTimeSpace = () => {
                 : subDays(new Date(), 1);
     }
     stepTimeSepc.value = endTime;
+};
+
+const getActivedEventStep = () => {
+    let now = new Date();
+    let targetStep = 0;
+    eventPhase.forEach((step) => {
+        let eventStart = new Date(step.startTime);
+        if (now >= eventStart) {
+            targetStep++;
+        }
+    });
+
+    currentStep.value = targetStep;
 };
 
 const getTimeSpace = () => {
@@ -366,20 +380,17 @@ const getRankList = async (length = 20) => {
     }
 };
 
-watch(
-    () => [currentRank.value, currentStep.value, weekTimeSepc.value],
-    async () => {
-        if (activeTab.value === 0) {
-            await getRankList(50);
-        } else {
-            await getRankList();
-        }
-        reset(timer.value);
-    }
-);
+const getListData = debounce(async () => {
+    activeTab.value === 0 ? await getRankList(50) : await getRankList();
+    reset(timer.value);
+}, 100);
+watch(() => [currentRank.value, weekTimeSepc.value], getListData);
+
+watch(() => currentStep.value, getListData);
+
 onMounted(async () => {
     start();
-    await getRankList(50);
+    getActivedEventStep();
     const params = new URLSearchParams();
     const tab = params.get('tab');
     if (tab) {
