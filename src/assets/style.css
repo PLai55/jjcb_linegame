@@ -203,3 +203,29 @@
             1px 1px 0 #fff;
     }
 }
+
+.play-now-ranking-header {
+    border: none;
+    position: relative;
+    z-index: 0;
+    &::after,
+    &::before {
+        content: '';
+        width: 100%;
+        height: 1px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        background-image: linear-gradient(
+            to right,
+            #d3c89700,
+            #c19b87,
+            #fffae200
+        );
+    }
+    &::before {
+        bottom: 0;
+        top: unset;
+    }
+}

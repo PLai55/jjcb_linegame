@@ -34,7 +34,7 @@ function handleClickOutside(event) {
 const bgColor = computed(() => {
     return props.bgColor
         ? { backgroundColor: props.bgColor }
-        : { backgroundColor: chocolateWine };
+        : { backgroundColor: 'chocolateWine' };
 });
 
 const handleDropDownCliclk = () => {
@@ -56,11 +56,11 @@ onBeforeUnmount(() => {
 <template>
     <div
         ref="dropdownEl"
-        class="relative p-2 rounded-md flex items-center cursor-pointer"
+        class="relative p-2 rounded-md flex items-center cursor-pointer bg-[#9A5D2A]"
         :style="bgColor"
         @click.stop="handleDropDownCliclk"
     >
-        <span class="text-gray-300 flex-1">
+        <span class="text-white flex-1">
             {{ !model ? props.unselectedText : model.label }}
         </span>
         <ChevronDown v-show="!isShowMenu" class="w-6 h-6 text-white" />
@@ -69,12 +69,12 @@ onBeforeUnmount(() => {
         <div>
             <ul
                 v-show="isShowMenu"
-                class="absolute z-20 left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden"
+                class="absolute z-20 left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-[8px] overflow-hidden bg-[#A07A6A]"
             >
                 <li
                     v-for="(dropdownItem, index) in props.dropdownList"
                     :key="`dropdownItem__${index}`"
-                    class="text-white w-full cursor-pointer py-2 border-b hover:text-white bg-[#A07A6A] hover:bg-[#E36D3A]"
+                    class="text-white w-full cursor-pointer py-2 border-b hover:text-white hover:bg-[#E36D3A]"
                     @click.stop="updateModel(dropdownItem)"
                 >
                     {{ dropdownItem.label }}

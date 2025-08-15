@@ -117,7 +117,7 @@ async function handleClick(player) {
 
 <template>
     <div
-        class="flex justify-between items-center py-2 text-white border-y-2 border-y-yellow-100"
+        class="play-now-ranking-header flex justify-between items-center py-2 text-[#333333] border-y-2 font-bold"
     >
         <div>目前排名：{{ myRank.rank }}</div>
         <div>
@@ -125,8 +125,8 @@ async function handleClick(player) {
             <span
                 :class="[
                     typeof myRank.score === 'number'
-                        ? 'text-yellow-400 text-shadow-bk'
-                        : 'text-white'
+                        ? 'text-[#F16327]'
+                        : 'text-[#333333]'
                 ]"
             >
                 {{
@@ -138,7 +138,7 @@ async function handleClick(player) {
         </div>
     </div>
     <div class="h-full">
-        <ul class="flex flex-col gap-y-2 max-h-80 overflow-y-auto">
+        <ul class="flex flex-col gap-y-2 max-h-80 overflow-y-auto font-bold">
             <li
                 v-for="player in topList"
                 :key="player.rank"
@@ -152,10 +152,10 @@ async function handleClick(player) {
                 <!-- 資訊 -->
                 <div class="w-full flex flex-col items-center">
                     <div class="w-full flex justify-between">
-                        <span class="text-white text-shadow-bk">
+                        <span class="text-[#7D523D]">
                             {{ player.name }}
                         </span>
-                        <span class="text-white text-shadow-bk">
+                        <span class="text-[#7D523D]">
                             {{ rankingItem }}
                         </span>
                     </div>
@@ -166,11 +166,11 @@ async function handleClick(player) {
                             :src="getVIPImage(player.vip)"
                             alt=""
                         />
-                        <p class="text-shadow-bk text-right">
+                        <p class="text-right">
                             <span class="text-white mr-2">
                                 {{ player.game }}
                             </span>
-                            <span class="text-yellow-400 text-lg">
+                            <span class="text-[#F16327]">
                                 {{ formatWithCommas(player.score) }}
                             </span>
                         </p>
@@ -185,7 +185,7 @@ async function handleClick(player) {
             >
                 <!-- 名次 -->
                 <div
-                    class="flex items-center justify-center w-8 h-8 p-4 rounded-full bg-white text-black mx-1"
+                    class="flex items-center justify-center w-8 h-8 p-4 rounded-full bg-[#D7BAAA] text-[#592E1C] mx-1"
                 >
                     <span class="font-bold">{{ player.rank }}</span>
                 </div>
@@ -194,10 +194,10 @@ async function handleClick(player) {
                 <!-- 資訊 -->
                 <div class="w-full flex flex-col items-center">
                     <div class="w-full flex justify-between">
-                        <span class="text-white text-shadow-bk">
+                        <span class="text-[#7D523D]">
                             {{ player.name }}
                         </span>
-                        <span class="text-white text-shadow-bk">
+                        <span class="text-[#7D523D]">
                             {{ rankingItem }}
                         </span>
                     </div>
@@ -208,11 +208,11 @@ async function handleClick(player) {
                             :src="getVIPImage(player.vip)"
                             alt=""
                         />
-                        <p class="text-shadow-bk text-right">
+                        <p class="text-right">
                             <span class="text-white mr-2">
                                 {{ player.game }}
                             </span>
-                            <span class="text-yellow-400 text-lg">
+                            <span class="text-[#F16327] text-lg">
                                 {{ formatWithCommas(player.score) }}
                             </span>
                         </p>
