@@ -3,12 +3,17 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { defineAsyncComponent } from 'vue';
 import { verifyRewardCode } from '@/api/reward';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { storeToRefs } from 'pinia';
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
-const emit = defineEmits(['openPopupMidair']);
+const { showReminder } = useReminderPopup();
+const emit = defineEmits(['openPopupMidair', 'close']);
 const giftCode = defineModel('giftCode');
 
+const close = () => {
+    emit('close');
+};
 const showAlert = () => {
     const alert = document.createElement('div');
     alert.className = 'copy-alert';
@@ -43,34 +48,24 @@ const submitRewardCode = async () => {
         const payload = {
             code: giftCode.value
         };
-        const success_msg = 'success';
+        const VIPLevelInsufficientMsg = 'Insufficient VIP level.';
+        const successfullyRedeemedMsg = 'Reward processed and user updated.';
         const result = await verifyRewardCode(payload);
-
-        if (result.data.data.status === success_msg) {
-            emit(
-                'openPopupMidair',
-                '溫馨提醒',
-                defineAsyncComponent(
-                    () =>
-                        import(
-                            '@/components/play-now/redeem/RedeemCodeSucess.vue'
-                        )
-                )
-            );
+        if (result.data.data.message === successfullyRedeemedMsg) {
+            await showReminder('恭喜您！兌換成功！');
+            close();
             const { data } = result.data;
             officialProfile.value.amountFree = data.amount_free_final;
             officialProfile.value.amountPay = data.amount_pay_final;
             return;
+        } else if (result.data.data.message === VIPLevelInsufficientMsg) {
+            await showReminder(
+                '兌換失敗，您的VIP等級不足，請提升您的VIP等級。'
+            );
+            return;
         } else {
-            emit(
-                'openPopupMidair',
-                '溫馨提醒',
-                defineAsyncComponent(
-                    () =>
-                        import(
-                            '@/components/play-now/redeem/RedeemCodeFail.vue'
-                        )
-                )
+            await showReminder(
+                '兌換失敗，帳號已兌換過此組序號或此序號已被使用過，請重新確認。'
             );
             return;
         }
