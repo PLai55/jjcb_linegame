@@ -7,6 +7,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { defineAsyncComponent, onMounted, ref } from 'vue';
+import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
@@ -133,7 +134,7 @@ onMounted(async () => {
 
 <template>
     <div class="person-info-block">
-        <div class="user-box flex-1">
+        <div class="user-box flex-1 pt-4">
             <div class="user-img">
                 <img
                     :src="
@@ -143,6 +144,11 @@ onMounted(async () => {
                         )
                     "
                     alt="頭像"
+                />
+                <img
+                    class="avatarFrame"
+                    :src="userAvatarFrame"
+                    alt="頭像外框"
                 />
             </div>
             <div class="name-box-wrapper flex flex-col gap-y-1">
@@ -170,29 +176,33 @@ onMounted(async () => {
                                 VIP{{ officialProfile.vip }}
                             </button>
                             <div
-                                class="flex h-fit btn-share px-2.5 py-2 ml-2 cursor-pointer"
+                                class="flex h-fit btn-share px-1 py-2 ml-2 cursor-pointer"
                                 @click="handleShare"
                             >
-                                <div class="text">
-                                    <Share2 :size="18" />
+                                <div class="text flex gap-1">
+                                    <Share2 stroke="#fff" :size="18" />
                                     分享
                                 </div>
                             </div>
                         </div>
-                        <div class="text-white flex font-stretch-90 w-full">
+                        <div
+                            class="text-[#666666] flex font-stretch-90 w-full font-normal"
+                        >
                             {{ officialProfile.nickName }}
                             <div class="flex items-center gap-x-4 ml-auto">
                                 <Files
                                     class="inline cursor-pointer"
-                                    :size="16"
+                                    stroke="#C17700"
+                                    :size="20"
                                     @click="
                                         copyString(officialProfile.nickName)
                                     "
                                 />
                                 <SquarePen
-                                    v-if="officialProfile.modifyCount === 0"
-                                    :size="16"
+                                    v-if="officialProfile.modifyCount === 1"
+                                    :size="20"
                                     class="cursor-pointer"
+                                    stroke="#C17700"
                                     @click="openPopup(EditNickNamePopup)"
                                 />
                             </div>
@@ -200,35 +210,39 @@ onMounted(async () => {
                     </div>
                 </div>
 
-                <div class="text-white flex items-center font-light text-sm">
+                <div
+                    class="text-[#666666] flex items-center text-sm font-normal"
+                >
                     UID: {{ officialProfile.seqUserId }}
                     <Files
                         class="inline cursor-pointer ml-auto"
-                        :size="16"
+                        :size="20"
+                        stroke="#C17700"
                         @click="copyString(officialProfile.seqUserId)"
                     />
                 </div>
                 <!--貢獻度-->
                 <div
-                    class="text-white font-light text-sm flex gap-x-2 items-center"
+                    class="text-[#666666] text-sm flex gap-x-2 items-center font-normal"
                 >
                     貢獻度: {{ contribution }}
                     <button @click="openContributionInfo">
                         <Info
                             class="inline w-4 ml-1"
-                            stroke="#eeb931"
+                            stroke="#C17700"
                             stroke-width="3"
                         />
                     </button>
                 </div>
                 <!--邀請碼-->
                 <div
-                    class="text-white font-light text-sm flex gap-x-2 items-center"
+                    class="text-[#666666] font-normal text-sm flex gap-x-2 items-center"
                 >
                     邀請碼: {{ officialProfile.inviteCode }}
                     <Files
                         class="inline cursor-pointer ml-auto"
-                        :size="16"
+                        :size="20"
+                        stroke="#C17700"
                         @click="copyString(officialProfile.inviteCode)"
                     />
                 </div>
@@ -287,7 +301,14 @@ onMounted(async () => {
             height: 96px;
             border-radius: 100%;
             margin-right: 8px;
-            border: 2px solid #f4b63f;
+            position: relative;
+            .avatarFrame {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+            }
 
             .change-img {
                 background-image: linear-gradient(90deg, #ad3757, #bd5079);
@@ -368,36 +389,21 @@ onMounted(async () => {
 }
 .btn-share {
     position: relative;
-    /* padding: 8px; */
-    border-radius: 100%;
-    /* display: flex; */
-    /* justify-content: center; */
-    /* align-items: center; */
     flex-direction: row;
-    border-radius: 28px;
-    background-image: linear-gradient(90deg, #ad3757, #bd5079);
+    border-radius: 8px;
+    padding: 5px 10px;
+    background-image: linear-gradient(to bottom, #de853c, #982300);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     white-space: nowrap;
-
-    &::after {
-        content: '';
-        display: block;
-        position: absolute;
-        width: 93%;
-        height: 86%;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        border: #f4b63f 1px solid;
-        border-radius: 28px;
-    }
 
     .text {
         width: 100%;
         height: 100%;
-        color: #fbc232;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
         border-radius: 100px;
         display: flex;
-        font-weight: 800;
         justify-content: center;
         align-items: center;
         flex-direction: row;
@@ -435,7 +441,9 @@ onMounted(async () => {
         justify-content: space-between;
         align-items: flex-start;
         flex-direction: row;
-        color: #efba31;
+        color: #873d00;
+        font-weight: 500;
+        font-size: 18px;
 
         p {
             font-size: 12px;
@@ -448,14 +456,15 @@ onMounted(async () => {
         justify-content: space-between;
         align-items: flex-start;
         flex-direction: row;
+        padding-bottom: 10px;
 
         .my-money {
             /* width: calc((100% - 24px) / 2); */
             width: 100%;
-            color: #efba31;
-            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.831);
-            font-size: 40px;
-            font-weight: 800;
+            color: #c17700;
+            font-size: 30px;
+            font-weight: 900;
+            font-style: bold;
             line-height: 1;
             left: 0;
             letter-spacing: 2px;
@@ -468,7 +477,7 @@ onMounted(async () => {
 
             .refresh {
                 padding-right: 12px;
-                padding-top: 8px;
+                padding-bottom: 10px;
             }
         }
     }

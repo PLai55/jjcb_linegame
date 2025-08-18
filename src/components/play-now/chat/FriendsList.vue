@@ -10,12 +10,17 @@ import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
+import { previousDay } from 'date-fns';
 
 const { getAvatar } = useAvatarStore();
 
 const props = defineProps({
     navigateToPage: Function,
-    setReturnable: Function
+    setReturnable: Function,
+    location: {
+        type: String,
+        default: 'lobby'
+    }
 });
 
 const emit = defineEmits(['startPrivateChat', 'openPopupMidair']);
@@ -41,9 +46,26 @@ const isPrivateChatEnabled = computed(() => {
 
 // 開始私聊
 const startPrivateChat = async (friend) => {
+    if (props.location === 'myProfile') {
+        props.navigateToPage({
+            title: '聊天',
+            content: defineAsyncComponent(
+                () => import('@/components/play-now/chat/Chat.vue')
+            ),
+            pageData: friend
+        });
+        props.setReturnable(true);
+    }
     if (!isPrivateChatEnabled.value) {
         await showReminder('VIP等級不足').then(() => {
-            emit('openPopupMidair');
+            emit(
+                'openPopupMidair',
+                'VIP',
+                defineAsyncComponent(
+                    () => import('@/components/play-now/vip/VipInfo.vue')
+                ),
+                null
+            );
         });
         return;
     }
@@ -96,11 +118,12 @@ onMounted(async () => {
 
 <template>
     <div class="content">
-        <div class="flex justify-end py-2">
+        <div class="flex justify-end pb-4">
             <GenericBtn
                 size="small"
-                color="green"
+                :color="'newLightGreen'"
                 text="加好友"
+                :is-border-exist="true"
                 :btn-fn="() => openPopup(AddFriendPopup)"
             />
         </div>
@@ -111,7 +134,7 @@ onMounted(async () => {
             @click="closeUserOptions"
         >
             <template v-if="newFriendList.length">
-                <p class="font-bold py-1 text-stone-800 bg-gray-400">
+                <p class="font-bold py-1 text-white bg-[#D77A68]">
                     新的好友邀請
                 </p>
                 <div class="px-3">
@@ -130,11 +153,11 @@ onMounted(async () => {
                                 alt="avatar"
                                 class="w-12 h-12 rounded-full mr-2 object-cover"
                             />
-                            <div class="">
-                                <div class="font-bold">
+                            <div>
+                                <div class="font-bold text-[#333333]">
                                     {{ friend.friend_nickname || '暱稱' }}
                                 </div>
-                                <div class="text-xs text-gray-400">
+                                <div class="text-xs vip-level-title">
                                     VIP {{ friend.friend_vip || 0 }}
                                 </div>
                             </div>
@@ -142,14 +165,14 @@ onMounted(async () => {
                         <div class="ml-auto flex gap-x-2">
                             <button
                                 type="button"
-                                class="bg-green-500 text-white px-3 py-1 rounded-lg"
+                                class="bg-gradient-to-b from-[#05B974] to-[#00894E] text-white px-5 py-1 rounded-[100px]"
                                 @click="confrimFriend(friend)"
                             >
                                 確認
                             </button>
                             <button
                                 type="button"
-                                class="bg-red-500 text-whitep px-3 py-1 rounded-lg"
+                                class="bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] text-whitep px-5 py-1 rounded-[100px]"
                                 @click="removeFriend(friend)"
                             >
                                 刪除
@@ -159,9 +182,7 @@ onMounted(async () => {
                 </div>
             </template>
             <template v-if="approvedFriendList.length">
-                <p class="font-bold py-1 text-stone-800 bg-gray-400">
-                    好友列表
-                </p>
+                <p class="font-bold py-1 text-white bg-[#A59A91]">好友列表</p>
                 <div class="px-1">
                     <div
                         v-for="friend in approvedFriendList"
@@ -186,11 +207,13 @@ onMounted(async () => {
                                     class="w-12 h-12 rounded-full mr-2 object-cover"
                                 />
                                 <div class="">
-                                    <div class="font-bold">
+                                    <div class="font-bold text-[#333333]">
                                         {{ friend.friend_nickname }}
                                     </div>
-                                    <div class="text-xs text-gray-400">
-                                        VIP {{ friend.friend_vip }}
+                                    <div
+                                        class="text-xs font-black vip-level-title"
+                                    >
+                                        VIP{{ friend.friend_vip }}
                                     </div>
                                 </div>
                             </div>
@@ -199,10 +222,10 @@ onMounted(async () => {
                                     showPopupMenu &&
                                     activeIndex === friend.friend_user_seq_id
                                 "
-                                class="flex flex-col items-center w-20 bg-white absolute left-0 top-14 rounded shadow-lg z-20"
+                                class="flex flex-col items-center w-20 bg-white absolute left-0 top-12 rounded shadow-lg z-20 text-transparent bg-clip-text"
                             >
                                 <button
-                                    class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                    class="w-full px-4 py-2 text-sm bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
                                     type="button"
                                     @click="startPrivateChat(friend)"
                                 >
@@ -217,7 +240,7 @@ onMounted(async () => {
                                         friend.state ===
                                             constant.FriendState.Approved
                                     "
-                                    class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                    class="w-full px-4 py-2 text-sm hover:bg-gray-100 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
                                     type="button"
                                     @click="goSendGiftPage(friend)"
                                 >
@@ -231,12 +254,12 @@ onMounted(async () => {
                                     friend.state ===
                                     constant.FriendState.WaitToBeConfirm
                                 "
-                                class="text-sm text-gray-400 ml-auto"
+                                class="text-sm text-[#7D523D] ml-auto"
                             >
                                 等待對方確認
                             </span>
                             <button
-                                class="ml-auto bg-red-500 text-white px-2 py-1 rounded"
+                                class="ml-auto bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] px-6 py-2 rounded-[100px] text-white"
                                 type="button"
                                 @click.stop="removeFriend(friend)"
                             >
@@ -247,6 +270,20 @@ onMounted(async () => {
                 </div>
             </template>
         </div>
-        <div v-else class="text-white">目前沒有好友</div>
+        <div v-else class="text-[#333333]">目前沒有好友</div>
     </div>
 </template>
+<style scoped>
+.vip-level-title {
+    letter-spacing: normal;
+    font-size: 14px;
+    font-weight: 900;
+    text-align: start;
+    background: linear-gradient(to bottom, #ce7d36, #884900);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* 可選的支援其他瀏覽器（非必要） */
+    background-clip: text;
+    color: transparent;
+}
+</style>

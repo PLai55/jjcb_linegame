@@ -118,7 +118,7 @@ onMounted(async () => {
         <!-- 公告 -->
         <div
             v-if="activeTab === 1"
-            class="flex flex-row items-start justify-between bulletin content"
+            class="flex flex-row items-center justify-between bulletin content"
         >
             <div class="menu-left">
                 <div
@@ -130,8 +130,7 @@ onMounted(async () => {
                     <div
                         class="text"
                         :class="{
-                            ' text-yellow-400 font-semibold text-shadow-md':
-                                index === selectedMenu
+                            ' text-black font-semibold': index === selectedMenu
                         }"
                     >
                         {{ item.title }}
@@ -139,7 +138,7 @@ onMounted(async () => {
                 </div>
             </div>
             <div
-                class="flex-1 text-white text-left px-2 overflow-y-auto h-full"
+                class="flex-1 text-[#7D523D] text-left px-2 overflow-y-auto h-full"
                 v-if="
                     announcementsList.length && announcementsList[selectedMenu]
                 "
@@ -187,7 +186,6 @@ onMounted(async () => {
                     color: #ffffff;
                     font-size: 18px;
                     font-weight: 800;
-                    text-shadow: none;
                     text-align: left;
                     line-height: 1;
                     margin: 0;
@@ -242,7 +240,7 @@ onMounted(async () => {
 
     .bulletin {
         .menu-left {
-            width: 35%;
+            width: 50%;
             height: 100%;
             padding: 8px 8px 48px 8px;
             font-size: 12px;
@@ -254,21 +252,14 @@ onMounted(async () => {
                 padding: 8px;
                 min-height: 48px;
                 display: flex;
-                justify-content: flex-start;
+                justify-content: center;
                 align-items: center;
                 flex-direction: row;
             }
 
             .active {
                 color: #ffffff;
-                font-weight: 800;
-                font-stretch: 90%;
-                border-radius: 8px;
-                -webkit-backdrop-filter: blur(2px);
-                backdrop-filter: blur(2px);
-                box-shadow:
-                    inset 0px 0px 8px 0 rgb(255, 209, 209),
-                    inset 0px 0px 5px 0 rgb(255, 255, 255);
+                font-weight: 400;
             }
         }
 
@@ -278,7 +269,8 @@ onMounted(async () => {
             text-align: left;
 
             .text {
-                color: #ffffff;
+                color: #000;
+                font-size: 20px;
             }
         }
     }
@@ -288,7 +280,6 @@ onMounted(async () => {
         font-weight: normal;
         margin-top: 0px;
         margin-bottom: 0px;
-        text-shadow: none;
     }
 
     :deep(p) {
@@ -296,7 +287,6 @@ onMounted(async () => {
         margin-bottom: 4px;
         min-height: 4px;
         word-break: break-word;
-        text-shadow: none;
     }
 }
 /* 滾動條 */

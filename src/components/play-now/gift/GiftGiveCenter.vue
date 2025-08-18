@@ -70,11 +70,11 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full h-70dvh overflow-y-scroll px-1.5 text-gray-200 text-[13px] pb-4"
+        class="w-full mt-6 h-70dvh overflow-y-scroll px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
     >
         <div v-if="myGivenGiftList.length">
             <div
-                class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
+                class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between font-extrabold"
             >
                 <div class="flex-1 basis-5">時間</div>
                 <div class="flex-1 basis-10">暱稱</div>
@@ -93,8 +93,11 @@ onMounted(async () => {
                 <div class="flex-1 basis-10">
                     {{ formatWithCommas(item.amount, 0) }}
                 </div>
-                <div class="flex-1">
-                    <span v-if="item.status === constant.GiftState.Pending">
+                <div class="flex-1 text-[13px]">
+                    <span
+                        class="text-sm bg-gradient-to-b from-[#DE853C] to-[#982300] px-4 py-2 rounded-[100px] text-white"
+                        v-if="item.status === constant.GiftState.Pending"
+                    >
                         待玩家接收
                     </span>
                     <button
@@ -103,7 +106,7 @@ onMounted(async () => {
                             item.status === constant.GiftState.Expired
                         "
                         type="button"
-                        class="text-sm bg-gradient-yellow px-2 py-1 text-coffee rounded-full"
+                        class="text-sm bg-gradient-to-b from-[#DE853C] to-[#982300] px-4 py-2 rounded-[100px] text-white"
                         @click="confirmRecover(item.id)"
                     >
                         收回
@@ -118,7 +121,7 @@ onMounted(async () => {
             </div>
         </div>
         <div v-else class="h-full flex justify-center items-center">
-            <span class="mb-20">目前尚未有紀錄</span>
+            <span class="mb-20 text-[#7D523D]">目前尚未有紀錄</span>
         </div>
     </div>
 </template>
@@ -133,7 +136,12 @@ onMounted(async () => {
         width: 100%;
         height: 1.5px;
         bottom: 0;
-        background-color: #fff;
+        background-image: linear-gradient(
+            to right,
+            #d3c89700,
+            #c19b87,
+            #fffae200
+        );
     }
 }
 </style>

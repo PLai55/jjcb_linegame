@@ -8,7 +8,7 @@ const props = defineProps({
 <template>
     <div>
         <div
-            class="flex flex-row justify-between"
+            class="flex flex-row justify-between mb-5"
             :style="
                 !hideBuyBtn ? {} : { paddingLeft: '20px', paddingRight: '20px' }
             "
@@ -36,10 +36,10 @@ const props = defineProps({
 <style scoped>
 .title {
     display: inline-block;
-    background-color: #6d906f;
+    background-color: #ae7a42;
     color: white;
-    border-radius: 100px;
-    box-shadow: 0px 2px 0px #cdbb42;
+    border-radius: 33px;
+    box-shadow: inset 0px 2px 3px 0 rgba(0, 0, 0, 0.25);
 }
 
 /* 基礎樣式 (手機版) */

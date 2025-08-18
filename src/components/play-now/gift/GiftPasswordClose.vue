@@ -38,8 +38,8 @@ const confirm = async () => {
 </script>
 <template>
     <div class="flex flex-col gap-1">
-        <div class="my-5 w-2/3 mx-auto">
-            <p class="pb-2">請輸入贈禮密碼</p>
+        <div class="my-2 w-2/3 mx-auto">
+            <p class="pb-2 text-[#7D523D]">請輸入贈禮密碼</p>
             <input
                 type="password"
                 v-model="password"
@@ -48,9 +48,10 @@ const confirm = async () => {
         </div>
         <GenericBtn
             class="mt-2"
-            color="green"
-            size="mini"
+            :color="'newCoffee'"
+            :size="'normal'"
             text="確定"
+            :is-platinum-btn="true"
             :btn-fn="confirm"
         />
     </div>
@@ -71,15 +72,16 @@ const confirm = async () => {
 
 input {
     flex: 1 1 60%;
-    background-color: #d5c1e4;
+    background-color: #fff;
     border-radius: 5px;
     padding: 10px 20px;
-    color: #826c8c;
+    margin-top: 10px;
+    color: #000;
     width: 100%;
-    outline: 1px solid #a888b4;
+    outline: 1px solid #c59d87;
     text-align: left;
     &::placeholder {
-        color: #826c8c;
+        color: #999999;
     }
 }
 

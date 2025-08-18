@@ -175,13 +175,15 @@ watch(
     <BasePopup :title="'信件'" v-model="isOpen" :withCloseUI="true">
         <template #content>
             <div class="px-4 text-white">
-                <div class="text-center font-bold">{{ mailItem.title }}</div>
-                <span class="text-gray-500 text-sm">
+                <div class="text-center font-bold text-[#333333]">
+                    {{ mailItem.title }}
+                </div>
+                <div class="text-sm text-center text-[#7D523D] mt-3">
                     {{ mailItem.createTime }}
-                </span>
+                </div>
                 <Divider />
                 <p
-                    class="text-sm break-words min-h-full max-h-72 overflow-y-auto"
+                    class="text-sm break-words min-h-full max-h-72 overflow-y-auto text-[#333333] text-center"
                     v-html="mailItem.content"
                 ></p>
                 <Divider />
@@ -196,15 +198,15 @@ watch(
                         }"
                     >
                         <img
-                            class="border-2 p-0.5 border-gray-400 w-10 h-10 relative"
+                            class="border-2 p-0.5 border-[#C69F89] w-10 h-10 relative"
                             :src="item.icon"
                             alt=""
                         />
                         <span
                             :class="[
                                 mailItem.isRecive
-                                    ? 'text-gray-800'
-                                    : 'text-white'
+                                    ? 'text-[#999999]'
+                                    : 'text-[#7D523D]'
                             ]"
                         >
                             {{ formatWithCommas(item.amount, 0) }}
@@ -221,14 +223,16 @@ watch(
                     v-if="hasAttacheds(mailItem) && !mailItem.isRecive"
                     :size="'small'"
                     :text="'領取'"
-                    :color="'green'"
+                    :color="'newLightGreen'"
+                    :is-border-exist="true"
                     :btn-fn="confirmReceiveAttcheds"
                 />
                 <GenericBtn
                     v-else
                     :size="'small'"
                     :text="'刪除'"
-                    :color="'red'"
+                    :color="'newRed'"
+                    :is-platinum-btn="true"
                     :btn-fn="confirmDelete"
                 />
             </div>

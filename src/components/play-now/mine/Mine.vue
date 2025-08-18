@@ -103,25 +103,23 @@ watch(
             subMenuBtnSound.currentTime = 0;
             subMenuBtnSound.play();
         }
-
-        // 切換頁籤時，一律先顯示 Loading 動畫
-        loading.value = true;
+        if (newVal === 0) {
+            loading.value = true;
+            // 加載完成，立即隱藏 Loading 動畫
+            if (isLoaded.value) {
+                setTimeout(() => {
+                    loading.value = false;
+                }, 500);
+            }
+        }
         // 根據 tab 註冊
         register(newVal);
-
         activeTab.value = newVal;
-
-        // 加載完成，立即隱藏 Loading 動畫
-        if (isLoaded.value) {
-            setTimeout(() => {
-                loading.value = false;
-            }, 500);
-        }
     }
 );
 
-watch(isLoaded, (newValue) => {
-    if (newValue) {
+watch(isLoaded, (newVal) => {
+    if (newVal) {
         setTimeout(() => {
             loading.value = false;
         }, 700); // 強制顯示 Loading 動畫，至少播放 700 毫秒
@@ -147,15 +145,16 @@ onMounted(async () => {
 
                 <!-- 登入及刪除 -->
                 <div
-                    class="flex justify-center items-center flex-row mt-6 gap-6"
+                    class="flex justify-center items-center flex-row mt-2 gap-6"
                 >
                     <div>
                         <GenericBtn
-                            :size="`small`"
+                            :size="`normal`"
                             :text="`登出`"
-                            :color="`goldBorderPurple`"
+                            :color="`newBrown`"
                             :borderColor="`#f4b63f`"
                             :btnFn="handleLogout"
+                            :is-platinum-btn="true"
                         />
                     </div>
                 </div>
@@ -164,12 +163,15 @@ onMounted(async () => {
                 <FriendsList
                     @componentLoaded="setChildLoaded('FriendsList')"
                     @openPopupMidair="openPopupMidair"
+                    :location="'myProfile'"
+                    :navigateToPage="props.navigateToPage"
+                    :setReturnable="props.setReturnable"
                 />
             </div>
             <div v-else-if="activeTab === 2">
                 <Mail @openPopupMidair="openPopupMidair" />
             </div>
-            <div v-else-if="activeTab === 3">
+            <div v-else-if="activeTab === 3" class="pt-2">
                 <GameLog
                     v-if="currentLog === 0"
                     @openPopupMidair="openPopupMidair"

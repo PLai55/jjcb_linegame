@@ -4,7 +4,7 @@ import { createApp, h, nextTick, ref } from 'vue';
 export function useReminderPopup() {
     let currentApp = null;
     let currentContainer = null;
-    
+
     // 顯示提醒彈窗
     function showReminder(content, options = {}) {
         return new Promise((resolve, reject) => {
@@ -50,7 +50,9 @@ export function useReminderPopup() {
                             'onUpdate:modelValue': closePopup,
                             onAfterLeave: handleAfterLeave,
                             onConfirm: handleConfirm,
-                            onCancel: options.showCancel ? handleCancel : undefined,
+                            onCancel: options.showCancel
+                                ? handleCancel
+                                : undefined,
                             title: options.title || '溫馨提醒',
                             content: content,
                             showCancel: options.showCancel || false,

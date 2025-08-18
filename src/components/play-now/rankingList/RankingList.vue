@@ -175,7 +175,7 @@ onUnmounted(() => {
 </script>
 <template>
     <div
-        class="flex flex-col gap-y-2 px-4 max-h-[80dvh] pb-20 overflow-y-scroll"
+        class="flex flex-col gap-y-2 px-8 max-h-[80dvh] pb-20 overflow-y-scroll text-[#333333]"
     >
         <!-- 剩餘時間 -->
         <div
@@ -188,7 +188,7 @@ onUnmounted(() => {
         >
             <span
                 v-if="activeTabProp !== constant.RankListTab.Rich"
-                class="tracking-widest text-white"
+                class="tracking-widest font-bold"
             >
                 剩餘：{{ activeWeek.label === '本週' ? week : '已結算' }}
             </span>

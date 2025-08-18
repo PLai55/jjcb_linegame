@@ -106,7 +106,6 @@ watch(
 </script>
 
 <template>
-    <!-- Mask -->
     <div
         v-if="isOpen"
         class="w-full h-dvh fixed inset-0 z-30 m-auto flex flex-col items-center justify-center text-center backdrop-blur-[5px] bg-[rgba(69,34,1,0.16)] text-gray-200"
@@ -115,13 +114,13 @@ watch(
             <Transition enter-active-class="animate__animated animate__zoomIn">
                 <div
                     v-show="contentInAnimate"
-                    :class="`popup w-[83%] h-fit max-w-[430px] bg-[#5c4264] p-2 ${titleComponent ? 'pt-5 pb-5' : ''}  `"
+                    :class="`popup w-[95%] h-fit max-w-[430px] p-2 ${titleComponent ? 'pt-5 pb-5' : ''}  `"
                 >
                     <!-- Popup 標題 -->
                     <div v-if="titleComponent" class="popup-header">
                         <div
                             v-if="!isTitleArray"
-                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row absolute left-[50%] top-[-22px] z-10 transform translate-x-[-50%] translate-y-[0] rounded-full"
+                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row"
                         >
                             <div class="title-wrapper p-5">
                                 <span
@@ -134,11 +133,11 @@ watch(
                         </div>
                         <div
                             v-else-if="titleComponentComputed"
-                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row absolute left-[50%] top-[-22px] z-10 transform translate-x-[-50%] translate-y-[0] rounded-full"
+                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row rounded-full mb-4"
                         >
                             <div class="title-wrapper p-5">
                                 <span
-                                    class="font-black tracking-wider"
+                                    class="text-[22px] tracking-wider font-bold"
                                     :class="textClass"
                                 >
                                     {{ titleComponent[0] }}
@@ -194,12 +193,12 @@ watch(
                     >
                         <div
                             v-show="!closeBtnOutAnimate"
-                            class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
+                            class="btn-close w-[50px] h-[50px] mt-5 mb-[70px] mx-10 flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
                             <button @click="closePopup">
                                 <X
                                     :stroke-width="4"
-                                    class="w-[24px] h-[24px] text-[#7f3f02]"
+                                    class="w-8 h-8 text-white"
                                 />
                             </button>
                         </div>
@@ -225,25 +224,11 @@ watch(
     &::-webkit-scrollbar {
         display: none;
     }
-
-    /* &::-webkit-scrollbar {
-        height: 4px;
-        width: 7px;
-    }
-    &::-webkit-scrollbar-track {
-        background-color: transparent;
-        margin: 20px;
-    }
-    &::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        width: 4px;
-        background-color: #b199a6;
-    } */
 }
 
 .popup {
-    border-image: url(@/assets/images/play-now/popup-frame.webp) 50
-        fill/38px/8px;
+    border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
+        50 fill/38px/8px;
     display: inline-block;
     position: relative;
     margin: 0 auto;
@@ -259,13 +244,11 @@ watch(
     }
 
     .normal span {
-        padding: 10px 20px;
+        padding: 10px 30px;
         height: 28px;
-        border-radius: 100px;
-        box-shadow:
-            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247),
-            inset -2px -2px 1px 0 #56405b;
-        background-color: #8a6691;
+        border-radius: 8px;
+        box-shadow: 0, 2px, 5px, 0, rgba(0, 0, 0, 0.2);
+        background-image: linear-gradient(to bottom, #c69f88, #b48069);
     }
 
     .active {
@@ -275,12 +258,10 @@ watch(
 
     .active span {
         height: 28px;
-        padding: 10px 20px;
-        border-radius: 100px;
-        box-shadow:
-            inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
-            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
-        background-color: #413243;
+        padding: 10px 30px;
+        border-radius: 8px;
+        box-shadow: 0, 2px, 5px, 0, rgba(0, 0, 0, 0.2);
+        background-image: linear-gradient(to bottom, #4c2615, #ac692e);
     }
 
     .title-wrapper {
@@ -290,25 +271,20 @@ watch(
         justify-content: center;
         align-items: center;
         flex-direction: row;
-        background-color: #935eaa;
+        background-image: linear-gradient(
+            to right,
+            #fbf7f200 0%,
+            #ffd889 50%,
+            #fbf7f200 100%
+        );
         border-radius: 100px;
         span {
-            background: linear-gradient(0deg, #e7c761 0%, #ffffff 100%);
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            white-space: nowrap;
-        }
-        position: relative;
-
-        &::after {
-            content: '';
-            position: absolute;
-            width: 98%;
-            height: 94%;
-            border-radius: 1000px;
-            border-color: #da90b7;
-            border-width: 1px;
+            color: #513225;
         }
     }
+}
+.btn-close {
+    background-image: linear-gradient(to bottom, #ca3045, #990000);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 </style>

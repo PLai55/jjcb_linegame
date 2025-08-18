@@ -26,16 +26,6 @@ const startPrivateChat = (user) => {
     activeTab.value = 1; // 切換到私訊頁
 };
 
-const showVIPInfo = () => {
-    emit(
-        'openPopupMidair',
-        'VIP',
-        defineAsyncComponent(
-            () => import('@/components/play-now/vip/VipInfo.vue')
-        )
-    );
-};
-
 async function connectToChat() {
     showLoading();
     try {
@@ -74,7 +64,7 @@ onMounted(() => {
         <div v-if="activeTab !== 2" class="w-full flex justify-center">
             <span
                 v-if="chatStore.isConnected"
-                class="block w-full bg-white text-coffee p-2 rounded-lg"
+                class="block w-full bg-[#FFE7C4] text-[#333333] p-2 rounded-[8px] font-medium"
             >
                 已連線
             </span>
@@ -85,7 +75,7 @@ onMounted(() => {
                 <span class="text-red-500">連線失敗</span>
                 <button
                     type="button"
-                    class="bg-green-500 text-white rounded-lg p-1 absolute right-1"
+                    class="bg-green-500 text-white rounded-[100px] py-[5px] px-[10px] absolute right-1"
                     @click="connectToChat"
                 >
                     重新連線
@@ -111,7 +101,7 @@ onMounted(() => {
             :navigateToPage="props.navigateToPage"
             :setReturnable="props.setReturnable"
             @startPrivateChat="startPrivateChat"
-            @openPopupMidair="showVIPInfo"
+            :location="'chat'"
         />
     </div>
 </template>

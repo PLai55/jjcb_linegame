@@ -19,10 +19,10 @@ const activeBox = computed(() => {
 </script>
 <template>
     <div
-        class="background overflow-x-auto p-2.5 flex border text-white border-white rounded-lg h-[100px] text-[13px]"
+        class="background overflow-x-auto px-4 py-2 flex gap-1 text-white border-whit\ rounded-lg h-[100px] text-[13px]"
         :class="activeBox"
     >
-        <div class="sticky left-0 background max-w-16 place-content-center">
+        <div class="sticky left-0 max-w-16 place-content-center">
             <img :src="props.image" class="w-full p-0 pr-3" />
         </div>
         <ul class="h-full flex flex-col flex-wrap justify-start items-start">
@@ -59,16 +59,18 @@ const activeBox = computed(() => {
 </template>
 <style scoped>
 .active {
-    box-shadow: inset 0 0 10px 0 #fff;
+    box-shadow: inset 0 0 10px 0 #fb9f7e;
 }
 .background {
-    background-image: linear-gradient(to top, #4d3754, #563d5d);
+    background-color: white;
+    border: 1px solid #b37d66;
 }
 ul {
     li {
-        margin-right: 4px;
+        color: #333333;
+        margin-right: 20px;
         span {
-            color: #f4b63f;
+            color: #fb9f7e;
         }
     }
 }

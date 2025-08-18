@@ -70,7 +70,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full h-70dvh pb-4 overflow-y-scroll text-gray-200 text-[13px]"
+        class="w-full mt-6 h-70dvh overflow-y-scroll px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
     >
         <div v-if="myReceivedGiftList.length">
             <div
@@ -84,7 +84,7 @@ onMounted(async () => {
             <div
                 v-for="(item, index) in myReceivedGiftList"
                 :key="index"
-                class="mb-1 w-[90%] text-center mx-auto flex items-center justify-between"
+                class="mb-1 w-[90%] text-center mx-auto flex items-center justify-between text-[#7D523D]"
             >
                 <div class="flex-1 basis-5">
                     {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
@@ -97,7 +97,7 @@ onMounted(async () => {
                     <button
                         v-if="item.status === 'pending'"
                         type="button"
-                        class="text-sm bg-gradient-yellow p-1 text-coffee rounded-full"
+                        class="text-sm bg-linear-to-b from-[#DE853C] to-[#982300] p-1 rounded-[100px]"
                         @click="confirmReceive(item.id)"
                     >
                         待接收
@@ -116,7 +116,7 @@ onMounted(async () => {
             </div>
         </div>
         <div class="h-full flex justify-center items-center" v-else>
-            <span class="mb-20">目前尚未有紀錄</span>
+            <span class="mb-20 text-[#999999]">目前尚未有紀錄</span>
         </div>
     </div>
 </template>
@@ -134,7 +134,12 @@ onMounted(async () => {
         width: 100%;
         height: 1.5px;
         bottom: 0;
-        background-color: #fff;
+        background-image: linear-gradient(
+            to right,
+            #d3c89700,
+            #c19b87,
+            #fffae200
+        );
     }
 }
 </style>

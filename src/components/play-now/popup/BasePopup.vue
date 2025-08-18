@@ -50,6 +50,7 @@ watch(
 
 <template>
     <Teleport to="body">
+        <!-- 白金版 -->
         <Transition name="fade" @after-leave="$emit('afterLeave')">
             <div
                 v-if="visible"
@@ -65,16 +66,18 @@ watch(
         >
             <div
                 v-if="visible"
-                class="popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 h-fit m-auto"
+                class="platinum-popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 h-fit m-auto py-3"
             >
-                <div class="relative mb-10">
+                <div class="flex justify-center my-5">
                     <div
-                        class="popup-header absolute -top-6 left-1/2 -translate-x-1/2 w-2/3 flex justify-center items-center"
+                        class="platinum-popup-header w-2/3 flex justify-center items-center"
                     >
                         <div
-                            class="title-wrapper flex gap-x-1 items-center justify-center"
+                            class="platinum-title-wrapper flex gap-x-1 items-center justify-center"
                         >
-                            <span class="font-black tracking-wider py-2">
+                            <span
+                                class="font-[#513225] tracking-wider py-2 font-semibold text-[20px]"
+                            >
                                 {{ title }}
                             </span>
                             <slot name="icon"></slot>
@@ -99,13 +102,10 @@ watch(
                 >
                     <div
                         v-show="!closeBtnOutAnimate"
-                        class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
+                        class="platinum-btn-close w-[60px] h-[60px] mt-0 mb-[70px] mx-2 flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
                     >
                         <button type="button" @click="closePopup">
-                            <X
-                                :stroke-width="4"
-                                class="w-[24px] h-[24px] text-[#7f3f02]"
-                            />
+                            <X :stroke-width="4" class="w-8 h-8 text-white" />
                         </button>
                     </div>
                 </Transition>
@@ -130,9 +130,9 @@ watch(
 
 /* 進場動畫 */
 .popup {
-    border-image: url(@/assets/images/play-now/popup-frame.webp) 50
+    width: 90%;
+    border-image: url(@/assets/images/play-now/platinum-popup-frame.png) 50
         fill/38px/11px;
-    background-color: #5c4264;
 }
 
 .popup-header .normal {
@@ -186,5 +186,22 @@ watch(
     border-radius: 1000px;
     border-color: #da90b7;
     border-width: 1px;
+}
+
+/* 白金版 */
+
+.platinum-popup {
+    width: 90%;
+    border-image: url(@/assets/images/play-now/platinum-popup-frame.png) 50
+        fill/38px/11px;
+}
+.platinum-popup-header {
+    width: 270px;
+    background-image: linear-gradient(90deg, #fdfbf9, #ffe7c2, #fdfbf9);
+}
+
+.platinum-btn-close {
+    background-image: linear-gradient(to bottom, #ca3045, #990000);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 </style>

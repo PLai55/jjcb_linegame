@@ -71,22 +71,22 @@ async function modifyNickName() {
     >
         <template #content>
             <div class="flex flex-col items-center">
-                <div class="relative flex items-center">
+                <div class="relative flex items-center border-[#8C533A]">
                     <input
                         type="text"
                         v-model.trim="newNickName"
-                        class="p-1 rounded-md text-center w-full"
+                        class="py-1 px-3 text-center w-full rounded-[100px] border-[#8C533A] border-[1px] focus:outline-[#F16327]"
                         minlength="2"
                         maxlength="12"
                         placeholder="請輸入新暱稱"
                     />
                     <X
-                        :size="24"
-                        class="absolute right-1 text-white bg-gray-500 p-1 rounded-full cursor-pointer"
+                        :size="22"
+                        class="absolute right-2 text-white bg-[#999999] p-1 rounded-full cursor-pointer"
                         @click="newNickName = ''"
                     />
                 </div>
-                <p class="text-white font-bold py-4 text-center">
+                <p class="font-semibold py-3 text-center text-[#666666]">
                     暱稱可免費修改一次
                     <br />
                     限2~6字中文、或2~12位英數字
@@ -94,10 +94,11 @@ async function modifyNickName() {
             </div>
         </template>
         <template #footer>
-            <div class="flex justify-center py-4">
+            <div class="flex justify-center py-4 mb-2">
                 <GenericBtn
                     size="small"
-                    color="green"
+                    color="yellow"
+                    :is-platinum-btn="true"
                     text="確定"
                     @click="modifyNickName"
                     :btn-fn="() => {}"

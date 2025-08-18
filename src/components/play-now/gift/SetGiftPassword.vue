@@ -141,7 +141,7 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
 });
 </script>
 <template>
-    <form class="text-sm flex flex-col gap-1">
+    <form class="text-sm flex flex-col gap-1 text-[#7D523D] font-medium">
         <div class="element mt-8">
             <div>設定贈禮密碼：</div>
             <input
@@ -183,11 +183,13 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
         </div>
         <div class="flex px-2 justify-end">
             <GenericBtn
-                color="purple"
-                size="mini"
+                color="newRed"
+                :size="'small'"
                 :text="btnText"
+                :is-platinum-btn="true"
                 :btn-fn="sendVerificationCode"
                 :disabled="countdown > 0"
+                :is-border-exist="true"
             />
         </div>
         <ul class="flex flex-col mt-2 text-left list-decimal px-10">
@@ -198,10 +200,12 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
         </ul>
         <GenericBtn
             class="mt-2"
-            color="green"
-            size="mini"
+            color="newCoffee"
+            :size="'normal'"
             text="確定"
             :btn-fn="confirm"
+            :is-platinum-btn="true"
+            :is-border-exist="true"
             :disabled="!!passwordError || verificationCode === ''"
         />
     </form>
@@ -223,25 +227,25 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
 
 input {
     flex: 1 1 60%;
-    background-color: #d5c1e4;
-    border-radius: 5px;
-    padding: 10px 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 10px 15px;
     color: #826c8c;
     width: 100%;
-    outline: 1px solid #a888b4;
+    outline: 1px solid #c59d87;
     text-align: left;
 
     &::placeholder {
-        color: #826c8c;
+        color: #999999;
     }
 }
 
 .element {
     display: flex;
+    margin-bottom: 10px;
     padding-left: 10px;
     padding-right: 10px;
     align-items: center;
-
     /* 第一個div靠左 */
     & > div:nth-child(1) {
         flex: 1 1 20%;

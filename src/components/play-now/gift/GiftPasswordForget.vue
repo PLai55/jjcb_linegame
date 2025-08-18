@@ -100,7 +100,7 @@ const confirm = async () => {
 <template>
     <div class="text-sm">
         <form action="" class="content-wrapper flex flex-col gap-y-2">
-            <div class="text-base">請輸入簡訊驗證碼</div>
+            <div class="text-base text-[#7D523D]">請輸入簡訊驗證碼</div>
             <div class="flex px-5 mt-5 gap-4 justify-end">
                 <input
                     inputmode="numeric"
@@ -110,11 +110,12 @@ const confirm = async () => {
                     placeholder="請輸入驗證碼"
                 />
                 <GenericBtn
-                    color="purple"
+                    :color="'newRed'"
                     size="mini"
                     :text="btnText"
                     :btn-fn="sendVerificationCode"
                     :disabled="countdown > 0"
+                    v-bind:is-platinum-btn="true"
                 />
             </div>
             <div class="element">
@@ -150,10 +151,11 @@ const confirm = async () => {
         </form>
         <GenericBtn
             class="mt-10"
-            color="green"
-            size="mini"
+            :color="'newCoffee'"
+            size="normal"
             text="確定"
             :btn-fn="confirm"
+            :is-platinum-btn="true"
             :disabled="!!passwordError || verificationCode === ''"
         />
     </div>
@@ -174,15 +176,15 @@ const confirm = async () => {
 
 input {
     flex: 1 1 60%;
-    background-color: #d5c1e4;
+    background-color: #fff;
     border-radius: 5px;
     padding: 10px 20px;
-    color: #826c8c;
+    color: #000;
     width: 100%;
-    outline: 1px solid #a888b4;
+    outline: 1px solid #c59d87;
     text-align: left;
     &::placeholder {
-        color: #826c8c;
+        color: #999999;
     }
 }
 
@@ -191,6 +193,7 @@ input {
     padding-left: 10px;
     padding-right: 10px;
     align-items: center;
+    color: #7d523d;
     /* 第一個div靠左 */
     & > div:nth-child(1) {
         flex: 1 1 20%;

@@ -9,18 +9,16 @@
         .tab_button {
             -webkit-backdrop-filter: blur(1px);
             backdrop-filter: blur(1px);
-            box-shadow:
-                inset 2px 2px 1px 0 rgba(255, 255, 255, 0.147),
-                inset -2px -2px 1px 0 #68343f;
-            background-color: #a55365;
-            border-radius: 40px;
+            box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.2);
+            background-image: linear-gradient(to bottom, #c69f88, #b48069);
+            border-radius: 8px;
             @apply flex-1 w-3/4 p-2 border-none text-white cursor-pointer;
         }
         & .active {
             box-shadow:
                 inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
                 inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
-            background-color: #4b2b31;
+            background-image: linear-gradient(to bottom, #4c2615, #ac692e);
             @apply text-white;
         }
     }
@@ -38,10 +36,11 @@
     }
 
     .chat-container {
-        background-color: #522b33;
-        border-radius: 10px;
-        border: solid 1px #94639d;
+        background-color: #e5d5cb;
+        border: 1px solid #b37d66;
+        border-radius: 8px;
         scroll-behavior: smooth;
+        height: 85%;
         /* 隱藏滾動條但保持滾動功能 */
         scrollbar-width: none;
         /* Firefox */
@@ -52,24 +51,21 @@
             display: none;
             /* Chrome, Safari and Opera */
         }
-        @apply overflow-y-auto flex flex-1 flex-col gap-y-1.5 h-full;
+        @apply overflow-y-auto flex flex-1 flex-col gap-y-1.5;
     }
     .input-box {
-        height: 140px;
+        height: 150px;
         padding: 0px 16px 0 16px;
-        background-image: linear-gradient(135deg, #ca6c90, #ca6c90);
-        box-shadow:
-            inset -3px -3px 7px rgba(0, 0, 0, 0.4),
-            inset 3px 3px 7px rgba(255, 255, 255, 0.4);
-        border-radius: 24px 24px 0 0;
+        background-image: linear-gradient(to bottom, #b89682, #835f49);
+        border-radius: 16px 16px 0 0;
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         flex-direction: row;
         position: fixed;
         bottom: 0;
-        left: -8px;
-        right: -8px;
+        left: 50%;
+        transform: translateX(-50%);
         z-index: 10;
     }
     .input-area {
@@ -77,24 +73,27 @@
         /* padding: 16px 20px 52px 20px; */
 
         input {
-            border: 1px solid #ca6c90;
-            color: #ca6c90;
+            border: 1px solid #7d523d;
+            color: #fff;
             border-radius: 20px;
-            background-color: #522b33;
+            background-color: #7d523d;
             @apply p-2 outline-none w-60 flex-1;
 
             &::placeholder {
-                color: #ca6c90;
+                color: #f1e4d6;
             }
         }
 
         button {
-            background-image: linear-gradient(135deg, #02ae82, #00d49d);
+            background-image: linear-gradient(to bottom, #05b974, #00894e);
             border-radius: 20px;
             @apply text-white px-4 py-2 border-none;
+            padding: 10px 25px;
+            box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.2);
 
             &:disabled {
-                background: #ccc;
+                padding: 10px 25px;
+                background: #818181;
                 @apply cursor-not-allowed;
             }
         }
@@ -109,9 +108,9 @@
     .divider {
         background-image: linear-gradient(
             90deg,
-            rgba(255, 209, 139, 0) 0%,
-            rgba(255, 209, 139, 1) 50%,
-            rgba(255, 209, 139, 0) 100%
+            #d3c89700 0%,
+            #c19b87 50%,
+            #fffae200 100%
         );
         @apply h-px my-2;
     }
@@ -133,19 +132,26 @@
     .game-icon {
         @apply cursor-pointer drop-shadow-xl rounded-3xl;
     }
-    .close-footer {
+    .platinum-close-footer {
         background-image: url(@/assets/images/play-now/close-footer.webp);
         background-size: 100% 100%;
         /* animation: fadeInUp 1s; */
 
+        /* animation: fadeInUp 1s; */
+
         .btn-close {
-            background-image: linear-gradient(135deg, #fafafa, #e9f0f4);
+            background-image: linear-gradient(to bottom, #ca3045, #990000);
             box-shadow:
                 0 8px 16px 0 rgba(69, 34, 1, 0.32),
                 inset -2px -4px 2px 0 rgba(127, 63, 2, 0.16),
                 inset 0 2px 1px 0 #fafafa;
             text-shadow: 1px 1px 0 #fff8e4;
         }
+    }
+    .platinum-close-footer,
+    .close-footer {
+        background-image: url(@/assets/images/play-now/platinum-close-footer.png);
+        background-size: 100% 100%;
     }
 
     .club-btn {
@@ -195,5 +201,43 @@
             1px -1px 0 #fff,
             -1px 1px 0 #fff,
             1px 1px 0 #fff;
+    }
+}
+
+.play-now-ranking-header {
+    border: none;
+    position: relative;
+    z-index: 0;
+    &::after,
+    &::before {
+        content: '';
+        width: 100%;
+        height: 2px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        background-image: linear-gradient(
+            to right,
+            #d3c89700,
+            #c19b87,
+            #fffae200
+        );
+    }
+    &::before {
+        bottom: 0;
+        top: unset;
+    }
+}
+.play-now-ranking-content {
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
     }
 }

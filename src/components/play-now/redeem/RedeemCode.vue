@@ -76,31 +76,46 @@ const submitRewardCode = async () => {
 </script>
 <template>
     <div class="flex flex-col items-center gap-8 mt-5 mb-5">
-        <div class="text-[18px]">請輸入兌換碼</div>
-        <input type="text" placeholder="輸入兌換碼" v-model="giftCode" />
+        <div class="redeem-code-title text-[18px] tex-[#7D523D]">
+            請輸入兌換碼
+        </div>
+        <input
+            type="text"
+            placeholder="輸入兌換碼"
+            v-model="giftCode"
+            class="focus:outline-[#F16327]"
+        />
 
         <GenericBtn
+            :size="'normal'"
+            :color="'newCoffee'"
             text="確定"
+            class="mt-4"
             :btn-fn="submitRewardCode"
-            color="green"
-            size="small"
+            :is-platinum-btn="true"
         />
     </div>
 </template>
 
 <style scoped>
+.redeem-code-title {
+    color: #7d523d;
+    font-size: 16px;
+    font-weight: 600;
+}
 input {
+    width: 60%;
     height: 40px;
     padding: 0 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    border: 1px solid #8c533a;
+    border-radius: 100px;
     box-sizing: border-box;
-    background-color: #d5c1e4;
+    background-color: #fff;
     text-align: center;
-    color: #877191;
+    color: #000;
     &::placeholder {
         text-align: center;
-        color: #877191;
+        color: #999999;
     }
 }
 </style>

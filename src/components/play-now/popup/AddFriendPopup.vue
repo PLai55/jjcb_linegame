@@ -79,12 +79,12 @@ watch(
 <template>
     <BasePopup :title="'新增好友'" v-model="isOpen" @close="isOpen = false">
         <template #content>
-            <div class="py-4">
+            <div class="pb-4 mt-2">
                 <div class="flex flex-col items-center gap-y-4 mb-8">
                     <div class="flex flex-col items-center">
                         <input
                             type="text"
-                            class="text-center px-4 py-2 rounded-md text-[#877191] bg-[#d5c1e4]"
+                            class="text-center px-4 py-2 text-[#877191] rounded-[8px] border-[#8C533A] focus:outline-[#F16327] border-[1px]"
                             placeholder="請輸入暱稱搜尋"
                             v-model.trim="searchName"
                         />
@@ -97,9 +97,11 @@ watch(
                     </div>
                     <GenericBtn
                         size="small"
-                        color="green"
+                        :color="'yellow'"
                         text="搜尋"
                         :btn-fn="searchUser"
+                        :is-border-exist="true"
+                        :is-platinum-Btn="true"
                     />
                 </div>
                 <div
@@ -108,39 +110,40 @@ watch(
                 >
                     <div v-for="u in searchList" :key="u.user_seq_id" class="">
                         <div class="flex justify-between items-center">
-                            <span class="font-bold text-white">
+                            <span class="font-bold text-[#333333]">
                                 {{ u.nickname }}
                             </span>
                             <span
                                 v-if="isAlreadyFriend(u.user_id)"
-                                class="text-white text-sm"
+                                class="text-[#999999] text-sm"
                             >
                                 已是好友
                             </span>
 
                             <span
                                 v-else-if="u.isSelf"
-                                class="text-white text-sm"
+                                class="text-[#333333] text-sm"
                             >
                                 自己
                             </span>
                             <span
                                 v-else-if="isWaitToBeConfirmFriend(u.user_id)"
-                                class="text-white text-sm"
+                                class="text-[#333333] text-sm"
                             >
                                 等待對方確認
                             </span>
                             <span
                                 v-else-if="isWaitConfirmFriend(u.user_id)"
-                                class="text-white text-sm"
+                                class="text-[#333333] text-sm"
                             >
                                 對方已發送邀請
                             </span>
                             <GenericBtn
                                 v-else
                                 size="small"
-                                color="green"
+                                color="newLightGreen"
                                 text="加入好友"
+                                :is-border-exist="true"
                                 @click="addFriend(u)"
                                 :btn-fn="() => {}"
                             />
@@ -149,7 +152,7 @@ watch(
                 </div>
                 <div
                     v-if="searchExecuted && !searchList.length"
-                    class="flex justify-center text-white"
+                    class="flex justify-center text-red-500"
                 >
                     找不到玩家
                 </div>

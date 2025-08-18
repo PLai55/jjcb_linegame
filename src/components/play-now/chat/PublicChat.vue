@@ -2,7 +2,7 @@
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
+import { computed, onMounted, ref, useTemplateRef, watch, nextTick } from 'vue';
 
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
@@ -117,6 +117,11 @@ watch(
 
 onMounted(async () => {
     scrollToBottom(messagesContainerRef.value);
+    await nextTick();
+    const chatContainer = document.querySelector('.chat-container ');
+    chatContainer.addEventListener('scroll', () => {
+        showFriendPopup.value = false;
+    });
 });
 </script>
 <template>
@@ -131,7 +136,7 @@ onMounted(async () => {
             <div
                 v-for="(message, index) in publicMessages"
                 :key="`msgIndex__${index}`"
-                class="message-wrapper flex-col"
+                class="message-wrapper flex-col p-1"
                 :class="{
                     'justify-end': isSelf(message)
                 }"
@@ -152,11 +157,11 @@ onMounted(async () => {
                                 isSelf(message) ? 'items-end' : 'items-start'
                             ]"
                         >
-                            <span class="text-xs text-white font-bold">
+                            <span class="text-xs text-[#333333] font-[400]">
                                 {{ message.sender_name }}
                             </span>
                             <div
-                                class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
+                                class="bg-[#7F6A60] text-white rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
                             >
                                 <span class="">
                                     {{ message.m }}
@@ -195,7 +200,7 @@ onMounted(async () => {
                                     :style="popupPosition"
                                 >
                                     <button
-                                        class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                        class="w-[60px] px-2 py-2 text-sm hover:bg-gray-100 absolute -bottom-[4.5rem] left-0 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
                                         @click="startPrivateChat(message)"
                                     >
                                         私訊
@@ -206,7 +211,7 @@ onMounted(async () => {
                                                 message.sender_id
                                             ) && isEnabledPrivateMessage
                                         "
-                                        class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                        class="w-[60px] px-2 py-2 text-sm hover:bg-gray-100 absolute top-[100%] left-0 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
                                         @click="addFriend(message)"
                                     >
                                         加好友
@@ -217,7 +222,7 @@ onMounted(async () => {
                     </div>
 
                     <div
-                        class="text-[10px] mt-1 text-gray-400"
+                        class="text-[10px] mt-1 text-[#7D523D]"
                         :class="[isSelf(message) ? 'text-right' : 'text-left']"
                     >
                         {{ new Date(message.timstamp).toLocaleString() }}
@@ -227,7 +232,7 @@ onMounted(async () => {
         </div>
 
         <!-- 輸入框 -->
-        <div class="mt-2 flex gap-2 input-box">
+        <div class="mt-2 flex gap-2 input-box w-[95%]">
             <div class="input-area">
                 <input
                     v-if="!isMuted"

@@ -147,7 +147,8 @@ watch(
                                         </span>
                                         <GenericBtn
                                             :size="'small'"
-                                            :color="'green'"
+                                            :color="'newLightGreen'"
+                                            :is-border-exist="true"
                                             :text="'領取'"
                                             @click="playAnimation"
                                             :btn-fn="() => {}"
@@ -199,13 +200,13 @@ watch(
                     class="close-footer w-full h-[80px] flex justify-center items-center"
                 >
                     <div
-                        class="btn-close w-[48px] h-[48px] mt-0 mb-[16px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
+                        class="btn-close w-[48px] h-[48px] mt-0 mb-[30px] mx-[8px] bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
                     >
                         <button type="button" @click="closePopup">
                             <X
                                 :stroke-width="4"
                                 :size="24"
-                                class="text-[#7f3f02]"
+                                class="w-8 h-8 text-white"
                             />
                         </button>
                     </div>
@@ -221,5 +222,10 @@ watch(
 }
 .bg-tree {
     background-image: url(@/assets/images/play-now/event/tree.webp);
+}
+
+.btn-close {
+    background-image: linear-gradient(to bottom, #ca3045, #990000);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 </style>

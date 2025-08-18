@@ -1,10 +1,11 @@
 <script setup>
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import { ChevronLeftIcon, X } from 'lucide-vue-next';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
+import Divider from '../play-now/Divider.vue';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
@@ -76,6 +77,16 @@ watch(
         activeIndex.value = newVal;
     }
 );
+watch(
+    () => props.currentLevel,
+    (newVal) => {
+        if (newVal !== 1) {
+            activeIndex.value = 0;
+        } else {
+            activeIndex.value;
+        }
+    }
+);
 
 function setActiveIndex(index) {
     activeIndex.value = index;
@@ -109,28 +120,31 @@ watch(
 </script>
 
 <template>
-    <!-- Mask -->
+    <!-- 白金版 -->
     <div
         v-if="isOpen"
         class="w-full h-dvh fixed inset-0 z-30 flex flex-col items-center justify-center text-center left-1/2 -translate-x-1/2 bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
-        <div class="max-w-430 w-full h-full">
+        <div class="max-w-430 w-full h-full relative">
             <div
-                class="background w-[90vw] h-full max-w-[400px] rounded-3xl absolute bottom-0 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
+                class="platinum-background w-[95vw] h-[93vh] max-w-[450px] rounded-[10px] absolute bottom-0 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
             >
                 <!-- Popup 標題 -->
                 <div
-                    class="popup-header w-[90%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-sm font-extrabold mb-2"
+                    class="platinum-popup-header w-[90%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-sm font-extrabold"
+                    :class="{
+                        'platinum-first-popup-header': activeIndex === 0
+                    }"
                 >
                     <div
                         v-if="!isTitleArray"
-                        class="absolute w-[70%] mt-6 flex justify-center items-center flex-row"
+                        class="w-[70%] mt-3 flex justify-center items-center flex-row"
                     >
                         <div
                             v-if="typeof titleComponent === 'string'"
                             class="title-wrapper-single"
                         >
-                            <span :class="textClass">
+                            <span :class="textClass" class="text-[#513225]">
                                 {{ titleComponent }}
                             </span>
                         </div>
@@ -163,13 +177,10 @@ watch(
                                 active: index === activeIndex,
                                 normal: index !== activeIndex
                             }"
-                            class="hover: cursor-pointer whitespace-nowrap relative"
+                            class="hover: cursor-pointer whitespace-nowrap relative z-0"
                             @click="setActiveIndex(index)"
                         >
-                            <span
-                                class="text-[#fff8e4] mt-2"
-                                :class="textClass"
-                            >
+                            <span class="text-white mt-2" :class="textClass">
                                 {{ title }}
                             </span>
                             <NotificationDot
@@ -180,9 +191,8 @@ watch(
                     </div>
                 </div>
 
-                <div class="py-4 scroll">
+                <div class="scroll">
                     <!-- Popup 內容 -->
-
                     <component
                         :is="contentComponent"
                         :activeTabProp="activeIndex"
@@ -208,7 +218,7 @@ watch(
             >
                 <div
                     v-show="footerInAnimate"
-                    class="close-footer w-full max-w-inherit h-20 absolute bottom-0 mx-auto flex justify-center items-center"
+                    class="platinum-close-footer w-full max-w-inherit h-[70px] fixed bottom-0 mx-auto flex justify-center items-center"
                 >
                     <Transition
                         leave-active-class="animate__animated animate__bounceOut"
@@ -216,10 +226,12 @@ watch(
                         <div
                             v-if="props.returnable && props.currentLevel > 1"
                             v-show="!backBtnOutAnimate"
-                            class="btn-close font-extrabold w-32 h-12 mt-0 mb-4 mx-2 bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
+                            class="platinum-btn-close font-extrabold w-32 text-white h-12 mt-5 mb-[70px] mx-10 flex justify-center items-center flex-row rounded-full"
                         >
                             <button @click="handleBack">
-                                <ChevronLeftIcon :class="'inline -ml-2 mb-1'" />
+                                <ChevronLeftIcon
+                                    :class="'inline -ml-2 mb-1 text-white'"
+                                />
                                 上一步
                             </button>
                         </div>
@@ -229,12 +241,12 @@ watch(
                     >
                         <div
                             v-show="!closeBtnOutAnimate"
-                            class="btn-close w-12 h-12 mt-0 mb-4 mx-2 bg-[#452201] flex justify-center items-center flex-row text-[#452201] rounded-full"
+                            class="platinum-btn-close w-[50px] h-[50px] mt-5 mb-[70px] mx-10 flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
                             <button @click="handleClose" class="">
                                 <X
                                     :stroke-width="4"
-                                    class="w-6 h-6 text-[#7f3f02]"
+                                    class="w-8 h-8 text-white"
                                 />
                             </button>
                         </div>
@@ -249,9 +261,11 @@ watch(
 ::-webkit-scrollbar {
     display: none;
 }
-.background {
-    border-image: url(@/assets/images/play-now/login-board.webp) 40 fill/ 24px;
-    background-image: url(@/assets/images/play-now/login-board.webp);
+
+.platinum-background {
+    border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
+        40 fill/ 24px;
+    background-image: url(@/assets/images/play-now/platinum-style-login-boarder.png);
     background-size: 100% 100%;
 }
 
@@ -266,24 +280,14 @@ watch(
     );
 }
 
-.popup-header {
+.popup-header,
+.platinum-popup-header {
     background-size: 100% 100%;
+    position: relative;
 
     .normal {
         flex: 1 1;
         max-width: 120px;
-    }
-
-    .normal span {
-        display: block;
-        padding: 10px 5px;
-        border-radius: 100px;
-        -webkit-backdrop-filter: blur(2px);
-        backdrop-filter: blur(2px);
-        box-shadow:
-            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247),
-            inset -2px -2px 1px 0 #68343f;
-        background-color: #a55365;
     }
 
     .active {
@@ -294,7 +298,7 @@ watch(
     .active span {
         display: block;
         padding: 10px 5px;
-        border-radius: 100px;
+        border-radius: 8px;
         -webkit-backdrop-filter: blur(2px);
         backdrop-filter: blur(2px);
         box-shadow:
@@ -306,50 +310,45 @@ watch(
     .title-wrapper-single {
         flex: 1 1;
         display: block;
-        background-color: #bd5079;
+        background-image: linear-gradient(
+            to left,
+            #fdfbf900,
+            #ffe7c2,
+            #fdfbf900
+        );
         border-radius: 100px;
         white-space: nowrap;
         position: relative;
-        padding: 12px;
+        padding: 8px;
+    }
+}
+/* 白金版 */
+.platinum-btn-close,
+.btn-close {
+    background-image: linear-gradient(to bottom, #ca3045, #990000);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
 
+.platinum-popup-header,
+.popup-header {
+    .normal,
+    .active {
         span {
-            font-weight: 800;
-            background-image: linear-gradient(0deg, #f2c511, #dde6e8);
-            background-clip: text;
-            -webkit-text-fill-color: transparent !important;
-            color: transparent !important;
+            box-shadow: 0 3px 5px 0 rgba(0, 0, 0, 0.32);
         }
+    }
+    .normal span {
+        background-image: linear-gradient(to bottom, #c69f88, #b48069);
+        display: block;
+        padding: 10px 5px;
+        border-radius: 8px;
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+        box-shadow: inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247);
+    }
 
-        &::before {
-            content: '';
-            position: absolute;
-            display: block;
-            bottom: 50%;
-            left: 50%;
-            transform: translate(-50%, 50%);
-            width: calc(100% - 4px);
-            height: calc(100% - 4px);
-
-            border-radius: 100px;
-            border-color: #d59860;
-            border-width: 1px;
-        }
-
-        &&:after {
-            content: '';
-            position: absolute;
-            display: block;
-            bottom: 50%;
-            left: 50%;
-            transform: translate(-50%, 50%);
-            width: calc(100% - 4px);
-            height: calc(100% - 4px);
-
-            border-radius: 100px;
-            border-color: #eed3dc;
-            border-width: 1px;
-            mask-image: linear-gradient(90deg, #ffffff00 0%, #ffffff 100%);
-        }
+    .active span {
+        background-image: linear-gradient(to bottom, #4c2615, #ac692e);
     }
 }
 </style>

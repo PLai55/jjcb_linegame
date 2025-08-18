@@ -23,11 +23,11 @@ onMounted(async () => {
 
 <template>
     <div
-        class="current-coin-panel bg-[#d07196] absolute bottom-0 w-full h-32 p-4 rounded-3xl"
+        class="current-coin-panel absolute bottom-0 w-[90%] mx-auto h-40 p-4 rounded-[18px] left-[50%] translate-x-[-50%]"
     >
         <div class="flex gap-1">
-            <div class="w-[32px]">
-                <img :src="coinIcon" class="h-full w-full object-contain" />
+            <div class="w-[20px]">
+                <img :src="coinIcon" class="object-contain items-start" />
             </div>
             <div class="flex flex-col place-items-start leading-4">
                 <div class="text-[#fff]">當前寶幣</div>
@@ -39,15 +39,10 @@ onMounted(async () => {
 
 <style scoped>
 .current-coin-panel {
-    box-shadow:
-        inset -2px -2px 5px #8c4760,
-        inset 2px 2px 5px #e1a2bb;
+    background-image: linear-gradient(to bottom, #b89682, #835f49);
 }
 .coin-text {
-    background-image: linear-gradient(to top, #e9ca66, #eee4bf);
-    background-clip: text;
-    color: transparent;
+    color: #fffbbf;
     font-weight: 900;
-    filter: drop-shadow(1px 1px 0px #7f2e3d) drop-shadow(1px 1px 0px #7f2e3d);
 }
 </style>

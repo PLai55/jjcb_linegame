@@ -25,7 +25,15 @@ const props = defineProps({
         type: Boolean,
         default: false
     },
-    iconSrc: String
+    iconSrc: String,
+    isPlatinumBtn: {
+        type: Boolean,
+        default: false
+    },
+    isBorderExist: {
+        type: Boolean,
+        default: false
+    }
 });
 
 const btnSize = computed(() => {
@@ -57,6 +65,12 @@ const btnSize = computed(() => {
         small: {
             width: '120px',
             height: '42px',
+            fontSize: '16px',
+            '--border-color': props.borderColor
+        },
+        normal: {
+            width: '180px',
+            height: '45px',
             fontSize: '16px',
             '--border-color': props.borderColor
         },
@@ -100,41 +114,58 @@ const btnColor = computed(() => {
     const customColor = {
         green: {
             backgroundImage: `linear-gradient(-90deg, #00dda4, #03a57b)`,
-            color: '#fff8e4',
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+            color: '#fff8e4'
         },
         lineGreen: {
             backgroundColor: '#06c755',
             boxShadow: `0 8px 16px 0 rgba(6, 199, 85, .48), inset -2px -4px 6px 0 rgba(6, 199, 85, .72), inset 0 2px 1px 0 rgba(255, 253, 247, .48)`,
-            color: '#fafafa',
-            textShadow: `1px 1px 0 rgba(69, 34, 1, 0.48)`
+            color: '#fafafa'
         },
         purple: {
-            backgroundImage: `linear-gradient(-90deg, #d4008c, #ae0274)`,
-            color: '#fff8e4',
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+            backgroundImage: `linear-gradient(to bottom, #E04988, #A01668)`,
+            color: '#fff8e4'
         },
         blue: {
-            backgroundImage: `linear-gradient(90deg, #0271af, #0088d4)`,
-            color: '#fff8e4',
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+            backgroundImage: `linear-gradient(to bottom, #1789DA, #0058A5)`,
+            color: '#fff8e4'
         },
         goldBorderPurple: {
             backgroundImage: `linear-gradient(90deg, #ad3757, #bd5079)`,
             '--border-color': '#f4b63f',
-            color: '#f4b63f',
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+            color: '#f4b63f'
         },
         gray: {
             backgroundImage: `linear-gradient(135deg, #7d7d7d, #525252)`,
             boxShadow: `0 8px 16px 0 rgba(125, 125, 125, .48), inset -2px -4px 2px 0 rgba(82, 82, 82, .72), inset 0 2px 1px 0 rgba(255, 255, 255, .32)`,
-            color: '#f5f5f5',
-            textShadow: `1px 1px 0 rgba(0, 0, 0, 1)`
+            color: '#f5f5f5'
         },
         red: {
             backgroundImage: `linear-gradient(135deg, #c23c59, #d15c79)`,
-            color: '#fff',
-            textShadow: `1px 1px 2px rgba(0, 0, 0, 0.8)`
+            color: '#fff'
+        },
+        yellow: {
+            backgroundImage: `linear-gradient(to bottom, #FFE9BB, #FFB44C)`,
+            color: '#333'
+        },
+        newRed: {
+            backgroundImage: `linear-gradient(to bottom, #FE9A9A, #E23B3E)`,
+            color: '#fff'
+        },
+        gray: {
+            backgroundImage: `linear-gradient(to bottom, #F8EADA, #E7CCB0)`,
+            color: '#333333'
+        },
+        newLightGreen: {
+            backgroundImage: `linear-gradient(to bottom, #05B974, #00894E)`,
+            color: '#fff'
+        },
+        newCoffee: {
+            backgroundImage: `linear-gradient(to bottom, #DE853C, #982300)`,
+            color: '#fff'
+        },
+        newBrown: {
+            backgroundImage: `linear-gradient(to bottom, #CCAC9C, #7F4726)`,
+            color: '#fff'
         }
     };
 
@@ -161,11 +192,16 @@ const handleBtnClick = async () => {
         leave-active-class="animate__animated animate__bounceOut"
     >
         <div
+            v-if="!isPlatinumBtn"
             class="flex justify-center items-center flex-col hover:cursor-pointer"
         >
             <button
                 type="button"
-                class="main-btn relative flex justify-center items-center flex-row rounded-[28px]"
+                class="relative flex justify-center items-center flex-row rounded-[28px]"
+                :class="{
+                    'main-btn': !isBorderExist && !isPlatinumBtn,
+                    'main-platinum-btn': !(!isBorderExist && !isPlatinumBtn)
+                }"
                 :style="btnSize"
                 @click="handleBtnClick"
                 :disabled="props.disabled"
@@ -190,7 +226,42 @@ const handleBtnClick = async () => {
 
                 <div
                     v-if="props.disabled"
-                    class="mask absolute inset-0 bg-[#fafafa] opacity-50 flex justify-center items-center rounded-[28px]"
+                    class="mask absolute inset-0 bg-[#fafafa] opacity-50 flex justify-center items-center rounded-[8px]"
+                ></div>
+            </button>
+        </div>
+        <div
+            v-else
+            class="flex justify-center items-center flex-col hover:cursor-pointer"
+        >
+            <button
+                type="button"
+                class="main-platinum-btn relative flex justify-center items-center flex-row rounded-[8px]"
+                :style="btnSize"
+                @click="handleBtnClick"
+                :disabled="props.disabled"
+            >
+                <div
+                    class="w-full h-full flex justify-center items-center flex-row font-extrabold rounded-[8px] relative"
+                    :style="btnColor"
+                >
+                    <img
+                        :src="props.iconSrc"
+                        :alt="`${text}圖片`"
+                        v-if="props.iconSrc"
+                        class="w-[25px] absolute top-[50%] left-6 translate-y-[-50%]"
+                    />
+                    <component
+                        :is="props.icon"
+                        class="w-fit h-fit mr-2"
+                        :style="iconSize"
+                    />
+                    {{ text }}
+                </div>
+
+                <div
+                    v-if="props.disabled"
+                    class="mask absolute inset-0 bg-[#fafafa] opacity-50 flex justify-center items-center rounded-[8px]"
                 ></div>
             </button>
         </div>
@@ -212,5 +283,9 @@ const handleBtnClick = async () => {
         border: 1px solid var(--border-color);
         border-radius: 28px;
     }
+}
+
+.main-platinum-btn {
+    box-shadow: 0 3px 5px 0 rgba(0, 0, 0, 0.32);
 }
 </style>

@@ -15,10 +15,10 @@ const props = defineProps({
 </script>
 <template>
     <div
-        class="flex justify-around items-end gap-x-1 w-full h-20 pb-7 bg-[url('@/assets/images/play-now/store/store-shelf.webp')] bg-contain bg-no-repeat bg-center"
+        class="flex justify-around items-end gap-x-2 w-full h-20 pb-10 bg-[url('@/assets/images/play-now/store/store-shelf.webp')] bg-contain bg-no-repeat bg-center"
     >
         <div
-            class="min-w-24 h-10 w-full game-coin rounded-full flex justify-center gap-x-1 items-center text-sm"
+            class="min-w-24 h-10 w-full game-coin rounded-full flex justify-center gap-x-1 items-center text-sm text-[#333333]"
         >
             <img :src="gameCoin" />
             <div v-if="props.isEvent" class="relative">
@@ -52,7 +52,8 @@ const props = defineProps({
         <div v-if="!props.hideBuyBtn">
             <GenericBtn
                 :size="'inCharge'"
-                :color="'blue'"
+                :color="'newLightGreen'"
+                :is-border-exist="true"
                 :class="'w-full'"
                 :text="'購買'"
                 :btnFn="props.btnFn"
@@ -65,8 +66,8 @@ const props = defineProps({
     font-weight: bold;
     background-color: #fff;
     box-shadow:
-        0px 2px 5px #0000008e,
-        inset -5px -5px 5px #0000002e;
+        0px 4px 4px 0 rgba(0, 0, 0, 0.25),
+        inset 0px -3px 10px 0 rgba(0, 0, 0, 0.15);
     img {
         width: 20px;
         height: 20px;
@@ -76,24 +77,14 @@ const props = defineProps({
 
 .cash-coin {
     position: relative;
-    color: #72333f;
+    color: #333333;
     font-weight: bold;
     padding: 2px 10px;
     border-radius: 100px;
-    text-shadow: -1px -1px 0px #fefdf9;
-    background-image: linear-gradient(90deg, #fbc428, #fde191);
-    &:after {
-        content: '';
-        position: absolute;
-        display: block;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 96%;
-        height: 94%;
-        border-radius: 100px;
-        border: 1px solid #a05fa6;
-        mask-image: linear-gradient(90deg, #ffffff00, #ffffff);
-    }
+    text-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 025);
+    background-image: linear-gradient(to bottom, #fff3cc, #ffd476);
+    box-shadow:
+        0px 4px 4px 0 rgba(0, 0, 0, 0.25),
+        inset 0px -3px 10px 0 rgba(0, 0, 0, 0.15);
 }
 </style>
