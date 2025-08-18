@@ -199,7 +199,7 @@ onMounted(async () => {
                                     "
                                 />
                                 <SquarePen
-                                    v-if="officialProfile.modifyCount === 0"
+                                    v-if="officialProfile.modifyCount === 1"
                                     :size="20"
                                     class="cursor-pointer"
                                     stroke="#C17700"

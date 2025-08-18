@@ -75,7 +75,7 @@ async function modifyNickName() {
                     <input
                         type="text"
                         v-model.trim="newNickName"
-                        class="py-1 px-3 text-center w-full rounded-[100px] border-[#8C533A] border-[1px] focus:outline-[#F16327]"
+                        class="py-1 px-3 text-center w-full rounded-[8px] border-[#8C533A] border-[1px] focus:outline-[#F16327]"
                         minlength="2"
                         maxlength="12"
                         placeholder="請輸入新暱稱"
@@ -97,8 +97,8 @@ async function modifyNickName() {
             <div class="flex justify-center py-4 mb-2">
                 <GenericBtn
                     size="small"
-                    color="yellow"
-                    :is-platinum-btn="true"
+                    :color="'newLightGreen'"
+                    :is-border-exist="true"
                     text="確定"
                     @click="modifyNickName"
                     :btn-fn="() => {}"

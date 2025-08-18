@@ -132,7 +132,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-[430px] px-[30px] content-wrapper">
+    <div class="max-w-[450px] px-[30px] content-wrapper">
         <div>
             <div v-if="activeTab === 0">
                 <PersonInfo

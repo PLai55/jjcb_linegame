@@ -28,26 +28,28 @@ const handleAdultAnswer = (value) => {
 
 <template>
     <div
-        class="w-full h-full flex justify-center items-center flex-col pt-8 pb-4 px-6 text-white"
+        class="w-full flex justify-center items-center flex-col pt-[150px] pb-4 px-6 text-[#333333]"
     >
         <img src="@/assets/images/18.webp" alt="" class="w-16 h-16" />
-        <p class="mt-6 text-white">
+        <p class="mt-6 text-[#333333]">
             提醒 :
             本網站服務於遊戲軟體分級為限制級，使用本服務前請確認您已滿18歲。
         </p>
         <div
-            class="w-full flex justify-center items-center gap-x-2 flex-row mt-6"
+            class="w-full flex justify-center items-center gap-x-5 flex-row mt-6"
         >
             <GenericBtn
                 :size="`small`"
                 :text="`未滿18歲`"
-                :color="`purple`"
+                :color="`newRed`"
+                :is-border-exist="true"
                 :btnFn="() => handleAdultAnswer(false)"
             />
             <GenericBtn
                 :size="`small`"
                 :text="`已滿18歲`"
-                :color="`green`"
+                :color="`newLightGreen`"
+                :is-border-exist="true"
                 :btnFn="() => handleAdultAnswer(true)"
             />
         </div>

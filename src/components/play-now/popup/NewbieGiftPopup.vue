@@ -47,13 +47,13 @@ const getNewbieGift = async () => {
         :title="'歡迎加入金金財寶'"
     >
         <template #content>
-            <div class="flex flex-col items-center gap-y-6 px-4">
+            <div class="flex flex-col items-center gap-y-2 px-4">
                 <img
                     class="w-3/4"
                     src="@/assets/images/play-now/fortune-banner.webp"
                     alt=""
                 />
-                <p class="text-white font-bold py-4 text-center leading-8">
+                <p class="text-[#333333] font-bold py-4 text-center leading-8">
                     恭喜成為金金財寶娛樂城會員！
                     <br />
                     為了感謝您的加入，在此送上 888,888 幸運幣
@@ -67,8 +67,9 @@ const getNewbieGift = async () => {
             <div class="flex justify-center py-10">
                 <GenericBtn
                     size="small"
-                    color="green"
+                    color="newLightGreen"
                     text="領取"
+                    :is-border-exist="true"
                     :btnFn="getNewbieGift"
                 />
             </div>

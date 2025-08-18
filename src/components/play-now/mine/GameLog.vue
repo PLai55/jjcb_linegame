@@ -141,9 +141,9 @@ onMounted(async () => {
 <template>
     <!-- Search Condition -->
     <ul class="mt-[-10px] flex flex-col gap-3">
-        <li class="info-box h-[80px]">
+        <li class="info-box">
             <div class="content-wrapper">
-                <div class="">
+                <div class="mb-2 min-[400px]:mb-0">
                     <Datepicker
                         :model-value="pickStartDate"
                         class="w-[100px] px-[6px] rounded-[6px] bg-[#FFEECB] text-[15px] text-center font-extra-bold text-black focus:outline-[#FFE69C]"
@@ -158,7 +158,7 @@ onMounted(async () => {
                 </div>
 
                 <p class="text-black">～</p>
-                <div class="">
+                <div class="mb-2 min-[400px]:mb-0">
                     <Datepicker
                         :model-value="pickEndDate"
                         class="w-[100px] px-[6px] rounded-[6px] bg-[#FFEECB] text-[15px] text-center text-black focus:outline-[#FFE69C]"
@@ -299,6 +299,7 @@ onMounted(async () => {
     .content-wrapper {
         display: flex;
         justify-content: space-between;
+        flex-wrap: wrap;
         align-items: center;
         flex-direction: row;
         margin: 20px 10px;
