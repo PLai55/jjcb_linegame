@@ -147,7 +147,8 @@ watch(
                                         </span>
                                         <GenericBtn
                                             :size="'small'"
-                                            :color="'green'"
+                                            :color="'newLightGreen'"
+                                            :is-border-exist="true"
                                             :text="'領取'"
                                             @click="playAnimation"
                                             :btn-fn="() => {}"

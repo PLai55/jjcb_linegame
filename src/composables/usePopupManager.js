@@ -11,6 +11,7 @@ export function usePopupManager() {
     const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
     const activeIndex = ref(0);
     const isPlatinumVersion = ref(false);
+    const previousActivedTab = ref(0);
 
     // PopupBoxMidair 相關狀態
     const showPopupMidair = ref(false);
@@ -66,16 +67,15 @@ export function usePopupManager() {
 
     // 處理 PopupBox 的頁面導航
     function navigateToPage(pageInfo) {
+        previousActivedTab.value = pageInfo.previousActivedTab;
         const currentLevel =
             pageStack.value.length > 0
                 ? pageStack.value[pageStack.value.length - 1].level
                 : 0;
-
         pageStack.value.push({
             ...pageInfo,
             level: currentLevel + 1 // 新頁面的層級為當前層級 + 1
         });
-
         currentTitleText.value = pageInfo.titleText;
         currentTitle.value = pageInfo.title;
         currentContent.value = pageInfo.content;
@@ -113,7 +113,7 @@ export function usePopupManager() {
             ) {
                 activeIndex.value = previousPage.defaultActiveIndex;
             } else {
-                activeIndex.value = 0;
+                activeIndex.value = previousActivedTab.value;
             }
         } else {
             // 如果只有一頁，則關閉整個 PopupBox

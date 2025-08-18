@@ -84,7 +84,7 @@ onMounted(async () => {
             <div
                 v-for="(item, index) in myGivenGiftList"
                 :key="index"
-                class="mb-1 text-center mx-auto flex justify-between items-center px-2 text-[#7D523D]"
+                class="mb-1 text-center mx-auto flex justify-between items-center px-2"
             >
                 <div class="flex-1 basis-5">
                     {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
@@ -94,7 +94,10 @@ onMounted(async () => {
                     {{ formatWithCommas(item.amount, 0) }}
                 </div>
                 <div class="flex-1 text-[13px]">
-                    <span v-if="item.status === constant.GiftState.Pending">
+                    <span
+                        class="text-sm bg-gradient-to-b from-[#DE853C] to-[#982300] px-4 py-2 rounded-[100px] text-white"
+                        v-if="item.status === constant.GiftState.Pending"
+                    >
                         待玩家接收
                     </span>
                     <button
@@ -103,7 +106,7 @@ onMounted(async () => {
                             item.status === constant.GiftState.Expired
                         "
                         type="button"
-                        class="text-sm bg-gradient-yellow px-2 py-1 rounded-full"
+                        class="text-sm bg-gradient-to-b from-[#DE853C] to-[#982300] px-4 py-2 rounded-[100px] text-white"
                         @click="confirmRecover(item.id)"
                     >
                         收回

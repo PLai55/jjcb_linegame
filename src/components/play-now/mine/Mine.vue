@@ -163,6 +163,9 @@ onMounted(async () => {
                 <FriendsList
                     @componentLoaded="setChildLoaded('FriendsList')"
                     @openPopupMidair="openPopupMidair"
+                    :location="'myProfile'"
+                    :navigateToPage="props.navigateToPage"
+                    :setReturnable="props.setReturnable"
                 />
             </div>
             <div v-else-if="activeTab === 2">

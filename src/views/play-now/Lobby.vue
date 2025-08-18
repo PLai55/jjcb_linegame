@@ -19,7 +19,8 @@ import {
 } from 'vue';
 
 const { isLoaded, registerChild, setChildLoaded } = useLoading('parent');
-const { handleUserProfile, handleLineCallback, handleLogout } = useThirdPartyLogin();
+const { handleUserProfile, handleLineCallback, handleLogout } =
+    useThirdPartyLogin();
 const uStore = useUserInfoStore();
 const chatStore = useChatServiceStore();
 const friendStore = useFriendStore();

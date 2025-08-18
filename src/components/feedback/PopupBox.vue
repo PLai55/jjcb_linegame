@@ -1,7 +1,7 @@
 <script setup>
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import { ChevronLeftIcon, X } from 'lucide-vue-next';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
@@ -49,7 +49,6 @@ function handleBack() {
         setTimeout(() => {
             backBtnOutAnimate.value = false;
             activeIndex.value = 0;
-            console.log(activeIndex.value);
             props.onBack();
         }, 300);
     }
@@ -76,6 +75,16 @@ watch(
     () => props.activeTab,
     (newVal) => {
         activeIndex.value = newVal;
+    }
+);
+watch(
+    () => props.currentLevel,
+    (newVal) => {
+        if (newVal !== 1) {
+            activeIndex.value = 0;
+        } else {
+            activeIndex.value;
+        }
     }
 );
 

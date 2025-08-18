@@ -11,7 +11,8 @@ import {
     differenceInMinutes,
     endOfDay,
     format,
-    startOfWeek
+    startOfWeek,
+    subDays
 } from 'date-fns';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import Dropdown from '../other/Dropdown.vue';

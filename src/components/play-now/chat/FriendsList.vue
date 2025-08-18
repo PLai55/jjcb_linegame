@@ -17,7 +17,10 @@ const { getAvatar } = useAvatarStore();
 const props = defineProps({
     navigateToPage: Function,
     setReturnable: Function,
-    location: String
+    location: {
+        type: String,
+        default: 'lobby'
+    }
 });
 
 const emit = defineEmits(['startPrivateChat', 'openPopupMidair']);
@@ -43,6 +46,16 @@ const isPrivateChatEnabled = computed(() => {
 
 // 開始私聊
 const startPrivateChat = async (friend) => {
+    if (props.location === 'myProfile') {
+        props.navigateToPage({
+            title: '聊天',
+            content: defineAsyncComponent(
+                () => import('@/components/play-now/chat/Chat.vue')
+            ),
+            pageData: friend
+        });
+        props.setReturnable(true);
+    }
     if (!isPrivateChatEnabled.value) {
         await showReminder('VIP等級不足').then(() => {
             emit(
@@ -93,8 +106,7 @@ const goSendGiftPage = (friend) => {
         content: defineAsyncComponent(
             () => import('@/components/play-now/gift/Gift.vue')
         ),
-        pageData: friend,
-        previousActivedTab: props.location === 'chat' ? 2 : 1
+        pageData: friend
     });
     props.setReturnable(true);
 };

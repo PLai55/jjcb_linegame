@@ -101,7 +101,6 @@ onMounted(() => {
             :navigateToPage="props.navigateToPage"
             :setReturnable="props.setReturnable"
             @startPrivateChat="startPrivateChat"
-            @openPopupMidair="showVIPInfo"
             :location="'chat'"
         />
     </div>
