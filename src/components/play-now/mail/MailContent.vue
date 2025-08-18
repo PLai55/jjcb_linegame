@@ -232,7 +232,7 @@ watch(
                     :size="'small'"
                     :text="'刪除'"
                     :color="'newRed'"
-                    :is-platinum-btn="true"
+                    :is-border-exist="true"
                     :btn-fn="confirmDelete"
                 />
             </div>

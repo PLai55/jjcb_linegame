@@ -1,5 +1,5 @@
 <script setup>
-import giftIcon from '@/assets/images/play-now/gift-icon.png';
+import giftIcon from '@/assets/images/play-now/gift-code-icon.png';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
 import { useLocalStorage } from '@/composables/useLocalStorage';
@@ -91,8 +91,8 @@ onMounted(() => {
             :class="'m-auto flex flex-col w-32 mb-5'"
             :btn-fn="openGiftCode"
         >
-            <img :src="giftIcon" alt="gift-icon" class="w-[40px] h-[40px]" />
-            <span class="text-[13px] text-[#333333]">兌換活動碼</span>
+            <img :src="giftIcon" alt="gift-icon" class="w-[50px] h-[55px]" />
+            <span class="text-[14px] font-bold text-[#333333]">兌換活動碼</span>
         </SquareBtn>
         <ul>
             <li class="btn-slide-toggle" @click="toggleSoundSettings">

@@ -139,7 +139,7 @@ onMounted(async () => {
                 <p class="font-bold py-1 text-white bg-[#D77A68]">
                     新的好友邀請
                 </p>
-                <div class="px-3">
+                <div class="px-2">
                     <div
                         v-for="friend in newFriendList"
                         class="flex items-center justify-between"

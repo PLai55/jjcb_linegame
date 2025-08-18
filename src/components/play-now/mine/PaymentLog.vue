@@ -162,7 +162,7 @@ onMounted(async () => {
             <span class="flex-1 text-center">點數</span>
         </div>
         <div
-            class="w-full h-full bg-[#F5ECE4] rounded-[8px] py-[12px] mb-[12px]"
+            class="log-result-area w-full overflow-y-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4] max-h-[250px] overflow-auto"
         >
             <ul
                 v-for="item in searchList"
@@ -269,6 +269,19 @@ onMounted(async () => {
         width: 100%;
         background-color: #45220133;
         border-radius: 32px;
+    }
+}
+
+.log-result-area {
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
     }
 }
 </style>

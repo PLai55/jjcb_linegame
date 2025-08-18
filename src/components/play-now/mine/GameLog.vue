@@ -196,7 +196,7 @@ onMounted(async () => {
     <!-- 搜尋結果: 遊戲投注統計 -->
     <div
         v-if="searchList.length !== 0"
-        class="my-6 p-2.5 rounded-lg bg-[#E5D5CB] border border-[#B37D66]"
+        class="log-result-area my-6 p-2.5 rounded-lg bg-[#E5D5CB] border border-[#B37D66] overflow-auto"
     >
         <div
             class="flex flex-row items-center justify-between text-lg text- font-bold text-white text-center"
@@ -205,11 +205,11 @@ onMounted(async () => {
             <span class="flex-1 text-center text-[#333333]">勝負</span>
         </div>
         <div
-            class="w-full h-80 overflow-y-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4]"
+            class="w-full overflow-y-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4]"
         >
             <ul
                 v-for="item in searchList"
-                class="flex flex-row items-center justify-between text-sm font-bold text-center"
+                class="flex flex-row items-center justify-between text-sm font-bold text-center max-h-[280px]"
             >
                 <li class="flex-1 text-center text-[#7D523D]">
                     {{ `${item.gameName} - ${item.providerName}` }}
@@ -299,7 +299,6 @@ onMounted(async () => {
     .content-wrapper {
         display: flex;
         justify-content: space-between;
-        flex-wrap: wrap;
         align-items: center;
         flex-direction: row;
         margin: 20px 10px;
@@ -339,6 +338,18 @@ onMounted(async () => {
         width: 100%;
         background-color: #45220133;
         border-radius: 32px;
+    }
+}
+.log-result-area {
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
     }
 }
 </style>
