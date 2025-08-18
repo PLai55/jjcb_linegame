@@ -168,6 +168,10 @@ const btnColor = computed(() => {
             color: '#fff'
         }
     };
+    if (props.disabled) {
+        customColor[props.color].backgroundColor = '#BAADAD';
+        customColor[props.color].backgroundImage = 'unset';
+    }
 
     return customColor[props.color];
 });

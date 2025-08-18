@@ -9,7 +9,11 @@ import { defineAsyncComponent, onMounted, ref } from 'vue';
 const props = defineProps({
     navigateToPage: Function,
     setReturnable: Function,
-    pageData: Object
+    pageData: Object,
+    activeTabProp: {
+        type: Number,
+        default: 0
+    }
 });
 
 const emit = defineEmits(['openPopupMidair', 'clearPageData']);
@@ -18,8 +22,8 @@ const tabs = ['公頻', '私訊', '好友'];
 // 啟動聊天 WebSocket
 const chatStore = useChatServiceStore();
 
-const activeTab = ref(0);
-const selectedPrivateChat = ref(null);
+const activeTab = ref(props.activeTabProp);
+const selectedPrivateChat = ref(props.pageData);
 
 const startPrivateChat = (user) => {
     selectedPrivateChat.value = user;

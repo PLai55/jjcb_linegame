@@ -102,7 +102,7 @@ watch(
             <div class="py-4">
                 <GenericBtn
                     size="small"
-                    color="green"
+                    color="newLightGreen"
                     text="確定"
                     :is-border-exist="true"
                     :btn-fn="closePopup"

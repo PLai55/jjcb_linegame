@@ -46,16 +46,6 @@ const isPrivateChatEnabled = computed(() => {
 
 // 開始私聊
 const startPrivateChat = async (friend) => {
-    if (props.location === 'myProfile') {
-        props.navigateToPage({
-            title: '聊天',
-            content: defineAsyncComponent(
-                () => import('@/components/play-now/chat/Chat.vue')
-            ),
-            pageData: friend
-        });
-        props.setReturnable(true);
-    }
     if (!isPrivateChatEnabled.value) {
         await showReminder('VIP等級不足').then(() => {
             emit(
@@ -73,6 +63,17 @@ const startPrivateChat = async (friend) => {
     if (friend.friend_vip < 2) {
         await showReminder('好友VIP等級不足，無法接收私訊');
         return;
+    }
+
+    if (props.location === 'myProfile') {
+        props.navigateToPage({
+            title: '聊天',
+            content: defineAsyncComponent(
+                () => import('@/components/play-now/chat/Chat.vue')
+            ),
+            pageData: friend
+        });
+        props.setReturnable(true);
     }
 
     try {
@@ -124,6 +125,7 @@ onMounted(async () => {
                 :color="'newLightGreen'"
                 text="加好友"
                 :is-border-exist="true"
+                :is-platinum-Btn="false"
                 :btn-fn="() => openPopup(AddFriendPopup)"
             />
         </div>
@@ -137,7 +139,7 @@ onMounted(async () => {
                 <p class="font-bold py-1 text-white bg-[#D77A68]">
                     新的好友邀請
                 </p>
-                <div class="px-3">
+                <div class="px-2">
                     <div
                         v-for="friend in newFriendList"
                         class="flex items-center justify-between"
@@ -162,17 +164,19 @@ onMounted(async () => {
                                 </div>
                             </div>
                         </div>
-                        <div class="ml-auto flex gap-x-2">
+                        <div
+                            class="flex ml-auto flex-col justify-end gap-y-1 min-[400px]:gap-x-2 min-[400px]:flex-row"
+                        >
                             <button
                                 type="button"
-                                class="bg-gradient-to-b from-[#05B974] to-[#00894E] text-white px-5 py-1 rounded-[100px]"
+                                class="bg-gradient-to-b from-[#05B974] to-[#00894E] text-white w-[70px] h-[38px] rounded-[100px] text-[14px]"
                                 @click="confrimFriend(friend)"
                             >
                                 確認
                             </button>
                             <button
                                 type="button"
-                                class="bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] text-whitep px-5 py-1 rounded-[100px]"
+                                class="bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] text-whitep w-[70px] h-[38px] rounded-[100px] text-[14px]"
                                 @click="removeFriend(friend)"
                             >
                                 刪除
@@ -222,10 +226,10 @@ onMounted(async () => {
                                     showPopupMenu &&
                                     activeIndex === friend.friend_user_seq_id
                                 "
-                                class="flex flex-col items-center w-20 bg-white absolute left-0 top-12 rounded shadow-lg z-20 text-transparent bg-clip-text"
+                                class="flex flex-col items-center w-15 rounded-[8px] absolute left-0 top-12 shadow-lg z-20"
                             >
                                 <button
-                                    class="w-full px-4 py-2 text-sm bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
+                                    class="w-full px-4 py-2 text-sm bg-[#A07A6A] text-white rounded-[8px] hover:bg-[#E36D3A]"
                                     type="button"
                                     @click="startPrivateChat(friend)"
                                 >
@@ -240,7 +244,7 @@ onMounted(async () => {
                                         friend.state ===
                                             constant.FriendState.Approved
                                     "
-                                    class="w-full px-4 py-2 text-sm hover:bg-gray-100 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
+                                    class="w-full px-4 py-2 text-sm bg-[#A07A6A] text-white rounded-[8px] hover:bg-[#E36D3A]"
                                     type="button"
                                     @click="goSendGiftPage(friend)"
                                 >
@@ -259,7 +263,7 @@ onMounted(async () => {
                                 等待對方確認
                             </span>
                             <button
-                                class="ml-auto bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] px-6 py-2 rounded-[100px] text-white"
+                                class="ml-auto bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] w-[70px] h-[38px] rounded-[100px] text-white text-[14px]"
                                 type="button"
                                 @click.stop="removeFriend(friend)"
                             >

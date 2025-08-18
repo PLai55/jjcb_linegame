@@ -103,9 +103,9 @@ onMounted(async () => {
 <template>
     <!-- Search Condition -->
     <ul class="mt-[-10px] flex flex-col gap-3">
-        <li class="info-box h-[80px]">
+        <li class="info-box">
             <div class="content-wrapper">
-                <div class="date-picker-wrapper">
+                <div class="date-picker-wrapper mb-2 min-[400px]:mb-0">
                     <Datepicker
                         v-model="pickStartDate"
                         class="w-[100px] px-[6px] rounded-[6px] bg-[#FFEECB] text-[15px] text-center font-extra-bold text-black focus:outline-[#FFE69C]"
@@ -117,7 +117,7 @@ onMounted(async () => {
                 </div>
 
                 <p class="text-black">～</p>
-                <div class="date-picker-wrapper">
+                <div class="date-picker-wrapper mb-2 min-[400px]:mb-0">
                     <Datepicker
                         v-model="pickEndDate"
                         class="w-[100px] px-[6px] rounded-[6px] bg-[#FFEECB] text-[15px] text-center text-black focus:outline-[#FFE69C]"
@@ -162,7 +162,7 @@ onMounted(async () => {
             <span class="flex-1 text-center">點數</span>
         </div>
         <div
-            class="w-full h-full bg-[#F5ECE4] rounded-[8px] py-[12px] mb-[12px]"
+            class="log-result-area w-full overflow-y-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4] max-h-[250px] overflow-auto"
         >
             <ul
                 v-for="item in searchList"
@@ -230,6 +230,7 @@ onMounted(async () => {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
         flex-direction: row;
         min-height: 40px;
         margin: 20px 10px;
@@ -268,6 +269,19 @@ onMounted(async () => {
         width: 100%;
         background-color: #45220133;
         border-radius: 32px;
+    }
+}
+
+.log-result-area {
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
     }
 }
 </style>

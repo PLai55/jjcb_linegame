@@ -68,6 +68,9 @@ const updateValue = (event) => {
 </template>
 
 <style scoped>
+input {
+    background-color: #fff;
+}
 input:focus {
     border-color: #9e8332;
     box-shadow: none;

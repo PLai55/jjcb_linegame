@@ -141,9 +141,9 @@ onMounted(async () => {
 <template>
     <!-- Search Condition -->
     <ul class="mt-[-10px] flex flex-col gap-3">
-        <li class="info-box h-[80px]">
+        <li class="info-box">
             <div class="content-wrapper">
-                <div class="">
+                <div class="mb-2 min-[400px]:mb-0">
                     <Datepicker
                         :model-value="pickStartDate"
                         class="w-[100px] px-[6px] rounded-[6px] bg-[#FFEECB] text-[15px] text-center font-extra-bold text-black focus:outline-[#FFE69C]"
@@ -158,7 +158,7 @@ onMounted(async () => {
                 </div>
 
                 <p class="text-black">～</p>
-                <div class="">
+                <div class="mb-2 min-[400px]:mb-0">
                     <Datepicker
                         :model-value="pickEndDate"
                         class="w-[100px] px-[6px] rounded-[6px] bg-[#FFEECB] text-[15px] text-center text-black focus:outline-[#FFE69C]"
@@ -196,7 +196,7 @@ onMounted(async () => {
     <!-- 搜尋結果: 遊戲投注統計 -->
     <div
         v-if="searchList.length !== 0"
-        class="my-6 p-2.5 rounded-lg bg-[#E5D5CB] border border-[#B37D66]"
+        class="log-result-area my-6 p-2.5 rounded-lg bg-[#E5D5CB] border border-[#B37D66] overflow-auto"
     >
         <div
             class="flex flex-row items-center justify-between text-lg text- font-bold text-white text-center"
@@ -205,11 +205,11 @@ onMounted(async () => {
             <span class="flex-1 text-center text-[#333333]">勝負</span>
         </div>
         <div
-            class="w-full h-80 overflow-y-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4]"
+            class="w-full overflow-y-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4]"
         >
             <ul
                 v-for="item in searchList"
-                class="flex flex-row items-center justify-between text-sm font-bold text-center"
+                class="flex flex-row items-center justify-between text-sm font-bold text-center max-h-[280px]"
             >
                 <li class="flex-1 text-center text-[#7D523D]">
                     {{ `${item.gameName} - ${item.providerName}` }}
@@ -338,6 +338,18 @@ onMounted(async () => {
         width: 100%;
         background-color: #45220133;
         border-radius: 32px;
+    }
+}
+.log-result-area {
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
     }
 }
 </style>
