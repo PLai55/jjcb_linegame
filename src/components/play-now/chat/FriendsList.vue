@@ -46,16 +46,6 @@ const isPrivateChatEnabled = computed(() => {
 
 // 開始私聊
 const startPrivateChat = async (friend) => {
-    if (props.location === 'myProfile') {
-        props.navigateToPage({
-            title: '聊天',
-            content: defineAsyncComponent(
-                () => import('@/components/play-now/chat/Chat.vue')
-            ),
-            pageData: friend
-        });
-        props.setReturnable(true);
-    }
     if (!isPrivateChatEnabled.value) {
         await showReminder('VIP等級不足').then(() => {
             emit(
@@ -73,6 +63,17 @@ const startPrivateChat = async (friend) => {
     if (friend.friend_vip < 2) {
         await showReminder('好友VIP等級不足，無法接收私訊');
         return;
+    }
+
+    if (props.location === 'myProfile') {
+        props.navigateToPage({
+            title: '聊天',
+            content: defineAsyncComponent(
+                () => import('@/components/play-now/chat/Chat.vue')
+            ),
+            pageData: friend
+        });
+        props.setReturnable(true);
     }
 
     try {

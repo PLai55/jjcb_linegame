@@ -80,10 +80,8 @@ watch(
 watch(
     () => props.currentLevel,
     (newVal) => {
-        if (newVal !== 1) {
+        if (newVal !== 1 && props.titleComponent !== '聊天') {
             activeIndex.value = 0;
-        } else {
-            activeIndex.value;
         }
     }
 );
