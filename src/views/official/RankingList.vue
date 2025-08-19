@@ -284,7 +284,7 @@ const getRankList = async (length = 20) => {
         rankListData.value = [];
 
         const timeSepc =
-            currentRankType.value <= 2
+            currentRankType.value <= 3
                 ? stepTimeSepc.value
                 : weekTimeSepc.value;
 
@@ -421,7 +421,7 @@ onMounted(async () => {
                     {{ rank.name }}
                 </button>
             </div>
-            <template v-if="activeTab <= 2 && activeTab !== 0">
+            <template v-if="activeTab <= 3 && activeTab !== 0">
                 <div class="mx-auto py-2">
                     <EventPharse
                         :pharse-list="eventPhase"
