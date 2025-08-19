@@ -1,7 +1,7 @@
 <script setup>
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import { X } from 'lucide-vue-next';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
@@ -21,6 +21,8 @@ const props = defineProps({
     },
     contentProps: Object
 });
+
+const isGiftReminder = ref(null);
 
 const textClass = computed(() => {
     return Array.isArray(props.titleComponent) ? 'text-sm' : 'text-xl';
@@ -103,6 +105,15 @@ watch(
         }
     }
 );
+
+watch(
+    () => props.titleComponent,
+    (newVal) => {
+        isGiftReminder.value = isTitleArray.value
+            ? newVal[0].includes('贈禮')
+            : newVal.includes('贈禮');
+    }
+);
 </script>
 
 <template>
@@ -124,7 +135,7 @@ watch(
                         >
                             <div class="title-wrapper p-5">
                                 <span
-                                    class="font-black tracking-wider"
+                                    class="font-black tracking-wider texr-xl"
                                     :class="textClass"
                                 >
                                     {{ titleComponent }}
@@ -137,7 +148,7 @@ watch(
                         >
                             <div class="title-wrapper p-5">
                                 <span
-                                    class="text-[22px] tracking-wider font-bold"
+                                    class="text-xl tracking-wider font-bold"
                                     :class="textClass"
                                 >
                                     {{ titleComponent[0] }}
@@ -167,7 +178,13 @@ watch(
                         </div>
                     </div>
 
-                    <div class="content max-h-[70vh] overflow-auto">
+                    <div
+                        class="content overflow-auto"
+                        :class="{
+                            'h-[50vh]': isGiftReminder,
+                            'h-auto': !isGiftReminder
+                        }"
+                    >
                         <component
                             v-bind="contentProps"
                             :is="contentComponent"
@@ -228,7 +245,9 @@ watch(
 
 .popup {
     border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
-        50 fill/38px/8px;
+        40 fill/ 24px;
+    background-image: url(@/assets/images/play-now/platinum-style-login-boarder.png);
+    background-size: 100% 100%;
     display: inline-block;
     position: relative;
     margin: 0 auto;

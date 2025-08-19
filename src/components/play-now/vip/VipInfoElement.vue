@@ -71,6 +71,7 @@ ul {
         margin-right: 20px;
         span {
             color: #fb9f7e;
+            font-weight: 900;
         }
     }
 }

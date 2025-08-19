@@ -59,7 +59,11 @@ const updateValue = (event) => {
         <input
             :type="type"
             :placeholder="`${placeholder}`"
-            class="w-full h-full p-2 text-[12px] font-normal text-center tracking-[1px] text-black rounded-[100px] border border-[#8C533A] bg-[#fffff] placeholder:text-black placeholder:text-center focus:outline-[#F16327]"
+            class="w-full h-full p-2 text-[12px] font-normal text-center tracking-[1px] text-black rounded-[100px] border border-[#8C533A] bg-[#fffff] placeholder:text-center focus:outline-[#F16327]"
+            :class="{
+                'placeholder:text-[#99999]': !disabled,
+                'placeholder:text-black': disabled
+            }"
             v-model="inputValue"
             @input="updateValue"
             :disabled="disabled"
@@ -74,9 +78,5 @@ input {
 input:focus {
     border-color: #9e8332;
     box-shadow: none;
-}
-
-input::placeholder {
-    color: #999999;
 }
 </style>

@@ -76,7 +76,7 @@ watch(
                             class="platinum-title-wrapper flex gap-x-1 items-center justify-center"
                         >
                             <span
-                                class="font-[#513225] tracking-wider py-2 font-semibold text-[20px]"
+                                class="font-[#513225] tracking-wider py-2 font-[800] text-[20px]"
                             >
                                 {{ title }}
                             </span>

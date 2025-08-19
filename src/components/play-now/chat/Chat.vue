@@ -50,10 +50,10 @@ onMounted(() => {
 </script>
 <template>
     <div
-        class="max-w-430 w-10/12 mx-auto flex flex-col items-center gap-y-2 h-full"
+        class="max-w-430 w-10/12 mx-auto flex flex-col items-center gap-y-3 h-full pt-3"
     >
         <!-- 分頁切換按鈕 -->
-        <div class="tabs w-full flex mx-auto gap-3 text-sm mt-8">
+        <div class="tabs w-full flex mx-auto gap-3 text-sm">
             <button
                 v-for="(tab, index) in tabs"
                 :key="index"

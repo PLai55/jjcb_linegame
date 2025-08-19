@@ -6,7 +6,7 @@ const props = defineProps({
 
 <template>
     <div
-        class="max-w-[430px] w-full h-full content-wrapper text-[#7D523D] text-[14px] mt-4"
+        class="max-w-[430px] w-full content-wrapper text-[#7D523D] text-[14px] mt-1"
     >
         <ul class="flex flex-col text-left gap-1 px-5 pl-10 list-decimal">
             <li>需完成手機綁定才可使用收禮與贈禮功能。</li>

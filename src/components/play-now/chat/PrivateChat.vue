@@ -181,15 +181,15 @@ onMounted(() => {
         >
             <!-- 標題 / 返回按鈕 -->
             <div
-                class="flex items-center px-2 py-1 bg-[#A59A91] sticky top-0 z-10"
+                class="items-center px-2 py-[7px] bg-[#A59A91] sticky top-0 z-10"
             >
                 <button
-                    class="bg-[#5C5754] text-white px-3 py-1 rounded-[100px] mr-2"
+                    class="absolute left-5 top-[50%] translate-y-[-50%] bg-[#5C5754] text-white px-3 py-1 rounded-[100px] mr-2"
                     @click="closePrivateChat"
                 >
                     返回
                 </button>
-                <p class="font-bold text-white mx-auto">
+                <p class="font-bold text-white">
                     {{ currentPrivateChat.sender_name }}
                 </p>
             </div>
@@ -398,7 +398,7 @@ onMounted(() => {
                     <div
                         v-for="(channelObj, idx) in privateChannelList"
                         :key="idx"
-                        class="border-b border-b-gray-200/50 cursor-pointer hover:bg-gray-400 p-2 rounded"
+                        class="cursor-pointer hover:bg-gray-400 p-2 rounded"
                         @click="openPrivateChat(channelObj)"
                     >
                         <div class="flex items-center">

@@ -23,7 +23,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="current-coin-panel absolute bottom-0 w-[90%] mx-auto h-40 p-4 rounded-[18px] left-[50%] translate-x-[-50%]"
+        class="current-coin-panel absolute bottom-[-10px] w-[90%] mx-auto h-[9rem] p-4 rounded-t-[18px] rounded-b-none left-[50%] translate-x-[-50%]"
     >
         <div class="flex gap-1">
             <div class="w-[20px]">

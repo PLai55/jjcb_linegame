@@ -123,9 +123,9 @@ watch(
         v-if="isOpen"
         class="w-full h-dvh fixed inset-0 z-30 flex flex-col items-center justify-center text-center left-1/2 -translate-x-1/2 bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
-        <div class="max-w-430 w-full h-full relative">
+        <div class="max-w-450 w-full h-full relative">
             <div
-                class="platinum-background w-[95vw] h-[93vh] max-w-[450px] rounded-[10px] absolute bottom-0 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
+                class="platinum-background w-[95vw] h-[93vh] max-w-[450px] rounded-[10px] absolute bottom-6 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
             >
                 <!-- Popup 標題 -->
                 <div
@@ -216,7 +216,7 @@ watch(
             >
                 <div
                     v-show="footerInAnimate"
-                    class="platinum-close-footer w-full max-w-inherit h-[70px] fixed bottom-0 mx-auto flex justify-center items-center"
+                    class="platinum-close-footer w-full max-w-[450px] h-[70px] absolute bottom-0 flex justify-center items-center"
                 >
                     <Transition
                         leave-active-class="animate__animated animate__bounceOut"

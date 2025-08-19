@@ -120,7 +120,7 @@ onMounted(async () => {
             v-if="activeTab === 1"
             class="flex flex-row items-center justify-between bulletin content"
         >
-            <div class="menu-left">
+            <div class="menu-left w-[30%]">
                 <div
                     v-for="(item, index) in announcementsList"
                     :key="index"
@@ -138,7 +138,7 @@ onMounted(async () => {
                 </div>
             </div>
             <div
-                class="flex-1 text-[#7D523D] text-left px-2 overflow-y-auto h-full"
+                class="flex-1 text-[#7D523D] text-left overflow-y-auto h-full px-1 min-[500px]:px-0"
                 v-if="
                     announcementsList.length && announcementsList[selectedMenu]
                 "
@@ -153,15 +153,29 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.promotions {
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
 .content-wrapper {
     padding-left: 16px;
     padding-right: 16px;
 
     .promotions-list {
+        margin: 0 auto;
         width: 100%;
+        padding: 0 5%;
 
         .card {
-            background-color: rgba(0, 27, 59, 0.3);
+            min-width: 250px;
             height: 164px;
             display: flex;
             align-items: center;
@@ -240,9 +254,8 @@ onMounted(async () => {
 
     .bulletin {
         .menu-left {
-            width: 50%;
+            width: 40%;
             height: 100%;
-            padding: 8px 8px 48px 8px;
             font-size: 12px;
             color: #ffffff;
             line-height: 18px;
@@ -288,24 +301,5 @@ onMounted(async () => {
         min-height: 4px;
         word-break: break-word;
     }
-}
-/* 滾動條 */
-::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
-}
-
-::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.5);
-    border-radius: 5px;
-}
-
-::-webkit-scrollbar-track:hover {
-    background: rgba(0, 0, 0, 0.2);
 }
 </style>
