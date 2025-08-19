@@ -70,7 +70,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full mt-6 h-70dvh overflow-y-scroll px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
+        class="w-full mt-6 h-70dvh overflow-y-auto px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
     >
         <div v-if="myReceivedGiftList.length">
             <div
@@ -84,20 +84,20 @@ onMounted(async () => {
             <div
                 v-for="(item, index) in myReceivedGiftList"
                 :key="index"
-                class="mb-1 w-[90%] text-center mx-auto flex items-center justify-between text-[#7D523D]"
+                class="mb-1 text-center w-full flex items-center justify-between text-[#7D523D] max-h-[60vh] overflow-auto sm:h-auto p-1"
             >
                 <div class="flex-1 basis-5">
                     {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
                 </div>
                 <div class="flex-1 basis-10">{{ item.giverName }}</div>
-                <div class="flex-1 basis-10">
+                <div class="flex-1">
                     {{ formatWithCommas(item.amount, 0) }}
                 </div>
                 <div class="flex-1">
                     <button
                         v-if="item.status === 'pending'"
                         type="button"
-                        class="text-sm bg-linear-to-b from-[#DE853C] to-[#982300] p-1 rounded-[100px]"
+                        class="text-[12px] bg-gradient-to-b from-[#DE853C] to-[#982300] px-3 py-2 rounded-[100px] text-white"
                         @click="confirmReceive(item.id)"
                     >
                         待接收

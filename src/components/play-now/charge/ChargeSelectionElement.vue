@@ -15,10 +15,10 @@ const props = defineProps({
 </script>
 <template>
     <div
-        class="flex justify-around items-end gap-x-2 w-full h-20 pb-10 bg-[url('@/assets/images/play-now/store/store-shelf.webp')] bg-contain bg-no-repeat bg-center"
+        class="flex justify-around items-end gap-x-4 w-full h-20 pb-10 bg-[url('@/assets/images/play-now/store/store-shelf.webp')] bg-contain bg-no-repeat bg-center"
     >
         <div
-            class="min-w-24 h-10 w-full game-coin rounded-full flex justify-center gap-x-1 items-center text-sm text-[#333333]"
+            class="min-w-24 h-10 w-[80%] game-coin rounded-full flex justify-center gap-x-1 items-center text-sm text-[#333333]"
         >
             <img :src="gameCoin" />
             <div v-if="props.isEvent" class="relative">
@@ -32,7 +32,7 @@ const props = defineProps({
             <span v-else>{{ formatWithCommas(props.point, 0) }}</span>
         </div>
 
-        <div class="min-w-12 w-3/4 h-[50px] relative">
+        <div class="min-w-12 w-[50%] h-[50px] relative">
             <img
                 :src="props.image"
                 class="absolute w-full h-full object-scale-down"

@@ -172,24 +172,24 @@ onMounted(async () => {
                     <p class="text-[14px] text-black">23:59:59</p>
                 </div>
 
-                <Dropdown
-                    :dropdown-list="dropdownItems"
-                    v-model="activedDropdownItem"
-                    :bg-color="'#9A5D2A'"
-                    @select="currentActivedLog"
-                />
-            </div>
-        </li>
-        <li>
-            <div class="flex justify-center items-start flex-row">
-                <GenericBtn
-                    class="mt-1.5 hover:cursor-pointer min-h-10"
-                    :size="`small`"
-                    :text="`搜尋`"
-                    :color="`newLightGreen`"
-                    :is-border-exist="true"
-                    :btnFn="getGameLog"
-                />
+                <div
+                    class="flex justify-center items-center flex-row gap-[20px]"
+                >
+                    <Dropdown
+                        :dropdown-list="dropdownItems"
+                        v-model="activedDropdownItem"
+                        :bg-color="'#9A5D2A'"
+                        @select="currentActivedLog"
+                    />
+                    <GenericBtn
+                        class="hover:cursor-pointer min-h-10"
+                        :size="`small`"
+                        :text="`搜尋`"
+                        :color="`newLightGreen`"
+                        :is-border-exist="true"
+                        :btnFn="getGameLog"
+                    />
+                </div>
             </div>
         </li>
     </ul>
@@ -298,9 +298,11 @@ onMounted(async () => {
 
     .content-wrapper {
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
+        gap: 15px;
         align-items: center;
         flex-direction: row;
+        flex-wrap: wrap;
         margin: 20px 10px;
         min-height: 40px;
 

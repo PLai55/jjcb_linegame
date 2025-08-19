@@ -134,7 +134,7 @@ onMounted(async () => {
 <template>
     <div
         class="max-w-[450px] px-7 content-wrapper mx-auto"
-        :class="{ 'max-h-[70vh] overflow-auto px-[20px]': activeTab === 3 }"
+        :class="{ 'max-h-[80vh] overflow-auto px-[20px]': activeTab === 3 }"
     >
         <div>
             <div v-if="activeTab === 0">

@@ -100,7 +100,9 @@ const confirm = async () => {
 <template>
     <div class="text-sm">
         <form action="" class="content-wrapper flex flex-col gap-y-2">
-            <div class="text-base text-[#7D523D]">請輸入簡訊驗證碼</div>
+            <div class="text-base text-[#7D523D] font-bold pt-2">
+                請輸入簡訊驗證碼
+            </div>
             <div class="flex px-5 mt-5 gap-4 justify-end">
                 <input
                     inputmode="numeric"

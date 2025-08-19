@@ -61,7 +61,7 @@ watch(
             </button>
         </div>
 
-        <div class="px-3">
+        <div class="giftInfoArea px-3">
             <SendGift
                 v-if="activeTab === 0"
                 :navigateToPage="props.navigateToPage"
@@ -110,6 +110,19 @@ watch(
             inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
             inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
         background-color: #4b2b31;
+    }
+
+    .giftInfoArea {
+        /* 隱藏滾動條但保持滾動功能 */
+        scrollbar-width: none;
+        /* Firefox */
+        -ms-overflow-style: none;
+
+        /* IE and Edge */
+        &::-webkit-scrollbar {
+            display: none;
+            /* Chrome, Safari and Opera */
+        }
     }
 }
 </style>

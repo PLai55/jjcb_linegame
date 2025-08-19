@@ -295,7 +295,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full mx-auto h-70dvh text-[#7D523D] font-medium text-[14px] flex flex-col gap-1 overflow-y-scroll pb-24 px-6"
+        class="w-full mx-auto h-70dvh text-[#7D523D] font-medium text-[14px] flex flex-col gap-1 overflow-auto pb-24 px-6 max-h-[60vh] sm:h-auto"
         @click="isShowFriendList = false"
     >
         <div class="element">
@@ -328,7 +328,7 @@ onMounted(async () => {
                         <li
                             v-for="f in approvedOnlyFriendList"
                             :key="f.user_seq_id"
-                            class="bg-white text-[#333333] w-full cursor-pointer py-2 border-[#C59D87] hover:bg-[#C59D87]"
+                            class="bg-white text-[#333333] w-full cursor-pointer py-2 border-[#C59D87] hover:bg-[#E5D5CB]"
                             @click.stop="handleSelectFriend(f)"
                         >
                             {{ f.friend_nickname }}

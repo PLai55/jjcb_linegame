@@ -70,7 +70,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full mt-6 h-70dvh overflow-y-scroll px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
+        class="w-full mt-6 h-70dvh px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
     >
         <div v-if="myGivenGiftList.length">
             <div
@@ -84,7 +84,7 @@ onMounted(async () => {
             <div
                 v-for="(item, index) in myGivenGiftList"
                 :key="index"
-                class="mb-1 text-center mx-auto flex justify-between items-center px-2"
+                class="mb-1 text-center w-full flex justify-between items-center px-2 max-h-[60vh] overflow-auto sm:h-auto"
             >
                 <div class="flex-1 basis-5">
                     {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
@@ -93,12 +93,12 @@ onMounted(async () => {
                 <div class="flex-1 basis-10">
                     {{ formatWithCommas(item.amount, 0) }}
                 </div>
-                <div class="flex-1 text-[13px]">
+                <div class="flex-1 text-[13px] text-[#333333]">
                     <span
-                        class="text-sm bg-gradient-to-b from-[#DE853C] to-[#982300] px-4 py-2 rounded-[100px] text-white"
+                        class="text-sm"
                         v-if="item.status === constant.GiftState.Pending"
                     >
-                        待玩家接收
+                        待接收
                     </span>
                     <button
                         v-else-if="

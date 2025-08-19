@@ -156,7 +156,7 @@ onMounted(async () => {
                     :placeholder="`台灣(+886)`"
                     :hideLabel="true"
                     class="basis-[40%]"
-                    :disabled="true"
+                    :disabled="isBindPhone"
                     style="
                         pointer-events: none;
                         background-color: rgba(239, 239, 239, 0.3);
