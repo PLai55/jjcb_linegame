@@ -131,7 +131,7 @@ watch(
                     <div v-if="titleComponent" class="popup-header">
                         <div
                             v-if="!isTitleArray"
-                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row"
+                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row my-2"
                         >
                             <div class="title-wrapper p-5">
                                 <span
@@ -144,7 +144,7 @@ watch(
                         </div>
                         <div
                             v-else-if="titleComponentComputed"
-                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row rounded-full mb-4"
+                            class="header-box w-[70%] mx-auto flex justify-center items-center flex-row rounded-full mb-4 mt-2"
                         >
                             <div class="title-wrapper p-5">
                                 <span
@@ -179,7 +179,7 @@ watch(
                     </div>
 
                     <div
-                        class="content overflow-auto"
+                        class="content overflow-auto pt-3"
                         :class="{
                             'h-[50vh]': isGiftReminder,
                             'h-auto': !isGiftReminder

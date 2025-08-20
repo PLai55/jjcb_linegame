@@ -263,4 +263,12 @@ onMounted(async () => {
         </div>
     </div>
 </template>
-<style scoped></style>
+<style scoped>
+.input-area {
+    input {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+    }
+}
+</style>

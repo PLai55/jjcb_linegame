@@ -39,7 +39,7 @@ const confirm = async () => {
 <template>
     <div class="flex flex-col gap-1">
         <div class="my-2 w-2/3 mx-auto">
-            <p class="pb-2 text-[#7D523D]">請輸入贈禮密碼</p>
+            <p class="pb-2 text-[#7D523D] font-bold">請輸入贈禮密碼</p>
             <input
                 type="password"
                 v-model="password"

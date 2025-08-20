@@ -91,7 +91,7 @@ onMounted(async () => {
 
 <template>
     <!-- 活動 -->
-    <div class="max-w-[430px] w-full h-full content-wrapper">
+    <div class="max-w-[430px] w-full h-full content-wrapper mx-auto">
         <div v-if="activeTab === 0" class="promotions content overflow-y-auto">
             <ul class="promotions-list">
                 <li
@@ -101,6 +101,7 @@ onMounted(async () => {
                 >
                     <div @click="handleClick(item)">
                         <img
+                            class="rounded-[8px]"
                             :src="item.event_pic"
                             :alt="item.name"
                             @error="$event.target.style.display = 'none'"
@@ -120,7 +121,7 @@ onMounted(async () => {
             v-if="activeTab === 1"
             class="flex flex-row items-center justify-between bulletin content"
         >
-            <div class="menu-left w-[30%]">
+            <div class="menu-left w-[35%]">
                 <div
                     v-for="(item, index) in announcementsList"
                     :key="index"
@@ -128,7 +129,7 @@ onMounted(async () => {
                     @click="selectMenu(index)"
                 >
                     <div
-                        class="text"
+                        class="text text-[15px]"
                         :class="{
                             ' text-black font-semibold': index === selectedMenu
                         }"
@@ -255,6 +256,7 @@ onMounted(async () => {
     .bulletin {
         .menu-left {
             width: 40%;
+            margin-top: 30px;
             height: 100%;
             font-size: 12px;
             color: #ffffff;
@@ -262,7 +264,6 @@ onMounted(async () => {
             overflow-y: auto;
 
             div {
-                padding: 8px;
                 min-height: 48px;
                 display: flex;
                 justify-content: center;

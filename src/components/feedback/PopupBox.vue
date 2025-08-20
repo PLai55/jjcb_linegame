@@ -67,6 +67,7 @@ function handleClose() {
     }, 300);
 }
 
+const isFullHeightPopup = ref(null);
 const isTitleArray = computed(() => Array.isArray(props.titleComponent));
 
 const activeIndex = ref(props.activeTab);
@@ -115,6 +116,16 @@ watch(
         }
     }
 );
+
+watch(
+    () => props.titleComponent,
+    (newVal) => {
+        !isTitleArray.value
+            ? (isFullHeightPopup.value =
+                  newVal.includes('贈禮') || newVal.includes('商城'))
+            : (isFullHeightPopup.value = newVal[0].includes('排行榜'));
+    }
+);
 </script>
 
 <template>
@@ -125,7 +136,11 @@ watch(
     >
         <div class="max-w-450 w-full h-full relative">
             <div
-                class="platinum-background w-[95vw] h-[93vh] max-w-[450px] rounded-[10px] absolute bottom-6 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
+                class="platinum-background w-[95vw] max-w-[450px] rounded-[10px] absolute bottom-6 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
+                :class="{
+                    'h-[97vh]': isFullHeightPopup,
+                    'h-[93vh]': !isFullHeightPopup
+                }"
             >
                 <!-- Popup 標題 -->
                 <div

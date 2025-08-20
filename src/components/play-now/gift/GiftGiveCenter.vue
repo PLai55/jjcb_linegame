@@ -6,7 +6,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { format } from 'date-fns';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, nextTick } from 'vue';
 
 const { updateCoin } = useUserInfoStore();
 const { showReminder } = useReminderPopup();
@@ -65,35 +65,52 @@ const confirmRecover = async (id) => {
 
 onMounted(async () => {
     await getGiftList();
+
+    await nextTick(() => {
+        let giftInfoBoard = document.querySelector('.gift-info-board');
+        const windowHeight = window.innerHeight;
+        let currentMaxHeight;
+        if (windowHeight <= 855 && windowHeight >= 745) {
+            currentMaxHeight = '55vh';
+        } else if (windowHeight < 745) {
+            currentMaxHeight = '45vh';
+        } else if (windowHeight > 855) {
+            currentMaxHeight = '60vh';
+        }
+        giftInfoBoard.style.maxHeight = currentMaxHeight;
+    });
 });
 </script>
 
 <template>
     <div
-        class="w-full mt-6 h-70dvh px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
+        class="w-full mt-6 h-70dvh px-1 text-[#7D523D] text-[14px] pb-4 font-extrabold"
     >
-        <div v-if="myGivenGiftList.length">
-            <div
-                class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between font-extrabold"
-            >
-                <div class="flex-1 basis-5">時間</div>
-                <div class="flex-1 basis-10">暱稱</div>
-                <div class="flex-1 basis-10">分數</div>
-                <div class="flex-1">狀態</div>
-            </div>
+        <div
+            class="title pb-1 mb-2 text-center w-full mx-auto flex justify-between font-extrabold"
+        >
+            <div class="flex-1 basis-6">時間</div>
+            <div class="flex-1 basis-8">暱稱</div>
+            <div class="flex-1 basis-8">分數</div>
+            <div class="flex-1">狀態</div>
+        </div>
+        <div
+            v-if="myGivenGiftList.length"
+            class="overflow-auto gift-info-board"
+        >
             <div
                 v-for="(item, index) in myGivenGiftList"
                 :key="index"
-                class="mb-1 text-center w-full flex justify-between items-center px-2 max-h-[60vh] overflow-auto sm:h-auto"
+                class="mb-1 text-center w-full flex justify-between items-center px-2 max-h-[60vh] overflow-auto sm:h-auto text-[13px] tracking-normal min-[500px]:text-[15px]"
             >
-                <div class="flex-1 basis-5">
+                <div class="flex-1 basis-6">
                     {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
                 </div>
-                <div class="flex-1 basis-10">{{ item.reciverName }}</div>
-                <div class="flex-1 basis-10">
+                <div class="flex-1 basis-8">{{ item.reciverName }}</div>
+                <div class="flex-1 basis-8">
                     {{ formatWithCommas(item.amount, 0) }}
                 </div>
-                <div class="flex-1 text-[13px] text-[#333333]">
+                <div class="flex-1 text-[13px] text-[#7D523D] basis-2">
                     <span
                         class="text-sm"
                         v-if="item.status === constant.GiftState.Pending"
@@ -106,7 +123,7 @@ onMounted(async () => {
                             item.status === constant.GiftState.Expired
                         "
                         type="button"
-                        class="text-sm bg-gradient-to-b from-[#DE853C] to-[#982300] px-4 py-2 rounded-[100px] text-white"
+                        class="text-sm bg-gradient-to-b from-[#DE853C] to-[#982300] px-[15px] py-[5px] rounded-[100px] text-white"
                         @click="confirmRecover(item.id)"
                     >
                         收回
@@ -127,6 +144,18 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.gift-info-board {
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
 .title {
     position: relative;
     &::after {

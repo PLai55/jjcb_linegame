@@ -16,7 +16,7 @@ const isWinningList = computed(() => props.activeTabProp === 0);
         <ul
             class="w-full mx-auto flex flex-col gap-y-4 p-1 overflow-x-auto text-[#7D523D]"
         >
-            <li class="flex justify-between">
+            <li class="flex justify-between text-[#7D523D] font-bold">
                 <div class="flex items-center gap-4">
                     <img
                         class="w-8 h-8"
@@ -65,7 +65,7 @@ const isWinningList = computed(() => props.activeTabProp === 0);
                     />
                     <span>第三名</span>
                 </div>
-                <div class="flex items-center gap-4 w-[110px]">
+                <div class="flex items-center gap-4 w-[109.27px]">
                     <img
                         src="@/assets/images/play-now/icon-coin-01.webp"
                         alt=""

@@ -13,10 +13,16 @@ const props = defineProps({
                 !hideBuyBtn ? {} : { paddingLeft: '20px', paddingRight: '20px' }
             "
         >
-            <div class="title base-title mr-auto">寶幣數量</div>
-            <div class="title base-title mr-4">金額</div>
-            <div v-if="!hideBuyBtn" class="title base-title px-[15px]">
-                操作
+            <div class="w-[40%]">
+                <span class="title base-title">寶幣數量</span>
+            </div>
+            <div
+                class="w-[20%] ml-[2.5rem] min-[400px]:w-[15%] min-[430px]:ml-[5rem]"
+            >
+                <span class="title base-title">金額</span>
+            </div>
+            <div v-if="!hideBuyBtn" class="w-[20%] mr-2 min-[400px]:w-[15%]">
+                <span class="title base-title">操作</span>
             </div>
         </div>
         <div class="mt-2">
@@ -48,9 +54,10 @@ const props = defineProps({
     font-size: 14px; /* 手機版字體稍微縮小 */
 }
 
-@media (min-width: 391px) {
+@media (min-width: 430px) {
     .base-title {
         font-size: 16px; /* 恢復正常字體大小 */
+        padding: 2px 10px;
     }
 }
 </style>

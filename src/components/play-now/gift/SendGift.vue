@@ -290,12 +290,25 @@ onMounted(async () => {
     if (props?.pageData?.sender_name) {
         reciver.value = props.pageData;
     }
+    await nextTick(() => {
+        let giftInfoBoard = document.querySelector('.gift-info-board');
+        const windowHeight = window.innerHeight;
+        let currentMaxHeight;
+        if (windowHeight <= 836 && windowHeight >= 730) {
+            currentMaxHeight = '60vh';
+        } else if (windowHeight < 730) {
+            currentMaxHeight = '55vh';
+        } else if (windowHeight > 800) {
+            currentMaxHeight = '80vh';
+        }
+        giftInfoBoard.style.maxHeight = currentMaxHeight;
+    });
 });
 </script>
 
 <template>
     <div
-        class="w-full mx-auto h-70dvh text-[#7D523D] font-medium text-[14px] flex flex-col gap-1 overflow-auto pb-24 px-6 max-h-[60vh] sm:h-auto"
+        class="gift-info-board w-full mx-auto text-[#7D523D] font-medium text-[14px] flex flex-col gap-1 overflow-auto pb-22 py-2 px-3"
         @click="isShowFriendList = false"
     >
         <div class="element">
@@ -304,7 +317,7 @@ onMounted(async () => {
                 v-if="
                     approvedOnlyFriendList && approvedOnlyFriendList.length > 0
                 "
-                class="relative p-2 rounded-md flex items-center cursor-pointer bg-white outline outline-1 outline-[#C59D87] my-3"
+                class="relative p-1 rounded-md flex items-center cursor-pointer bg-white outline outline-1 outline-[#C59D87]"
                 @click.stop="isShowFriendList = !isShowFriendList"
             >
                 <span class="text-[#7D523D] flex-1">
@@ -338,21 +351,25 @@ onMounted(async () => {
             </div>
             <div v-else>目前沒有好友</div>
         </div>
-        <div class="element">
-            <div class="mb-5">贈禮分數：</div>
-            <div class="flex flex-col items-start">
+        <div
+            class="element flex-wrap gap-y-2 justify-center"
+            style="margin-bottom: 0"
+        >
+            <div>贈禮分數：</div>
+            <div class="flex flex-col items-start w-1/2">
                 <input
                     type="text"
+                    class="w-1/2"
                     v-model.trim="formattedGiftAmount"
                     :max="sendGiftInfo.giftAmountLimit"
                     :min="sendGiftInfo.baseGiftAmount"
                     :disabled="!isEnabledSendGift"
                     @input="handleInput"
                 />
-                <div class="text-[#DC723E]">
-                    贈禮手續費：
-                    {{ formatWithCommas(giftAmountFee, 2) }}
-                </div>
+            </div>
+            <div class="text-[#DC723E] ml-[50px] min-[400px]:ml-3">
+                贈禮手續費：
+                {{ formatWithCommas(giftAmountFee, 2) }}
             </div>
         </div>
         <div class="element">
@@ -391,7 +408,9 @@ onMounted(async () => {
             <div>不可贈保底金：</div>
             <div>100,000.00</div>
         </div>
-        <div class="w-full flex justify-around mt-2 gap-x-1">
+        <div
+            class="w-full flex justify-center mt-2 gap-x-2 min-[400px]:gap-x-5"
+        >
             <GenericBtn
                 :size="'mini'"
                 :color="'blue'"
@@ -479,7 +498,6 @@ input {
     width: 100%;
     outline: 1px solid #c59d87;
     text-align: center;
-    margin-bottom: 5px;
     &::placeholder {
         color: #7d523d;
     }
@@ -488,6 +506,7 @@ input {
 .element {
     display: flex;
     align-items: center;
+    margin-bottom: 10px;
     /* 第一個div靠左 */
     & > div:nth-child(1) {
         flex: 1 1 20%;
@@ -499,11 +518,11 @@ input {
         border-radius: 5px;
         padding: 5px 10px;
         border: 1px solid #c59d87;
-        margin-bottom: 10px;
     }
     /* 第二個div */
     & > div:nth-child(2) {
-        flex: 1 1 60%;
+        flex: 1 1 50%;
+        justify-items: center;
     }
 }
 </style>
