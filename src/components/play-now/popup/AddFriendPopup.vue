@@ -84,7 +84,7 @@ watch(
                     <div class="flex flex-col items-center">
                         <input
                             type="text"
-                            class="text-center px-4 py-2 text-[#877191] rounded-[8px] border-[#8C533A] focus:outline-[#F16327] border-[1px]"
+                            class="text-center px-4 py-2 text-[#333333] rounded-[8px] border-[#8C533A] focus:outline-[#F16327] border-[1px]"
                             placeholder="請輸入暱稱搜尋"
                             v-model.trim="searchName"
                         />
@@ -115,20 +115,20 @@ watch(
                             </span>
                             <span
                                 v-if="isAlreadyFriend(u.user_id)"
-                                class="text-[#999999] text-sm"
+                                class="text-[#999999] text-sm mr-6"
                             >
                                 已是好友
                             </span>
 
                             <span
                                 v-else-if="u.isSelf"
-                                class="text-[#333333] text-sm"
+                                class="text-[#333333] text-sm mr-8"
                             >
                                 自己
                             </span>
                             <span
                                 v-else-if="isWaitToBeConfirmFriend(u.user_id)"
-                                class="text-[#333333] text-sm"
+                                class="text-[#333333] text-sm mr-4"
                             >
                                 等待對方確認
                             </span>

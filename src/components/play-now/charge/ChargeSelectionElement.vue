@@ -15,10 +15,10 @@ const props = defineProps({
 </script>
 <template>
     <div
-        class="flex justify-around items-end gap-x-4 w-full h-20 pb-10 bg-[url('@/assets/images/play-now/store/store-shelf.webp')] bg-contain bg-no-repeat bg-center"
+        class="flex justify-around items-end gap-x-3 w-full h-20 pb-10 bg-[url('@/assets/images/play-now/store/store-shelf.webp')] bg-contain bg-no-repeat bg-center"
     >
         <div
-            class="min-w-24 h-10 w-[80%] game-coin rounded-full flex justify-center gap-x-1 items-center text-sm text-[#333333]"
+            class="min-w-24 h-10 w-[95%] game-coin rounded-full flex justify-center gap-x-1 items-center text-sm text-[#333333]"
         >
             <img :src="gameCoin" />
             <div v-if="props.isEvent" class="relative">
@@ -39,7 +39,7 @@ const props = defineProps({
             />
             <span
                 v-if="!props.isEvent"
-                class="absolute left-1/2 -translate-x-1/2 -bottom-1 text-white text-shadow-md"
+                class="absolute left-1/2 -translate-x-1/2 bottom-0 text-white text-shadow-md text-[14px] min-[400px]:text-[16px] min-[400px]:-bottom-1"
             >
                 {{ formatWithCommas(props.gift_point, 0) }}
             </span>
@@ -51,7 +51,7 @@ const props = defineProps({
         </div>
         <div v-if="!props.hideBuyBtn">
             <GenericBtn
-                :size="'inCharge'"
+                :size="'xs'"
                 :color="'newLightGreen'"
                 :is-border-exist="true"
                 :class="'w-full'"
@@ -79,7 +79,7 @@ const props = defineProps({
     position: relative;
     color: #333333;
     font-weight: bold;
-    padding: 2px 10px;
+    padding: 2px 20px;
     border-radius: 100px;
     text-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 025);
     background-image: linear-gradient(to bottom, #fff3cc, #ffd476);

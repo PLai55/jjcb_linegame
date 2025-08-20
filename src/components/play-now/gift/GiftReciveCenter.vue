@@ -6,7 +6,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { format } from 'date-fns';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, nextTick } from 'vue';
 
 const { updateCoin } = useUserInfoStore();
 const { showReminder } = useReminderPopup();
@@ -65,39 +65,55 @@ const confirmReceive = async (id) => {
 
 onMounted(async () => {
     await getGiftList();
+    await nextTick(() => {
+        let giftInfoBoard = document.querySelector('.gift-info-board');
+        const windowHeight = window.innerHeight;
+        let currentMaxHeight;
+        if (windowHeight <= 815 && windowHeight >= 700) {
+            currentMaxHeight = '60vh';
+        } else if (windowHeight < 700) {
+            currentMaxHeight = '50vh';
+        } else if (windowHeight > 815) {
+            currentMaxHeight = '65vh';
+        }
+        giftInfoBoard.style.maxHeight = currentMaxHeight;
+    });
 });
 </script>
 
 <template>
     <div
-        class="w-full mt-6 h-70dvh overflow-y-auto px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
+        class="w-full mt-6 h-70dvh overflow-y-auto px-1 text-[#333333] text-[14px] pb-4 font-extrabold gift-info-board"
     >
-        <div v-if="myReceivedGiftList.length">
-            <div
-                class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
-            >
-                <div class="flex-1 basis-5">時間</div>
-                <div class="flex-1 basis-10">暱稱</div>
-                <div class="flex-1 basis-10">分數</div>
-                <div class="flex-1">狀態</div>
-            </div>
+        <div
+            class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
+        >
+            <div class="flex-1 basis-5">時間</div>
+            <div class="flex-1 basis-8">暱稱</div>
+            <div class="flex-1 basis-8">分數</div>
+            <div class="flex-1">狀態</div>
+        </div>
+        <div
+            v-if="myReceivedGiftList.length"
+            class="overflow-auto gift-info-board"
+        >
             <div
                 v-for="(item, index) in myReceivedGiftList"
                 :key="index"
-                class="mb-1 text-center w-full flex items-center justify-between text-[#7D523D] max-h-[60vh] overflow-auto sm:h-auto p-1"
+                class="mb-1 text-center w-full flex items-center justify-between text-[#7D523D] max-h-[60vh] text-[13px] p-1 tracking-normal"
             >
-                <div class="flex-1 basis-5">
+                <div class="flex-1 basis-6">
                     {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
                 </div>
-                <div class="flex-1 basis-10">{{ item.giverName }}</div>
-                <div class="flex-1">
+                <div class="flex-1 basis-8">{{ item.giverName }}</div>
+                <div class="flex-1 basis-8">
                     {{ formatWithCommas(item.amount, 0) }}
                 </div>
                 <div class="flex-1">
                     <button
                         v-if="item.status === 'pending'"
                         type="button"
-                        class="text-[12px] bg-gradient-to-b from-[#DE853C] to-[#982300] px-3 py-2 rounded-[100px] text-white"
+                        class="text-[12px] bg-gradient-to-b from-[#DE853C] to-[#982300] px-[10px] py-[5px] rounded-[100px] text-white min-[420px]:px-4 min-[400px]:py-2"
                         @click="confirmReceive(item.id)"
                     >
                         待接收
@@ -122,9 +138,18 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-/* ::-webkit-scrollbar {
-    display: none;
-} */
+.gift-info-board {
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
 .title {
     position: relative;
     &::after {

@@ -175,7 +175,7 @@ onUnmounted(() => {
 </script>
 <template>
     <div
-        class="flex flex-col gap-y-2 px-8 max-h-[80dvh] pb-20 overflow-y-scroll text-[#333333]"
+        class="flex flex-col gap-y-2 px-8 max-h-[80dvh] pb-20 overflow-y-auto text-[#333333]"
     >
         <!-- 剩餘時間 -->
         <div

@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch, nextTick } from 'vue';
 // Router & Methods
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
 
@@ -128,6 +128,19 @@ watch(isLoaded, (newVal) => {
 
 onMounted(async () => {
     register(props.activeTabProp);
+    await nextTick(() => {
+        let giftInfoBoard = document.querySelector('log-result-area');
+        const windowHeight = window.innerHeight;
+        let currentMaxHeight;
+        if (windowHeight <= 836 && windowHeight >= 730) {
+            currentMaxHeight = '60vh';
+        } else if (windowHeight < 730) {
+            currentMaxHeight = '55vh';
+        } else if (windowHeight > 800) {
+            currentMaxHeight = '90vh';
+        }
+        giftInfoBoard.style.maxHeight = currentMaxHeight;
+    });
 });
 </script>
 
@@ -174,7 +187,10 @@ onMounted(async () => {
             <div v-else-if="activeTab === 2">
                 <Mail @openPopupMidair="openPopupMidair" />
             </div>
-            <div v-else-if="activeTab === 3" class="pt-2">
+            <div
+                v-else-if="activeTab === 3"
+                class="pt-2 h-[68vh] log-result-area"
+            >
                 <GameLog
                     v-if="currentLog === 0"
                     @openPopupMidair="openPopupMidair"
@@ -195,21 +211,13 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.content-wrapper {
-    overflow-y: auto;
-    scrollbar-width: none;
-    height: 100vh;
-    padding-bottom: 100px;
-}
-
 .content-wrapper::-webkit-scrollbar {
     display: none;
 }
 
 @media screen and (max-height: 667px) {
     .content-wrapper {
-        max-height: calc(100vh - 100px);
-        height: 100%;
+        max-height: 90vh;
     }
 }
 </style>

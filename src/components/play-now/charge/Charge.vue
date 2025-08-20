@@ -91,7 +91,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="h-[90vh] flex flex-col">
+    <div class="h-[95vh] flex flex-col">
         <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
             <ChargeSelections :data="selections" :class="'mt-5'" />
         </div>

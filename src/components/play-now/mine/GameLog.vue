@@ -196,7 +196,7 @@ onMounted(async () => {
     <!-- 搜尋結果: 遊戲投注統計 -->
     <div
         v-if="searchList.length !== 0"
-        class="log-result-area my-6 p-2.5 rounded-lg bg-[#E5D5CB] border border-[#B37D66] overflow-auto"
+        class="my-4 p-2.5 rounded-lg bg-[#E5D5CB] border border-[#B37D66] overflow-auto"
     >
         <div
             class="flex flex-row items-center justify-between text-lg text- font-bold text-white text-center"
@@ -205,11 +205,11 @@ onMounted(async () => {
             <span class="flex-1 text-center text-[#333333]">勝負</span>
         </div>
         <div
-            class="w-full overflow-y-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4]"
+            class="w-full overflow-y-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4] max-h-[50vh] log-result-area"
         >
             <ul
                 v-for="item in searchList"
-                class="flex flex-row items-center justify-between text-sm font-bold text-center max-h-[280px]"
+                class="flex flex-row items-center justify-between text-sm font-bold text-center"
             >
                 <li class="flex-1 text-center text-[#7D523D]">
                     {{ `${item.gameName} - ${item.providerName}` }}
@@ -257,15 +257,15 @@ onMounted(async () => {
         </div>
     </div>
     <p v-else class="my-5 text-[#333333] text-center">查無資料</p>
-    <span
-        class="text-center mt-auto"
+    <p
+        class="text-center"
         :class="{
             'text-[##7D523D]': searchList.length !== 0,
             'text-[##333333]': searchList.length == 0
         }"
     >
         僅供查詢近30天遊戲記錄
-    </span>
+    </p>
     <Loading v-if="isLoading" />
 </template>
 

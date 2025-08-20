@@ -60,7 +60,7 @@ const getNewbieGift = async () => {
                     <br />
                     立即進遊戲享受極致刺激的娛樂體驗吧！
                 </p>
-                <img src="@/assets/images/play-now/gift-icon.webp" alt="" />
+                <img src="@/assets/images/play-now/gift-icon.png" alt="" />
             </div>
         </template>
         <template #footer>

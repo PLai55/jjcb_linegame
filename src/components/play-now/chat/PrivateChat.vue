@@ -230,11 +230,11 @@ onMounted(() => {
                                         : 'items-start'
                                 ]"
                             >
-                                <span class="text-xs text-white font-bold">
+                                <span class="text-xs text-[#333333] font-bold">
                                     {{ message.sender_name }}
                                 </span>
                                 <div
-                                    class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
+                                    class="bg-[#7F6A60] text-white rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
                                 >
                                     <span>
                                         {{ message.m }}
@@ -286,7 +286,7 @@ onMounted(() => {
                         </div>
 
                         <div
-                            class="text-[10px] mt-1 text-gray-400"
+                            class="text-[10px] mt-1 text-[#7D523D]"
                             :class="[
                                 isSelf(message) ? 'text-right' : 'text-left'
                             ]"
@@ -300,13 +300,13 @@ onMounted(() => {
                         currentPrivateMessage.isLeave &&
                         !currentPrivateMessage.isHistory
                     "
-                    class="text-sm text-gray-400"
+                    class="text-sm text-[#7D523D]"
                 >
                     對方已離開聊天室，對方不會再收到新訊息
                 </p>
                 <p
                     v-else-if="currentPrivateMessage.isHistory"
-                    class="text-sm text-gray-400 pb-1"
+                    class="text-sm text-[#7D523D] pb-1"
                 >
                     此為歷史訊息，無法繼續傳送新訊息
                 </p>

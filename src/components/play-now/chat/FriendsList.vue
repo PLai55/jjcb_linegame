@@ -142,7 +142,7 @@ onMounted(async () => {
                 <div class="px-2">
                     <div
                         v-for="friend in newFriendList"
-                        class="flex items-center justify-between"
+                        class="flex items-center justify-between mb-2 min-[400px]:mb-1"
                     >
                         <div class="flex items-center">
                             <img
