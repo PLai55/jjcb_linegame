@@ -232,7 +232,9 @@ onMounted(async () => {
         </div>
 
         <!-- 輸入框 -->
-        <div class="mt-2 flex gap-2 input-box w-[95%]">
+        <div
+            class="mt-2 flex gap-2 input-box w-[95%] h-[22vh] max-h-[165px] min-h-[145px]"
+        >
             <div class="input-area">
                 <input
                     v-if="!isMuted"

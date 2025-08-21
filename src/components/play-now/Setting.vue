@@ -216,7 +216,7 @@ onMounted(() => {
         font-size: 14px;
         font-weight: 800;
         font-stretch: 90%;
-        color: #333333;
+        color: #7d523d;
         text-align: left;
     }
 
@@ -283,7 +283,7 @@ onMounted(() => {
             height: 28px;
             border-radius: 50%;
             background-color: #fff;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.5);
         }
 
         .switch-box input:checked + label {

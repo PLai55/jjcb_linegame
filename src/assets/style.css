@@ -27,7 +27,6 @@
         @apply w-full mx-auto h-dvh;
     }
     .content {
-        max-height: calc(100dvh - 250px);
         @apply w-full mx-auto h-dvh;
     }
     .private-content {
@@ -40,8 +39,22 @@
         border: 1px solid #b37d66;
         border-radius: 8px;
         scroll-behavior: smooth;
-        height: 93%;
-        max-height: 70vh;
+        height: 100%;
+        max-height: calc(100vh - 250px);
+        .friend-list {
+            overflow: auto;
+            max-height: calc(100vh - 250px);
+            /* 隱藏滾動條但保持滾動功能 */
+            scrollbar-width: none;
+            /* Firefox */
+            -ms-overflow-style: none;
+
+            /* IE and Edge */
+            &::-webkit-scrollbar {
+                display: none;
+                /* Chrome, Safari and Opera */
+            }
+        }
         /* 隱藏滾動條但保持滾動功能 */
         scrollbar-width: none;
         /* Firefox */

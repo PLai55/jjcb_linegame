@@ -84,7 +84,7 @@ watch(
     width: 100%;
     height: 100%;
     position: relative;
-    padding: 24px 0 32px 0;
+    padding-top: 10px;
 
     .tabs button {
         flex: 1;
@@ -100,7 +100,9 @@ watch(
         border-radius: 8px;
         -webkit-backdrop-filter: blur(2px);
         backdrop-filter: blur(2px);
-        box-shadow: inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247);
+        box-shadow:
+            0 3px 5px 0 rgba(0, 0, 0, 0.32),
+            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247);
     }
 
     .tabs button.active {
@@ -108,7 +110,8 @@ watch(
         background-image: linear-gradient(to bottom, #4c2615, #ac692e);
         box-shadow:
             inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
-            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
+            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2),
+            0 3px 5px 0 rgba(0, 0, 0, 0.32);
         background-color: #4b2b31;
     }
 
