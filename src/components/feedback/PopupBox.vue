@@ -145,7 +145,7 @@ watch(
             >
                 <!-- Popup 標題 -->
                 <div
-                    class="platinum-popup-header w-[90%] mx-auto mt-6 z-10 flex justify-center items-center flex-row text-sm font-extrabold"
+                    class="platinum-popup-header w-[90%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-sm font-extrabold"
                     :class="{
                         'platinum-first-popup-header': activeIndex === 0
                     }"
@@ -191,7 +191,7 @@ watch(
                                 active: index === activeIndex,
                                 normal: index !== activeIndex
                             }"
-                            class="hover: cursor-pointer whitespace-nowrap relative z-0"
+                            class="hover: cursor-pointer whitespace-nowrap relative z-0 mt-2"
                             @click="setActiveIndex(index)"
                         >
                             <span class="text-white" :class="textClass">
@@ -334,7 +334,6 @@ watch(
         white-space: nowrap;
         position: relative;
         padding: 8px;
-        margin-bottom: 8px;
     }
 }
 /* 白金版 */
