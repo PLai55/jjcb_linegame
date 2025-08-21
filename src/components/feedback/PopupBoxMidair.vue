@@ -203,19 +203,19 @@ watch(
                 <div
                     v-if="withCloseUI"
                     v-show="footerInAnimate"
-                    class="close-footer w-full max-w-inherit h-20 absolute bottom-0 mx-auto flex justify-center items-center"
+                    class="close-footer w-full max-w-inherit h-[60px] absolute bottom-0 mx-auto flex justify-center items-center"
                 >
                     <Transition
                         leave-active-class="animate__animated animate__bounceOut"
                     >
                         <div
                             v-show="!closeBtnOutAnimate"
-                            class="btn-close w-[50px] h-[50px] mt-5 mb-[70px] mx-10 flex justify-center items-center flex-row text-[#452201] rounded-full"
+                            class="btn-close w-[50px] h-[50px] mt-5 mb-[55px] mx-10 flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
                             <button @click="closePopup">
                                 <X
                                     :stroke-width="4"
-                                    class="w-8 h-8 text-white"
+                                    class="w-6 h-6 text-white"
                                 />
                             </button>
                         </div>
@@ -228,6 +228,7 @@ watch(
 
 <style scoped>
 .content {
+    max-height: 70vh;
     padding-top: 15px;
     padding-bottom: 15px;
     mask-image: linear-gradient(
@@ -266,7 +267,7 @@ watch(
         padding: 10px 30px;
         height: 28px;
         border-radius: 8px;
-        box-shadow: 0, 2px, 5px, 0, rgba(0, 0, 0, 0.2);
+        box-shadow: 0 3px 5px 0 rgba(0, 0, 0, 0.32);
         background-image: linear-gradient(to bottom, #c69f88, #b48069);
     }
 
@@ -276,10 +277,9 @@ watch(
     }
 
     .active span {
-        height: 28px;
         padding: 10px 30px;
         border-radius: 8px;
-        box-shadow: 0, 2px, 5px, 0, rgba(0, 0, 0, 0.2);
+        box-shadow: 0 3px 5px 0 rgba(0, 0, 0, 0.32);
         background-image: linear-gradient(to bottom, #4c2615, #ac692e);
     }
 

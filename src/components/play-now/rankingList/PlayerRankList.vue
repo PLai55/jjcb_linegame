@@ -140,6 +140,10 @@ async function handleClick(player) {
     <div class="h-full">
         <ul
             class="play-now-ranking-content flex flex-col gap-y-2 max-h-80 overflow-y-auto font-bold"
+            :class="{
+                'max-h-[24rem]': activeTab === 1,
+                'max-h-80': activeTab !== 1
+            }"
         >
             <li
                 v-for="player in topList"
@@ -152,24 +156,24 @@ async function handleClick(player) {
                 <!-- 頭像 -->
                 <img class="w-10 h-10" :src="getAvatar(player.seqId)" alt="" />
                 <!-- 資訊 -->
-                <div class="w-full flex flex-col items-center">
-                    <div class="w-full flex justify-between">
-                        <span class="text-[#7D523D]">
+                <div class="w-full flex flex-row items-center justify-between">
+                    <div class="w-full flex items-start flex-col">
+                        <span class="text-[#7D523D] text-start">
                             {{ player.name }}
                         </span>
-                        <span class="text-[#7D523D]">
-                            {{ rankingItem }}
-                        </span>
-                    </div>
-
-                    <div class="w-full flex justify-between items-start">
                         <img
-                            class="w-12 h-8 my-auto"
+                            class="w-12 h-8"
                             :src="getVIPImage(player.vip)"
                             alt=""
                         />
+                    </div>
+
+                    <div class="w-full flex justify-between flex-col items-end">
+                        <span class="text-[#7D523D]">
+                            {{ rankingItem }}
+                        </span>
                         <div class="text-right flex-col">
-                            <p class="text-[#7D523D] mr-2">
+                            <p class="text-[#7D523D]">
                                 {{ player.game }}
                             </p>
                             <p class="text-[#F16327]">
@@ -194,30 +198,30 @@ async function handleClick(player) {
                 <!-- 頭像 -->
                 <img class="w-10 h-10" :src="getAvatar(player.seqId)" alt="" />
                 <!-- 資訊 -->
-                <div class="w-full flex flex-col items-center">
-                    <div class="w-full flex justify-between">
-                        <span class="text-[#7D523D]">
+                <div class="w-full flex flex-row items-center justify-between">
+                    <div class="w-full flex items-start flex-col">
+                        <span class="text-[#7D523D] text-start">
                             {{ player.name }}
                         </span>
-                        <span class="text-[#7D523D]">
-                            {{ rankingItem }}
-                        </span>
-                    </div>
-
-                    <div class="w-full flex justify-between items-start">
                         <img
-                            class="w-12 h-8 my-auto"
+                            class="w-12 h-8"
                             :src="getVIPImage(player.vip)"
                             alt=""
                         />
-                        <p class="text-right flex-col ">
-                            <p class="text-[#7D523D] mr-2">
+                    </div>
+
+                    <div class="w-full flex justify-between flex-col items-end">
+                        <span class="text-[#7D523D]">
+                            {{ rankingItem }}
+                        </span>
+                        <div class="text-right flex-col">
+                            <p class="text-[#7D523D]">
                                 {{ player.game }}
                             </p>
-                            <p class="text-[#F16327] text-lg">
+                            <p class="text-[#F16327]">
                                 {{ formatWithCommas(player.score) }}
                             </p>
-                        </p>
+                        </div>
                     </div>
                 </div>
             </li>

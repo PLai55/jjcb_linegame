@@ -10,14 +10,7 @@ import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import {
-    computed,
-    defineAsyncComponent,
-    nextTick,
-    onMounted,
-    reactive,
-    ref
-} from 'vue';
+import { computed, defineAsyncComponent, onMounted, reactive, ref } from 'vue';
 
 const props = defineProps({
     navigateToPage: Function,
@@ -290,19 +283,6 @@ onMounted(async () => {
     if (props?.pageData?.sender_name) {
         reciver.value = props.pageData;
     }
-    await nextTick(() => {
-        let giftInfoBoard = document.querySelector('.gift-info-board');
-        const windowHeight = window.innerHeight;
-        let currentMaxHeight;
-        if (windowHeight <= 836 && windowHeight >= 730) {
-            currentMaxHeight = '60vh';
-        } else if (windowHeight < 730) {
-            currentMaxHeight = '55vh';
-        } else if (windowHeight > 800) {
-            currentMaxHeight = '80vh';
-        }
-        giftInfoBoard.style.maxHeight = currentMaxHeight;
-    });
 });
 </script>
 
@@ -473,6 +453,19 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.gift-info-board {
+    max-height: calc(100vh - 250px);
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
 ::-webkit-scrollbar {
     display: none;
 }

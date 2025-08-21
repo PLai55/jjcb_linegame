@@ -196,7 +196,7 @@ onMounted(async () => {
     <!-- 搜尋結果: 遊戲投注統計 -->
     <div
         v-if="searchList.length !== 0"
-        class="my-4 p-2.5 rounded-lg bg-[#E5D5CB] border border-[#B37D66] overflow-auto"
+        class="my-4 p-2.5 rounded-lg bg-[#E5D5CB] border border-[#B37D66]"
     >
         <div
             class="flex flex-row items-center justify-between text-lg text- font-bold text-white text-center"
@@ -205,7 +205,7 @@ onMounted(async () => {
             <span class="flex-1 text-center text-[#333333]">勝負</span>
         </div>
         <div
-            class="w-full overflow-y-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4] max-h-[50vh] log-result-area"
+            class="w-full overflow-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4] log-result-area"
         >
             <ul
                 v-for="item in searchList"
@@ -299,11 +299,11 @@ onMounted(async () => {
     .content-wrapper {
         display: flex;
         justify-content: center;
-        gap: 15px;
+        gap: 5px;
         align-items: center;
         flex-direction: row;
         flex-wrap: wrap;
-        margin: 20px 10px;
+        margin: 10px auto;
         min-height: 40px;
 
         .date-picker-wrapper {
@@ -343,6 +343,9 @@ onMounted(async () => {
     }
 }
 .log-result-area {
+    height: 100%;
+    max-height: calc(100vh - 480px);
+    overflow: auto;
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none;
     /* Firefox */

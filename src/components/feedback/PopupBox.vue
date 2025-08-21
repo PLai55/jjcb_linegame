@@ -122,36 +122,37 @@ watch(
     (newVal) => {
         !isTitleArray.value
             ? (isFullHeightPopup.value =
-                  newVal.includes('贈禮') || newVal.includes('商城'))
+                  newVal.includes('贈禮') ||
+                  newVal.includes('商城') ||
+                  newVal.includes('聊天'))
             : (isFullHeightPopup.value = newVal[0].includes('排行榜'));
     }
 );
 </script>
 
 <template>
-    <!-- 白金版 -->
     <div
         v-if="isOpen"
         class="w-full h-dvh fixed inset-0 z-30 flex flex-col items-center justify-center text-center left-1/2 -translate-x-1/2 bg-[rgba(0,0,0,0.09)] backdrop-blur-[5px]"
     >
         <div class="max-w-450 w-full h-full relative">
             <div
-                class="platinum-background w-[95vw] max-w-[450px] rounded-[10px] absolute bottom-6 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
+                class="platinum-background w-[97vw] max-w-[450px] rounded-[10px] absolute bottom-3 left-1/2 transform -translate-x-1/2 text-center flex flex-col items-top justify-top"
                 :class="{
-                    'h-[97vh]': isFullHeightPopup,
+                    'h-[99vh]': isFullHeightPopup,
                     'h-[93vh]': !isFullHeightPopup
                 }"
             >
                 <!-- Popup 標題 -->
                 <div
-                    class="platinum-popup-header w-[90%] mx-auto mt-4 z-10 flex justify-center items-center flex-row text-sm font-extrabold"
+                    class="platinum-popup-header w-[90%] mx-auto mt-6 z-10 flex justify-center items-center flex-row text-sm font-extrabold"
                     :class="{
                         'platinum-first-popup-header': activeIndex === 0
                     }"
                 >
                     <div
                         v-if="!isTitleArray"
-                        class="w-[70%] mt-3 flex justify-center items-center flex-row"
+                        class="w-[70%] mt-1 flex justify-center items-center flex-row"
                     >
                         <div
                             v-if="typeof titleComponent === 'string'"
@@ -180,7 +181,7 @@ watch(
 
                     <div
                         v-if="isTitleArray"
-                        class="relative h-[90px] w-full mx-auto flex justify-around items-center gap-2"
+                        class="relative h-[40px] w-full mx-auto flex justify-around items-center gap-2 mb-4"
                         :style="{ marginTop: `${title ? '20px' : '0'}` }"
                     >
                         <div
@@ -193,7 +194,7 @@ watch(
                             class="hover: cursor-pointer whitespace-nowrap relative z-0"
                             @click="setActiveIndex(index)"
                         >
-                            <span class="text-white mt-2" :class="textClass">
+                            <span class="text-white" :class="textClass">
                                 {{ title }}
                             </span>
                             <NotificationDot
@@ -231,7 +232,7 @@ watch(
             >
                 <div
                     v-show="footerInAnimate"
-                    class="platinum-close-footer w-full max-w-[450px] h-[70px] absolute bottom-0 flex justify-center items-center"
+                    class="platinum-close-footer w-full max-w-[450px] h-[50px] absolute bottom-0 flex justify-center items-center"
                 >
                     <Transition
                         leave-active-class="animate__animated animate__bounceOut"
@@ -254,12 +255,12 @@ watch(
                     >
                         <div
                             v-show="!closeBtnOutAnimate"
-                            class="platinum-btn-close w-[50px] h-[50px] mt-5 mb-[70px] mx-10 flex justify-center items-center flex-row text-[#452201] rounded-full"
+                            class="platinum-btn-close w-[45px] h-[45px] mt-5 mb-[55px] mx-10 flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
                             <button @click="handleClose" class="">
                                 <X
                                     :stroke-width="4"
-                                    class="w-8 h-8 text-white"
+                                    class="w-6 h-6 text-white"
                                 />
                             </button>
                         </div>
@@ -333,6 +334,7 @@ watch(
         white-space: nowrap;
         position: relative;
         padding: 8px;
+        margin-bottom: 8px;
     }
 }
 /* 白金版 */
@@ -357,7 +359,6 @@ watch(
         border-radius: 8px;
         -webkit-backdrop-filter: blur(2px);
         backdrop-filter: blur(2px);
-        box-shadow: inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247);
     }
 
     .active span {

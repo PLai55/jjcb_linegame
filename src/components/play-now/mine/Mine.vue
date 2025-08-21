@@ -128,28 +128,12 @@ watch(isLoaded, (newVal) => {
 
 onMounted(async () => {
     register(props.activeTabProp);
-    await nextTick(() => {
-        let giftInfoBoard = document.querySelector('log-result-area');
-        const windowHeight = window.innerHeight;
-        let currentMaxHeight;
-        if (windowHeight <= 836 && windowHeight >= 730) {
-            currentMaxHeight = '60vh';
-        } else if (windowHeight < 730) {
-            currentMaxHeight = '55vh';
-        } else if (windowHeight > 800) {
-            currentMaxHeight = '90vh';
-        }
-        giftInfoBoard.style.maxHeight = currentMaxHeight;
-    });
 });
 </script>
 
 <template>
-    <div
-        class="max-w-[450px] px-7 content-wrapper mx-auto"
-        :class="{ 'max-h-[80vh] overflow-auto px-[20px]': activeTab === 3 }"
-    >
-        <div>
+    <div class="max-w-[450px] content-wrapper mx-auto px-[20px]">
+        <div class="h-[90%]">
             <div v-if="activeTab === 0">
                 <PersonInfo
                     @componentLoaded="setChildLoaded('PersonInfo')"
@@ -187,10 +171,7 @@ onMounted(async () => {
             <div v-else-if="activeTab === 2">
                 <Mail @openPopupMidair="openPopupMidair" />
             </div>
-            <div
-                v-else-if="activeTab === 3"
-                class="pt-2 h-[68vh] log-result-area"
-            >
+            <div v-else-if="activeTab === 3" class="pt-2 log-result-info-area">
                 <GameLog
                     v-if="currentLog === 0"
                     @openPopupMidair="openPopupMidair"
@@ -213,6 +194,22 @@ onMounted(async () => {
 <style scoped>
 .content-wrapper::-webkit-scrollbar {
     display: none;
+}
+
+.content-wrapper {
+    .log-result-info-area {
+        max-height: calc(100vh - 200px);
+        /* 隱藏滾動條但保持滾動功能 */
+        scrollbar-width: none;
+        /* Firefox */
+        -ms-overflow-style: none;
+
+        /* IE and Edge */
+        &::-webkit-scrollbar {
+            display: none;
+            /* Chrome, Safari and Opera */
+        }
+    }
 }
 
 @media screen and (max-height: 667px) {

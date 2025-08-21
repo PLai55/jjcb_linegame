@@ -25,7 +25,6 @@ const selectedMenu = ref(0);
 const selectMenu = (index) => {
     selectedMenu.value = index;
 };
-
 const handleClick = (item) => {
     if (item.event_link) {
         window.open(item.event_link, '_blank');
@@ -92,7 +91,10 @@ onMounted(async () => {
 <template>
     <!-- 活動 -->
     <div class="max-w-[430px] w-full h-full content-wrapper mx-auto">
-        <div v-if="activeTab === 0" class="promotions content overflow-y-auto">
+        <div
+            v-if="activeTab === 0"
+            class="promotions content overflow-y-auto max-h-[70vh]"
+        >
             <ul class="promotions-list">
                 <li
                     class="card"
@@ -177,7 +179,6 @@ onMounted(async () => {
 
         .card {
             min-width: 250px;
-            height: 164px;
             display: flex;
             align-items: center;
             justify-content: center;

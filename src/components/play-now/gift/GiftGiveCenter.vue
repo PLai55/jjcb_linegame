@@ -66,19 +66,19 @@ const confirmRecover = async (id) => {
 onMounted(async () => {
     await getGiftList();
 
-    await nextTick(() => {
-        let giftInfoBoard = document.querySelector('.gift-info-board');
-        const windowHeight = window.innerHeight;
-        let currentMaxHeight;
-        if (windowHeight <= 855 && windowHeight >= 745) {
-            currentMaxHeight = '55vh';
-        } else if (windowHeight < 745) {
-            currentMaxHeight = '45vh';
-        } else if (windowHeight > 855) {
-            currentMaxHeight = '60vh';
-        }
-        giftInfoBoard.style.maxHeight = currentMaxHeight;
-    });
+    // await nextTick(() => {
+    //     let giftInfoBoard = document.querySelector('.gift-info-board');
+    //     const windowHeight = window.innerHeight;
+    //     let currentMaxHeight;
+    //     if (windowHeight <= 855 && windowHeight >= 745) {
+    //         currentMaxHeight = '55vh';
+    //     } else if (windowHeight < 745) {
+    //         currentMaxHeight = '45vh';
+    //     } else if (windowHeight > 855) {
+    //         currentMaxHeight = '60vh';
+    //     }
+    //     giftInfoBoard.style.maxHeight = currentMaxHeight;
+    // });
 });
 </script>
 
@@ -145,6 +145,7 @@ onMounted(async () => {
 
 <style scoped>
 .gift-info-board {
+    max-height: calc(100vh - 250px);
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none;
     /* Firefox */

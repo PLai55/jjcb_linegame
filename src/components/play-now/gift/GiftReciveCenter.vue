@@ -6,7 +6,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { format } from 'date-fns';
-import { onMounted, ref, nextTick } from 'vue';
+import { onMounted, ref } from 'vue';
 
 const { updateCoin } = useUserInfoStore();
 const { showReminder } = useReminderPopup();
@@ -65,25 +65,12 @@ const confirmReceive = async (id) => {
 
 onMounted(async () => {
     await getGiftList();
-    await nextTick(() => {
-        let giftInfoBoard = document.querySelector('.gift-info-board');
-        const windowHeight = window.innerHeight;
-        let currentMaxHeight;
-        if (windowHeight <= 815 && windowHeight >= 700) {
-            currentMaxHeight = '60vh';
-        } else if (windowHeight < 700) {
-            currentMaxHeight = '50vh';
-        } else if (windowHeight > 815) {
-            currentMaxHeight = '65vh';
-        }
-        giftInfoBoard.style.maxHeight = currentMaxHeight;
-    });
 });
 </script>
 
 <template>
     <div
-        class="w-full mt-6 h-70dvh overflow-y-auto px-1 text-[#333333] text-[14px] pb-4 font-extrabold gift-info-board"
+        class="w-full mt-6 h-70dvh px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
     >
         <div
             class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
@@ -95,7 +82,7 @@ onMounted(async () => {
         </div>
         <div
             v-if="myReceivedGiftList.length"
-            class="overflow-auto gift-info-board"
+            class="overflow-auto gift-info-board h-[101%]"
         >
             <div
                 v-for="(item, index) in myReceivedGiftList"
@@ -139,6 +126,7 @@ onMounted(async () => {
 
 <style scoped>
 .gift-info-board {
+    max-height: calc(100vh - 250px);
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none;
     /* Firefox */

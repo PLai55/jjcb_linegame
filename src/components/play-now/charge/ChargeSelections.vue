@@ -8,20 +8,20 @@ const props = defineProps({
 <template>
     <div>
         <div
-            class="flex flex-row justify-between mb-5"
+            class="flex flex-row justify-between mb-5 mt-1"
             :style="
                 !hideBuyBtn ? {} : { paddingLeft: '20px', paddingRight: '20px' }
             "
         >
-            <div class="w-[40%]">
+            <div
+                class="w-[40%] absolute -top-4 min-[400px]:left-[0rem] left-[-0.7rem]"
+            >
                 <span class="title base-title">寶幣數量</span>
             </div>
-            <div
-                class="w-[20%] ml-[2.5rem] min-[400px]:w-[15%] min-[430px]:ml-[5rem]"
-            >
+            <div class="w-[20%] absolute -top-4 right-[4.5rem]">
                 <span class="title base-title">金額</span>
             </div>
-            <div v-if="!hideBuyBtn" class="w-[20%] mr-2 min-[400px]:w-[15%]">
+            <div v-if="!hideBuyBtn" class="w-[20%] absolute -top-4 -right-1">
                 <span class="title base-title">操作</span>
             </div>
         </div>

@@ -109,3 +109,33 @@ onMounted(() => {
         />
     </div>
 </template>
+<style scoped>
+.tabs button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+
+    background-image: linear-gradient(to bottom, #c69f88, #b48069);
+    display: block;
+    padding: 10px 5px;
+    border-radius: 8px;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    box-shadow:
+        0 3px 5px 0 rgba(0, 0, 0, 0.32),
+        inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247);
+}
+
+.tabs button.active {
+    color: white;
+    background-image: linear-gradient(to bottom, #4c2615, #ac692e);
+    box-shadow:
+        inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
+        inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2),
+        0 3px 5px 0 rgba(0, 0, 0, 0.32);
+    background-color: #4b2b31;
+}
+</style>

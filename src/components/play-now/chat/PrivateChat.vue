@@ -176,7 +176,7 @@ onMounted(() => {
         <div
             v-if="currentPrivateChat"
             ref="messagesContainerRef"
-            class="chat-container text-white rounded overflow-y-auto"
+            class="chat-container text-white rounded chating"
             @click="closeUserOptions"
         >
             <!-- 標題 / 返回按鈕 -->
@@ -315,7 +315,7 @@ onMounted(() => {
             <!-- 私訊輸入 -->
             <div
                 v-if="!currentPrivateMessage.isHistory"
-                class="mt-2 flex gap-2 input-box w-[95%]"
+                class="mt-2 flex gap-2 input-box w-[95%] h-[155px]"
             >
                 <div class="input-area">
                     <input
@@ -398,7 +398,7 @@ onMounted(() => {
                     <div
                         v-for="(channelObj, idx) in privateChannelList"
                         :key="idx"
-                        class="cursor-pointer hover:bg-gray-400 p-2 rounded"
+                        class="cursor-pointer hover:bg-[#FFD2A3] p-2 rounded"
                         @click="openPrivateChat(channelObj)"
                     >
                         <div class="flex items-center">
@@ -424,3 +424,9 @@ onMounted(() => {
         </template>
     </div>
 </template>
+<style scoped>
+.chating {
+    height: 90%;
+    max-height: calc(100vh - 300px);
+}
+</style>

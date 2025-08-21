@@ -227,12 +227,12 @@ onMounted(async () => {
     .content-wrapper {
         display: flex;
         justify-content: center;
-        gap: 15px;
+        gap: 5px;
         align-items: center;
         flex-wrap: wrap;
         flex-direction: row;
         min-height: 40px;
-        margin: 20px 10px;
+        margin: 10px auto;
 
         .date-picker-wrapper {
             display: flex;
@@ -272,6 +272,9 @@ onMounted(async () => {
 }
 
 .log-result-area {
+    height: 100%;
+    max-height: calc(100vh - 450px);
+    overflow: auto;
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none;
     /* Firefox */

@@ -65,7 +65,7 @@ const isWinningList = computed(() => props.activeTabProp === 0);
                     />
                     <span>第三名</span>
                 </div>
-                <div class="flex items-center gap-4 w-[109.27px]">
+                <div class="flex items-center gap-[25.54px]">
                     <img
                         src="@/assets/images/play-now/icon-coin-01.webp"
                         alt=""
