@@ -454,7 +454,7 @@ onMounted(async () => {
 
 <style scoped>
 .gift-info-board {
-    max-height: calc(100vh - 250px);
+    max-height: calc(100vh - 280px);
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none;
     /* Firefox */

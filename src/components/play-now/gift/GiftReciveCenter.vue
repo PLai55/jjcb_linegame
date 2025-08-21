@@ -70,7 +70,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full mt-6 h-70dvh px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
+        class="w-full mt-6 px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
     >
         <div
             class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
@@ -126,7 +126,7 @@ onMounted(async () => {
 
 <style scoped>
 .gift-info-board {
-    max-height: calc(100vh - 250px);
+    max-height: calc(100vh - 300px);
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none;
     /* Firefox */
