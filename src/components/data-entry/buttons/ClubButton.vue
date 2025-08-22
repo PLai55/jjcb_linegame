@@ -8,6 +8,12 @@ const type = computed(() => {
             return 'club-btn-primary';
         case 'secondary':
             return 'club-btn-secondary';
+        case 'confirm':
+            return 'club-btn-confirm';
+        case 'delete':
+            return 'club-btn-delete';
+        case 'disabled':
+            return 'club-btn-disabled';
     }
 });
 
@@ -18,7 +24,7 @@ const size = computed(() => {
         case 'sm':
             return 'w-28';
         case 'md':
-            return 'w-40';
+            return 'w-[120px]';
     }
 });
 </script>
@@ -29,7 +35,6 @@ const size = computed(() => {
             class="club-btn"
             :disabled="attrs.disabled"
             :class="[type, size, $attrs.class]"
-            style="text-shadow: 1px 2px #000"
         >
             {{ attrs.text }}
         </button>

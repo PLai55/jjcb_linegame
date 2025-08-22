@@ -45,7 +45,6 @@ const getList = async () => {
     showLoading();
     try {
         const resp = await reviewList();
-
         const { data } = resp.data;
         pendingList.value = data.pending_members;
     } catch (error) {
@@ -120,6 +119,6 @@ onMounted(async () => {
                 </div>
             </li>
         </ul>
-        <div v-else class="text-white text-center mt-20">無待審核列表</div>
+        <div v-else class="text-[#3333333] text-center mt-20">無待審核列表</div>
     </div>
 </template>

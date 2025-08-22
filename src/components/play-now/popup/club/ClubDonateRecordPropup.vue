@@ -69,14 +69,14 @@ onMounted(async () => {
                 </div>
                 <div class="flex justify-center">
                     <ClubButton
-                        type="primary"
+                        type="confirm"
                         text="查詢"
                         @click="getDonateRecords"
                     />
                 </div>
                 <div
                     v-if="records.length !== 0"
-                    class="overflow-scroll h-80 px-1"
+                    class="donation-record-table overflow-auto h-80 px-1"
                 >
                     <table
                         class="table-auto border border-gray-300 text-center text-white"
@@ -107,7 +107,9 @@ onMounted(async () => {
                                 <td class="border text-sm p-1 w-1/4">
                                     {{ formatWithCommas(item.afterAmount) }}
                                 </td>
-                                <td class="border text-sm p-1 w-1/4">
+                                <td
+                                    class="border text-[12px] p-1 w-1/4 min-[400px]:text-sm"
+                                >
                                     {{
                                         format(
                                             item.createTime,
@@ -124,3 +126,19 @@ onMounted(async () => {
         </template>
     </BasePopup>
 </template>
+<style scoped>
+.donation-record-table {
+    min-width: 318px;
+    overflow-x: auto;
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
+</style>

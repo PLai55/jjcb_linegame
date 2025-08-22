@@ -8,6 +8,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format } from 'date-fns';
 import { computed, onMounted, ref } from 'vue';
 import ClubRoleSettingPopup from '../popup/club/ClubRoleSettingPopup.vue';
+import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 
 const props = defineProps({
     activeTabProp: Number
@@ -70,34 +71,43 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-430 px-4">
-        <ul class="h-70dvh overflow-y-auto flex flex-col gap-y-2">
+    <div class="max-w-430 px-4 club-member-list">
+        <ul class="px-5 py-5 overflow-y-auto flex flex-col gap-y-3">
             <li
                 v-for="member in members"
                 :key="member.id"
-                class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded"
+                class="flex bg-white p-2 gap-1 justify-between items-center rounded club-info-board"
             >
                 <div class="flex w-full justify-between">
                     <div class="flex gap-2 items-center">
-                        <img
-                            class="w-10 h-10 rounded-full"
-                            :src="getAvatar(member.user_seq_id, member.avatar)"
-                            alt=""
-                        />
+                        <div class="relative px-2">
+                            <img
+                                class="w-[60px] h-[43px] rounded-full"
+                                :src="
+                                    getAvatar(member.user_seq_id, member.avatar)
+                                "
+                                alt=""
+                            />
+                            <img
+                                :src="userAvatarFrame"
+                                alt="公會圖片外框"
+                                class="w-[40px] h-[44px] rounded-full absolute top-0 left-2 z-1"
+                            />
+                        </div>
                         <div class="w-full flex flex-col">
                             <div class="text-left">
-                                <span class="text-white text-sm">
+                                <span class="text-[#333333] text-sm">
                                     {{ member.nickname }}
                                 </span>
                             </div>
                             <div class="flex gap-2 items-center">
                                 <div
-                                    class="text-[#452201] font-bold bg-[#FCCA43] px-2 rounded text-sm"
+                                    class="text-[#333333] font-bold bg-gradient-to-b from-[#FFE991] via-[#FFD135] to-[#FFED95] px-2 rounded text-sm"
                                 >
                                     VIP{{ member.vip }}
                                 </div>
                                 <div
-                                    class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
+                                    class="text-[#333333]e flex items-center gap-1 text-sm whitespace-nowrap"
                                 >
                                     <span
                                         v-if="member.is_online"
@@ -107,15 +117,22 @@ onMounted(async () => {
                                         v-else
                                         class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block"
                                     ></span>
-                                    <span v-if="member.is_online">在線</span>
-                                    <span v-else>離線</span>
+                                    <span
+                                        v-if="member.is_online"
+                                        class="text-[#63BF4A]"
+                                    >
+                                        在線
+                                    </span>
+                                    <span class="text-[#CA3045]" v-else>
+                                        離線
+                                    </span>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div v-if="activeTabProp === 0">
-                        <div class="text-white text-sm">最後登入</div>
-                        <div class="text-white text-sm">
+                        <div class="text-[#666666] text-sm">最後登入</div>
+                        <div class="text-[#666666] text-sm">
                             {{
                                 format(
                                     member.last_login_time,
@@ -162,3 +179,26 @@ onMounted(async () => {
         </ul>
     </div>
 </template>
+<style scoped>
+.club-member-list {
+    position: relative;
+    overflow: auto;
+    max-height: calc(100vh - 170px);
+    &::after {
+        content: '';
+        border-radius: 16px;
+        width: 75%;
+        height: 2px;
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-image: linear-gradient(
+            to right,
+            #d3c89700,
+            #c19b87,
+            #fffae200
+        );
+    }
+}
+</style>

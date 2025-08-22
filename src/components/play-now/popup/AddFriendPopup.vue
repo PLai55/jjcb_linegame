@@ -115,7 +115,7 @@ watch(
                             </span>
                             <span
                                 v-if="isAlreadyFriend(u.user_id)"
-                                class="text-[#999999] text-sm mr-7"
+                                class="text-[#999999] text-sm mr-8"
                             >
                                 已是好友
                             </span>
