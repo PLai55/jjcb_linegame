@@ -76,7 +76,7 @@ const submitDonate = async () => {
     <BasePopup :title="title" v-model="isOpen">
         <template #content>
             <!-- 捐獻步驟 1 -->
-            <div v-if="activeStep === 1" class="flex flex-col gap-y-4 px-4">
+            <div v-if="activeStep === 1" class="flex flex-col gap-y-4 px-10">
                 <AmountChange
                     :cashbox="props.cashbox"
                     :change-amount="amount"
@@ -90,14 +90,15 @@ const submitDonate = async () => {
                 >
                     <template #icon>
                         <X
-                            class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
+                            :stroke-width="2"
+                            class="absolute right-[3%] text-white bg-[#999999] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
                             @click="amount = 0"
                         />
                     </template>
                 </DecimalInput>
                 <div class="mx-auto pb-4">
                     <ClubButton
-                        type="primary"
+                        type="confirm"
                         text="確定"
                         class="w-28"
                         @click="goNextStep"
@@ -105,7 +106,7 @@ const submitDonate = async () => {
                 </div>
             </div>
             <!-- 捐獻步驟 2 -->
-            <div v-else class="flex flex-col gap-y-4 px-4">
+            <div v-else class="flex flex-col gap-y-4 px-10">
                 <AmountChange
                     :cashbox="props.cashbox"
                     :change-amount="amount"
@@ -119,17 +120,17 @@ const submitDonate = async () => {
                 </p>
                 <div class="flex justify-around pb-4">
                     <ClubButton
-                        type="primary"
-                        :text="confirmState.text"
-                        class="w-28"
-                        :disabled="!confirmState.isEnabled"
-                        @click="submitDonate"
-                    />
-                    <ClubButton
                         type="secondary"
                         text="取消"
                         class="w-28"
                         @click="goPrevStep"
+                    />
+                    <ClubButton
+                        :type="confirmState.isEnabled ? 'primary' : 'disabled'"
+                        :text="confirmState.text"
+                        class="w-28"
+                        :disabled="!confirmState.isEnabled"
+                        @click="submitDonate"
                     />
                 </div>
             </div>

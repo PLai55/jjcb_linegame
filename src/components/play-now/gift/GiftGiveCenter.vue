@@ -87,7 +87,7 @@ onMounted(async () => {
         class="w-full mt-6 px-1 text-[#7D523D] text-[14px] pb-4 font-extrabold"
     >
         <div
-            class="title pb-1 mb-2 text-center w-full mx-auto flex justify-between font-extrabold text-[#333333]"
+            class="title pb-1 mb-2 text-center mx-auto flex justify-between font-extrabold text-[#333333] w-[90%]"
         >
             <div class="flex-1 basis-5">時間</div>
             <div class="flex-1 basis-8">暱稱</div>

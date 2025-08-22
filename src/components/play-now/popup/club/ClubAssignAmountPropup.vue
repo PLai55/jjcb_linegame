@@ -11,6 +11,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import DecimalInput from '@/components/input/DecimalInput.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 
 const props = defineProps({
     cashbox: {
@@ -100,48 +101,62 @@ onMounted(async () => {
     <BasePopup :title="title" v-model="isOpen">
         <template #content>
             <div class="px-4 mb-2">
-                <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
+                <div
+                    class="flex items-center gap-x-2 bg-white rounded-md p-2 club-info-board"
+                >
                     <img
                         class="w-10 h-10"
                         src="@/assets/images/play-now/icon_safebox.webp"
                         alt=""
                     />
                     <div class="flex flex-col">
-                        <div class="text-[#FFC100]">公會金庫累積金幣</div>
-                        <NumberCounter class="font-bold" :end="props.cashbox" />
+                        <div class="text-[#666666]">公會金庫累積金幣</div>
+                        <NumberCounter
+                            class="font-bold text-[#F16327]"
+                            :end="props.cashbox"
+                        />
                     </div>
                 </div>
             </div>
             <!-- 分配 step 1 -->
             <template v-if="step === 1">
-                <div class="px-4 flex flex-col gap-y-2 pb-4">
-                    <div class="text-center text-white">請選擇要分配的成員</div>
-                    <ul class="flex flex-col gap-y-2 max-h-96 overflow-y-auto">
+                <div class="flex flex-col gap-y-2">
+                    <ul
+                        v-if="members.length !== 0"
+                        class="w-full px-4 py-4 flex flex-col gap-y-2 max-h-96 overflow-y-auto club-member-list my-3"
+                    >
                         <li
                             v-for="member in members"
                             :key="member.id"
-                            class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded"
+                            class="flex club-info-board bg-white p-2 justify-between items-center"
                         >
                             <div class="flex gap-2 items-center">
-                                <img
-                                    class="w-10 h-10 rounded-full"
-                                    :src="
-                                        getAvatar(
-                                            member.user_seq_id,
-                                            member.avatar
-                                        )
-                                    "
-                                    alt=""
-                                />
+                                <div class="relative px-2">
+                                    <img
+                                        class="w-[60px] h-[40px] rounded-full"
+                                        :src="
+                                            getAvatar(
+                                                member.user_seq_id,
+                                                member.avatar
+                                            )
+                                        "
+                                        alt=""
+                                    />
+                                    <img
+                                        :src="userAvatarFrame"
+                                        alt="公會圖片外框"
+                                        class="w-[40px] h-[40px] rounded-full absolute top-0 left-2 z-1"
+                                    />
+                                </div>
                                 <div class="w-full flex flex-col">
                                     <span
-                                        class="text-left text-white text-sm w-fit"
+                                        class="text-left text-[#333333] text-sm w-fit mb-1"
                                     >
                                         {{ member.nickname }}
                                     </span>
                                     <div class="flex gap-2 items-center">
                                         <div
-                                            class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
+                                            class="text-[#333333] font-bold bg-gradient-to-b from-[#FFE991] via-[#FFD135] to-[#FFED95] px-2 rounded text-sm"
                                         >
                                             vip
                                             {{ member.vip }}
@@ -151,19 +166,19 @@ onMounted(async () => {
                                         >
                                             <div
                                                 v-if="member.is_online"
-                                                class="flex items-center"
+                                                class="flex items-center text-[#63BF4A]"
                                             >
                                                 <span
-                                                    class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
+                                                    class="w-3 h-3 bg-[#0BE039] rounded-full inline-block mr-0.5"
                                                 ></span>
                                                 在線
                                             </div>
                                             <div
                                                 v-else
-                                                class="flex items-center"
+                                                class="flex items-center text-[#CA3045]"
                                             >
                                                 <span
-                                                    class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block"
+                                                    class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block mr-0.5"
                                                 ></span>
                                                 離線
                                             </div>
@@ -179,6 +194,9 @@ onMounted(async () => {
                             />
                         </li>
                     </ul>
+                    <div v-else class="w-full px-5 text-center my-5 mx-auto">
+                        沒有會員
+                    </div>
                 </div>
             </template>
 
@@ -189,26 +207,35 @@ onMounted(async () => {
                     class="w-full flex flex-col px-4 gap-y-2 pb-4"
                 >
                     <div
-                        class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded"
+                        class="flex bg-white p-2 gap-1 justify-between items-center rounded club-info-board my-2"
                     >
                         <div class="w-full flex gap-2 items-center">
-                            <img
-                                class="w-10 h-10 rounded-full"
-                                :src="
-                                    getAvatar(
-                                        selectedMember.user_seq_id,
-                                        selectedMember.avatar
-                                    )
-                                "
-                                alt=""
-                            />
+                            <div class="relative px-2">
+                                <img
+                                    class="w-[45px] h-[43px] rounded-full"
+                                    :src="
+                                        getAvatar(
+                                            selectedMember.user_seq_id,
+                                            selectedMember.avatar
+                                        )
+                                    "
+                                    alt=""
+                                />
+                                <img
+                                    :src="userAvatarFrame"
+                                    alt="公會圖片外框"
+                                    class="w-[45px] h-[44px] rounded-full absolute top-0 left-2 z-1"
+                                />
+                            </div>
                             <div class="w-fit flex flex-col">
-                                <span class="text-left text-white text-sm">
+                                <span
+                                    class="text-left text-[#333333] text-sm mb-1"
+                                >
                                     {{ selectedMember.nickname }}
                                 </span>
                                 <div class="flex gap-2 items-center">
                                     <div
-                                        class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
+                                        class="text-[#333333] font-bold bg-gradient-to-b from-[#FFE991] via-[#FFD135] to-[#FFED95] px-2 rounded text-sm"
                                     >
                                         VIP
                                         {{ selectedMember.vip }}
@@ -216,19 +243,28 @@ onMounted(async () => {
                                     <div
                                         class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
                                     >
-                                        <span
+                                        <div
                                             v-if="selectedMember.is_online"
-                                            class="w-3 h-3 bg-[#0BE039] rounded-full inline-block"
-                                        ></span>
-                                        <span
+                                            class="flex items-center text-[#63BF4A]"
+                                        >
+                                            <span
+                                                class="w-3 h-3 bg-[#0BE039] rounded-full inline-block mr-0.5"
+                                            ></span>
+                                            在線
+                                        </div>
+                                        <div
                                             v-else
-                                            class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block"
-                                        ></span>
-                                        在線
+                                            class="flex items-center text-[#CA3045]"
+                                        >
+                                            <span
+                                                class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block mr-0.5"
+                                            ></span>
+                                            離線
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="flex w-fit ml-auto text-yellow-300">
+                            <div class="flex w-fit ml-auto text-[#CA3045]">
                                 分配目標會員
                             </div>
                         </div>
@@ -248,7 +284,7 @@ onMounted(async () => {
                     </DecimalInput>
                     <div class="mx-auto">
                         <ClubButton
-                            type="primary"
+                            type="confirm"
                             text="確定"
                             size="sm"
                             @click="confirmAssign"
@@ -260,4 +296,26 @@ onMounted(async () => {
     </BasePopup>
 </template>
 
-<style></style>
+<style scoped>
+.club-member-list {
+    position: relative;
+    overflow: auto;
+    max-height: calc(100vh - 170px);
+    &::before {
+        content: '';
+        border-radius: 16px;
+        width: 75%;
+        height: 2px;
+        position: absolute;
+        top: -0px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-image: linear-gradient(
+            to right,
+            #d3c89700,
+            #c19b87,
+            #fffae200
+        );
+    }
+}
+</style>

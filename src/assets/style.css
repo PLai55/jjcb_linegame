@@ -173,11 +173,32 @@
         }
     }
     .club-btn-primary {
-        @apply text-[#FEF8E6] bg-[#5BC699]  after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-3xl;
+        color: #ffffff;
+        background-image: linear-gradient(to bottom, #de853c, #982300);
+        box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
     }
     .club-btn-secondary {
-        @apply text-[#F4B83F] bg-[#B03C5E] after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px];
+        color: #ffffff;
+        background-image: linear-gradient(to bottom, #ccac9c, #7f4726);
     }
+    .club-btn-confirm {
+        color: #ffffff;
+        background-image: linear-gradient(to bottom, #05b974, #00894e);
+    }
+    .club-btn-disabled {
+        color: #ffffff;
+        background-image: linear-gradient(to bottom, #bcbcbc, #6f6f6f);
+    }
+    .club-btn-delete {
+        color: #ffffff;
+        background-image: linear-gradient(to bottom, #fe9a9a, #e23b3e);
+    }
+}
+
+.club-info-board {
+    border-radius: 14px;
+    box-shadow: 0 2px 10px 0 rgba(0, 0, 0, 0.2);
+    padding: 10px 15px;
 }
 
 @layer utilities {

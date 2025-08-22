@@ -52,11 +52,11 @@ watch(
                 {{ tab }}
                 <NotificationDot
                     v-if="tab == '贈禮中心' && officialProfile.isExpiredGift"
-                    class="top-0 right-0"
+                    class="-top-[0.2rem] -right-1"
                 />
                 <NotificationDot
                     v-if="tab == '收禮中心' && officialProfile.isReceviedGift"
-                    class="top-0 right-0"
+                    class="-top-[0.2rem] -right-1"
                 />
             </button>
         </div>

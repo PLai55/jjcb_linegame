@@ -120,11 +120,12 @@ watch(
 watch(
     () => props.titleComponent,
     (newVal) => {
+        console.log(newVal);
         !isTitleArray.value
             ? (isFullHeightPopup.value =
-                  newVal.includes('贈禮') ||
-                  newVal.includes('商城') ||
-                  newVal.includes('聊天'))
+                  newVal?.includes('贈禮') ||
+                  newVal?.includes('商城') ||
+                  newVal?.includes('聊天'))
             : (isFullHeightPopup.value = newVal[0].includes('排行榜'));
     }
 );
@@ -182,7 +183,9 @@ watch(
                     <div
                         v-if="isTitleArray"
                         class="relative h-[40px] w-full mx-auto flex justify-around items-center gap-2 mb-4"
-                        :style="{ marginTop: `${title ? '20px' : '0'}` }"
+                        :style="{
+                            marginTop: `${title || titleComponent[0].includes('公會') ? '20px' : '0px'}`
+                        }"
                     >
                         <div
                             v-for="(title, index) in titleComponent"
@@ -199,7 +202,7 @@ watch(
                             </span>
                             <NotificationDot
                                 v-if="title === '信箱' && hasNewMail"
-                                class="top-1 right-0"
+                                class="-top-[0.2rem] -right-1"
                             />
                         </div>
                     </div>
@@ -208,6 +211,7 @@ watch(
                 <div class="scroll">
                     <!-- Popup 內容 -->
                     <component
+                        v-if="contentComponent"
                         :is="contentComponent"
                         :activeTabProp="activeIndex"
                         :updateTitle="props.updateTitle"
@@ -240,7 +244,7 @@ watch(
                         <div
                             v-if="props.returnable && props.currentLevel > 1"
                             v-show="!backBtnOutAnimate"
-                            class="platinum-btn-close font-extrabold w-32 text-white h-12 mt-5 mb-[70px] mx-10 flex justify-center items-center flex-row rounded-full"
+                            class="platinum-btn-close font-extrabold w-32 text-white h-12 mt-5 mb-[60px] mx-10 flex justify-center items-center flex-row rounded-full"
                         >
                             <button @click="handleBack">
                                 <ChevronLeftIcon

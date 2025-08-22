@@ -80,14 +80,14 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-430">
+    <div class="club-info-wrapper max-w-430 py-9 mx-auto">
         <div v-if="activeTab === 0">
             <MyClub
                 @componentLoaded="setChildLoaded('MyClub')"
                 @openPopupMidair="openPopupMidair"
             />
         </div>
-        <div v-else-if="activeTab === 1">
+        <div v-else-if="activeTab === 1" class="mt-4">
             <ClubRules
                 @componentLoaded="setChildLoaded('ClubRules')"
                 @openPopupMidair="openPopupMidair"
@@ -97,3 +97,24 @@ onMounted(async () => {
 
     <Loading v-if="loading" />
 </template>
+<style scoped>
+.club-info-wrapper {
+    position: relative;
+    &::after {
+        content: '';
+        border-radius: 16px;
+        width: 75%;
+        height: 2px;
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-image: linear-gradient(
+            to right,
+            #d3c89700,
+            #c19b87,
+            #fffae200
+        );
+    }
+}
+</style>

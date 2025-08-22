@@ -18,12 +18,14 @@ const props = defineProps({
             >
                 <span class="title base-title">寶幣數量</span>
             </div>
-            <div class="w-[20%] absolute -top-4 right-[4.7rem]">
+            <div
+                class="w-[20%] absolute -top-4 right-[4.7rem] min-[400px]:right-[4.6rem] min-[430px]:right-[4.4rem]"
+            >
                 <span class="title base-title">金額</span>
             </div>
             <div
                 v-if="!hideBuyBtn"
-                class="w-[20%] absolute -top-4 right-1 min-[400px]:-right-1"
+                class="w-[20%] absolute -top-4 right-[1px] min-[430px]:-right-1"
             >
                 <span class="title base-title">操作</span>
             </div>
