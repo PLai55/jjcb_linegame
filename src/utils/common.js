@@ -10,7 +10,7 @@ export const openPlayNow = async () => {
 
     try {    
         // 使用統一的追蹤事件處理
-        await trackEvents(nil, res.data.data.is_new, utmParams);
+        await trackEvents('', res.data.data.is_new, utmParams);
     } catch (err) {
         console.error(err);
     }
