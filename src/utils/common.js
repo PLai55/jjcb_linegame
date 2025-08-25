@@ -1,5 +1,8 @@
 let playNowWindow = null;
 export const openPlayNow = () => {
+
+    fbq('track', 'InitiateCheckout');
+    
     const isMobile = getUserDevice() === 'mobile';
 
     // 取得全部 utm 資料
