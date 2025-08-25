@@ -1,32 +1,6 @@
 let playNowWindow = null;
 export const openPlayNow = async () => {
     
-    // 共用的追蹤事件處理
-    const trackEvents = async (userProfile, isNew, utmParams) => {
-        if (!import.meta.env.PROD) return;
-
-        const userId = userProfile.userId || userProfile.id;
-
-        // 登入追蹤
-        await new Promise((resolve) => {
-            useGtm().trackEvent({
-                event: 'login',
-                category: 'login',
-                uid: userId
-            });
-            resolve();
-        });
-
-        fbq('track', 'InitiateCheckout',{});
-    };
-
-    try {    
-        // 使用統一的追蹤事件處理
-        await trackEvents(userProfile, res.data.data.is_new, utmParams);
-    } catch (err) {
-        console.error(err);
-    }
-
     const isMobile = getUserDevice() === 'mobile';
 
     // 取得全部 utm 資料
@@ -39,6 +13,20 @@ export const openPlayNow = async () => {
         utm_id: sessionStorage.getItem('utm_id'),
         club_code: sessionStorage.getItem('club_code') // 自訂參數
     };
+
+        // 共用的追蹤事件處理
+    const trackEvents = async (userProfile, isNew, utmParams) => {
+        if (!import.meta.env.PROD) return;
+
+        fbq('track', 'InitiateCheckout',{});
+    };
+
+    try {    
+        // 使用統一的追蹤事件處理
+        await trackEvents('', false, utmParams);
+    } catch (err) {
+        console.error(err);
+    }
 
     // 組合為 URL query string
     const queryParams = Object.entries(utmParams)
