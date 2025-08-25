@@ -1,7 +1,7 @@
 let playNowWindow = null;
 export const openPlayNow = () => {
 
-    fbq('track', 'InitiateCheckout');
+    fbq('track', 'InitiateCheckout', {});
     
     const isMobile = getUserDevice() === 'mobile';
 
