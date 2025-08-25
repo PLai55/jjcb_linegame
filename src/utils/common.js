@@ -14,16 +14,9 @@ export const openPlayNow = async () => {
         club_code: sessionStorage.getItem('club_code') // 自訂參數
     };
 
-        // 共用的追蹤事件處理
-    const trackEvents = async (userProfile, isNew, utmParams) => {
-        if (!import.meta.env.PROD) return;
-
-        fbq('track', 'InitiateCheckout',{});
-    };
-
     try {    
         // 使用統一的追蹤事件處理
-        await trackEvents('', false, utmParams);
+        await fbq('track', 'InitiateCheckout',{});
     } catch (err) {
         console.error(err);
     }
