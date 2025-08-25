@@ -1,8 +1,32 @@
 let playNowWindow = null;
-export const openPlayNow = () => {
-
-    fbq('track', 'InitiateCheckout', {});
+export const openPlayNow = async () => {
     
+    // 共用的追蹤事件處理
+    const trackEvents = async (userProfile, isNew, utmParams) => {
+        if (!import.meta.env.PROD) return;
+
+        const userId = userProfile.userId || userProfile.id;
+
+        // 登入追蹤
+        await new Promise((resolve) => {
+            useGtm().trackEvent({
+                event: 'login',
+                category: 'login',
+                uid: userId
+            });
+            resolve();
+        });
+
+        fbq('track', 'InitiateCheckout',{});
+    };
+
+    try {    
+        // 使用統一的追蹤事件處理
+        await trackEvents(userProfile, res.data.data.is_new, utmParams);
+    } catch (err) {
+        console.error(err);
+    }
+
     const isMobile = getUserDevice() === 'mobile';
 
     // 取得全部 utm 資料
