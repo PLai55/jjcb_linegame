@@ -5,24 +5,12 @@ export const openPlayNow = async () => {
     const trackEvents = async (userProfile, isNew, utmParams) => {
         if (!import.meta.env.PROD) return;
 
-        const userId = userProfile.userId || userProfile.id;
-
-        // 登入追蹤
-        await new Promise((resolve) => {
-            useGtm().trackEvent({
-                event: 'login',
-                category: 'login',
-                uid: userId
-            });
-            resolve();
-        });
-
         fbq('track', 'InitiateCheckout',{});
     };
 
     try {    
         // 使用統一的追蹤事件處理
-        await trackEvents(userProfile, res.data.data.is_new, utmParams);
+        await trackEvents(nil, res.data.data.is_new, utmParams);
     } catch (err) {
         console.error(err);
     }
