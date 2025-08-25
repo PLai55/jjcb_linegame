@@ -98,7 +98,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <BasePopup :title="title" v-model="isOpen">
+    <BasePopup :title="title" v-model="isOpen" :with-close-UI="true">
         <template #content>
             <div class="px-4 mb-2">
                 <div

@@ -47,12 +47,12 @@ const afterAmount = computed(() => {
     <template v-if="!isConfirm">
         <div class="flex flex-col gap-y-4">
             <div
-                class="flex items-center gap-x-2 bg-white rounded-md p-2 club-info-board"
+                class="flex items-center gap-x-3 bg-white rounded-md p-2 club-info-board"
             >
                 <img
                     src="@/assets/images/play-now/icon-coin-01.webp"
                     alt=""
-                    class="mr-1.5"
+                    class="h-[30px] w-[30px]"
                 />
                 <div>
                     <div class="text-[#666666] font-black">遊戲幣餘額</div>
@@ -63,10 +63,10 @@ const afterAmount = computed(() => {
                 </div>
             </div>
             <div
-                class="flex items-center gap-x-2 bg-white rounded-md p-2 club-info-board"
+                class="flex items-center gap-x-3 bg-white rounded-md p-2 club-info-board"
             >
                 <img
-                    class="w-10 h-10 mr-1.5"
+                    class="h-[30px] w-[30px]"
                     src="@/assets/images/play-now/icon_safebox.webp"
                     alt=""
                 />

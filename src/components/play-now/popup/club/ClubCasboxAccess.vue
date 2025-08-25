@@ -221,7 +221,7 @@ watch(
                             />
                             <DecimalInput
                                 v-model="amount"
-                                placeholder="請輸入提領金額"
+                                placeholder="請輸入存入金額"
                                 type="number"
                                 min="0"
                             >

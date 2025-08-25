@@ -7,6 +7,7 @@ import constant from '@/utils/constant';
 import { ChevronDown } from 'lucide-vue-next';
 import { ref } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 
 const { getAvatar } = useAvatarStore();
 
@@ -73,32 +74,43 @@ const submitModifyVice = async () => {
 <template>
     <BasePopup :title="'階級調整'" v-model="isOpen" @close="isOpen = false">
         <template #content>
-            <div class="px-6">
+            <div class="px-6 w-[90%] mx-auto">
                 <div
-                    class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded mb-4"
+                    class="flex bg-[#ffffff] p-2 gap-1 justify-between items-center rounded mb-4 club-info-board"
                 >
                     <div class="flex gap-2 items-center">
-                        <img
-                            class="w-10 h-10 rounded-full"
-                            :src="
-                                getAvatar(
-                                    props.selectedMember?.user_seq_id,
-                                    props.selectedMember?.avatar
-                                )
-                            "
-                            alt=""
-                        />
+                        <div class="relative">
+                            <img
+                                class="w-[3.5rem] h-10 rounded-full"
+                                :src="
+                                    getAvatar(
+                                        props.selectedMember?.user_seq_id,
+                                        props.selectedMember?.avatar
+                                    )
+                                "
+                                alt=""
+                            />
+                            <img
+                                :src="userAvatarFrame"
+                                alt="公會圖片外框"
+                                class="w-[45px] h-[44px] rounded-full absolute top-0 left-0 z-1"
+                            />
+                        </div>
+
                         <div class="w-full flex flex-col">
                             <div class="text-left">
-                                <span class="text-white text-sm">
+                                <span class="text-[#333333] text-sm">
                                     {{ props.selectedMember?.nickname }}
                                 </span>
                             </div>
                             <div class="flex gap-2 items-center">
                                 <div
-                                    class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
+                                    class="text-[#50320E] font-bold bg-gradient-to-b from-[#FFE991] via-[#FFD135] to-[#FFED95] px-3 rounded text-sm"
                                 >
-                                    vip {{ props.selectedMember?.vip }}
+                                    <span class="title-shadow-effect">
+                                        VIP
+                                        {{ props.selectedMember?.vip }}
+                                    </span>
                                 </div>
                                 <div
                                     class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
@@ -114,30 +126,33 @@ const submitModifyVice = async () => {
 
                                     <span
                                         v-if="props.selectedMember?.is_online"
+                                        class="text-[#63BF4A]"
                                     >
                                         在線
                                     </span>
-                                    <span v-else>離線</span>
+                                    <span v-else class="text-[#CA3045]">
+                                        離線
+                                    </span>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="mr-2 text-center">
-                        <div class="text-white text-sm">階級</div>
+                        <div class="text-[#666666] text-sm">階級</div>
                         <div
                             v-if="props.selectedMember?.is_leader"
-                            class="text-[#FCCA43] text-sm whitespace-nowrap"
+                            class="text-[#CA3045] text-sm whitespace-nowrap"
                         >
                             會長
                         </div>
                         <div
                             v-else-if="props.selectedMember?.is_vice_leader"
-                            class="text-[#FCCA43] text-sm whitespace-nowrap"
+                            class="text-[#CA3045] text-sm whitespace-nowrap"
                         >
                             副會長
                         </div>
                         <div
-                            class="text-[#FCCA43] text-sm whitespace-nowrap"
+                            class="text-[#CA3045] text-sm whitespace-nowrap"
                             v-else
                         >
                             一般會員
@@ -146,7 +161,7 @@ const submitModifyVice = async () => {
                 </div>
                 <div
                     @click="toggleDropdown"
-                    class="text-center cursor-pointer text-white bg-[#39292D] rounded-md py-2 relative"
+                    class="text-center cursor-pointer text-[#666666] bg-white rounded-md py-2 relative"
                 >
                     {{ selectedRole?.label || '請選擇階級' }}
 
@@ -156,12 +171,12 @@ const submitModifyVice = async () => {
                 </div>
                 <div
                     v-if="dropDownOpen"
-                    class="text-center bg-[#C7CBD3] rounded-md cursor-pointer"
+                    class="text-center bg-white rounded-md cursor-pointer"
                 >
                     <div
                         v-for="role in roles"
                         :key="role.value"
-                        class="py-2 hover:bg-[#39292D] hover:text-white"
+                        class="py-2 hover:bg-[#FFE4D4]"
                         @click="selectRole(role)"
                     >
                         {{ role.label }}
@@ -169,7 +184,7 @@ const submitModifyVice = async () => {
                 </div>
                 <div class="text-center my-4">
                     <ClubButton
-                        type="primary"
+                        type="confirm"
                         text="確定"
                         size="sm"
                         @click="submitModifyVice"
@@ -180,4 +195,8 @@ const submitModifyVice = async () => {
     </BasePopup>
 </template>
 
-<style></style>
+<style scoped>
+.title-shadow-effect {
+    text-shadow: 0px 2px #fff;
+}
+</style>
