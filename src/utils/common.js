@@ -3,14 +3,14 @@ export const openPlayNow = async () => {
     
     // 共用的追蹤事件處理
     const trackEvents = async (userProfile, isNew, utmParams) => {
-        if (!import.meta.env.PROD) return;
+        // if (!import.meta.env.PROD) return;
 
         fbq('track', 'InitiateCheckout',{});
     };
 
     try {    
         // 使用統一的追蹤事件處理
-        await trackEvents('', res.data.data.is_new, utmParams);
+        await trackEvents('', false, utmParams);
     } catch (err) {
         console.error(err);
     }
