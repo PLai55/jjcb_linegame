@@ -14,21 +14,25 @@ const eventList = [
     },
     {
         label: '名留金金 金王爭霸賽',
+        subTitle: '★送純金獎牌+封王之夜邀請函★',
         name: 'gold',
         path: '/event/gold'
     },
     {
         label: '推薦王榜!上榜全靠隊友狠',
+        subTitle: '★送50萬寶幣+純金VIP卡★',
         name: 'recommend',
         path: '/event/recommend'
     },
     {
         label: '儲值榜! 課長無情稱霸',
+        subTitle: '★送50萬寶幣+純金VIP卡★',
         name: 'charge',
         path: '/event/charge'
     },
     {
         label: '幸運榜!手氣爆棚歐皇在哪',
+        subTitle: '★送30萬寶幣★',
         name: 'lucky',
         path: '/event/lucky'
     }
@@ -98,7 +102,7 @@ onMounted(async () => {
         <section
             class="2xl:w-4/5 flex flex-col xl:flex-row mx-auto gap-x-4 px-4"
         >
-            <div class="w-full xl:w-1/4 xl:mt-16">
+            <div class="w-full xl:w-1/4 xl:mt-16 mb-5">
                 <BaseList :list="eventList" v-model="activeEvent" />
             </div>
             <RouterView />

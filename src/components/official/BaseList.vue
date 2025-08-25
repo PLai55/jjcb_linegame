@@ -17,7 +17,7 @@ const model = defineModel();
             <li
                 v-for="(item, index) in list"
                 :key="`listItem__${index}`"
-                class="font-bold text-2xl text-white cursor-pointer px-2 py-4"
+                class="font-bold text-2xl text-white cursor-pointer py-4"
                 :class="{
                     'border border-white rounded-2xl shadow-inner-white':
                         model.label === item.label
@@ -25,6 +25,13 @@ const model = defineModel();
                 @click="model = item"
             >
                 {{ item.label }}
+                <br />
+                <span
+                    v-if="item.subTitle"
+                    class="min-[400px]:text-2xl text-[#FFD200] text-xl min-[1275px]:text-xl"
+                >
+                    {{ item.subTitle }}
+                </span>
             </li>
         </ul>
 
