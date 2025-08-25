@@ -120,7 +120,6 @@ watch(
 watch(
     () => props.titleComponent,
     (newVal) => {
-        console.log(newVal);
         !isTitleArray.value
             ? (isFullHeightPopup.value =
                   newVal?.includes('贈禮') ||
@@ -184,7 +183,7 @@ watch(
                         v-if="isTitleArray"
                         class="relative h-[40px] w-full mx-auto flex justify-around items-center gap-2 mb-4"
                         :style="{
-                            marginTop: `${title || titleComponent[0].includes('公會') ? '20px' : '0px'}`
+                            marginTop: `${title || titleComponent[0].includes('公會') || titleComponent[0].includes('最後') ? '20px' : '0px'}`
                         }"
                     >
                         <div

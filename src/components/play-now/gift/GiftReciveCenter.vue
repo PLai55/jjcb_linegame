@@ -73,12 +73,12 @@ onMounted(async () => {
         class="w-full mt-6 px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
     >
         <div
-            class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
+            class="title pb-1 mb-2 text-center w-full mx-auto flex justify-between"
         >
-            <div class="flex-1 basis-5">時間</div>
+            <div class="flex-1 basis-6">時間</div>
             <div class="flex-1 basis-8">暱稱</div>
             <div class="flex-1 basis-8">分數</div>
-            <div class="flex-1">狀態</div>
+            <div class="flex-1 basis-2">狀態</div>
         </div>
         <div
             v-if="myReceivedGiftList.length"
@@ -87,7 +87,7 @@ onMounted(async () => {
             <div
                 v-for="(item, index) in myReceivedGiftList"
                 :key="index"
-                class="mb-1 text-center w-full flex items-center justify-between text-[#7D523D] max-h-[60vh] text-[13px] p-1 tracking-normal"
+                class="mb-1 text-center w-full flex justify-between items-center max-h-[60vh] sm:h-auto text-[13px] tracking-normal min-[500px]:text-[15px]"
             >
                 <div class="flex-1 basis-6">
                     {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}

@@ -1,14 +1,14 @@
 <script setup>
 import { X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
-import { ref, watch, nextTick } from 'vue';
+import { ref, watch, nextTick, onMounted } from 'vue';
 
 const props = defineProps({
     title: String,
     withCloseUI: Boolean
 });
 const emit = defineEmits(['close', 'afterLeave']);
-
+const isReportPopup = ref(false);
 const visible = defineModel();
 
 const footerInAnimate = ref(false);
@@ -46,6 +46,11 @@ watch(
         }
     }
 );
+
+onMounted(() => {
+    isReportPopup.value =
+        props.title.includes('報表') || props.title.includes('紀錄');
+});
 </script>
 
 <template>
@@ -66,7 +71,11 @@ watch(
         >
             <div
                 v-if="visible"
-                class="platinum-popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 h-fit m-auto py-3"
+                class="platinum-popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 h-fit py-3"
+                :class="{
+                    'h-[90vh] mt-[10vh]': isReportPopup,
+                    'h-fit m-auto': !isReportPopup
+                }"
             >
                 <div class="flex justify-center my-5">
                     <div
@@ -84,7 +93,7 @@ watch(
                         </div>
                     </div>
                 </div>
-                <div class="h-fit max-h-[80dvh] overflow-y-auto">
+                <div class="h-[95%] max-h-[80dvh] px-3">
                     <slot name="content"></slot>
                     <slot name="footer"></slot>
                 </div>
@@ -95,17 +104,17 @@ watch(
             <div
                 v-if="withCloseUI"
                 v-show="footerInAnimate"
-                class="close-footer w-full h-[80px] fixed bottom-0 left-0 flex justify-center items-center flex-row z-50"
+                class="close-footer w-full max-w-[450px] h-[50px] absolute bottom-0 flex justify-center items-center z-50 mx-auto"
             >
                 <Transition
                     leave-active-class="animate__animated animate__bounceOut"
                 >
                     <div
                         v-show="!closeBtnOutAnimate"
-                        class="platinum-btn-close w-[60px] h-[60px] mt-0 mb-[70px] mx-2 flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
+                        class="platinum-btn-close w-[45px] h-[45px] mt-0 mb-[40px] mx-2 flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
                     >
                         <button type="button" @click="closePopup">
-                            <X :stroke-width="4" class="w-8 h-8 text-white" />
+                            <X :stroke-width="4" class="w-6 h-6 text-white" />
                         </button>
                     </div>
                 </Transition>
@@ -192,16 +201,27 @@ watch(
 
 .platinum-popup {
     width: 90%;
-    border-image: url(@/assets/images/play-now/platinum-popup-frame.png) 50
-        fill/38px/11px;
+    border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
+        40 fill/ 24px;
+    background-image: url(@/assets/images/play-now/platinum-style-login-boarder.png);
+    background-size: 100% 100%;
 }
 .platinum-popup-header {
     width: 270px;
-    background-image: linear-gradient(90deg, #fdfbf9, #ffe7c2, #fdfbf9);
+    background-image: linear-gradient(to left, #fdfbf900, #ffe7c2, #fdfbf900);
 }
 
 .platinum-btn-close {
     background-image: linear-gradient(to bottom, #ca3045, #990000);
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+.close-footer {
+    left: calc(50% - 222px);
+}
+
+@media screen and (max-width: 425px) {
+    .close-footer {
+        left: 0%;
+    }
 }
 </style>

@@ -35,8 +35,8 @@ const props = defineProps({
                     等級：{{ clubInfo.level }}
                 </span>
             </div>
-            <slot name="inviteLink"></slot>
             <slot name="inviteCode"></slot>
+            <slot name="inviteLink"></slot>
         </div>
     </div>
 </template>

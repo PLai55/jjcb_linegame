@@ -8,9 +8,9 @@ import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
-import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
+import { computed, defineAsyncComponent, onMounted, ref, nextTick } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
-import { previousDay } from 'date-fns';
+import NotificationDot from '@/components/play-now/NotificationDot.vue';
 
 const { getAvatar } = useAvatarStore();
 
@@ -37,6 +37,11 @@ const { friendList, newFriendList, approvedFriendList } =
 
 const activeIndex = ref(null);
 const showPopupMenu = ref(false);
+const showFriendRequst = ref(false);
+
+const toggleFriendRequst = async () => {
+    showFriendRequst.value = !showFriendRequst.value;
+};
 
 // 是否可使用私訊功能 VIP最少需要2
 const isPrivateChatEnabled = computed(() => {
@@ -132,17 +137,26 @@ onMounted(async () => {
 
         <div
             v-if="friendList.length"
-            class="chat-container text-white rounded overflow-y-auto"
+            class="chat-container text-white rounded overflow-y-auto gap-y-0"
             @click="closeUserOptions"
         >
             <template v-if="newFriendList.length">
-                <p class="font-bold py-1 text-white bg-[#D77A68]">
+                <NotificationDot
+                    :class="{
+                        'top-[3.4rem] -left-1 z-45': location !== 'chat',
+                        'top-[7.4rem] -left-1': location === 'chat'
+                    }"
+                />
+                <div
+                    class="font-bold py-1 text-white bg-[#D77A68] cursor-pointer relative"
+                    @click="toggleFriendRequst"
+                >
                     新的好友邀請
-                </p>
-                <div class="px-2">
+                </div>
+                <div class="friend-requst-area" v-if="showFriendRequst">
                     <div
                         v-for="friend in newFriendList"
-                        class="flex items-center justify-between mb-2 min-[400px]:mb-1"
+                        class="flex items-center justify-between mb-2 min-[400px]:mb-1 px-2 py-2"
                     >
                         <div class="flex items-center">
                             <img

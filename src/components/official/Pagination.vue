@@ -8,10 +8,27 @@ const props = defineProps({
 });
 
 const currentPage = defineModel();
+const totalPage = Math.ceil(props.totalLength / props.pageSize);
+const allPage = Array.from({ length: totalPage }, (_, index) => index + 1);
+
+const slicePage = (currentPage) => {
+    let start;
+    let end;
+    if (currentPage === 1) {
+        start = 0;
+        end = currentPage + 2;
+    } else if (currentPage === totalPage) {
+        start = currentPage - 3;
+        end = currentPage + 1;
+    } else {
+        start = currentPage - 2;
+        end = currentPage + 1;
+    }
+    return allPage.slice(start, end);
+};
 
 const pages = computed(() => {
-    const totalPage = Math.ceil(props.totalLength / props.pageSize);
-    return Array.from({ length: totalPage }, (_, index) => index + 1);
+    return slicePage(currentPage.value);
 });
 </script>
 <template>
@@ -22,7 +39,7 @@ const pages = computed(() => {
             :disabled="currentPage === 1"
             @click="currentPage = currentPage - 1"
         >
-            <span v-if="currentPage === pages.length">
+            <span v-if="currentPage === 1">
                 <ChevronLeft :size="24" :color="'#999999'" />
             </span>
             <span v-else>
@@ -52,11 +69,12 @@ const pages = computed(() => {
         </ul>
         <button
             type="button"
-            class="border border-gray-800 disabled:border-gray-500 disabled:bg-transparent disabled:text-gray-500 cursor-pointer"
-            :disabled="currentPage === pages.length"
+            class="border border-[#B48069] disabled:bg-transparent disabled:text-gray-500 cursor-pointer"
+            :class="{ 'border-gray-800': currentPage === totalPage }"
+            :disabled="currentPage === totalPage"
             @click="currentPage = currentPage + 1"
         >
-            <span v-if="currentPage === pages.length">
+            <span v-if="currentPage === totalPage">
                 <ChevronRight :size="24" :color="'#999999'" />
             </span>
             <span v-else>

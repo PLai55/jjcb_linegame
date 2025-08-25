@@ -159,7 +159,7 @@ onMounted(async () => {
                     </div>
                 </div>
             </div>
-            <div v-else-if="activeTab === 1">
+            <div v-else-if="activeTab === 1" class="relative">
                 <FriendsList
                     @componentLoaded="setChildLoaded('FriendsList')"
                     @openPopupMidair="openPopupMidair"

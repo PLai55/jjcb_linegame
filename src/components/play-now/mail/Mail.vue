@@ -40,7 +40,7 @@ const isShowMailContent = ref(false);
 
 const pageInfo = reactive({
     page: 1,
-    pageSize: 10,
+    pageSize: 5, // 原來為每頁10筆
     total: 0
 });
 

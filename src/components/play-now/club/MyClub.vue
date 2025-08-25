@@ -160,7 +160,9 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto mx-auto">
+    <div
+        class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto mx-auto my-club-display-area"
+    >
         <div class="flex flex-col items-center gap-y-4">
             <div class="flex flex-col items-center gap-y-4 w-full flex-wrap">
                 <ClubInfo :clubInfo="clubInfo">
@@ -327,6 +329,19 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.my-club-display-area {
+    max-height: calc(100vh - 190px);
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
 .gradient-divider-text {
     position: relative;
     z-index: 5;

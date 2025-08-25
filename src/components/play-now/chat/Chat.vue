@@ -50,7 +50,7 @@ onMounted(() => {
 </script>
 <template>
     <div
-        class="max-w-430 w-10/12 mx-auto flex flex-col items-center gap-y-3 h-full pt-3"
+        class="max-w-430 w-10/12 mx-auto flex flex-col items-center gap-y-3 h-full pt-3 relative"
     >
         <!-- 分頁切換按鈕 -->
         <div class="tabs w-full flex mx-auto gap-3 text-sm">

@@ -72,7 +72,9 @@ onMounted(async () => {
 
 <template>
     <div class="max-w-430 px-4 club-member-list">
-        <ul class="px-5 py-5 overflow-y-auto flex flex-col gap-y-3">
+        <ul
+            class="px-1 py-5 overflow-y-auto flex flex-col gap-y-3 min-[400px]:px-5 mx-auto"
+        >
             <li
                 v-for="member in members"
                 :key="member.id"
@@ -80,7 +82,7 @@ onMounted(async () => {
             >
                 <div class="flex w-full justify-between">
                     <div class="flex gap-2 items-center">
-                        <div class="relative px-2">
+                        <div class="relative">
                             <img
                                 class="w-[60px] h-[43px] rounded-full"
                                 :src="
@@ -91,7 +93,7 @@ onMounted(async () => {
                             <img
                                 :src="userAvatarFrame"
                                 alt="公會圖片外框"
-                                class="w-[40px] h-[44px] rounded-full absolute top-0 left-2 z-1"
+                                class="w-[45px] h-[44px] rounded-full absolute top-0 left-0 z-1"
                             />
                         </div>
                         <div class="w-full flex flex-col">
@@ -146,21 +148,21 @@ onMounted(async () => {
                         v-else-if="activeTabProp === 1"
                     >
                         <div class="min-w-14">
-                            <div class="text-white text-sm">階級</div>
+                            <div class="text-[#666666] text-sm">階級</div>
                             <div
-                                class="text-[#FCCA43] text-sm whitespace-nowrap"
+                                class="text-[#CA3045] text-sm whitespace-nowrap"
                                 v-if="member.is_leader"
                             >
                                 會長
                             </div>
                             <div
-                                class="text-[#FCCA43] text-sm whitespace-nowrap"
+                                class="text-[#CA3045] text-sm whitespace-nowrap"
                                 v-else-if="member.is_vice_leader"
                             >
                                 副會長
                             </div>
                             <div
-                                class="text-[#FCCA43] text-sm whitespace-nowrap"
+                                class="text-[#CA3045] text-sm whitespace-nowrap"
                                 v-else
                             >
                                 一般會員
@@ -168,7 +170,7 @@ onMounted(async () => {
                         </div>
                         <ClubButton
                             v-if="!isSelf(member.user_seq_id) && isEditable"
-                            type="primary"
+                            type="confirm"
                             text="調整"
                             class="ml-auto"
                             @click="openRoleSetting(member)"
@@ -183,6 +185,7 @@ onMounted(async () => {
 .club-member-list {
     position: relative;
     overflow: auto;
+    margin: 0 auto;
     max-height: calc(100vh - 170px);
     &::after {
         content: '';

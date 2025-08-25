@@ -265,10 +265,18 @@ onMounted(async () => {
 </template>
 <style scoped>
 .input-area {
-    input {
-        -webkit-appearance: none;
-        -moz-appearance: none;
+    min-height: 56px;
+    input[type='text'] {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 20px;
+        font-size: 16px;
+        outline: none;
         appearance: none;
+    }
+    button {
+        min-width: 64px;
+        flex-shrink: 0;
     }
 }
 </style>
