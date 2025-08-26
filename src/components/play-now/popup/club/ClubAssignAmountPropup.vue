@@ -204,7 +204,7 @@ onMounted(async () => {
             <template v-else>
                 <div
                     v-if="selectedMember !== null"
-                    class="w-full flex flex-col px-4 gap-y-2 pb-4"
+                    class="w-full flex flex-col px-1 gap-y-2 pb-4 min-[400px]:px-4"
                 >
                     <div
                         class="flex bg-white p-2 gap-1 justify-between items-center rounded club-info-board my-2"

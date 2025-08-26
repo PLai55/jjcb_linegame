@@ -370,7 +370,13 @@ watch(
 
 <style scoped>
 .report-display-area {
-    max-height: calc(100vh - 310px);
+    max-height: calc(100vh - 300px);
     overflow: auto;
+}
+
+@media screen and (max-width: 400px) {
+    .report-display-area {
+        max-height: calc(100vh - 370px);
+    }
 }
 </style>
