@@ -87,7 +87,7 @@ onMounted(async () => {
             <div
                 v-for="(item, index) in myReceivedGiftList"
                 :key="index"
-                class="mb-1 text-center w-full flex justify-between items-center max-h-[60vh] sm:h-auto text-[13px] tracking-normal min-[500px]:text-[15px]"
+                class="mb-1 text-center w-full flex justify-between items-center max-h-[60vh] sm:h-auto text-[13px] tracking-normal min-[500px]:text-[15px] text-[#7D523D]"
             >
                 <div class="flex-1 basis-6">
                     {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
@@ -96,7 +96,7 @@ onMounted(async () => {
                 <div class="flex-1 basis-8">
                     {{ formatWithCommas(item.amount, 0) }}
                 </div>
-                <div class="flex-1">
+                <div class="flex-1 text-[13px] text-[#7D523D] basis-2">
                     <button
                         v-if="item.status === 'pending'"
                         type="button"

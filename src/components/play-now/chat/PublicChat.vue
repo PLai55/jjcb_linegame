@@ -239,7 +239,6 @@ onMounted(async () => {
                     v-model="newMessage"
                     type="text"
                     placeholder="輸入訊息..."
-                    class="flex-1 px-2 py-1 rounded border"
                     maxlength="50"
                     :disabled="!chatStore.isConnected"
                     @keyup.enter="sendPublicMessage"
@@ -247,7 +246,6 @@ onMounted(async () => {
                 <input
                     type="text"
                     v-else
-                    class="flex-1 px-2 py-1 rounded border"
                     disabled
                     :placeholder="errorMessage"
                 />
@@ -263,20 +261,3 @@ onMounted(async () => {
         </div>
     </div>
 </template>
-<style scoped>
-.input-area {
-    min-height: 56px;
-    input[type='text'] {
-        flex: 1;
-        padding: 10px 12px;
-        border-radius: 20px;
-        font-size: 16px;
-        outline: none;
-        appearance: none;
-    }
-    button {
-        min-width: 64px;
-        flex-shrink: 0;
-    }
-}
-</style>

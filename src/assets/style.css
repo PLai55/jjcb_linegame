@@ -39,8 +39,8 @@
         border: 1px solid #b37d66;
         border-radius: 8px;
         scroll-behavior: smooth;
-        height: 95%;
-        max-height: calc(100vh - 250px);
+        height: 100%;
+        max-height: calc(100vh - 240px);
         .friend-list {
             overflow: auto;
             max-height: calc(100vh - 250px);
@@ -69,8 +69,7 @@
     }
     .input-box {
         width: 90%;
-        height: 180px;
-        padding: 0px 16px;
+        height: 160px;
         background-image: linear-gradient(to bottom, #b89682, #835f49);
         border-radius: 16px 16px 0 0;
         display: flex;
@@ -84,16 +83,22 @@
         z-index: 10;
     }
     .input-area {
-        @apply mx-auto pt-4 flex gap-x-2;
-        /* padding: 16px 20px 52px 20px; */
-
+        padding: 1rem 0;
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        width: 100%;
         input {
+            width: 60%;
+            padding: 10px 12px;
+            border-radius: 20px;
+            font-size: 16px;
             border: 1px solid #7d523d;
             color: #fff;
             border-radius: 20px;
             background-color: #7d523d;
-            @apply p-2 outline-none flex-1;
-
+            outline: none;
+            appearance: none;
             &::placeholder {
                 color: #f1e4d6;
             }
