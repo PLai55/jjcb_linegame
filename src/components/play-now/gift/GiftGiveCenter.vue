@@ -138,7 +138,7 @@ onMounted(async () => {
             </div>
         </div>
         <div v-else class="h-full flex justify-center items-center">
-            <span class="mb-20 text-[#7D523D]">目前尚未有紀錄</span>
+            <span class="mb-20 text-[#999999]">目前尚未有紀錄</span>
         </div>
     </div>
 </template>
