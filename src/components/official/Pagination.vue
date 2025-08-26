@@ -24,7 +24,7 @@ const slicePage = (currentPage) => {
         start = currentPage - 2;
         end = currentPage + 1;
     }
-    return allPage.slice(start, end);
+    return allPage.length <= 3 ? allPage : allPage.slice(start, end);
 };
 
 const pages = computed(() => {

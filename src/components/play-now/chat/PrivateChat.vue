@@ -313,10 +313,7 @@ onMounted(() => {
             </div>
 
             <!-- 私訊輸入 -->
-            <div
-                v-if="!currentPrivateMessage.isHistory"
-                class="mt-2 flex gap-2 input-box w-[95%] h-[155px]"
-            >
+            <div v-if="!currentPrivateMessage.isHistory" class="input-box">
                 <div class="input-area">
                     <input
                         v-if="!isMuted"
@@ -324,7 +321,6 @@ onMounted(() => {
                         maxlength="50"
                         type="text"
                         placeholder="輸入訊息..."
-                        class="flex-1 px-2 py-1 rounded border"
                         :disabled="
                             !chatStore.isConnected &&
                             (currentPrivateMessage.isHistory ||
@@ -336,7 +332,6 @@ onMounted(() => {
                         type="text"
                         v-else
                         :placeholder="errorMessage"
-                        class="flex-1 px-2 py-1 rounded border"
                         disabled
                     />
                     <button
@@ -426,7 +421,7 @@ onMounted(() => {
 </template>
 <style scoped>
 .chating {
-    height: 90%;
+    height: 93.6%;
     max-height: calc(100vh - 300px);
 }
 </style>

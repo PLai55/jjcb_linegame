@@ -25,13 +25,16 @@ import {
 } from 'vue';
 import Wallet from './Wallet.vue';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
+import { useFriendStore } from '@/stores/useFriendStore';
 
 const { fetchAvatarList, getAvatar } = useAvatarStore();
 
 const { hasNewMail } = storeToRefs(useUserInfoStore());
+const { newFriendList } = storeToRefs(useFriendStore());
 const { openPopup } = useDynamicPopup();
 // 使用統一的 popup 管理
 const popupManager = inject('popupManager');
+const hasNewFriend = ref(newFriendList.value.length !== 0);
 const item = shallowRef([
     {
         content: markRaw(
@@ -197,7 +200,10 @@ onMounted(async () => {
                     class="w-10 h-10 border-4 border-[#A47B6A] rounded-full cursor-pointer"
                     @click="openMyProfile"
                 />
-                <NotificationDot v-if="hasNewMail" class="top-0 left-0" />
+                <NotificationDot
+                    v-if="hasNewMail || hasNewFriend"
+                    class="top-0 left-0"
+                />
                 <div class="flex flex-col">
                     <div class="text-sm font-medium tracking-widest">
                         {{ officialProfile.nickName }}

@@ -5,7 +5,9 @@ import PrivateChat from '@/components/play-now/chat/PrivateChat.vue';
 import PublicChat from '@/components/play-now/chat/PublicChat.vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { defineAsyncComponent, onMounted, ref } from 'vue';
-
+import { storeToRefs } from 'pinia';
+import NotificationDot from '@/components/play-now/NotificationDot.vue';
+import { useFriendStore } from '@/stores/useFriendStore';
 const props = defineProps({
     navigateToPage: Function,
     setReturnable: Function,
@@ -17,7 +19,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['openPopupMidair', 'clearPageData']);
-
+const { newFriendList } = storeToRefs(useFriendStore());
 const tabs = ['公頻', '私訊', '好友'];
 // 啟動聊天 WebSocket
 const chatStore = useChatServiceStore();
@@ -50,7 +52,7 @@ onMounted(() => {
 </script>
 <template>
     <div
-        class="max-w-430 w-10/12 mx-auto flex flex-col items-center gap-y-3 h-full pt-3 relative"
+        class="max-w-[450px] w-[90%] mx-auto flex flex-col items-center gap-y-3 h-full pt-3 relative"
     >
         <!-- 分頁切換按鈕 -->
         <div class="tabs w-full flex mx-auto gap-3 text-sm">
@@ -62,6 +64,10 @@ onMounted(() => {
                 @click="activeTab = index"
             >
                 {{ tab }}
+                <NotificationDot
+                    v-if="newFriendList.length > 0 && tab === '好友'"
+                    class="-top-1 -right-1"
+                ></NotificationDot>
             </button>
         </div>
 

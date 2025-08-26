@@ -6,11 +6,12 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import Divider from '../play-now/Divider.vue';
+import { useFriendStore } from '@/stores/useFriendStore';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
 const backBtnOutAnimate = ref(false);
-
+const { newFriendList } = storeToRefs(useFriendStore());
 const props = defineProps({
     isOpen: Boolean,
     returnable: Boolean,
@@ -200,7 +201,11 @@ watch(
                                 {{ title }}
                             </span>
                             <NotificationDot
-                                v-if="title === '信箱' && hasNewMail"
+                                v-if="
+                                    (title === '信箱' && hasNewMail) ||
+                                    (title === '好友' &&
+                                        newFriendList.length !== 0)
+                                "
                                 class="-top-[0.2rem] -right-1"
                             />
                         </div>
