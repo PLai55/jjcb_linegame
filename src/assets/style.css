@@ -40,7 +40,7 @@
         border-radius: 8px;
         scroll-behavior: smooth;
         height: 95%;
-        max-height: calc(100vh - 280px);
+        max-height: calc(100vh - 250px);
         .friend-list {
             overflow: auto;
             max-height: calc(100vh - 250px);
@@ -92,7 +92,7 @@
             color: #fff;
             border-radius: 20px;
             background-color: #7d523d;
-            @apply p-2 outline-none w-60 flex-1;
+            @apply p-2 outline-none flex-1;
 
             &::placeholder {
                 color: #f1e4d6;

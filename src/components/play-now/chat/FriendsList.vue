@@ -143,8 +143,8 @@ onMounted(async () => {
             <template v-if="newFriendList.length">
                 <NotificationDot
                     :class="{
-                        'top-[3.4rem] -left-1 z-45': location !== 'chat',
-                        'top-[7.4rem] -left-1': location === 'chat'
+                        'top-[3.4rem] -right-1 z-45': location !== 'chat',
+                        'top-[7.4rem] -right-1': location === 'chat'
                     }"
                 />
                 <div
@@ -153,10 +153,13 @@ onMounted(async () => {
                 >
                     新的好友邀請
                 </div>
-                <div class="friend-requst-area" v-if="showFriendRequst">
+                <div
+                    class="friend-requst-area px-1 min-h-[100px] min-[400px]:min-h-[80px]"
+                    v-if="showFriendRequst"
+                >
                     <div
                         v-for="friend in newFriendList"
-                        class="flex items-center justify-between mb-2 min-[400px]:mb-1 px-2 py-2"
+                        class="flex items-center justify-between my-2 mx-1 min-[400px]:mb-1 min-[400px]:p-2"
                     >
                         <div class="flex items-center">
                             <img
@@ -274,7 +277,7 @@ onMounted(async () => {
                                 "
                                 class="text-sm text-[#7D523D] ml-auto"
                             >
-                                等待對方確認
+                                待對方確認
                             </span>
                             <button
                                 class="ml-auto bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] w-[70px] h-[38px] rounded-[100px] text-white text-[14px]"
@@ -303,5 +306,18 @@ onMounted(async () => {
     /* 可選的支援其他瀏覽器（非必要） */
     background-clip: text;
     color: transparent;
+}
+.friend-requst-area {
+    overflow: auto;
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
 }
 </style>
