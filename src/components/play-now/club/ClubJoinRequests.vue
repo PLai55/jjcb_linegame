@@ -62,7 +62,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-430 px-4 mx-auto min-[400px]:px-6">
+    <div class="max-w-430 px-4 mx-auto min-[400px]:px-6 club-application-list">
         <ul v-if="pendingList.length !== 0" class="py-4">
             <li
                 v-for="item in pendingList"
@@ -141,5 +141,10 @@ onMounted(async () => {
 <style scoped>
 .title-shadow-effect {
     text-shadow: 0px 2px #fff;
+}
+
+.club-application-list {
+    overflow: auto;
+    max-height: calc(100vh - 100px);
 }
 </style>

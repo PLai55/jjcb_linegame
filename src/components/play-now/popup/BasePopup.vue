@@ -71,7 +71,7 @@ onMounted(() => {
         >
             <div
                 v-if="visible"
-                class="platinum-popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 h-fit py-3"
+                class="platinum-popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 py-3"
                 :class="{
                     'h-[90vh] mt-[10vh]': isReportPopup,
                     'h-fit m-auto': !isReportPopup
@@ -111,7 +111,7 @@ onMounted(() => {
                 >
                     <div
                         v-show="!closeBtnOutAnimate"
-                        class="platinum-btn-close w-[45px] h-[45px] mt-0 mb-[40px] mx-2 flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
+                        class="platinum-btn-close w-[45px] h-[45px] mb-[40px] mx-auto flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
                     >
                         <button type="button" @click="closePopup">
                             <X :stroke-width="4" class="w-6 h-6 text-white" />

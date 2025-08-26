@@ -22,7 +22,6 @@ export function useLineLogin() {
     const route = useRoute();
     const uStore = useUserInfoStore();
     const isMobile = getUserDevice() === 'mobile';
-
     // 共用的 UTM 參數獲取
     const getUtmParams = () => ({
         utm_source: sessionStorage.getItem('utm_source'),
@@ -269,13 +268,13 @@ export function useLineLogin() {
         try {
             const res = await telegramLoginApi(payload);
             if (!res.data.data) return;
-            
+
             uStore.setOfficialProfile(res.data.data);
             uStore.isLoggin = true;
 
             // 導航處理
-            const targetRoute = route.path.startsWith('/play-now') 
-                ? '/play-now/lobby' 
+            const targetRoute = route.path.startsWith('/play-now')
+                ? '/play-now/lobby'
                 : '/';
             router.push(targetRoute);
 
@@ -293,10 +292,10 @@ export function useLineLogin() {
         handleMobileLogin,
         handleLineLogin,
         handleLogin,
-        
+
         // Telegram 登入方法
         telegramLogin,
-        
+
         // 共用方法
         handleLogout
     };
