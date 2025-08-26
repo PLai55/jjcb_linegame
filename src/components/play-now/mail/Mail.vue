@@ -161,9 +161,9 @@ onMounted(async () => {
 });
 </script>
 <template>
-    <div class="px-4 pt-6 flex flex-col h-80dvh">
+    <div class="flex flex-col h-70dvh">
         <template v-if="mailList.length">
-            <div class="h-full py-1 flex flex-col gap-y-1.5 overflow-y-auto">
+            <div class="h-full py-5 flex flex-col gap-y-1.5 overflow-y-auto">
                 <MailItem
                     v-for="mail in mailList"
                     :key="mail.id"
@@ -171,7 +171,7 @@ onMounted(async () => {
                     @click="openMail(mail.id)"
                 />
             </div>
-            <div class="sticky bottom-0 mt-auto pt-2">
+            <div class="sticky bottom-1 mt-auto pt-2 mb-5">
                 <Pagination
                     :page-size="pageInfo.pageSize"
                     :total-length="pageInfo.total"
@@ -181,21 +181,23 @@ onMounted(async () => {
                 <div class="flex justify-around">
                     <GenericBtn
                         size="small"
-                        color="red"
+                        color="newRed"
                         text="一鍵刪除"
+                        :is-border-exist="true"
                         :btn-fn="confimrDeleteAll"
                     />
                     <GenericBtn
                         size="small"
-                        color="green"
+                        color="newLightGreen"
                         text="一鍵領取"
+                        :is-border-exist="true"
                         :btn-fn="confirmReceiveAll"
                     />
                 </div>
             </div>
         </template>
         <template v-else>
-            <div class="m-auto text-white">目前沒有任何信件</div>
+            <div class="m-auto text-[#333333]">目前沒有任何信件</div>
         </template>
     </div>
     <MailContent

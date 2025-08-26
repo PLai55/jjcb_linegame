@@ -43,7 +43,7 @@ function closePopup() {
                     src="@/assets/images/play-now/fortune-banner.webp"
                     alt=""
                 />
-                <p class="text-white font-bold py-4 text-center leading-8">
+                <p class="text-[#333333] font-bold py-4 text-center leading-8">
                     親愛的金寶：
                     <br />
                     為確保您的帳號安全以提供更完善的服務並同意告知各項相關訊息，請立即綁定手機門號。
@@ -57,7 +57,9 @@ function closePopup() {
                             alt=""
                             class="w-full h-full"
                         />
-                        <span class="text-sm text-white font-bold">1,000</span>
+                        <span class="text-sm text-[#333333] font-bold">
+                            1,000
+                        </span>
                     </div>
                     <div class="w-8 h-8 flex flex-col items-center">
                         <img
@@ -65,7 +67,9 @@ function closePopup() {
                             alt=""
                             class="w-full h-full"
                         />
-                        <span class="text-sm font-bold text-white">50,000</span>
+                        <span class="text-sm font-bold text-[#333333]">
+                            50,000
+                        </span>
                     </div>
                 </div>
             </div>
@@ -76,14 +80,16 @@ function closePopup() {
             >
                 <GenericBtn
                     size="medium"
-                    color="lineGreen"
+                    color="newLightGreen"
                     text="立即綁定"
+                    is-border-exist="true"
                     @click="goMinePopup"
                     :btnFn="() => {}"
                 />
                 <GenericBtn
                     size="medium"
                     color="gray"
+                    is-border-exist="true"
                     text="下次再說"
                     :btnFn="closePopup"
                 />
@@ -94,7 +100,7 @@ function closePopup() {
                         type="checkbox"
                         v-model="isChecked"
                     />
-                    <label for="bindPhoneReminderInput" class="text-white">
+                    <label for="bindPhoneReminderInput" class="text-[#3333333]">
                         今日不再提醒
                     </label>
                 </div>

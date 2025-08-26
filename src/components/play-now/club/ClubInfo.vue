@@ -1,4 +1,5 @@
 <script setup>
+import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 const props = defineProps({
     clubInfo: {
         type: Object,
@@ -8,20 +9,34 @@ const props = defineProps({
 </script>
 <template>
     <div class="w-full my-4 flex gap-4 items-center">
-        <img :src="clubInfo.image" alt="" class="w-24 h-24 rounded-full" />
+        <div class="relative px-2">
+            <img
+                :src="clubInfo.image"
+                alt="公會圖片"
+                class="w-[120px] h-[100px] rounded-full"
+            />
+            <img
+                :src="userAvatarFrame"
+                alt="公會圖片外框"
+                class="w-[100px] h-[100px] rounded-full absolute top-0 left-0 z-1"
+            />
+        </div>
         <div class="flex flex-col w-full gap-y-2">
-            <span style="color: #fff8e2" class="text-xl text-left font-bold">
+            <span
+                style="color: #333333"
+                class="text-xl text-left font-bold inline-bold"
+            >
                 {{ clubInfo.name }}
             </span>
             <div
-                class="flex flex-col items-start 400:flex-row 400:items-center justify-between gap-x-1"
+                class="flex flex-col items-start 400:flex-row 400:items-center justify-between gap-x-1 flex-wrap gap-y-2"
             >
-                <span style="color: #ffc100" class="flex font-bold">
+                <span style="color: #ca3045" class="flex font-[800] w-full">
                     等級：{{ clubInfo.level }}
                 </span>
-                <slot name="inviteLink"></slot>
             </div>
             <slot name="inviteCode"></slot>
+            <slot name="inviteLink"></slot>
         </div>
     </div>
 </template>

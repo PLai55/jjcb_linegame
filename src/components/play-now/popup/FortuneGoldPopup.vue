@@ -51,11 +51,13 @@ const getFortuneGold = async () => {
                     src="@/assets/images/play-now/fortune-banner.webp"
                     alt=""
                 />
-                <p class="text-white font-bold py-4 text-sm text-center">
+                <p
+                    class="font-bold py-4 text-center text-[#7D523D] text-[18px]"
+                >
                     快領取發財金，到遊戲內盡情遊玩吧！
                 </p>
                 <img
-                    src="@/assets/images/play-now/money-bag.webp"
+                    src="@/assets/images/play-now/money-bag.png "
                     class="w-1/2"
                     alt=""
                 />
@@ -65,7 +67,8 @@ const getFortuneGold = async () => {
             <div class="flex justify-center py-10">
                 <GenericBtn
                     size="small"
-                    color="green"
+                    :color="'newLightGreen'"
+                    :is-border-exist="true"
                     text="領取"
                     :btnFn="getFortuneGold"
                 />

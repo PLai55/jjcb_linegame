@@ -31,12 +31,12 @@ const note = computed(() => (props.acitveTab === 1 ? luckyNote : baseNote));
 </script>
 <template>
     <div class="text-left">
-        <span class="text-black text-shadow-white">注意事項</span>
-        <ul class="list-decimal pl-4 text-white text-sm leading-relaxed">
+        <span class="text-[#873D00] font-bold mb-2 block">注意事項</span>
+        <ul class="pl-4 text-[#7D523D] leading-relaxed list-decimal">
             <li
                 v-for="(item, index) in note"
                 :key="`listItem__${index}`"
-                class="text-shadow-bk"
+                class="tracking-normal"
             >
                 {{ item }}
             </li>

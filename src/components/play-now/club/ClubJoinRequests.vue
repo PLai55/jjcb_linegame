@@ -4,6 +4,8 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import constant from '@/utils/constant';
 import { onMounted, ref } from 'vue';
+import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
+import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 
 const { getAvatar } = useAvatarStore();
 const pendingList = ref([]);
@@ -45,7 +47,6 @@ const getList = async () => {
     showLoading();
     try {
         const resp = await reviewList();
-
         const { data } = resp.data;
         pendingList.value = data.pending_members;
     } catch (error) {
@@ -61,31 +62,40 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-430 px-3">
-        <ul v-if="pendingList.length !== 0">
+    <div class="max-w-430 px-4 mx-auto min-[400px]:px-6">
+        <ul v-if="pendingList.length !== 0" class="py-4">
             <li
                 v-for="item in pendingList"
                 :key="reviewList.id"
-                class="flex bg-[#39292D] p-2 gap-1 justify-between items-center rounded mb-4"
+                class="club-info-board flex p-2 gap-1 justify-between items-center rounded mb-4 bg-white"
             >
                 <div class="flex gap-2 items-center">
-                    <img
-                        class="w-10 h-10"
-                        :src="getAvatar(item.user_seq_id, item.avatar)"
-                        alt=""
-                    />
+                    <div class="relative">
+                        <img
+                            class="w-[60px] h-[43px] rounded-full"
+                            :src="getAvatar(item.user_seq_id, item.avatar)"
+                            alt=""
+                        />
+                        <img
+                            :src="userAvatarFrame"
+                            alt="公會圖片外框"
+                            class="w-[45px] h-[44px] rounded-full absolute top-0 left-0 z-1"
+                        />
+                    </div>
                     <div class="w-full flex flex-col">
                         <div class="text-left">
-                            <span class="text-white text-sm">
+                            <span class="text-[#333333] text-sm">
                                 {{ item.nickname }}
                             </span>
                         </div>
                         <div class="flex gap-2 items-center">
                             <div
-                                class="text-[#452201] font-bold bg-[#FCCA43] px-3 rounded text-sm"
+                                class="text-[#50320E] font-bold bg-gradient-to-b from-[#FFE991] via-[#FFD135] to-[#FFED95] px-3 rounded text-sm"
                             >
-                                VIP
-                                {{ item.vip }}
+                                <span class="title-shadow-effect">
+                                    VIP
+                                    {{ item.vip }}
+                                </span>
                             </div>
                             <div
                                 class="text-white flex items-center gap-1 text-sm whitespace-nowrap"
@@ -98,28 +108,38 @@ onMounted(async () => {
                                     v-else
                                     class="w-3 h-3 bg-[#BF2A23] rounded-full inline-block"
                                 ></span>
-                                <span v-if="item.is_online">在線</span>
-                                <span v-else>離線</span>
+                                <span
+                                    v-if="item.is_online"
+                                    class="text-[#63BF4A]"
+                                >
+                                    在線
+                                </span>
+                                <span v-else class="text-[#CA3045]">離線</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-3">
-                    <div
-                        class="text-white text-sm bg-[#5BC699] px-4 py-2 rounded-[70px] cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-white after:rounded-[28px] whitespace-nowrap"
+                <div class="flex items-center gap-1">
+                    <ClubButton
+                        type="confirm"
+                        text="通過"
+                        class="w-fit text-nowrap"
                         @click="agree(item.id)"
-                    >
-                        通過
-                    </div>
-                    <div
-                        class="text-[#FBC232] text-sm bg-[#B03C5E] px-4 py-2 rounded-full w-[50%] font-bold cursor-pointer relative after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-[97%] after:h-[95%] after:border after:border-[#F4B83F] after:rounded-[28px] whitespace-nowrap"
+                    />
+                    <ClubButton
+                        type="delete"
+                        text="拒絕"
+                        class="w-fit text-nowrap"
                         @click="reject(item.id)"
-                    >
-                        拒絕
-                    </div>
+                    />
                 </div>
             </li>
         </ul>
-        <div v-else class="text-white text-center mt-20">無待審核列表</div>
+        <div v-else class="text-[#3333333] text-center mt-20">無待審核列表</div>
     </div>
 </template>
+<style scoped>
+.title-shadow-effect {
+    text-shadow: 0px 2px #fff;
+}
+</style>

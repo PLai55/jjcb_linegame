@@ -70,34 +70,37 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full h-70dvh pb-4 overflow-y-scroll text-gray-200 text-[13px]"
+        class="w-full mt-6 px-1 text-[#333333] text-[14px] pb-4 font-extrabold"
     >
-        <div v-if="myReceivedGiftList.length">
-            <div
-                class="title pb-1 mb-2 text-center w-[90%] mx-auto flex justify-between"
-            >
-                <div class="flex-1 basis-5">時間</div>
-                <div class="flex-1 basis-10">暱稱</div>
-                <div class="flex-1 basis-10">分數</div>
-                <div class="flex-1">狀態</div>
-            </div>
+        <div
+            class="title pb-1 mb-2 text-center w-full mx-auto flex justify-between"
+        >
+            <div class="flex-1 basis-6">時間</div>
+            <div class="flex-1 basis-8">暱稱</div>
+            <div class="flex-1 basis-8">分數</div>
+            <div class="flex-1 basis-2">狀態</div>
+        </div>
+        <div
+            v-if="myReceivedGiftList.length"
+            class="overflow-auto gift-info-board h-[101%]"
+        >
             <div
                 v-for="(item, index) in myReceivedGiftList"
                 :key="index"
-                class="mb-1 w-[90%] text-center mx-auto flex items-center justify-between"
+                class="mb-1 text-center w-full flex justify-between items-center max-h-[60vh] sm:h-auto text-[13px] tracking-normal min-[500px]:text-[15px] text-[#7D523D]"
             >
-                <div class="flex-1 basis-5">
+                <div class="flex-1 basis-6">
                     {{ format(item.time, 'yyyy-MM-dd HH:mm:ss') }}
                 </div>
-                <div class="flex-1 basis-10">{{ item.giverName }}</div>
-                <div class="flex-1 basis-10">
+                <div class="flex-1 basis-8">{{ item.giverName }}</div>
+                <div class="flex-1 basis-8">
                     {{ formatWithCommas(item.amount, 0) }}
                 </div>
-                <div class="flex-1">
+                <div class="flex-1 text-[13px] text-[#7D523D] basis-2">
                     <button
                         v-if="item.status === 'pending'"
                         type="button"
-                        class="text-sm bg-gradient-yellow p-1 text-coffee rounded-full"
+                        class="text-[12px] bg-gradient-to-b from-[#DE853C] to-[#982300] px-[10px] py-[5px] rounded-[100px] text-white min-[420px]:px-4 min-[400px]:py-2"
                         @click="confirmReceive(item.id)"
                     >
                         待接收
@@ -116,15 +119,25 @@ onMounted(async () => {
             </div>
         </div>
         <div class="h-full flex justify-center items-center" v-else>
-            <span class="mb-20">目前尚未有紀錄</span>
+            <span class="mb-20 text-[#999999]">目前尚未有紀錄</span>
         </div>
     </div>
 </template>
 
 <style scoped>
-/* ::-webkit-scrollbar {
-    display: none;
-} */
+.gift-info-board {
+    max-height: calc(100vh - 300px);
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
 .title {
     position: relative;
     &::after {
@@ -134,7 +147,12 @@ onMounted(async () => {
         width: 100%;
         height: 1.5px;
         bottom: 0;
-        background-color: #fff;
+        background-image: linear-gradient(
+            to right,
+            #d3c89700,
+            #c19b87,
+            #fffae200
+        );
     }
 }
 </style>

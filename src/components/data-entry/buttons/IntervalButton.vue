@@ -29,7 +29,7 @@ onUnmounted(() => {
 </script>
 <template>
     <ClubButton
-        type="primary"
+        :type="confirmState.isEnabled ? 'confirm' : 'disabled'"
         :text="confirmState.text"
         :disabled="!confirmState.isEnabled"
         size="sm"

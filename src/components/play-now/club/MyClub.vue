@@ -160,30 +160,35 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto">
+    <div
+        class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto mx-auto my-club-display-area"
+    >
         <div class="flex flex-col items-center gap-y-4">
-            <div class="flex flex-col items-center gap-y-4 w-full">
+            <div class="flex flex-col items-center gap-y-4 w-full flex-wrap">
                 <ClubInfo :clubInfo="clubInfo">
                     <template v-if="clubInfo.is_leader" #inviteLink>
                         <button
-                            class="flex h-fit w-fit text-[#fbc232] btn-share py-1.5 items-center px-1"
+                            class="flex btn-share items-center"
                             @click="shareClubInvite"
                         >
-                            <Share2 />
-                            <div class="text">產生邀請連結</div>
+                            <Share2
+                                :stroke-width="2"
+                                :class="'text-white h-5 w-8'"
+                            />
+                            <div class="text">分享連結</div>
                         </button>
                     </template>
                     <template v-if="clubInfo.is_leader" #inviteCode>
                         <div
-                            class="flex flex-col items-start xs:flex-row w-full"
+                            class="flex flex-col items-start xs:flex-row text-[14px]"
                         >
-                            <span style="color: #fff8e2">公會邀請碼：</span>
+                            <span style="color: #333333">公會邀請碼：</span>
                             <div
-                                class="text-[#fbc232] flex items-center justify-between flex-1 gap-x-1"
+                                class="text-[#CA3045] flex items-center justify-start flex-1 font-bold"
                             >
                                 {{ clubInfo.code }}
                                 <Files
-                                    class="justify-self-end text-white cursor-pointer"
+                                    class="justify-self-end text-[#DE853C] cursor-pointer ml-2"
                                     :size="20"
                                     @click="copyToClipboard(clubInfo.code)"
                                 />
@@ -193,9 +198,11 @@ onMounted(async () => {
                 </ClubInfo>
 
                 <div
-                    class="w-full bg-white py-4 px-1 rounded-md flex justify-between items-center gap-4"
+                    class="club-info-board w-full bg-white flex justify-between items-center gap-4"
                 >
-                    <p class="text-left font-bold break-words w-0 flex-1">
+                    <p
+                        class="text-left font-semibold break-words w-0 flex-1 text-[#666666] text-[15px]"
+                    >
                         {{ clubInfo.info }}
                     </p>
                     <ClubButton
@@ -205,20 +212,22 @@ onMounted(async () => {
                         @click="openEdit"
                     />
                 </div>
-                <div class="w-full bg-white p-2 rounded-xl">
+                <div class="w-full bg-white p-2 rounded-xl club-info-board">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center gap-3">
                             <img
-                                class="w-10"
+                                class="w-[2.5rem]"
                                 src="@/assets/images/play-now/icon_safebox.webp"
                                 alt=""
                             />
-                            <div class="flex flex-col items-start gap-y-2">
-                                <p class="text-sm text-yellow-400">
+                            <div class="flex flex-col items-start">
+                                <p
+                                    class="text-[15px] font-extrabold text-[#666666]"
+                                >
                                     公會金庫累積金幣
                                 </p>
                                 <p
-                                    class="text-left text-lg text-black font-bold"
+                                    class="text-left text-lg text-[#F16327] font-bold"
                                 >
                                     {{ formatWithCommas(clubInfo.cahbox, 2) }}
                                 </p>
@@ -249,7 +258,7 @@ onMounted(async () => {
                     </div>
                 </div>
                 <div
-                    class="w-full text-black bg-white py-4 px-1 rounded-xl mb-5"
+                    class="w-full text-[#666666] bg-white py-4 px-1 rounded-xl mb-5 club-info-board"
                 >
                     <div class="flex justify-between">
                         <div class="font-bold">會長</div>
@@ -274,44 +283,45 @@ onMounted(async () => {
                         </div>
                     </div>
                 </div>
-                <div
-                    class="flex flex-wrap justify-center items-center gap-2"
-                    :class="[isLeader ? 'flex-row' : 'flex-col']"
-                >
-                    <ClubButton
-                        text="會員列表"
-                        type="primary"
-                        size="md"
-                        @click="openMemberList"
-                    />
-                    <template v-if="isLeader">
+                <div class="w-full flex justify-center">
+                    <div
+                        class="club-btn-wrapper flex flex-wrap items-center gap-x-4 gap-y-3 flex-row justify-center"
+                    >
                         <ClubButton
-                            text="待審核列表"
+                            text="會員列表"
                             type="primary"
                             size="md"
-                            @click="openReviewList"
+                            @click="openMemberList"
                         />
-                        <ClubButton
-                            text="輸贏報表"
-                            type="secondary"
-                            size="md"
-                            @click="openWinLoseRepost"
-                        />
-                        <ClubButton
-                            text="金庫紀錄"
-                            type="secondary"
-                            size="md"
-                            @click="openGoldLog"
-                        />
-                    </template>
-                    <template v-else>
-                        <ClubButton
-                            text="捐獻紀錄"
-                            type="secondary"
-                            size="md"
-                            @click="openPopup(ClubDonateRecordPropup)"
-                        />
-                    </template>
+                        <template v-if="isLeader">
+                            <ClubButton
+                                text="待審核列表"
+                                type="primary"
+                                size="md"
+                                @click="openReviewList"
+                            />
+                            <ClubButton
+                                text="輸贏報表"
+                                type="secondary"
+                                size="md"
+                                @click="openWinLoseRepost"
+                            />
+                            <ClubButton
+                                text="金庫紀錄"
+                                type="secondary"
+                                size="md"
+                                @click="openGoldLog"
+                            />
+                        </template>
+                        <template v-else>
+                            <ClubButton
+                                text="捐獻紀錄"
+                                type="secondary"
+                                size="md"
+                                @click="openPopup(ClubDonateRecordPropup)"
+                            />
+                        </template>
+                    </div>
                 </div>
             </div>
         </div>
@@ -319,6 +329,19 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.my-club-display-area {
+    max-height: calc(100vh - 190px);
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
 .gradient-divider-text {
     position: relative;
     z-index: 5;
@@ -445,27 +468,14 @@ onMounted(async () => {
     position: relative;
     flex-direction: row;
     border-radius: 28px;
-    background-image: linear-gradient(90deg, #ad3757, #bd5079);
+    background-image: linear-gradient(to bottom, #de853c, #982300);
     white-space: nowrap;
-
-    &::after {
-        content: '';
-        display: block;
-        position: absolute;
-        width: 100%;
-        height: 90%;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        border: #f4b63f 1px solid;
-        border-radius: 28px;
-    }
-
+    width: 50%;
+    max-width: 120px;
+    padding: 8px;
     .text {
-        width: 100%;
-        height: 100%;
-        color: #fbc232;
-        border-radius: 100px;
+        font-size: 14px;
+        color: #ffffff;
         display: flex;
         font-weight: 800;
         justify-content: center;

@@ -9,6 +9,11 @@ import vip6 from '@/assets/images/play-now/vip/vip-06.webp';
 import Divider from '@/components/play-now/Divider.vue';
 import { formatWithCommas } from '@/utils/common';
 import VipinfoElement from './VipInfoElement.vue';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+
+const { officialProfile } = useUserInfoStore();
+
+const currentVipLevel = officialProfile.vip;
 
 const props = defineProps({
     activeTabProp: Number
@@ -115,7 +120,11 @@ const vipElements = [
 </script>
 <template>
     <!-- VIP資訊 -->
-    <Divider :text="'VIP說明'" :style="{ marginTop: '10px' }" />
+    <Divider
+        :text="'VIP說明'"
+        :style="{ marginTop: '10px' }"
+        :isNewStyleTitle="true"
+    />
     <div class="info px-5 text-[13px]">
         <div
             v-for="(question, index) in questions"
@@ -130,11 +139,11 @@ const vipElements = [
             </ul>
         </div>
     </div>
-    <Divider :text="'VIP等級禮遇'" />
-    <div class="flex flex-col gap-3 px-0 overflow-x-auto">
+    <Divider :text="'VIP等級禮遇'" :isNewStyleTitle="true" />
+    <div class="flex flex-col gap-3 px-2 overflow-x-auto">
         <VipinfoElement
             v-for="(vipElement, index) in vipElements"
-            :active="index === activeTabProp"
+            :active="index === currentVipLevel"
             :image="vipElement.image"
             :require-amount="vipElement.requireAmount"
             :vip-coin="vipElement.vipCoin"
@@ -149,10 +158,11 @@ const vipElements = [
 
 <style scoped>
 .info {
-    color: #fff5d7;
+    color: #333333;
     text-align: left;
     span {
-        color: #8ceeb3;
+        color: #7d523d;
+        font-weight: 700;
     }
 }
 

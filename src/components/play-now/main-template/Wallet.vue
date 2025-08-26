@@ -6,7 +6,6 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { onActivated, onMounted, ref, useTemplateRef } from 'vue';
 import FortuneGoldPopup from '../popup/FortuneGoldPopup.vue';
-import NotificationDot from '../NotificationDot.vue';
 
 const props = defineProps({
     amountPay: {
@@ -99,11 +98,10 @@ onActivated(() => {
             <!-- TODO 發財金提示訊息 -->
             <div
                 v-if="officialProfile.isFortuneGold"
-                class="w-20 will-change-transform absolute z-20 left-[-4rem]"
+                class="w-[55px] will-change-transform absolute z-20 left-[-3.5rem]"
             >
-                <NotificationDot />
                 <img
-                    src="@/assets/images/play-now/lucky-notice.webp"
+                    src="@/assets/images/play-now/lucky-notice.png"
                     class="w-16 cursor-pointer animate__animated animate__pulse animate__infinite"
                     alt=""
                     @click.stop="openPopup(FortuneGoldPopup)"

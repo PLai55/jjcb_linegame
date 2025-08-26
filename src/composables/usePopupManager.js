@@ -1,10 +1,4 @@
-import {
-    computed,
-    provide,
-    reactive,
-    ref,
-    shallowRef
-} from 'vue';
+import { computed, provide, reactive, ref, shallowRef } from 'vue';
 
 export function usePopupManager() {
     // PopupBox 相關狀態
@@ -16,6 +10,8 @@ export function usePopupManager() {
     const currentPageData = ref(null);
     const pageStack = ref([]); // 用來追蹤 PopupBox 的頁面堆疊
     const activeIndex = ref(0);
+    const isPlatinumVersion = ref(false);
+    const previousActivedTab = ref(0);
 
     // PopupBoxMidair 相關狀態
     const showPopupMidair = ref(false);
@@ -48,15 +44,19 @@ export function usePopupManager() {
                 titleText: item.titleText,
                 content: item.content,
                 defaultActiveIndex: item.defaultActiveIndex,
-                level: 1 // 第一層 (PopupBox 第一頁)
+                level: 1, // 第一層 (PopupBox 第一頁)
+                isPlatinumVersion: item.isPlatinumVersion
             }
         ];
 
         currentTitleText.value = item.titleText;
         currentTitle.value = item.title;
         currentContent.value = item.content;
-
-        if (Array.isArray(item.title) && item.defaultActiveIndex !== undefined) {
+        isPlatinumVersion.value = item.isPlatinumVersion;
+        if (
+            Array.isArray(item.title) &&
+            item.defaultActiveIndex !== undefined
+        ) {
             activeIndex.value = item.defaultActiveIndex;
         } else {
             activeIndex.value = 0;
@@ -67,16 +67,15 @@ export function usePopupManager() {
 
     // 處理 PopupBox 的頁面導航
     function navigateToPage(pageInfo) {
+        previousActivedTab.value = pageInfo.previousActivedTab;
         const currentLevel =
             pageStack.value.length > 0
                 ? pageStack.value[pageStack.value.length - 1].level
                 : 0;
-
         pageStack.value.push({
             ...pageInfo,
             level: currentLevel + 1 // 新頁面的層級為當前層級 + 1
         });
-
         currentTitleText.value = pageInfo.titleText;
         currentTitle.value = pageInfo.title;
         currentContent.value = pageInfo.content;
@@ -114,7 +113,7 @@ export function usePopupManager() {
             ) {
                 activeIndex.value = previousPage.defaultActiveIndex;
             } else {
-                activeIndex.value = 0;
+                activeIndex.value = previousActivedTab.value;
             }
         } else {
             // 如果只有一頁，則關閉整個 PopupBox
@@ -155,7 +154,8 @@ export function usePopupManager() {
         navigateToPage: navigateToPage,
         onBack: handleBack,
         setReturnable: setReturnableStatus,
-        pageData: currentPageData.value
+        pageData: currentPageData.value,
+        isPlatinumVersion: isPlatinumVersion.value
     }));
 
     // PopupBoxMidair 的 props

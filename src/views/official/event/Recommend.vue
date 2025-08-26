@@ -200,7 +200,7 @@ onMounted(async () => {
         <div class="w-full flex flex-col gap-y-4">
             <EventPharse :pharseList="eventPhase" v-model="activePhase" />
             <div
-                class="bg-wine-gradient text-white rounded-xl p-4 flex flex-col gap-y-2"
+                class="bg-wine-gradient text-[#7D523D] rounded-xl p-4 flex flex-col gap-y-2"
             >
                 <template v-if="isLoggin">
                     <div class="flex flex-col gap-y-4">

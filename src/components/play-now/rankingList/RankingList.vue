@@ -11,7 +11,8 @@ import {
     differenceInMinutes,
     endOfDay,
     format,
-    startOfWeek
+    startOfWeek,
+    subDays
 } from 'date-fns';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import Dropdown from '../other/Dropdown.vue';
@@ -29,7 +30,7 @@ const weekType = [
     {
         label: '本週',
         isSanpShot: false,
-        date: new Date()
+        date: subDays(new Date(), 1)
     },
     {
         label: '上週',
@@ -174,7 +175,7 @@ onUnmounted(() => {
 </script>
 <template>
     <div
-        class="flex flex-col gap-y-2 px-4 max-h-[80dvh] pb-20 overflow-y-scroll"
+        class="flex flex-col gap-y-2 px-8 max-h-[80dvh] pb-20 overflow-y-auto text-[#333333]"
     >
         <!-- 剩餘時間 -->
         <div
@@ -187,7 +188,7 @@ onUnmounted(() => {
         >
             <span
                 v-if="activeTabProp !== constant.RankListTab.Rich"
-                class="tracking-widest text-white"
+                class="tracking-widest font-bold"
             >
                 剩餘：{{ activeWeek.label === '本週' ? week : '已結算' }}
             </span>

@@ -38,19 +38,21 @@ const agreebtn = async () => {
 };
 </script>
 <template>
-    <div class="px-4 max-h-[80dvh] overflow-y-auto pb-20">
-        <div class="gradient-divider-text py-2 my-5">
+    <div
+        class="px-6 max-h-[80dvh] overflow-y-auto pb-20 text-[#666666] font-blod"
+    >
+        <div class="gradient-divider-text mb-6 mt-2">
             <span
-                class="text-white bg-[#B07F61] py-2 px-6 rounded-full inset-shadow-custom"
+                class="text-[#513225] bg-gradient-to-r from-[#FBF7F200] via-[#FFD889] to-[#FCF8F400] py-1.5 px-6 rounded-full inset-shadow-custom font-black text-[20px] w-[40%] inline-block"
             >
                 公會權益
             </span>
         </div>
-        <div class="text-[#EBE5D4] text-xs text-left mb-2">
+        <div class="text-[#666666] text-[14px] text-left mb-2">
             公會長的權利與義務
         </div>
         <ul
-            class="list-decimal flex flex-col gap-y-2 text-left text-[#EBE5D4] h-fit text-xs pl-4 overflow-y-auto"
+            class="list-decimal flex flex-col gap-y-2 text-left h-fit text-[14px] pl-4 overflow-y-auto"
         >
             <li>
                 維持公會名譽與團隊秩序，是公會中權利最大的靈魂人物，但若公會長行為不檢，經查證屬實處以停權者，「金金財寶」有權以副會長或最早加入公會之會員取代該公會會長職務。若無指定之人選則於會長停權起算之七天後，解散該公會組織。
@@ -67,15 +69,24 @@ const agreebtn = async () => {
         </ul>
 
         <div
-            class="flex items-center gap-2 text-sm text-[rgba(255,248,226,1)] my-4"
+            class="flex items-center gap-2 text-sm text-[#666666] mt-4 mb-12 relative"
         >
-            <input type="checkbox" v-model="agreed" id="agreement" />
+            <div
+                class="aggreement-checkbox w-5 h-5 border border-[#666666] absolute z-0 after:content-[''] after:absolute after:bottom-[10%] after:left-[45%] after:z-[5] after:h-[23px] after:w-[10px] after:rotate-45 after:bg-transparent after:border-r-[3px] after:border-b-[3px] after:border-[#00bc58]"
+                :class="{ 'after:hidden': !agreed, 'after:visible': agreed }"
+            ></div>
+            <input
+                type="checkbox"
+                v-model="agreed"
+                id="agreement"
+                class="mr-1 relative z-1 w-5 h-5 opacity-0"
+            />
             <label for="agreement">我已閱讀並同意上述公會權益與規則</label>
         </div>
         <ClubButton
             :disabled="!agreed"
             text="進入公會"
-            type="primary"
+            :type="agreed ? 'confirm' : 'disabled'"
             size="md"
             @click="agreebtn"
         />

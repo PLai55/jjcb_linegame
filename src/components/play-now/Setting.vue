@@ -1,5 +1,5 @@
 <script setup>
-import giftIcon from '@/assets/images/play-now/gift-icon.webp';
+import giftIcon from '@/assets/images/play-now/gift-code-icon.png';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import SquareBtn from '@/components/data-entry/buttons/SquareBtn.vue';
 import { useLocalStorage } from '@/composables/useLocalStorage';
@@ -91,14 +91,17 @@ onMounted(() => {
             :class="'m-auto flex flex-col w-32 mb-5'"
             :btn-fn="openGiftCode"
         >
-            <img :src="giftIcon" alt="gift-icon" class="w-[40px] h-[40px]" />
-            <span class="text-[13px]">兌換活動碼</span>
+            <img :src="giftIcon" alt="gift-icon" class="w-[50px] h-[55px]" />
+            <span class="text-[14px] font-bold text-[#333333]">兌換活動碼</span>
         </SquareBtn>
         <ul>
             <li class="btn-slide-toggle" @click="toggleSoundSettings">
                 <div class="item-name">音效設定</div>
-                <ChevronRight v-if="!isSoundSettingsOpen" class="text-[#fff]" />
-                <ChevronDown v-else class="text-[#fff]" />
+                <ChevronRight
+                    v-if="!isSoundSettingsOpen"
+                    class="text-[#B48069]"
+                />
+                <ChevronDown v-else class="text-[#B48069]" />
             </li>
 
             <!-- accordion content -->
@@ -139,15 +142,15 @@ onMounted(() => {
 
             <li class="btn-slide-toggle" @click="openTermsOfService">
                 <div class="item-name">服務條款</div>
-                <ChevronRight class="text-[#fff]" />
+                <ChevronRight class="text-[#B48069]" />
             </li>
             <li class="btn-slide-toggle" @click="openPrivacyPolicy">
                 <div class="item-name">隱私條款</div>
-                <ChevronRight class="text-[#fff]" />
+                <ChevronRight class="text-[#B48069]" />
             </li>
             <li class="btn-slide-toggle" @click="openGameRule">
                 <div class="item-name">遊戲規章</div>
-                <ChevronRight class="text-[#fff]" />
+                <ChevronRight class="text-[#B48069]" />
             </li>
         </ul>
         <div class="mt-20 flex justify-between items-center">
@@ -155,13 +158,15 @@ onMounted(() => {
                 leave-active-class="animate__animated animate__bounceOut"
             >
                 <GenericBtn
-                    size="small"
-                    :btn-fn="logout"
-                    color="green"
-                    text="登出"
+                    :size="`normal`"
+                    :text="`登出`"
+                    :color="`newBrown`"
+                    :borderColor="`#f4b63f`"
+                    :btnFn="handleLogout"
+                    :is-platinum-btn="true"
                 />
             </Transition>
-            <p class="version-info">版本號: {{ appVersion }}</p>
+            <p class="version-info text-[#7D523D]">版本號: {{ appVersion }}</p>
         </div>
     </div>
 </template>
@@ -207,9 +212,17 @@ onMounted(() => {
             text-align: left;
         }
     }
+    .item-name {
+        font-size: 14px;
+        font-weight: 800;
+        font-stretch: 90%;
+        color: #7d523d;
+        text-align: left;
+    }
 
     .slide-toggle-box {
-        background-color: #d5c1e4;
+        background-color: #e5d5cb;
+        border: 1px solid #b37d66;
         margin-top: 10px;
         margin-bottom: 10px;
         border-radius: 5px;
@@ -233,14 +246,6 @@ onMounted(() => {
             }
         }
 
-        .item-name {
-            font-size: 14px;
-            font-weight: 800;
-            font-stretch: 90%;
-            color: #775e80;
-            text-align: left;
-        }
-
         .switch-box {
             display: flex;
             justify-content: center;
@@ -258,11 +263,11 @@ onMounted(() => {
         .switch-box input + label {
             display: block;
             border-radius: 50px;
-            background-color: #988aa3;
             width: 52px;
             height: 20px;
             position: relative;
             cursor: pointer;
+            background-color: #ce3c22;
         }
 
         .switch-box input + label:before {
@@ -277,12 +282,12 @@ onMounted(() => {
             width: 28px;
             height: 28px;
             border-radius: 50%;
-            background-color: #5c4264;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            background-color: #fff;
+            box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.5);
         }
 
         .switch-box input:checked + label {
-            background-color: #988aa3;
+            background-color: #09b400;
             transition: 250ms all;
         }
 
@@ -300,7 +305,6 @@ onMounted(() => {
 
     .version-info {
         font-size: 12px;
-        color: #fff;
         text-align: right;
         margin-bottom: 0;
         display: inline-flex;

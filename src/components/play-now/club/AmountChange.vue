@@ -46,55 +46,83 @@ const afterAmount = computed(() => {
 <template>
     <template v-if="!isConfirm">
         <div class="flex flex-col gap-y-4">
-            <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
-                <img src="@/assets/images/play-now/icon-coin-01.webp" alt="" />
+            <div
+                class="flex items-center gap-x-3 bg-white rounded-md p-2 club-info-board"
+            >
+                <img
+                    src="@/assets/images/play-now/icon-coin-01.webp"
+                    alt=""
+                    class="h-[30px] w-[30px]"
+                />
                 <div>
-                    <div class="text-[#FFC100]">遊戲幣餘額</div>
+                    <div class="text-[#666666] font-black">遊戲幣餘額</div>
                     <NumberCounter
-                        class="font-bold"
+                        class="font-bold text-[#F16327]"
                         :end="officialProfile.amountPay"
                     />
                 </div>
             </div>
-            <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
+            <div
+                class="flex items-center gap-x-3 bg-white rounded-md p-2 club-info-board"
+            >
                 <img
-                    class="w-10 h-10"
+                    class="h-[30px] w-[30px]"
                     src="@/assets/images/play-now/icon_safebox.webp"
                     alt=""
                 />
                 <div class="flex flex-col">
-                    <div class="text-[#FFC100]">公會金庫累積金幣</div>
-                    <NumberCounter class="font-bold" :end="props.cashbox" />
+                    <div class="text-[#666666] font-black">
+                        公會金庫累積金幣
+                    </div>
+                    <NumberCounter
+                        class="font-bold text-[#F16327]"
+                        :end="props.cashbox"
+                    />
                 </div>
             </div>
         </div>
     </template>
     <template v-else>
         <div class="flex flex-col gap-y-2">
-            <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
+            <div
+                class="flex items-center gap-x-2 bg-white rounded-md p-2 club-info-board mb-3"
+            >
                 <img src="@/assets/images/play-now/icon-coin-01.webp" alt="" />
                 <div class="flex flex-col">
-                    <div class="text-[#FFC100]">遊戲幣餘額</div>
+                    <div class="text-[#666666]">遊戲幣餘額</div>
                     <NumberCounter
-                        class="font-bold"
+                        class="font-bold text-[#F16327]"
                         :end="officialProfile.amountPay"
                     />
                     <!-- Emoji Unicode -->
-                    <span class="mx-auto">&#x2B07;&#xFE0F;</span>
-                    <NumberCounter class="font-bold" :end="afterAmount.user" />
+                    <span>&#x2B07;&#xFE0F;</span>
+                    <NumberCounter
+                        class="font-bold text-[#F16327]"
+                        :end="afterAmount.user"
+                    />
                 </div>
             </div>
-            <div class="flex items-center gap-x-2 bg-white rounded-md p-2">
+            <div
+                class="flex items-center gap-x-2 bg-white rounded-md p-2 club-info-board"
+            >
                 <img
                     class="w-10 h-10"
                     src="@/assets/images/play-now/icon_safebox.webp"
                     alt=""
                 />
                 <div class="flex flex-col">
-                    <div class="text-[#FFC100]">公會金庫累積金幣</div>
-                    <NumberCounter class="font-bold" :end="props.cashbox" />
-                    <span class="mx-auto">&#x2B07;&#xFE0F;</span>
-                    <NumberCounter class="font-bold" :end="afterAmount.guild" />
+                    <div class="text-[#666666] font-black">
+                        公會金庫累積金幣
+                    </div>
+                    <NumberCounter
+                        class="font-bold text-[#F16327]"
+                        :end="props.cashbox"
+                    />
+                    <span>&#x2B07;&#xFE0F;</span>
+                    <NumberCounter
+                        class="font-bold text-[#F16327]"
+                        :end="afterAmount.guild"
+                    />
                 </div>
             </div>
         </div>

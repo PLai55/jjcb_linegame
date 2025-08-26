@@ -156,7 +156,7 @@ onMounted(async () => {
                     :placeholder="`台灣(+886)`"
                     :hideLabel="true"
                     class="basis-[40%]"
-                    :disabled="true"
+                    :disabled="isBindPhone"
                     style="
                         pointer-events: none;
                         background-color: rgba(239, 239, 239, 0.3);
@@ -194,19 +194,23 @@ onMounted(async () => {
                     />
                     <GenericBtn
                         :size="'small'"
-                        :color="'purple'"
+                        :color="'newRed'"
                         :text="btnText"
                         :btnFn="getPhoneSMS"
                         :disabled="isCountdownStart"
+                        :is-platinum-btn="true"
                     />
                 </div>
-                <GenericBtn
-                    :size="'small'"
-                    :color="'green'"
-                    text="綁定"
-                    class="mt-4"
-                    :btnFn="verifyPhoneHandler"
-                />
+                <div class="mt-8">
+                    <GenericBtn
+                        :size="'normal'"
+                        :color="'newCoffee'"
+                        text="綁定"
+                        class="mt-4"
+                        :btnFn="verifyPhoneHandler"
+                        :is-platinum-btn="true"
+                    />
+                </div>
             </div>
         </div>
     </div>
@@ -221,7 +225,7 @@ onMounted(async () => {
     align-items: flex-center;
     flex-direction: column;
     position: relative;
-    padding-top: 10px;
+    padding-top: 30px;
     padding-bottom: 10px;
 
     .info-header {
