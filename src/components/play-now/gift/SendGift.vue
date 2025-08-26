@@ -332,14 +332,14 @@ onMounted(async () => {
             <div v-else>目前沒有好友</div>
         </div>
         <div
-            class="element flex-wrap gap-y-2 justify-center"
+            class="flex-wrap flex gap-y-2 justify-center whitespace-nowrap items-center"
             style="margin-bottom: 0"
         >
-            <div>贈禮分數：</div>
-            <div class="flex flex-col items-start w-1/2">
+            <div class="w-[35%] shrink-0 text-start">贈禮分數：</div>
+            <div class="flex flex-col items-start w-[65%]">
                 <input
                     type="text"
-                    class="w-1/2"
+                    class="w-full min-w-0 flex-1"
                     v-model.trim="formattedGiftAmount"
                     :max="sendGiftInfo.giftAmountLimit"
                     :min="sendGiftInfo.baseGiftAmount"
@@ -347,7 +347,7 @@ onMounted(async () => {
                     @input="handleInput"
                 />
             </div>
-            <div class="text-[#DC723E] ml-[50px] min-[400px]:ml-3">
+            <div class="text-[#DC723E] ml-[50px] min-[400px]:ml-3 shrink-0">
                 贈禮手續費：
                 {{ formatWithCommas(giftAmountFee, 2) }}
             </div>

@@ -159,7 +159,7 @@ onMounted(async () => {
                 >
                     <div
                         v-for="friend in newFriendList"
-                        class="flex items-center justify-between my-2 mx-1 min-[400px]:mb-1 min-[400px]:p-2"
+                        class="flex items-center justify-between my-2 min-[400px]:mb-1 min-[400px]:p-1"
                     >
                         <div class="flex items-center">
                             <img
@@ -202,96 +202,93 @@ onMounted(async () => {
                     </div>
                 </div>
             </template>
-            <template v-if="approvedFriendList.length">
-                <p class="font-bold py-1 text-white bg-[#A59A91]">好友列表</p>
-                <div class="px-1 friend-list">
-                    <div
-                        v-for="friend in approvedFriendList"
-                        :key="friend.friend_user_seq_id"
-                        class="flex items-center justify-between mb-3 p-1 rounded"
-                    >
-                        <div class="relative">
-                            <div
-                                class="flex items-center cursor-pointer"
-                                @click.stop="
-                                    showUserOptions(friend.friend_user_seq_id)
+            <p class="font-bold py-1 text-white bg-[#A59A91]">好友列表</p>
+            <div
+                class="px-1 friend-list min-h-[150px]"
+                v-if="approvedFriendList.length"
+            >
+                <div
+                    v-for="friend in approvedFriendList"
+                    :key="friend.friend_user_seq_id"
+                    class="flex items-center justify-between mb-3 p-1 rounded"
+                >
+                    <div class="relative">
+                        <div
+                            class="flex items-center cursor-pointer"
+                            @click.stop="
+                                showUserOptions(friend.friend_user_seq_id)
+                            "
+                        >
+                            <img
+                                :src="
+                                    getAvatar(
+                                        friend.friend_user_seq_id,
+                                        friend.friend_avatar
+                                    )
                                 "
-                            >
-                                <img
-                                    :src="
-                                        getAvatar(
-                                            friend.friend_user_seq_id,
-                                            friend.friend_avatar
-                                        )
-                                    "
-                                    alt="avatar"
-                                    class="w-12 h-12 rounded-full mr-2 object-cover"
-                                />
-                                <div class="">
-                                    <div class="font-bold text-[#333333]">
-                                        {{ friend.friend_nickname }}
-                                    </div>
-                                    <div
-                                        class="text-xs font-black vip-level-title"
-                                    >
-                                        VIP{{ friend.friend_vip }}
-                                    </div>
+                                alt="avatar"
+                                class="w-12 h-12 rounded-full mr-2 object-cover"
+                            />
+                            <div class="">
+                                <div class="font-bold text-[#333333]">
+                                    {{ friend.friend_nickname }}
+                                </div>
+                                <div class="text-xs font-black vip-level-title">
+                                    VIP{{ friend.friend_vip }}
                                 </div>
                             </div>
-                            <div
-                                v-show="
-                                    showPopupMenu &&
-                                    activeIndex === friend.friend_user_seq_id
-                                "
-                                class="flex flex-col items-center w-15 rounded-[8px] absolute left-0 top-12 shadow-lg z-20"
-                            >
-                                <button
-                                    class="w-full px-4 py-2 text-sm bg-[#A07A6A] text-white rounded-[8px] hover:bg-[#E36D3A]"
-                                    type="button"
-                                    @click="startPrivateChat(friend)"
-                                >
-                                    私訊
-                                </button>
-                                <!-- 需為好友，且有同意加入後才可以贈禮 -->
-                                <button
-                                    v-if="
-                                        isAlreadyFriend(
-                                            friend.friend_user_id
-                                        ) &&
-                                        friend.state ===
-                                            constant.FriendState.Approved
-                                    "
-                                    class="w-full px-4 py-2 text-sm bg-[#A07A6A] text-white rounded-[8px] hover:bg-[#E36D3A]"
-                                    type="button"
-                                    @click="goSendGiftPage(friend)"
-                                >
-                                    贈禮
-                                </button>
-                            </div>
                         </div>
-                        <div class="flex items-center gap-x-2">
-                            <span
-                                v-if="
-                                    friend.state ===
-                                    constant.FriendState.WaitToBeConfirm
-                                "
-                                class="text-sm text-[#7D523D] ml-auto"
-                            >
-                                待對方確認
-                            </span>
+                        <div
+                            v-show="
+                                showPopupMenu &&
+                                activeIndex === friend.friend_user_seq_id
+                            "
+                            class="flex flex-col items-center w-15 rounded-[8px] absolute left-0 top-12 shadow-lg z-20"
+                        >
                             <button
-                                class="ml-auto bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] w-[70px] h-[38px] rounded-[100px] text-white text-[14px]"
+                                class="w-full px-4 py-2 text-sm bg-[#A07A6A] text-white rounded-[8px] hover:bg-[#E36D3A]"
                                 type="button"
-                                @click.stop="removeFriend(friend)"
+                                @click="startPrivateChat(friend)"
                             >
-                                刪除
+                                私訊
+                            </button>
+                            <!-- 需為好友，且有同意加入後才可以贈禮 -->
+                            <button
+                                v-if="
+                                    isAlreadyFriend(friend.friend_user_id) &&
+                                    friend.state ===
+                                        constant.FriendState.Approved
+                                "
+                                class="w-full px-4 py-2 text-sm bg-[#A07A6A] text-white rounded-[8px] hover:bg-[#E36D3A]"
+                                type="button"
+                                @click="goSendGiftPage(friend)"
+                            >
+                                贈禮
                             </button>
                         </div>
                     </div>
+                    <div class="flex items-center gap-x-2">
+                        <span
+                            v-if="
+                                friend.state ===
+                                constant.FriendState.WaitToBeConfirm
+                            "
+                            class="text-sm text-[#7D523D] ml-auto"
+                        >
+                            待對方確認
+                        </span>
+                        <button
+                            class="ml-auto bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] w-[70px] h-[38px] rounded-[100px] text-white text-[14px]"
+                            type="button"
+                            @click.stop="removeFriend(friend)"
+                        >
+                            刪除
+                        </button>
+                    </div>
                 </div>
-            </template>
+            </div>
         </div>
-        <div v-else class="text-[#333333]">目前沒有好友</div>
+        <div v-else class="text-[#333333] my">目前沒有好友</div>
     </div>
 </template>
 <style scoped>
