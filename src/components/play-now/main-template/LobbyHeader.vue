@@ -34,7 +34,6 @@ const { newFriendList } = storeToRefs(useFriendStore());
 const { openPopup } = useDynamicPopup();
 // 使用統一的 popup 管理
 const popupManager = inject('popupManager');
-const hasNewFriend = ref(newFriendList.value.length !== 0);
 const item = shallowRef([
     {
         content: markRaw(
@@ -201,7 +200,7 @@ onMounted(async () => {
                     @click="openMyProfile"
                 />
                 <NotificationDot
-                    v-if="hasNewMail || hasNewFriend"
+                    v-if="hasNewMail || newFriendList.length !== 0"
                     class="top-0 left-0"
                 />
                 <div class="flex flex-col">
