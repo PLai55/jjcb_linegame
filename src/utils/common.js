@@ -1,6 +1,5 @@
 let playNowWindow = null;
-export const openPlayNow = async () => {
-    
+export const openPlayNow = () => {
     const isMobile = getUserDevice() === 'mobile';
 
     // 取得全部 utm 資料
@@ -13,13 +12,6 @@ export const openPlayNow = async () => {
         utm_id: sessionStorage.getItem('utm_id'),
         club_code: sessionStorage.getItem('club_code') // 自訂參數
     };
-
-    try {    
-        // 使用統一的追蹤事件處理
-        await fbq('track', 'InitiateCheckout',{});
-    } catch (err) {
-        console.error(err);
-    }
 
     // 組合為 URL query string
     const queryParams = Object.entries(utmParams)
