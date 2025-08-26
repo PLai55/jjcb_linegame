@@ -87,7 +87,11 @@ const afterAmount = computed(() => {
             <div
                 class="flex items-center gap-x-2 bg-white rounded-md p-2 club-info-board mb-3"
             >
-                <img src="@/assets/images/play-now/icon-coin-01.webp" alt="" />
+                <img
+                    src="@/assets/images/play-now/icon-coin-01.webp"
+                    class="w-[30px] h-[30px]"
+                    alt=""
+                />
                 <div class="flex flex-col">
                     <div class="text-[#666666]">遊戲幣餘額</div>
                     <NumberCounter
@@ -106,7 +110,7 @@ const afterAmount = computed(() => {
                 class="flex items-center gap-x-2 bg-white rounded-md p-2 club-info-board"
             >
                 <img
-                    class="w-10 h-10"
+                    class="w-[30px] h-[30px]"
                     src="@/assets/images/play-now/icon_safebox.webp"
                     alt=""
                 />

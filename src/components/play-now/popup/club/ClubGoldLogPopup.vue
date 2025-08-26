@@ -73,9 +73,9 @@ onMounted(async () => {
                         @click="getRecords"
                     />
                 </div>
-                <div class="h-80 w-full">
+                <div class="w-full overflow-auto">
                     <div
-                        class="overflow-auto min-w-[380px] mx-auto px-4 cash-box-report-area"
+                        class="min-w-[380px] mx-auto px-4 cash-box-report-area"
                     >
                         <table
                             class="table-auto border border-gray-300 text-center text-white w-full"
@@ -139,6 +139,7 @@ onMounted(async () => {
 </template>
 <style scoped>
 .cash-box-report-area {
-    max-height: calc(100vh - 280px);
+    max-height: calc(100vh - 350px);
+    overflow: auto;
 }
 </style>

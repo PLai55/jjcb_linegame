@@ -263,7 +263,7 @@ watch(
                     >
                         <div
                             v-show="!closeBtnOutAnimate"
-                            class="platinum-btn-close w-[45px] h-[45px] mt-5 mb-[55px] mx-10 flex justify-center items-center flex-row text-[#452201] rounded-full"
+                            class="platinum-btn-close w-[45px] h-[45px] mt-3 mb-[55px] mx-10 flex justify-center items-center flex-row text-[#452201] rounded-full"
                         >
                             <button @click="handleClose" class="">
                                 <X

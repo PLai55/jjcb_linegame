@@ -231,7 +231,7 @@ watch(
                     </div>
                 </template>
                 <div>
-                    <div class="overflow-x-auto px-4 report-display-area">
+                    <div class="overflow-auto px-4 report-display-area">
                         <!-- 輸贏報表 -->
                         <table
                             v-if="activeTab === 1"
@@ -370,6 +370,7 @@ watch(
 
 <style scoped>
 .report-display-area {
-    max-height: calc(100vh - 280px);
+    max-height: calc(100vh - 310px);
+    overflow: auto;
 }
 </style>

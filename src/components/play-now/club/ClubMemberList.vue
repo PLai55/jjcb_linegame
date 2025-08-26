@@ -71,14 +71,15 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-430 px-4 club-member-list">
+    <div class="max-w-430 px-4 club-member-list pt-1">
         <ul
-            class="px-1 py-5 overflow-y-auto flex flex-col gap-y-3 min-[400px]:px-5 mx-auto"
+            class="px-1 py-3 overflow-y-auto flex flex-col gap-y-3 min-[420px]:px-5 mx-auto remove-default-scrollbar"
         >
             <li
                 v-for="member in members"
                 :key="member.id"
                 class="flex bg-white p-2 gap-1 justify-between items-center rounded club-info-board"
+                style="padding: 0.5rem"
             >
                 <div class="flex w-full justify-between">
                     <div class="flex gap-2 items-center">
@@ -184,9 +185,11 @@ onMounted(async () => {
 <style scoped>
 .club-member-list {
     position: relative;
-    overflow: auto;
     margin: 0 auto;
-    max-height: calc(100vh - 170px);
+    ul {
+        overflow: auto;
+        max-height: calc(100vh - 220px);
+    }
     &::after {
         content: '';
         border-radius: 16px;
