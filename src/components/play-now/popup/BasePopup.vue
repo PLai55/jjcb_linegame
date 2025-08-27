@@ -64,7 +64,7 @@ onMounted(() => {
         <Transition name="fade" @after-leave="$emit('afterLeave')">
             <div
                 v-if="visible"
-                class="fixed inset-0 z-30 backdrop-blur-sm bg-gray-200/20"
+                class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
                 @click="closePopup"
             ></div>
         </Transition>
@@ -79,8 +79,7 @@ onMounted(() => {
                 class="platinum-popup origin-center max-w-450 w-3/4 mx-auto fixed z-50 inset-0 py-3 pb-5"
                 :class="{
                     'h-[95vh] mt-[5vh]': largePopup || isReportPopup,
-                    'm-auto h-fit ': mediunPopup,
-                    'max-h-[28vh] m-auto': reminderPopup
+                    'm-auto h-fit': mediunPopup || reminderPopup
                 }"
             >
                 <div class="flex justify-center my-5">
@@ -99,7 +98,7 @@ onMounted(() => {
                         </div>
                     </div>
                 </div>
-                <div class="h-[95%] max-h-[80dvh] px-3">
+                <div class="px-3 min-h-[15vh] flex flex-col justify-center">
                     <slot name="content"></slot>
                     <slot name="footer"></slot>
                 </div>

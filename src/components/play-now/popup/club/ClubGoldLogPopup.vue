@@ -73,9 +73,9 @@ onMounted(async () => {
                         @click="getRecords"
                     />
                 </div>
-                <div class="w-full overflow-scroll scroll-smooth">
+                <div class="w-full">
                     <div
-                        class="min-w-[400px] mx-auto cash-box-report-area px-1"
+                        class="min-w-[400px] mx-auto cash-box-report-area px-1 overflow-scroll scroll-smooth"
                     >
                         <table
                             class="table-auto border border-gray-300 text-center text-white w-full"

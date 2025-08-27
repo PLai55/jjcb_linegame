@@ -8,8 +8,9 @@ import { formatWithCommas } from '@/utils/common';
 import { checkDate } from '@/utils/time';
 import { endOfDay, format, startOfDay } from 'date-fns';
 import { X } from 'lucide-vue-next';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch, defineModel } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
+import { title } from 'vue-carousel-3d';
 
 const props = defineProps({
     clubInfo: {
@@ -17,7 +18,6 @@ const props = defineProps({
         required: true
     }
 });
-
 const { showReminder } = useReminderPopup();
 
 const tableTh = ['會員暱稱', '押注金額', '輸贏金額', '打賞金額'];
@@ -139,9 +139,10 @@ const searchSubClub = async () => {
     }
 };
 
-const openWinLoseTips = () => {
+const openWinLoseTips = async () => {
     showReminder(
-        '輸贏報表統計方式：<br>僅會計算會員加入公會後的遊玩紀錄<br>取加入時間的整點做為時間點<br><br>例：會員A於2025/05/05 13:14 加入公會<br>會從2025/05/05 13:15開始計算<br>該會員在2025/05/05 13:15之前的<br>遊玩紀錄皆不會被統計到輸贏報表內'
+        '輸贏報表統計方式：<br>僅會計算會員加入公會後的遊玩紀錄<br>取加入時間的整點做為時間點<br><br>例：會員A於2025/05/05 13:14 加入公會<br>會從2025/05/05 13:15開始計算<br>該會員在2025/05/05 13:15之前的<br>遊玩紀錄皆不會被統計到輸贏報表內',
+        { title: '注意事項' }
     );
 };
 watch(

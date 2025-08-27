@@ -119,7 +119,7 @@ async function handleClick(player) {
     <div
         class="play-now-ranking-header flex justify-between items-center py-2 text-[#333333] border-y-2 font-bold"
     >
-        <div>目前排名：{{ myRank.rank }}</div>
+        <div>目前排名：{{ topList.length === 0 ? '未上榜' : myRank.rank }}</div>
         <div>
             {{ rankingItem }}：
             <span

@@ -18,7 +18,10 @@ const props = defineProps({
     title: String,
     titleComponent: [String, Array, Object],
     contentComponent: Object,
-    activeTab: Number,
+    activeTab: {
+        type: Number,
+        default: 0
+    },
     updateTitle: Function,
     openPopup: Function, // 單純開啟一個彈窗
     openPopupMidair: Function,
@@ -71,7 +74,7 @@ function handleClose() {
 const isFullHeightPopup = ref(null);
 const isTitleArray = computed(() => Array.isArray(props.titleComponent));
 
-const activeIndex = ref(props.activeTab);
+const activeIndex = ref(props.activeTab ? props.activeTab : 0);
 
 watch(
     () => props.activeTab,

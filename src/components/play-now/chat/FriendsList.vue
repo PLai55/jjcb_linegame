@@ -203,10 +203,7 @@ onMounted(async () => {
                 </div>
             </template>
             <p class="font-bold py-1 text-white bg-[#A59A91]">好友列表</p>
-            <div
-                class="px-1 friend-list min-h-[90%]"
-                v-if="approvedFriendList.length"
-            >
+            <div class="px-1 friend-list" v-if="approvedFriendList.length">
                 <div
                     v-for="friend in approvedFriendList"
                     :key="friend.friend_user_seq_id"
