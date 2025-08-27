@@ -71,7 +71,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-430 px-4 club-member-list pt-1">
+    <div class="max-w-430 px-4 club-member-list pt-[0.4rem]">
         <ul
             class="px-1 py-3 overflow-y-auto flex flex-col gap-y-3 min-[420px]:px-5 mx-auto remove-default-scrollbar"
         >
@@ -196,7 +196,7 @@ onMounted(async () => {
         width: 75%;
         height: 2px;
         position: absolute;
-        top: 5px;
+        top: 0px;
         left: 50%;
         transform: translateX(-50%);
         background-image: linear-gradient(

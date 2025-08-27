@@ -1,7 +1,7 @@
 <script setup>
 import { X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
-import { ref, watch, nextTick, onMounted } from 'vue';
+import { ref, watch, nextTick, onMounted, computed } from 'vue';
 
 const props = defineProps({
     title: String,
@@ -11,6 +11,11 @@ const emit = defineEmits(['close', 'afterLeave']);
 const isReportPopup = ref(false);
 const visible = defineModel();
 
+const reminderPopup = computed(() => props.title.includes('溫馨'));
+const largePopup = computed(() => !isReportPopup.value && props.withCloseUI);
+const mediunPopup = computed(
+    () => !isReportPopup.value && !props.withCloseUI && !reminderPopup.value
+);
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
 const contentInAnimate = ref(false);
@@ -71,10 +76,11 @@ onMounted(() => {
         >
             <div
                 v-if="visible"
-                class="platinum-popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 py-3"
+                class="platinum-popup origin-center max-w-450 w-3/4 mx-auto fixed z-50 inset-0 py-3 pb-5"
                 :class="{
-                    'h-[90vh] mt-[10vh]': isReportPopup,
-                    'h-fit m-auto': !isReportPopup
+                    'h-[95vh] mt-[5vh]': largePopup || isReportPopup,
+                    'm-auto h-fit max-h-[50vh]': mediunPopup,
+                    'max-h-[28vh] m-auto': reminderPopup
                 }"
             >
                 <div class="flex justify-center my-5">
@@ -200,7 +206,7 @@ onMounted(() => {
 /* 白金版 */
 
 .platinum-popup {
-    width: 90%;
+    width: 95%;
     border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
         40 fill/ 24px;
     background-image: url(@/assets/images/play-now/platinum-style-login-boarder.png);

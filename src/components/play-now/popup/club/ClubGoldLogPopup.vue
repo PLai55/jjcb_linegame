@@ -73,14 +73,14 @@ onMounted(async () => {
                         @click="getRecords"
                     />
                 </div>
-                <div class="w-full overflow-auto">
+                <div class="w-full overflow-scroll scroll-smooth">
                     <div
-                        class="min-w-[380px] mx-auto px-4 cash-box-report-area"
+                        class="min-w-[400px] mx-auto cash-box-report-area px-1"
                     >
                         <table
                             class="table-auto border border-gray-300 text-center text-white w-full"
                         >
-                            <thead class="bg-[#C1AB9C] sticky top-0">
+                            <thead class="bg-[#C1AB9C] sticky -top-[1px]">
                                 <tr>
                                     <th
                                         v-for="(th, index) in tableTh"

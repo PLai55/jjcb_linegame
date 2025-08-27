@@ -58,7 +58,7 @@ const updateClubIntro = async () => {
 </script>
 
 <template>
-    <BasePopup :title="'溫馨提醒'" v-model="isOpen" @close="isOpen = false">
+    <BasePopup :title="'更改簡介'" v-model="isOpen" @close="isOpen = false">
         <template #content>
             <div class="flex flex-col items-center gap-y-4 pb-4">
                 <div class="flex justify-center relative">
@@ -76,7 +76,7 @@ const updateClubIntro = async () => {
                         @click="introInput = ''"
                     />
                 </div>
-                <div class="text-center text-white">最多50個中文字</div>
+                <div class="text-center text-[#666666]">最多50個中文字</div>
                 <ClubButton
                     type="confirm"
                     text="確定"

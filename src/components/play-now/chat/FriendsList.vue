@@ -204,7 +204,7 @@ onMounted(async () => {
             </template>
             <p class="font-bold py-1 text-white bg-[#A59A91]">好友列表</p>
             <div
-                class="px-1 friend-list min-h-[150px]"
+                class="px-1 friend-list min-h-[90%]"
                 v-if="approvedFriendList.length"
             >
                 <div
