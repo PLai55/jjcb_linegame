@@ -42,6 +42,7 @@
         height: 100%;
         max-height: calc(100vh - 240px);
         .friend-list {
+            min-height: calc(100vh - 250px);
             overflow: auto;
             max-height: calc(100vh - 250px);
             /* 隱藏滾動條但保持滾動功能 */

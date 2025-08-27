@@ -58,7 +58,7 @@ const updateClubIntro = async () => {
 </script>
 
 <template>
-    <BasePopup :title="'更改簡介'" v-model="isOpen" @close="isOpen = false">
+    <BasePopup :title="'編輯簡介'" v-model="isOpen" @close="isOpen = false">
         <template #content>
             <div class="flex flex-col items-center gap-y-4 pb-4">
                 <div class="flex justify-center relative">
