@@ -4,7 +4,7 @@ import Divider from '@/components/play-now/Divider.vue';
 
 <template>
     <div
-        class="-translate-y-6 flex flex-col text-sm font-bold px-4 pb-10 h-80dvh overflow-y-auto club-rules-list"
+        class="-translate-y-10 flex flex-col text-sm font-bold px-4 pb-10 overflow-y-auto club-rules-list"
     >
         <Divider
             :text="'加入公會'"
@@ -54,7 +54,7 @@ import Divider from '@/components/play-now/Divider.vue';
 
 <style scoped>
 .club-rules-list {
-    max-height: calc(100vh - 180px);
+    max-height: calc(100vh - 210px);
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none;
     /* Firefox */

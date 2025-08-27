@@ -132,7 +132,10 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-[450px] content-wrapper mx-auto px-[20px]">
+    <div
+        class="max-w-[450px] mx-auto px-[20px]"
+        :class="{ 'content-wrapper': activeTab === 0 }"
+    >
         <div class="h-[90%]">
             <div v-if="activeTab === 0">
                 <PersonInfo
@@ -192,29 +195,19 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.content-wrapper::-webkit-scrollbar {
-    display: none;
-}
-
 .content-wrapper {
-    .log-result-info-area {
-        max-height: calc(100vh - 200px);
-        /* 隱藏滾動條但保持滾動功能 */
-        scrollbar-width: none;
-        /* Firefox */
-        -ms-overflow-style: none;
+    max-height: calc(100vh - 170px);
+    overflow: auto;
+    max-height: calc(100vh - 200px);
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
 
-        /* IE and Edge */
-        &::-webkit-scrollbar {
-            display: none;
-            /* Chrome, Safari and Opera */
-        }
-    }
-}
-
-@media screen and (max-height: 667px) {
-    .content-wrapper {
-        max-height: 90vh;
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
     }
 }
 </style>
