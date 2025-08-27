@@ -80,7 +80,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="club-info-wrapper max-w-430 py-9 mx-auto">
+    <div class="club-info-wrapper max-w-430 pt-[2.5rem] mx-auto">
         <div v-if="activeTab === 0">
             <MyClub
                 @componentLoaded="setChildLoaded('MyClub')"
@@ -106,7 +106,7 @@ onMounted(async () => {
         width: 75%;
         height: 2px;
         position: absolute;
-        top: 5px;
+        top: 0px;
         left: 50%;
         transform: translateX(-50%);
         background-image: linear-gradient(

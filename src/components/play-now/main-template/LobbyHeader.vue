@@ -83,10 +83,15 @@ function openTopup() {
 }
 
 const openSetting = () => {
-    popupManager.openPopupMidair(
-        '設定',
-        defineAsyncComponent(() => import('@/components/play-now/Setting.vue'))
-    );
+    popupManager.openPopup({
+        content: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/play-now/Setting.vue')
+            )
+        ),
+        title: '設定',
+        defaultActiveIndex: 0
+    });
 };
 
 const openVIP = () => {

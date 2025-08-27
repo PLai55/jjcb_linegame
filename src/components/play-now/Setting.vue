@@ -8,10 +8,18 @@ import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { BGMPlay, BGMStop } from '@/utils/bgmManager';
 import { isSoundsOpen } from '@/utils/soundsManager';
 import { ChevronDown, ChevronRight } from 'lucide-vue-next';
-import { defineAsyncComponent, onMounted, ref, watch } from 'vue';
+import {
+    defineAsyncComponent,
+    onMounted,
+    ref,
+    watch,
+    inject,
+    markRaw
+} from 'vue';
+const popupManager = inject('popupManager');
+const { navigateToPage, setReturnable } = popupManager;
 
 const appVersion = import.meta.env.VITE_APP_VERSION;
-
 const logoutBtnOutAnimate = ref(false);
 
 const emit = defineEmits(['openPopupMidair']);
@@ -52,13 +60,15 @@ const openGameRule = () => {
 };
 
 const openGiftCode = () => {
-    emit(
-        'openPopupMidair',
-        '兌換活動碼',
-        defineAsyncComponent(
-            () => import('@/components/play-now/redeem/RedeemCode.vue')
-        )
-    );
+    navigateToPage({
+        content: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/play-now/redeem/RedeemCode.vue')
+            )
+        ),
+        title: '兌換活動碼'
+    });
+    setReturnable(true);
 };
 
 watch(isBGMOpen, (newVal) => {
@@ -162,7 +172,7 @@ onMounted(() => {
                     :text="`登出`"
                     :color="`newBrown`"
                     :borderColor="`#f4b63f`"
-                    :btnFn="handleLogout"
+                    :btnFn="logout"
                     :is-platinum-btn="true"
                 />
             </Transition>
