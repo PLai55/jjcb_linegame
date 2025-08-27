@@ -79,7 +79,7 @@ onMounted(() => {
                 class="platinum-popup origin-center max-w-450 w-3/4 mx-auto fixed z-50 inset-0 py-3 pb-5"
                 :class="{
                     'h-[95vh] mt-[5vh]': largePopup || isReportPopup,
-                    'm-auto h-fit max-h-[50vh]': mediunPopup,
+                    'm-auto h-fit ': mediunPopup,
                     'max-h-[28vh] m-auto': reminderPopup
                 }"
             >
