@@ -100,7 +100,10 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="club-info-wrapper max-w-430 pt-[2.5rem] mx-auto">
+    <div
+        class="club-info-wrapper max-w-430 mx-auto"
+        :class="{ 'pt-[2.5rem]': activeTab !== 1, 'pt-4': activeTab === 1 }"
+    >
         <div v-if="activeTab === 0">
             <MyClub
                 @componentLoaded="setChildLoaded('MyClub')"
