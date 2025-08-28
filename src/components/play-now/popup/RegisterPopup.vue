@@ -19,7 +19,7 @@ const usernameError = ref('');
 const passwordError = ref('');
 const confirmPasswordError = ref('');
 
-const RegisterForm = async () => {
+const RegisterForm = async (mode) => {
     // 清空錯誤訊息
     usernameError.value = '';
     passwordError.value = '';
@@ -83,12 +83,17 @@ const RegisterForm = async () => {
                 password: window.btoa(password.value),
             };
             
-            const res = await login(payload);
-            uStore.setOfficialProfile(res.data.data);
-            uStore.isLoggin = true;
-            router.push('/play-now/lobby');
-
-            // console.log('res', res);
+            if (mode === 'login') {
+                const res = await login(payload);
+                console.log('res', res);
+                emit('close');
+                return;
+            }else if (mode === 'register') {
+                const res = await register(payload);
+                console.log('res', res);
+                emit('close');
+                return;
+            }
         }
     } catch (error) {
         const code = error.response.data.code;
@@ -96,10 +101,12 @@ const RegisterForm = async () => {
             invitationCodeError.value = '未知錯誤，請稍後再嘗試';
         }
         console.log('error', error);
+        emit('close');
     }
 
     return isValid;
 };
+
 </script>
 
 <template>
@@ -152,8 +159,14 @@ const RegisterForm = async () => {
             <GenericBtn
                 :size="'fullwidth'"
                 :color="'lineGreen'"
-                :text="'註冊並登入'"
-                :btnFn="RegisterForm"
+                :text="'註冊'"
+                :btnFn="() => RegisterForm('register')"
+            />
+            <GenericBtn
+                :size="'fullwidth'"
+                :color="'lineGreen'"
+                :text="'登入'"
+                :btnFn="() => RegisterForm('login')"
             />
         </form>
     </div>
