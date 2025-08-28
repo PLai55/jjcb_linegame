@@ -95,19 +95,6 @@ const copyString = (copevalue) => {
     }
 };
 
-const openContributionInfo = () => {
-    emit(
-        'openPopupMidair',
-        '貢獻度說明',
-        defineAsyncComponent(
-            () => import('@/components/play-now/mine/ContributionInfo.vue'),
-            {
-                isOpen: true
-            }
-        )
-    );
-};
-
 const getMyMoney = async () => {
     try {
         const refreshIcon = document.querySelector('.refresh svg');
@@ -220,19 +207,6 @@ onMounted(async () => {
                         stroke="#C17700"
                         @click="copyString(officialProfile.seqUserId)"
                     />
-                </div>
-                <!--貢獻度-->
-                <div
-                    class="text-[#666666] text-sm flex gap-x-2 items-center font-normal"
-                >
-                    貢獻度: {{ contribution }}
-                    <button @click="openContributionInfo">
-                        <Info
-                            class="inline w-4 ml-1"
-                            stroke="#C17700"
-                            stroke-width="3"
-                        />
-                    </button>
                 </div>
                 <!--邀請碼-->
                 <div
