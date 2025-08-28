@@ -17,7 +17,12 @@ const { isMuted, errorMessage, isFirstLoad, isConnected } =
     storeToRefs(chatStore);
 const { scrollToBottom, isSelf } = useChatUtils();
 const { getAvatar } = useAvatarStore();
-const { isAlreadyFriend, addFriend } = useFriendStore();
+const {
+    isAlreadyFriend,
+    addFriend,
+    isWaitToBeConfirmFriend,
+    isWaitConfirmFriend
+} = useFriendStore();
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
 const showFriendPopup = ref(false);
@@ -47,6 +52,15 @@ const sendPublicMessage = () => {
     };
     chatStore.sendMessage(payload);
     newMessage.value = '';
+};
+
+const isAddableFriend = (id) => {
+    return (
+        !isAlreadyFriend(id) &&
+        !isWaitToBeConfirmFriend(id) &&
+        !isWaitConfirmFriend(id) &&
+        isEnabledPrivateMessage.value
+    );
 };
 
 const showUserOptions = (index) => {
@@ -130,7 +144,7 @@ onMounted(async () => {
 
         <div
             ref="messagesContainerRef"
-            class="chat-container p-3"
+            class="chat-container p-3 overflow-auto"
             @click="closeUserOptions"
         >
             <div
@@ -200,21 +214,19 @@ onMounted(async () => {
                                     :style="popupPosition"
                                 >
                                     <button
-                                        class="w-[60px] px-2 py-2 text-sm hover:bg-gray-100 absolute -bottom-[4.5rem] left-0 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
-                                        @click="startPrivateChat(message)"
-                                    >
-                                        私訊
-                                    </button>
-                                    <button
                                         v-if="
-                                            !isAlreadyFriend(
-                                                message.sender_id
-                                            ) && isEnabledPrivateMessage
+                                            isAddableFriend(message.sender_id)
                                         "
-                                        class="w-[60px] px-2 py-2 text-sm hover:bg-gray-100 absolute top-[100%] left-0 bg-gradient-to-b from-[#F8EADA] to-[#E7CCB0] text-[#333333] rounded-[8px]"
+                                        class="w-[60px] px-2 py-2 text-sm hover:bg-[#E36D3A] bg-[#A07A6A] absolute -bottom-[4.5rem] text-white left-0 rounded-[8px]"
                                         @click="addFriend(message)"
                                     >
                                         加好友
+                                    </button>
+                                    <button
+                                        class="w-[60px] px-2 py-2 text-sm bg-[#A07A6A] hover:bg-[#E36D3A] absolute top-[100%] left-0 text-white rounded-[8px]"
+                                        @click="startPrivateChat(message)"
+                                    >
+                                        私訊
                                     </button>
                                 </div>
                             </Teleport>

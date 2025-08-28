@@ -69,7 +69,10 @@ const searchPaymentLog = async () => {
         });
 
         if (response.data.code === 0) {
-            searchList.value = response.data.data;
+            console.log(response.data.data);
+            searchList.value = response.data.data.sort(
+                (a, b) => new Date(b.createdtime) - new Date(a.createdtime)
+            );
             totalWinAmount.value = response.data.data.length;
         }
     } catch (error) {
@@ -175,10 +178,10 @@ onMounted(async () => {
             </ul>
         </div>
         <div
-            class="flex flex-col-reverse items-center justify-between text-[13px] text- font-bold text-center text-[#333333]"
+            class="flex flex-col-reverse items-center justify-between text-[16px] text- font-bold text-center text-[#333333]"
         >
             <p class="flex-1 text-center text-[#7D523D]">
-                30天儲值記錄
+                30天儲值紀錄
                 <br />
                 最多能顯示100筆
             </p>
@@ -192,7 +195,7 @@ onMounted(async () => {
             </div>
         </div>
     </div>
-    <div v-else class="mt-5 flex-col flex gap-5">
+    <div v-else class="mt-5 flex-col flex gap-5 font-bold text-[16px]">
         <p class="text-[#333333]">查無資料</p>
         <p class="text-[#333333]">僅供查詢近30天儲值紀錄</p>
     </div>

@@ -77,7 +77,7 @@ const getGameLog = async () => {
         });
 
         const { code } = result.data;
-
+        console.log(result.data.data);
         if (code === constant.ResponseCode.Success) {
             const { data } = result.data;
 
@@ -258,13 +258,13 @@ onMounted(async () => {
     </div>
     <p v-else class="my-5 text-[#333333] text-center">查無資料</p>
     <p
-        class="text-center"
+        class="text-center font-bold text-[16px]"
         :class="{
-            'text-[##7D523D]': searchList.length !== 0,
-            'text-[##333333]': searchList.length == 0
+            'text-[#7D523D]': searchList.length !== 0,
+            'text-[#333333]': searchList.length == 0
         }"
     >
-        僅供查詢近30天遊戲記錄
+        僅供查詢近30天遊戲紀錄
     </p>
     <Loading v-if="isLoading" />
 </template>
