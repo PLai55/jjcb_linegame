@@ -17,7 +17,12 @@ const { isMuted, errorMessage, isFirstLoad, isConnected } =
     storeToRefs(chatStore);
 const { scrollToBottom, isSelf } = useChatUtils();
 const { getAvatar } = useAvatarStore();
-const { isAlreadyFriend, addFriend } = useFriendStore();
+const {
+    isAlreadyFriend,
+    addFriend,
+    isWaitToBeConfirmFriend,
+    isWaitConfirmFriend
+} = useFriendStore();
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
 const showFriendPopup = ref(false);
@@ -47,6 +52,15 @@ const sendPublicMessage = () => {
     };
     chatStore.sendMessage(payload);
     newMessage.value = '';
+};
+
+const isAddableFriend = (id) => {
+    return (
+        !isAlreadyFriend(id) &&
+        !isWaitToBeConfirmFriend(id) &&
+        !isWaitConfirmFriend(id) &&
+        isEnabledPrivateMessage.value
+    );
 };
 
 const showUserOptions = (index) => {
@@ -201,9 +215,7 @@ onMounted(async () => {
                                 >
                                     <button
                                         v-if="
-                                            !isAlreadyFriend(
-                                                message.sender_id
-                                            ) && isEnabledPrivateMessage
+                                            isAddableFriend(message.sender_id)
                                         "
                                         class="w-[60px] px-2 py-2 text-sm hover:bg-[#E36D3A] bg-[#A07A6A] absolute -bottom-[4.5rem] text-white left-0 rounded-[8px]"
                                         @click="addFriend(message)"
