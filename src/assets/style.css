@@ -38,13 +38,11 @@
         background-color: #e5d5cb;
         border: 1px solid #b37d66;
         border-radius: 8px;
-        scroll-behavior: smooth;
         height: 100%;
         max-height: calc(100vh - 240px);
         .friend-list {
-            min-height: calc(100vh - 275px);
             overflow: auto;
-            max-height: calc(100vh - 250px);
+            height: 100%;
             /* 隱藏滾動條但保持滾動功能 */
             scrollbar-width: none;
             /* Firefox */
@@ -66,7 +64,7 @@
             display: none;
             /* Chrome, Safari and Opera */
         }
-        @apply overflow-y-auto flex flex-1 flex-col gap-y-1.5;
+        @apply flex flex-1 flex-col gap-y-1.5;
     }
     .input-box {
         width: 90%;

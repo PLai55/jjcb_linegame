@@ -8,7 +8,15 @@ import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
-import { computed, defineAsyncComponent, onMounted, ref, nextTick } from 'vue';
+import {
+    computed,
+    defineAsyncComponent,
+    onMounted,
+    ref,
+    nextTick,
+    Teleport,
+    watch
+} from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
 
@@ -38,6 +46,7 @@ const { friendList, newFriendList, approvedFriendList } =
 const activeIndex = ref(null);
 const showPopupMenu = ref(false);
 const showFriendRequst = ref(false);
+const isLastFriend = ref(false);
 
 const toggleFriendRequst = async () => {
     showFriendRequst.value = !showFriendRequst.value;
@@ -99,6 +108,10 @@ const startPrivateChat = async (friend) => {
 const showUserOptions = (id) => {
     activeIndex.value = id;
     showPopupMenu.value = true;
+    isLastFriend.value =
+        id ===
+        approvedFriendList.value[approvedFriendList.value.length - 1]
+            .friend_user_seq_id;
 };
 
 const closeUserOptions = () => {
@@ -116,6 +129,22 @@ const goSendGiftPage = (friend) => {
     });
     props.setReturnable(true);
 };
+
+watch(
+    () => activeIndex.value,
+    async () => {
+        await nextTick(() => {
+            const friendList = document.querySelector('.friend-list');
+            if (showPopupMenu.value && isLastFriend.value) {
+                friendList.scrollTo({
+                    top: friendList.scrollHeight, // 捲到內容的最底
+                    left: 110,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    }
+);
 
 onMounted(async () => {
     await getFriendList();
@@ -137,7 +166,7 @@ onMounted(async () => {
 
         <div
             v-if="friendList.length"
-            class="chat-container text-white rounded overflow-y-auto gap-y-0"
+            class="chat-container text-white rounded overflow-y-hidden gap-y-0"
             @click="closeUserOptions"
         >
             <template v-if="newFriendList.length">
@@ -205,9 +234,9 @@ onMounted(async () => {
             <p class="font-bold py-1 text-white bg-[#A59A91]">好友列表</p>
             <div class="px-1 friend-list" v-if="approvedFriendList.length">
                 <div
-                    v-for="friend in approvedFriendList"
+                    v-for="(friend, index) in approvedFriendList"
                     :key="friend.friend_user_seq_id"
-                    class="flex items-center justify-between mb-3 p-1 rounded"
+                    class="flex items-center justify-between p-1 rounded mb-3"
                 >
                     <div class="relative">
                         <div
@@ -235,12 +264,13 @@ onMounted(async () => {
                                 </div>
                             </div>
                         </div>
+
                         <div
                             v-show="
                                 showPopupMenu &&
                                 activeIndex === friend.friend_user_seq_id
                             "
-                            class="flex flex-col items-center w-15 rounded-[8px] absolute left-0 top-12 shadow-lg z-20"
+                            class="flex flex-col items-center w-15 rounded-[8px] absolute left-0 top-[100%] shadow-lg h-fit z-20"
                         >
                             <button
                                 class="w-full px-4 py-2 text-sm bg-[#A07A6A] text-white rounded-[8px] hover:bg-[#E36D3A]"
@@ -302,7 +332,9 @@ onMounted(async () => {
     color: transparent;
 }
 .friend-requst-area {
+    max-height: 200px;
     overflow: auto;
+    scroll-behavior: smooth;
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none;
     /* Firefox */
