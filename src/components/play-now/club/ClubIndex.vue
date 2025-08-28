@@ -2,15 +2,28 @@
 import Loading from '@/components/feedback/Loading';
 import ClubRules from '@/components/play-now/club/ClubRules.vue';
 import MyClub from '@/components/play-now/club/MyClub.vue';
+import AllClubsList from '@/components/play-now/club/AllClubsList.vue';
 import { useLoading } from '@/composables/useLoading';
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
-import { onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
-const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
+const { hasClub, hasClubRights } = storeToRefs(useUserInfoStore());
+const emit = defineEmits([
+    'componentLoaded',
+    'openPopupMidair',
+    'getActivedTab'
+]);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('club', emit);
 
 const loading = ref(true);
 
+const handleActivedTab = async () => {
+    if (!isClubMember.value) {
+        emit('getActivedTab', 1);
+    }
+};
 const openPopupMidair = (title, component) => {
     emit('openPopupMidair', title, component, props);
 };
@@ -30,16 +43,22 @@ const props = defineProps({
 
 const activeTab = ref(props.activeTabProp);
 
+// 待all club component完成後測試
 const register = (tabNumber) => {
     switch (tabNumber) {
         case 0:
             registerChild('MyClub');
             break;
         case 1:
+            registerChild('AllClubsList');
+            break;
+        case 2:
             registerChild('ClubRules');
             break;
     }
 };
+
+const isClubMember = ref(hasClub);
 
 watch(
     () => props.activeTabProp,
@@ -75,6 +94,7 @@ watch(isLoaded, (newValue) => {
 });
 
 onMounted(async () => {
+    await handleActivedTab();
     register(props.activeTabProp);
 });
 </script>
@@ -87,7 +107,13 @@ onMounted(async () => {
                 @openPopupMidair="openPopupMidair"
             />
         </div>
-        <div v-else-if="activeTab === 1" class="mt-4">
+        <div v-else-if="activeTab === 1">
+            <AllClubsList
+                @componentLoaded="setChildLoaded('AllClubsList')"
+                @openPopupMidair="openPopupMidair"
+            />
+        </div>
+        <div v-else class="mt-4">
             <ClubRules
                 @componentLoaded="setChildLoaded('ClubRules')"
                 @openPopupMidair="openPopupMidair"

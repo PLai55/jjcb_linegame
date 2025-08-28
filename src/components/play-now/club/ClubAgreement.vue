@@ -26,7 +26,7 @@ const agreebtn = async () => {
                     () => import('@/components/play-now/club/ClubIndex.vue')
                 )
             ),
-            title: ['我的公會', '公會說明'],
+            title: ['我的公會', '全部公會', '公會說明'],
             defaultActiveIndex: 0,
             vip: 0
         });
