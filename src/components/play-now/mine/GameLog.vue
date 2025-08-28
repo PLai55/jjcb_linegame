@@ -264,7 +264,7 @@ onMounted(async () => {
             'text-[#333333]': searchList.length == 0
         }"
     >
-        僅供查詢近30天遊戲記錄
+        僅供查詢近30天遊戲紀錄
     </p>
     <Loading v-if="isLoading" />
 </template>

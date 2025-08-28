@@ -181,7 +181,7 @@ onMounted(async () => {
             class="flex flex-col-reverse items-center justify-between text-[16px] text- font-bold text-center text-[#333333]"
         >
             <p class="flex-1 text-center text-[#7D523D]">
-                30天儲值記錄
+                30天儲值紀錄
                 <br />
                 最多能顯示100筆
             </p>
