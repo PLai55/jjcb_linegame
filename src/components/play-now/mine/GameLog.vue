@@ -260,8 +260,8 @@ onMounted(async () => {
     <p
         class="text-center"
         :class="{
-            'text-[##7D523D]': searchList.length !== 0,
-            'text-[##333333]': searchList.length == 0
+            'text-[#7D523D]': searchList.length !== 0,
+            'text-[#333333]': searchList.length == 0
         }"
     >
         僅供查詢近30天遊戲記錄
