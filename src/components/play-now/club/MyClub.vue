@@ -25,7 +25,7 @@ import ClubInfo from './ClubInfo.vue';
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
 
-const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
+const emit = defineEmits([' ', 'openPopupMidair']);
 
 const popupManager = inject('popupManager');
 const { navigateToPage, setReturnable } = popupManager;
@@ -153,6 +153,10 @@ const openGoldLog = () => {
     openPopup(ClubGoldLogPopup);
 };
 
+const openDonateLog = () => {
+    openPopup(ClubDonateRecordPropup);
+};
+
 onMounted(async () => {
     await getInfo();
     emit('componentLoaded');
@@ -234,7 +238,7 @@ onMounted(async () => {
                             </div>
                         </div>
                         <div
-                            v-if="clubInfo.is_leader"
+                            v-if="!clubInfo.is_leader"
                             class="flex flex-col gap-y-4"
                         >
                             <ClubButton
@@ -318,7 +322,7 @@ onMounted(async () => {
                                 text="捐獻紀錄"
                                 type="secondary"
                                 size="md"
-                                @click="openPopup(ClubDonateRecordPropup)"
+                                @click="openDonateLog"
                             />
                         </template>
                     </div>

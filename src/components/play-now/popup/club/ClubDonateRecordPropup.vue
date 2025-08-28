@@ -58,7 +58,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <BasePopup :title="'捐獻紀錄'">
+    <BasePopup :title="'捐獻紀錄'" :with-close-UI="true">
         <template #content>
             <div class="flex flex-col gap-2 pb-4">
                 <div class="flex justify-center">
@@ -121,7 +121,7 @@ onMounted(async () => {
                         </tbody>
                     </table>
                 </div>
-                <div v-else class="text-center text-white">查無資料</div>
+                <div v-else class="text-center text-[#666666]">查無資料</div>
             </div>
         </template>
     </BasePopup>
