@@ -89,3 +89,8 @@ export const join = async (params) => {
 export const agreerights = async (params) => {
     return fetchService.post(`${path}/member/agreerights`, params);
 };
+
+// 全部公會列表
+export const allClubsList = async () => {
+    return fetchService.post(`${path}/list`);
+};
