@@ -69,7 +69,10 @@ const searchPaymentLog = async () => {
         });
 
         if (response.data.code === 0) {
-            searchList.value = response.data.data;
+            console.log(response.data.data);
+            searchList.value = response.data.data.sort(
+                (a, b) => new Date(b.createdtime) - new Date(a.createdtime)
+            );
             totalWinAmount.value = response.data.data.length;
         }
     } catch (error) {
@@ -175,7 +178,7 @@ onMounted(async () => {
             </ul>
         </div>
         <div
-            class="flex flex-col-reverse items-center justify-between text-[13px] text- font-bold text-center text-[#333333]"
+            class="flex flex-col-reverse items-center justify-between text-[16px] text- font-bold text-center text-[#333333]"
         >
             <p class="flex-1 text-center text-[#7D523D]">
                 30天儲值記錄
