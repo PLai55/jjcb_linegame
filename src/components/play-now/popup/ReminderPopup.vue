@@ -1,4 +1,5 @@
 <script setup>
+import { onBeforeUnmount, onMounted } from 'vue';
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 
@@ -25,7 +26,7 @@ const confirm = () => {
     <BasePopup v-model="isOpen" :withCloseUI="false" :title="title">
         <template #content>
             <div
-                class="flex flex-col items-center gap-y-6 p-4 text-black text-center"
+                class="flex flex-col items-center gap-y-6 px-4 text-black text-center"
             >
                 <span
                     v-html="content"

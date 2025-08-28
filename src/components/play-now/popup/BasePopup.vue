@@ -1,7 +1,7 @@
 <script setup>
 import { X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
-import { ref, watch, nextTick, onMounted } from 'vue';
+import { ref, watch, nextTick, onMounted, computed } from 'vue';
 
 const props = defineProps({
     title: String,
@@ -11,6 +11,11 @@ const emit = defineEmits(['close', 'afterLeave']);
 const isReportPopup = ref(false);
 const visible = defineModel();
 
+const reminderPopup = computed(() => props.title.includes('溫馨'));
+const largePopup = computed(() => !isReportPopup.value && props.withCloseUI);
+const mediunPopup = computed(
+    () => !isReportPopup.value && !props.withCloseUI && !reminderPopup.value
+);
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
 const contentInAnimate = ref(false);
@@ -59,7 +64,7 @@ onMounted(() => {
         <Transition name="fade" @after-leave="$emit('afterLeave')">
             <div
                 v-if="visible"
-                class="fixed inset-0 z-30 backdrop-blur-sm bg-gray-200/20"
+                class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
                 @click="closePopup"
             ></div>
         </Transition>
@@ -71,10 +76,10 @@ onMounted(() => {
         >
             <div
                 v-if="visible"
-                class="platinum-popup origin-center max-w-430 w-3/4 mx-auto fixed z-50 inset-0 h-fit py-3"
+                class="platinum-popup origin-center max-w-450 w-3/4 mx-auto fixed z-50 inset-0 py-3 pb-5"
                 :class="{
-                    'h-[90vh] mt-[10vh]': isReportPopup,
-                    'h-fit m-auto': !isReportPopup
+                    'h-[95vh] mt-[5vh]': largePopup || isReportPopup,
+                    'm-auto h-fit': mediunPopup || reminderPopup
                 }"
             >
                 <div class="flex justify-center my-5">
@@ -93,7 +98,7 @@ onMounted(() => {
                         </div>
                     </div>
                 </div>
-                <div class="h-[95%] max-h-[80dvh] px-3">
+                <div class="px-3 min-h-[15vh] flex flex-col justify-center">
                     <slot name="content"></slot>
                     <slot name="footer"></slot>
                 </div>
@@ -111,7 +116,7 @@ onMounted(() => {
                 >
                     <div
                         v-show="!closeBtnOutAnimate"
-                        class="platinum-btn-close w-[45px] h-[45px] mt-0 mb-[40px] mx-2 flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
+                        class="platinum-btn-close w-[45px] h-[45px] mb-[40px] mx-auto flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
                     >
                         <button type="button" @click="closePopup">
                             <X :stroke-width="4" class="w-6 h-6 text-white" />
@@ -200,7 +205,7 @@ onMounted(() => {
 /* 白金版 */
 
 .platinum-popup {
-    width: 90%;
+    width: 95%;
     border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
         40 fill/ 24px;
     background-image: url(@/assets/images/play-now/platinum-style-login-boarder.png);

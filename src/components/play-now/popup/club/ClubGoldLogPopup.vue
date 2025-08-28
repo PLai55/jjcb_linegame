@@ -73,14 +73,14 @@ onMounted(async () => {
                         @click="getRecords"
                     />
                 </div>
-                <div class="h-80 w-full">
-                    <div
-                        class="overflow-auto min-w-[380px] mx-auto px-4 cash-box-report-area"
-                    >
+                <div
+                    class="w-full cash-box-report-area max-w-[450px] mx-auto scroll-smooth"
+                >
+                    <div>
                         <table
                             class="table-auto border border-gray-300 text-center text-white w-full"
                         >
-                            <thead class="bg-[#C1AB9C] sticky top-0">
+                            <thead class="bg-[#C1AB9C] sticky -top-[1px]">
                                 <tr>
                                     <th
                                         v-for="(th, index) in tableTh"
@@ -139,6 +139,8 @@ onMounted(async () => {
 </template>
 <style scoped>
 .cash-box-report-area {
-    max-height: calc(100vh - 280px);
+    max-height: calc(100vh - 350px);
+    max-width: 400px;
+    overflow: auto;
 }
 </style>

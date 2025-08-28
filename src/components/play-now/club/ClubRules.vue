@@ -4,14 +4,14 @@ import Divider from '@/components/play-now/Divider.vue';
 
 <template>
     <div
-        class="-translate-y-6 flex flex-col text-xs font-bold px-4 pb-10 h-80dvh overflow-y-auto club-rules-list"
+        class="-translate-y-10 flex flex-col text-sm font-bold px-4 pb-10 overflow-y-auto club-rules-list"
     >
         <Divider
             :text="'加入公會'"
             :style="{ marginTop: '10px' }"
             :isNewStyleTitle="true"
         />
-        <ul class="list-decimal text-left text-[#333333] text-xs px-8 mb-4">
+        <ul class="list-decimal text-left text-[#333333] text-sm px-8 mb-4">
             <li>若是透過公會邀請連結進入遊戲，便會直接申請加入該公會</li>
             <li>未透過邀請的新玩家進入遊戲需自行填寫公會推薦碼來申請</li>
             <li>若有變更公會的需求，請洽公會長或客服進行詢問</li>
@@ -54,6 +54,7 @@ import Divider from '@/components/play-now/Divider.vue';
 
 <style scoped>
 .club-rules-list {
+    max-height: calc(100vh - 210px);
     /* 隱藏滾動條但保持滾動功能 */
     scrollbar-width: none;
     /* Firefox */
@@ -64,6 +65,5 @@ import Divider from '@/components/play-now/Divider.vue';
         display: none;
         /* Chrome, Safari and Opera */
     }
-    max-height: calc(100vh - 180px);
 }
 </style>

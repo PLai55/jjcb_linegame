@@ -120,10 +120,10 @@ onMounted(async () => {
             </div>
             <!-- 分配 step 1 -->
             <template v-if="step === 1">
-                <div class="flex flex-col gap-y-2">
+                <div class="flex flex-col gap-y-2 club-member-list">
                     <ul
                         v-if="members.length !== 0"
-                        class="w-full px-4 py-4 flex flex-col gap-y-2 max-h-96 overflow-y-auto club-member-list my-3"
+                        class="w-full px-2 flex flex-col gap-y-2 my-3 remove-default-scrollbar min-[400px]:px-4"
                     >
                         <li
                             v-for="member in members"
@@ -204,7 +204,7 @@ onMounted(async () => {
             <template v-else>
                 <div
                     v-if="selectedMember !== null"
-                    class="w-full flex flex-col px-4 gap-y-2 pb-4"
+                    class="w-full flex flex-col px-1 gap-y-2 pb-4 min-[400px]:px-4"
                 >
                     <div
                         class="flex bg-white p-2 gap-1 justify-between items-center rounded club-info-board my-2"
@@ -299,8 +299,10 @@ onMounted(async () => {
 <style scoped>
 .club-member-list {
     position: relative;
-    overflow: auto;
-    max-height: calc(100vh - 170px);
+    ul {
+        max-height: calc(100vh - 290px);
+        overflow: auto;
+    }
     &::before {
         content: '';
         border-radius: 16px;

@@ -122,21 +122,24 @@ watch(
 <template>
     <BasePopup :title="popupTitle" v-model="isOpen">
         <template #content>
-            <div class="px-4">
+            <div class="min-[400px]:px-4">
                 <!-- Header -->
-                <div v-if="step === 1" class="flex px-10 mb-4 justify-between">
+                <div
+                    v-if="step === 1"
+                    class="flex px-10 mb-4 justify-center gap-x-5"
+                >
                     <button
                         :class="
                             currentTab === 'withdraw' ? 'actived' : 'normal'
                         "
-                        class="px-2 py-1 rounded-[100px] w-1/2 text-white withdraw-btn"
+                        class="px-2 py-1 rounded-[100px] w-[40%] text-white withdraw-btn"
                         @click="currentTab = 'withdraw'"
                     >
                         提領
                     </button>
                     <button
                         :class="currentTab === 'deposit' ? 'actived' : 'normal'"
-                        class="px-2.5 py-2 rounded-[100px] w-1/2 text-white deposit-btn"
+                        class="px-2.5 py-2 rounded-[100px] w-[40%] text-white deposit-btn"
                         @click="currentTab = 'deposit'"
                     >
                         存入
@@ -280,13 +283,14 @@ watch(
 .normal,
 .actived {
     border-radius: 8px;
-    width: 120px;
+    display: inline-block;
+    width: 150px;
+    padding: 8px 10px;
     box-shadow: 0 3px 5px 0 rgba(0, 0, 0, 0.32);
 }
 .normal {
     background-image: linear-gradient(to bottom, #c69f88, #b48069);
     display: block;
-    padding: 10px 5px;
     border-radius: 8px;
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);

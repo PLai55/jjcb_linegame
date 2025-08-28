@@ -79,7 +79,7 @@ async function getRankList(acitveWeek) {
     try {
         const params = {
             is_snapshot: acitveWeek.isSanpShot,
-            type: requestRankingType.value,
+            type: requestRankingType.value || 'victories',
             time_spec: format(acitveWeek.date, 'yyyyMMdd')
         };
         const result = await info(params);

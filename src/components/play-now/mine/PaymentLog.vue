@@ -194,7 +194,7 @@ onMounted(async () => {
     </div>
     <div v-else class="mt-5 flex-col flex gap-5">
         <p class="text-[#333333]">查無資料</p>
-        <p class="text-[#333333]">僅供查詢近30天遊戲紀錄</p>
+        <p class="text-[#333333]">僅供查詢近30天儲值紀錄</p>
     </div>
 </template>
 

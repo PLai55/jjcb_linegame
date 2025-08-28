@@ -30,9 +30,13 @@ const confirm = async () => {
 
                 emit('close');
             });
+        } else {
+            showReminder(
+                `${constant.ErrorCodeMessage[error.response.data.code]}`
+            );
         }
     } catch (error) {
-        showReminder(`${constant.ErrorCodeMessage[error.response.data.code]}`);
+        console.error(error);
     }
 };
 </script>
