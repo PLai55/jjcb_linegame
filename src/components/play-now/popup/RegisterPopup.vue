@@ -81,7 +81,9 @@ const RegisterForm = async (mode) => {
         utm_id: sessionStorage.getItem('utm_id'),
     });
 
-     try {
+    const uStore = useUserInfoStore();
+
+    try {
         if (isValid) {
             const utmParams = getUtmParams();
             const payload = {
@@ -96,6 +98,8 @@ const RegisterForm = async (mode) => {
                 const res = await login(payload);
                 console.log('res', res);
                 emit('close');
+                uStore.setOfficialProfile(res.data.data);
+                uStore.isLoggin = true;
                 return;
             }else if (mode === 'register') {
                 const res = await register(payload);
