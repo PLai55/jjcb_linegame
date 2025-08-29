@@ -71,7 +71,7 @@ const handleBlur = () => {
                 :value="inputValue"
                 @input="handleInput"
                 @blur="handleBlur"
-                class="w-full py-2 px-4 rounded-[100px] border-[#8C533A] border focus:outline-[#F16327] text-[#333333]"
+                class="w-full py-2 px-4 rounded-[100px] border-[#8C533A] border focus:outline-[#F16327] text-[#333333] pr-8"
                 :class="{
                     'text-[#333333]': !isPlaceholder,
                     'text-[#999999]': isPlaceholder
