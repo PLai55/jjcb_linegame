@@ -59,10 +59,10 @@ const RegisterForm = async (mode) => {
         isValid = false;
     }
 
-    if (invitationCode.value === '') {
+    if (mode === 'register' && !invitationCode.value) {
         invitationCodeError.value = '邀請碼不得為空';
         isValid = false;
-    }
+    } 
 
     // if (isValid) {
     //     const formData = {
@@ -178,7 +178,6 @@ const RegisterForm = async (mode) => {
                     v-model="invitationCode"
                     type="invitationCode"
                     id="invitationCode"
-                    pattern="[0-9]{10}"
                     placeholder="請輸入公會邀請碼"
                     class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
                 />
