@@ -1,22 +1,22 @@
 <script setup>
-import PopupBoxMidair from '@/components/feedback/PopupBoxMidair';
+import { ref, shallowRef, defineAsyncComponent, onMounted, provide } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
+import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
+import { Headset } from 'lucide-vue-next';
+import iconLoginLine from '@/assets/images/play-now/icon-login-line.png';
 import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { useLocalStorage } from '@/composables/useLocalStorage';
 import { useUTMSource } from '@/composables/useUTMSource';
 import { getUserDevice } from '@/utils/common';
 import liff from '@line/liff';
-import { Headset } from 'lucide-vue-next';
-import { defineAsyncComponent, onMounted, provide, ref, shallowRef } from 'vue';
-import { TelegramAuth } from '@/api/account';
-import { useRoute } from 'vue-router';
-import { useRouter } from 'vue-router';
-import iconLoginLine from '@/assets/images/play-now/icon-login-line.png';
+import RegisterPopup from '@/components/play-now/popup/RegisterPopup.vue';
+import { useRoute, useRouter } from 'vue-router';
+
 const router = useRouter();
 const route = useRoute();
-
 const appVersion = import.meta.env.VITE_APP_VERSION;
-const { handleLogin, handleTelegramLogin } = useThirdPartyLogin();
+
+const { handleLogin, handleTelegramLogin, handleAccountLogin, showRegisterPopup } = useThirdPartyLogin();
 const { updateUTMSource } = useUTMSource();
 
 const lineBtnInAnimate = ref(false);
@@ -25,61 +25,38 @@ const accountBtnInAnimate = ref(false);
 const showAdultAlert = ref(null);
 const currentTitle = ref(null);
 const currentContent = shallowRef(null);
-
 const { data: isAdult } = useLocalStorage('is_adult', null);
 
 const openAdultAlert = () => {
     showAdultAlert.value = true;
     currentTitle.value = '溫馨提醒';
-    currentContent.value = defineAsyncComponent(
-        () => import('@/components/play-now/popup/AdultAlertPopup.vue')
-    );
+    currentContent.value = defineAsyncComponent(() => import('@/components/play-now/popup/AdultAlertPopup.vue'));
 };
-
 const closeAdultAlert = () => {
     showAdultAlert.value = false;
     currentTitle.value = null;
     currentContent.value = null;
 };
-
 provide('closeAdultAlert', closeAdultAlert);
 
 // Line 客服
 const openCustomerService = () => {
-    // LINE URL
-    const lineUrl = 'line://ti/p/@9453vip'; // 手機 LINE APP
-    const webUrl = 'https://line.me/R/ti/p/@9453vip'; // 網頁版
-
+    const lineUrl = 'line://ti/p/@9453vip';
+    const webUrl = 'https://line.me/R/ti/p/@9453vip';
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
     if (isMobile) {
-        // 先嘗試開啟 LINE APP
         window.location.href = lineUrl;
-
-        // 設定一個延遲，如果無法開啟 APP 則導向網頁版
-        setTimeout(() => {
-            window.location.href = webUrl;
-        }, 700);
-    } else {
-        // 桌面版直接開啟網頁版
-        window.open(webUrl);
-    }
+        setTimeout(() => window.location.href = webUrl, 700);
+    } else window.open(webUrl);
 };
 
 onMounted(async () => {
-    // 處理動畫
-    setTimeout(() => {
-        lineBtnInAnimate.value = true;
-    }, 150);
+    setTimeout(() => lineBtnInAnimate.value = true, 150);
+    setTimeout(() => accountBtnInAnimate.value = true, 300);
 
-    setTimeout(() => {
-        accountBtnInAnimate.value = true;
-    }, 300);
+    if (!isAdult.value || isAdult.value !== true) openAdultAlert();
 
-    // 預設打開成年提醒，若已存入 localStorage 則不再打開
-    if (!isAdult.value || isAdult.value !== true) {
-        openAdultAlert();
-    }
     let authData = JSON.parse(localStorage.getItem('auth_result'));
     if (authData) {
         await handleTelegramLogin(authData, route, router);
@@ -88,98 +65,59 @@ onMounted(async () => {
 });
 
 updateUTMSource();
+
 const isMobile = getUserDevice() === 'mobile';
 if (isMobile && !liff.isInClient()) {
     const urlParams = new URLSearchParams(window.location.search);
-    const liffUrl = new URL(
-        `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
-    );
-    urlParams.forEach((value, key) => {
-        liffUrl.searchParams.set(key, value); // 傳遞所有參數
-    });
+    const liffUrl = new URL(`https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`);
+    urlParams.forEach((value, key) => liffUrl.searchParams.set(key, value));
     window.location.href = liffUrl.toString();
 }
 </script>
 
 <template>
-    <div
-        class="main-page m-auto h-dvh bg-login bg-cover bg-no-repeat bg-center relative"
-    >
-        <div class="main-content flex justify-center items-end">
-            <div class="flex flex-col items-center gap-y-4 absolute bottom-20">
-                <Transition
-                    enter-active-class="animate__animated animate__bounceIn"
-                >
-                    <GenericBtn
-                        v-show="lineBtnInAnimate"
-                        :size="'medium'"
-                        :color="'lineGreen'"
-                        :text="'Line登入'"
-                        :btnFn="handleLogin"
-                        :icon-src="iconLoginLine"
-                    />
-                </Transition>
-            </div>
-            <Headset
-                class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"
-                @click="openCustomerService"
-            />
-            <span class="text-gray-700 ml-auto pr-0.5">{{ appVersion }}</span>
+<div class="main-page m-auto h-dvh bg-login bg-cover bg-no-repeat bg-center relative">
+    <div class="main-content flex justify-center items-end">
+        <div class="flex flex-col items-center gap-y-4 absolute bottom-20">
+            <Transition enter-active-class="animate__animated animate__bounceIn">
+                <GenericBtn
+                    v-show="lineBtnInAnimate"
+                    :size="'medium'"
+                    :color="'lineGreen'"
+                    :text="'Line登入'"
+                    :btnFn="handleLogin"
+                    :icon-src="iconLoginLine"
+                />
+            </Transition>
+            <Transition enter-active-class="animate__animated animate__bounceIn">
+                <GenericBtn
+                    v-show="accountBtnInAnimate"
+                    :size="'medium'"
+                    :color="'purple'"
+                    :text="'帳號密碼登入'"
+                    :btnFn="handleAccountLogin"
+                />
+            </Transition>
         </div>
-
-        <PopupBoxMidair
-            :isOpen="showAdultAlert"
-            :titleComponent="currentTitle"
-            :contentComponent="currentContent"
-            @close="showAdultAlert = false"
-            :withCloseUI="false"
+        <Headset
+            class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"
+            @click="openCustomerService"
         />
+        <span class="text-gray-700 ml-auto pr-0.5">{{ appVersion }}</span>
     </div>
+
+    <PopupBoxMidair
+        :isOpen="showAdultAlert"
+        :titleComponent="currentTitle"
+        :contentComponent="currentContent"
+        @close="showAdultAlert = false"
+        :withCloseUI="false"
+    />
+
+    <RegisterPopup
+        :visible="showRegisterPopup"
+        @close="showRegisterPopup = false"
+        @register="(formData) => { console.log('註冊帳號資料', formData); }"
+    />
+</div>
 </template>
-
-<style scoped>
-body {
-    width: 100%;
-    height: 100%;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.main-content {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    max-width: 430px;
-    margin: 0 auto;
-}
-
-.main-page .my-logo {
-    top: 40px;
-    position: relative;
-}
-
-.main-page .btns-box {
-    width: 240px;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-}
-
-.main-head {
-    width: 32px;
-    height: 32px;
-    padding: 4px;
-    margin-top: 0;
-    position: absolute;
-    top: 96px;
-    right: 4px;
-    cursor: pointer;
-}
-</style>
