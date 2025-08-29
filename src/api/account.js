@@ -1,6 +1,4 @@
-import { getUserDevice } from '@/utils/common';
 import fetchService from '@/utils/fetchService';
-import { handleTelegramLogin } from '@/composables/useTelegramLogin';
 const path = 'account';
 
 export const lineAuth = async () => {
@@ -100,6 +98,16 @@ export const lineLogin = async (params) => {
 
 export const telegramLogin = async (params) => {
     return fetchService.post(`${path}/telegramlogin`, params);
+};
+
+// 註冊
+export const register = async (params) => {
+    return fetchService.post(`${path}/register`, params);
+};
+
+// 登入
+export const login = async (params) => {
+    return fetchService.post(`${path}/login`, params);
 };
 
 export const logout = async (params) => {
