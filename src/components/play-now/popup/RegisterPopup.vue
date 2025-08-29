@@ -13,17 +13,20 @@ const emit = defineEmits(['close', 'register']);
 const username = ref('');
 const password = ref('');
 const confirmPassword = ref('');
+const invitationCode = ref('');
 
 // 錯誤訊息
 const usernameError = ref('');
 const passwordError = ref('');
 const confirmPasswordError = ref('');
+const invitationCodeError = ref('');
 
 const RegisterForm = async (mode) => {
     // 清空錯誤訊息
     usernameError.value = '';
     passwordError.value = '';
     confirmPasswordError.value = '';
+    invitationCodeError.value = '';
 
     const usernamePattern = /^[A-Za-z0-9]{4,16}$/;
     const passwordPattern = /^[A-Za-z0-9]{4,16}$/;
@@ -54,6 +57,11 @@ const RegisterForm = async (mode) => {
         isValid = false;
     }
 
+    if (invitationCode.value === '') {
+        invitationCodeError.value = '邀請碼不得為空';
+        isValid = false;
+    }
+
     // if (isValid) {
     //     const formData = {
     //         username: username.value,
@@ -81,6 +89,7 @@ const RegisterForm = async (mode) => {
                 device_id: '',
                 account: username.value,
                 password: window.btoa(password.value),
+                club_code: InvitationCode.value
             };
             
             if (mode === 'login') {
@@ -154,6 +163,19 @@ const RegisterForm = async (mode) => {
                     class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
                 />
                 <span v-if="confirmPasswordError" class="error-text">{{ confirmPasswordError }}</span>
+            </div>
+
+            <div class="mb-[6px]">
+                <label class="w-full block" for="invitationCode">公會邀請碼</label>
+                <input
+                    v-model="invitationCode"
+                    type="invitationCode"
+                    id="invitationCode"
+                    pattern="[0-9]{10}"
+                    placeholder="請輸入公會邀請碼"
+                    class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
+                />
+                <span v-if="invitationCodeError" class="error-text">{{ invitationCodeError }}</span>
             </div>
 
             <GenericBtn
