@@ -69,7 +69,7 @@ const updateClubIntro = async () => {
                         rows="5"
                         cols="30"
                         maxlength="50"
-                        class="p-2 rounded-lg resize-none club-info-board focus:outline-[#F16327]"
+                        class="s rounded-lg resize-none club-info-board focus:outline-[#F16327] pr-7"
                     ></textarea>
                     <X
                         class="absolute text-white bg-[#999999] rounded-full right-2 top-2 cursor-pointer"
@@ -88,3 +88,8 @@ const updateClubIntro = async () => {
         </template>
     </BasePopup>
 </template>
+<style scoped>
+textarea {
+    padding-right: 25px;
+}
+</style>

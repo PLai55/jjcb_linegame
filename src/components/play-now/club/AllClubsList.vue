@@ -9,11 +9,13 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { allClubsList } from '@/api/club';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import { formatWithCommas } from '@/utils/common';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
+import ClubDetailInfoPopup from '../popup/club/ClubDetailInfoPopup.vue';
 
+const { openPopup } = useDynamicPopup();
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const searchInput = ref('');
 const allClubs = ref([]);
-const filterClubs = ref([]);
 const clubs = ref([]);
 
 const handleSearch = () => {
@@ -24,8 +26,13 @@ const handleSearch = () => {
 
 const { hasClub } = storeToRefs(useUserInfoStore());
 
+const getClubInfo = (club) => {
+    openPopup(ClubDetailInfoPopup, {
+        clubInfo: club,
+        hasClub: hasClub
+    });
+};
 const getAllClubList = async () => {
-    showLoading();
     try {
         const result = await allClubsList();
         const { data } = result.data;
@@ -33,8 +40,6 @@ const getAllClubList = async () => {
         clubs.value = data;
     } catch (err) {
         console.error(err);
-    } finally {
-        hideLoading();
     }
 };
 
@@ -89,10 +94,11 @@ onMounted(async () => {
                 <li
                     v-for="club in clubs"
                     :key="club.id"
-                    class="flex bg-white p-2 gap-1 justify-between items-center rounded club-info-board"
+                    class="flex bg-white p-2 gap-1 justify-between items-center rounded club-info-board cursor-pointer"
+                    @click="getClubInfo(club)"
                 >
                     <div class="flex gap-x-2 items-center justify-start w-full">
-                        <div class="relative w-[20%]">
+                        <div class="relative w-[70px]">
                             <img
                                 class="w-[55px] h-[55px] rounded-full"
                                 :src="club.image"
@@ -136,7 +142,12 @@ onMounted(async () => {
                 </li>
             </ul>
         </div>
-        <div v-if-else="clubs.length === 0 && !searchInput"></div>
+        <div
+            v-else="clubs.length === 0"
+            class="text-[#666666] font-bold mt-[28vh]"
+        >
+            搜尋不到公會，請稍後重試
+        </div>
     </div>
 </template>
 <style scoped>

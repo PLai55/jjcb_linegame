@@ -1,5 +1,5 @@
 <script setup>
-import { modifyVice } from '@/api/club';
+import { memberList, modifyVice } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useAvatarStore } from '@/stores/useAvatarStore';
@@ -8,6 +8,8 @@ import { ChevronDown } from 'lucide-vue-next';
 import { ref } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
+import { changeLeader } from '@/api/club';
+import { el } from 'date-fns/locale';
 
 const { getAvatar } = useAvatarStore();
 
@@ -24,7 +26,8 @@ const props = defineProps({
     selectedMember: {
         type: Object,
         required: true
-    }
+    },
+    currentRole: String
 });
 const emit = defineEmits(['refresh']);
 
@@ -32,7 +35,11 @@ const selectRole = (role) => {
     selectedRole.value = role;
     dropDownOpen.value = false;
 };
-const roles = [
+const allroles = [
+    {
+        label: '會長',
+        value: 'leader'
+    },
     {
         label: '副會長',
         value: 'viceLeader'
@@ -43,6 +50,8 @@ const roles = [
     }
 ];
 
+const roles = allroles.filter((role) => role.label !== props.currentRole);
+
 const submitModifyVice = async () => {
     if (!selectedRole.value) {
         showReminder('請先選擇階級');
@@ -50,13 +59,19 @@ const submitModifyVice = async () => {
     }
 
     const userId =
-        selectedRole.value.value === 'member'
+        selectedRole.value.value === 'member' // 取消副會長 '00000000-0000-0000-0000-000000000000'
             ? '00000000-0000-0000-0000-000000000000'
             : props.selectedMember?.user_id;
 
     try {
-        const payload = { new_vice_leader_user_id: userId };
-        const res = await modifyVice(payload);
+        let res;
+        if (selectedRole.value.value === 'leader') {
+            const payload = { member_id: userId };
+            res = await changeLeader(payload);
+        } else {
+            const payload = { new_vice_leader_user_id: userId };
+            res = await modifyVice(payload);
+        }
 
         const { code } = res.data;
         if (code === constant.ResponseCode.Success) {
@@ -139,23 +154,8 @@ const submitModifyVice = async () => {
                     </div>
                     <div class="mr-2 text-center">
                         <div class="text-[#666666] text-sm">階級</div>
-                        <div
-                            v-if="props.selectedMember?.is_leader"
-                            class="text-[#CA3045] text-sm whitespace-nowrap"
-                        >
-                            會長
-                        </div>
-                        <div
-                            v-else-if="props.selectedMember?.is_vice_leader"
-                            class="text-[#CA3045] text-sm whitespace-nowrap"
-                        >
-                            副會長
-                        </div>
-                        <div
-                            class="text-[#CA3045] text-sm whitespace-nowrap"
-                            v-else
-                        >
-                            一般會員
+                        <div class="text-[#CA3045] text-sm whitespace-nowrap">
+                            {{ currentRole }}
                         </div>
                     </div>
                 </div>
@@ -171,16 +171,16 @@ const submitModifyVice = async () => {
                 </div>
                 <div
                     v-if="dropDownOpen"
-                    class="text-center bg-white rounded-md cursor-pointer"
+                    class="text-center bg-white rounded-md flex flex-col"
                 >
-                    <div
+                    <button
                         v-for="role in roles"
                         :key="role.value"
-                        class="py-2 hover:bg-[#FFE4D4]"
+                        class="py-2 hover:bg-[#FFE4D4] cursor-pointer"
                         @click="selectRole(role)"
                     >
                         {{ role.label }}
-                    </div>
+                    </button>
                 </div>
                 <div class="text-center my-4">
                     <ClubButton

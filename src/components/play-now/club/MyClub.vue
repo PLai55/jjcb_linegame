@@ -198,7 +198,7 @@ onMounted(async () => {
                 </ClubInfo>
 
                 <div
-                    class="club-info-board w-full bg-white flex justify-between items-center gap-4"
+                    class="club-info-board w-full bg-white flex justify-between items-center gap-4 club-intro-board"
                 >
                     <p
                         class="text-left font-semibold break-words w-0 flex-1 text-[#666666] text-[15px]"
@@ -561,6 +561,10 @@ onMounted(async () => {
         font-size: 12px;
         color: #e4a4a5;
     }
+}
+
+.club-intro-board {
+    padding: 20px;
 }
 
 .rotate-animation {

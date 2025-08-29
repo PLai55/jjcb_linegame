@@ -11,7 +11,7 @@ const emit = defineEmits(['close', 'afterLeave']);
 const isReportPopup = ref(false);
 const visible = defineModel();
 
-const reminderPopup = computed(() => props.title.includes('溫馨'));
+const reminderPopup = computed(() => props.title?.includes('溫馨'));
 const largePopup = computed(() => !isReportPopup.value && props.withCloseUI);
 const mediunPopup = computed(
     () => !isReportPopup.value && !props.withCloseUI && !reminderPopup.value
@@ -53,8 +53,10 @@ watch(
 );
 
 onMounted(() => {
-    isReportPopup.value =
-        props.title.includes('報表') || props.title.includes('紀錄');
+    if (props.title) {
+        isReportPopup.value =
+            props.title?.includes('報表') || props.title?.includes('紀錄');
+    }
 });
 </script>
 
@@ -82,7 +84,7 @@ onMounted(() => {
                     'm-auto h-fit': mediunPopup || reminderPopup
                 }"
             >
-                <div class="flex justify-center my-5">
+                <div class="flex justify-center my-5" v-if="title">
                     <div
                         class="platinum-popup-header w-2/3 flex justify-center items-center"
                     >
@@ -98,7 +100,10 @@ onMounted(() => {
                         </div>
                     </div>
                 </div>
-                <div class="px-3 min-h-[15vh] flex flex-col justify-center">
+                <div
+                    class="px-3 min-h-[15vh] flex flex-col justify-center"
+                    :class="{ 'pt-6': !title }"
+                >
                     <slot name="content"></slot>
                     <slot name="footer"></slot>
                 </div>

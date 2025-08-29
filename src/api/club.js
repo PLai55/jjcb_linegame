@@ -94,3 +94,8 @@ export const agreerights = async (params) => {
 export const allClubsList = async () => {
     return fetchService.post(`${path}/list`);
 };
+
+// 會長交接
+export const changeLeader = async (params) => {
+    return fetchService.post(`${path}/manager/changeleader`, params);
+};
