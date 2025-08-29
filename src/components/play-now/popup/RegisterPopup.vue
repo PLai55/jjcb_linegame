@@ -4,6 +4,7 @@ import { X } from 'lucide-vue-next';
 import { ref, defineProps, defineEmits } from 'vue';
 import { login, register } from '@/api/account';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import router from '@/router';
 
 const props = defineProps({
     visible: Boolean
@@ -101,6 +102,7 @@ const RegisterForm = async (mode) => {
                 emit('close');
                 uStore.setOfficialProfile(res.data.data);
                 uStore.isLoggin = true;
+                router.push('/play-now/lobby');
                 return;
             }else if (mode === 'register') {
                 const res = await register(payload);
