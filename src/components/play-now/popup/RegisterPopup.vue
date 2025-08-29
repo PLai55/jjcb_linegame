@@ -3,6 +3,7 @@ import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { X } from 'lucide-vue-next';
 import { ref, defineProps, defineEmits } from 'vue';
 import { login, register } from '@/api/account';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 
 const props = defineProps({
     visible: Boolean
