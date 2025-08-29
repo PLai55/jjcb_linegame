@@ -141,7 +141,7 @@ onMounted(async () => {
             <div class="name-box-wrapper flex flex-col gap-y-1">
                 <!--暱稱-->
                 <div class="name-box">
-                    <div class="w-full flex flex-col gap-y-2 items-start">
+                    <div class="w-full flex flex-col gap-y-1">
                         <div class="flex items-center justify-between w-full">
                             <button
                                 class="user-level h-[24px] text-[#452201] text-sm font-extrabold pt-0 px-[8px] rounded-[4px]"
@@ -176,7 +176,7 @@ onMounted(async () => {
                             class="text-[#666666] flex font-stretch-90 w-full font-normal"
                         >
                             {{ officialProfile.nickName }}
-                            <div class="flex items-center gap-x-4 ml-auto">
+                            <div class="flex items-center gap-x-2 ml-auto">
                                 <Files
                                     class="inline cursor-pointer"
                                     stroke="#C17700"
@@ -349,7 +349,6 @@ onMounted(async () => {
                 }
 
                 .user-level {
-                    margin-bottom: 8px;
                     background-image: linear-gradient(
                         to bottom,
                         #fbc323,

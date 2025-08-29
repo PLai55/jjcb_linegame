@@ -25,7 +25,7 @@ import ClubInfo from './ClubInfo.vue';
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
 
-const emit = defineEmits([' ', 'openPopupMidair']);
+const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
 const popupManager = inject('popupManager');
 const { navigateToPage, setReturnable } = popupManager;
@@ -202,7 +202,7 @@ onMounted(async () => {
                 </ClubInfo>
 
                 <div
-                    class="club-info-board w-full bg-white flex justify-between items-center gap-4"
+                    class="club-info-board w-full bg-white flex justify-between items-center gap-4 club-intro-board"
                 >
                     <p
                         class="text-left font-semibold break-words w-0 flex-1 text-[#666666] text-[15px]"

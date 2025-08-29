@@ -88,3 +88,8 @@ const updateClubIntro = async () => {
         </template>
     </BasePopup>
 </template>
+<style scoped>
+.club-info-board {
+    padding: 10px 25px 10px 20px;
+}
+</style>
