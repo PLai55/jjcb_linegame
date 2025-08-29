@@ -89,7 +89,7 @@ const RegisterForm = async (mode) => {
                 device_id: '',
                 account: username.value,
                 password: window.btoa(password.value),
-                club_code: InvitationCode.value
+                club_code: invitationCode.value
             };
             
             if (mode === 'login') {
