@@ -221,11 +221,13 @@ onMounted(() => {
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 .close-footer {
-    left: calc(50% - 222px);
+    width: 450px;
+    left: calc(50% - 225px);
 }
 
-@media screen and (max-width: 425px) {
+@media screen and (max-width: 460px) {
     .close-footer {
+        width: 100%;
         left: 0%;
     }
 }

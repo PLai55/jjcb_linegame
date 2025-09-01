@@ -214,7 +214,7 @@ watch(
                                 class="h-8 p-2 pl-3 w-full rounded-full border border-[#8C533A] placeholder:text-sm focus:outline-[#F16327]"
                             />
                             <X
-                                v-if="nicknameInput.length !== 0"
+                                v-if="clubNameInput.length !== 0"
                                 class="absolute text-white bg-[#999999] rounded-full right-2 top-[50%] -translate-y-[50%] cursor-pointer w-[20px] h-[20px]"
                                 @click="clubNameInput = ''"
                             />
