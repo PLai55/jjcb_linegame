@@ -10,6 +10,7 @@ import { computed, ref } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import DecimalInput from '@/components/input/DecimalInput.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import { storeToRefs } from 'pinia';
 
 const props = defineProps({
     cashbox: {
@@ -18,7 +19,7 @@ const props = defineProps({
     }
 });
 const emit = defineEmits(['refresh']);
-
+const { officialProfile } = storeToRefs(useUserInfoStore());
 const timer = ref(3);
 const { stop, reset, reminderTime } = useCountdown(timer.value);
 const { showReminder } = useReminderPopup();
@@ -37,8 +38,13 @@ const title = computed(() =>
     activeStep.value === 1 ? '金庫捐獻' : '捐獻確認'
 );
 const goNextStep = async () => {
+    console.log(officialProfile.amountPay);
     if (amount.value <= 0) {
         await showReminder('請輸入捐獻金額');
+        return;
+    } else if (amount.value > officialProfile.value.amountPay) {
+        await showReminder('捐獻金額不可超過餘額');
+        amount.value = officialProfile.value.amountPay;
         return;
     }
     activeStep.value = 2;
@@ -117,17 +123,17 @@ const submitDonate = async () => {
                 <p class="text-center text-[#666666]">請確定捐獻金額是否正確</p>
                 <div class="flex justify-around pb-4">
                     <ClubButton
-                        type="delete"
-                        text="取消"
-                        class="w-28"
-                        @click="goPrevStep"
-                    />
-                    <ClubButton
                         :type="confirmState.isEnabled ? 'confirm' : 'disabled'"
                         :text="confirmState.text"
                         class="w-28"
                         :disabled="!confirmState.isEnabled"
                         @click="submitDonate"
+                    />
+                    <ClubButton
+                        type="delete"
+                        text="取消"
+                        class="w-28"
+                        @click="goPrevStep"
                     />
                 </div>
             </div>
