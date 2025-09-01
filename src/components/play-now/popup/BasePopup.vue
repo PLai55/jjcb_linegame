@@ -82,7 +82,7 @@ onMounted(() => {
                     'm-auto h-fit': mediunPopup || reminderPopup
                 }"
             >
-                <div class="flex justify-center my-5">
+                <div class="flex justify-center my-4">
                     <div
                         class="platinum-popup-header w-2/3 flex justify-center items-center"
                     >
@@ -98,7 +98,7 @@ onMounted(() => {
                         </div>
                     </div>
                 </div>
-                <div class="px-3 min-h-[15vh] flex flex-col justify-center">
+                <div class="flex flex-col justify-center">
                     <slot name="content"></slot>
                     <slot name="footer"></slot>
                 </div>

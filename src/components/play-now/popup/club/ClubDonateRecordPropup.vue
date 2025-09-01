@@ -6,17 +6,26 @@ import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { endOfDay, format, startOfDay } from 'date-fns';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
-
+import { useReminderPopup } from '@/composables/useReminderPopup';
+const { showReminder } = useReminderPopup();
 const talbeTh = ['異動類別', ' 異動金額', '異動後金額', '時間'];
 
 const startTime = ref(new Date());
 const endTime = ref(new Date());
 const records = ref([]);
+const isValidDate = computed(() => endOfDay(endTime.value) >= startTime.value);
 
 const getDonateRecords = async () => {
     showLoading();
+    console.log(isValidDate.value);
+    records.value = [];
+    if (!isValidDate.value) {
+        await showReminder('開始時間不可晚於結束時間');
+        hideLoading();
+        return;
+    }
     try {
         const payload = {
             limit: 100,
@@ -58,7 +67,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <BasePopup :title="'捐獻紀錄'">
+    <BasePopup :title="'捐獻紀錄'" :with-close-UI="true">
         <template #content>
             <div class="flex flex-col gap-2 pb-4">
                 <div class="flex justify-center">
@@ -121,7 +130,7 @@ onMounted(async () => {
                         </tbody>
                     </table>
                 </div>
-                <div v-else class="text-center text-white">查無資料</div>
+                <div v-else class="text-center text-[#666666]">查無資料</div>
             </div>
         </template>
     </BasePopup>

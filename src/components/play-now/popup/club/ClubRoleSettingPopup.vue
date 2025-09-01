@@ -45,7 +45,7 @@ const roles = [
 
 const submitModifyVice = async () => {
     if (!selectedRole.value) {
-        showReminder('請先選擇階級');
+        await showReminder('請先選擇階級');
         return;
     }
 

@@ -68,7 +68,7 @@ onMounted(async () => {
                 />
                 <div class="flex justify-center mb-1">
                     <ClubButton
-                        type="primary"
+                        type="confirm"
                         text="查詢"
                         @click="getRecords"
                     />

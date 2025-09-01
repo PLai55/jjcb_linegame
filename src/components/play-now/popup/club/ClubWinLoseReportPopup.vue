@@ -142,7 +142,7 @@ const searchSubClub = async () => {
 const openWinLoseTips = async () => {
     showReminder(
         '輸贏報表統計方式：<br>僅會計算會員加入公會後的遊玩紀錄<br>取加入時間的整點做為時間點<br><br>例：會員A於2025/05/05 13:14 加入公會<br>會從2025/05/05 13:15開始計算<br>該會員在2025/05/05 13:15之前的<br>遊玩紀錄皆不會被統計到輸贏報表內',
-        { title: '注意事項' }
+        { title: '溫馨提醒' }
     );
 };
 watch(

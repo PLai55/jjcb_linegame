@@ -41,6 +41,11 @@ const popupTitle = computed(() => {
     return '金庫存取';
 });
 
+const handleGoPrevious = () => {
+    step.value = 1;
+    amount.value = 0;
+};
+
 const validate = async () => {
     if (amount.value <= 0) {
         const type = currentTab.value === 'withdraw' ? '提領' : '存入';
@@ -198,7 +203,7 @@ watch(
                                     type="delete"
                                     text="取消"
                                     size="sm"
-                                    @click="step = 1"
+                                    @click="handleGoPrevious"
                                 />
                                 <IntervalButton
                                     @submit="
@@ -261,7 +266,7 @@ watch(
                                     type="delete"
                                     text="取消"
                                     size="sm"
-                                    @click="step = 1"
+                                    @click="handleGoPrevious"
                                 />
                                 <IntervalButton
                                     @submit="

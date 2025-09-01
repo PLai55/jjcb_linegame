@@ -38,7 +38,7 @@ const title = computed(() =>
 );
 const goNextStep = async () => {
     if (amount.value <= 0) {
-        await showReminder('請確認捐獻金額');
+        await showReminder('請輸入捐獻金額');
         return;
     }
     activeStep.value = 2;
@@ -47,6 +47,7 @@ const goNextStep = async () => {
 
 const goPrevStep = () => {
     activeStep.value = 1;
+    amount.value = 0;
     stop();
     timer.value = 3;
 };
@@ -113,20 +114,16 @@ const submitDonate = async () => {
                     :is-confirm="activeStep !== 1"
                 />
 
-                <p class="text-center text-white">
-                    請確定貢獻金額
-                    <br />
-                    是否正確
-                </p>
+                <p class="text-center text-[#666666]">請確定捐獻金額是否正確</p>
                 <div class="flex justify-around pb-4">
                     <ClubButton
-                        type="secondary"
+                        type="delete"
                         text="取消"
                         class="w-28"
                         @click="goPrevStep"
                     />
                     <ClubButton
-                        :type="confirmState.isEnabled ? 'primary' : 'disabled'"
+                        :type="confirmState.isEnabled ? 'confirm' : 'disabled'"
                         :text="confirmState.text"
                         class="w-28"
                         :disabled="!confirmState.isEnabled"
