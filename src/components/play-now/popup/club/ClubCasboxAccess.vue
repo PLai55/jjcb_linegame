@@ -199,18 +199,18 @@ watch(
                                 請確定提領金額是否正確
                             </p>
                             <div class="flex justify-center gap-x-11">
-                                <ClubButton
-                                    type="delete"
-                                    text="取消"
-                                    size="sm"
-                                    @click="handleGoPrevious"
-                                />
                                 <IntervalButton
                                     @submit="
                                         operateCashbox(
                                             constant.ClubOperateType.Withdraw
                                         )
                                     "
+                                />
+                                <ClubButton
+                                    type="delete"
+                                    text="取消"
+                                    size="sm"
+                                    @click="handleGoPrevious"
                                 />
                             </div>
                         </div>
@@ -262,18 +262,18 @@ watch(
                                 請確定存入金額 是否正確
                             </p>
                             <div class="flex justify-center gap-x-11">
-                                <ClubButton
-                                    type="delete"
-                                    text="取消"
-                                    size="sm"
-                                    @click="handleGoPrevious"
-                                />
                                 <IntervalButton
                                     @submit="
                                         operateCashbox(
                                             constant.ClubOperateType.Deposit
                                         )
                                     "
+                                />
+                                <ClubButton
+                                    type="delete"
+                                    text="取消"
+                                    size="sm"
+                                    @click="handleGoPrevious"
                                 />
                             </div>
                         </div>
