@@ -100,6 +100,16 @@ export const telegramLogin = async (params) => {
     return fetchService.post(`${path}/telegramlogin`, params);
 };
 
+// 註冊
+export const register = async (params) => {
+    return fetchService.post(`${path}/register`, params);
+};
+
+// 登入
+export const login = async (params) => {
+    return fetchService.post(`${path}/login`, params);
+};
+
 export const logout = async (params) => {
     return fetchService.post(`${path}/logout`, params);
 };

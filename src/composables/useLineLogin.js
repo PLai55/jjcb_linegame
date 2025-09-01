@@ -49,27 +49,33 @@ export function useLineLogin() {
             resolve();
         });
 
-        // 新用戶註冊追蹤
-        if (isNew) {
-            if (utmParams.utm_source === 'x') {
-                await new Promise((resolve) => {
-                    useGtm().trackEvent({
-                        event: 'new_register',
-                        category: 'register',
-                        uid: userId
-                    });
-                    resolve();
-                });
-            } else {
-                await new Promise((resolve) => {
-                    fbq('track', 'CompleteRegistration', {
-                        content_name: '會員註冊',
-                        status: '成功'
-                    });
-                    resolve();
-                });
-            }
-        }
+        fbq('track', 'InitiateCheckout',{
+            user_id: user.id || user.userId,
+            content_name: '會員登入',
+            status: '成功'
+        });
+
+        // // 新用戶註冊追蹤
+        // if (isNew) {
+        //     if (utmParams.utm_source === 'x') {
+        //         await new Promise((resolve) => {
+        //             useGtm().trackEvent({
+        //                 event: 'new_register',
+        //                 category: 'register',
+        //                 uid: userId
+        //             });
+        //             resolve();
+        //         });
+        //     } else {
+        //         await new Promise((resolve) => {
+        //             fbq('track', 'CompleteRegistration', {
+        //                 content_name: '會員註冊',
+        //                 status: '成功'
+        //             });
+        //             resolve();
+        //         });
+        //     }
+        // }
     };
 
     async function handleLogin() {
