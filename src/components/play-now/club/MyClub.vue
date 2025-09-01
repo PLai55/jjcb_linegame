@@ -62,7 +62,6 @@ const noNeedApprovedTriger = async () => {
             noneed_approve: isNoneedReviewe.value
         };
         const res = await noNeedApproveSwitch(payload);
-        console.log(res);
         const { code } = res.data;
         if (code === constant.ResponseCode.Success) {
             await showReminder('設定成功');
