@@ -4,16 +4,19 @@ import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import ClubDonateRecordPropup from '@/components/play-now/popup/club/ClubDonateRecordPropup.vue';
 import { useClipboard } from '@/composables/useClipboard';
 import { useDynamicPopup } from '@/composables/useDynamicPopup';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { Files, Share2 } from 'lucide-vue-next';
+import { noNeedApproveSwitch } from '@/api/club';
 import {
     computed,
     defineAsyncComponent,
     inject,
     markRaw,
     onMounted,
-    reactive
+    reactive,
+    ref
 } from 'vue';
 import ClubAssignAmountPropup from '../popup/club/ClubAssignAmountPropup.vue';
 import ClubCasboxAccess from '../popup/club/ClubCasboxAccess.vue';
@@ -24,12 +27,12 @@ import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
-
+const { openReminder } = useReminderPopup();
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
 const popupManager = inject('popupManager');
 const { navigateToPage, setReturnable } = popupManager;
-
+const isNoneedReviewe = ref(false);
 const clubInfo = reactive({
     id: null,
     cahbox: 0,
@@ -50,6 +53,24 @@ const isLeader = computed(() => {
     return clubInfo.is_leader || clubInfo.is_vice_leader;
 });
 
+const noNeedApprovedTriger = async () => {
+    isNoneedReviewe.value = !isNoneedReviewe.value;
+    try {
+        const payload = {
+            club_id: clubInfo.id,
+            noneed_approve: isNoneedReviewe
+        };
+        const res = await noNeedApproveSwitch(payload);
+        const { code } = res.data;
+        if (code === constant.ResponseCode.Success) {
+            await openReminder('設定成功');
+        } else {
+            await openReminder('設定失敗');
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
 const shareClubInvite = async () => {
     try {
         const res = await inviteLink();
@@ -171,16 +192,29 @@ onMounted(async () => {
             <div class="flex flex-col items-center gap-y-4 w-full flex-wrap">
                 <ClubInfo :clubInfo="clubInfo">
                     <template v-if="clubInfo.is_leader" #inviteLink>
-                        <button
-                            class="flex btn-share items-center"
-                            @click="shareClubInvite"
-                        >
-                            <Share2
-                                :stroke-width="2"
-                                :class="'text-white h-5 w-8'"
-                            />
-                            <div class="text">分享連結</div>
-                        </button>
+                        <div class="flex justify-between items-center">
+                            <button
+                                class="flex btn-share items-center"
+                                @click="shareClubInvite"
+                            >
+                                <Share2
+                                    :stroke-width="2"
+                                    :class="'text-white h-5 w-8'"
+                                />
+                                <div class="text">分享連結</div>
+                            </button>
+                            <div
+                                for="no-review-needed-switch"
+                                class="text-[#666666] no-review-needed-switch-area"
+                                @click="noNeedApprovedTriger"
+                            >
+                                <div
+                                    class="checked-sign"
+                                    v-if="isNoneedReviewe"
+                                ></div>
+                                <span>不需審查</span>
+                            </div>
+                        </div>
                     </template>
                     <template v-if="clubInfo.is_leader" #inviteCode>
                         <div
@@ -485,6 +519,31 @@ onMounted(async () => {
         justify-content: center;
         align-items: center;
         flex-direction: row;
+    }
+}
+
+.no-review-needed-switch-area {
+    cursor: pointer;
+    position: relative;
+    &::after {
+        width: 15px;
+        height: 15px;
+        border: 1px solid #666666;
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -18px;
+        transform: translateY(-50%);
+    }
+    .checked-sign {
+        position: absolute;
+        top: 0px;
+        left: -18px;
+        height: 10px;
+        width: 20px;
+        border-left: 3px solid #09ac00;
+        border-bottom: 3px solid #09ac00;
+        transform: rotate(-45deg);
     }
 }
 .account-info-box {

@@ -89,3 +89,8 @@ export const join = async (params) => {
 export const agreerights = async (params) => {
     return fetchService.post(`${path}/member/agreerights`, params);
 };
+
+// 公會不須審核開關
+export const noNeedApproveSwitch = (params) => {
+    return fetchService.post(`${path}/manager/noneedapproveswitch`, params);
+};

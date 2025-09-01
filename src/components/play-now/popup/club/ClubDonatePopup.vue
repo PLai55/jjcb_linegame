@@ -113,7 +113,7 @@ const submitDonate = async () => {
                     :is-confirm="activeStep !== 1"
                 />
 
-                <p class="text-center text-[#666666]">請確定貢獻金額是否正確</p>
+                <p class="text-center text-[#666666]">請確定捐獻金額是否正確</p>
                 <div class="flex justify-around pb-4">
                     <ClubButton
                         type="delete"
