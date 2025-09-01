@@ -235,12 +235,12 @@ watch(
                 </template>
                 <div>
                     <div
-                        class="overflow-scroll report-display-area mt-2 scroll-smooth"
+                        class="overflow-scroll report-display-area mt-2 scroll-smooth max-w-[400px] mx-auto"
                     >
                         <!-- 輸贏報表 -->
                         <table
                             v-if="activeTab === 1"
-                            class="w-full mx-auto my-2 table-auto border border-gray-300 text-center text-white px-2 min-w-[400px]"
+                            class="w-full mx-auto my-2 table-auto border border-gray-300 text-center text-white px-2"
                         >
                             <thead class="bg-[#C1AB9C] sticky -top-[1px]">
                                 <tr>
