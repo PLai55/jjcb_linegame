@@ -221,7 +221,7 @@ onMounted(() => {
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 .close-footer {
-    left: calc(50% - 222px);
+    left: calc(50% - 225px);
 }
 
 @media screen and (max-width: 425px) {
