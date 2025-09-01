@@ -52,7 +52,7 @@ const validate = async () => {
 
 const goNext = async () => {
     const isValid = await validate();
-    if (!(await validate())) return;
+    if (!isValid) return;
 
     step.value = 2;
 };

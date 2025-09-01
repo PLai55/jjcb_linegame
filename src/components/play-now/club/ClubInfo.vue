@@ -8,7 +8,7 @@ const props = defineProps({
 });
 </script>
 <template>
-    <div class="w-full my-4 flex gap-4 items-center">
+    <div class="w-full mt-4 flex gap-4 items-center mb-0">
         <div class="relative px-2">
             <img
                 :src="clubInfo.image"
