@@ -7,7 +7,7 @@ const props = defineProps({
     title: String,
     withCloseUI: Boolean
 });
-const emit = defineEmits(['close', 'afterLeave']);
+const emit = defineEmits(['close', 'afterLeave', 'cancel']);
 const isReportPopup = ref(false);
 const visible = defineModel();
 

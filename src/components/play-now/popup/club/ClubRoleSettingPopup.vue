@@ -9,7 +9,6 @@ import { ref } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import { changeLeader } from '@/api/club';
-import { el } from 'date-fns/locale';
 
 const { getAvatar } = useAvatarStore();
 
@@ -62,7 +61,15 @@ const submitModifyVice = async () => {
         selectedRole.value.value === 'member' // 取消副會長 '00000000-0000-0000-0000-000000000000'
             ? '00000000-0000-0000-0000-000000000000'
             : props.selectedMember?.user_id;
-
+    if (selectedRole.value.value === 'leader') {
+        showReminder(
+            `是否確定將會長交接給「${props.selectedMember.nickname}」？`,
+            {
+                showCancel: true
+            }
+        );
+        return;
+    }
     try {
         let res;
         if (selectedRole.value.value === 'leader') {
