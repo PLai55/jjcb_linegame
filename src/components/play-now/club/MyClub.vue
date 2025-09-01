@@ -275,7 +275,7 @@ onMounted(async () => {
                             </div>
                         </div>
                         <div
-                            v-if="!clubInfo.is_leader"
+                            v-if="clubInfo.is_leader"
                             class="flex flex-col gap-y-4"
                         >
                             <ClubButton
