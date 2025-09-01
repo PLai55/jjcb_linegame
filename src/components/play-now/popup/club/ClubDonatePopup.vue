@@ -38,7 +38,6 @@ const title = computed(() =>
     activeStep.value === 1 ? '金庫捐獻' : '捐獻確認'
 );
 const goNextStep = async () => {
-    console.log(officialProfile.amountPay);
     if (amount.value <= 0) {
         await showReminder('請輸入捐獻金額');
         return;
