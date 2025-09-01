@@ -206,7 +206,7 @@ onMounted(async () => {
                                 />
                                 <div class="text">分享連結</div>
                             </button>
-                            <div
+                            <!-- <div
                                 for="no-review-needed-switch"
                                 class="text-[#666666] no-review-needed-switch-area"
                                 @click="noNeedApprovedTriger"
@@ -216,7 +216,7 @@ onMounted(async () => {
                                     v-if="isNoneedReviewe"
                                 ></div>
                                 <span>不需審查</span>
-                            </div>
+                            </div> -->
                         </div>
                     </template>
                     <template v-if="clubInfo.is_leader" #inviteCode>

@@ -172,7 +172,7 @@ const afterAmount = computed(() => {
                     alt=""
                 />
                 <div class="flex flex-col">
-                    <div class="text-[#666666]">遊戲幣餘額</div>
+                    <div class="text-[#666666] font-black">遊戲幣餘額</div>
                     <NumberCounter
                         class="font-bold text-[#F16327]"
                         :end="officialProfile.amountPay"
@@ -180,7 +180,7 @@ const afterAmount = computed(() => {
                     <!-- Emoji Unicode -->
                     <span>&#x2B07;&#xFE0F;</span>
                     <NumberCounter
-                        class="font-bold text-[#F16327]"
+                        class="font-black text-[#F16327]"
                         :end="afterAmount.user"
                     />
                 </div>
