@@ -28,7 +28,7 @@ import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
-const { openReminder } = useReminderPopup();
+const { showReminder } = useReminderPopup();
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
 const popupManager = inject('popupManager');
@@ -57,18 +57,17 @@ const isLeader = computed(() => {
 const noNeedApprovedTriger = async () => {
     isNoneedReviewe.value = !isNoneedReviewe.value;
     try {
-        const clubId = JSON.stringify(clubInfo.id);
         const payload = {
-            club_id: Number(clubId),
-            noneed_approve: isNoneedReviewe
+            club_id: clubInfo.id,
+            noneed_approve: isNoneedReviewe.value
         };
         const res = await noNeedApproveSwitch(payload);
         console.log(res);
         const { code } = res.data;
         if (code === constant.ResponseCode.Success) {
-            await openReminder('設定成功');
+            await showReminder('設定成功');
         } else {
-            await openReminder('設定失敗');
+            await showReminder('設定失敗');
         }
     } catch (err) {
         console.error(err);
