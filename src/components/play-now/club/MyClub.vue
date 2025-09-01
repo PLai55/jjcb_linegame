@@ -33,7 +33,6 @@ const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
 const popupManager = inject('popupManager');
 const { navigateToPage, setReturnable } = popupManager;
-const isNoneedReviewe = ref(false);
 const clubInfo = reactive({
     id: null,
     cahbox: 0,
@@ -47,8 +46,10 @@ const clubInfo = reactive({
     level: 0,
     max_member_count: 0,
     member_count: 0,
-    name: ''
+    name: '',
+    noneed_approve: false
 });
+const isNoneedReviewe = ref(clubInfo.noneed_approve);
 
 const isLeader = computed(() => {
     return clubInfo.is_leader || clubInfo.is_vice_leader;
@@ -123,6 +124,7 @@ const getInfo = async () => {
         const { code, data } = resp.data;
         if (code === constant.ResponseCode.Success) {
             Object.assign(clubInfo, data);
+            isNoneedReviewe.value = clubInfo.noneed_approve;
         }
     } catch (error) {
         console.error('Error:', error);
