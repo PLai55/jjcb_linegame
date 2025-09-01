@@ -38,7 +38,7 @@ const title = computed(() =>
 );
 const goNextStep = async () => {
     if (amount.value <= 0) {
-        await showReminder('請確認捐獻金額');
+        await showReminder('請輸入捐獻金額');
         return;
     }
     activeStep.value = 2;
@@ -47,6 +47,7 @@ const goNextStep = async () => {
 
 const goPrevStep = () => {
     activeStep.value = 1;
+    amount.value = 0;
     stop();
     timer.value = 3;
 };

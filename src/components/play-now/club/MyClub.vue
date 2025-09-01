@@ -7,7 +7,7 @@ import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
-import { Files, Share2 } from 'lucide-vue-next';
+import { Club, Files, Share2 } from 'lucide-vue-next';
 import { noNeedApproveSwitch } from '@/api/club';
 import {
     computed,
@@ -16,7 +16,8 @@ import {
     markRaw,
     onMounted,
     reactive,
-    ref
+    ref,
+    toRaw
 } from 'vue';
 import ClubAssignAmountPropup from '../popup/club/ClubAssignAmountPropup.vue';
 import ClubCasboxAccess from '../popup/club/ClubCasboxAccess.vue';
@@ -56,11 +57,13 @@ const isLeader = computed(() => {
 const noNeedApprovedTriger = async () => {
     isNoneedReviewe.value = !isNoneedReviewe.value;
     try {
+        const clubId = JSON.stringify(clubInfo.id);
         const payload = {
-            club_id: clubInfo.id,
+            club_id: Number(clubId),
             noneed_approve: isNoneedReviewe
         };
         const res = await noNeedApproveSwitch(payload);
+        console.log(res);
         const { code } = res.data;
         if (code === constant.ResponseCode.Success) {
             await openReminder('設定成功');

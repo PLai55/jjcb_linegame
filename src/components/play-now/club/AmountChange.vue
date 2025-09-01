@@ -168,7 +168,7 @@ const afterAmount = computed(() => {
             >
                 <img
                     src="@/assets/images/play-now/icon-coin-01.webp"
-                    class="w-[30px] h-[30px]"
+                    class="w-[40px] h-[40px]"
                     alt=""
                 />
                 <div class="flex flex-col">
