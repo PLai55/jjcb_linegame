@@ -303,7 +303,7 @@ onMounted(async () => {
                         />
                     </SectionContent>
                 </template>
-                <div class="flex flex-col gap-y-2 text-left pb-4">
+                <div class="flex flex-col gap-y-2 text-left pb-4 text-white">
                     <div class="flex flex-col text-left">
                         <span class="text-3xl font-bold pl-8">活動簡介</span>
                         <SectionContent>
