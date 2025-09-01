@@ -2,7 +2,7 @@
 import EventPharse from '@/components/official/event/EventPharse.vue';
 import SectionContent from '@/components/official/event/SectionContent.vue';
 import Table from '@/components/official/event/Table.vue';
-import { reactive, ref } from 'vue';
+import { onMounted, reactive, ref } from 'vue';
 
 const eventTable = [
     {
@@ -26,6 +26,16 @@ const eventPhase = reactive([
         endTime: '2025-09-20 23:59:59'
     }
 ]);
+
+const scrollToTop = () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+};
+onMounted(() => {
+    scrollToTop();
+});
 </script>
 <template>
     <section class="2xl:w-4/5 flex flex-col xl:flex-row mx-auto gap-x-4 px-4">
@@ -118,6 +128,16 @@ const eventPhase = reactive([
                                         <li>
                                             📌
                                             所有門票等級皆需達到對應金額門檻方可生效
+                                        </li>
+                                        <li>
+                                            📌各卡別儲值福利請至
+                                            <a
+                                                href="https://www.facebook.com/photo/?fbid=122247537152185873&set=a.122240657180185873"
+                                                class="text-indigo-500 underline"
+                                            >
+                                                FB粉絲專頁
+                                            </a>
+                                            ！
                                         </li>
                                     </ul>
                                 </div>

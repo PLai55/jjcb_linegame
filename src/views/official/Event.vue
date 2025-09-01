@@ -20,19 +20,19 @@ const eventList = [
     },
     {
         label: '推薦王榜!上榜全靠隊友狠',
-        subTitle: '★送50萬寶幣+純金VIP卡★',
+        subTitle: '★送50萬+純金VIP卡★',
         name: 'recommend',
         path: '/event/recommend'
     },
     {
         label: '儲值榜! 課長無情稱霸',
-        subTitle: '★送50萬寶幣+純金VIP卡★',
+        subTitle: '★送50萬+純金VIP卡★',
         name: 'charge',
         path: '/event/charge'
     },
     {
         label: '幸運榜!手氣爆棚歐皇在哪',
-        subTitle: '★送30萬寶幣★',
+        subTitle: '★送30萬★',
         name: 'lucky',
         path: '/event/lucky'
     }
