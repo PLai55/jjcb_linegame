@@ -46,14 +46,14 @@ onMounted(() => {});
 
 <template>
     <div
-        class="w-full flex items-center flex-col gap-y-4 xl:flex-row xl:gap-y-0 gap-x-4"
+        class="w-full flex items-center flex-col gap-y-4 xl:flex-row xl:gap-y-0 gap-x-4 justify-between"
         :class="$attrs.class"
     >
         <button
             type="button"
             v-for="(phase, index) in pharseList"
             :key="`step__${index}`"
-            class="w-fit flex items-center justify-center gap-x-2 px-2 py-2 rounded-xl shadow-xl"
+            class="w-[55%] flex items-center justify-center gap-x-2 px-2 py-2 rounded-xl shadow-xl xl:w-1/6"
             :class="{
                 'bg-[#9b2c33] text-white':
                     model === phase.step || isSinglePharse,
@@ -64,7 +64,9 @@ onMounted(() => {});
             :disabled="phase.isLock"
             @click="model = phase.step"
         >
-            <div class="font-bold text-lg flex-1 flex gap-x-2 items-center">
+            <div
+                class="font-bold text-lg flex-1 flex flex-col gap-x-2 items-center"
+            >
                 {{ phase.name }}
                 <span
                     v-if="!phase.isLock && phase.startTime && phase.endTime"

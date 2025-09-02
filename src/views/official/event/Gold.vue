@@ -284,17 +284,28 @@ const eventPhase = reactive([
                                         <li>第4名到第10名: 30萬寶幣</li>
                                     </ul>
                                     <p>
-                                        加總積分前
-                                        10名,受邀參加「頒獎典禮×秘密約會」
+                                        加總積分前 10名,受邀參加『
+                                        <RouterLink
+                                            :to="{
+                                                name: 'event-morisawa_kana'
+                                            }"
+                                        >
+                                            <span
+                                                class="text-indigo-500 underline"
+                                            >
+                                                禁忌之夜：佳奈的邀約
+                                            </span>
+                                        </RouterLink>
+                                        』
                                         <br />
-                                        (知名日系女優 / 藝人餐敘會 )
+                                        獲得：金王專屬卡 互動級別
                                     </p>
                                 </div>
                             </div>
                         </template>
                     </SectionContent>
                 </div>
-                <div class="flex flex-col text-left">
+                <!-- <div class="flex flex-col text-left">
                     <span class="text-3xl font-bold text-white pl-4">
                         秘密約會介紹
                     </span>
@@ -345,7 +356,7 @@ const eventPhase = reactive([
                             </div>
                         </template>
                     </SectionContent>
-                </div>
+                </div> -->
 
                 <div class="flex flex-col text-left">
                     <span class="text-3xl font-bold text-white pl-4">
