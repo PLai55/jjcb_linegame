@@ -256,7 +256,7 @@ onMounted(async () => {
             </div>
         </div>
     </div>
-    <p v-else class="my-5 text-[#333333] text-center">查無資料</p>
+    <p v-else class="my-5 text-[#333333] text-center font-bold">查無資料</p>
     <p
         class="text-center font-bold text-[16px]"
         :class="{
