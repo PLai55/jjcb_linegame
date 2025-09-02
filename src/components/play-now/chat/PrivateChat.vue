@@ -176,7 +176,7 @@ onMounted(() => {
         <div
             v-if="currentPrivateChat"
             ref="messagesContainerRef"
-            class="chat-container text-white rounded chating"
+            class="chat-container text-white rounded chating overflow-auto"
             @click="closeUserOptions"
         >
             <!-- 標題 / 返回按鈕 -->
