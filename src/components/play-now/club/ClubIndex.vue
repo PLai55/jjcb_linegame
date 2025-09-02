@@ -13,7 +13,8 @@ const { hasClub, hasClubRights } = storeToRefs(useUserInfoStore());
 const emit = defineEmits([
     'componentLoaded',
     'openPopupMidair',
-    'getActivedTab'
+    'getActivedTab',
+    'close'
 ]);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('club', emit);
 
@@ -108,6 +109,7 @@ onMounted(async () => {
             <MyClub
                 @componentLoaded="setChildLoaded('MyClub')"
                 @openPopupMidair="openPopupMidair"
+                @close="emit('close')"
             />
         </div>
         <div v-else-if="activeTab === 1">

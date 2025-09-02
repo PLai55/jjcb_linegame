@@ -104,3 +104,8 @@ export const changeLeader = async (params) => {
 export const removeMember = async (params) => {
     return fetchService.post(`${path}/manager/kickmember`, params);
 };
+
+// 退出公會
+export const leaveClub = async () => {
+    return fetchService.post(`${path}/member/leave`);
+};

@@ -146,7 +146,8 @@ const openAssing = () => {
 
 const openLeaveGuild = () => {
     openPopup(LeaveClubPopup, {
-        onClose: () => {
+        currentClubInfo: clubInfo.name,
+        onClosePopup: () => {
             emit('close');
         }
     });
