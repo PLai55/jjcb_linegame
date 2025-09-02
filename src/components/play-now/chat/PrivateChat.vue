@@ -121,7 +121,7 @@ const closePrivateChat = () => {
 
 // 送出私訊
 const sendMessage = () => {
-    if (newMessage.value.length === 0 || newMessage.value.includes(' ')) {
+    if (newMessage.value.length === 0 || newMessage.value.trim() === '') {
         return;
     }
     const senderName = userStore.officialProfile.nickName;
