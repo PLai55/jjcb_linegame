@@ -176,20 +176,20 @@ onMounted(() => {
         <div
             v-if="currentPrivateChat"
             ref="messagesContainerRef"
-            class="chat-container text-white rounded overflow-y-auto"
+            class="chat-container text-white rounded chating"
             @click="closeUserOptions"
         >
             <!-- 標題 / 返回按鈕 -->
             <div
-                class="flex items-center px-2 py-1 bg-gray-400 sticky top-0 z-10"
+                class="items-center px-2 py-[7px] bg-[#A59A91] sticky top-0 z-10"
             >
                 <button
-                    class="bg-gray-800 text-white px-3 py-1 rounded mr-2"
+                    class="absolute left-5 top-[50%] translate-y-[-50%] bg-[#5C5754] text-white px-3 py-1 rounded-[100px] mr-2"
                     @click="closePrivateChat"
                 >
                     返回
                 </button>
-                <p class="font-bold text-white mx-auto">
+                <p class="font-bold text-white">
                     {{ currentPrivateChat.sender_name }}
                 </p>
             </div>
@@ -198,7 +198,7 @@ onMounted(() => {
             <div class="px-2">
                 <p
                     v-if="!currentPrivateMessage.isHistory"
-                    class="text-sm text-gray-400 pb-1"
+                    class="text-sm text-[#7D523D] pb-1"
                 >
                     {{
                         currentPrivateMessage.isConfirm
@@ -230,11 +230,11 @@ onMounted(() => {
                                         : 'items-start'
                                 ]"
                             >
-                                <span class="text-xs text-white font-bold">
+                                <span class="text-xs text-[#333333] font-bold">
                                     {{ message.sender_name }}
                                 </span>
                                 <div
-                                    class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
+                                    class="bg-[#7F6A60] text-white rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
                                 >
                                     <span>
                                         {{ message.m }}
@@ -286,7 +286,7 @@ onMounted(() => {
                         </div>
 
                         <div
-                            class="text-[10px] mt-1 text-gray-400"
+                            class="text-[10px] mt-1 text-[#7D523D]"
                             :class="[
                                 isSelf(message) ? 'text-right' : 'text-left'
                             ]"
@@ -300,23 +300,20 @@ onMounted(() => {
                         currentPrivateMessage.isLeave &&
                         !currentPrivateMessage.isHistory
                     "
-                    class="text-sm text-gray-400"
+                    class="text-sm text-[#7D523D]"
                 >
                     對方已離開聊天室，對方不會再收到新訊息
                 </p>
                 <p
                     v-else-if="currentPrivateMessage.isHistory"
-                    class="text-sm text-gray-400 pb-1"
+                    class="text-sm text-[#7D523D] pb-1"
                 >
                     此為歷史訊息，無法繼續傳送新訊息
                 </p>
             </div>
 
             <!-- 私訊輸入 -->
-            <div
-                v-if="!currentPrivateMessage.isHistory"
-                class="mt-2 flex gap-2 input-box"
-            >
+            <div v-if="!currentPrivateMessage.isHistory" class="input-box">
                 <div class="input-area">
                     <input
                         v-if="!isMuted"
@@ -324,7 +321,6 @@ onMounted(() => {
                         maxlength="50"
                         type="text"
                         placeholder="輸入訊息..."
-                        class="flex-1 px-2 py-1 rounded border"
                         :disabled="
                             !chatStore.isConnected &&
                             (currentPrivateMessage.isHistory ||
@@ -336,7 +332,6 @@ onMounted(() => {
                         type="text"
                         v-else
                         :placeholder="errorMessage"
-                        class="flex-1 px-2 py-1 rounded border"
                         disabled
                     />
                     <button
@@ -355,11 +350,11 @@ onMounted(() => {
 
         <!-- 若未選擇對象，顯示私訊列表(陌生訊息 & 歷史私訊) -->
         <template v-else>
-            <div
-                class="chat-container relative text-white rounded overflow-y-auto"
-            >
+            <div class="chat-container relative text-white overflow-y-auto">
                 <div v-if="unknownMessagesList.length">
-                    <div class="font-bold py-1 text-white bg-green-400">
+                    <div
+                        class="font-bold py-2 text-white bg-[#00C66A] rounded-t-[8px]"
+                    >
                         未讀訊息
                     </div>
                     <div
@@ -371,10 +366,10 @@ onMounted(() => {
                         <div class="flex items-center">
                             <div class="flex-1">
                                 <div class="flex justify-between items-center">
-                                    <span class="font-medium">
+                                    <span class="font-medium text-[#333333]">
                                         {{ unknownMsg.sender_name }}
                                     </span>
-                                    <span class="text-sm text-gray-500">
+                                    <span class="text-sm text-[#7D523D]">
                                         {{
                                             format(
                                                 fromUnixTime(
@@ -391,23 +386,23 @@ onMounted(() => {
                 </div>
                 <div v-if="privateChannelList.length">
                     <div
-                        class="font-bold py-1 sticky top-0 text-stone-800 bg-gray-400"
+                        class="font-bold sticky top-0 text-white bg-[#A59A91] py-2"
                     >
                         歷史訊息
                     </div>
                     <div
                         v-for="(channelObj, idx) in privateChannelList"
                         :key="idx"
-                        class="border-b border-b-gray-200/50 cursor-pointer hover:bg-gray-400 p-2 rounded"
+                        class="cursor-pointer hover:bg-[#FFD2A3] p-2 rounded"
                         @click="openPrivateChat(channelObj)"
                     >
                         <div class="flex items-center">
                             <div class="flex-1">
                                 <div class="flex justify-between items-center">
-                                    <span class="font-medium">
+                                    <span class="font-medium text-[#333333]">
                                         {{ channelObj.sender_name }}
                                     </span>
-                                    <span class="text-sm text-gray-500">
+                                    <span class="text-sm text-[#7D523D]">
                                         {{
                                             format(
                                                 parseISO(channelObj.timstamp),
@@ -424,3 +419,9 @@ onMounted(() => {
         </template>
     </div>
 </template>
+<style scoped>
+.chating {
+    height: 93.6%;
+    max-height: calc(100vh - 300px);
+}
+</style>

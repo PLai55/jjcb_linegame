@@ -5,35 +5,31 @@ import PrivateChat from '@/components/play-now/chat/PrivateChat.vue';
 import PublicChat from '@/components/play-now/chat/PublicChat.vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { defineAsyncComponent, onMounted, ref } from 'vue';
-
+import { storeToRefs } from 'pinia';
+import NotificationDot from '@/components/play-now/NotificationDot.vue';
+import { useFriendStore } from '@/stores/useFriendStore';
 const props = defineProps({
     navigateToPage: Function,
     setReturnable: Function,
-    pageData: Object
+    pageData: Object,
+    activeTabProp: {
+        type: Number,
+        default: 0
+    }
 });
 
 const emit = defineEmits(['openPopupMidair', 'clearPageData']);
-
+const { newFriendList } = storeToRefs(useFriendStore());
 const tabs = ['公頻', '私訊', '好友'];
 // 啟動聊天 WebSocket
 const chatStore = useChatServiceStore();
 
-const activeTab = ref(0);
-const selectedPrivateChat = ref(null);
+const activeTab = ref(props.activeTabProp);
+const selectedPrivateChat = ref(props.pageData);
 
 const startPrivateChat = (user) => {
     selectedPrivateChat.value = user;
     activeTab.value = 1; // 切換到私訊頁
-};
-
-const showVIPInfo = () => {
-    emit(
-        'openPopupMidair',
-        'VIP',
-        defineAsyncComponent(
-            () => import('@/components/play-now/vip/VipInfo.vue')
-        )
-    );
 };
 
 async function connectToChat() {
@@ -56,10 +52,10 @@ onMounted(() => {
 </script>
 <template>
     <div
-        class="max-w-430 w-10/12 mx-auto flex flex-col items-center gap-y-2 h-full"
+        class="max-w-[450px] w-[90%] mx-auto flex flex-col items-center gap-y-3 h-full pt-3 relative"
     >
         <!-- 分頁切換按鈕 -->
-        <div class="tabs w-full flex mx-auto gap-3 text-sm mt-8">
+        <div class="tabs w-full flex mx-auto gap-3 text-sm">
             <button
                 v-for="(tab, index) in tabs"
                 :key="index"
@@ -68,13 +64,17 @@ onMounted(() => {
                 @click="activeTab = index"
             >
                 {{ tab }}
+                <NotificationDot
+                    v-if="newFriendList.length > 0 && tab === '好友'"
+                    class="-top-1 -right-1"
+                ></NotificationDot>
             </button>
         </div>
 
         <div v-if="activeTab !== 2" class="w-full flex justify-center">
             <span
                 v-if="chatStore.isConnected"
-                class="block w-full bg-white text-coffee p-2 rounded-lg"
+                class="block w-full bg-[#FFE7C4] text-[#333333] p-2 rounded-[8px] font-medium"
             >
                 已連線
             </span>
@@ -85,7 +85,7 @@ onMounted(() => {
                 <span class="text-red-500">連線失敗</span>
                 <button
                     type="button"
-                    class="bg-green-500 text-white rounded-lg p-1 absolute right-1"
+                    class="bg-green-500 text-white rounded-[100px] py-[5px] px-[10px] absolute right-1"
                     @click="connectToChat"
                 >
                     重新連線
@@ -111,7 +111,37 @@ onMounted(() => {
             :navigateToPage="props.navigateToPage"
             :setReturnable="props.setReturnable"
             @startPrivateChat="startPrivateChat"
-            @openPopupMidair="showVIPInfo"
+            :location="'chat'"
         />
     </div>
 </template>
+<style scoped>
+.tabs button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+
+    background-image: linear-gradient(to bottom, #c69f88, #b48069);
+    display: block;
+    padding: 10px 5px;
+    border-radius: 8px;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    box-shadow:
+        0 3px 5px 0 rgba(0, 0, 0, 0.32),
+        inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247);
+}
+
+.tabs button.active {
+    color: white;
+    background-image: linear-gradient(to bottom, #4c2615, #ac692e);
+    box-shadow:
+        inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
+        inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2),
+        0 3px 5px 0 rgba(0, 0, 0, 0.32);
+    background-color: #4b2b31;
+}
+</style>

@@ -4,16 +4,20 @@ import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import ClubDonateRecordPropup from '@/components/play-now/popup/club/ClubDonateRecordPropup.vue';
 import { useClipboard } from '@/composables/useClipboard';
 import { useDynamicPopup } from '@/composables/useDynamicPopup';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
-import { Files, Share2 } from 'lucide-vue-next';
+import { Club, Files, Share2 } from 'lucide-vue-next';
+import { noNeedApproveSwitch } from '@/api/club';
 import {
     computed,
     defineAsyncComponent,
     inject,
     markRaw,
     onMounted,
-    reactive
+    reactive,
+    ref,
+    toRaw
 } from 'vue';
 import ClubAssignAmountPropup from '../popup/club/ClubAssignAmountPropup.vue';
 import ClubCasboxAccess from '../popup/club/ClubCasboxAccess.vue';
@@ -24,12 +28,11 @@ import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
-
+const { showReminder } = useReminderPopup();
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
 const popupManager = inject('popupManager');
 const { navigateToPage, setReturnable } = popupManager;
-
 const clubInfo = reactive({
     id: null,
     cahbox: 0,
@@ -43,13 +46,33 @@ const clubInfo = reactive({
     level: 0,
     max_member_count: 0,
     member_count: 0,
-    name: ''
+    name: '',
+    noneed_approve: false
 });
+const isNoneedReviewe = ref(clubInfo.noneed_approve);
 
 const isLeader = computed(() => {
     return clubInfo.is_leader || clubInfo.is_vice_leader;
 });
 
+const noNeedApprovedTriger = async () => {
+    isNoneedReviewe.value = !isNoneedReviewe.value;
+    try {
+        const payload = {
+            club_id: clubInfo.id,
+            noneed_approve: isNoneedReviewe.value
+        };
+        const res = await noNeedApproveSwitch(payload);
+        const { code } = res.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('設定成功');
+        } else {
+            await showReminder('設定失敗');
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
 const shareClubInvite = async () => {
     try {
         const res = await inviteLink();
@@ -101,6 +124,7 @@ const getInfo = async () => {
         const { code, data } = resp.data;
         if (code === constant.ResponseCode.Success) {
             Object.assign(clubInfo, data);
+            isNoneedReviewe.value = clubInfo.noneed_approve;
         }
     } catch (error) {
         console.error('Error:', error);
@@ -153,6 +177,10 @@ const openGoldLog = () => {
     openPopup(ClubGoldLogPopup);
 };
 
+const openDonateLog = () => {
+    openPopup(ClubDonateRecordPropup);
+};
+
 onMounted(async () => {
     await getInfo();
     emit('componentLoaded');
@@ -160,30 +188,48 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto">
+    <div
+        class="-translate-y-8 px-6 h-80dvh pb-10 overflow-y-auto mx-auto my-club-display-area"
+    >
         <div class="flex flex-col items-center gap-y-4">
-            <div class="flex flex-col items-center gap-y-4 w-full">
+            <div class="flex flex-col items-center gap-y-4 w-full flex-wrap">
                 <ClubInfo :clubInfo="clubInfo">
                     <template v-if="clubInfo.is_leader" #inviteLink>
-                        <button
-                            class="flex h-fit w-fit text-[#fbc232] btn-share py-1.5 items-center px-1"
-                            @click="shareClubInvite"
-                        >
-                            <Share2 />
-                            <div class="text">產生邀請連結</div>
-                        </button>
+                        <div class="flex justify-between items-center">
+                            <button
+                                class="flex btn-share items-center"
+                                @click="shareClubInvite"
+                            >
+                                <Share2
+                                    :stroke-width="2"
+                                    :class="'text-white h-5 w-8'"
+                                />
+                                <div class="text">分享連結</div>
+                            </button>
+                            <!-- <div
+                                for="no-review-needed-switch"
+                                class="text-[#666666] no-review-needed-switch-area"
+                                @click="noNeedApprovedTriger"
+                            >
+                                <div
+                                    class="checked-sign"
+                                    v-if="isNoneedReviewe"
+                                ></div>
+                                <span>不需審查</span>
+                            </div> -->
+                        </div>
                     </template>
                     <template v-if="clubInfo.is_leader" #inviteCode>
                         <div
-                            class="flex flex-col items-start xs:flex-row w-full"
+                            class="flex flex-col items-start xs:flex-row text-[14px]"
                         >
-                            <span style="color: #fff8e2">公會邀請碼：</span>
+                            <span style="color: #333333">公會邀請碼：</span>
                             <div
-                                class="text-[#fbc232] flex items-center justify-between flex-1 gap-x-1"
+                                class="text-[#CA3045] flex items-center justify-start flex-1 font-bold"
                             >
                                 {{ clubInfo.code }}
                                 <Files
-                                    class="justify-self-end text-white cursor-pointer"
+                                    class="justify-self-end text-[#DE853C] cursor-pointer ml-2"
                                     :size="20"
                                     @click="copyToClipboard(clubInfo.code)"
                                 />
@@ -193,9 +239,11 @@ onMounted(async () => {
                 </ClubInfo>
 
                 <div
-                    class="w-full bg-white py-4 px-1 rounded-md flex justify-between items-center gap-4"
+                    class="club-info-board w-full bg-white flex justify-between items-center gap-4 club-intro-board"
                 >
-                    <p class="text-left font-bold break-words w-0 flex-1">
+                    <p
+                        class="text-left font-semibold break-words w-0 flex-1 text-[#666666] text-[15px]"
+                    >
                         {{ clubInfo.info }}
                     </p>
                     <ClubButton
@@ -205,20 +253,22 @@ onMounted(async () => {
                         @click="openEdit"
                     />
                 </div>
-                <div class="w-full bg-white p-2 rounded-xl">
+                <div class="w-full bg-white p-2 rounded-xl club-info-board">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center gap-3">
                             <img
-                                class="w-10"
+                                class="w-[2.5rem]"
                                 src="@/assets/images/play-now/icon_safebox.webp"
                                 alt=""
                             />
-                            <div class="flex flex-col items-start gap-y-2">
-                                <p class="text-sm text-yellow-400">
+                            <div class="flex flex-col items-start">
+                                <p
+                                    class="text-[15px] font-extrabold text-[#666666]"
+                                >
                                     公會金庫累積金幣
                                 </p>
                                 <p
-                                    class="text-left text-lg text-black font-bold"
+                                    class="text-left text-lg text-[#F16327] font-bold"
                                 >
                                     {{ formatWithCommas(clubInfo.cahbox, 2) }}
                                 </p>
@@ -249,7 +299,7 @@ onMounted(async () => {
                     </div>
                 </div>
                 <div
-                    class="w-full text-black bg-white py-4 px-1 rounded-xl mb-5"
+                    class="w-full text-[#666666] bg-white py-4 px-1 rounded-xl mb-5 club-info-board"
                 >
                     <div class="flex justify-between">
                         <div class="font-bold">會長</div>
@@ -274,44 +324,45 @@ onMounted(async () => {
                         </div>
                     </div>
                 </div>
-                <div
-                    class="flex flex-wrap justify-center items-center gap-2"
-                    :class="[isLeader ? 'flex-row' : 'flex-col']"
-                >
-                    <ClubButton
-                        text="會員列表"
-                        type="primary"
-                        size="md"
-                        @click="openMemberList"
-                    />
-                    <template v-if="isLeader">
+                <div class="w-full flex justify-center">
+                    <div
+                        class="club-btn-wrapper flex flex-wrap items-center gap-x-4 gap-y-3 flex-row justify-center"
+                    >
                         <ClubButton
-                            text="待審核列表"
+                            text="會員列表"
                             type="primary"
                             size="md"
-                            @click="openReviewList"
+                            @click="openMemberList"
                         />
-                        <ClubButton
-                            text="輸贏報表"
-                            type="secondary"
-                            size="md"
-                            @click="openWinLoseRepost"
-                        />
-                        <ClubButton
-                            text="金庫紀錄"
-                            type="secondary"
-                            size="md"
-                            @click="openGoldLog"
-                        />
-                    </template>
-                    <template v-else>
-                        <ClubButton
-                            text="捐獻紀錄"
-                            type="secondary"
-                            size="md"
-                            @click="openPopup(ClubDonateRecordPropup)"
-                        />
-                    </template>
+                        <template v-if="isLeader">
+                            <ClubButton
+                                text="待審核列表"
+                                type="primary"
+                                size="md"
+                                @click="openReviewList"
+                            />
+                            <ClubButton
+                                text="輸贏報表"
+                                type="secondary"
+                                size="md"
+                                @click="openWinLoseRepost"
+                            />
+                            <ClubButton
+                                text="金庫紀錄"
+                                type="secondary"
+                                size="md"
+                                @click="openGoldLog"
+                            />
+                        </template>
+                        <template v-else>
+                            <ClubButton
+                                text="捐獻紀錄"
+                                type="secondary"
+                                size="md"
+                                @click="openDonateLog"
+                            />
+                        </template>
+                    </div>
                 </div>
             </div>
         </div>
@@ -319,6 +370,19 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.my-club-display-area {
+    max-height: calc(100vh - 190px);
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
 .gradient-divider-text {
     position: relative;
     z-index: 5;
@@ -445,32 +509,44 @@ onMounted(async () => {
     position: relative;
     flex-direction: row;
     border-radius: 28px;
-    background-image: linear-gradient(90deg, #ad3757, #bd5079);
+    background-image: linear-gradient(to bottom, #de853c, #982300);
     white-space: nowrap;
-
-    &::after {
-        content: '';
-        display: block;
-        position: absolute;
-        width: 100%;
-        height: 90%;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        border: #f4b63f 1px solid;
-        border-radius: 28px;
-    }
-
+    width: 50%;
+    max-width: 120px;
+    padding: 8px;
     .text {
-        width: 100%;
-        height: 100%;
-        color: #fbc232;
-        border-radius: 100px;
+        font-size: 14px;
+        color: #ffffff;
         display: flex;
         font-weight: 800;
         justify-content: center;
         align-items: center;
         flex-direction: row;
+    }
+}
+
+.no-review-needed-switch-area {
+    cursor: pointer;
+    position: relative;
+    &::after {
+        width: 15px;
+        height: 15px;
+        border: 1px solid #666666;
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -18px;
+        transform: translateY(-50%);
+    }
+    .checked-sign {
+        position: absolute;
+        top: 0px;
+        left: -18px;
+        height: 10px;
+        width: 20px;
+        border-left: 3px solid #09ac00;
+        border-bottom: 3px solid #09ac00;
+        transform: rotate(-45deg);
     }
 }
 .account-info-box {

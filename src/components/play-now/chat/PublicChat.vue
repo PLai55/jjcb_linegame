@@ -2,7 +2,7 @@
 import { useChatUtils } from '@/composables/useChatUtils';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
+import { computed, onMounted, ref, useTemplateRef, watch, nextTick } from 'vue';
 
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
@@ -17,7 +17,12 @@ const { isMuted, errorMessage, isFirstLoad, isConnected } =
     storeToRefs(chatStore);
 const { scrollToBottom, isSelf } = useChatUtils();
 const { getAvatar } = useAvatarStore();
-const { isAlreadyFriend, addFriend } = useFriendStore();
+const {
+    isAlreadyFriend,
+    addFriend,
+    isWaitToBeConfirmFriend,
+    isWaitConfirmFriend
+} = useFriendStore();
 const messagesContainerRef = useTemplateRef('messagesContainerRef');
 const newMessage = ref('');
 const showFriendPopup = ref(false);
@@ -47,6 +52,15 @@ const sendPublicMessage = () => {
     };
     chatStore.sendMessage(payload);
     newMessage.value = '';
+};
+
+const isAddableFriend = (id) => {
+    return (
+        !isAlreadyFriend(id) &&
+        !isWaitToBeConfirmFriend(id) &&
+        !isWaitConfirmFriend(id) &&
+        isEnabledPrivateMessage.value
+    );
 };
 
 const showUserOptions = (index) => {
@@ -117,6 +131,11 @@ watch(
 
 onMounted(async () => {
     scrollToBottom(messagesContainerRef.value);
+    await nextTick();
+    const chatContainer = document.querySelector('.chat-container ');
+    chatContainer.addEventListener('scroll', () => {
+        showFriendPopup.value = false;
+    });
 });
 </script>
 <template>
@@ -125,13 +144,13 @@ onMounted(async () => {
 
         <div
             ref="messagesContainerRef"
-            class="chat-container p-3"
+            class="chat-container p-3 overflow-auto"
             @click="closeUserOptions"
         >
             <div
                 v-for="(message, index) in publicMessages"
                 :key="`msgIndex__${index}`"
-                class="message-wrapper flex-col"
+                class="message-wrapper flex-col p-1"
                 :class="{
                     'justify-end': isSelf(message)
                 }"
@@ -152,11 +171,11 @@ onMounted(async () => {
                                 isSelf(message) ? 'items-end' : 'items-start'
                             ]"
                         >
-                            <span class="text-xs text-white font-bold">
+                            <span class="text-xs text-[#333333] font-[400]">
                                 {{ message.sender_name }}
                             </span>
                             <div
-                                class="bg-[#e5ebff] text-coffee rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
+                                class="bg-[#7F6A60] text-white rounded-xl py-1.5 px-2.5 max-w-60 break-all text-left"
                             >
                                 <span class="">
                                     {{ message.m }}
@@ -195,21 +214,19 @@ onMounted(async () => {
                                     :style="popupPosition"
                                 >
                                     <button
-                                        class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
-                                        @click="startPrivateChat(message)"
-                                    >
-                                        私訊
-                                    </button>
-                                    <button
                                         v-if="
-                                            !isAlreadyFriend(
-                                                message.sender_id
-                                            ) && isEnabledPrivateMessage
+                                            isAddableFriend(message.sender_id)
                                         "
-                                        class="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded"
+                                        class="w-[60px] px-2 py-2 text-sm hover:bg-[#E36D3A] bg-[#A07A6A] absolute -bottom-[4.5rem] text-white left-0 rounded-[8px]"
                                         @click="addFriend(message)"
                                     >
                                         加好友
+                                    </button>
+                                    <button
+                                        class="w-[60px] px-2 py-2 text-sm bg-[#A07A6A] hover:bg-[#E36D3A] absolute top-[100%] left-0 text-white rounded-[8px]"
+                                        @click="startPrivateChat(message)"
+                                    >
+                                        私訊
                                     </button>
                                 </div>
                             </Teleport>
@@ -217,7 +234,7 @@ onMounted(async () => {
                     </div>
 
                     <div
-                        class="text-[10px] mt-1 text-gray-400"
+                        class="text-[10px] mt-1 text-[#7D523D]"
                         :class="[isSelf(message) ? 'text-right' : 'text-left']"
                     >
                         {{ new Date(message.timstamp).toLocaleString() }}
@@ -234,7 +251,6 @@ onMounted(async () => {
                     v-model="newMessage"
                     type="text"
                     placeholder="輸入訊息..."
-                    class="flex-1 px-2 py-1 rounded border"
                     maxlength="50"
                     :disabled="!chatStore.isConnected"
                     @keyup.enter="sendPublicMessage"
@@ -242,7 +258,6 @@ onMounted(async () => {
                 <input
                     type="text"
                     v-else
-                    class="flex-1 px-2 py-1 rounded border"
                     disabled
                     :placeholder="errorMessage"
                 />
@@ -258,4 +273,3 @@ onMounted(async () => {
         </div>
     </div>
 </template>
-<style scoped></style>

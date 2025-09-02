@@ -41,6 +41,11 @@ const popupTitle = computed(() => {
     return '金庫存取';
 });
 
+const handleGoPrevious = () => {
+    step.value = 1;
+    amount.value = 0;
+};
+
 const validate = async () => {
     if (amount.value <= 0) {
         const type = currentTab.value === 'withdraw' ? '提領' : '存入';
@@ -122,27 +127,24 @@ watch(
 <template>
     <BasePopup :title="popupTitle" v-model="isOpen">
         <template #content>
-            <div class="px-4">
+            <div class="min-[400px]:px-4">
                 <!-- Header -->
-                <div v-if="step === 1" class="flex gap-4 mb-4 justify-center">
+                <div
+                    v-if="step === 1"
+                    class="flex px-10 mb-4 justify-center gap-x-5"
+                >
                     <button
                         :class="
-                            currentTab === 'withdraw'
-                                ? 'bg-[#3E3543] btn-bubble-active'
-                                : 'bg-[#8B60A6] btn-bubble'
+                            currentTab === 'withdraw' ? 'actived' : 'normal'
                         "
-                        class="px-2.5 py-2 rounded-[100px] w-1/2 text-white"
+                        class="px-2 py-1 rounded-[100px] w-[40%] text-white withdraw-btn"
                         @click="currentTab = 'withdraw'"
                     >
                         提領
                     </button>
                     <button
-                        :class="
-                            currentTab === 'deposit'
-                                ? 'bg-[#3E3543] btn-bubble-active '
-                                : 'bg-[#8B60A6] btn-bubble'
-                        "
-                        class="px-2.5 py-2 rounded-[100px] w-1/2 text-white"
+                        :class="currentTab === 'deposit' ? 'actived' : 'normal'"
+                        class="px-2.5 py-2 rounded-[100px] w-[40%] text-white deposit-btn"
                         @click="currentTab = 'deposit'"
                     >
                         存入
@@ -152,7 +154,7 @@ watch(
                 <!-- 提領 -->
                 <div
                     v-if="currentTab === 'withdraw'"
-                    class="flex flex-col gap-2 pb-4"
+                    class="flex flex-col gap-4 px-4"
                 >
                     <template v-if="step === 1">
                         <AmountChange
@@ -174,9 +176,9 @@ watch(
                                 />
                             </template>
                         </DecimalInput>
-                        <div class="flex justify-center">
+                        <div class="flex justify-center mb-4">
                             <ClubButton
-                                type="primary"
+                                type="confirm"
                                 text="確定"
                                 size="sm"
                                 @click="goNext"
@@ -193,12 +195,10 @@ watch(
                                     constant.ClubOperateType.Withdraw
                                 "
                             />
-                            <p class="text-white text-center">
-                                請確定提領金額
-                                <br />
-                                是否正確
+                            <p class="text-[#666666] text-center">
+                                請確定提領金額是否正確
                             </p>
-                            <div class="flex justify-between gap-x-4">
+                            <div class="flex justify-center gap-x-11">
                                 <IntervalButton
                                     @submit="
                                         operateCashbox(
@@ -207,10 +207,10 @@ watch(
                                     "
                                 />
                                 <ClubButton
-                                    type="secondary"
+                                    type="delete"
                                     text="取消"
                                     size="sm"
-                                    @click="step = 1"
+                                    @click="handleGoPrevious"
                                 />
                             </div>
                         </div>
@@ -220,7 +220,7 @@ watch(
                 <!-- 存入 -->
                 <div v-else>
                     <template v-if="step === 1">
-                        <div class="flex flex-col gap-y-4 pb-4">
+                        <div class="flex flex-col gap-y-4 pb-4 px-4">
                             <AmountChange
                                 :cashbox="props.cashbox"
                                 :change-amount="amount"
@@ -229,7 +229,7 @@ watch(
                             />
                             <DecimalInput
                                 v-model="amount"
-                                placeholder="請輸入提領金額"
+                                placeholder="請輸入存入金額"
                                 type="number"
                                 min="0"
                             >
@@ -242,7 +242,7 @@ watch(
                             </DecimalInput>
                             <div class="flex justify-center">
                                 <ClubButton
-                                    type="primary"
+                                    type="confirm"
                                     text="確定"
                                     size="sm"
                                     @click="goNext"
@@ -258,12 +258,10 @@ watch(
                                 :is-confirm="true"
                                 :operate-type="constant.ClubOperateType.Deposit"
                             />
-                            <p class="text-center text-white">
-                                請確定存入金額
-                                <br />
-                                是否正確
+                            <p class="text-center text-[#666666]">
+                                請確定存入金額 是否正確
                             </p>
-                            <div class="flex justify-between gap-x-4">
+                            <div class="flex justify-center gap-x-11">
                                 <IntervalButton
                                     @submit="
                                         operateCashbox(
@@ -272,10 +270,10 @@ watch(
                                     "
                                 />
                                 <ClubButton
-                                    type="secondary"
+                                    type="delete"
                                     text="取消"
                                     size="sm"
-                                    @click="step = 1"
+                                    @click="handleGoPrevious"
                                 />
                             </div>
                         </div>
@@ -287,14 +285,23 @@ watch(
 </template>
 
 <style scoped>
-.btn-bubble {
-    box-shadow:
-        inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247),
-        inset -2px -2px 1px 0 #68343f;
+.normal,
+.actived {
+    border-radius: 8px;
+    display: inline-block;
+    width: 150px;
+    padding: 8px 10px;
+    box-shadow: 0 3px 5px 0 rgba(0, 0, 0, 0.32);
+}
+.normal {
+    background-image: linear-gradient(to bottom, #c69f88, #b48069);
+    display: block;
+    border-radius: 8px;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
 }
 
-.btn-bubble-active {
-    box-shadow: -2px -2px 4px 0px rgba(198, 198, 198, 0.25) inset;
-    box-shadow: 2px 2px 4px 0px rgba(0, 0, 0, 0.25) inset;
+.actived {
+    background-image: linear-gradient(to bottom, #4c2615, #ac692e);
 }
 </style>

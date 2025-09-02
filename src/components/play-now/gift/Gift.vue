@@ -42,7 +42,7 @@ watch(
 </script>
 <template>
     <div class="w-full h-full content-wrapper">
-        <div class="tabs w-4/5 text-sm flex gap-x-1 mb-4 mx-auto">
+        <div class="tabs w-[90%] text-sm flex gap-4 mb-4 mx-auto">
             <button
                 v-for="(tab, index) in ['贈禮', '贈禮中心', '收禮中心']"
                 :key="index"
@@ -52,16 +52,16 @@ watch(
                 {{ tab }}
                 <NotificationDot
                     v-if="tab == '贈禮中心' && officialProfile.isExpiredGift"
-                    class="top-0 right-0"
+                    class="-top-[0.2rem] -right-1"
                 />
                 <NotificationDot
                     v-if="tab == '收禮中心' && officialProfile.isReceviedGift"
-                    class="top-0 right-0"
+                    class="-top-[0.2rem] -right-1"
                 />
             </button>
         </div>
 
-        <div class="px-3">
+        <div class="giftInfoArea px-3">
             <SendGift
                 v-if="activeTab === 0"
                 :navigateToPage="props.navigateToPage"
@@ -84,43 +84,48 @@ watch(
     width: 100%;
     height: 100%;
     position: relative;
-    padding: 24px 0 32px 0;
-
-    /* .tabs {
-        width: 100%;
-        display: flex;
-        gap: 12px;
-        margin-bottom: 16px;
-        position: absolute;
-        top: 0;
-        left: 10%;
-        width: 80%;
-        font-size: 14px;
-    } */
+    padding-top: 10px;
 
     .tabs button {
         flex: 1;
         padding: 8px;
         border: none;
-        border-radius: 40px;
+        border-radius: 8px;
         color: white;
         cursor: pointer;
 
-        -webkit-backdrop-filter: blur(1px);
-        backdrop-filter: blur(1px);
+        background-image: linear-gradient(to bottom, #c69f88, #b48069);
+        display: block;
+        padding: 10px 5px;
+        border-radius: 8px;
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
         box-shadow:
-            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.147),
-            inset -2px -2px 1px 0 #68343f;
-        background-color: #a55365;
+            0 3px 5px 0 rgba(0, 0, 0, 0.32),
+            inset 2px 2px 1px 0 rgba(255, 255, 255, 0.247);
     }
 
     .tabs button.active {
         color: white;
-
+        background-image: linear-gradient(to bottom, #4c2615, #ac692e);
         box-shadow:
             inset 2px 2px 2px 0 rgba(0, 0, 0, 0.167),
-            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2);
+            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.2),
+            0 3px 5px 0 rgba(0, 0, 0, 0.32);
         background-color: #4b2b31;
+    }
+
+    .giftInfoArea {
+        /* 隱藏滾動條但保持滾動功能 */
+        scrollbar-width: none;
+        /* Firefox */
+        -ms-overflow-style: none;
+
+        /* IE and Edge */
+        &::-webkit-scrollbar {
+            display: none;
+            /* Chrome, Safari and Opera */
+        }
     }
 }
 </style>

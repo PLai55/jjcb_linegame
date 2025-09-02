@@ -58,7 +58,7 @@ const updateClubIntro = async () => {
 </script>
 
 <template>
-    <BasePopup :title="'編輯公會簡介'" v-model="isOpen" @close="isOpen = false">
+    <BasePopup :title="'編輯簡介'" v-model="isOpen" @close="isOpen = false">
         <template #content>
             <div class="flex flex-col items-center gap-y-4 pb-4">
                 <div class="flex justify-center relative">
@@ -69,16 +69,16 @@ const updateClubIntro = async () => {
                         rows="5"
                         cols="30"
                         maxlength="50"
-                        class="p-2 rounded-lg resize-none"
+                        class="p-2 rounded-lg resize-none club-info-board focus:outline-[#F16327]"
                     ></textarea>
                     <X
-                        class="absolute text-white bg-[#6C727F] rounded-full right-2 top-2 cursor-pointer"
+                        class="absolute text-white bg-[#999999] rounded-full right-2 top-2 cursor-pointer"
                         @click="introInput = ''"
                     />
                 </div>
-                <div class="text-center text-white">最多50個中文字</div>
+                <div class="text-center text-[#666666]">最多50個中文字</div>
                 <ClubButton
-                    type="primary"
+                    type="confirm"
                     text="確定"
                     size="md"
                     class="text-center"
@@ -88,3 +88,8 @@ const updateClubIntro = async () => {
         </template>
     </BasePopup>
 </template>
+<style scoped>
+.club-info-board {
+    padding: 10px 25px 10px 20px;
+}
+</style>

@@ -25,7 +25,6 @@ const selectedMenu = ref(0);
 const selectMenu = (index) => {
     selectedMenu.value = index;
 };
-
 const handleClick = (item) => {
     if (item.event_link) {
         window.open(item.event_link, '_blank');
@@ -91,8 +90,11 @@ onMounted(async () => {
 
 <template>
     <!-- 活動 -->
-    <div class="max-w-[430px] w-full h-full content-wrapper">
-        <div v-if="activeTab === 0" class="promotions content overflow-y-auto">
+    <div class="max-w-[430px] w-full h-full content-wrapper mx-auto">
+        <div
+            v-if="activeTab === 0"
+            class="promotions content overflow-y-auto max-h-[70vh]"
+        >
             <ul class="promotions-list">
                 <li
                     class="card"
@@ -101,6 +103,7 @@ onMounted(async () => {
                 >
                     <div @click="handleClick(item)">
                         <img
+                            class="rounded-[8px]"
                             :src="item.event_pic"
                             :alt="item.name"
                             @error="$event.target.style.display = 'none'"
@@ -118,9 +121,9 @@ onMounted(async () => {
         <!-- 公告 -->
         <div
             v-if="activeTab === 1"
-            class="flex flex-row items-start justify-between bulletin content"
+            class="flex flex-row items-center justify-between bulletin content"
         >
-            <div class="menu-left">
+            <div class="menu-left w-[35%]">
                 <div
                     v-for="(item, index) in announcementsList"
                     :key="index"
@@ -128,10 +131,9 @@ onMounted(async () => {
                     @click="selectMenu(index)"
                 >
                     <div
-                        class="text"
+                        class="text text-[15px]"
                         :class="{
-                            ' text-yellow-400 font-semibold text-shadow-md':
-                                index === selectedMenu
+                            ' text-black font-semibold': index === selectedMenu
                         }"
                     >
                         {{ item.title }}
@@ -139,7 +141,7 @@ onMounted(async () => {
                 </div>
             </div>
             <div
-                class="flex-1 text-white text-left px-2 overflow-y-auto h-full"
+                class="flex-1 text-[#7D523D] text-left overflow-y-auto h-full px-1 min-[500px]:px-0"
                 v-if="
                     announcementsList.length && announcementsList[selectedMenu]
                 "
@@ -154,16 +156,29 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.promotions {
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
 .content-wrapper {
     padding-left: 16px;
     padding-right: 16px;
 
     .promotions-list {
+        margin: 0 auto;
         width: 100%;
+        padding: 0 5%;
 
         .card {
-            background-color: rgba(0, 27, 59, 0.3);
-            height: 164px;
+            min-width: 250px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -187,7 +202,6 @@ onMounted(async () => {
                     color: #ffffff;
                     font-size: 18px;
                     font-weight: 800;
-                    text-shadow: none;
                     text-align: left;
                     line-height: 1;
                     margin: 0;
@@ -242,33 +256,25 @@ onMounted(async () => {
 
     .bulletin {
         .menu-left {
-            width: 35%;
+            width: 40%;
+            margin-top: 30px;
             height: 100%;
-            padding: 8px 8px 48px 8px;
             font-size: 12px;
             color: #ffffff;
             line-height: 18px;
             overflow-y: auto;
 
             div {
-                padding: 8px;
                 min-height: 48px;
                 display: flex;
-                justify-content: flex-start;
+                justify-content: center;
                 align-items: center;
                 flex-direction: row;
             }
 
             .active {
                 color: #ffffff;
-                font-weight: 800;
-                font-stretch: 90%;
-                border-radius: 8px;
-                -webkit-backdrop-filter: blur(2px);
-                backdrop-filter: blur(2px);
-                box-shadow:
-                    inset 0px 0px 8px 0 rgb(255, 209, 209),
-                    inset 0px 0px 5px 0 rgb(255, 255, 255);
+                font-weight: 400;
             }
         }
 
@@ -278,7 +284,8 @@ onMounted(async () => {
             text-align: left;
 
             .text {
-                color: #ffffff;
+                color: #000;
+                font-size: 20px;
             }
         }
     }
@@ -288,7 +295,6 @@ onMounted(async () => {
         font-weight: normal;
         margin-top: 0px;
         margin-bottom: 0px;
-        text-shadow: none;
     }
 
     :deep(p) {
@@ -296,26 +302,6 @@ onMounted(async () => {
         margin-bottom: 4px;
         min-height: 4px;
         word-break: break-word;
-        text-shadow: none;
     }
-}
-/* 滾動條 */
-::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
-}
-
-::-webkit-scrollbar-thumb {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.5);
-    border-radius: 5px;
-}
-
-::-webkit-scrollbar-track:hover {
-    background: rgba(0, 0, 0, 0.2);
 }
 </style>

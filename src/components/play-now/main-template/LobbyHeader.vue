@@ -5,8 +5,7 @@ import { useLocalStorage } from '@/composables/useLocalStorage';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMPlay, BGMStop, isBGMPlaying } from '@/utils/bgmManager';
-import { useGameManagement } from '@/composables/useGameManagement';
-import { usePopupManager } from '@/composables/usePopupManager';
+
 import {
     defaultInit,
     isSoundsOpen,
@@ -26,11 +25,12 @@ import {
 } from 'vue';
 import Wallet from './Wallet.vue';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
+import { useFriendStore } from '@/stores/useFriendStore';
 
 const { fetchAvatarList, getAvatar } = useAvatarStore();
 
-const { goBack } = useGameManagement();
 const { hasNewMail } = storeToRefs(useUserInfoStore());
+const { newFriendList } = storeToRefs(useFriendStore());
 const { openPopup } = useDynamicPopup();
 // 使用統一的 popup 管理
 const popupManager = inject('popupManager');
@@ -83,10 +83,15 @@ function openTopup() {
 }
 
 const openSetting = () => {
-    popupManager.openPopupMidair(
-        '設定',
-        defineAsyncComponent(() => import('@/components/play-now/Setting.vue'))
-    );
+    popupManager.openPopup({
+        content: markRaw(
+            defineAsyncComponent(
+                () => import('@/components/play-now/Setting.vue')
+            )
+        ),
+        title: '設定',
+        defaultActiveIndex: 0
+    });
 };
 
 const openVIP = () => {
@@ -199,7 +204,10 @@ onMounted(async () => {
                     class="w-10 h-10 border-4 border-[#A47B6A] rounded-full cursor-pointer"
                     @click="openMyProfile"
                 />
-                <NotificationDot v-if="hasNewMail" class="top-0 left-0" />
+                <NotificationDot
+                    v-if="hasNewMail || newFriendList.length !== 0"
+                    class="top-0 left-0"
+                />
                 <div class="flex flex-col">
                     <div class="text-sm font-medium tracking-widest">
                         {{ officialProfile.nickName }}

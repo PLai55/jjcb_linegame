@@ -1,10 +1,12 @@
 <script setup>
 import { formatWithCommas } from '@/utils/common';
-import { ref, watch } from 'vue';
+import { ref, watch, useAttrs } from 'vue';
 
 const model = defineModel();
+const attrs = useAttrs();
 const isExternalUpdate = ref(false);
-const inputValue = ref('0');
+const inputValue = ref(attrs.placeholder);
+const isPlaceholder = ref(true);
 
 function cut2Decimal(val) {
     // 移除非數字與小數點
@@ -34,6 +36,13 @@ watch(model, (val) => {
     }
 });
 
+watch(
+    () => inputValue.value,
+    (val) => {
+        isPlaceholder.value = val === attrs.placeholder;
+    }
+);
+
 // 處理使用者輸入時，只允許小數兩位
 const handleInput = (e) => {
     isExternalUpdate.value = false;
@@ -47,7 +56,7 @@ const handleInput = (e) => {
 const handleBlur = () => {
     isExternalUpdate.value = true;
     if (inputValue.value === '' || isNaN(Number(inputValue.value))) {
-        inputValue.value = '';
+        inputValue.value = attrs.placeholder;
     } else {
         inputValue.value = formatWithCommas(cut2Decimal(inputValue.value), 2);
     }
@@ -62,7 +71,11 @@ const handleBlur = () => {
                 :value="inputValue"
                 @input="handleInput"
                 @blur="handleBlur"
-                class="w-full rounded-lg py-2 px-4"
+                class="w-full py-2 px-4 rounded-[100px] border-[#8C533A] border focus:outline-[#F16327] text-[#333333] pr-8"
+                :class="{
+                    'text-[#333333]': !isPlaceholder,
+                    'text-[#999999]': isPlaceholder
+                }"
                 inputmode="numeric"
             />
             <input

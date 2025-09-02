@@ -8,8 +8,9 @@ import { formatWithCommas } from '@/utils/common';
 import { checkDate } from '@/utils/time';
 import { endOfDay, format, startOfDay } from 'date-fns';
 import { X } from 'lucide-vue-next';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch, defineModel } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
+import { title } from 'vue-carousel-3d';
 
 const props = defineProps({
     clubInfo: {
@@ -17,7 +18,6 @@ const props = defineProps({
         required: true
     }
 });
-
 const { showReminder } = useReminderPopup();
 
 const tableTh = ['會員暱稱', '押注金額', '輸贏金額', '打賞金額'];
@@ -139,9 +139,10 @@ const searchSubClub = async () => {
     }
 };
 
-const openWinLoseTips = () => {
+const openWinLoseTips = async () => {
     showReminder(
-        '輸贏報表統計方式：<br>僅會計算會員加入公會後的遊玩紀錄<br>取加入時間的整點做為時間點<br><br>例：會員A於2025/05/05 13:14 加入公會<br>會從2025/05/05 13:15開始計算<br>該會員在2025/05/05 13:15之前的<br>遊玩紀錄皆不會被統計到輸贏報表內'
+        '輸贏報表統計方式：<br>僅會計算會員加入公會後的遊玩紀錄<br>取加入時間的整點做為時間點<br><br>例：會員A於2025/05/05 13:14 加入公會<br>會從2025/05/05 13:15開始計算<br>該會員在2025/05/05 13:15之前的<br>遊玩紀錄皆不會被統計到輸贏報表內',
+        { title: '溫馨提醒' }
     );
 };
 watch(
@@ -155,7 +156,7 @@ watch(
 </script>
 
 <template>
-    <BasePopup :title="'輸贏報表'">
+    <BasePopup :title="'輸贏報表'" :with-close-UI="true">
         <template #icon>
             <img
                 src="@/assets/images/play-now/tips.webp"
@@ -172,28 +173,29 @@ watch(
                 />
                 <template v-if="activeTab === 1">
                     <div
-                        class="max-w-430 flex gap-x-2 items-center justify-center"
+                        class="max-w-430 flex gap-x-1 items-center justify-between flex-wrap mt-1 min-[400px]:justify-center min-[400px]:gap-x-2"
                     >
-                        <div class="relative">
+                        <div class="relative w-[45%]">
                             <input
                                 v-model="nicknameInput"
                                 type="text"
                                 placeholder="請輸入會員暱稱"
-                                class="h-8 rounded-lg pl-2 w-full"
+                                class="h-8 p-2 pl-3 w-full rounded-full border border-[#8C533A] placeholder:text-sm focus:outline-[#F16327]"
                             />
                             <X
-                                class="absolute text-white bg-[#6C727F] rounded-full right-2 top-1 cursor-pointer"
+                                v-if="nicknameInput.length !== 0"
+                                class="absolute text-white bg-[#999999] rounded-full right-2 top-[50%] -translate-y-[50%] cursor-pointer w-[20px] h-[20px]"
                                 @click="nicknameInput = ''"
                             />
                         </div>
                         <ClubButton
-                            type="primary"
+                            type="confirm"
                             text="查詢"
                             class="w-fit text-nowrap"
                             @click="searchRecords"
                         />
                         <ClubButton
-                            type="secondary"
+                            type="primary"
                             text="附屬公會"
                             class="w-fit text-nowrap"
                             @click="activeTab = 2"
@@ -201,41 +203,46 @@ watch(
                     </div>
                 </template>
                 <template v-else>
-                    <div class="flex gap-x-1 items-center justify-between">
-                        <div class="relative">
+                    <div
+                        class="max-w-450 flex gap-x-1 items-center justify-between flex-wrap mt-1 min-[400px]:justify-center min-[400px]:gap-x-2"
+                    >
+                        <div class="relative w-[45%]">
                             <input
                                 v-model="clubNameInput"
                                 type="text"
                                 placeholder="請輸入公會名"
-                                class="h-8 rounded-lg pl-2 w-full"
+                                class="h-8 p-2 pl-3 w-full rounded-full border border-[#8C533A] placeholder:text-sm focus:outline-[#F16327]"
                             />
                             <X
-                                class="absolute text-white bg-[#6C727F] rounded-full right-2 top-1 cursor-pointer"
+                                v-if="clubNameInput.length !== 0"
+                                class="absolute text-white bg-[#999999] rounded-full right-2 top-[50%] -translate-y-[50%] cursor-pointer w-[20px] h-[20px]"
                                 @click="clubNameInput = ''"
                             />
                         </div>
                         <ClubButton
-                            type="primary"
+                            type="confirm"
                             text="查詢"
                             class="w-fit text-nowrap"
                             @click="searchSubClub"
                         />
                         <ClubButton
-                            type="secondary"
+                            type="primary"
                             text="回上一層"
                             class="w-fit text-nowrap"
                             @click="activeTab = 1"
                         />
                     </div>
                 </template>
-                <div class="h-80 overflow-auto">
-                    <div class="overflow-x-auto min-w-full">
+                <div>
+                    <div
+                        class="overflow-scroll report-display-area mt-2 scroll-smooth max-w-[400px] mx-auto"
+                    >
                         <!-- 輸贏報表 -->
                         <table
                             v-if="activeTab === 1"
-                            class="w-full table-auto border border-gray-300 text-center text-white"
+                            class="w-full mx-auto my-2 table-auto border border-gray-300 text-center text-white px-2"
                         >
-                            <thead class="bg-[#C1AB9C] sticky top-0">
+                            <thead class="bg-[#C1AB9C] sticky -top-[1px]">
                                 <tr>
                                     <th
                                         v-for="(th, index) in tableTh"
@@ -295,9 +302,9 @@ watch(
                         <!-- 附屬公會 -->
                         <table
                             v-else-if="subClubs.length > 0"
-                            class="w-full table-auto border border-gray-300 text-center text-white"
+                            class="w-full mx-auto my-2 table-auto border border-gray-300 text-center text-white px-2 min-w-[400px]"
                         >
-                            <thead class="bg-[#C1AB9C] sticky top-0">
+                            <thead class="bg-[#C1AB9C] sticky -top-[1px]">
                                 <tr>
                                     <th
                                         v-for="(th, index) in subTableTh"
@@ -355,7 +362,7 @@ watch(
                         </table>
                         <div
                             v-else
-                            class="text-black text-center py-4 bg-white"
+                            class="text-center mt-2 absolute top-{50%] left-[50%] translate-x-[-50%] translate-y-[50%]"
                         >
                             無附屬公會資料
                         </div>
@@ -365,3 +372,16 @@ watch(
         </template>
     </BasePopup>
 </template>
+
+<style scoped>
+.report-display-area {
+    max-height: calc(100vh - 280px);
+    overflow: auto;
+}
+
+@media screen and (max-width: 400px) {
+    .report-display-area {
+        max-height: calc(100vh - 350px);
+    }
+}
+</style>

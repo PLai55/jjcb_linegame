@@ -288,7 +288,7 @@ onMounted(async () => {
 
 <template>
     <div
-        class="w-full mx-auto h-70dvh text-white text-[13px] flex flex-col gap-1 overflow-y-scroll pb-24"
+        class="gift-info-board w-full mx-auto text-[#7D523D] font-medium text-[14px] flex flex-col gap-1 overflow-auto pb-22 py-2 px-3"
         @click="isShowFriendList = false"
     >
         <div class="element">
@@ -297,25 +297,31 @@ onMounted(async () => {
                 v-if="
                     approvedOnlyFriendList && approvedOnlyFriendList.length > 0
                 "
-                class="relative p-2 rounded-md flex items-center cursor-pointer bg-chocolateWine outline outline-1 outline-rosewood"
+                class="relative p-1 rounded-md flex items-center cursor-pointer bg-white outline outline-1 outline-[#C59D87]"
                 @click.stop="isShowFriendList = !isShowFriendList"
             >
-                <span class="text-gray-300 flex-1">
+                <span class="text-[#7D523D] flex-1">
                     {{ !reciver ? '請選擇好友' : reciver.friend_nickname }}
                 </span>
-                <ChevronDown v-show="!isShowFriendList" class="w-6 h-6" />
-                <ChevronUp v-show="isShowFriendList" class="w-6 h-6" />
+                <ChevronDown
+                    v-show="!isShowFriendList"
+                    class="w-6 h-6 text-[#B48069]"
+                />
+                <ChevronUp
+                    v-show="isShowFriendList"
+                    class="w-6 h-6 text-[#B48069]"
+                />
 
                 <div>
                     <ul
                         v-show="isShowFriendList"
-                        class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden outline-1 outline-rosewood"
-                        style="outline: 1px solid #80496a"
+                        class="absolute left-1/2 top-full -translate-x-1/2 flex flex-col w-full rounded-md overflow-hidden border-[#C59D87]"
+                        style="border: 1px solid #c59d87"
                     >
                         <li
                             v-for="f in approvedOnlyFriendList"
                             :key="f.user_seq_id"
-                            class="bg-gray-300 text-coffee w-full cursor-pointer py-2 border-b border-b-gray-500 hover:bg-coffee hover:text-white"
+                            class="bg-white text-[#333333] w-full cursor-pointer py-2 border-[#C59D87] hover:bg-[#E5D5CB]"
                             @click.stop="handleSelectFriend(f)"
                         >
                             {{ f.friend_nickname }}
@@ -325,21 +331,25 @@ onMounted(async () => {
             </div>
             <div v-else>目前沒有好友</div>
         </div>
-        <div class="element">
-            <div class="mb-5">贈禮分數：</div>
-            <div class="flex flex-col items-start">
+        <div
+            class="flex-wrap flex gap-y-2 justify-center whitespace-nowrap items-center"
+            style="margin-bottom: 0"
+        >
+            <div class="w-[35%] shrink-0 text-start">贈禮分數：</div>
+            <div class="flex flex-col items-start w-[65%]">
                 <input
                     type="text"
+                    class="w-full min-w-0 flex-1"
                     v-model.trim="formattedGiftAmount"
                     :max="sendGiftInfo.giftAmountLimit"
                     :min="sendGiftInfo.baseGiftAmount"
                     :disabled="!isEnabledSendGift"
                     @input="handleInput"
                 />
-                <div class="text-[#ec8a0c]">
-                    贈禮手續費：
-                    {{ formatWithCommas(giftAmountFee, 2) }}
-                </div>
+            </div>
+            <div class="text-[#DC723E] ml-[50px] min-[400px]:ml-3 shrink-0">
+                贈禮手續費：
+                {{ formatWithCommas(giftAmountFee, 2) }}
             </div>
         </div>
         <div class="element">
@@ -378,24 +388,29 @@ onMounted(async () => {
             <div>不可贈保底金：</div>
             <div>100,000.00</div>
         </div>
-        <div class="w-full flex justify-around mt-2 gap-x-1">
+        <div
+            class="w-full flex justify-center mt-2 gap-x-2 min-[400px]:gap-x-5"
+        >
             <GenericBtn
                 :size="'mini'"
                 :color="'blue'"
                 :text="'贈禮說明'"
                 :btn-fn="openGiftDescription"
+                :is-border-exist="true"
             />
             <GenericBtn
                 :size="'mini'"
                 :color="'purple'"
                 :text="'贈禮密碼'"
                 :btn-fn="openGiftPwdView"
+                :is-border-exist="true"
             />
             <GenericBtn
                 :size="'mini'"
-                :color="'green'"
+                :color="'newLightGreen'"
                 :text="'贈禮'"
                 :btn-fn="openGiftPwdPopup"
+                :is-border-exist="true"
             />
         </div>
     </div>
@@ -426,13 +441,31 @@ onMounted(async () => {
         </template>
         <template #footer>
             <div class="flex justify-center items-center my-4">
-                <GenericBtn :color="'green'" size="mini" :btn-fn="send" />
+                <GenericBtn
+                    :color="'newLightGreen'"
+                    size="mini"
+                    :btn-fn="send"
+                    :is-border-exist="true"
+                />
             </div>
         </template>
     </BasePopup>
 </template>
 
 <style scoped>
+.gift-info-board {
+    max-height: calc(100vh - 245px);
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
 ::-webkit-scrollbar {
     display: none;
 }
@@ -451,21 +484,22 @@ onMounted(async () => {
 
 input {
     flex: 1 1 60%;
-    background-color: #522b33;
+    background-color: #fff;
     border-radius: 5px;
-    padding: 10px 20px;
-    color: #fff;
+    padding: 5px 10px;
+    color: #7d523d;
     width: 100%;
-    outline: 1px solid #80496a;
+    outline: 1px solid #c59d87;
     text-align: center;
     &::placeholder {
-        color: #a87286;
+        color: #7d523d;
     }
 }
 
 .element {
     display: flex;
     align-items: center;
+    margin-bottom: 10px;
     /* 第一個div靠左 */
     & > div:nth-child(1) {
         flex: 1 1 20%;
@@ -473,13 +507,15 @@ input {
     }
     /* 第二個div（底下沒有子物件的話）直接做成框 */
     & > div:nth-child(2):not(:has(*)) {
-        background-color: #522b33;
+        background-color: #fff;
         border-radius: 5px;
-        padding: 10px 20px;
+        padding: 5px 10px;
+        border: 1px solid #c59d87;
     }
     /* 第二個div */
     & > div:nth-child(2) {
-        flex: 1 1 60%;
+        flex: 1 1 50%;
+        justify-items: center;
     }
 }
 </style>

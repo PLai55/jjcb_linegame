@@ -77,7 +77,7 @@ const getGameLog = async () => {
         });
 
         const { code } = result.data;
-
+        console.log(result.data.data);
         if (code === constant.ResponseCode.Success) {
             const { data } = result.data;
 
@@ -140,13 +140,13 @@ onMounted(async () => {
 
 <template>
     <!-- Search Condition -->
-    <ul class="mt-[-10px] flex flex-col">
-        <li class="info-box h-[80px]">
+    <ul class="mt-[-10px] flex flex-col gap-3">
+        <li class="info-box">
             <div class="content-wrapper">
-                <div class="">
+                <div class="mb-2 min-[400px]:mb-0">
                     <Datepicker
                         :model-value="pickStartDate"
-                        class="w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center font-extra-bold"
+                        class="w-[100px] px-[6px] rounded-[6px] bg-[#FFEECB] text-[15px] text-center font-extra-bold text-black focus:outline-[#FFE69C]"
                         :upper-limit="new Date()"
                         :lower-limit="oneMonthAgo"
                         :locale="zhTW"
@@ -154,14 +154,14 @@ onMounted(async () => {
                             (val) => (pickStartDate = startOfDay(val))
                         "
                     />
-                    <p class="text-[14px]">00:00:00</p>
+                    <p class="text-[14px] text-black">00:00:00</p>
                 </div>
 
-                <p>～</p>
-                <div class="">
+                <p class="text-black">～</p>
+                <div class="mb-2 min-[400px]:mb-0">
                     <Datepicker
                         :model-value="pickEndDate"
-                        class="w-[100px] px-[6px] rounded-[6px] bg-[#45220133] text-[15px] text-center"
+                        class="w-[100px] px-[6px] rounded-[6px] bg-[#FFEECB] text-[15px] text-center text-black focus:outline-[#FFE69C]"
                         :upper-limit="new Date()"
                         :lower-limit="oneMonthAgo"
                         :locale="zhTW"
@@ -169,52 +169,56 @@ onMounted(async () => {
                             (val) => (pickEndDate = endOfDay(val))
                         "
                     />
-                    <p class="text-[14px]">23:59:59</p>
+                    <p class="text-[14px] text-black">23:59:59</p>
                 </div>
 
-                <Dropdown
-                    :dropdown-list="dropdownItems"
-                    v-model="activedDropdownItem"
-                    @select="currentActivedLog"
-                />
-            </div>
-        </li>
-        <li>
-            <div class="flex justify-center items-start flex-row">
-                <GenericBtn
-                    class="mt-1.5 hover:cursor-pointer min-h-10"
-                    :size="`small`"
-                    :text="`搜尋`"
-                    :color="`green`"
-                    :btnFn="getGameLog"
-                />
+                <div
+                    class="flex justify-center items-center flex-row gap-[20px]"
+                >
+                    <Dropdown
+                        :dropdown-list="dropdownItems"
+                        v-model="activedDropdownItem"
+                        :bg-color="'#9A5D2A'"
+                        @select="currentActivedLog"
+                    />
+                    <GenericBtn
+                        class="hover:cursor-pointer min-h-10"
+                        :size="`small`"
+                        :text="`搜尋`"
+                        :color="`newLightGreen`"
+                        :is-border-exist="true"
+                        :btnFn="getGameLog"
+                    />
+                </div>
             </div>
         </li>
     </ul>
     <!-- 搜尋結果: 遊戲投注統計 -->
     <div
         v-if="searchList.length !== 0"
-        class="my-6 p-2.5 rounded-lg bg-[#53333a] border border-[#ad98a1]"
+        class="my-4 p-2.5 rounded-lg bg-[#E5D5CB] border border-[#B37D66]"
     >
         <div
             class="flex flex-row items-center justify-between text-lg text- font-bold text-white text-center"
         >
-            <span class="flex-1 text-center">遊戲</span>
-            <span class="flex-1 text-center">勝負</span>
+            <span class="flex-1 text-center text-[#333333]">遊戲</span>
+            <span class="flex-1 text-center text-[#333333]">勝負</span>
         </div>
         <div
-            class="w-full h-80 overflow-y-auto bg-[#723e4b] rounded-lg py-3 mb-3"
+            class="w-full overflow-auto bg-linear-to rounded-lg py-3 mb-3 bg-[#F5ECE4] log-result-area"
         >
             <ul
                 v-for="item in searchList"
-                class="flex flex-row items-center justify-between text-sm text-[#452201] font-bold text-center"
+                class="flex flex-row items-center justify-between text-sm font-bold text-center"
             >
-                <li class="flex-1 text-center text-[#e9d9ab]">
+                <li class="flex-1 text-center text-[#7D523D]">
                     {{ `${item.gameName} - ${item.providerName}` }}
                 </li>
                 <li
                     class="flex-1 text-center"
-                    :class="item.score >= 0 ? 'text-white' : 'text-[#ff4040]'"
+                    :class="
+                        item.score >= 0 ? 'text-[#7D523D]' : 'text-[#ff4040]'
+                    "
                 >
                     {{
                         item.isFree
@@ -227,13 +231,15 @@ onMounted(async () => {
         <div
             class="flex items-center justify-between text-[13px] text- font-bold text-white text-center"
         >
-            <span class="flex-1 text-center text-[#e9d9ab] text-[15px]">
+            <span class="flex-1 text-center text-[#333333] text-[15px]">
                 總勝負：
             </span>
             <div class="flex flex-1 flex-col">
                 <span
                     :class="
-                        totalWinAmount >= 0 ? 'text-white' : 'text-[#ff4040]'
+                        totalWinAmount >= 0
+                            ? 'text-[#7D523D]'
+                            : 'text-[#ff4040]'
                     "
                 >
                     {{ `${formatWithCommas(totalWinAmount, 2)} 寶幣` }}
@@ -241,7 +247,7 @@ onMounted(async () => {
                 <span
                     :class="
                         totalFreeWinAmount >= 0
-                            ? 'text-white'
+                            ? 'text-[#7D523D]'
                             : 'text-[#ff4040]'
                     "
                 >
@@ -250,8 +256,16 @@ onMounted(async () => {
             </div>
         </div>
     </div>
-    <p v-else class="my-10 text-white text-center">查無資料</p>
-    <span class="text-white text-center mt-auto">僅供查詢近30天遊戲記錄</span>
+    <p v-else class="my-5 text-[#333333] text-center">查無資料</p>
+    <p
+        class="text-center font-bold text-[16px]"
+        :class="{
+            'text-[#7D523D]': searchList.length !== 0,
+            'text-[#333333]': searchList.length == 0
+        }"
+    >
+        僅供查詢近30天遊戲紀錄
+    </p>
     <Loading v-if="isLoading" />
 </template>
 
@@ -278,15 +292,18 @@ onMounted(async () => {
 .info-box {
     color: #ffffff;
     width: 100%;
-    padding: 8px 16px;
-    border-radius: 32px;
+    border-radius: 8px;
     list-style-type: none;
+    background-image: linear-gradient(to bottom, #e1cec2, #d5bdaf);
 
     .content-wrapper {
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
+        gap: 5px;
         align-items: center;
         flex-direction: row;
+        flex-wrap: wrap;
+        margin: 10px auto;
         min-height: 40px;
 
         .date-picker-wrapper {
@@ -323,6 +340,21 @@ onMounted(async () => {
         width: 100%;
         background-color: #45220133;
         border-radius: 32px;
+    }
+}
+.log-result-area {
+    height: 100%;
+    max-height: calc(100vh - 480px);
+    overflow: auto;
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
     }
 }
 </style>

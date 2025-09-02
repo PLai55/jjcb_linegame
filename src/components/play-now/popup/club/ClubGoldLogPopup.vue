@@ -59,26 +59,28 @@ onMounted(async () => {
 </script>
 
 <template>
-    <BasePopup :title="'金庫紀錄'">
+    <BasePopup :title="'金庫紀錄'" :with-close-UI="true">
         <template #content>
-            <div class="w-full flex flex-col gap-1 px-1 pb-4">
+            <div class="w-full flex flex-col gap-1 pb-4">
                 <DateRangePicker
                     v-model:startTime="startTime"
                     v-model:endTime="endTime"
                 />
-                <div class="flex justify-center">
+                <div class="flex justify-center mb-1">
                     <ClubButton
-                        type="primary"
+                        type="confirm"
                         text="查詢"
                         @click="getRecords"
                     />
                 </div>
-                <div class="h-80 overflow-auto">
-                    <div class="overflow-x-auto min-w-full">
+                <div
+                    class="w-full cash-box-report-area max-w-[450px] mx-auto scroll-smooth"
+                >
+                    <div>
                         <table
-                            class="table-auto border border-gray-300 text-center text-white"
+                            class="table-auto border border-gray-300 text-center text-white w-full"
                         >
-                            <thead class="bg-[#C1AB9C] sticky top-0">
+                            <thead class="bg-[#C1AB9C] sticky -top-[1px]">
                                 <tr>
                                     <th
                                         v-for="(th, index) in tableTh"
@@ -135,3 +137,10 @@ onMounted(async () => {
         </template>
     </BasePopup>
 </template>
+<style scoped>
+.cash-box-report-area {
+    max-height: calc(100vh - 350px);
+    max-width: 400px;
+    overflow: auto;
+}
+</style>

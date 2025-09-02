@@ -6,17 +6,26 @@ import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { endOfDay, format, startOfDay } from 'date-fns';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
-
+import { useReminderPopup } from '@/composables/useReminderPopup';
+const { showReminder } = useReminderPopup();
 const talbeTh = ['異動類別', ' 異動金額', '異動後金額', '時間'];
 
 const startTime = ref(new Date());
 const endTime = ref(new Date());
 const records = ref([]);
+const isValidDate = computed(() => endOfDay(endTime.value) >= startTime.value);
 
 const getDonateRecords = async () => {
     showLoading();
+    console.log(isValidDate.value);
+    records.value = [];
+    if (!isValidDate.value) {
+        await showReminder('開始時間不可晚於結束時間');
+        hideLoading();
+        return;
+    }
     try {
         const payload = {
             limit: 100,
@@ -58,7 +67,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <BasePopup :title="'捐獻紀錄'">
+    <BasePopup :title="'捐獻紀錄'" :with-close-UI="true">
         <template #content>
             <div class="flex flex-col gap-2 pb-4">
                 <div class="flex justify-center">
@@ -69,14 +78,14 @@ onMounted(async () => {
                 </div>
                 <div class="flex justify-center">
                     <ClubButton
-                        type="primary"
+                        type="confirm"
                         text="查詢"
                         @click="getDonateRecords"
                     />
                 </div>
                 <div
                     v-if="records.length !== 0"
-                    class="overflow-scroll h-80 px-1"
+                    class="donation-record-table overflow-auto h-80 px-1"
                 >
                     <table
                         class="table-auto border border-gray-300 text-center text-white"
@@ -107,7 +116,9 @@ onMounted(async () => {
                                 <td class="border text-sm p-1 w-1/4">
                                     {{ formatWithCommas(item.afterAmount) }}
                                 </td>
-                                <td class="border text-sm p-1 w-1/4">
+                                <td
+                                    class="border text-[12px] p-1 w-1/4 min-[400px]:text-sm"
+                                >
                                     {{
                                         format(
                                             item.createTime,
@@ -119,8 +130,24 @@ onMounted(async () => {
                         </tbody>
                     </table>
                 </div>
-                <div v-else class="text-center text-white">查無資料</div>
+                <div v-else class="text-center text-[#666666]">查無資料</div>
             </div>
         </template>
     </BasePopup>
 </template>
+<style scoped>
+.donation-record-table {
+    min-width: 318px;
+    overflow-x: auto;
+    /* 隱藏滾動條但保持滾動功能 */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+
+    /* IE and Edge */
+    &::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari and Opera */
+    }
+}
+</style>

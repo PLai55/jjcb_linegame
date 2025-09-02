@@ -8,15 +8,26 @@ const props = defineProps({
 <template>
     <div>
         <div
-            class="flex flex-row justify-between"
+            class="flex flex-row justify-between mb-5 mt-1"
             :style="
                 !hideBuyBtn ? {} : { paddingLeft: '20px', paddingRight: '20px' }
             "
         >
-            <div class="title base-title mr-auto">寶幣數量</div>
-            <div class="title base-title mr-4">金額</div>
-            <div v-if="!hideBuyBtn" class="title base-title px-[15px]">
-                操作
+            <div
+                class="w-[40%] absolute -top-4 min-[400px]:left-[0rem] left-[-0.7rem]"
+            >
+                <span class="title base-title">寶幣數量</span>
+            </div>
+            <div
+                class="w-[20%] absolute -top-4 right-[4.7rem] min-[400px]:right-[4.6rem] min-[430px]:right-[4.4rem]"
+            >
+                <span class="title base-title">金額</span>
+            </div>
+            <div
+                v-if="!hideBuyBtn"
+                class="w-[20%] absolute -top-4 right-[1px] min-[430px]:-right-1"
+            >
+                <span class="title base-title">操作</span>
             </div>
         </div>
         <div class="mt-2">
@@ -36,10 +47,10 @@ const props = defineProps({
 <style scoped>
 .title {
     display: inline-block;
-    background-color: #6d906f;
+    background-color: #ae7a42;
     color: white;
-    border-radius: 100px;
-    box-shadow: 0px 2px 0px #cdbb42;
+    border-radius: 33px;
+    box-shadow: inset 0px 2px 3px 0 rgba(0, 0, 0, 0.25);
 }
 
 /* 基礎樣式 (手機版) */
@@ -48,9 +59,10 @@ const props = defineProps({
     font-size: 14px; /* 手機版字體稍微縮小 */
 }
 
-@media (min-width: 391px) {
+@media (min-width: 430px) {
     .base-title {
         font-size: 16px; /* 恢復正常字體大小 */
+        padding: 2px 10px;
     }
 }
 </style>

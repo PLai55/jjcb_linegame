@@ -10,6 +10,7 @@ import { computed, ref } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import DecimalInput from '@/components/input/DecimalInput.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import { storeToRefs } from 'pinia';
 
 const props = defineProps({
     cashbox: {
@@ -18,7 +19,7 @@ const props = defineProps({
     }
 });
 const emit = defineEmits(['refresh']);
-
+const { officialProfile } = storeToRefs(useUserInfoStore());
 const timer = ref(3);
 const { stop, reset, reminderTime } = useCountdown(timer.value);
 const { showReminder } = useReminderPopup();
@@ -38,7 +39,11 @@ const title = computed(() =>
 );
 const goNextStep = async () => {
     if (amount.value <= 0) {
-        await showReminder('請確認捐獻金額');
+        await showReminder('請輸入捐獻金額');
+        return;
+    } else if (amount.value > officialProfile.value.amountPay) {
+        await showReminder('捐獻金額不可超過餘額');
+        amount.value = officialProfile.value.amountPay;
         return;
     }
     activeStep.value = 2;
@@ -47,6 +52,7 @@ const goNextStep = async () => {
 
 const goPrevStep = () => {
     activeStep.value = 1;
+    amount.value = 0;
     stop();
     timer.value = 3;
 };
@@ -76,7 +82,7 @@ const submitDonate = async () => {
     <BasePopup :title="title" v-model="isOpen">
         <template #content>
             <!-- 捐獻步驟 1 -->
-            <div v-if="activeStep === 1" class="flex flex-col gap-y-4 px-4">
+            <div v-if="activeStep === 1" class="flex flex-col gap-y-4 px-10">
                 <AmountChange
                     :cashbox="props.cashbox"
                     :change-amount="amount"
@@ -90,14 +96,15 @@ const submitDonate = async () => {
                 >
                     <template #icon>
                         <X
-                            class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
+                            :stroke-width="2"
+                            class="absolute right-[3%] text-white bg-[#999999] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
                             @click="amount = 0"
                         />
                     </template>
                 </DecimalInput>
                 <div class="mx-auto pb-4">
                     <ClubButton
-                        type="primary"
+                        type="confirm"
                         text="確定"
                         class="w-28"
                         @click="goNextStep"
@@ -105,28 +112,24 @@ const submitDonate = async () => {
                 </div>
             </div>
             <!-- 捐獻步驟 2 -->
-            <div v-else class="flex flex-col gap-y-4 px-4">
+            <div v-else class="flex flex-col gap-y-4 px-10">
                 <AmountChange
                     :cashbox="props.cashbox"
                     :change-amount="amount"
                     :is-confirm="activeStep !== 1"
                 />
 
-                <p class="text-center text-white">
-                    請確定貢獻金額
-                    <br />
-                    是否正確
-                </p>
+                <p class="text-center text-[#666666]">請確定捐獻金額是否正確</p>
                 <div class="flex justify-around pb-4">
                     <ClubButton
-                        type="primary"
+                        :type="confirmState.isEnabled ? 'confirm' : 'disabled'"
                         :text="confirmState.text"
                         class="w-28"
                         :disabled="!confirmState.isEnabled"
                         @click="submitDonate"
                     />
                     <ClubButton
-                        type="secondary"
+                        type="delete"
                         text="取消"
                         class="w-28"
                         @click="goPrevStep"
