@@ -121,6 +121,9 @@ const closePrivateChat = () => {
 
 // 送出私訊
 const sendMessage = () => {
+    if (newMessage.value.length === 0 || newMessage.value.trim() === '') {
+        return;
+    }
     const senderName = userStore.officialProfile.nickName;
     const senderId = userStore.officialProfile.userId;
     const payload = {
@@ -176,7 +179,7 @@ onMounted(() => {
         <div
             v-if="currentPrivateChat"
             ref="messagesContainerRef"
-            class="chat-container text-white rounded chating"
+            class="chat-container text-white rounded chating overflow-auto"
             @click="closeUserOptions"
         >
             <!-- 標題 / 返回按鈕 -->
