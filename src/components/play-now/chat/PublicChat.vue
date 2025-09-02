@@ -42,7 +42,8 @@ const isEnabledPrivateMessage = computed(() => {
 
 // 發送公頻訊息
 const sendPublicMessage = () => {
-    if (newMessage.value.length === 0 || newMessage.value.includes(' ')) {
+    if (newMessage.value.length === 0 || newMessage.value.trim() === '') {
+        newMessage.value = '';
         return;
     }
     const payload = {
