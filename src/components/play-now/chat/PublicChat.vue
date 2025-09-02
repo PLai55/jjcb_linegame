@@ -42,6 +42,9 @@ const isEnabledPrivateMessage = computed(() => {
 
 // 發送公頻訊息
 const sendPublicMessage = () => {
+    if (newMessage.value.length === 0 || newMessage.value.includes(' ')) {
+        return;
+    }
     const payload = {
         id: 'cwct_sayto',
         payload: JSON.stringify({
