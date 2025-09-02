@@ -1,5 +1,5 @@
 <script setup>
-import { memberList, modifyVice } from '@/api/club';
+import { modifyVice, removeMember } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useAvatarStore } from '@/stores/useAvatarStore';
@@ -50,6 +50,10 @@ const allroles = [
     {
         label: '一般會員',
         value: 'member'
+    },
+    {
+        label: '剔除',
+        value: 'remove'
     }
 ];
 
@@ -59,8 +63,11 @@ const goNextStep = async () => {
         showReminder('請先選擇階級');
         return;
     }
-    if (selectedRole.value.value !== 'leader') {
-        await submitModifyVice();
+    if (
+        selectedRole.value.value !== 'leader' &&
+        selectedRole.value.value !== 'remove'
+    ) {
+        await submitModifyMember();
         return;
     }
     currentStep.value = 2;
@@ -69,21 +76,31 @@ const goNextStep = async () => {
 const goPrevious = () => {
     currentStep.value = 1;
 };
-const submitModifyVice = async () => {
-    const userId =
-        selectedRole.value.value === 'member' // 取消副會長 '00000000-0000-0000-0000-000000000000'
-            ? '00000000-0000-0000-0000-000000000000'
-            : props.selectedMember?.user_id;
+const submitModifyMember = async () => {
+    const cancelVice = '00000000-0000-0000-0000-000000000000';
     try {
-        let res;
-        if (selectedRole.value.value === 'leader') {
-            const payload = { member_id: userId };
-            res = await changeLeader(payload);
-        } else {
-            const payload = { new_vice_leader_user_id: userId };
-            res = await modifyVice(payload);
-        }
+        const role = selectedRole.value.value;
+        const userId =
+            role === 'member' ? cancelVice : props.selectedMember?.user_id;
+        const roleActionMap = {
+            leader: {
+                api: changeLeader,
+                payload: {
+                    member_id: userId
+                }
+            },
+            remove: {
+                api: removeMember,
+                payload: { member_id: userId }
+            },
+            default: {
+                api: modifyVice,
+                payload: { new_vice_leader_user_id: userId }
+            }
+        };
 
+        const { api, payload } = roleActionMap[role] || roleActionMap.default;
+        const res = await api(payload);
         const { code } = res.data;
         if (code === constant.ResponseCode.Success) {
             await showReminder('操作完成').then(() => {
@@ -93,6 +110,7 @@ const submitModifyVice = async () => {
         }
     } catch (error) {
         console.error('修改失敗:', error);
+        await showReminder('修改失敗，請稍後再試');
     }
 };
 </script>
@@ -216,52 +234,62 @@ const submitModifyVice = async () => {
             </template>
             <!-- 階級調整若是交接會長或是剔除會員 step 2 -->
             <template v-else>
-                <div
-                    class="px-6 w-[90%] mx-auto text-center flex flex-col gap-1 justify-start"
-                >
-                    <p class="text-[15px]">
-                        是否確定將會長交接給「{{ selectedMember.nickname }}」?
-                    </p>
-                    <p class="text-sm text-[#CA3045]">*交接後將成為一般會員</p>
-                </div>
-                <div class="flex flex-row mt-4 justify-center gap-x-5">
-                    <ClubButton
-                        type="confirm"
-                        text="確認"
-                        size="sm"
-                        @click="submitModifyVice"
-                    />
-                    <ClubButton
-                        type="delete"
-                        text="取消"
-                        size="sm"
-                        @click="goPrevious"
-                    />
-                </div>
-                <!-- <div class="content">
-                    <div class="">
-                        <h3 class="text-lg">
-                            是否確定將會長交接給「{{ selectedMember.nickname }}]
-                        </h3>
+                <div v-if="selectedRole.value === 'leader'">
+                    <div
+                        class="px-6 w-[90%] mx-auto text-center flex flex-col gap-1 justify-start"
+                    >
+                        <p class="text-[15px]">
+                            是否確定將會長交接給「{{
+                                selectedMember.nickname
+                            }}」?
+                        </p>
                         <p class="text-sm text-[#CA3045]">
                             *交接後將成為一般會員
                         </p>
-                        <div>
-                            <ClubButton
-                                type="confirm"
-                                text="確認"
-                                size="sm"
-                                @click=""
-                            />
-                            <ClubButton
-                                type="delete"
-                                text="取消"
-                                size="sm"
-                                @click=""
-                            />
-                        </div>
                     </div>
-                </div> -->
+                    <div class="flex flex-row mt-4 justify-center gap-x-5">
+                        <ClubButton
+                            type="confirm"
+                            text="確認"
+                            size="sm"
+                            @click="submitModifyMember"
+                        />
+                        <ClubButton
+                            type="delete"
+                            text="取消"
+                            size="sm"
+                            @click="goPrevious"
+                        />
+                    </div>
+                </div>
+                <div v-else>
+                    <div
+                        class="px-6 w-[90%] mx-auto text-center flex flex-col gap-1 justify-start"
+                    >
+                        <p class="text-[15px]">
+                            是否確定將「{{
+                                selectedMember.nickname
+                            }}」踢出公會？
+                        </p>
+                        <p class="text-sm text-[#CA3045]">
+                            *該玩家記錄將從輸贏報表、金庫紀錄中移除
+                        </p>
+                    </div>
+                    <div class="flex flex-row mt-4 justify-center gap-x-5">
+                        <ClubButton
+                            type="confirm"
+                            text="確認"
+                            size="sm"
+                            @click="submitModifyMember"
+                        />
+                        <ClubButton
+                            type="delete"
+                            text="取消"
+                            size="sm"
+                            @click="goPrevious"
+                        />
+                    </div>
+                </div>
             </template>
         </template>
     </BasePopup>

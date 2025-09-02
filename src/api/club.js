@@ -99,3 +99,8 @@ export const allClubsList = async () => {
 export const changeLeader = async (params) => {
     return fetchService.post(`${path}/manager/changeleader`, params);
 };
+
+// 剔除會員
+export const removeMember = async (params) => {
+    return fetchService.post(`${path}/manager/kickmember`, params);
+};

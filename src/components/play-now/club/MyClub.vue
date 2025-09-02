@@ -22,10 +22,11 @@ import ClubGoldLogPopup from '../popup/club/ClubGoldLogPopup.vue';
 import ClubIntroEditPopup from '../popup/club/ClubIntroEditPopup.vue';
 import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
+import LeaveClubPopup from '../popup/club/LeaveClubPopup.vue';
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
 
-const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
+const emit = defineEmits(['componentLoaded', 'openPopupMidair', 'close']);
 
 const popupManager = inject('popupManager');
 const { navigateToPage, setReturnable } = popupManager;
@@ -139,6 +140,14 @@ const openAssing = () => {
         cashbox: clubInfo.cahbox,
         onRefresh: async () => {
             await getInfo();
+        }
+    });
+};
+
+const openLeaveGuild = () => {
+    openPopup(LeaveClubPopup, {
+        onClose: () => {
+            emit('close');
         }
     });
 };
@@ -321,6 +330,14 @@ onMounted(async () => {
                                 @click="openPopup(ClubDonateRecordPropup)"
                             />
                         </template>
+                        <div v-if="!isLeader" class="mt-2">
+                            <ClubButton
+                                text="退出公會"
+                                type="delete"
+                                size="md"
+                                @click="openLeaveGuild"
+                            />
+                        </div>
                     </div>
                 </div>
             </div>
