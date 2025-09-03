@@ -109,3 +109,23 @@ export const removeMember = async (params) => {
 export const leaveClub = async () => {
     return fetchService.post(`${path}/member/leave`);
 };
+
+// 加入公會
+export const joinClub = async (params) => {
+    return fetchService.post(`${path}/member/join`, params);
+};
+
+// 建立公會
+export const createClub = async (params) => {
+    return fetchService.post(`${path}/member/clubcreate`, params);
+};
+
+// 確認公會名稱是否重複
+export const checkClubNameIsExist = async (params) => {
+    return fetchService.post(`${path}/clubnameexist`, params);
+};
+
+// 解散公會
+export const clubDisband = async () => {
+    return fetchService.post(`${path}/manager/dismissclub`);
+};

@@ -8,8 +8,12 @@ import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
 import { computed, onMounted, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useReminderPopup } from '@/composables/useReminderPopup';
+import { information } from '@/api/member';
 
-const { hasClub, hasClubRights } = storeToRefs(useUserInfoStore());
+const { updateUserInformation } = useUserInfoStore();
+const { hasClub } = storeToRefs(useUserInfoStore());
+const { showReminder } = useReminderPopup();
 const emit = defineEmits([
     'componentLoaded',
     'openPopupMidair',
@@ -21,7 +25,7 @@ const { isLoaded, registerChild, setChildLoaded } = useLoading('club', emit);
 const loading = ref(true);
 
 const handleActivedTab = async () => {
-    if (!isClubMember.value) {
+    if (!hasClub.value) {
         emit('getActivedTab', 1);
     }
 };
@@ -44,6 +48,14 @@ const props = defineProps({
 
 const activeTab = ref(props.activeTabProp);
 
+const updateUserInfo = async () => {
+    try {
+        await updateUserInformation();
+    } catch (err) {
+        console.error(err);
+    }
+};
+
 // 待all club component完成後測試
 const register = (tabNumber) => {
     switch (tabNumber) {
@@ -59,17 +71,19 @@ const register = (tabNumber) => {
     }
 };
 
-const isClubMember = ref(hasClub);
-
 watch(
     () => props.activeTabProp,
-    (newVal) => {
+    async (newVal) => {
         // 播放按鈕音效
         if (isSoundsOpen.value) {
             subMenuBtnSound.currentTime = 0;
             subMenuBtnSound.play();
         }
-
+        if (!hasClub.value && newVal === 0) {
+            await showReminder('尚未加入公會');
+            handleActivedTab();
+            return;
+        }
         // 切換頁籤時，一律先顯示 Loading 動畫
         loading.value = true;
         // 根據 tab 註冊
@@ -109,13 +123,24 @@ onMounted(async () => {
             <MyClub
                 @componentLoaded="setChildLoaded('MyClub')"
                 @openPopupMidair="openPopupMidair"
-                @close="emit('close')"
+                @close="
+                    () => {
+                        updateUserInfo();
+                        emit('close');
+                    }
+                "
             />
         </div>
         <div v-else-if="activeTab === 1">
             <AllClubsList
                 @componentLoaded="setChildLoaded('AllClubsList')"
                 @openPopupMidair="openPopupMidair"
+                @close="
+                    () => {
+                        updateUserInfo();
+                        emit('close');
+                    }
+                "
             />
         </div>
         <div v-else class="mt-4">

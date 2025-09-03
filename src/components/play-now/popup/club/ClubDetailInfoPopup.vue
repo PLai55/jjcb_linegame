@@ -1,10 +1,11 @@
 <script setup>
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import { formatWithCommas } from '@/utils/common';
+import { joinClub } from '@/api/club';
+import constant from '@/utils/constant';
 
 const props = defineProps({
     clubInfo: {
@@ -14,8 +15,29 @@ const props = defineProps({
 });
 
 const { showReminder } = useReminderPopup();
-const emit = defineEmits(['refresh']);
+const emit = defineEmits(['refresh', 'close']);
 const isOpen = defineModel();
+
+const handleJoinClub = async () => {
+    try {
+        const payload = {
+            code: props.clubInfo.code
+        };
+        const res = await joinClub(payload);
+        const { code } = res.data;
+        if (code === constant.ResponseCode.Success) {
+            await showReminder('已申請加入公會');
+            emit('close');
+        } else if (code === constant.ResponseCode.ErrorCodeJoinClubFail) {
+            await showReminder('申請中,請等待會長核准');
+        } else if (code === constant.ResponseCode.ErrorCodeLeavedClubRecently) {
+            await showReminder('退出公會未滿24小時，請稍後再試');
+        }
+    } catch (err) {
+        console.error(err);
+        await showReminder('申請失敗,請稍後再試');
+    }
+};
 </script>
 <template>
     <BasePopup v-model="isOpen" @close="isOpen = false">
@@ -119,6 +141,7 @@ const isOpen = defineModel();
                             v-if="!hasClub"
                             text="申請加入"
                             type="confirm"
+                            @click="handleJoinClub"
                         />
                     </div>
                 </div>

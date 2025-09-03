@@ -6,14 +6,18 @@ import { X } from 'lucide-vue-next';
 import { Search } from 'lucide-vue-next';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { createClub } from '@/api/club';
+import { checkClubNameIsExist } from '@/api/club';
 import { allClubsList } from '@/api/club';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import { formatWithCommas } from '@/utils/common';
 import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import ClubDetailInfoPopup from '../popup/club/ClubDetailInfoPopup.vue';
+import constant from '@/utils/constant';
+import CreatClubPopup from '../popup/club/CreatClubPopup.vue';
 
 const { openPopup } = useDynamicPopup();
-const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
+const emit = defineEmits(['componentLoaded', 'openPopupMidair', 'close']);
 const searchInput = ref('');
 const allClubs = ref([]);
 const clubs = ref([]);
@@ -29,18 +33,27 @@ const { hasClub } = storeToRefs(useUserInfoStore());
 const getClubInfo = (club) => {
     openPopup(ClubDetailInfoPopup, {
         clubInfo: club,
-        hasClub: hasClub
+        hasClub: hasClub.value
     });
 };
+
 const getAllClubList = async () => {
     try {
         const result = await allClubsList();
-        const { data } = result.data;
-        allClubs.value = data;
-        clubs.value = data;
+        const { data, code } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            allClubs.value = data;
+            clubs.value = data;
+        }
     } catch (err) {
         console.error(err);
     }
+};
+
+const openCreateClubPopup = () => {
+    openPopup(CreatClubPopup, {
+        onClosePopup: () => emit('close')
+    });
 };
 
 watch(
@@ -83,7 +96,7 @@ onMounted(async () => {
                 type="confirm"
                 text="建立公會"
                 class="w-fit text-nowrap"
-                @click=""
+                @click="openCreateClubPopup"
             />
         </div>
         <div

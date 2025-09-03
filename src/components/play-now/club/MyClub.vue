@@ -7,6 +7,8 @@ import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { Files, Share2 } from 'lucide-vue-next';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import LeaveOrDisbandClubPopup from '../popup/club/LeaveOrDisbandClubPopup.vue';
 import {
     computed,
     defineAsyncComponent,
@@ -22,7 +24,7 @@ import ClubGoldLogPopup from '../popup/club/ClubGoldLogPopup.vue';
 import ClubIntroEditPopup from '../popup/club/ClubIntroEditPopup.vue';
 import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
-import LeaveClubPopup from '../popup/club/LeaveClubPopup.vue';
+import { storeToRefs } from 'pinia';
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
 
@@ -30,7 +32,7 @@ const emit = defineEmits(['componentLoaded', 'openPopupMidair', 'close']);
 
 const popupManager = inject('popupManager');
 const { navigateToPage, setReturnable } = popupManager;
-
+const { hasClub } = storeToRefs(useUserInfoStore());
 const clubInfo = reactive({
     id: null,
     cahbox: 0,
@@ -144,15 +146,6 @@ const openAssing = () => {
     });
 };
 
-const openLeaveGuild = () => {
-    openPopup(LeaveClubPopup, {
-        currentClubInfo: clubInfo.name,
-        onClosePopup: () => {
-            emit('close');
-        }
-    });
-};
-
 const openWinLoseRepost = () => {
     openPopup(ClubWinLoseReportPopup, {
         clubInfo: clubInfo
@@ -163,8 +156,20 @@ const openGoldLog = () => {
     openPopup(ClubGoldLogPopup);
 };
 
+const openLeaveOrDisbandClub = (action) => {
+    openPopup(LeaveOrDisbandClubPopup, {
+        currentClubInfo: clubInfo.name,
+        action: action,
+        onClosePopup: () => {
+            emit('close');
+        }
+    });
+};
+
 onMounted(async () => {
-    await getInfo();
+    if (hasClub.value) {
+        await getInfo();
+    }
     emit('componentLoaded');
 });
 </script>
@@ -175,7 +180,7 @@ onMounted(async () => {
     >
         <div class="flex flex-col items-center gap-y-4">
             <div class="flex flex-col items-center gap-y-4 w-full flex-wrap">
-                <ClubInfo :clubInfo="clubInfo">
+                <ClubInfo :clubInfo="clubInfo" @close="emit('close')">
                     <template v-if="clubInfo.is_leader" #inviteLink>
                         <button
                             class="flex btn-share items-center"
@@ -331,12 +336,20 @@ onMounted(async () => {
                                 @click="openPopup(ClubDonateRecordPropup)"
                             />
                         </template>
-                        <div v-if="!isLeader" class="mt-2">
+                        <div v-if="clubInfo.is_leader">
+                            <ClubButton
+                                text="解散公會"
+                                type="delete"
+                                size="md"
+                                @click="openLeaveOrDisbandClub('disband')"
+                            />
+                        </div>
+                        <div v-else>
                             <ClubButton
                                 text="退出公會"
                                 type="delete"
                                 size="md"
-                                @click="openLeaveGuild"
+                                @click="openLeaveOrDisbandClub('leave')"
                             />
                         </div>
                     </div>

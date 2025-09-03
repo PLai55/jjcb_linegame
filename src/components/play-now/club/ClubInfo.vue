@@ -22,12 +22,14 @@ const props = defineProps({
             />
         </div>
         <div class="flex flex-col w-full gap-y-2">
-            <span
-                style="color: #333333"
-                class="text-xl text-left font-bold inline-bold"
-            >
-                {{ clubInfo.name }}
-            </span>
+            <div class="flex flex-row justify-between items-center">
+                <span
+                    style="color: #333333"
+                    class="text-[18px] text-left font-bold inline-bold"
+                >
+                    {{ clubInfo.name }}
+                </span>
+            </div>
             <div
                 class="flex flex-col items-start 400:flex-row 400:items-center justify-between gap-x-1 flex-wrap gap-y-2"
             >

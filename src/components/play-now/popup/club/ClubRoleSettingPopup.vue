@@ -272,21 +272,21 @@ const submitModifyMember = async () => {
                             }}」踢出公會？
                         </p>
                         <p class="text-sm text-[#CA3045]">
-                            *該玩家記錄將從輸贏報表、金庫紀錄中移除
+                            *該玩家先前輸贏報表、金庫紀錄仍會保留
                         </p>
                     </div>
                     <div class="flex flex-row mt-4 justify-center gap-x-5">
-                        <ClubButton
-                            type="confirm"
-                            text="確認"
-                            size="sm"
-                            @click="submitModifyMember"
-                        />
                         <ClubButton
                             type="delete"
                             text="取消"
                             size="sm"
                             @click="goPrevious"
+                        />
+                        <ClubButton
+                            type="confirm"
+                            text="確認"
+                            size="sm"
+                            @click="submitModifyMember"
                         />
                     </div>
                 </div>
