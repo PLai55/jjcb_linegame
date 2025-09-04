@@ -216,7 +216,7 @@ onMounted(async () => {
                                     class="checked-sign"
                                     v-if="isNoneedReviewe"
                                 ></div>
-                                <span>不需審查</span>
+                                <span>不需審核</span>
                             </div>
                         </div>
                     </template>
