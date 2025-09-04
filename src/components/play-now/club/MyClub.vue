@@ -47,20 +47,20 @@ const clubInfo = reactive({
     max_member_count: 0,
     member_count: 0,
     name: '',
-    noneed_approve: false
+    noneed_approve: false,
+    switch_no_approve: false
 });
-const isNoneedReviewe = ref(clubInfo.noneed_approve);
 
 const isLeader = computed(() => {
     return clubInfo.is_leader || clubInfo.is_vice_leader;
 });
 
 const noNeedApprovedTriger = async () => {
-    isNoneedReviewe.value = !isNoneedReviewe.value;
+    clubInfo.noneed_approve = !clubInfo.noneed_approve;
     try {
         const payload = {
             club_id: clubInfo.id,
-            noneed_approve: isNoneedReviewe.value
+            noneed_approve: clubInfo.noneed_approve
         };
         const res = await noNeedApproveSwitch(payload);
         const { code } = res.data;
@@ -124,7 +124,6 @@ const getInfo = async () => {
         const { code, data } = resp.data;
         if (code === constant.ResponseCode.Success) {
             Object.assign(clubInfo, data);
-            isNoneedReviewe.value = clubInfo.noneed_approve;
         }
     } catch (error) {
         console.error('Error:', error);
@@ -207,14 +206,17 @@ onMounted(async () => {
                                 <div class="text">分享連結</div>
                             </button>
                             <div
-                                v-if="clubInfo.is_leader"
+                                v-if="
+                                    clubInfo.is_leader &&
+                                    clubInfo.switch_no_approve
+                                "
                                 for="no-review-needed-switch"
                                 class="text-[#666666] no-review-needed-switch-area"
                                 @click="noNeedApprovedTriger"
                             >
                                 <div
                                     class="checked-sign"
-                                    v-if="isNoneedReviewe"
+                                    v-if="clubInfo.noneed_approve"
                                 ></div>
                                 <span>不需審核</span>
                             </div>
