@@ -67,9 +67,9 @@ const updateClubIntro = async () => {
                         v-model="introInput"
                         type="text"
                         rows="5"
-                        cols="30"
+                        cols="32"
                         maxlength="50"
-                        class="s rounded-lg resize-none club-info-board focus:outline-[#F16327] pr-7"
+                        class="rounded-lg resize-none club-info-board focus:outline-[#F16327]"
                     ></textarea>
                     <X
                         class="absolute text-white bg-[#999999] rounded-full right-2 top-2 cursor-pointer"
@@ -90,6 +90,6 @@ const updateClubIntro = async () => {
 </template>
 <style scoped>
 textarea {
-    padding-right: 25px;
+    padding-right: 18px;
 }
 </style>

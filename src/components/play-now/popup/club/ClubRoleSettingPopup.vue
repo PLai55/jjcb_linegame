@@ -249,16 +249,16 @@ const submitModifyMember = async () => {
                     </div>
                     <div class="flex flex-row mt-4 justify-center gap-x-5">
                         <ClubButton
-                            type="confirm"
-                            text="確認"
-                            size="sm"
-                            @click="submitModifyMember"
-                        />
-                        <ClubButton
                             type="delete"
                             text="取消"
                             size="sm"
                             @click="goPrevious"
+                        />
+                        <ClubButton
+                            type="confirm"
+                            text="確認"
+                            size="sm"
+                            @click="submitModifyMember"
                         />
                     </div>
                 </div>

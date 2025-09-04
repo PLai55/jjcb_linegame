@@ -46,7 +46,8 @@ const clubInfo = reactive({
     level: 0,
     max_member_count: 0,
     member_count: 0,
-    name: ''
+    name: '',
+    cannot_leave: false
 });
 
 const isLeader = computed(() => {
@@ -340,20 +341,22 @@ onMounted(async () => {
                                 @click="openPopup(ClubDonateRecordPropup)"
                             />
                         </template>
-                        <div v-if="clubInfo.is_leader">
-                            <ClubButton
-                                text="解散公會"
-                                type="delete"
-                                size="md"
-                                @click="openLeaveOrDisbandClub('disband')"
-                            />
-                        </div>
-                        <div v-else>
+                        <div
+                            v-if="!clubInfo.is_leader && !clubInfo.cannot_leave"
+                        >
                             <ClubButton
                                 text="退出公會"
                                 type="delete"
                                 size="md"
                                 @click="openLeaveOrDisbandClub('leave')"
+                            />
+                        </div>
+                        <div v-else>
+                            <ClubButton
+                                text="解散公會"
+                                type="delete"
+                                size="md"
+                                @click="openLeaveOrDisbandClub('disband')"
                             />
                         </div>
                     </div>
