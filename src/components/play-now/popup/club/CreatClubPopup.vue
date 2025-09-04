@@ -62,7 +62,8 @@ const CheckRequirements = async () => {
 const handleSubmit = async () => {
     try {
         const payload = {
-            name: inputValue.value
+            name: inputValue.value,
+            invite_domain: import.meta.env.VITE_OFFICIAL_URL
         };
         const res = await createClub(payload);
         const { code } = res.data;
