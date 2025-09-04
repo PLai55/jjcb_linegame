@@ -282,7 +282,11 @@ onMounted(async () => {
                     <div class="flex justify-between">
                         <div class="font-bold">副會長</div>
                         <div class="font-bold">
-                            {{ clubInfo.vice_leader_name }}
+                            {{
+                                clubInfo.vice_leader_name
+                                    ? clubInfo.vice_leader_name
+                                    : '-'
+                            }}
                         </div>
                     </div>
                     <div class="flex justify-between">
@@ -504,6 +508,7 @@ onMounted(async () => {
     width: 50%;
     max-width: 120px;
     padding: 8px;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
     .text {
         font-size: 14px;
         color: #ffffff;
@@ -595,7 +600,7 @@ onMounted(async () => {
 }
 
 .club-intro-board {
-    padding: 20px;
+    padding: 20px 15px;
 }
 
 .rotate-animation {
