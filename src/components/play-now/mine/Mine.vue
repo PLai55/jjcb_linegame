@@ -9,7 +9,6 @@ import PhoneVerify from '@/components/play-now/mine/PhoneVerify';
 // Vue Hooks Loading
 import Loading from '@/components/feedback/Loading';
 import { useLoading } from '@/composables/useLoading';
-import { logout } from '@/api/account';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -18,6 +17,8 @@ import FriendsList from '../chat/FriendsList.vue';
 import Mail from '../mail/Mail.vue';
 import GameLog from './GameLog.vue';
 import PaymentLog from './PaymentLog.vue';
+import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
@@ -42,10 +43,11 @@ const props = defineProps({
     navigateToPage: Function,
     setReturnable: Function
 });
-
+const { showReminder } = useReminderPopup();
+const { handleLogout } = useThirdPartyLogin();
 const activeTab = ref(props.activeTabProp);
 const currentLog = ref(0);
-
+const logoutBtnOutAnimate = ref(false);
 const handleActivedLog = (log) => {
     let currentLogIndex = log === '儲值' ? 1 : 0;
     currentLog.value = currentLogIndex;
@@ -73,26 +75,13 @@ const register = (tabNumber) => {
     }
 };
 
-const handleLogout = async () => {
-    showLoading();
-    try {
-        const resp = await logout({
-            amount_free: officialProfile.amountFree,
-            amount_pay: officialProfile.amountPay,
-            token: officialProfile.token,
-            trace_id: ''
-        });
-
-        const { code } = resp.data;
-        if (code === constant.ResponseCode.Success) {
-            userLogout();
-            router.push('/play-now');
-        }
-    } catch (err) {
-        console.err(err);
-    } finally {
-        hideLoading();
-    }
+const logout = async () => {
+    await showReminder('確定要登出嗎', {
+        showCancel: true
+    }).then(async () => {
+        logoutBtnOutAnimate.value = true;
+        await handleLogout();
+    });
 };
 
 watch(
@@ -156,7 +145,7 @@ onMounted(async () => {
                             :text="`登出`"
                             :color="`newBrown`"
                             :borderColor="`#f4b63f`"
-                            :btnFn="handleLogout"
+                            :btnFn="logout"
                             :is-platinum-btn="true"
                         />
                     </div>
