@@ -24,6 +24,7 @@ import ClubGoldLogPopup from '../popup/club/ClubGoldLogPopup.vue';
 import ClubIntroEditPopup from '../popup/club/ClubIntroEditPopup.vue';
 import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
+import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import { storeToRefs } from 'pinia';
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
@@ -245,7 +246,11 @@ onMounted(async () => {
                                 <p
                                     class="text-left text-lg text-[#F16327] font-bold"
                                 >
-                                    {{ formatWithCommas(clubInfo.cahbox, 2) }}
+                                    <!-- {{ formatWithCommas(clubInfo.cahbox, 2) }} -->
+                                    <NumberCounter
+                                        class="text-left text-lg text-[#F16327] font-bold"
+                                        :end="clubInfo.cahbox"
+                                    />
                                 </p>
                             </div>
                         </div>

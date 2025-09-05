@@ -1,5 +1,6 @@
 <script setup>
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
+import clubDefaultIcon from '@/assets/images/play-now/club-default-image.webp';
 const props = defineProps({
     clubInfo: {
         type: Object,
@@ -11,6 +12,13 @@ const props = defineProps({
     <div class="w-full my-4 flex gap-4 items-center">
         <div class="relative px-2">
             <img
+                v-if="!clubInfo.image"
+                :src="clubDefaultIcon"
+                alt="公會圖片"
+                class="w-[120px] h-[100px] rounded-full"
+            />
+            <img
+                v-else
                 :src="clubInfo.image"
                 alt="公會圖片"
                 class="w-[120px] h-[100px] rounded-full"

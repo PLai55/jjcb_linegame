@@ -166,6 +166,7 @@ watch(
                         >
                             <template #icon>
                                 <X
+                                    v-if="amount"
                                     class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
                                     @click="amount = 0"
                                 />
@@ -230,6 +231,7 @@ watch(
                             >
                                 <template #icon>
                                     <X
+                                        v-if="amount"
                                         class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"
                                         @click="amount = 0"
                                     />
