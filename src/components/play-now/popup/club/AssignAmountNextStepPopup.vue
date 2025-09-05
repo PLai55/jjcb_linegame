@@ -135,13 +135,13 @@ const operateCashbox = async () => {
                                 請確定分配金額是否正確
                             </p>
                             <div class="flex justify-center gap-x-11">
-                                <IntervalButton @submit="operateCashbox" />
                                 <ClubButton
                                     type="delete"
                                     text="取消"
                                     size="sm"
                                     @click="handleGoPrevious"
                                 />
+                                <IntervalButton @submit="operateCashbox" />
                             </div>
                         </div>
                     </template>
