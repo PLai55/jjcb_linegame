@@ -14,13 +14,11 @@ import router from '@/router';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import FriendsList from '../chat/FriendsList.vue';
-import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import Mail from '../mail/Mail.vue';
 import GameLog from './GameLog.vue';
 import PaymentLog from './PaymentLog.vue';
 import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
-import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('mine', emit);
@@ -46,11 +44,9 @@ const props = defineProps({
     navigateToPage: Function,
     setReturnable: Function
 });
-const { showReminder } = useReminderPopup();
-const { handleLogout } = useThirdPartyLogin();
 const activeTab = ref(props.activeTabProp);
 const currentLog = ref(0);
-const logoutBtnOutAnimate = ref(false);
+
 const handleActivedLog = (log) => {
     let currentLogIndex = log === '儲值' ? 1 : 0;
     currentLog.value = currentLogIndex;
