@@ -49,8 +49,12 @@ const CheckRequirements = async () => {
             club_name: inputValue.value
         };
         const res = await checkClubNameIsExist(payload);
-        const { code } = res.data;
-        if (code === constant.ResponseCode.Success) {
+        const { data } = res.data;
+        if (data) {
+            await showReminder('公會名稱重複，請選擇其他名稱');
+            resetInputValue();
+            return;
+        } else {
             currentStep.value = 2;
         }
     } catch (err) {

@@ -100,7 +100,7 @@ onMounted(async () => {
 <template>
     <BasePopup :title="title" v-model="isOpen" :with-close-UI="true">
         <template #content>
-            <div class="px-4 mb-2">
+            <div class="px-4 mb-4">
                 <div
                     class="flex items-center gap-x-2 bg-white rounded-md p-2 club-info-board"
                 >

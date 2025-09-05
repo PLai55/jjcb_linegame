@@ -220,7 +220,11 @@ onMounted(async () => {
                     <p
                         class="text-left font-semibold break-words w-0 flex-1 text-[#666666] text-[15px]"
                     >
-                        {{ clubInfo.info }}
+                        {{
+                            clubInfo.info
+                                ? clubInfo.info
+                                : '這個人很懶，甚麼都沒留下。'
+                        }}
                     </p>
                     <ClubButton
                         v-if="clubInfo.is_leader"
