@@ -208,8 +208,13 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-[430px] w-full h-full content-wrapper">
-        <Divider :text="'儲值方式'" />
+    <div class="max-w-[430px] w-full h-full content-wrapper relative mx-auto">
+        <p
+            class="absolute left-[50%] translate-x-[-50%] top-2.5 font-extrabold text-[#333333]"
+        >
+            儲值方式
+        </p>
+        <Divider />
         <div class="content">
             <div class="flex flex-wrap gap-4 px-8">
                 <ChargeType
