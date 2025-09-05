@@ -90,7 +90,42 @@ export const agreerights = async (params) => {
     return fetchService.post(`${path}/member/agreerights`, params);
 };
 
-// 公會不須審核開關
-export const noNeedApproveSwitch = (params) => {
-    return fetchService.post(`${path}/manager/noneedapproveswitch`, params);
+// 全部公會列表
+export const allClubsList = async () => {
+    return fetchService.post(`${path}/list`);
+};
+
+// 會長交接
+export const changeLeader = async (params) => {
+    return fetchService.post(`${path}/manager/changeleader`, params);
+};
+
+// 剔除會員
+export const removeMember = async (params) => {
+    return fetchService.post(`${path}/manager/kickmember`, params);
+};
+
+// 退出公會
+export const leaveClub = async () => {
+    return fetchService.post(`${path}/member/leave`);
+};
+
+// 加入公會
+export const joinClub = async (params) => {
+    return fetchService.post(`${path}/member/join`, params);
+};
+
+// 建立公會
+export const createClub = async (params) => {
+    return fetchService.post(`${path}/member/clubcreate`, params);
+};
+
+// 確認公會名稱是否重複
+export const checkClubNameIsExist = async (params) => {
+    return fetchService.post(`${path}/clubnameexist`, params);
+};
+
+// 解散公會
+export const clubDisband = async () => {
+    return fetchService.post(`${path}/manager/dismissclub`);
 };

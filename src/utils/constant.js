@@ -1,5 +1,3 @@
-import Star from '@/views/official/event/Star.vue';
-
 export default {
     ResponseCode: {
         Success: 0,
@@ -24,6 +22,8 @@ export default {
         ErrrorCodeUserAlreadyJoinClub: 85,
         ErrorCodeJoinClubFail: 86,
         ErrorCodeSendGiftDisabled: 91,
+        // 聊天
+        ErrorCodeLeavedClubRecently: 94,
         ErrorCodeUnauthorized: 401,
         ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
@@ -179,5 +179,6 @@ export default {
     },
     MaxRecentCount: 30,
     MaxRecords: 10,
-    MaxCountMsg: `收藏遊戲已達上限30個\n請刪除後再進行新的收藏`
+    MaxCountMsg: `收藏遊戲已達上限30個\n請刪除後再進行新的收藏`,
+    createClubMiniumFee: 1000000
 };

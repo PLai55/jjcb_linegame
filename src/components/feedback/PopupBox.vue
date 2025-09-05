@@ -58,6 +58,10 @@ function handleBack() {
     }
 }
 
+const handleActivedTab = (currentTab) => {
+    activeIndex.value = currentTab;
+};
+
 function handleClose() {
     closeBtnOutAnimate.value = true;
     setTimeout(() => {
@@ -224,6 +228,7 @@ watch(
                         :updateTitle="props.updateTitle"
                         :openPopup="openPopup"
                         :navigateToPage="props.navigateToPage"
+                        @getActivedTab="handleActivedTab"
                         @openPopupMidair="openPopupMidair"
                         @close="handleClose"
                         @emitParent="

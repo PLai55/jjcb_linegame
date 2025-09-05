@@ -135,7 +135,7 @@ onMounted(async () => {
                 </div>
             </li>
         </ul>
-        <div v-else class="text-[#3333333] text-center mt-20">無待審核列表</div>
+        <div v-else class="text-[#3333333] text-center mt-20">無待審核名單</div>
     </div>
 </template>
 <style scoped>

@@ -2,15 +2,33 @@
 import Loading from '@/components/feedback/Loading';
 import ClubRules from '@/components/play-now/club/ClubRules.vue';
 import MyClub from '@/components/play-now/club/MyClub.vue';
+import AllClubsList from '@/components/play-now/club/AllClubsList.vue';
 import { useLoading } from '@/composables/useLoading';
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
-import { onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { useReminderPopup } from '@/composables/useReminderPopup';
+import { information } from '@/api/member';
 
-const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
+const { updateUserInformation } = useUserInfoStore();
+const { hasClub } = storeToRefs(useUserInfoStore());
+const { showReminder } = useReminderPopup();
+const emit = defineEmits([
+    'componentLoaded',
+    'openPopupMidair',
+    'getActivedTab',
+    'close'
+]);
 const { isLoaded, registerChild, setChildLoaded } = useLoading('club', emit);
 
 const loading = ref(true);
 
+const handleActivedTab = async () => {
+    if (!hasClub.value) {
+        emit('getActivedTab', 1);
+    }
+};
 const openPopupMidair = (title, component) => {
     emit('openPopupMidair', title, component, props);
 };
@@ -30,12 +48,24 @@ const props = defineProps({
 
 const activeTab = ref(props.activeTabProp);
 
+const updateUserInfo = async () => {
+    try {
+        await updateUserInformation();
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+// 待all club component完成後測試
 const register = (tabNumber) => {
     switch (tabNumber) {
         case 0:
             registerChild('MyClub');
             break;
         case 1:
+            registerChild('AllClubsList');
+            break;
+        case 2:
             registerChild('ClubRules');
             break;
     }
@@ -43,13 +73,17 @@ const register = (tabNumber) => {
 
 watch(
     () => props.activeTabProp,
-    (newVal) => {
+    async (newVal) => {
         // 播放按鈕音效
         if (isSoundsOpen.value) {
             subMenuBtnSound.currentTime = 0;
             subMenuBtnSound.play();
         }
-
+        if (!hasClub.value && newVal === 0) {
+            await showReminder('尚未加入公會');
+            handleActivedTab();
+            return;
+        }
         // 切換頁籤時，一律先顯示 Loading 動畫
         loading.value = true;
         // 根據 tab 註冊
@@ -75,19 +109,41 @@ watch(isLoaded, (newValue) => {
 });
 
 onMounted(async () => {
+    await handleActivedTab();
     register(props.activeTabProp);
 });
 </script>
 
 <template>
-    <div class="club-info-wrapper max-w-430 pt-[2.5rem] mx-auto">
+    <div
+        class="club-info-wrapper max-w-430 mx-auto"
+        :class="{ 'pt-[2.5rem]': activeTab !== 1, 'pt-4': activeTab === 1 }"
+    >
         <div v-if="activeTab === 0">
             <MyClub
                 @componentLoaded="setChildLoaded('MyClub')"
                 @openPopupMidair="openPopupMidair"
+                @close="
+                    () => {
+                        updateUserInfo();
+                        emit('close');
+                    }
+                "
             />
         </div>
-        <div v-else-if="activeTab === 1" class="mt-4">
+        <div v-else-if="activeTab === 1">
+            <AllClubsList
+                @componentLoaded="setChildLoaded('AllClubsList')"
+                @openPopupMidair="openPopupMidair"
+                @close="
+                    () => {
+                        updateUserInfo();
+                        emit('close');
+                    }
+                "
+            />
+        </div>
+        <div v-else class="mt-4">
             <ClubRules
                 @componentLoaded="setChildLoaded('ClubRules')"
                 @openPopupMidair="openPopupMidair"

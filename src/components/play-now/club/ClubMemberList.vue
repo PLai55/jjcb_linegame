@@ -21,8 +21,15 @@ const { openPopup } = useDynamicPopup();
 const members = ref([]);
 
 const openRoleSetting = (member) => {
+    const role = member.is_leader
+        ? '會長'
+        : member.is_vice_leader
+          ? '副會長'
+          : '一般會員';
+
     openPopup(ClubRoleSettingPopup, {
         selectedMember: member,
+        currentRole: role,
         onRefresh: async () => {
             await getMemberList();
         }

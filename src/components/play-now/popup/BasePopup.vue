@@ -7,11 +7,11 @@ const props = defineProps({
     title: String,
     withCloseUI: Boolean
 });
-const emit = defineEmits(['close', 'afterLeave']);
+const emit = defineEmits(['close', 'afterLeave', 'cancel']);
 const isReportPopup = ref(false);
 const visible = defineModel();
 
-const reminderPopup = computed(() => props.title.includes('溫馨'));
+const reminderPopup = computed(() => props.title?.includes('溫馨'));
 const largePopup = computed(() => !isReportPopup.value && props.withCloseUI);
 const mediunPopup = computed(
     () => !isReportPopup.value && !props.withCloseUI && !reminderPopup.value
@@ -53,8 +53,10 @@ watch(
 );
 
 onMounted(() => {
-    isReportPopup.value =
-        props.title.includes('報表') || props.title.includes('紀錄');
+    if (props.title) {
+        isReportPopup.value =
+            props.title?.includes('報表') || props.title?.includes('紀錄');
+    }
 });
 </script>
 

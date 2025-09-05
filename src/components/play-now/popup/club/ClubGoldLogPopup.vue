@@ -85,7 +85,7 @@ onMounted(async () => {
                                     <th
                                         v-for="(th, index) in tableTh"
                                         :key="`goldLogTableTh${index}`"
-                                        class="border text-sm p-1 whitespace-nowrap"
+                                        class="border text-sm p-3 whitespace-nowrap"
                                     >
                                         {{ th }}
                                     </th>
