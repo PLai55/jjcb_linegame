@@ -14,7 +14,8 @@ import {
     onUnmounted,
     reactive,
     ref,
-    useTemplateRef
+    useTemplateRef,
+    nextTick
 } from 'vue';
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
 
@@ -34,6 +35,101 @@ const isInGame = ref(false);
 const isRedirecting = ref(false);
 const wakeLock = ref(null); // 螢幕長亮
 const gameType = ref(null);
+
+// 返回大廳
+const dragging = ref(false);
+const startX = ref(0);
+const startY = ref(0);
+const backtoLobbyDot = useTemplateRef('back-to-lobby-btn');
+const originLeft = ref(0);
+const originTop = ref(0);
+const movedDistance = ref(0);
+const DRAG_THRESHOLD = 8; // px - 超過視為拖曳
+const SNAP_PADDING = 12; // 距離螢幕邊緣的間距
+
+const setDotPosition = (left, top) => {
+    const final = fitWithinViewport(left, top, backtoLobbyDot.value);
+    console.log(backtoLobbyDot.value);
+    backtoLobbyDot.value.style.left = final.left + 'px';
+    backtoLobbyDot.value.style.top = final.top + 'px';
+};
+
+// 釋放時貼齊左右邊
+const snapToEdge = (left, top) => {
+    const w = window.innerWidth;
+    const centerX = left + backtoLobbyDot.value.offsetWidth / 2;
+    const toLeft = centerX <= w / 2;
+    const targetLeft = toLeft
+        ? SNAP_PADDING
+        : w - backtoLobbyDot.value.offsetWidth - SNAP_PADDING;
+    const final = fitWithinViewport(targetLeft, top, backtoLobbyDot.value);
+    setDotPosition(final.left, final.top);
+};
+
+// 把位置限制在可視範圍內
+function fitWithinViewport(left, top) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    let btn = backtoLobbyDot.value
+        ? backtoLobbyDot.value
+        : backtoLobbyDot.value;
+    console.log(backtoLobbyDot.value);
+    const maxLeft = w - btn.offsetWidth - SNAP_PADDING;
+    const maxTop = h - btn.offsetHeight - SNAP_PADDING;
+    const minLeft = SNAP_PADDING;
+    const minTop = SNAP_PADDING;
+    return {
+        left: Math.min(Math.max(left, minLeft), maxLeft),
+        top: Math.min(Math.max(top, minTop), maxTop)
+    };
+}
+
+const applyInitialPosition = () => {
+    const defaultLeft = '8px';
+    const defaultTop = '8px';
+    setDotPosition(defaultLeft, defaultTop);
+};
+
+const onPointerDown = (clientX, clientY) => {
+    dragging.value = true;
+    startX.value = clientX;
+    startY.value = clientY;
+    originLeft.value = backtoLobbyDot.value.offsetLeft;
+    originLeft.value = backtoLobbyDot.value.offsetTop;
+    movedDistance.value = 0;
+    backtoLobbyDot.value.classList.add('dragging');
+};
+
+const onPointerMove = (clientX, clientY) => {
+    if (!dragging.value) return;
+    const dx = clientX - startX.value;
+    const dy = clientY - startY.value;
+    movedDistance.value += Math.sqrt(dx * dx + dy * dy);
+    const newLeft = originLeft.value + dx;
+    const newTop = originTop.value + dy;
+    backtoLobbyDot.value.style.left = newLeft + 'px';
+    backtoLobbyDot.value.style.top = newTop + 'px';
+};
+
+const onPointerUp = (clientX, clientY) => {
+    console.log(backtoLobbyDot.value);
+    if (!dragging.value) return;
+    dragging.value = false;
+    backtoLobbyDot.value.remove('dragging');
+
+    const dx = clientX - startX.value;
+    const dy = clientY - startY.value;
+    const totalMove = Math.sqrt(dx * dx + dy * dy);
+
+    // 如果移動小於閾值，視為點擊（toggle menu）
+    if (totalMove < DRAG_THRESHOLD) {
+    } else {
+        snapToEdge(
+            backtoLobbyDot.value.offsetLeft,
+            backtoLobbyDot.value.offsetTop
+        );
+    }
+};
 
 const activeGame = reactive({
     id: '',
@@ -168,9 +264,57 @@ const releaseWakeLock = async () => {
 
 onMounted(async () => {
     await getGameEnterance();
-
     requestWakeLock();
     document.addEventListener('visibilitychange', handleVisibilityChange);
+    await nextTick(() => {
+        console.log(backtoLobbyDot.value);
+        // touch event wrapper
+        backtoLobbyDot.value.addEventListener(
+            'touchstart',
+            (e) => {
+                const t = e.touches[0];
+                onPointerDown(t.clientX, t.clientY, backtoLobbyDot.value);
+                console.log('moving...');
+            },
+            { passive: true }
+        );
+
+        window.addEventListener(
+            'touchmove',
+            (e) => {
+                if (!dragging.value) return;
+                const t = e.touches[0];
+                // 防止頁面滾動時影響小白點
+                e.preventDefault(); // 因為 assistive 設了 touch-action:none，這裡可安全 preventDefault
+                onPointerMove(t.clientX, t.clientY, backtoLobbyDot.value);
+            },
+            { passive: false }
+        );
+
+        window.addEventListener('touchend', (e) => {
+            if (!dragging.value) return;
+            // 使用 changedTouches 取得最後位置
+            const t = e.changedTouches[0] || (e.touches && e.touches[0]);
+            const cx = t ? t.clientX : startX;
+            const cy = t ? t.clientY : startY;
+            onPointerUp(cx, cy, backtoLobbyDot.value);
+        });
+        // mouse support for desktop testing
+        backtoLobbyDot.value.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            onPointerDown(e.clientX, e.clientY, backtoLobbyDot.value);
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!dragging) return;
+            onPointerMove(e.clientX, e.clientY, backtoLobbyDot.value);
+        });
+        window.addEventListener('mouseup', (e) => {
+            if (!dragging) return;
+            onPointerUp(e.clientX, e.clientY, backtoLobbyDot.value);
+        });
+
+        applyInitialPosition();
+    });
 });
 
 onUnmounted(() => {
@@ -194,12 +338,15 @@ onBeforeRouteLeave(async (to, from, next) => {
         next();
     });
 });
+
+// 處理手機板返回鍵可以任意移動
 </script>
 <template>
     <div class="flex justify-center items-center relative">
         <div
             v-if="isMobile"
-            class="absolute z-10 portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
+            class="back-to-lobby-btn absolute z-10 portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
+            ref="back-to-lobby-btn"
         >
             <RouterLink to="lobby">
                 <img
