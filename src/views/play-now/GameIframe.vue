@@ -15,7 +15,8 @@ import {
     reactive,
     ref,
     useTemplateRef,
-    nextTick
+    nextTick,
+    Transition
 } from 'vue';
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
 
@@ -40,7 +41,7 @@ const gameType = ref(null);
 const dragging = ref(false);
 const startX = ref(0);
 const startY = ref(0);
-const backtoLobbyDot = useTemplateRef('back-to-lobby-btn');
+const backtoLobbyDot = useTemplateRef('backToLobbyBtn');
 const originLeft = ref(0);
 const originTop = ref(0);
 const DRAG_THRESHOLD = 8; // px - 超過視為拖曳
@@ -49,7 +50,6 @@ const isDragging = ref(false);
 
 const setDotPosition = (left, top) => {
     const final = fitWithinViewport(left, top);
-    console.log(backtoLobbyDot.value);
     backtoLobbyDot.value.style.left = final.left + 'px';
     backtoLobbyDot.value.style.top = final.top + 'px';
 };
@@ -82,8 +82,8 @@ function fitWithinViewport(left, top) {
 }
 
 const applyInitialPosition = () => {
-    const defaultLeft = '8px';
-    const defaultTop = '8px';
+    const defaultLeft = 8;
+    const defaultTop = 0;
     setDotPosition(defaultLeft, defaultTop);
 };
 
@@ -92,7 +92,7 @@ const onPointerDown = (clientX, clientY) => {
     startX.value = clientX;
     startY.value = clientY;
     originLeft.value = backtoLobbyDot.value.offsetLeft;
-    originLeft.value = backtoLobbyDot.value.offsetTop;
+    originTop.value = backtoLobbyDot.value.offsetTop;
     backtoLobbyDot.value.classList.add('dragging');
 };
 
@@ -101,22 +101,24 @@ const onPointerMove = (clientX, clientY) => {
     const dx = clientX - startX.value;
     const dy = clientY - startY.value;
 
-    const newLeft = originLeft.value + dx <= 0 ? 0 : originLeft.value + dx;
-    const newTop = originTop.value + dy <= 0 ? 0 : originTop.value + dy;
+    const newLeft =
+        originLeft.value + dx >= 100 ? SNAP_PADDING : originLeft.value + dx;
+    const newTop = originTop.value + dy;
     backtoLobbyDot.value.style.left = newLeft + 'px';
     backtoLobbyDot.value.style.top = newTop + 'px';
 };
 
 const onPointerUp = (clientX, clientY) => {
     if (!dragging.value) return;
+    backtoLobbyDot.value?.classList.remove('dragging');
     dragging.value = false;
-    backtoLobbyDot.value.classList.remove('dragging');
     const dx = clientX - startX.value;
     const dy = clientY - startY.value;
     const totalMove = Math.sqrt(dx * dx + dy * dy);
 
     // 如果移動小於閾值，視為點擊（toggle menu）
     if (totalMove < DRAG_THRESHOLD) {
+        router.push('lobby');
     } else {
         snapToEdge(
             backtoLobbyDot.value.offsetLeft,
@@ -124,6 +126,41 @@ const onPointerUp = (clientX, clientY) => {
         );
     }
 };
+
+// touch event wrapper
+window.addEventListener(
+    'touchmove',
+    (e) => {
+        if (!dragging.value) return;
+        const t = e.touches[0];
+        // 防止頁面滾動時影響小白點
+        e.preventDefault(); // 因為 assistive 設了 touch-action:none，這裡可安全 preventDefault
+        onPointerMove(t.clientX, t.clientY);
+    },
+    { passive: false }
+);
+
+window.addEventListener('touchend', (e) => {
+    if (!dragging.value) return;
+    // 使用 changedTouches 取得最後位置
+    const t = e.changedTouches[0] || (e.touches && e.touches[0]);
+    const cx = t ? t.clientX : startX.value;
+    const cy = t ? t.clientY : startY.value;
+    onPointerUp(cx, cy);
+});
+// mouse support for desktop testing
+window.addEventListener('mousemove', (e) => {
+    if (!dragging && !isDragging.value) return;
+    if (e.clientX > 100) {
+        backtoLobbyDot.value.classList.remove('dragging');
+    }
+    onPointerMove(e.clientX, e.clientY);
+});
+window.addEventListener('mouseup', (e) => {
+    isDragging.value = false;
+    if (!dragging) return;
+    onPointerUp(e.clientX, e.clientY);
+});
 
 const activeGame = reactive({
     id: '',
@@ -260,63 +297,31 @@ onMounted(async () => {
     await getGameEnterance();
     requestWakeLock();
     document.addEventListener('visibilitychange', handleVisibilityChange);
+    applyInitialPosition();
     await nextTick(() => {
-        console.log(backtoLobbyDot.value);
-        // touch event wrapper
         backtoLobbyDot.value.addEventListener(
             'touchstart',
             (e) => {
                 const t = e.touches[0];
-                onPointerDown(t.clientX, t.clientY, backtoLobbyDot.value);
-                console.log('moving...');
+                onPointerDown(t.clientX, t.clientY);
             },
             { passive: true }
         );
-
-        window.addEventListener(
-            'touchmove',
-            (e) => {
-                if (!dragging.value) return;
-                const t = e.touches[0];
-                // 防止頁面滾動時影響小白點
-                e.preventDefault(); // 因為 assistive 設了 touch-action:none，這裡可安全 preventDefault
-                onPointerMove(t.clientX, t.clientY);
-            },
-            { passive: false }
-        );
-
-        window.addEventListener('touchend', (e) => {
-            if (!dragging.value) return;
-            // 使用 changedTouches 取得最後位置
-            const t = e.changedTouches[0] || (e.touches && e.touches[0]);
-            const cx = t ? t.clientX : startX.value;
-            const cy = t ? t.clientY : startY.value;
-            onPointerUp(cx, cy);
-        });
-        // mouse support for desktop testing
         backtoLobbyDot.value.addEventListener('mousedown', (e) => {
-            isDragging.value = true;
             e.preventDefault();
             onPointerDown(e.clientX, e.clientY);
         });
-        window.addEventListener('mousemove', (e) => {
-            if (!dragging && !isDragging.value) return;
-            console.log('I am moving... ');
-            onPointerMove(e.clientX, e.clientY);
-        });
-        window.addEventListener('mouseup', (e) => {
-            isDragging.value = false;
-            if (!dragging) return;
-            onPointerUp(e.clientX, e.clientY);
-        });
-
-        applyInitialPosition();
     });
 });
 
 onUnmounted(() => {
     releaseWakeLock();
     document.removeEventListener('visibilitychange', handleVisibilityChange);
+    if (!backtoLobbyDot.value) return;
+    const el = backtoLobbyDot.value;
+    el.removeEventListener('mousedown', onPointerDown);
+    el.removeEventListener('mousemove', onPointerMove);
+    el.removeEventListener('mouseup', onPointerUp);
 });
 
 onBeforeRouteLeave(async (to, from, next) => {
@@ -338,47 +343,35 @@ onBeforeRouteLeave(async (to, from, next) => {
 </script>
 <template>
     <div class="flex justify-center items-center">
-        <!-- <div
-            v-else
-            class="w-dvw fixed top-0 z-10 backdrop-blur bg-white/20 flex justify-between p-2"
-        >
-            <RouterLink to="lobby" class="bg-white rounded-xl px-2">
-                回到大廳
-            </RouterLink>
-            <button type="button" class="bg-white rounded-xl p-1">
-                <Expand class="h-4 w-4" @click="toggleFullScreen" />
-            </button>
-        </div> -->
         <div class="w-dvw h-dvh fixed top-0 left-0">
-            <div
-                class="back-to-lobby-btn absolute z-[1000] portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
-                ref="back-to-lobby-btn"
-            >
-                <RouterLink to="lobby">
-                    <img
-                        class="h-10 w-10"
-                        src="@/assets/images/game/back.webp"
-                        alt=""
-                    />
-                </RouterLink>
+            <div class="back-to-lobby-btn absolute" ref="backToLobbyBtn">
+                <img
+                    class="h-10 w-10"
+                    src="@/assets/images/game/back.webp"
+                    alt=""
+                />
             </div>
+
             <iframe
                 ref="gameIframe"
                 :src="activeGame.url"
                 frameborder="0"
                 class="w-full h-full"
-                :class="{ 'pt-10': !isMobile }"
             ></iframe>
         </div>
     </div>
 </template>
 <style scoped>
-@media (max-width: 768px) and (orientation: landscape) {
-    iframe {
-        padding-top: env(safe-area-inset-top);
-        padding-bottom: env(safe-area-inset-bottom);
-        padding-left: env(safe-area-inset-left);
-        padding-right: env(safe-area-inset-right);
-    }
+.back-to-lobby-btn {
+    position: absolute;
+    z-index: 100;
+    cursor: pointer;
+    transition:
+        left 0.3s ease,
+        top 0.3s ease; /* ✅ 動畫效果 */
+}
+
+.back-to-lobby-btn.dragging {
+    transition: none; /* 拖曳時關閉動畫，避免延遲 */
 }
 </style>
