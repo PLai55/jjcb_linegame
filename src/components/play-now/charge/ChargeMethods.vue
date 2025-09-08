@@ -82,6 +82,20 @@ const paymentImgMap = {
             '@/assets/images/play-now/store/store-smilepay.webp',
             import.meta.url
         )
+    },
+    BNK82212: {
+        name: 'Apple Pay',
+        image: new URL(
+            '@/assets/images/play-now/store/Apple_Pay-Logo.wine.webp',
+            import.meta.url
+        )
+    },
+    BNK82213: {
+        name: 'Google Pay',
+        image: new URL(
+            '@/assets/images/play-now/store/Google-pay-acceptance-mark-icon.webp',
+            import.meta.url
+        )
     }
 };
 
