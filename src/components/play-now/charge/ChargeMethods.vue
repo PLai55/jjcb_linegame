@@ -28,7 +28,7 @@ const paymentImgMap = {
     },
     // LINE PAY
     COPLPC01: {
-        name: 'LINE PAY',
+        name: 'Line Pay',
         image: new URL(
             '@/assets/images/play-now/store/store-payment-linepay.webp',
             import.meta.url
@@ -86,7 +86,7 @@ const paymentImgMap = {
     BNK82212: {
         name: 'Apple Pay',
         image: new URL(
-            '@/assets/images/play-now/store/Apple_Pay-Logo.wine.webp',
+            '@/assets/images/play-now/store/Apple_Pay-Logo.webp',
             import.meta.url
         )
     },
@@ -236,6 +236,9 @@ onMounted(async () => {
                     :key="`methodIndex__${index}`"
                     :src="payment.image"
                     :text="payment.name"
+                    :class="{
+                        'Apple-Pay': payment.name === 'Apple Pay'
+                    }"
                     class="element hover:text-deepPurple"
                     @click="handleDeposit(payment)"
                 />
