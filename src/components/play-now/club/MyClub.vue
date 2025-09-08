@@ -360,7 +360,7 @@ onMounted(async () => {
                                 @click="openLeaveOrDisbandClub('leave')"
                             />
                         </div>
-                        <div v-else>
+                        <div v-if="clubInfo.is_leader">
                             <ClubButton
                                 text="解散公會"
                                 type="delete"
