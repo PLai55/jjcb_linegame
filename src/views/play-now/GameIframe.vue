@@ -43,12 +43,12 @@ const startY = ref(0);
 const backtoLobbyDot = useTemplateRef('back-to-lobby-btn');
 const originLeft = ref(0);
 const originTop = ref(0);
-const movedDistance = ref(0);
 const DRAG_THRESHOLD = 8; // px - 超過視為拖曳
 const SNAP_PADDING = 12; // 距離螢幕邊緣的間距
+const isDragging = ref(false);
 
 const setDotPosition = (left, top) => {
-    const final = fitWithinViewport(left, top, backtoLobbyDot.value);
+    const final = fitWithinViewport(left, top);
     console.log(backtoLobbyDot.value);
     backtoLobbyDot.value.style.left = final.left + 'px';
     backtoLobbyDot.value.style.top = final.top + 'px';
@@ -70,12 +70,9 @@ const snapToEdge = (left, top) => {
 function fitWithinViewport(left, top) {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    let btn = backtoLobbyDot.value
-        ? backtoLobbyDot.value
-        : backtoLobbyDot.value;
-    console.log(backtoLobbyDot.value);
-    const maxLeft = w - btn.offsetWidth - SNAP_PADDING;
-    const maxTop = h - btn.offsetHeight - SNAP_PADDING;
+
+    const maxLeft = w - backtoLobbyDot.value.offsetWidth - SNAP_PADDING;
+    const maxTop = h - backtoLobbyDot.value.offsetHeight - SNAP_PADDING;
     const minLeft = SNAP_PADDING;
     const minTop = SNAP_PADDING;
     return {
@@ -96,7 +93,6 @@ const onPointerDown = (clientX, clientY) => {
     startY.value = clientY;
     originLeft.value = backtoLobbyDot.value.offsetLeft;
     originLeft.value = backtoLobbyDot.value.offsetTop;
-    movedDistance.value = 0;
     backtoLobbyDot.value.classList.add('dragging');
 };
 
@@ -104,19 +100,17 @@ const onPointerMove = (clientX, clientY) => {
     if (!dragging.value) return;
     const dx = clientX - startX.value;
     const dy = clientY - startY.value;
-    movedDistance.value += Math.sqrt(dx * dx + dy * dy);
-    const newLeft = originLeft.value + dx;
-    const newTop = originTop.value + dy;
+
+    const newLeft = originLeft.value + dx <= 0 ? 0 : originLeft.value + dx;
+    const newTop = originTop.value + dy <= 0 ? 0 : originTop.value + dy;
     backtoLobbyDot.value.style.left = newLeft + 'px';
     backtoLobbyDot.value.style.top = newTop + 'px';
 };
 
 const onPointerUp = (clientX, clientY) => {
-    console.log(backtoLobbyDot.value);
     if (!dragging.value) return;
     dragging.value = false;
-    backtoLobbyDot.value.remove('dragging');
-
+    backtoLobbyDot.value.classList.remove('dragging');
     const dx = clientX - startX.value;
     const dy = clientY - startY.value;
     const totalMove = Math.sqrt(dx * dx + dy * dy);
@@ -286,7 +280,7 @@ onMounted(async () => {
                 const t = e.touches[0];
                 // 防止頁面滾動時影響小白點
                 e.preventDefault(); // 因為 assistive 設了 touch-action:none，這裡可安全 preventDefault
-                onPointerMove(t.clientX, t.clientY, backtoLobbyDot.value);
+                onPointerMove(t.clientX, t.clientY);
             },
             { passive: false }
         );
@@ -295,22 +289,25 @@ onMounted(async () => {
             if (!dragging.value) return;
             // 使用 changedTouches 取得最後位置
             const t = e.changedTouches[0] || (e.touches && e.touches[0]);
-            const cx = t ? t.clientX : startX;
-            const cy = t ? t.clientY : startY;
-            onPointerUp(cx, cy, backtoLobbyDot.value);
+            const cx = t ? t.clientX : startX.value;
+            const cy = t ? t.clientY : startY.value;
+            onPointerUp(cx, cy);
         });
         // mouse support for desktop testing
         backtoLobbyDot.value.addEventListener('mousedown', (e) => {
+            isDragging.value = true;
             e.preventDefault();
-            onPointerDown(e.clientX, e.clientY, backtoLobbyDot.value);
+            onPointerDown(e.clientX, e.clientY);
         });
         window.addEventListener('mousemove', (e) => {
-            if (!dragging) return;
-            onPointerMove(e.clientX, e.clientY, backtoLobbyDot.value);
+            if (!dragging && !isDragging.value) return;
+            console.log('I am moving... ');
+            onPointerMove(e.clientX, e.clientY);
         });
         window.addEventListener('mouseup', (e) => {
+            isDragging.value = false;
             if (!dragging) return;
-            onPointerUp(e.clientX, e.clientY, backtoLobbyDot.value);
+            onPointerUp(e.clientX, e.clientY);
         });
 
         applyInitialPosition();
@@ -338,25 +335,10 @@ onBeforeRouteLeave(async (to, from, next) => {
         next();
     });
 });
-
-// 處理手機板返回鍵可以任意移動
 </script>
 <template>
-    <div class="flex justify-center items-center relative">
-        <div
-            v-if="isMobile"
-            class="back-to-lobby-btn absolute z-10 portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
-            ref="back-to-lobby-btn"
-        >
-            <RouterLink to="lobby">
-                <img
-                    class="h-10 w-10"
-                    src="@/assets/images/game/back.webp"
-                    alt=""
-                />
-            </RouterLink>
-        </div>
-        <div
+    <div class="flex justify-center items-center">
+        <!-- <div
             v-else
             class="w-dvw fixed top-0 z-10 backdrop-blur bg-white/20 flex justify-between p-2"
         >
@@ -366,8 +348,20 @@ onBeforeRouteLeave(async (to, from, next) => {
             <button type="button" class="bg-white rounded-xl p-1">
                 <Expand class="h-4 w-4" @click="toggleFullScreen" />
             </button>
-        </div>
+        </div> -->
         <div class="w-dvw h-dvh fixed top-0 left-0">
+            <div
+                class="back-to-lobby-btn absolute z-[1000] portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
+                ref="back-to-lobby-btn"
+            >
+                <RouterLink to="lobby">
+                    <img
+                        class="h-10 w-10"
+                        src="@/assets/images/game/back.webp"
+                        alt=""
+                    />
+                </RouterLink>
+            </div>
             <iframe
                 ref="gameIframe"
                 :src="activeGame.url"
