@@ -385,7 +385,7 @@ onMounted(async () => {
                                 text="捐獻紀錄"
                                 type="secondary"
                                 size="md"
-                                @click="openDonateLog"
+                                @click="openPopup(ClubDonateRecordPropup)"
                             />
                         </template>
                         <div
