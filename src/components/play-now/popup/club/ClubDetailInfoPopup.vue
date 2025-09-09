@@ -31,7 +31,7 @@ const handleJoinClub = async () => {
             await showReminder('申請中,請等候會長核准');
         } else if (code === constant.ResponseCode.ErrorCodeLeavedClubRecently) {
             await showReminder('退出公會未滿24小時，需等待冷卻時間結束 ');
-        } else if (code === constant.ResponseCode.ErrorCodeUserVipNotEnough) {
+        } else if (code === constant.ResponseCode.ErrorCodeUserVIPNotEnough) {
             await showReminder('VIP等級不足，請繼續加油');
         }
     } catch (err) {
