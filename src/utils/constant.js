@@ -10,7 +10,7 @@ export default {
         ErrorCdoeAnalyzeFailed: 36,
         ErrorCodeErrorPassword: 39,
         ErrorCodeUserAlreadyInGame: 53,
-        ErrorCodeUserVipNotEnough: 55,
+        ErrorCodeUserVIPNotEnough: 55,
         ErrorCodeUserAmountNotEnough: 72,
         ErrorCodeAlreadyUserByAnotherUser: 76,
         ErrorCodeTooManyWords: 77,
