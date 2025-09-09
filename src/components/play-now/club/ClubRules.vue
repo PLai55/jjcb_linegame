@@ -49,10 +49,9 @@ import Divider from '@/components/play-now/Divider.vue';
         />
         <ul class="list-decimal text-left text-[#333333] px-8 mb-4">
             <li>公會長可以選擇交接「會長」職位給指定的會員</li>
-            <li>公會長因違規被凍結帳號時，會長職位將轉移回創會會長</li>
-            <li>若創會會長已不在公會，則轉移給副會長</li>
-            <li>若公會也沒有副會長，則轉移給最早加入公會的一般會員</li>
-            <li>公會除了會長無其他會員時，該公會直接解散</li>
+            <li>
+                公會長因違規被凍結帳號時，請通報客服人員處理來處理後續公會相關事宜
+            </li>
         </ul>
         <Divider
             :text="'解散公會'"
@@ -78,8 +77,8 @@ import Divider from '@/components/play-now/Divider.vue';
             </ul>
             <div class="text-[#7D523D] pl-2 font-bold">領取與分配：</div>
             <ul class="list-decimal text-[#333333] text-left pl-6 mb-1">
-                <li>公會會長可以自由領取「公會金庫」中的金幣</li>
-                <li>也能分配給「指定會員」金幣</li>
+                <li>公會會長可以自由提領、存入「公會金庫」中的金幣</li>
+                <li>能分配給「指定會員」特定數量的金幣</li>
             </ul>
             <div class="text-[#7D523D] pl-2 font-bold">回饋金幣：</div>
             <ul class="list-decimal text-[#333333] text-left pl-6 mb-1">
@@ -92,18 +91,18 @@ import Divider from '@/components/play-now/Divider.vue';
             </ul>
             <div class="text-[#7D523D] pl-2 font-bold">回饋條件：</div>
             <ul class="list-decimal text-[#333333] text-left pl-6 mb-1">
-                <li>每次進行遊戲，最少要押注「10寶幣」以上才會計算回饋</li>
+                <li>每次進行遊戲，最少要押注「50寶幣」以上才會計算回饋</li>
                 <li>進行儲值時，則按照購買寶幣數量才進行計算</li>
             </ul>
             <div class="bg-[#DFD3CC] rounded-[10px] px-2 py-2 mt-1">
                 <div class="text-[#333333] text-base">範例:</div>
                 <ul class="list-decimal text-left text-[#333333] px-4 ]">
                     <li>
-                        小明加入等級0的公會A，並以單筆10寶幣進行遊玩，每次都會額外計算「10
-                        x 0.2% = 0.02」金幣，增加到公會金庫
+                        小明加入等級0的公會A，並以單筆50寶幣進行遊玩，每次都會額外計算「50
+                        x 0.2% = 0.01」金幣，增加到公會金庫
                     </li>
                     <li>
-                        小美加入等級1的公會B，並以單筆5寶幣進行遊玩，因低於回饋門檻(10寶幣)，故不會計算回饋
+                        小美加入等級1的公會B，並以單筆30寶幣進行遊玩，因低於回饋門檻(50寶幣)，故不會計算回饋
                     </li>
                     <li>
                         小王加入等級7的公會C，並且不透過「任何連結」，直接在遊戲內商城進行儲值100獲得10,000寶幣，會額外計算「10,000
