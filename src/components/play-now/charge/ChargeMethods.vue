@@ -28,7 +28,7 @@ const paymentImgMap = {
     },
     // LINE PAY
     COPLPC01: {
-        name: 'LINE PAY',
+        name: 'Line Pay',
         image: new URL(
             '@/assets/images/play-now/store/store-payment-linepay.webp',
             import.meta.url
@@ -80,6 +80,20 @@ const paymentImgMap = {
         name: '速買配',
         image: new URL(
             '@/assets/images/play-now/store/store-smilepay.webp',
+            import.meta.url
+        )
+    },
+    BNK82212: {
+        name: 'Apple Pay',
+        image: new URL(
+            '@/assets/images/play-now/store/Apple_Pay-Logo.webp',
+            import.meta.url
+        )
+    },
+    BNK82213: {
+        name: 'Google Pay',
+        image: new URL(
+            '@/assets/images/play-now/store/Google-pay-acceptance-mark-icon.webp',
             import.meta.url
         )
     }
@@ -208,8 +222,13 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-[430px] w-full h-full content-wrapper">
-        <Divider :text="'儲值方式'" />
+    <div class="max-w-[430px] w-full h-full content-wrapper relative mx-auto">
+        <p
+            class="absolute left-[50%] translate-x-[-50%] top-2.5 font-extrabold text-[#333333]"
+        >
+            儲值方式
+        </p>
+        <Divider />
         <div class="content">
             <div class="flex flex-wrap gap-4 px-8">
                 <ChargeType
@@ -217,6 +236,9 @@ onMounted(async () => {
                     :key="`methodIndex__${index}`"
                     :src="payment.image"
                     :text="payment.name"
+                    :class="{
+                        'Apple-Pay': payment.name === 'Apple Pay'
+                    }"
                     class="element hover:text-deepPurple"
                     @click="handleDeposit(payment)"
                 />
