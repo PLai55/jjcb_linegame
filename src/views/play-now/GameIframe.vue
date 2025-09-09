@@ -47,6 +47,7 @@ const originTop = ref(0);
 const DRAG_THRESHOLD = 8; // px - 超過視為拖曳
 const SNAP_PADDING = 12; // 距離螢幕邊緣的間距
 const isDragging = ref(false);
+let rafId = null;
 
 const setDotPosition = (left, top) => {
     const final = fitWithinViewport(left, top);
@@ -70,7 +71,7 @@ const snapToEdge = (left, top) => {
 function fitWithinViewport(left, top) {
     const w = window.innerWidth;
     const h = window.innerHeight;
-
+    if (!backtoLobbyDot.value) return;
     const maxLeft = w - backtoLobbyDot.value.offsetWidth - SNAP_PADDING;
     const maxTop = h - backtoLobbyDot.value.offsetHeight - SNAP_PADDING;
     const minLeft = SNAP_PADDING;
@@ -98,14 +99,17 @@ const onPointerDown = (clientX, clientY) => {
 
 const onPointerMove = (clientX, clientY) => {
     if (!dragging.value) return;
-    const dx = clientX - startX.value;
-    const dy = clientY - startY.value;
+    if (rafId) cancelAnimationFrame(rafId);
 
-    const newLeft =
-        originLeft.value + dx >= 100 ? SNAP_PADDING : originLeft.value + dx;
-    const newTop = originTop.value + dy;
-    backtoLobbyDot.value.style.left = newLeft + 'px';
-    backtoLobbyDot.value.style.top = newTop + 'px';
+    rafId = requestAnimationFrame(() => {
+        const dx = clientX - startX.value;
+        const dy = clientY - startY.value;
+        const newLeft = originLeft.value + dx;
+        const newTop = originTop.value + dy;
+
+        backtoLobbyDot.value.style.left = `${newLeft}px`;
+        backtoLobbyDot.value.style.top = `${newTop}px`;
+    });
 };
 
 const onPointerUp = (clientX, clientY) => {
@@ -127,40 +131,58 @@ const onPointerUp = (clientX, clientY) => {
     }
 };
 
-// touch event wrapper
-window.addEventListener(
-    'touchmove',
-    (e) => {
-        if (!dragging.value) return;
-        const t = e.touches[0];
-        // 防止頁面滾動時影響小白點
-        e.preventDefault(); // 因為 assistive 設了 touch-action:none，這裡可安全 preventDefault
-        onPointerMove(t.clientX, t.clientY);
-    },
-    { passive: false }
-);
+// 事件處裡涵式
+const handleTouchStart = (e) => {
+    const t = e.touches[0];
+    onPointerDown(t.clientX, t.clientY);
+};
 
-window.addEventListener('touchend', (e) => {
+const handleTouchMove = (e) => {
+    if (!dragging.value) return;
+    const t = e.touches[0];
+    e.preventDefault();
+    onPointerMove(t.clientX, t.clientY);
+};
+
+const handleTouchEnd = (e) => {
     if (!dragging.value) return;
     // 使用 changedTouches 取得最後位置
     const t = e.changedTouches[0] || (e.touches && e.touches[0]);
     const cx = t ? t.clientX : startX.value;
     const cy = t ? t.clientY : startY.value;
     onPointerUp(cx, cy);
-});
-// mouse support for desktop testing
-window.addEventListener('mousemove', (e) => {
-    if (!dragging && !isDragging.value) return;
-    if (e.clientX > 100) {
-        backtoLobbyDot.value.classList.remove('dragging');
-    }
-    onPointerMove(e.clientX, e.clientY);
-});
-window.addEventListener('mouseup', (e) => {
+};
+
+const handleMouseUp = (e) => {
     isDragging.value = false;
     if (!dragging) return;
     onPointerUp(e.clientX, e.clientY);
-});
+};
+
+const handleMouseMove = (e) => {
+    if (!dragging && !isDragging.value) return;
+    if (
+        e.clientX > 100 ||
+        e.clientX < 0 ||
+        e.clientY < SNAP_PADDING ||
+        e.clientY > window.innerHeight - SNAP_PADDING
+    ) {
+        backtoLobbyDot.value.classList.remove('dragging');
+        handleMouseUp(e);
+        return;
+    }
+    onPointerMove(e.clientX, e.clientY);
+};
+
+const handleMouseDown = (e) => {
+    window.addEventListener('pointermove', handleMouseMove);
+    e.preventDefault();
+    onPointerDown(e.clientX, e.clientY);
+};
+
+window.addEventListener('touchmove', handleTouchMove, { passive: false });
+window.addEventListener('touchend', handleTouchEnd);
+window.addEventListener('pointerup', handleMouseUp);
 
 const activeGame = reactive({
     id: '',
@@ -299,29 +321,27 @@ onMounted(async () => {
     document.addEventListener('visibilitychange', handleVisibilityChange);
     applyInitialPosition();
     await nextTick(() => {
-        backtoLobbyDot.value.addEventListener(
-            'touchstart',
-            (e) => {
-                const t = e.touches[0];
-                onPointerDown(t.clientX, t.clientY);
-            },
-            { passive: true }
-        );
-        backtoLobbyDot.value.addEventListener('mousedown', (e) => {
-            e.preventDefault();
-            onPointerDown(e.clientX, e.clientY);
+        backtoLobbyDot.value.addEventListener('touchstart', handleTouchStart, {
+            passive: false
         });
+        backtoLobbyDot.value.addEventListener('pointerdown', handleMouseDown);
     });
 });
 
 onUnmounted(() => {
     releaseWakeLock();
     document.removeEventListener('visibilitychange', handleVisibilityChange);
+    window.removeEventListener('pointermove', handleMouseMove);
+    window.removeEventListener('pointerup', handleMouseUp);
+    window.removeEventListener('touchmove', handleTouchMove, {
+        passive: false
+    });
+    window.removeEventListener('touchend', handleTouchEnd);
+
     if (!backtoLobbyDot.value) return;
     const el = backtoLobbyDot.value;
-    el.removeEventListener('mousedown', onPointerDown);
-    el.removeEventListener('mousemove', onPointerMove);
-    el.removeEventListener('mouseup', onPointerUp);
+    el.removeEventListener('touchstart', handleTouchStart, { passive: false });
+    el.removeEventListener('pointerdown', handleMouseDown);
 });
 
 onBeforeRouteLeave(async (to, from, next) => {

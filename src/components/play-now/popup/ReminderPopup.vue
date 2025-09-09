@@ -13,7 +13,7 @@ defineProps({
     cancelColor: String
 });
 
-const emit = defineEmits(['confirm']);
+const emit = defineEmits(['confirm', 'cancel']);
 const isOpen = defineModel();
 
 const confirm = () => {
