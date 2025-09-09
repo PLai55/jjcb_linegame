@@ -5,13 +5,17 @@ import { ref, watch, nextTick, onMounted, computed } from 'vue';
 
 const props = defineProps({
     title: String,
-    withCloseUI: Boolean
+    withCloseUI: Boolean,
+    isIncludedbgImage: {
+        type: Boolean,
+        default: true
+    }
 });
 const emit = defineEmits(['close', 'afterLeave']);
 const isReportPopup = ref(false);
 const visible = defineModel();
 
-const reminderPopup = computed(() => props.title.includes('溫馨'));
+const reminderPopup = computed(() => props.title?.includes('溫馨'));
 const largePopup = computed(() => !isReportPopup.value && props.withCloseUI);
 const mediunPopup = computed(
     () => !isReportPopup.value && !props.withCloseUI && !reminderPopup.value
@@ -53,6 +57,7 @@ watch(
 );
 
 onMounted(() => {
+    if (!props.title) return;
     isReportPopup.value =
         props.title.includes('報表') || props.title.includes('紀錄');
 });
@@ -81,9 +86,15 @@ onMounted(() => {
                     'h-[95vh] mt-[5vh]': largePopup || isReportPopup,
                     'm-auto h-fit': mediunPopup || reminderPopup
                 }"
+                :style="
+                    !isIncludedbgImage
+                        ? { backgroundImage: 'none', borderImage: 'none' }
+                        : {}
+                "
             >
                 <div class="flex justify-center my-4">
                     <div
+                        v-if="title"
                         class="platinum-popup-header w-2/3 flex justify-center items-center"
                     >
                         <div

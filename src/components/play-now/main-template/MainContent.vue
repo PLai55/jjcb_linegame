@@ -23,6 +23,7 @@ import GameList from '../gameList/GameList.vue';
 import GameTopTab from '../gameList/GameTopTab.vue';
 import SearchBar from '../gameList/SearchBar.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
+import ADPopup from '../popup/ADPopup.vue';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 
@@ -129,6 +130,7 @@ onMounted(async () => {
     registerChild('banner');
     // initialize 完成後通知 loading 系統
     setLoaded();
+    openPopup(ADPopup);
 });
 
 // 監聽搜尋狀態變化，更新滾動事件監聽
