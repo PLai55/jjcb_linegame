@@ -161,7 +161,12 @@ const handleMouseUp = (e) => {
 
 const handleMouseMove = (e) => {
     if (!dragging && !isDragging.value) return;
-    if (e.clientX > 100 || e.clientX < 0) {
+    if (
+        e.clientX > 100 ||
+        e.clientX < 0 ||
+        e.clientY < SNAP_PADDING ||
+        e.clientY > window.innerHeight - SNAP_PADDING
+    ) {
         backtoLobbyDot.value.classList.remove('dragging');
         handleMouseUp(e);
         return;
