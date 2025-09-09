@@ -85,7 +85,7 @@ const agreebtn = async () => {
         </div>
         <ClubButton
             :disabled="!agreed"
-            text="進入公會"
+            text="開啟公會UI"
             :type="agreed ? 'confirm' : 'disabled'"
             size="md"
             @click="agreebtn"

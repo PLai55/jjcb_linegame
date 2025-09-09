@@ -106,6 +106,7 @@ const handleSubmit = async () => {
                     <p class="text-[#666666]">
                         2~8字元，不可與其他公會名稱重複
                     </p>
+                    <p class="text-[#666666]">請謹慎取名，日後不可隨意更改</p>
                 </div>
                 <div class="flex flex-row my-4 justify-center gap-x-5">
                     <ClubButton

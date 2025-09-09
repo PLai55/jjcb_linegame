@@ -161,14 +161,18 @@ export default {
         Withdraw: 2,
         Assign: 3,
         Donate: 4,
-        ViceAllocation: 5
+        ViceAllocation: 5,
+        GameFeedback: 6,
+        TopUpFeedback: 7
     },
     ClubRecordType: {
         1: '會長存入',
         2: '會長領取',
         3: '會長分配',
         4: '會員捐獻',
-        5: '副會長分配'
+        5: '副會長分配',
+        6: '投注貢獻',
+        7: '儲值貢獻'
     },
     GameListTopTab: {
         All: 0,
