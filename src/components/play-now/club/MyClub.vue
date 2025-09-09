@@ -51,7 +51,8 @@ const clubInfo = reactive({
     max_member_count: 0,
     member_count: 0,
     name: '',
-    cannot_leave: false
+    cannot_leave: false,
+    club_count: 0
 });
 
 const isLeader = computed(() => {

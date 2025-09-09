@@ -6,7 +6,6 @@ import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import { formatWithCommas } from '@/utils/common';
 import { joinClub } from '@/api/club';
 import constant from '@/utils/constant';
-
 const props = defineProps({
     clubInfo: {
         type: Object
@@ -29,9 +28,11 @@ const handleJoinClub = async () => {
             await showReminder('已申請加入公會');
             emit('close');
         } else if (code === constant.ResponseCode.ErrorCodeJoinClubFail) {
-            await showReminder('申請中,請等待會長核准');
+            await showReminder('申請中,請等候會長核准');
         } else if (code === constant.ResponseCode.ErrorCodeLeavedClubRecently) {
-            await showReminder('退出公會未滿24小時，請稍後再試');
+            await showReminder('退出公會未滿24小時，需等待冷卻時間結束 ');
+        } else if (code === constant.ResponseCode.ErrorCodeUserVipNotEnough) {
+            await showReminder('VIP等級不足，請繼續加油');
         }
     } catch (err) {
         console.error(err);
@@ -40,7 +41,7 @@ const handleJoinClub = async () => {
 };
 </script>
 <template>
-    <BasePopup v-model="isOpen" @close="isOpen = false">
+    <BasePopup v-model="isOpen" @close="isOpen = false" :title="null">
         <template #content>
             <div class="w-full px-6">
                 <div class="popup-header flex items-center gap-x-2">
