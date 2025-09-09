@@ -33,7 +33,7 @@ const CheckRequirements = async () => {
     // check requirements to create a club
     // check if the money amount is above 1 million
     if (officialProfile.value.amountPay < constant.createClubMiniumFee) {
-        await showReminder('寶幣不足100萬');
+        await showReminder('寶幣不足100萬 ');
         resetInputValue();
         return;
     }
