@@ -14,9 +14,7 @@ import {
     onUnmounted,
     reactive,
     ref,
-    useTemplateRef,
-    nextTick,
-    Transition
+    useTemplateRef
 } from 'vue';
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
 
@@ -317,6 +315,7 @@ const releaseWakeLock = async () => {
 
 onMounted(async () => {
     await getGameEnterance();
+
     requestWakeLock();
     document.addEventListener('visibilitychange', handleVisibilityChange);
     applyInitialPosition();
@@ -362,36 +361,48 @@ onBeforeRouteLeave(async (to, from, next) => {
 });
 </script>
 <template>
-    <div class="flex justify-center items-center">
-        <div class="w-dvw h-dvh fixed top-0 left-0">
-            <div class="back-to-lobby-btn absolute" ref="backToLobbyBtn">
+    <div class="flex justify-center items-center relative">
+        <div
+            v-if="isMobile"
+            class="absolute z-10 portrait:left-2 portrait:top-2 landscape:left-2 landscape:top-2"
+        >
+            <RouterLink to="lobby">
                 <img
                     class="h-10 w-10"
                     src="@/assets/images/game/back.webp"
                     alt=""
                 />
-            </div>
-
+            </RouterLink>
+        </div>
+        <div
+            v-else
+            class="w-dvw fixed top-0 z-10 backdrop-blur bg-white/20 flex justify-between p-2"
+        >
+            <RouterLink to="lobby" class="bg-white rounded-xl px-2">
+                回到大廳
+            </RouterLink>
+            <button type="button" class="bg-white rounded-xl p-1">
+                <Expand class="h-4 w-4" @click="toggleFullScreen" />
+            </button>
+        </div>
+        <div class="w-dvw h-dvh fixed top-0 left-0">
             <iframe
                 ref="gameIframe"
                 :src="activeGame.url"
                 frameborder="0"
                 class="w-full h-full"
+                :class="{ 'pt-10': !isMobile }"
             ></iframe>
         </div>
     </div>
 </template>
 <style scoped>
-.back-to-lobby-btn {
-    position: absolute;
-    z-index: 100;
-    cursor: pointer;
-    transition:
-        left 0.3s ease,
-        top 0.3s ease; /* ✅ 動畫效果 */
-}
-
-.back-to-lobby-btn.dragging {
-    transition: none; /* 拖曳時關閉動畫，避免延遲 */
+@media (max-width: 768px) and (orientation: landscape) {
+    iframe {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
 }
 </style>
