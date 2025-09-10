@@ -24,6 +24,7 @@ import GameTopTab from '../gameList/GameTopTab.vue';
 import SearchBar from '../gameList/SearchBar.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 import ADPopup from '../popup/ADPopup.vue';
+import { tr } from 'date-fns/locale';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 
@@ -70,6 +71,21 @@ const {
     activeTopTab
 } = useGameManagement(gameContentRef, providerMenuRefs);
 
+const now = new Date();
+const todayEnd = () => {
+    const today = new Date();
+    today.setHours(23, 59, 59, 999); // 當天的最後一毫秒
+    return today;
+};
+const noShowAD = ref(
+    localStorage.getItem('noShowAD')
+        ? JSON.parse(localStorage.getItem('noShowAD')).noShow
+        : false
+);
+const noShowADTimeStamp = {
+    noShow: false,
+    currentDate: todayEnd().toString()
+};
 const searchContentHeight = computed(() => {
     // SearchBar高度 + header高度 + 底部按鈕安全區域
     const searchBarHeight = 160; // SearchBar組件高度
@@ -81,6 +97,18 @@ const searchContentHeight = computed(() => {
     }
     return searchBarHeight + bottomSafeArea; // 240px
 });
+
+const handleResetADStatus = () => {
+    const ADInfo = JSON.parse(localStorage.getItem('noShowAD'));
+    if (!localStorage.getItem('noShowAD')) {
+        localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
+        return;
+    }
+    console.log(now > new Date(ADInfo.currentDate));
+    if (now > new Date(ADInfo.currentDate)) {
+        localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
+    }
+};
 
 let favoriteGameList = [];
 const favoriteCount = ref(0);
@@ -127,10 +155,13 @@ onMounted(async () => {
     if (searchAreaRef.value) {
         searchAreaRef.value.addEventListener('scroll', handleScroll);
     }
+    handleResetADStatus();
+    if (!noShowAD.value) {
+        openPopup(ADPopup);
+    }
     registerChild('banner');
     // initialize 完成後通知 loading 系統
     setLoaded();
-    openPopup(ADPopup);
 });
 
 // 監聽搜尋狀態變化，更新滾動事件監聽

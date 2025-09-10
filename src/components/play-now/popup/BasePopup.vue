@@ -6,9 +6,13 @@ import { ref, watch, nextTick, onMounted, computed } from 'vue';
 const props = defineProps({
     title: String,
     withCloseUI: Boolean,
-    isIncludedbgImage: {
+    isADPopup: {
         type: Boolean,
-        default: true
+        default: false
+    },
+    customizedfn: {
+        type: Function,
+        default: null
     }
 });
 const emit = defineEmits(['close', 'afterLeave']);
@@ -68,9 +72,13 @@ onMounted(() => {
         <!-- 白金版 -->
         <Transition name="fade" @after-leave="$emit('afterLeave')">
             <div
-                v-if="visible"
+                v-if="visible && !isADPopup"
                 class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
                 @click="closePopup"
+            ></div>
+            <div
+                v-else
+                class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
             ></div>
         </Transition>
 
@@ -87,14 +95,13 @@ onMounted(() => {
                     'm-auto h-fit': mediunPopup || reminderPopup
                 }"
                 :style="
-                    !isIncludedbgImage
+                    isADPopup
                         ? { backgroundImage: 'none', borderImage: 'none' }
                         : {}
                 "
             >
-                <div class="flex justify-center my-4">
+                <div class="flex justify-center my-4" v-if="title">
                     <div
-                        v-if="title"
                         class="platinum-popup-header w-2/3 flex justify-center items-center"
                     >
                         <div
@@ -109,7 +116,10 @@ onMounted(() => {
                         </div>
                     </div>
                 </div>
-                <div class="flex flex-col justify-center">
+                <div
+                    class="flex flex-col justify-center"
+                    :style="isADPopup ? { height: '100%' } : {}"
+                >
                     <slot name="content"></slot>
                     <slot name="footer"></slot>
                 </div>
@@ -129,7 +139,14 @@ onMounted(() => {
                         v-show="!closeBtnOutAnimate"
                         class="platinum-btn-close w-[45px] h-[45px] mb-[40px] mx-auto flex justify-center items-center flex-row text-[#f2f1f3] rounded-full"
                     >
-                        <button type="button" @click="closePopup">
+                        <button
+                            type="button"
+                            @click="customizedfn"
+                            v-if="customizedfn"
+                        >
+                            <X :stroke-width="4" class="w-6 h-6 text-white" />
+                        </button>
+                        <button type="button" @click="closePopup" v-else>
                             <X :stroke-width="4" class="w-6 h-6 text-white" />
                         </button>
                     </div>
@@ -156,7 +173,7 @@ onMounted(() => {
 /* 進場動畫 */
 .popup {
     width: 90%;
-    border-image: url(@/assets/images/play-now/platinum-popup-frame.png) 50
+    border-image: url(@/assets/images/play-now/platinum-popup-frame.webp) 50
         fill/38px/11px;
 }
 
@@ -217,9 +234,9 @@ onMounted(() => {
 
 .platinum-popup {
     width: 95%;
-    border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
+    border-image: url(@/assets/images/play-now/platinum-style-login-boarder.webp)
         40 fill/ 24px;
-    background-image: url(@/assets/images/play-now/platinum-style-login-boarder.png);
+    background-image: url(@/assets/images/play-now/platinum-style-login-boarder.webp);
     background-size: 100% 100%;
 }
 .platinum-popup-header {
