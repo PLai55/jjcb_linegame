@@ -11,7 +11,7 @@ import {
     useTemplateRef,
     watch
 } from 'vue';
-
+import { ADInfo } from '@/api/ADList';
 import Loading from '@/components/feedback/Loading.vue';
 import Banner from '@/components/play-now/Banner';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
@@ -71,6 +71,7 @@ const {
     activeTopTab
 } = useGameManagement(gameContentRef, providerMenuRefs);
 
+const ADs = ref([]);
 const now = new Date();
 const todayEnd = () => {
     const today = new Date();
@@ -86,6 +87,36 @@ const noShowADTimeStamp = {
     noShow: false,
     currentDate: todayEnd().toString()
 };
+
+const getADInfo = async () => {
+    try {
+        const result = await ADInfo();
+        const { code, data } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            if (data.length === 0) {
+                return;
+            } else {
+                // 排序 & 過濾未開始或是已結束的活動
+                ADs.value = data
+                    .filter(
+                        (event) =>
+                            now >= new Date(event.start_time) &&
+                            now <= new Date(event.end_time)
+                    )
+                    .sort((a, b) => {
+                        if (a.sort !== b.sort) {
+                            return a.sort - b.sort;
+                        } else {
+                            return a.sid - b.sid;
+                        }
+                    });
+            }
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
 const searchContentHeight = computed(() => {
     // SearchBar高度 + header高度 + 底部按鈕安全區域
     const searchBarHeight = 160; // SearchBar組件高度
@@ -154,9 +185,13 @@ onMounted(async () => {
     if (searchAreaRef.value) {
         searchAreaRef.value.addEventListener('scroll', handleScroll);
     }
+    await getADInfo();
     handleResetADStatus();
-    if (!noShowAD.value) {
-        openPopup(ADPopup);
+    if (!noShowAD.value && ADs.value.length !== 0) {
+        openPopup(ADPopup, {
+            ADsList: ADs.value,
+            currentDate: noShowADTimeStamp
+        });
     }
     registerChild('banner');
     // initialize 完成後通知 loading 系統

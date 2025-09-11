@@ -1,241 +1,467 @@
 <script setup>
-import BasePopup from '@/components/play-now/popup/BasePopup.vue';
-import Divider from '@/components/play-now/other/Divider.vue';
-import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
-import { computed, reactive, watch } from 'vue';
-import { del, info, read } from '@/api/mail';
-import { formatWithCommas } from '@/utils/common';
+import { useGameManagement } from '@/composables/useGameManagement';
+import { useLoading } from '@/composables/useLoading';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
+import {
+    computed,
+    nextTick,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    useTemplateRef,
+    watch
+} from 'vue';
+import { ADInfo } from '@/api/ADList';
+import Loading from '@/components/feedback/Loading.vue';
+import Banner from '@/components/play-now/Banner';
+import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import constant from '@/utils/constant';
-import { format } from 'date-fns';
-import { useMailUtils } from '@/composables/useMailUtils';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useReminderPopup } from '@/composables/useReminderPopup';
+import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
+import OpenChatButton from '../chat/OpenChatButton.vue';
+import BannerGameList from '../gameList/BannerGameList.vue';
+import GameList from '../gameList/GameList.vue';
+import GameTopTab from '../gameList/GameTopTab.vue';
+import SearchBar from '../gameList/SearchBar.vue';
+import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
+import ADPopup from '../popup/ADPopup.vue';
+import { tr } from 'date-fns/locale';
 
-const props = defineProps({
-    mailId: {
-        type: String,
-        required: true
-    }
-});
+const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 
-const emit = defineEmits(['close', 'refreshMailList', 'receiveMail']);
+const gameContentRef = useTemplateRef('gameContentRef');
+const searchAreaRef = useTemplateRef('searchAreaRef');
+const providerMenuRefs = useTemplateRef('providerMenuRefs');
 
-const { hasAttacheds } = useMailUtils();
-const { showReminder } = useReminderPopup();
+const isTeleportLogoReady = ref(false);
+const showGoTop = ref(false);
 
-const { updateUnReadMailCount } = useUserInfoStore();
+const { registerChild, setChildLoaded, setLoaded } = useLoading('main', emit);
+const { openPopup } = useDynamicPopup();
+const {
+    // 主要狀態結構
+    searchState,
+    uiState,
 
-const isOpen = defineModel();
-const mailItem = reactive({
-    attacheds: [],
-    content: '',
-    createTime: '',
-    id: '',
-    isRead: false,
-    isRecive: false,
-    title: '',
-    type: ''
-});
+    // 計算屬性和方法
+    activeGameType,
+    activeProvider,
+    isInProviderMenu,
+    currentSideMenu,
+    currentGameList,
+    hotGameList,
+    isInIndex,
+    initialize,
+    handleSearch,
+    isActive,
+    scrollToTop,
+    navigate,
+    getAllGame,
+    handleSidebarClick,
 
-const attcheds = computed(() => {
-    const iconMap = {
-        payIcon: new URL(
-            '@/assets/images/play-now/icon-coin-01.webp',
-            import.meta.url
-        ).href,
-        freeIcon: new URL(
-            '@/assets/images/play-now/icon-coin-02.webp',
-            import.meta.url
-        ).href
-    };
-    return mailItem.attacheds.flatMap((item) => {
-        const results = [];
-        if (item.amount_pay && item.amount_pay > 0) {
-            results.push({
-                amount: item.amount_pay,
-                icon: iconMap.payIcon
-            });
-        }
-        if (item.amount_free && item.amount_free > 0) {
-            results.push({
-                amount: item.amount_free,
-                icon: iconMap.freeIcon
-            });
-        }
-        return results;
-    });
-});
+    // 向後相容
+    isLoading,
+    isSearch,
+    isSearched,
+    gameName,
+    noSearchResult,
+    originGameList,
+    recentGameList,
+    filterGameList,
+    providerMenuList,
+    activeTopTab
+} = useGameManagement(gameContentRef, providerMenuRefs);
 
-function formattedContent(content) {
-    return content.replace(/獲得獎勵：｛(\d+)｝/g, (match, number) => {
-        return `獲得獎勵：｛${formatWithCommas(number, 0)}｝`;
-    });
-}
-
-async function confirmDelete() {
-    try {
-        await showReminder('確定要刪除信件？', {
-            showCancel: true
-        }).then(async () => {
-            showLoading();
-            await del({
-                mail_ids: [mailItem.id]
-            });
-
-            emit('refreshMailList');
-            isOpen.value = false;
-        });
-    } catch (err) {
-        console.error(err);
-    } finally {
-        hideLoading();
-    }
-}
-
-async function readMail() {
-    if (mailItem.isRead || hasAttacheds(mailItem)) return;
-
-    try {
-        showLoading();
-        const result = await read({
-            mail_ids: [mailItem.id]
-        });
-
-        const { code } = result.data;
-        if (code === constant.ResponseCode.Success) {
-            updateUnReadMailCount(1);
-            emit('refreshMailList');
-        }
-    } catch (err) {
-        console.error(err);
-    } finally {
-        hideLoading();
-    }
-}
-
-async function confirmReceiveAttcheds() {
-    try {
-        showLoading();
-        const result = await read({
-            mail_ids: [mailItem.id]
-        });
-
-        const { code, data } = result.data;
-        if (code === constant.ResponseCode.Success) {
-            updateUnReadMailCount(1);
-            emit('receiveMail', data.received_rewards);
-        }
-    } catch (err) {
-        console.error(err);
-    } finally {
-        hideLoading();
-        isOpen.value = false;
-    }
-}
-
-async function getMailInfo(id) {
-    try {
-        showLoading();
-        const result = await info({
-            mail_id: id
-        });
-
-        const { code, data } = result.data;
-
-        if (code === constant.ResponseCode.Success) {
-            mailItem.attacheds = JSON.parse(data.attacheds);
-            mailItem.content = formattedContent(data.content);
-            mailItem.createTime = format(data.create_time, 'MM-dd');
-            mailItem.id = data.id;
-            mailItem.isRead = data.is_read;
-            mailItem.isRecive = data.is_receive;
-            mailItem.title = data.title;
-            mailItem.type = data.type;
-
-            await readMail();
-        }
-    } catch (err) {
-        console.error(err);
-    } finally {
-        hideLoading();
-    }
-}
-
-watch(
-    () => isOpen.value,
-    async (newValue) => {
-        if (newValue && props.mailId !== '') {
-            await getMailInfo(props.mailId);
-        }
-    }
+const ADs = ref([]);
+const now = new Date();
+const todayEnd = () => {
+    const today = new Date();
+    today.setHours(23, 59, 59, 999); // 當天的最後一毫秒
+    return today;
+};
+const noShowAD = ref(
+    localStorage.getItem('noShowAD')
+        ? JSON.parse(localStorage.getItem('noShowAD')).noShow
+        : false
 );
+const noShowADTimeStamp = {
+    noShow: false,
+    currentDate: todayEnd().toString()
+};
+
+const getADInfo = async () => {
+    try {
+        const result = await ADInfo();
+        const { code, data } = result.data;
+        console.log(code);
+        if (code === constant.ResponseCode.Success) {
+            console.log(123);
+            if (data.length === 0) {
+                return;
+            } else {
+                // 排序 & 過濾未開始或是已結束的活動
+                ADs.value = data
+                    .filter(
+                        (event) =>
+                            now >= new Date(event.start_time) &&
+                            now <= new Date(event.end_time)
+                    )
+                    .sort((a, b) => {
+                        if (a.sort !== b.sort) {
+                            return a.sort - b.sort;
+                        } else {
+                            return a.sid - b.sid;
+                        }
+                    });
+            }
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+const searchContentHeight = computed(() => {
+    // SearchBar高度 + header高度 + 底部按鈕安全區域
+    const searchBarHeight = 160; // SearchBar組件高度
+    const bottomSafeArea = 70; // 底部按鈕安全區域
+    const hasNoResult = !searchState.hasResults;
+
+    if (hasNoResult) {
+        return searchBarHeight + bottomSafeArea + 30; // 270px
+    }
+    return searchBarHeight + bottomSafeArea; // 240px
+});
+
+const handleResetADStatus = () => {
+    const ADInfo = JSON.parse(localStorage.getItem('noShowAD'));
+    if (!localStorage.getItem('noShowAD')) {
+        localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
+        return;
+    }
+    if (now > new Date(ADInfo.currentDate)) {
+        localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
+    }
+};
+
+let favoriteGameList = [];
+const favoriteCount = ref(0);
+
+const handleFavoriteCount = (count) => {
+    favoriteCount.value = count;
+};
+const handleScroll = () => {
+    if (isSearch.value && searchAreaRef.value) {
+        showGoTop.value = searchAreaRef.value.scrollTop > 0;
+    } else if (gameContentRef.value) {
+        showGoTop.value = gameContentRef.value.scrollTop > 0;
+    }
+};
+
+const handleScrollToTop = () => {
+    if (isSoundsOpen.value) {
+        normalBtnSound.currentTime = 0;
+        normalBtnSound.play();
+    }
+
+    // 根據當前模式選擇正確的滾動目標;
+    if (isSearch.value && searchAreaRef.value) {
+        searchAreaRef.value.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+        scrollToTop();
+    }
+};
+
+onMounted(async () => {
+    const isNewRegister = await initialize();
+    if (isNewRegister) {
+        openPopup(NewbieGiftPopup);
+    }
+
+    await nextTick();
+    if (document.querySelector('.header-logo')) {
+        isTeleportLogoReady.value = true;
+    }
+
+    if (gameContentRef.value) {
+        gameContentRef.value.addEventListener('scroll', handleScroll);
+    }
+    if (searchAreaRef.value) {
+        searchAreaRef.value.addEventListener('scroll', handleScroll);
+    }
+    await getADInfo();
+    handleResetADStatus();
+    if (!noShowAD.value && ADs.value.length !== 0) {
+        openPopup(ADPopup, {
+            ADsList: ADs.value,
+            currentDate: noShowADTimeStamp
+        });
+    }
+    registerChild('banner');
+    // initialize 完成後通知 loading 系統
+    setLoaded();
+});
+
+// 監聽搜尋狀態變化，更新滾動事件監聽
+watch(isSearch, async (newValue) => {
+    await nextTick();
+    showGoTop.value = false;
+    if (newValue && searchAreaRef.value) {
+        searchAreaRef.value.addEventListener('scroll', handleScroll);
+    } else if (!newValue) {
+        // 從搜尋模式返回大廳時，重新為gameContentRef添加滾動監聽
+        if (gameContentRef.value) {
+            gameContentRef.value.removeEventListener('scroll', handleScroll);
+            gameContentRef.value.addEventListener('scroll', handleScroll);
+            // 立即檢查當前滾動位置並更新showGoTop狀態
+            showGoTop.value = gameContentRef.value.scrollTop > 0;
+        }
+    }
+});
+
+onBeforeUnmount(() => {
+    if (gameContentRef.value) {
+        gameContentRef.value.removeEventListener('scroll', handleScroll);
+    }
+    if (searchAreaRef.value) {
+        searchAreaRef.value.removeEventListener('scroll', handleScroll);
+    }
+});
 </script>
 <template>
-    <BasePopup :title="'信件'" v-model="isOpen" :withCloseUI="true">
-        <template #content>
-            <div class="px-4 text-white">
-                <div class="text-center font-bold text-[#333333]">
-                    {{ mailItem.title }}
-                </div>
-                <div class="text-sm text-center text-[#7D523D] mt-3">
-                    {{ mailItem.createTime }}
-                </div>
-                <Divider />
-                <p
-                    class="text-sm break-words min-h-full max-h-72 overflow-y-auto text-[#333333] text-center"
-                    v-html="mailItem.content"
-                ></p>
-                <Divider />
-                <div class="flex gap-x-2.5 overflow-x-auto">
-                    <div
-                        v-for="(item, index) in attcheds"
-                        :key="`attached__${index}`"
-                        class="flex flex-col items-center relative"
-                        :class="{
-                            'after:absolute after:w-10 after:h-10 after:bg-gray-800/30':
-                                mailItem.isRecive
-                        }"
+    <template v-if="isTeleportLogoReady">
+        <Teleport to=".header-logo">
+            <img
+                src="@/assets/images/play-now/logo_mini.webp"
+                class="h-10 max-w-32 cursor-pointer"
+                alt=""
+                @click="() => navigate('index')"
+            />
+        </Teleport>
+    </template>
+    <Banner v-show="!isSearch" @componentLoaded="setChildLoaded('banner')" />
+    <SearchBar
+        v-model:isSearch="isSearch"
+        v-model:gameName="gameName"
+        :is-empty="noSearchResult"
+        :is-searched="isSearched"
+        :is-in-provider-menu="isInProviderMenu"
+        :go-back="() => navigate('back')"
+        @search="handleSearch"
+    />
+    <div class="w-full px-2">
+        <div
+            v-if="isSearch"
+            class="overflow-y-auto pb-32"
+            :style="{ height: `calc(100vh - ${searchContentHeight}px)` }"
+            ref="searchAreaRef"
+        >
+            <div class="flex items-center gap-x-4">
+                <img src="@/assets/images/play-now/hot-game.png" alt="" />
+                <span class="text-gray-850">
+                    {{
+                        isSearched && !noSearchResult
+                            ? '不分類遊戲'
+                            : '熱門遊戲'
+                    }}
+                </span>
+            </div>
+            <GameList
+                :game-list="originGameList"
+                :filter-list="filterGameList"
+                :is-search="isSearch"
+            />
+        </div>
+        <div v-else class="w-full flex justify-between">
+            <div
+                class="sidebar-menu overflow-y-scroll pb-20"
+                :style="{ height: 'calc(100vh - 400px)' }"
+            >
+                <ul class="flex flex-col gap-y-4">
+                    <li
+                        v-for="(provider, index) in currentSideMenu"
+                        :key="`gameTypeIndex__${index}`"
+                        ref="sidebarRefs"
+                        class="sidebar-item bg text-gray-850 w-20 flex flex-col items-center border rounded-lg p-0.5 shadow-md cursor-pointer"
+                        :class="[
+                            isActive(provider)
+                                ? 'bg-active text-[#CA3045]'
+                                : 'bg text-gray-850'
+                        ]"
+                        @click="handleSidebarClick(provider)"
                     >
-                        <img
-                            class="border-2 p-0.5 border-[#C69F89] w-10 h-10 relative"
-                            :src="item.icon"
-                            alt=""
-                        />
-                        <span
-                            :class="[
-                                mailItem.isRecive
-                                    ? 'text-[#999999]'
-                                    : 'text-[#7D523D]'
-                            ]"
-                        >
-                            {{ formatWithCommas(item.amount, 0) }}
+                        <img :src="provider.type_pic" alt="" class="h-8" />
+                        <span class="tracking-wider">
+                            {{ provider.type_name.toUpperCase() }}
                         </span>
+                    </li>
+                </ul>
+            </div>
+            <div
+                class="game-content-area w-full flex-1 px-2 pb-8 overflow-y-scroll"
+                :style="{ height: 'calc(100vh - 400px)' }"
+                ref="gameContentRef"
+            >
+                <div :class="[isInProviderMenu ? 'sticky top-0 z-10' : '']">
+                    <GameTopTab
+                        v-model="activeTopTab"
+                        :is-in-provide-menu="isInProviderMenu"
+                        :scroll-to-top="scrollToTop"
+                        :active-game-type="activeGameType.type"
+                    />
+                </div>
+                <div ref="game-list-area" class="">
+                    <!-- TODO V2.0製作 收藏遊戲 -->
+                    <template
+                        v-if="activeTopTab === constant.GameListTopTab.Collect"
+                    >
+                        <div
+                            v-if="!isInProviderMenu"
+                            class="flex justify-between items-center py-2"
+                        >
+                            <div class="flex items-center gap-x-2">
+                                <img
+                                    src="@/assets/images/play-now/hot-game.png"
+                                    alt="Game"
+                                />
+                                <span class="text-gray-850">不分類遊戲</span>
+                            </div>
+                            <div>
+                                {{ favoriteCount }}/{{
+                                    constant.MaxRecentCount
+                                }}
+                            </div>
+                        </div>
+                        <GameList
+                            :game-list="favoriteGameList"
+                            :is-favorite-tab="true"
+                            :active-game-type="activeGameType.type"
+                            @update-favorite-count="handleFavoriteCount"
+                        />
+                    </template>
+                    <!-- 最近遊戲 -->
+                    <template
+                        v-else-if="
+                            activeTopTab === constant.GameListTopTab.Recent
+                        "
+                    >
+                        <div
+                            v-if="!isInProviderMenu"
+                            class="flex justify-between items-center py-2"
+                        >
+                            <div class="flex items-center gap-x-2">
+                                <img
+                                    src="@/assets/images/play-now/hot-game.png"
+                                    alt="Game"
+                                />
+                                <span class="text-gray-850">不分類遊戲</span>
+                            </div>
+                            <div>
+                                {{ recentGameList.length }}/{{
+                                    constant.MaxRecentCount
+                                }}
+                            </div>
+                        </div>
+                        <GameList :game-list="recentGameList" />
+                    </template>
+
+                    <!-- 熱門遊戲 -->
+                    <template
+                        v-else-if="activeTopTab === constant.GameListTopTab.Hot"
+                    >
+                        <GameList :game-list="hotGameList" />
+                    </template>
+
+                    <!-- 其他分類 -->
+                    <template v-else>
+                        <GameList :game-list="currentGameList" />
+                    </template>
+                    <hr class="my-2" />
+                    <div v-show="!isInProviderMenu">
+                        <BannerGameList
+                            v-for="(provider, index) in providerMenuList"
+                            :menu="provider"
+                            :key="`providerMenuIndex__${index}`"
+                            ref="providerMenuRefs"
+                            @select="
+                                (newProvider) =>
+                                    (activeProvider = {
+                                        ...newProvider
+                                    })
+                            "
+                            @select-all="getAllGame"
+                        />
                     </div>
                 </div>
             </div>
-        </template>
-        <template #footer>
-            <div class="pb-10 pt-1 flex justify-center">
-                <Divider />
-                <!-- 如果無獎勵 顯示刪除， 有獎勵顯示領取 -->
-                <GenericBtn
-                    v-if="hasAttacheds(mailItem) && !mailItem.isRecive"
-                    :size="'small'"
-                    :text="'領取'"
-                    :color="'newLightGreen'"
-                    :is-border-exist="true"
-                    :btn-fn="confirmReceiveAttcheds"
-                />
-                <GenericBtn
-                    v-else
-                    :size="'small'"
-                    :text="'刪除'"
-                    :color="'newRed'"
-                    :is-border-exist="true"
-                    :btn-fn="confirmDelete"
-                />
-            </div>
-        </template>
-    </BasePopup>
+        </div>
+    </div>
+    <template v-if="isInProviderMenu">
+        <img
+            src="@/assets/images/play-now/return.png"
+            alt="onBack"
+            class="h-8 w-8 cursor-pointer absolute left-2 bottom-20"
+            @click="() => navigate('back')"
+        />
+    </template>
+    <div
+        class="flex flex-col items-end gap-y-4 absolute right-2 bottom-20 z-10"
+    >
+        <div class="flex flex-col gap-y-4 items-end" v-show="isInIndex">
+            <OpenMoneyTree />
+            <OpenChatButton @open-chat="emit('openChat')" />
+        </div>
+        <img
+            v-show="showGoTop"
+            class="cursor-pointer h-8 w-8"
+            src="@/assets/images/play-now/gotop.webp"
+            alt="GO TOP"
+            @click="handleScrollToTop"
+        />
+    </div>
+    <Loading v-show="isLoading" />
 </template>
+
+<style scoped>
+.main-scroll-area {
+    overflow-y: auto;
+    scrollbar-width: none;
+    /* Firefox */
+    -webkit-overflow-scrolling: touch;
+    /* iOS Safari 優化 */
+    position: relative;
+    transform: translateZ(0);
+}
+
+/* iOS/Safari 隱藏 scrollbar */
+.main-scroll-area::-webkit-scrollbar {
+    display: none;
+}
+
+/* 確保滾動容器正常工作 */
+.sidebar-menu,
+.game-content-area {
+    -webkit-overflow-scrolling: touch;
+    /* iOS 優化 */
+    overflow-scrolling: touch;
+    /* 標準屬性 */
+}
+
+/* 確保滾動平滑 */
+.sidebar-menu::-webkit-scrollbar,
+.game-content-area::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar,
+.overflow-y-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.bg {
+    background: linear-gradient(180deg, #ffffff 0%, #fff2e3 100%);
+}
+
+.bg-active {
+    background: linear-gradient(180deg, #ffffff 0%, #ffdede 100%);
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+</style>
