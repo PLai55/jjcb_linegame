@@ -122,17 +122,17 @@ const submitDonate = async () => {
                 <p class="text-center text-[#666666]">請確定捐獻金額是否正確</p>
                 <div class="flex justify-around pb-4">
                     <ClubButton
+                        type="delete"
+                        text="取消"
+                        class="w-28"
+                        @click="goPrevStep"
+                    />
+                    <ClubButton
                         :type="confirmState.isEnabled ? 'confirm' : 'disabled'"
                         :text="confirmState.text"
                         class="w-28"
                         :disabled="!confirmState.isEnabled"
                         @click="submitDonate"
-                    />
-                    <ClubButton
-                        type="delete"
-                        text="取消"
-                        class="w-28"
-                        @click="goPrevStep"
                     />
                 </div>
             </div>
