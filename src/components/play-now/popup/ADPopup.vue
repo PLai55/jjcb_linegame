@@ -1,25 +1,18 @@
 <script setup>
 import BasePopup from './BasePopup.vue';
 import { Check } from 'lucide-vue-next';
-import { ADInfo } from '@/api/ADList';
-import constant from '@/utils/constant';
 import { onMounted, ref, watch } from 'vue';
 
+const props = defineProps({
+    ADsList: Array,
+    currentDate: Object
+});
 const isOpen = defineModel();
 const ADs = ref([]);
-const now = new Date();
 const selectedAD = ref(null);
 const currentADIndex = ref(0);
 const isChecked = ref(false);
-const todayEnd = () => {
-    const today = new Date();
-    today.setHours(23, 59, 59, 999); // 當天的最後一毫秒
-    return today;
-};
-const noShowADTimeStamp = ref({
-    noShow: false,
-    currentDate: todayEnd().toString()
-});
+
 const handleChangeADContent = () => {
     if (currentADIndex.value >= ADs.value.length - 1) {
         isOpen.value = false;
@@ -29,39 +22,15 @@ const handleChangeADContent = () => {
     selectedAD.value = ADs.value[currentADIndex.value];
 };
 const handleCheckNoShowAD = () => {
-    noShowADTimeStamp.value.noShow = isChecked.value;
-    localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp.value));
-};
-const getADInfo = async () => {
-    try {
-        const result = await ADInfo();
-        const { code, data } = result.data;
-        if (code === constant.ResponseCode.Success) {
-            // 排序 & 過濾未開始或是已結束的活動
-            ADs.value = data
-                .filter(
-                    (event) =>
-                        now >= new Date(event.start_time) &&
-                        now <= new Date(event.end_time)
-                )
-                .sort((a, b) => {
-                    if (a.sort !== b.sort) {
-                        return a.sort - b.sort;
-                    } else {
-                        return a.sid - b.sid;
-                    }
-                });
-            selectedAD.value = ADs.value[currentADIndex.value];
-        }
-    } catch (err) {
-        console.error(err);
-    }
+    props.currentDate.noShow = isChecked.value;
+    localStorage.setItem('noShowAD', JSON.stringify(props.currentDate));
 };
 
 watch(() => isChecked.value, handleCheckNoShowAD);
 
 onMounted(async () => {
-    await getADInfo();
+    ADs.value = props.ADsList;
+    selectedAD.value = ADs.value[currentADIndex.value];
 });
 </script>
 <template>
