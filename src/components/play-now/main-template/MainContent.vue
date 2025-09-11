@@ -104,7 +104,6 @@ const handleResetADStatus = () => {
         localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
         return;
     }
-    console.log(now > new Date(ADInfo.currentDate));
     if (now > new Date(ADInfo.currentDate)) {
         localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
     }

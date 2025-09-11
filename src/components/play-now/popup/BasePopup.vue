@@ -72,13 +72,13 @@ onMounted(() => {
         <!-- 白金版 -->
         <Transition name="fade" @after-leave="$emit('afterLeave')">
             <div
-                v-if="visible && !isADPopup"
+                v-if="visible && isADPopup"
                 class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
-                @click="closePopup"
             ></div>
             <div
-                v-else
+                v-else-if="visible && !isADPopup"
                 class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
+                @click="closePopup"
             ></div>
         </Transition>
 
