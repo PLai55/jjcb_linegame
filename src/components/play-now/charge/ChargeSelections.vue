@@ -1,9 +1,20 @@
 <script setup>
 import ChargeSelectionElement from './ChargeSelectionElement.vue';
+import { ref } from 'vue';
 const props = defineProps({
     data: Array,
-    hideBuyBtn: Boolean
+    hideBuyBtn: Boolean,
+    eventProduct: String
 });
+const eventItem = ref(null);
+const filteredData = ref(null);
+const filterData = (filteredItem) => {
+    const targetItem =
+        typeof filteredItem === 'string'
+            ? filteredItem
+            : filteredItem.toString();
+    eventItem.value = props.data.filter((item) => item.type === filteredItem);
+};
 </script>
 <template>
     <div>
@@ -30,7 +41,8 @@ const props = defineProps({
                 <span class="title base-title">操作</span>
             </div>
         </div>
-        <div class="mt-2">
+        <div class="hot-item my-2"></div>
+        <div class="scroll-bar mt-2 overflow-auto">
             <ChargeSelectionElement
                 v-for="(item, index) in props.data"
                 v-bind="item"
@@ -57,6 +69,29 @@ const props = defineProps({
 .base-title {
     padding: 1px 10px;
     font-size: 14px; /* 手機版字體稍微縮小 */
+}
+
+.scroll-bar {
+    max-height: calc(100vh - 230px);
+    padding-top: 15px;
+    padding-bottom: 15px;
+    padding-right: 5px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    &::-webkit-scrollbar-track {
+        display: none;
+    }
+    &::-webkit-scrollbar-thumb {
+        display: none;
+    }
 }
 
 @media (min-width: 430px) {

@@ -92,34 +92,13 @@ onMounted(async () => {
 
 <template>
     <div class="h-full flex flex-col">
-        <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
-            <ChargeSelections :data="selections" :class="'mt-5 relative'" />
+        <div class="scroll-bar flex flex-col w-[90%] mx-auto">
+            <ChargeSelections
+                :data="selections"
+                :class="'mt-5 relative'"
+                :event-product="'10000'"
+            />
         </div>
         <CurrentCoin />
     </div>
 </template>
-
-<style scoped>
-.scroll-bar {
-    max-height: calc(100vh - 200px);
-    padding-top: 15px;
-    padding-bottom: 15px;
-    padding-right: 5px;
-    mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        black 5%,
-        black 95%,
-        transparent 100%
-    );
-    &::-webkit-scrollbar {
-        display: none;
-    }
-    &::-webkit-scrollbar-track {
-        display: none;
-    }
-    &::-webkit-scrollbar-thumb {
-        display: none;
-    }
-}
-</style>
