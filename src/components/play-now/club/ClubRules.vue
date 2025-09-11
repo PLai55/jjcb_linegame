@@ -83,7 +83,9 @@ import Divider from '@/components/play-now/Divider.vue';
             <div class="text-[#7D523D] pl-2 font-bold">回饋金幣：</div>
             <ul class="list-decimal text-[#333333] text-left pl-6 mb-1">
                 <li>
-                    每位公會成員進行遊戲時，皆會即時按照「回饋金幣比例」計算後增加至公會金庫中
+                    每位公會成員進行遊戲時，會每日按照「回饋金幣比例」計算後增加至公會金庫中
+                    <br />
+                    ＊只有遊玩「電子、捕魚」類型的遊戲，才會計算回饋
                 </li>
                 <li>
                     公會成員不透過「任何連結」進行儲值時所購買的寶幣(不包含優惠加贈)也會按照「回饋金幣比例」計算後增加至公會金庫中
