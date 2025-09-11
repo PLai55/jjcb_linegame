@@ -33,7 +33,7 @@ const props = defineProps({
                 <span class="title base-title">操作</span>
             </div>
         </div>
-        <div class="hot-item mb-2 mt-[60px]">
+        <div class="hot-item mb-2 mt-[80px]">
             <ChargeSelectionElement
                 v-bind="selectedProduct"
                 :hideBuyBtn="props.hideBuyBtn"
@@ -76,7 +76,7 @@ const props = defineProps({
 }
 
 .scroll-bar {
-    max-height: calc(100vh - 360px);
+    max-height: calc(100vh - 380px);
     padding-top: 15px;
     padding-bottom: 15px;
     padding-right: 5px;

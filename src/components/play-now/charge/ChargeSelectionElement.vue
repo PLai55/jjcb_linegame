@@ -69,7 +69,7 @@ const props = defineProps({
                 class="relative z-30 top-4 min-w-[150px]"
             />
             <img
-                class="absolute bottom-[50%] translate-y-[50%] w-[160px] h-[160px] left-[20%] light"
+                class="absolute bottom-[200%] w-[240px] h-[240px] left-[0%] light"
                 src="@/assets/images/play-now/store/product-light-effect.webp"
                 alt="促銷商品效果圖片"
             />
@@ -118,7 +118,7 @@ const props = defineProps({
         inset 0px -3px 10px 0 rgba(0, 0, 0, 0.15);
 }
 .light {
-    top: -20%;
+    top: -50%;
     animation: lightSpaning 6s linear infinite;
 }
 
