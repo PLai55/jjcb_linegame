@@ -1,25 +1,17 @@
 <script setup>
 import ChargeSelectionElement from './ChargeSelectionElement.vue';
-import { ref } from 'vue';
+import customedProduct from '@/assets/images/play-now/store/promoted-product-image.webp';
+import { ref, onMounted } from 'vue';
 const props = defineProps({
     data: Array,
     hideBuyBtn: Boolean,
-    eventProduct: String
+    selectedProduct: Object
 });
-const eventItem = ref(null);
-const filteredData = ref(null);
-const filterData = (filteredItem) => {
-    const targetItem =
-        typeof filteredItem === 'string'
-            ? filteredItem
-            : filteredItem.toString();
-    eventItem.value = props.data.filter((item) => item.type === filteredItem);
-};
 </script>
 <template>
     <div>
         <div
-            class="flex flex-row justify-between mb-5 mt-1"
+            class="flex flex-row justify-between mb-2 mt-1"
             :style="
                 !hideBuyBtn ? {} : { paddingLeft: '20px', paddingRight: '20px' }
             "
@@ -41,10 +33,22 @@ const filterData = (filteredItem) => {
                 <span class="title base-title">操作</span>
             </div>
         </div>
-        <div class="hot-item my-2"></div>
+        <div class="hot-item mb-2 mt-[60px]">
+            <ChargeSelectionElement
+                v-bind="selectedProduct"
+                :hideBuyBtn="props.hideBuyBtn"
+                :style="
+                    !hideBuyBtn
+                        ? {}
+                        : { paddingLeft: '20px', paddingRight: '20px' }
+                "
+                :is-promoted-product="true"
+                :customize-poduct-image="customedProduct"
+            />
+        </div>
         <div class="scroll-bar mt-2 overflow-auto">
             <ChargeSelectionElement
-                v-for="(item, index) in props.data"
+                v-for="(item, index) in data"
                 v-bind="item"
                 :hideBuyBtn="props.hideBuyBtn"
                 :style="
@@ -72,7 +76,7 @@ const filterData = (filteredItem) => {
 }
 
 .scroll-bar {
-    max-height: calc(100vh - 230px);
+    max-height: calc(100vh - 360px);
     padding-top: 15px;
     padding-bottom: 15px;
     padding-right: 5px;

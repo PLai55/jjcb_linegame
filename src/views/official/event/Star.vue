@@ -23,7 +23,7 @@ const eventPhase = reactive([
         isExpired: false,
         name: '活動期間',
         startTime: '2025-08-14 00:00:00',
-        endTime: '2025-09-20 23:59:59'
+        endTime: '2025-10-06 23:59:59'
     }
 ]);
 
@@ -154,7 +154,7 @@ onMounted(() => {
                                         <ul class="text-lg pl-8 leading-loose">
                                             <li>
                                                 活動期間｜2025/08/14（週四）～
-                                                2025/09/20（週六）
+                                                2025/10/06（週一）
                                             </li>
                                             <li>
                                                 榜單更新｜每日更新榜單一次、每週公告榜單一次
