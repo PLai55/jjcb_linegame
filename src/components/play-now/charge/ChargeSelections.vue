@@ -1,14 +1,17 @@
 <script setup>
 import ChargeSelectionElement from './ChargeSelectionElement.vue';
+import customedProduct from '@/assets/images/play-now/store/promoted-product-image.webp';
+import { ref, onMounted } from 'vue';
 const props = defineProps({
     data: Array,
-    hideBuyBtn: Boolean
+    hideBuyBtn: Boolean,
+    selectedProduct: Object
 });
 </script>
 <template>
     <div>
         <div
-            class="flex flex-row justify-between mb-5 mt-1"
+            class="flex flex-row justify-between mb-2 mt-1"
             :style="
                 !hideBuyBtn ? {} : { paddingLeft: '20px', paddingRight: '20px' }
             "
@@ -30,9 +33,22 @@ const props = defineProps({
                 <span class="title base-title">操作</span>
             </div>
         </div>
-        <div class="mt-2">
+        <div class="hot-item mb-2 mt-[60px]">
             <ChargeSelectionElement
-                v-for="(item, index) in props.data"
+                v-bind="selectedProduct"
+                :hideBuyBtn="props.hideBuyBtn"
+                :style="
+                    !hideBuyBtn
+                        ? {}
+                        : { paddingLeft: '20px', paddingRight: '20px' }
+                "
+                :is-promoted-product="true"
+                :customize-poduct-image="customedProduct"
+            />
+        </div>
+        <div class="scroll-bar mt-2 overflow-auto">
+            <ChargeSelectionElement
+                v-for="(item, index) in data"
                 v-bind="item"
                 :hideBuyBtn="props.hideBuyBtn"
                 :style="
@@ -57,6 +73,29 @@ const props = defineProps({
 .base-title {
     padding: 1px 10px;
     font-size: 14px; /* 手機版字體稍微縮小 */
+}
+
+.scroll-bar {
+    max-height: calc(100vh - 360px);
+    padding-top: 15px;
+    padding-bottom: 15px;
+    padding-right: 5px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    &::-webkit-scrollbar-track {
+        display: none;
+    }
+    &::-webkit-scrollbar-thumb {
+        display: none;
+    }
 }
 
 @media (min-width: 430px) {
