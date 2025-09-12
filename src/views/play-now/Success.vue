@@ -19,18 +19,6 @@ onMounted(() => {
             backToLobby();
         }
     }, 1000);
-
-    // const utm = sessionStorage.getItem('utm_source');
-
-    // if (utm === 'x') {
-    //     useGtm().trackEvent({
-    //         event: 'tw-p5atg-p5ir4',
-    //         category: 'Charge'
-    //     });
-    //     window.twq('event', 'tw-p5atg-p5ir4', {});
-    // } else {
-    //     fbq('track', 'Purchase', {});
-    // }
 });
 </script>
 

@@ -49,27 +49,18 @@ export function useThirdPartyLogin() {
             resolve();
         });
 
-        // // 新用戶註冊追蹤
-        // if (isNew) {
-        //     if (utmParams.utm_source === 'x') {
-        //         await new Promise((resolve) => {
-        //             useGtm().trackEvent({
-        //                 event: 'new_register',
-        //                 category: 'register',
-        //                 uid: userId
-        //             });
-        //             resolve();
-        //         });
-        //     } else {
-        //         await new Promise((resolve) => {
-        //             fbq('track', 'CompleteRegistration', {
-        //                 content_name: '會員註冊',
-        //                 status: '成功'
-        //             });
-        //             resolve();
-        //         });
-        //     }
-        // }
+        fbq('trackSingle', '1434037387731680', 'InitiateCheckout',{
+            content_name: '會員登入',
+            status: '成功'
+        });
+
+        // 新用戶註冊追蹤
+        if (isNew) {
+            fbq('trackSingle', '1965416197384785', 'CompleteRegistration', {
+                content_name: '會員註冊',
+                status: '成功'
+            });
+        }
     };
 
     // ===== LINE 登入相關方法 =====

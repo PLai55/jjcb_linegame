@@ -34,46 +34,7 @@ export const handleTelegramLogin = async (user, route, router) => {
             : router.push('/');
 
         if (!import.meta.env.PROD) return;
-
-        const { is_new } = res.data.data;
-
-        // Google Tag Manager 登入事件
-        await new Promise((resolve) => {
-            useGtm().trackEvent({
-                event: 'login',
-                category: 'login',
-                uid: user.id || user.userId
-            });
-            resolve();
-        });
-
-        fbq('track', 'InitiateCheckout',{
-            user_id: user.id || user.userId,
-            content_name: '會員登入',
-            status: '成功'
-        });
-
-        // // 若為新用戶，追蹤註冊事件
-        // if (is_new) {
-        //     if (utmParams.utm_source === 'x') {
-        //         await new Promise((resolve) => {
-        //             useGtm().trackEvent({
-        //                 event: 'new_register',
-        //                 category: 'register',
-        //                 uid: user.id
-        //             });
-        //             resolve();
-        //         });
-        //     } else {
-        //         await new Promise((resolve) => {
-        //             fbq('track', 'CompleteRegistration', {
-        //                 content_name: '會員註冊',
-        //                 status: '成功'
-        //             });
-        //             resolve();
-        //         });
-        //     }
-        // }
+        
     } catch (e) {
         console.error(e);
     }
