@@ -196,7 +196,7 @@ onMounted(async () => {
                 }
             }
         });
-    } else {
+    } else if (isNewRegister) {
         openPopup(NewbieGiftPopup);
     }
     //
