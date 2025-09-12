@@ -14,8 +14,8 @@ const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 
 const { openPopup } = useDynamicPopup();
 const { updateCoin } = useUserInfoStore();
-const { officialProfile, updateUserInformation } =
-    storeToRefs(useUserInfoStore());
+const { officialProfile } = storeToRefs(useUserInfoStore());
+const { updateUserInformation } = useUserInfoStore();
 const { getAvatar } = useAvatarStore();
 // 顯示ID及VIP等級
 const handleShare = async () => {
@@ -42,7 +42,12 @@ const handleShare = async () => {
 const handleInviteCodeBinding = () => {
     openPopup(BindingInviteCode, {
         onBoundInviteCode: async () => {
-            await updateUserInformation();
+            try {
+                const res = await updateUserInformation();
+                console.log(updateUserInformation());
+            } catch (err) {
+                console.error(err);
+            }
         }
     });
 };
@@ -241,7 +246,7 @@ onMounted(async () => {
                         }}
                     </p>
                     <SquarePen
-                        v-if="!officialProfile.bindInviteCode"
+                        v-if="officialProfile.bindInviteCode"
                         :size="20"
                         class="cursor-pointer"
                         stroke="#C17700"
