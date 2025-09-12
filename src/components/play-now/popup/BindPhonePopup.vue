@@ -82,14 +82,14 @@ function closePopup() {
                     size="medium"
                     color="newLightGreen"
                     text="立即綁定"
-                    is-border-exist="true"
+                    :is-border-exist="true"
                     @click="goMinePopup"
                     :btnFn="() => {}"
                 />
                 <GenericBtn
                     size="medium"
                     color="gray"
-                    is-border-exist="true"
+                    :is-border-exist="true"
                     text="下次再說"
                     :btnFn="closePopup"
                 />

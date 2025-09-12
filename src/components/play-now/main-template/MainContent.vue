@@ -186,15 +186,21 @@ onMounted(async () => {
     await getADInfo();
     handleResetADStatus();
 
+    // 廣告 + 新手禮包
     if (!noShowAD.value && ADs.value.length !== 0) {
         openPopup(ADPopup, {
             ADsList: ADs.value,
             currentDate: noShowADTimeStamp,
             onClosed: () => {
-                openPopup(NewbieGiftPopup);
+                if (isNewRegister) {
+                    openPopup(NewbieGiftPopup);
+                }
             }
         });
+    } else {
+        openPopup(NewbieGiftPopup);
     }
+    //
     registerChild('banner');
     // initialize 完成後通知 loading 系統
     setLoaded();

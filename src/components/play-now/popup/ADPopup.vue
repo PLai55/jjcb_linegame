@@ -3,6 +3,7 @@ import BasePopup from './BasePopup.vue';
 import { Check } from 'lucide-vue-next';
 import { onMounted, ref, watch } from 'vue';
 
+const emit = defineEmits(['closed']);
 const props = defineProps({
     ADsList: Array,
     currentDate: Object
@@ -41,6 +42,7 @@ onMounted(async () => {
         :with-close-UI="true"
         :is-AD-popup="true"
         :customizedfn="handleChangeADContent"
+        @afterLeave="emit('closed')"
     >
         <template #content>
             <div
