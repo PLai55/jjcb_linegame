@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <title>金金財寶 - 用 Line 開啟，馬上體驗遊戲，大獎等你挑戰</title>
-    <link rel="icon" sizes="32x32" href="/favicon.ico?v=2"  />
+    <link rel="icon" sizes="32x32" href="/favicon.ico?v=2" />
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0" />
     <meta name="description" content="金金財寶 ♥︎♦︎♣︎♠︎ 立刻加入金金財寶，首次登錄即送發財金！獎金機台爆獎不斷，多款遊戲只需 Line 登入，無需下載馬上玩，爆富就在一夜間！" />
@@ -27,9 +27,34 @@
 
     <!-- Android add to the home screen -->
     <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '968262808793070'); // zero
+        fbq('trackSingle', '968262808793070', 'PageView');
+    </script>
+
+    <!-- End Meta Pixel Code -->
 </head>
 
 <body>
+    <!-- zero -->
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=968262808793070&ev=PageView&noscript=1" />
+    </noscript>
+
     <div id="app"></div>
     <script type="module" src="/src/main.js?v=<%= appVersion %>"></script>
 </body>
