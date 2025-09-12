@@ -5,7 +5,7 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
@@ -55,6 +55,12 @@ const updateClubIntro = async () => {
         hideLoading();
     }
 };
+watch(
+    () => introInput.value,
+    (newText) => {
+        console.log(newText);
+    }
+);
 </script>
 
 <template>

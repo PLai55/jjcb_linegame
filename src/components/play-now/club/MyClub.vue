@@ -17,8 +17,7 @@ import {
     markRaw,
     onMounted,
     reactive,
-    ref,
-    toRaw
+    watch
 } from 'vue';
 import ClubAssignAmountPropup from '../popup/club/ClubAssignAmountPropup.vue';
 import ClubCasboxAccess from '../popup/club/ClubCasboxAccess.vue';
@@ -152,6 +151,10 @@ const openEdit = () => {
     });
 };
 
+const handleIntroLineBreak = (introContent) => {
+    // clubInfo.info = introContent.replace(/\n/g, '\n');
+};
+
 const openTreasure = () => {
     openPopup(ClubCasboxAccess, {
         cashbox: clubInfo.cahbox,
@@ -189,6 +192,13 @@ const openLeaveOrDisbandClub = (action) => {
         }
     });
 };
+
+watch(
+    () => clubInfo.info,
+    (newIntroContent) => {
+        handleIntroLineBreak(newIntroContent);
+    }
+);
 
 onMounted(async () => {
     if (hasClub.value) {
@@ -257,7 +267,7 @@ onMounted(async () => {
                     class="club-info-board w-full bg-white flex justify-between items-center gap-4 club-intro-board"
                 >
                     <p
-                        class="text-left font-semibold break-words w-0 flex-1 text-[#666666] text-[15px]"
+                        class="text-left font-semibold break-words w-0 flex-1 text-[#666666] text-[15px] whitespace-pre-line"
                     >
                         {{
                             clubInfo.info

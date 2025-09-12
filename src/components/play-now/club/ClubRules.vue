@@ -50,7 +50,7 @@ import Divider from '@/components/play-now/Divider.vue';
         <ul class="list-decimal text-left text-[#333333] px-8 mb-4">
             <li>公會長可以選擇交接「會長」職位給指定的會員</li>
             <li>
-                公會長因違規被凍結帳號時，請通報客服人員處理來處理後續公會相關事宜
+                公會長因違規被凍結帳號時，請通報客服人員處理後續公會相關事宜
             </li>
         </ul>
         <Divider
