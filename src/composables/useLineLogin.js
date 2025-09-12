@@ -35,24 +35,28 @@ export function useLineLogin() {
 
     // 共用的追蹤事件處理
     const trackEvents = async (userProfile, isNew, utmParams) => {
-        if (!import.meta.env.PROD) return;
+        // if (!import.meta.env.PROD) return;
 
         const userId = userProfile.userId || userProfile.id;
 
-        // 登入追蹤
-        await new Promise((resolve) => {
-            useGtm().trackEvent({
-                event: 'login',
-                category: 'login',
-                uid:  userId
+        if (import.meta.env.PROD) {
+            // 登入追蹤
+            await new Promise((resolve) => {
+                useGtm().trackEvent({
+                    event: 'login',
+                    category: 'login',
+                    uid:  userId
+                });
+                resolve();
             });
-            resolve();
-        });
+        }
 
-        fbq('trackSingle', '1434037387731680', 'InitiateCheckout',{
-            content_name: '會員登入',
-            status: '成功'
-        });
+        if (import.meta.env.PROD) {
+            fbq('trackSingle', '1434037387731680', 'InitiateCheckout',{
+                content_name: '會員登入',
+                status: '成功'
+            });
+        }
         fbq('trackSingle', '968262808793070', 'InitiateCheckout',{
             content_name: '會員登入',
             status: '成功'
@@ -60,10 +64,12 @@ export function useLineLogin() {
 
         // 新用戶註冊追蹤
         if (isNew) {
-            fbq('trackSingle', '1965416197384785', 'CompleteRegistration', {
-                content_name: '會員註冊',
-                status: '成功'
-            });
+            if (import.meta.env.PROD) {
+                fbq('trackSingle', '1965416197384785', 'CompleteRegistration', {
+                    content_name: '會員註冊',
+                    status: '成功'
+                });
+            }
             fbq('trackSingle', '968262808793070', 'CompleteRegistration', {
                 content_name: '會員註冊',
                 status: '成功'
