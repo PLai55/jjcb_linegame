@@ -117,7 +117,7 @@ onMounted(() => {
                     </div>
                 </div>
                 <div
-                    class="flex flex-col justify-center"
+                    class="flex flex-col justify-center pt-3"
                     :style="isADPopup ? { height: '100%' } : {}"
                 >
                     <slot name="content"></slot>
