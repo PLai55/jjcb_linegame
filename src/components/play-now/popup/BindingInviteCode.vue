@@ -15,7 +15,6 @@ const handleSetInviteCode = async () => {
     const payload = {
         invite_code: inviteCode.value
     };
-    emits('boundInviteCode');
     try {
         const res = await invite(payload);
         const { code } = res.data;
