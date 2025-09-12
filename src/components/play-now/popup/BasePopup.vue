@@ -2,6 +2,7 @@
 import { X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import { ref, watch, nextTick, onMounted, computed } from 'vue';
+// import { title } from 'vue-carousel-3d';
 
 const props = defineProps({
     title: String,
@@ -61,6 +62,7 @@ watch(
 );
 
 onMounted(() => {
+    console.log(props.isADPopup ? 'AD popup is open' : 'None');
     if (!props.title) return;
     isReportPopup.value =
         props.title.includes('報表') || props.title.includes('紀錄');
@@ -73,10 +75,12 @@ onMounted(() => {
         <Transition name="fade" @after-leave="$emit('afterLeave')">
             <div
                 v-if="visible && isADPopup"
-                class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
-            ></div>
+                class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20 cant-close"
+            >
+                {{ isADPopup }}
+            </div>
             <div
-                v-else-if="visible && !isADPopup"
+                v-else
                 class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
                 @click="closePopup"
             ></div>
@@ -141,7 +145,7 @@ onMounted(() => {
                     >
                         <button
                             type="button"
-                            @click="customizedfn"
+                            @click="() => customizedfn(closePopup)"
                             v-if="customizedfn"
                         >
                             <X :stroke-width="4" class="w-6 h-6 text-white" />
