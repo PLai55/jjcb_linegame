@@ -1,0 +1,270 @@
+[33mcommit 4b839e36d1dda921f715aa9083f5a3bdd496e8c1[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdevelop[m[33m, [m[1;31morigin/develop[m[33m)[m
+Merge: cc0527e2 6687b46b
+Author: pete <pete.lai@heyungame.com>
+Date:   Fri Sep 12 14:24:55 2025 +0800
+
+    Merge branch 'develop' of https://gitlab.9453game.com/jjcb/webgame-front into develop
+
+[33mcommit cc0527e2278671dfdd1f767c78800467c70f5569[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Fri Sep 12 14:24:51 2025 +0800
+
+    fix:兩個popup bug
+
+[33mcommit 6687b46b1e8cc109a5923f349ec71d4721fea629[m
+Merge: c2948454 502390fe
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 14:23:48 2025 +0800
+
+    Merge branch 'feature/#meta_云桐' into develop
+
+[33mcommit 502390feedecee4ba5ef097f9bdabd51567d4569[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmaster[m[33m)[m
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 14:23:42 2025 +0800
+
+    updated
+
+[33mcommit c29484549f06b0f795b96cee59764fe440e6f04c[m
+Merge: f0ecf9a7 72c588ae
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:52:39 2025 +0800
+
+    Merge branch 'feature/#meta_云桐' into develop
+
+[33mcommit 72c588ae7dd3357e27c847cab1e16c0d22ce5daa[m
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:52:28 2025 +0800
+
+    updated
+
+[33mcommit f0ecf9a76144d980ca5187d9df20cba3b082a89c[m
+Merge: c0f22552 6425a406
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:43:47 2025 +0800
+
+    Merge branch 'feature/#meta_云桐' into develop
+
+[33mcommit 6425a406f1e0a602d76b03f9232bb71c95ead977[m
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:43:36 2025 +0800
+
+    updated
+
+[33mcommit c0f22552801cd2abd492a84ef5fc5c9ca9cc276d[m
+Merge: 4769fe7a a52d6c67
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:23:33 2025 +0800
+
+    Merge branch 'feature/#meta_云桐' into develop
+
+[33mcommit a52d6c67f5324d25dbdc8053e8563d8c6fc3864f[m
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:23:26 2025 +0800
+
+    updated
+
+[33mcommit 4769fe7aaa66975fda27e660c2a55d3488804ae6[m
+Merge: 1534a574 d97dfbfd
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:13:25 2025 +0800
+
+    Merge branch 'feature/#meta_云桐' into develop
+
+[33mcommit d97dfbfd38f2fbcd92c21a6cbbc7143922668341[m
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:13:18 2025 +0800
+
+    updated
+
+[33mcommit 1534a57437dba358fe9c21a50a18a3dcfad27cc1[m
+Merge: 31197210 4bc69175
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:06:17 2025 +0800
+
+    Merge branch 'feature/#meta_云桐' into develop
+
+[33mcommit 4bc691758043bd85ee556103ba9f1a6825cc21ba[m
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:06:10 2025 +0800
+
+    updated
+
+[33mcommit 31197210619e666ce8b777ac6f321ba4ddd4fcbf[m
+Merge: 27f6fba7 65dad958
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:01:03 2025 +0800
+
+    Merge branch 'feature/#meta_云桐' into develop
+    
+    # Conflicts:
+    #       src/composables/useThirdPartyLogin.js
+
+[33mcommit 65dad95828d4363d67d798d1f60ee78333aed8ed[m
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 13:00:16 2025 +0800
+
+    updated
+
+[33mcommit 27f6fba7867ec46068dd732af8fd236dc99092d2[m
+Merge: 8f996c61 562fada6
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 12:54:12 2025 +0800
+
+    Merge branch 'feature/#meta_云桐' into develop
+    
+    # Conflicts:
+    #       src/composables/useThirdPartyLogin.js
+
+[33mcommit 562fada63bcdbb78a5d34b64d83252a9296f50a3[m
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 12:51:54 2025 +0800
+
+    加入zero 測試碼
+
+[33mcommit f2231472f9eda63c7df86972e45af2d3032e2545[m
+Author: kincohsieh2 <kinco.hsieh@heyungame.com>
+Date:   Fri Sep 12 11:44:20 2025 +0800
+
+    新增云桐廣告碼
+
+[33mcommit 8f996c6117250923728c2378be507060b91c9ec8[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Fri Sep 12 09:25:50 2025 +0800
+
+    fix:popup padding調整
+
+[33mcommit 3110384c27af6b4007c8954602aaace9a5080f48[m
+Merge: 4f63f1b7 1402e079
+Author: pete <pete.lai@heyungame.com>
+Date:   Fri Sep 12 09:22:41 2025 +0800
+
+    Merge branch 'feature/new-club-update' into develop
+
+[33mcommit 1402e07939e374097db369a3d3e71cd1068e7b03[m[33m ([m[1;31morigin/feature/new-club-update[m[33m, [m[1;32mfeature/new-club-update[m[33m)[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Fri Sep 12 09:21:33 2025 +0800
+
+    fix:公會自介可以自行換行 公會說明內文更新
+
+[33mcommit 4f63f1b7c6622552ffd0ce24643ef5da4ad1a0cd[m
+Merge: 09da21de 769d3236
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 16:36:25 2025 +0800
+
+    Merge branch 'fix/#446' into develop
+
+[33mcommit 769d323656c1a017223019f768bc9cf22fd68b98[m[33m ([m[1;31morigin/fix/#466[m[33m, [m[1;32mfix/#446[m[33m)[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 16:35:37 2025 +0800
+
+    fix:修改促銷儲值效果
+
+[33mcommit 09da21def179520a74af4f3c24a578e25cf790bc[m
+Merge: 1812041c 8b3cca36
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 15:52:37 2025 +0800
+
+    Merge branch 'fix/#446' into develop
+
+[33mcommit 8b3cca367ac985974ae779f0670d2feff53d7e0a[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 15:52:15 2025 +0800
+
+    feature:新增儲值動畫效果
+
+[33mcommit 1812041c565aeee5b458f3ff88722bcab6551057[m
+Merge: 1869444a 0fb531dd
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 15:18:37 2025 +0800
+
+    Merge branch 'fix/#446' into develop
+
+[33mcommit 0fb531dde41aa531cc158319511f1678bd812ed4[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 15:17:59 2025 +0800
+
+    feature:更新儲值女優項目  更改女優排行榜日期
+
+[33mcommit 10f0224a0b773cc5b3e086d94fc70a98c11e87d9[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 11:43:30 2025 +0800
+
+    feature:#445
+
+[33mcommit 2c5db280e2357975d4140fb97bb546f7695c9708[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 11:20:08 2025 +0800
+
+    fix:reset
+
+[33mcommit 3f389585145332eacaa624cef2fa479349a65b53[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 11:16:37 2025 +0800
+
+    fix:更新無儣告時取消彈窗
+
+[33mcommit 1869444a0362d2d566e0045d9a78d67376ac6bbd[m
+Merge: ee04deb2 032755e5
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 10:50:36 2025 +0800
+
+    Merge branch 'feature/#450' into develop
+
+[33mcommit 032755e5a0323819665db712ad09670a58beda2e[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 10:50:10 2025 +0800
+
+    fix:當無廣告時 不顯示廣告Popup
+
+[33mcommit 7cdb1738613e29bf5d37184382524df50e0eee1c[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 10:30:02 2025 +0800
+
+    feature:新增女優儲值促銷欄位
+
+[33mcommit ee04deb2a6b801da38cc141889046a88e8e52dbb[m
+Merge: 283cab69 a34badee
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 09:19:57 2025 +0800
+
+    Merge branch 'feature/new-club-update' into develop
+
+[33mcommit a34badee94cb50c0e521710fd77c255b4bb37516[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 09:19:39 2025 +0800
+
+    update
+
+[33mcommit 283cab69378638ed686f2c465277a8f68138dbbf[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 09:18:17 2025 +0800
+
+    fix:捐贈按鈕位置調整
+
+[33mcommit 8aa598b16f5485559e76120a4b6a2f0cc1530c04[m
+Merge: 754145f1 ac0eef43
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 09:16:15 2025 +0800
+
+    Merge branch 'feature/new-club-update' into develop
+
+[33mcommit ac0eef43a682b7ee20c9526ca17bf53aed886a0b[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 09:15:53 2025 +0800
+
+    fix:QC issus
+
+[33mcommit 754145f1f21d6db18589dae7b0575bdb42530369[m
+Merge: e9b255ac a33b6372
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 08:57:37 2025 +0800
+
+    Merge branch 'fix/#446' into develop
+
+[33mcommit a33b63721012fcd36305920ff40edb17713e38cb[m
+Author: pete <pete.lai@heyungame.com>
+Date:   Thu Sep 11 08:56:23 2025 +0800
+
+    fix:popup mask出現異常顯示
+
+[33mcommit 576
