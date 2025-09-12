@@ -72,6 +72,7 @@ const {
 } = useGameManagement(gameContentRef, providerMenuRefs);
 
 const ADs = ref([]);
+const ADPopisCloed = ref(false);
 const now = new Date();
 const todayEnd = () => {
     const today = new Date();
@@ -170,9 +171,6 @@ const handleScrollToTop = () => {
 
 onMounted(async () => {
     const isNewRegister = await initialize();
-    if (isNewRegister) {
-        openPopup(NewbieGiftPopup);
-    }
 
     await nextTick();
     if (document.querySelector('.header-logo')) {
@@ -187,10 +185,14 @@ onMounted(async () => {
     }
     await getADInfo();
     handleResetADStatus();
+
     if (!noShowAD.value && ADs.value.length !== 0) {
         openPopup(ADPopup, {
             ADsList: ADs.value,
-            currentDate: noShowADTimeStamp
+            currentDate: noShowADTimeStamp,
+            onClosed: () => {
+                openPopup(NewbieGiftPopup);
+            }
         });
     }
     registerChild('banner');
