@@ -8,7 +8,6 @@ const props = defineProps({
     ADsList: Array,
     currentDate: Object
 });
-const emit = defineEmits(['closed']);
 const isOpen = defineModel();
 const ADs = ref([]);
 const selectedAD = ref(null);
@@ -18,7 +17,6 @@ const isChecked = ref(false);
 const handleChangeADContent = (closePopupFn) => {
     if (currentADIndex.value >= ADs.value.length - 1) {
         closePopupFn();
-        emit('closed');
         return;
     }
     currentADIndex.value++;
