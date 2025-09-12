@@ -53,10 +53,18 @@ export function useLineLogin() {
             content_name: '會員登入',
             status: '成功'
         });
+        fbq('trackSingle', '968262808793070', 'InitiateCheckout',{
+            content_name: '會員登入',
+            status: '成功'
+        });
 
         // 新用戶註冊追蹤
         if (isNew) {
             fbq('trackSingle', '1965416197384785', 'CompleteRegistration', {
+                content_name: '會員註冊',
+                status: '成功'
+            });
+            fbq('trackSingle', '968262808793070', 'CompleteRegistration', {
                 content_name: '會員註冊',
                 status: '成功'
             });
