@@ -166,7 +166,7 @@ const eventPhase = reactive([
         isLock: true,
         isExpired: false,
         name: '第六階段',
-        startTime: '2025-09-14 00:00:00',
+        startTime: '2025-09-15 00:00:00',
         endTime: '2025-09-30 23:59:59'
     }
 ]);
