@@ -43,8 +43,8 @@ const handleInviteCodeBinding = () => {
     openPopup(BindingInviteCode, {
         onBoundInviteCode: async () => {
             try {
-                const res = await updateUserInformation();
-                console.log(updateUserInformation());
+                await updateUserInformation();
+                console.log(officialProfile.value.bindInviteCode);
             } catch (err) {
                 console.error(err);
             }
@@ -246,7 +246,7 @@ onMounted(async () => {
                         }}
                     </p>
                     <SquarePen
-                        v-if="officialProfile.bindInviteCode"
+                        v-if="!officialProfile.bindInviteCode"
                         :size="20"
                         class="cursor-pointer"
                         stroke="#C17700"
