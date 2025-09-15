@@ -3,21 +3,21 @@ import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
 import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
+import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { Files, Info, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
+import { Files, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { defineAsyncComponent, onMounted, ref } from 'vue';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
+import BindingInviteCode from '../popup/BindingInviteCode.vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
-
+const { handleUserProfile } = useThirdPartyLogin();
 const { openPopup } = useDynamicPopup();
 const { updateCoin } = useUserInfoStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { getAvatar } = useAvatarStore();
-// 顯示ID、貢獻度及VIP等級
-const contribution = ref(60);
-
+// 顯示ID及VIP等級
 const handleShare = async () => {
     const shareUrl = import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI; // 目前網頁網址
     const shareTitle = '金金財寶娛樂城'; // 分享標題
@@ -38,6 +38,39 @@ const handleShare = async () => {
         copyString(`${shareText} ${shareUrl}`);
     }
 };
+
+const updateUserInfo = async () => {
+    const token = sessionStorage.getItem('token');
+    if (token) {
+        const parseToken = JSON.parse(token);
+        await handleUserProfile(parseToken);
+    }
+};
+
+const handleModifyNickName = () => {
+    openPopup(EditNickNamePopup, {
+        onModifiedNickname: async () => {
+            try {
+                await updateUserInfo();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+    });
+};
+
+const handleInviteCodeBinding = () => {
+    openPopup(BindingInviteCode, {
+        onBoundInviteCode: async () => {
+            try {
+                await updateUserInfo();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+    });
+};
+
 const copyString = (copevalue) => {
     const showCopyAlert = () => {
         const alert = document.createElement('div');
@@ -190,7 +223,7 @@ onMounted(async () => {
                                     :size="20"
                                     class="cursor-pointer"
                                     stroke="#C17700"
-                                    @click="openPopup(EditNickNamePopup)"
+                                    @click="handleModifyNickName"
                                 />
                             </div>
                         </div>
@@ -218,6 +251,25 @@ onMounted(async () => {
                         :size="20"
                         stroke="#C17700"
                         @click="copyString(officialProfile.inviteCode)"
+                    />
+                </div>
+                <!-- 綁定邀請碼 -->
+                <div
+                    class="text-[#666666] font-normal text-sm flex justify-between"
+                >
+                    <p>
+                        推薦邀請碼:{{
+                            officialProfile.bindInviteCode
+                                ? officialProfile.bindInviteCode
+                                : '(尚未綁定邀請碼)'
+                        }}
+                    </p>
+                    <SquarePen
+                        v-if="!officialProfile.bindInviteCode"
+                        :size="20"
+                        class="cursor-pointer"
+                        stroke="#C17700"
+                        @click="handleInviteCodeBinding"
                     />
                 </div>
             </div>
