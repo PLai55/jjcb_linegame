@@ -231,9 +231,12 @@ onMounted(async () => {
                 </div>
 
                 <div
-                    class="text-[#666666] flex items-center text-sm font-normal"
+                    class="text-[#666666] flex items-center text-sm font-normal gap-x-2"
                 >
-                    UID: {{ officialProfile.seqUserId }}
+                    UID:
+                    <span>
+                        {{ officialProfile.seqUserId }}
+                    </span>
                     <Files
                         class="inline cursor-pointer ml-auto"
                         :size="20"
@@ -243,9 +246,12 @@ onMounted(async () => {
                 </div>
                 <!--邀請碼-->
                 <div
-                    class="text-[#666666] font-normal text-sm flex gap-x-2 items-center"
+                    class="text-[#666666] font-normal text-sm flex items-center gap-x-2 justify-between"
                 >
-                    邀請碼: {{ officialProfile.inviteCode }}
+                    邀請碼:
+                    <span>
+                        {{ officialProfile.inviteCode }}
+                    </span>
                     <Files
                         class="inline cursor-pointer ml-auto"
                         :size="20"
@@ -255,21 +261,30 @@ onMounted(async () => {
                 </div>
                 <!-- 綁定邀請碼 -->
                 <div
-                    class="text-[#666666] font-normal text-sm flex justify-between"
+                    class="text-[#666666] font-normal text-sm flex justify-between gap-x-2 items-center"
                 >
-                    <p>
-                        推薦邀請碼:{{
+                    推薦邀請碼:
+                    <span>
+                        {{
                             officialProfile.bindInviteCode
                                 ? officialProfile.bindInviteCode
-                                : '(尚未綁定邀請碼)'
+                                : `(尚未綁定邀請碼)`
                         }}
-                    </p>
+                    </span>
+
                     <SquarePen
                         v-if="!officialProfile.bindInviteCode"
                         :size="20"
                         class="cursor-pointer"
                         stroke="#C17700"
                         @click="handleInviteCodeBinding"
+                    />
+                    <Files
+                        v-else
+                        class="inline cursor-pointer ml-auto"
+                        :size="20"
+                        stroke="#C17700"
+                        @click="copyString(officialProfile.bindInviteCode)"
                     />
                 </div>
             </div>
