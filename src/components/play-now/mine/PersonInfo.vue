@@ -275,7 +275,7 @@ onMounted(async () => {
                     <SquarePen
                         v-if="!officialProfile.bindInviteCode"
                         :size="20"
-                        class="cursor-pointer"
+                        class="inline cursor-pointer ml-auto"
                         stroke="#C17700"
                         @click="handleInviteCodeBinding"
                     />
