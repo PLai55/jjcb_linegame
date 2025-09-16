@@ -120,7 +120,7 @@ const CheckRequirements = async (newClubName) => {
 
 const handleSubmit = async () => {
     const formData = new FormData();
-    formData.append('file', newClubInfo.file);
+    formData.append('files', newClubInfo.file);
     formData.append('name', newClubInfo.name);
     formData.append('info', newClubInfo.info);
     formData.append('invite_domain', newClubInfo.invite_domain);
