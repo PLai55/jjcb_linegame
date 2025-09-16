@@ -6,6 +6,7 @@ import { X } from 'lucide-vue-next';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { leaveClub, clubDisband } from '@/api/club';
 import constant from '@/utils/constant';
+import { useRoute } from 'vue-router';
 
 const props = defineProps({
     currentClubInfo: {
@@ -37,7 +38,6 @@ const handleAction = async () => {
         leave: leaveClub,
         disband: clubDisband
     };
-    console.log(currentActonAPIMap[props.action]);
     try {
         const res = await currentActonAPIMap[props.action]();
         const { code } = res.data;
