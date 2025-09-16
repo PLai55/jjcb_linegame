@@ -11,7 +11,7 @@ import {
     useTemplateRef,
     watch
 } from 'vue';
-
+import { ADInfo } from '@/api/ADList';
 import Loading from '@/components/feedback/Loading.vue';
 import Banner from '@/components/play-now/Banner';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
@@ -23,6 +23,8 @@ import GameList from '../gameList/GameList.vue';
 import GameTopTab from '../gameList/GameTopTab.vue';
 import SearchBar from '../gameList/SearchBar.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
+import ADPopup from '../popup/ADPopup.vue';
+import { tr } from 'date-fns/locale';
 
 const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 
@@ -69,6 +71,52 @@ const {
     activeTopTab
 } = useGameManagement(gameContentRef, providerMenuRefs);
 
+const ADs = ref([]);
+const now = new Date();
+const todayEnd = () => {
+    const today = new Date();
+    today.setHours(23, 59, 59, 999); // 當天的最後一毫秒
+    return today;
+};
+const noShowAD = ref(
+    localStorage.getItem('noShowAD')
+        ? JSON.parse(localStorage.getItem('noShowAD')).noShow
+        : false
+);
+const noShowADTimeStamp = {
+    noShow: false,
+    currentDate: todayEnd().toString()
+};
+
+const getADInfo = async () => {
+    try {
+        const result = await ADInfo();
+        const { code, data } = result.data;
+        if (code === constant.ResponseCode.Success) {
+            if (data.length === 0) {
+                return;
+            } else {
+                // 排序 & 過濾未開始或是已結束的活動
+                ADs.value = data
+                    .filter(
+                        (event) =>
+                            now >= new Date(event.start_time) &&
+                            now <= new Date(event.end_time)
+                    )
+                    .sort((a, b) => {
+                        if (a.sort !== b.sort) {
+                            return a.sort - b.sort;
+                        } else {
+                            return a.sid - b.sid;
+                        }
+                    });
+            }
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
 const searchContentHeight = computed(() => {
     // SearchBar高度 + header高度 + 底部按鈕安全區域
     const searchBarHeight = 160; // SearchBar組件高度
@@ -80,6 +128,17 @@ const searchContentHeight = computed(() => {
     }
     return searchBarHeight + bottomSafeArea; // 240px
 });
+
+const handleResetADStatus = () => {
+    const ADInfo = JSON.parse(localStorage.getItem('noShowAD'));
+    if (!localStorage.getItem('noShowAD')) {
+        localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
+        return;
+    }
+    if (now > new Date(ADInfo.currentDate)) {
+        localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
+    }
+};
 
 let favoriteGameList = [];
 const favoriteCount = ref(0);
@@ -111,9 +170,6 @@ const handleScrollToTop = () => {
 
 onMounted(async () => {
     const isNewRegister = await initialize();
-    if (isNewRegister) {
-        openPopup(NewbieGiftPopup);
-    }
 
     await nextTick();
     if (document.querySelector('.header-logo')) {
@@ -126,6 +182,24 @@ onMounted(async () => {
     if (searchAreaRef.value) {
         searchAreaRef.value.addEventListener('scroll', handleScroll);
     }
+    await getADInfo();
+    handleResetADStatus();
+
+    // 廣告 + 新手禮包
+    if (!noShowAD.value && ADs.value.length !== 0) {
+        openPopup(ADPopup, {
+            ADsList: ADs.value,
+            currentDate: noShowADTimeStamp,
+            onClosed: () => {
+                if (isNewRegister) {
+                    openPopup(NewbieGiftPopup);
+                }
+            }
+        });
+    } else {
+        openPopup(NewbieGiftPopup);
+    }
+    //
     registerChild('banner');
     // initialize 完成後通知 loading 系統
     setLoaded();

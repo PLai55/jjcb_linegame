@@ -86,13 +86,6 @@ onMounted(async () => {
             </Slide>
 
             <template #addons>
-                <!-- <div
-                    class="left-shadow w-[58px] h-full absolute top-0 left-0"
-                ></div> -->
-                <!-- <div
-                    class="right-shadow w-[58px] h-full absolute top-0 right-0"
-                ></div> -->
-
                 <Navigation>
                     <template #prev>
                         <button class="custom-prev-btn">
@@ -116,7 +109,7 @@ onMounted(async () => {
                                 <div
                                     v-for="item in announcements"
                                     :key="item.id"
-                                    class="text text-white text-sm"
+                                    class="text text-white text-base"
                                 >
                                     {{ item.content }}
                                 </div>
@@ -193,6 +186,7 @@ onMounted(async () => {
 .volume {
     color: #ffffff;
     filter: drop-shadow(1px 1px 1px #000000);
+    width: 70px;
 }
 
 /* 單個文字區塊 */

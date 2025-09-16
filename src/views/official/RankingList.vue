@@ -166,7 +166,7 @@ const eventPhase = reactive([
         isLock: true,
         isExpired: false,
         name: '第六階段',
-        startTime: '2025-09-14 00:00:00',
+        startTime: '2025-09-15 00:00:00',
         endTime: '2025-09-30 23:59:59'
     }
 ]);
@@ -176,7 +176,7 @@ const newEventInfo = [
         isLock: false,
         isExpired: false,
         startTime: '2025-08-14 00:00:00',
-        endTime: '2025-09-20 23:59:59'
+        endTime: '2025-10-06 23:59:59'
     }
 ];
 const timer = ref(2);
@@ -435,7 +435,7 @@ onMounted(async () => {
                         type="button"
                         class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400 bg-[#9b2c33] cursor-default"
                     >
-                        儲值階段(08/14 ~ 09/20)
+                        儲值階段(08/14 ~ 10/06)
                     </button>
                 </div>
             </template>

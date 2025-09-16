@@ -9,7 +9,8 @@ import { defineAsyncComponent, markRaw, onMounted, reactive, ref } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const selections = ref([]);
-
+const promotedProduct = ref([]);
+const promotedType = '10000';
 const emits = defineEmits(['openPopupMidair', 'close', 'emitParent']);
 const props = defineProps({
     openPopup: Function,
@@ -77,6 +78,12 @@ async function getGashItems() {
                     };
                 }) || [];
             selections.value = [...eventSelections, ...normalSelections];
+            promotedProduct.value = selections.value.find(
+                (item) => item.type === promotedType
+            );
+            selections.value = selections.value.filter(
+                (item) => item.type !== promotedType
+            );
         }
     } catch (error) {
         console.error(error);
@@ -91,35 +98,14 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="h-full flex flex-col">
-        <div class="scroll-bar flex flex-col w-[90%] mx-auto overflow-y-auto">
-            <ChargeSelections :data="selections" :class="'mt-5 relative'" />
+    <div class="h-full flex flex-col mt-4">
+        <div class="flex flex-col w-[90%] mx-auto">
+            <ChargeSelections
+                :data="selections"
+                :class="'mt-5 relative'"
+                :selected-product="promotedProduct"
+            />
         </div>
         <CurrentCoin />
     </div>
 </template>
-
-<style scoped>
-.scroll-bar {
-    max-height: calc(100vh - 200px);
-    padding-top: 15px;
-    padding-bottom: 15px;
-    padding-right: 5px;
-    mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        black 5%,
-        black 95%,
-        transparent 100%
-    );
-    &::-webkit-scrollbar {
-        display: none;
-    }
-    &::-webkit-scrollbar-track {
-        display: none;
-    }
-    &::-webkit-scrollbar-thumb {
-        display: none;
-    }
-}
-</style>

@@ -10,29 +10,47 @@ const props = defineProps({
     gift_point: Number,
     isEvent: Boolean,
     btnFn: Function,
-    hideBuyBtn: Boolean
+    hideBuyBtn: Boolean,
+    isPromotedProduct: {
+        type: Boolean,
+        default: false
+    },
+    customizePoductImage: {
+        type: String,
+        default: null
+    }
 });
 </script>
 <template>
     <div
-        class="flex justify-around items-end gap-x-3 w-full h-20 pb-10 bg-[url('@/assets/images/play-now/store/store-shelf.webp')] bg-contain bg-no-repeat bg-center"
+        class="flex justify-around items-end gap-x-3 w-full h-20 pb-10 bg-contain bg-no-repeat bg-center"
+        :class="
+            isPromotedProduct
+                ? 'bg-[url(@/assets/images/play-now/store/promotion-shelf.webp)]'
+                : 'bg-[url(@/assets/images/play-now/store/store-shelf.webp)]'
+        "
     >
         <div
-            class="min-w-24 h-10 w-[95%] game-coin rounded-full flex justify-center gap-x-1 items-center text-sm text-[#333333]"
+            v-if="!isPromotedProduct"
+            class="min-w-24 h-10 w-[95%] game-coin rounded-full text-sm text-[#333333] flex justify-center"
         >
-            <img :src="gameCoin" />
-            <div v-if="props.isEvent" class="relative">
-                <span
-                    class="absolute -translate-y-3 left-1/2 -translate-x-1/2 text-red-500 text-xs line-through"
-                >
-                    100,000
-                </span>
-                <span>{{ formatWithCommas(props.describe, 0) }}</span>
+            <div class="flex justify-center gap-x-1 items-center">
+                <img :src="gameCoin" />
+                <div v-if="props.isEvent" class="relative">
+                    <span
+                        class="absolute -translate-y-3 left-1/2 -translate-x-1/2 text-red-500 text-xs line-through"
+                    >
+                        100,000
+                    </span>
+                    <span>{{ formatWithCommas(props.describe, 0) }}</span>
+                </div>
+                <span v-else>{{ formatWithCommas(props.point, 0) }}</span>
             </div>
-            <span v-else>{{ formatWithCommas(props.point, 0) }}</span>
         </div>
-
-        <div class="min-w-12 w-[50%] h-[50px] relative">
+        <div
+            class="min-w-12 w-[50%] h-[50px] relative"
+            v-if="!isPromotedProduct"
+        >
             <img
                 :src="props.image"
                 class="absolute w-full h-full object-scale-down"
@@ -43,6 +61,18 @@ const props = defineProps({
             >
                 {{ formatWithCommas(props.gift_point, 0) }}
             </span>
+        </div>
+        <div v-else class="w-[95%] relative">
+            <img
+                :src="customizePoductImage"
+                alt=""
+                class="relative z-30 top-4 min-w-[150px]"
+            />
+            <img
+                class="absolute bottom-[200%] w-[240px] h-[240px] left-[0%] light"
+                src="@/assets/images/play-now/store/product-light-effect.webp"
+                alt="促銷商品效果圖片"
+            />
         </div>
         <div
             class="h-[40px] min-w-14 cash-coin text-sm flex justify-center items-center"
@@ -86,5 +116,18 @@ const props = defineProps({
     box-shadow:
         0px 4px 4px 0 rgba(0, 0, 0, 0.25),
         inset 0px -3px 10px 0 rgba(0, 0, 0, 0.15);
+}
+.light {
+    top: -50%;
+    animation: lightSpaning 6s linear infinite;
+}
+
+@keyframes lightSpaning {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 </style>

@@ -245,9 +245,9 @@ watch(
 }
 
 .popup {
-    border-image: url(@/assets/images/play-now/platinum-style-login-boarder.png)
+    border-image: url(@/assets/images/play-now/platinum-style-login-boarder.webp)
         40 fill/ 24px;
-    background-image: url(@/assets/images/play-now/platinum-style-login-boarder.png);
+    background-image: url(@/assets/images/play-now/platinum-style-login-boarder.webp);
     background-size: 100% 100%;
     display: inline-block;
     position: relative;
