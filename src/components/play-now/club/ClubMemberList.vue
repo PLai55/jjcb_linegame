@@ -6,9 +6,22 @@ import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format } from 'date-fns';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch, inject } from 'vue';
 import ClubRoleSettingPopup from '../popup/club/ClubRoleSettingPopup.vue';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
+import Dropdown from '../other/Dropdown.vue';
+import { clubContribution } from '@/api/club';
+import {
+    subDays,
+    startOfDay,
+    endOfDay,
+    startOfWeek,
+    endOfWeek,
+    startOfMonth
+} from 'date-fns';
+import constant from '@/utils/constant';
+
+const clubName = inject('clubName', ref(''));
 
 const props = defineProps({
     activeTabProp: Number
@@ -17,8 +30,31 @@ const props = defineProps({
 const { getAvatar } = useAvatarStore();
 const { officialProfile } = useUserInfoStore();
 const { openPopup } = useDynamicPopup();
-
 const members = ref([]);
+
+const activedDropdownItem = ref(null);
+const dropdownItems = [
+    {
+        label: '昨日',
+        startTime: subDays(startOfDay(new Date()), 1),
+        endTime: subDays(endOfDay(new Date()), 1)
+    },
+    {
+        label: '本週',
+        startTime: startOfWeek(new Date(), { weekStartsOn: 1 }),
+        endTime: endOfWeek(new Date(), { weekStartsOn: 1 })
+    },
+    {
+        label: '上週',
+        startTime: startOfWeek(subDays(new Date(), 7), { weekStartsOn: 1 }),
+        endTime: endOfWeek(subDays(new Date(), 7), { weekStartsOn: 1 })
+    },
+    {
+        label: '本月',
+        startTime: startOfMonth(new Date()),
+        endTime: new Date()
+    }
+];
 
 const openRoleSetting = (member) => {
     const role = member.is_leader
@@ -72,15 +108,61 @@ const getMemberList = async () => {
     }
 };
 
+const handleSearch = async () => {
+    const payload = {
+        club_id: officialProfile.clubId,
+        limit: 100,
+        start_time: activedDropdownItem.value.startTime,
+        end_time: activedDropdownItem.value.endTime
+    };
+    try {
+        const res = await clubContribution(payload);
+        const { code, data } = res;
+        if (code === constant.ResponseCode.Success) {
+            console.log(data);
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+watch(
+    () => props.activeTabProp,
+    () => {
+        activedDropdownItem.value = null;
+    }
+);
 onMounted(async () => {
     await getMemberList();
+    console.log(clubName.value);
 });
 </script>
 
 <template>
     <div class="max-w-430 px-4 club-member-list pt-[0.4rem]">
+        <div
+            v-if="activeTabProp === 2"
+            class="w-full px-1 min-[420px]:px-5 py-3"
+        >
+            <div
+                class="bg-[#E0CCC0] rounded-[16px] flex gap-x-5 justify-center items-center py-4"
+            >
+                <Dropdown
+                    :dropdown-list="dropdownItems"
+                    :bg-color="'#9A5D2A'"
+                    v-model="activedDropdownItem"
+                    @select=""
+                />
+                <ClubButton
+                    text="搜尋"
+                    size="sm"
+                    type="confirm"
+                    @click="handleSearch"
+                />
+            </div>
+        </div>
         <ul
-            class="px-1 py-3 overflow-y-auto flex flex-col gap-y-3 min-[420px]:px-5 mx-auto remove-default-scrollbar"
+            class="px-1 py-2 overflow-y-auto flex flex-col gap-y-3 min-[420px]:px-5 mx-auto remove-default-scrollbar"
         >
             <li
                 v-for="member in members"
@@ -184,6 +266,7 @@ onMounted(async () => {
                             @click="openRoleSetting(member)"
                         />
                     </div>
+                    <div class="" v-else></div>
                 </div>
             </li>
         </ul>
@@ -195,7 +278,7 @@ onMounted(async () => {
     margin: 0 auto;
     ul {
         overflow: auto;
-        max-height: calc(100vh - 220px);
+        max-height: calc(100vh - 320px);
     }
     &::after {
         content: '';

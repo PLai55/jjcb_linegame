@@ -206,12 +206,12 @@ const handleSubmit = async () => {
                     rows="5"
                     cols="40"
                     maxlength="50"
-                    class="rounded-lg resize-none club-info-board focus:outline-[#F16327] pr-[20px]"
+                    class="rounded-lg resize-none club-info-board focus:outline-[#F16327] pr-[20px] text-[#666666]"
                 ></textarea>
                 <X
-                    v-if="newClubInfo"
+                    v-if="newClubInfo.info"
                     class="absolute text-white bg-[#999999] rounded-full right-[8%] top-3 cursor-pointer"
-                    @click="newClubInfo = ''"
+                    @click="newClubInfo.info = ''"
                 />
             </div>
             <div class="flex flex-row my-4 justify-center gap-x-5">

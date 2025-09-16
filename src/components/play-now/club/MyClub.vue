@@ -4,8 +4,6 @@ import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import ClubDonateRecordPropup from '@/components/play-now/popup/club/ClubDonateRecordPropup.vue';
 import { useClipboard } from '@/composables/useClipboard';
 import { useDynamicPopup } from '@/composables/useDynamicPopup';
-import { useReminderPopup } from '@/composables/useReminderPopup';
-import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
 import { Files, Share2 } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -16,8 +14,9 @@ import {
     inject,
     markRaw,
     onMounted,
+    provide,
     reactive,
-    watch
+    toRef
 } from 'vue';
 import ClubAssignAmountPropup from '../popup/club/ClubAssignAmountPropup.vue';
 import ClubCasboxAccess from '../popup/club/ClubCasboxAccess.vue';
@@ -28,7 +27,6 @@ import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import { storeToRefs } from 'pinia';
-import NotifyPopup from '../popup/NotifyPopup.vue';
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
 
@@ -54,7 +52,7 @@ const clubInfo = reactive({
     cannot_leave: false,
     club_count: 0
 });
-
+provide('clubName', toRef(clubInfo, 'name'));
 const isLeader = computed(() => {
     return clubInfo.is_leader || clubInfo.is_vice_leader;
 });
@@ -105,7 +103,9 @@ const openMemberList = () => {
                 () => import('@/components/play-now/club/ClubMemberList.vue')
             )
         ),
-        title: clubInfo.is_leader ? ['最後登入', '階級'] : ['最後登入']
+        title: clubInfo.is_leader
+            ? ['最後登入', '階級', '貢獻排行榜']
+            : ['最後登入', '貢獻排行榜']
     });
     setReturnable(true);
 };
@@ -352,7 +352,7 @@ onMounted(async () => {
                 </div>
                 <div class="w-full flex justify-center">
                     <div
-                        class="club-btn-wrapper flex flex-wrap items-center gap-x-4 gap-y-3 flex-row justify-center"
+                        class="club-btn-wrapper flex flex-wrap items-center gap-x-3 gap-y-3 flex-row justify-center"
                     >
                         <ClubButton
                             text="會員列表"
