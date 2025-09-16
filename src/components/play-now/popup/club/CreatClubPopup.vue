@@ -47,7 +47,6 @@ const processFile = async (file) => {
 
     const reader = new FileReader();
     reader.onload = (e) => {
-        console.table(reader);
         if (e.target.result) {
             const imgSrc = e.target.result;
             selectedImage.value = imgSrc;
@@ -104,7 +103,6 @@ const CheckRequirements = async (newClubName) => {
                 }
             ).then(async () => {
                 try {
-                    console.log('work~~~');
                     await handleSubmit();
                     emit('close');
                 } catch (err) {
