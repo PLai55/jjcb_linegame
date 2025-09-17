@@ -55,7 +55,6 @@ const topList = computed(() => {
             rankImg: icons[`/src/assets/images/play-now/${fileName}`]
         };
     });
-    console.log(list);
     return list;
 });
 

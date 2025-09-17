@@ -68,7 +68,6 @@ const copyString = (copevalue) => {
         navigator.clipboard
             .writeText(textToCopy)
             .then(() => {
-                // console.log('複製成功');
                 showCopyAlert();
             })
             .catch((err) => {
@@ -85,7 +84,6 @@ const copyString = (copevalue) => {
 
         try {
             document.execCommand('copy');
-            // console.log('複製成功');
             showCopyAlert();
         } catch (err) {
             console.error('複製失敗:', err);

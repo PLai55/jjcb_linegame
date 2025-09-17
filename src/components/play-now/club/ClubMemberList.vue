@@ -21,20 +21,24 @@ import {
     startOfMonth
 } from 'date-fns';
 import constant from '@/utils/constant';
-import { useReminderPopup } from '@/composables/useReminderPopup';
-
 const props = defineProps({
     activeTabProp: Number
 });
 
-const { showReminder } = useReminderPopup();
 const { getAvatar } = useAvatarStore();
 const { officialProfile } = useUserInfoStore();
 const { openPopup } = useDynamicPopup();
+const isClubManager = computed(() => {
+    return members.value.some(
+        (m) => m.user_id === officialProfile.userId && m.is_leader
+    );
+});
+// 顯示用的member list
 const members = ref([]);
-const defaultMemberLsit = ref([]);
+// 非查詢時的member list
+const defaultMemberList = ref([]);
+// 查詢時的member list
 const RankingMemberList = ref([]);
-const activedDropdownItem = ref(null);
 const dropdownItems = [
     {
         label: '昨日',
@@ -57,7 +61,7 @@ const dropdownItems = [
         endTime: new Date()
     }
 ];
-
+const activedDropdownItem = ref(dropdownItems[0]);
 const openRoleSetting = (member) => {
     const role = member.is_leader
         ? '會長'
@@ -78,18 +82,14 @@ const isSelf = (id) => {
     return officialProfile.seqUserId === id;
 };
 
-const isEditable = computed(() => {
-    const isSelfLeader = members.value.find(
-        (m) => m.user_seq_id === officialProfile.seqUserId && m.is_leader
-    );
-    return isSelfLeader !== null;
-});
+const showEditBtn = (m) => {
+    return isClubManager.value && !isSelf(m.user_seq_id);
+};
 
 const getMemberList = async () => {
     showLoading();
     try {
         const result = await memberList();
-
         const { data } = result.data;
         const list = data.members.sort((a, b) => {
             if (a.is_leader) return -1;
@@ -101,7 +101,8 @@ const getMemberList = async () => {
         });
 
         if (list && list.length !== 0) {
-            defaultMemberLsit.value = list;
+            defaultMemberList.value = list;
+            members.value = list;
         }
     } catch (err) {
         console.error(err);
@@ -111,10 +112,7 @@ const getMemberList = async () => {
 };
 
 const handleSearch = async () => {
-    if (!activedDropdownItem.value) {
-        await showReminder('請選擇日期!');
-        return;
-    }
+    showLoading();
     RankingMemberList.value = [];
     const payload = {
         club_id: officialProfile.clubId,
@@ -130,7 +128,7 @@ const handleSearch = async () => {
                 const memberMap = new Map(
                     data.map((m) => [m.user_id, m.add_amount])
                 );
-                const list = defaultMemberLsit.value.map((m) => ({
+                const list = defaultMemberList.value.map((m) => ({
                     ...m,
                     add_amount: memberMap.get(m.user_id) || 0
                 }));
@@ -144,28 +142,41 @@ const handleSearch = async () => {
         }
     } catch (err) {
         console.error(err);
+    } finally {
+        hideLoading();
     }
 };
 
 watch(
     () => props.activeTabProp,
-    (newTab) => {
-        activedDropdownItem.value = null;
-        if (newTab !== 2) {
-            members.value = defaultMemberLsit.value;
+    async (newTab) => {
+        activedDropdownItem.value = dropdownItems[0];
+        if (newTab == 2 || (!isClubManager.value && newTab === 1)) {
+            try {
+                showLoading();
+                await handleSearch();
+            } catch (err) {
+                console.error(err);
+            } finally {
+                hideLoading();
+            }
+            return;
         }
+        members.value = defaultMemberList.value;
     }
 );
 onMounted(async () => {
     await getMemberList();
-    members.value = defaultMemberLsit.value;
+    members.value = defaultMemberList.value;
 });
 </script>
 
 <template>
     <div class="max-w-430 px-4 club-member-list pt-[0.4rem]">
         <div
-            v-if="activeTabProp === 2"
+            v-if="
+                activeTabProp === 2 || (activeTabProp === 1 && !isClubManager)
+            "
             class="w-full px-1 min-[420px]:px-5 py-3"
         >
             <div
@@ -175,7 +186,7 @@ onMounted(async () => {
                     :dropdown-list="dropdownItems"
                     :bg-color="'#9A5D2A'"
                     v-model="activedDropdownItem"
-                    @select=""
+                    :unselected-text="activedDropdownItem.label"
                 />
                 <ClubButton
                     text="搜尋"
@@ -270,7 +281,7 @@ onMounted(async () => {
                     </div>
                     <div
                         class="flex ml-auto w-32 text-center items-center gap-2"
-                        v-else-if="activeTabProp === 1"
+                        v-else-if="activeTabProp === 1 && isClubManager"
                     >
                         <div class="min-w-14">
                             <div class="text-[#666666] text-sm">階級</div>
@@ -294,7 +305,7 @@ onMounted(async () => {
                             </div>
                         </div>
                         <ClubButton
-                            v-if="!isSelf(member.user_seq_id) && isEditable"
+                            v-if="showEditBtn(member)"
                             type="confirm"
                             text="調整"
                             class="ml-auto"
@@ -304,7 +315,7 @@ onMounted(async () => {
                     <div v-else class="flex flex-col gap-y-1">
                         <p class="text-sm text-[#333333]">回饋貢獻值總額</p>
                         <div
-                            class="w-full flex gap-x-2 items-center text-[#666666] text-semibold"
+                            class="w-full flex gap-x-2 items-center text-[#666666] font-semibold"
                         >
                             <img
                                 src="@/assets/images/play-now/icon-coin-01.webp"
@@ -320,7 +331,7 @@ onMounted(async () => {
         </ul>
         <div
             v-if="members.length === 0"
-            class="w-full text-center text-[900] text-[#666666]"
+            class="w-full text-center text-[900] text-[#666666] font-bold"
         >
             查無紀錄!
         </div>

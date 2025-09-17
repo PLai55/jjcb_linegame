@@ -62,7 +62,7 @@ const RegisterForm = async (mode) => {
     if (mode === 'register' && !invitationCode.value) {
         invitationCodeError.value = '邀請碼不得為空';
         isValid = false;
-    } 
+    }
 
     // if (isValid) {
     //     const formData = {
@@ -80,7 +80,7 @@ const RegisterForm = async (mode) => {
         utm_campaign: sessionStorage.getItem('utm_campaign'),
         utm_term: sessionStorage.getItem('utm_term'),
         utm_content: sessionStorage.getItem('utm_content'),
-        utm_id: sessionStorage.getItem('utm_id'),
+        utm_id: sessionStorage.getItem('utm_id')
     });
 
     const uStore = useUserInfoStore();
@@ -95,18 +95,16 @@ const RegisterForm = async (mode) => {
                 password: window.btoa(password.value),
                 club_code: invitationCode.value
             };
-            
+
             if (mode === 'login') {
                 const res = await login(payload);
-                console.log('res', res);
                 emit('close');
                 uStore.setOfficialProfile(res.data.data);
                 uStore.isLoggin = true;
                 router.push('/play-now/lobby');
                 return;
-            }else if (mode === 'register') {
+            } else if (mode === 'register') {
                 const res = await register(payload);
-                console.log('res', res);
                 emit('close');
                 return;
             }
@@ -116,89 +114,103 @@ const RegisterForm = async (mode) => {
         if (code === 88) {
             invitationCodeError.value = '未知錯誤，請稍後再嘗試';
         }
-        console.log('error', error);
         emit('close');
     }
 
     return isValid;
 };
-
 </script>
 
 <template>
-<Transition name="fade-up">
-    <div
-        v-if="visible"
-        class="fixed bottom-[5%] z-[55] bg-[#F8F8F8] w-[80%] px-6 py-4 rounded-[50px] border-2 border-[#482712]"
-    >
-        <form @submit.prevent="RegisterForm">
-            <button type="button" class="flex justify-end w-full" @click="emit('close')">
-                <X :stroke-width="4" class="w-6 h-6 text-[#7f3f02]" />
-            </button>
+    <Transition name="fade-up">
+        <div
+            v-if="visible"
+            class="fixed bottom-[5%] z-[55] bg-[#F8F8F8] w-[80%] px-6 py-4 rounded-[50px] border-2 border-[#482712]"
+        >
+            <form @submit.prevent="RegisterForm">
+                <button
+                    type="button"
+                    class="flex justify-end w-full"
+                    @click="emit('close')"
+                >
+                    <X :stroke-width="4" class="w-6 h-6 text-[#7f3f02]" />
+                </button>
 
-            <div class="mb-[6px]">
-                <label class="w-full block" for="username">帳號</label>
-                <input
-                    v-model="username"
-                    type="text"
-                    id="username"
-                    placeholder="請輸入帳號,4~16位英文&數字"
-                    class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
+                <div class="mb-[6px]">
+                    <label class="w-full block" for="username">帳號</label>
+                    <input
+                        v-model="username"
+                        type="text"
+                        id="username"
+                        placeholder="請輸入帳號,4~16位英文&數字"
+                        class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
+                    />
+                    <span v-if="usernameError" class="error-text">
+                        {{ usernameError }}
+                    </span>
+                </div>
+
+                <div class="mb-[6px]">
+                    <label class="w-full block" for="password">密碼</label>
+                    <input
+                        v-model="password"
+                        type="password"
+                        id="password"
+                        placeholder="請輸入密碼,4~16位英文&數字"
+                        class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
+                    />
+                    <span v-if="passwordError" class="error-text">
+                        {{ passwordError }}
+                    </span>
+                </div>
+
+                <div class="mb-[6px]">
+                    <label class="w-full block" for="confirmPassword">
+                        確認密碼
+                    </label>
+                    <input
+                        v-model="confirmPassword"
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="請再次輸入密碼"
+                        class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
+                    />
+                    <span v-if="confirmPasswordError" class="error-text">
+                        {{ confirmPasswordError }}
+                    </span>
+                </div>
+
+                <div class="mb-[6px]">
+                    <label class="w-full block" for="invitationCode">
+                        公會邀請碼
+                    </label>
+                    <input
+                        v-model="invitationCode"
+                        type="invitationCode"
+                        id="invitationCode"
+                        placeholder="請輸入公會邀請碼"
+                        class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
+                    />
+                    <span v-if="invitationCodeError" class="error-text">
+                        {{ invitationCodeError }}
+                    </span>
+                </div>
+
+                <GenericBtn
+                    :size="'fullwidth'"
+                    :color="'lineGreen'"
+                    :text="'註冊'"
+                    :btnFn="() => RegisterForm('register')"
                 />
-                <span v-if="usernameError" class="error-text">{{ usernameError }}</span>
-            </div>
-
-            <div class="mb-[6px]">
-                <label class="w-full block" for="password">密碼</label>
-                <input
-                    v-model="password"
-                    type="password"
-                    id="password"
-                    placeholder="請輸入密碼,4~16位英文&數字"
-                    class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
+                <GenericBtn
+                    :size="'fullwidth'"
+                    :color="'lineGreen'"
+                    :text="'登入'"
+                    :btnFn="() => RegisterForm('login')"
                 />
-                <span v-if="passwordError" class="error-text">{{ passwordError }}</span>
-            </div>
-
-            <div class="mb-[6px]">
-                <label class="w-full block" for="confirmPassword">確認密碼</label>
-                <input
-                    v-model="confirmPassword"
-                    type="password"
-                    id="confirmPassword"
-                    placeholder="請再次輸入密碼"
-                    class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
-                />
-                <span v-if="confirmPasswordError" class="error-text">{{ confirmPasswordError }}</span>
-            </div>
-
-            <div class="mb-[6px]">
-                <label class="w-full block" for="invitationCode">公會邀請碼</label>
-                <input
-                    v-model="invitationCode"
-                    type="invitationCode"
-                    id="invitationCode"
-                    placeholder="請輸入公會邀請碼"
-                    class="h-[50px] border-2 border-[#482712] w-full rounded-[6px]"
-                />
-                <span v-if="invitationCodeError" class="error-text">{{ invitationCodeError }}</span>
-            </div>
-
-            <GenericBtn
-                :size="'fullwidth'"
-                :color="'lineGreen'"
-                :text="'註冊'"
-                :btnFn="() => RegisterForm('register')"
-            />
-            <GenericBtn
-                :size="'fullwidth'"
-                :color="'lineGreen'"
-                :text="'登入'"
-                :btnFn="() => RegisterForm('login')"
-            />
-        </form>
-    </div>
-</Transition>
+            </form>
+        </div>
+    </Transition>
 </template>
 
 <style scoped>

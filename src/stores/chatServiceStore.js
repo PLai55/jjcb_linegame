@@ -243,7 +243,6 @@ export const useChatServiceStore = defineStore('chatService', () => {
     function processNotifyMessage(data) {
         const subject = data.subject;
         notify[subject] = true;
-        console.log(notify);
     }
 
     function invitePrivateChat(targetUserId) {
