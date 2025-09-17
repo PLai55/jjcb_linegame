@@ -11,6 +11,7 @@ import ClubRoleSettingPopup from '../popup/club/ClubRoleSettingPopup.vue';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import Dropdown from '../other/Dropdown.vue';
 import { clubContribution } from '@/api/club';
+import { formatWithCommas } from '@/utils/common';
 import {
     subDays,
     startOfDay,
@@ -20,18 +21,19 @@ import {
     startOfMonth
 } from 'date-fns';
 import constant from '@/utils/constant';
-
-const clubName = inject('clubName', ref(''));
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
     activeTabProp: Number
 });
 
+const { showReminder } = useReminderPopup();
 const { getAvatar } = useAvatarStore();
 const { officialProfile } = useUserInfoStore();
 const { openPopup } = useDynamicPopup();
 const members = ref([]);
-
+const defaultMemberLsit = ref([]);
+const RankingMemberList = ref([]);
 const activedDropdownItem = ref(null);
 const dropdownItems = [
     {
@@ -99,7 +101,7 @@ const getMemberList = async () => {
         });
 
         if (list && list.length !== 0) {
-            members.value = list;
+            defaultMemberLsit.value = list;
         }
     } catch (err) {
         console.error(err);
@@ -109,6 +111,11 @@ const getMemberList = async () => {
 };
 
 const handleSearch = async () => {
+    if (!activedDropdownItem.value) {
+        await showReminder('請選擇日期!');
+        return;
+    }
+    RankingMemberList.value = [];
     const payload = {
         club_id: officialProfile.clubId,
         limit: 100,
@@ -117,9 +124,23 @@ const handleSearch = async () => {
     };
     try {
         const res = await clubContribution(payload);
-        const { code, data } = res;
+        const { code, data } = res.data;
         if (code === constant.ResponseCode.Success) {
-            console.log(data);
+            if (data.length > 0) {
+                const memberMap = new Map(
+                    data.map((m) => [m.user_id, m.add_amount])
+                );
+                const list = defaultMemberLsit.value.map((m) => ({
+                    ...m,
+                    add_amount: memberMap.get(m.user_id) || 0
+                }));
+                RankingMemberList.value = list.sort(
+                    (a, b) => (b.add_amount || 0) - (a.add_amount || 0)
+                );
+                members.value = RankingMemberList.value;
+            } else {
+                members.value = [];
+            }
         }
     } catch (err) {
         console.error(err);
@@ -128,13 +149,16 @@ const handleSearch = async () => {
 
 watch(
     () => props.activeTabProp,
-    () => {
+    (newTab) => {
         activedDropdownItem.value = null;
+        if (newTab !== 2) {
+            members.value = defaultMemberLsit.value;
+        }
     }
 );
 onMounted(async () => {
     await getMemberList();
-    console.log(clubName.value);
+    members.value = defaultMemberLsit.value;
 });
 </script>
 
@@ -162,7 +186,11 @@ onMounted(async () => {
             </div>
         </div>
         <ul
+            v-if="members"
             class="px-1 py-2 overflow-y-auto flex flex-col gap-y-3 min-[420px]:px-5 mx-auto remove-default-scrollbar"
+            :class="
+                activeTabProp === 2 ? 'ranking-max-height' : 'normal-max-height'
+            "
         >
             <li
                 v-for="member in members"
@@ -170,7 +198,14 @@ onMounted(async () => {
                 class="flex bg-white p-2 gap-1 justify-between items-center rounded club-info-board"
                 style="padding: 0.5rem"
             >
-                <div class="flex w-full justify-between">
+                <div
+                    class="flex w-full"
+                    :class="
+                        activeTabProp === 2
+                            ? 'justify-start gap-x-4'
+                            : 'justify-between'
+                    "
+                >
                     <div class="flex gap-2 items-center">
                         <div class="relative">
                             <img
@@ -266,10 +301,29 @@ onMounted(async () => {
                             @click="openRoleSetting(member)"
                         />
                     </div>
-                    <div class="" v-else></div>
+                    <div v-else class="flex flex-col gap-y-1">
+                        <p class="text-sm text-[#333333]">回饋貢獻值總額</p>
+                        <div
+                            class="w-full flex gap-x-2 items-center text-[#666666] text-semibold"
+                        >
+                            <img
+                                src="@/assets/images/play-now/icon-coin-01.webp"
+                                alt="金幣圖案"
+                            />
+                            <span>
+                                {{ formatWithCommas(member.add_amount, 2) }}
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </li>
         </ul>
+        <div
+            v-if="members.length === 0"
+            class="w-full text-center text-[900] text-[#666666]"
+        >
+            查無紀錄!
+        </div>
     </div>
 </template>
 <style scoped>
@@ -278,7 +332,7 @@ onMounted(async () => {
     margin: 0 auto;
     ul {
         overflow: auto;
-        max-height: calc(100vh - 320px);
+        padding-bottom: 20px;
     }
     &::after {
         content: '';
@@ -296,5 +350,11 @@ onMounted(async () => {
             #fffae200
         );
     }
+}
+.ranking-max-height {
+    max-height: calc(100vh - 300px);
+}
+.normal-max-height {
+    max-height: calc(100vh - 210px);
 }
 </style>
