@@ -32,7 +32,7 @@ const props = defineProps({
     },
     currentRole: String
 });
-const emit = defineEmits(['refresh']);
+const emits = defineEmits(['refresh', 'closePopup']);
 
 const selectRole = (role) => {
     selectedRole.value = role;
@@ -105,7 +105,9 @@ const submitModifyMember = async () => {
         if (code === constant.ResponseCode.Success) {
             await showReminder('操作完成').then(() => {
                 isOpen.value = false;
-                emit('refresh');
+                selectedRole.value.label === '會長'
+                    ? emits('closePopup')
+                    : emits('refresh');
             });
         }
     } catch (error) {
@@ -247,7 +249,7 @@ const submitModifyMember = async () => {
                             *交接後將成為一般會員
                         </p>
                     </div>
-                    <div class="flex flex-row mt-4 justify-center gap-x-5">
+                    <div class="flex flex-row my-4 justify-center gap-x-5">
                         <ClubButton
                             type="delete"
                             text="取消"
