@@ -28,15 +28,16 @@ const emit = defineEmits(['close']);
 const { getAvatar } = useAvatarStore();
 const { officialProfile } = useUserInfoStore();
 const { openPopup } = useDynamicPopup();
+
+// 顯示用的member list
+const members = ref([]);
+const defaultMemberList = ref([]);
+// 非查詢時的member list
 const isClubManager = computed(() => {
-    return members.value.some(
+    return defaultMemberList.value.some(
         (m) => m.user_id === officialProfile.userId && m.is_leader
     );
 });
-// 顯示用的member list
-const members = ref([]);
-// 非查詢時的member list
-const defaultMemberList = ref([]);
 // 查詢時的member list
 const RankingMemberList = ref([]);
 const dropdownItems = [
