@@ -55,12 +55,6 @@ const updateClubIntro = async () => {
         hideLoading();
     }
 };
-watch(
-    () => introInput.value,
-    (newText) => {
-        console.log(newText);
-    }
-);
 </script>
 
 <template>

@@ -25,13 +25,13 @@ import SearchBar from '../gameList/SearchBar.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 import ADPopup from '../popup/ADPopup.vue';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
-import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 
 const gameContentRef = useTemplateRef('gameContentRef');
 const searchAreaRef = useTemplateRef('searchAreaRef');
 const providerMenuRefs = useTemplateRef('providerMenuRefs');
-
+const { isLoggin } = useUserInfoStore();
 const isTeleportLogoReady = ref(false);
 const showGoTop = ref(false);
 const chatStore = useChatServiceStore();
@@ -72,7 +72,6 @@ const {
 } = useGameManagement(gameContentRef, providerMenuRefs);
 
 const ADs = ref([]);
-const ADPopisCloed = ref(false);
 const now = new Date();
 const todayEnd = () => {
     const today = new Date();
@@ -233,7 +232,7 @@ watch(isSearch, async (newValue) => {
 watch(
     () => chatStore.isConnected,
     async (newVal) => {
-        if (!newVal) {
+        if (!newVal && isLoggin) {
             await connectToChat();
         }
     }
