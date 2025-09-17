@@ -24,7 +24,7 @@ import constant from '@/utils/constant';
 const props = defineProps({
     activeTabProp: Number
 });
-
+const emit = defineEmits(['close']);
 const { getAvatar } = useAvatarStore();
 const { officialProfile } = useUserInfoStore();
 const { openPopup } = useDynamicPopup();
@@ -74,6 +74,9 @@ const openRoleSetting = (member) => {
         currentRole: role,
         onRefresh: async () => {
             await getMemberList();
+        },
+        onClosePopup: () => {
+            emit('close');
         }
     });
 };
@@ -212,7 +215,9 @@ onMounted(async () => {
                 <div
                     class="flex w-full"
                     :class="
-                        activeTabProp === 2
+                        activeTabProp === 2 ||
+                        (!isClubManager && activeTabProp === 1) ||
+                        (isClubManager && activeTabProp === 1)
                             ? 'justify-start gap-x-4'
                             : 'justify-between'
                     "

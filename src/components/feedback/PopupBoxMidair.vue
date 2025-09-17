@@ -36,7 +36,6 @@ const openPopupMidair = (title, content, props) => {
 
 function closePopup() {
     closeBtnOutAnimate.value = true;
-
     setTimeout(() => {
         if (isSoundsOpen.value) {
             closeSound.currentTime = 0;
