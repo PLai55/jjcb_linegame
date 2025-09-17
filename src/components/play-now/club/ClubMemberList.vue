@@ -6,19 +6,57 @@ import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { format } from 'date-fns';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch, inject } from 'vue';
 import ClubRoleSettingPopup from '../popup/club/ClubRoleSettingPopup.vue';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
+import Dropdown from '../other/Dropdown.vue';
+import { clubContribution } from '@/api/club';
+import { formatWithCommas } from '@/utils/common';
+import {
+    subDays,
+    startOfDay,
+    endOfDay,
+    startOfWeek,
+    endOfWeek,
+    startOfMonth
+} from 'date-fns';
+import constant from '@/utils/constant';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
     activeTabProp: Number
 });
 
+const { showReminder } = useReminderPopup();
 const { getAvatar } = useAvatarStore();
 const { officialProfile } = useUserInfoStore();
 const { openPopup } = useDynamicPopup();
-
 const members = ref([]);
+const defaultMemberLsit = ref([]);
+const RankingMemberList = ref([]);
+const activedDropdownItem = ref(null);
+const dropdownItems = [
+    {
+        label: '昨日',
+        startTime: subDays(startOfDay(new Date()), 1),
+        endTime: subDays(endOfDay(new Date()), 1)
+    },
+    {
+        label: '本週',
+        startTime: startOfWeek(new Date(), { weekStartsOn: 1 }),
+        endTime: endOfWeek(new Date(), { weekStartsOn: 1 })
+    },
+    {
+        label: '上週',
+        startTime: startOfWeek(subDays(new Date(), 7), { weekStartsOn: 1 }),
+        endTime: endOfWeek(subDays(new Date(), 7), { weekStartsOn: 1 })
+    },
+    {
+        label: '本月',
+        startTime: startOfMonth(new Date()),
+        endTime: new Date()
+    }
+];
 
 const openRoleSetting = (member) => {
     const role = member.is_leader
@@ -63,7 +101,7 @@ const getMemberList = async () => {
         });
 
         if (list && list.length !== 0) {
-            members.value = list;
+            defaultMemberLsit.value = list;
         }
     } catch (err) {
         console.error(err);
@@ -72,15 +110,87 @@ const getMemberList = async () => {
     }
 };
 
+const handleSearch = async () => {
+    if (!activedDropdownItem.value) {
+        await showReminder('請選擇日期!');
+        return;
+    }
+    RankingMemberList.value = [];
+    const payload = {
+        club_id: officialProfile.clubId,
+        limit: 100,
+        start_time: activedDropdownItem.value.startTime,
+        end_time: activedDropdownItem.value.endTime
+    };
+    try {
+        const res = await clubContribution(payload);
+        const { code, data } = res.data;
+        if (code === constant.ResponseCode.Success) {
+            if (data.length > 0) {
+                const memberMap = new Map(
+                    data.map((m) => [m.user_id, m.add_amount])
+                );
+                const list = defaultMemberLsit.value.map((m) => ({
+                    ...m,
+                    add_amount: memberMap.get(m.user_id) || 0
+                }));
+                RankingMemberList.value = list.sort(
+                    (a, b) => (b.add_amount || 0) - (a.add_amount || 0)
+                );
+                members.value = RankingMemberList.value;
+            } else {
+                members.value = [];
+            }
+        }
+    } catch (err) {
+        console.error(err);
+    }
+};
+
+watch(
+    () => props.activeTabProp,
+    (newTab) => {
+        activedDropdownItem.value = null;
+        if (newTab !== 2) {
+            members.value = defaultMemberLsit.value;
+        }
+    }
+);
 onMounted(async () => {
     await getMemberList();
+    members.value = defaultMemberLsit.value;
 });
 </script>
 
 <template>
     <div class="max-w-430 px-4 club-member-list pt-[0.4rem]">
+        <div
+            v-if="activeTabProp === 2"
+            class="w-full px-1 min-[420px]:px-5 py-3"
+        >
+            <div
+                class="bg-[#E0CCC0] rounded-[16px] flex gap-x-5 justify-center items-center py-4"
+            >
+                <Dropdown
+                    :dropdown-list="dropdownItems"
+                    :bg-color="'#9A5D2A'"
+                    v-model="activedDropdownItem"
+                    @select=""
+                />
+                <ClubButton
+                    text="搜尋"
+                    size="sm"
+                    type="confirm"
+                    @click="handleSearch"
+                />
+            </div>
+        </div>
         <ul
-            class="px-1 py-3 overflow-y-auto flex flex-col gap-y-3 min-[420px]:px-5 mx-auto remove-default-scrollbar"
+            v-if="members"
+            class="px-1 py-2 overflow-y-auto flex flex-col gap-y-3 min-[420px]:px-5 mx-auto remove-default-scrollbar"
+            :class="
+                activeTabProp === 2 ? 'ranking-max-height' : 'normal-max-height'
+            "
         >
             <li
                 v-for="member in members"
@@ -88,7 +198,14 @@ onMounted(async () => {
                 class="flex bg-white p-2 gap-1 justify-between items-center rounded club-info-board"
                 style="padding: 0.5rem"
             >
-                <div class="flex w-full justify-between">
+                <div
+                    class="flex w-full"
+                    :class="
+                        activeTabProp === 2
+                            ? 'justify-start gap-x-4'
+                            : 'justify-between'
+                    "
+                >
                     <div class="flex gap-2 items-center">
                         <div class="relative">
                             <img
@@ -184,9 +301,29 @@ onMounted(async () => {
                             @click="openRoleSetting(member)"
                         />
                     </div>
+                    <div v-else class="flex flex-col gap-y-1">
+                        <p class="text-sm text-[#333333]">回饋貢獻值總額</p>
+                        <div
+                            class="w-full flex gap-x-2 items-center text-[#666666] text-semibold"
+                        >
+                            <img
+                                src="@/assets/images/play-now/icon-coin-01.webp"
+                                alt="金幣圖案"
+                            />
+                            <span>
+                                {{ formatWithCommas(member.add_amount, 2) }}
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </li>
         </ul>
+        <div
+            v-if="members.length === 0"
+            class="w-full text-center text-[900] text-[#666666]"
+        >
+            查無紀錄!
+        </div>
     </div>
 </template>
 <style scoped>
@@ -195,7 +332,7 @@ onMounted(async () => {
     margin: 0 auto;
     ul {
         overflow: auto;
-        max-height: calc(100vh - 220px);
+        padding-bottom: 20px;
     }
     &::after {
         content: '';
@@ -213,5 +350,11 @@ onMounted(async () => {
             #fffae200
         );
     }
+}
+.ranking-max-height {
+    max-height: calc(100vh - 300px);
+}
+.normal-max-height {
+    max-height: calc(100vh - 210px);
 }
 </style>

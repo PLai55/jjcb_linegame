@@ -129,3 +129,8 @@ export const checkClubNameIsExist = async (params) => {
 export const clubDisband = async () => {
     return fetchService.post(`${path}/manager/dismissclub`);
 };
+
+// 會員貢獻排名
+export const clubContribution = async (params) => {
+    return fetchService.post(`${path}/member/clubmembercontribution`, params);
+};

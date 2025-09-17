@@ -36,11 +36,11 @@ const getRecords = async () => {
             limit: 100,
             start_time: format(
                 startOfDay(startTime.value),
-                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+                "yyyy-MM-dd'T'HH:mm:ss+08:00"
             ),
             end_time: format(
                 endOfDay(endTime.value),
-                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+                "yyyy-MM-dd'T'HH:mm:ss+08:00"
             )
         });
 
