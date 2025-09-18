@@ -6,7 +6,8 @@ import { useOrientation } from '@/composables/useOrientation';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { BGMStop } from '@/utils/bgmManager';
 import constant from '@/utils/constant';
-import { Expand } from 'lucide-vue-next';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
+import AssignAmountNextStepPopup from '@/components/play-now/popup/club/AssignAmountNextStepPopup.vue';
 import { storeToRefs } from 'pinia';
 import {
     computed,
@@ -19,7 +20,7 @@ import {
     Transition
 } from 'vue';
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
-
+const { openPopup } = useDynamicPopup();
 const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
@@ -122,7 +123,7 @@ const onPointerUp = (clientX, clientY) => {
 
     // 如果移動小於閾值，視為點擊（toggle menu）
     if (totalMove < DRAG_THRESHOLD) {
-        router.push('lobby');
+        return;
     } else {
         snapToEdge(
             backtoLobbyDot.value.offsetLeft,
@@ -339,27 +340,29 @@ onUnmounted(() => {
     el.removeEventListener('pointerdown', handleMouseDown);
 });
 
-onBeforeRouteLeave(async (to, from, next) => {
+const confirmLeave = async () => {
     const { isReLogin } = storeToRefs(useUserInfoStore());
 
     if (isRedirecting.value || isReLogin.value) {
-        next();
+        router.push({ name: 'play-now-lobby' });
         return;
     }
-
-    await showReminder('確定要退出遊戲嗎？', {
-        showCancel: true
-    }).then(async () => {
+    try {
+        await showReminder('確定要退出遊戲嗎？', { showCancel: true });
         await leaveGame();
         window.removeEventListener('resize', updateOrientation);
-        next();
-    });
-});
+        router.push({ name: 'play-now-lobby' });
+    } catch {}
+};
 </script>
 <template>
     <div class="flex justify-center items-center">
         <div class="w-dvw h-dvh fixed top-0 left-0">
-            <div class="back-to-lobby-btn absolute" ref="backToLobbyBtn">
+            <div
+                class="back-to-lobby-btn absolute"
+                ref="backToLobbyBtn"
+                @click="confirmLeave"
+            >
                 <img
                     class="h-10 w-10"
                     src="@/assets/images/game/back.webp"
