@@ -151,10 +151,20 @@ const handleSearch = async () => {
     }
 };
 
+const sortMemberByLoginTime = () => {
+    members.value = defaultMemberList.value.sort((a, b) => {
+        return new Date(b.last_login_time) - new Date(a.last_login_time);
+    });
+};
+
 watch(
     () => props.activeTabProp,
     async (newTab) => {
         activedDropdownItem.value = dropdownItems[0];
+        if (newTab === 0) {
+            sortMemberByLoginTime();
+            return;
+        }
         if (newTab == 2 || (!isClubManager.value && newTab === 1)) {
             try {
                 showLoading();
@@ -171,7 +181,7 @@ watch(
 );
 onMounted(async () => {
     await getMemberList();
-    members.value = defaultMemberList.value;
+    sortMemberByLoginTime();
 });
 </script>
 
