@@ -2,6 +2,18 @@
 import gameCoin from '@/assets/images/play-now/icon-coin-01.webp';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import { formatWithCommas } from '@/utils/common';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
+import { computed, ref } from 'vue';
+import firstTopupProductImage from '@/assets/images/play-now/store/first-topup-image.webp';
+const { officialProfile } = storeToRefs(useUserInfoStore());
+
+const isFirstTopup = ref(officialProfile.value.isFirstCharge);
+const customizeDisplayImage = computed(() => {
+    return isFirstTopup.value
+        ? firstTopupProductImage
+        : props.customizePoductImage;
+});
 const props = defineProps({
     describe: String,
     amount: Number,
@@ -64,7 +76,7 @@ const props = defineProps({
         </div>
         <div v-else class="w-[95%] relative">
             <img
-                :src="customizePoductImage"
+                :src="customizeDisplayImage"
                 alt=""
                 class="relative z-30 top-4 min-w-[150px]"
             />

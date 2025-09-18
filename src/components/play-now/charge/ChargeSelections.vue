@@ -1,7 +1,6 @@
 <script setup>
 import ChargeSelectionElement from './ChargeSelectionElement.vue';
 import customedProduct from '@/assets/images/play-now/store/promoted-product-image.webp';
-import { ref, onMounted } from 'vue';
 const props = defineProps({
     data: Array,
     hideBuyBtn: Boolean,
@@ -102,6 +101,17 @@ const props = defineProps({
     .base-title {
         font-size: 16px; /* 恢復正常字體大小 */
         padding: 2px 10px;
+    }
+}
+
+@media screen and (max-width: 440px) {
+    .hot-item {
+        margin-top: 55px;
+    }
+}
+@media screen and (max-width: 400px) {
+    .hot-item {
+        margin-top: 40px;
     }
 }
 </style>
