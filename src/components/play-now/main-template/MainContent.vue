@@ -121,7 +121,7 @@ async function connectToChat() {
     try {
         await chatStore.restart(3);
     } catch (err) {
-        console.error('error');
+        console.error(err);
     }
 }
 

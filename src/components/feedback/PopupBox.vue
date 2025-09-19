@@ -58,17 +58,13 @@ function handleBack() {
     }
 }
 
-const handleActivedTab = (currentTab) => {
-    activeIndex.value = currentTab;
-};
-
 function handleClose() {
     closeBtnOutAnimate.value = true;
+    if (isSoundsOpen.value) {
+        closeSound.currentTime = 0;
+        closeSound.play();
+    }
     setTimeout(() => {
-        if (isSoundsOpen.value) {
-            closeSound.currentTime = 0;
-            closeSound.play();
-        }
         closeBtnOutAnimate.value = false;
         activeIndex.value = props.activeTab;
         emits('close');
@@ -228,7 +224,6 @@ watch(
                         :updateTitle="props.updateTitle"
                         :openPopup="openPopup"
                         :navigateToPage="props.navigateToPage"
-                        @getActivedTab="handleActivedTab"
                         @openPopupMidair="openPopupMidair"
                         @close="handleClose"
                         @emitParent="
