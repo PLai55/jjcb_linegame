@@ -82,7 +82,7 @@ export function useThirdPartyLogin() {
 
     // ===== LINE 登入 =====
     const handleLogin = async () => {
-        if (!isMobile) {
+        if (isMobile) {
             await handleMobileLogin();
         } else {
             await lineAuth();
@@ -96,11 +96,15 @@ export function useThirdPartyLogin() {
                 liffId: import.meta.env.VITE_LIFF_ID,
                 withLoginOnExternalBrowser: true
             });
-
             await liff.ready;
+
             const userProfile = await liff.getProfile();
             const idToken = liff.getIDToken();
-            const tokenResult = { access_token: idToken, id_token: idToken };
+            const tokenResult = {
+                access_token: idToken,
+                id_token: idToken
+            };
+
             if (userProfile) {
                 uStore.setLineProfile(userProfile);
                 await handleLineLogin(tokenResult, userProfile);
