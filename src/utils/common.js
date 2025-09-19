@@ -27,17 +27,7 @@ export const openPlayNow = async () => {
         .join('&');
 
     if (isMobile) {
-        liff.init({ liffId: import.meta.env.VITE_LIFF_ID }).then(() => {
-            if (!liff.isLoggedIn()) {
-                liff.login({
-                    redirectUri: `${window.location.origin}/play-now/login?${queryParams}`
-                });
-            } else {
-                liff.permanentLink.createUrl({
-                    url: `/play-now/login?${queryParams}`
-                });
-            }
-        });
+        window.location.href = `https://liff.line.me/${import.meta.env.VITE_LIFF_ID}?${queryParams}`;
         return;
     }
 

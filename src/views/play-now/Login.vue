@@ -1,12 +1,5 @@
 <script setup>
-import {
-    ref,
-    shallowRef,
-    defineAsyncComponent,
-    onMounted,
-    provide,
-    onBeforeMount
-} from 'vue';
+import { ref, shallowRef, defineAsyncComponent, onMounted, provide } from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import { Headset } from 'lucide-vue-next';
@@ -22,7 +15,7 @@ import { useRoute, useRouter } from 'vue-router';
 const router = useRouter();
 const route = useRoute();
 const appVersion = import.meta.env.VITE_APP_VERSION;
-console.log(liff.isInClient());
+
 const {
     handleLogin,
     handleTelegramLogin,
@@ -68,33 +61,28 @@ const openCustomerService = () => {
 onMounted(async () => {
     setTimeout(() => (lineBtnInAnimate.value = true), 150);
     setTimeout(() => (accountBtnInAnimate.value = true), 300);
-
     setTimeout(() => {
         if (!isAdult.value || isAdult.value !== true) openAdultAlert();
-    }, 600);
+    }, 400);
 
     let authData = JSON.parse(localStorage.getItem('auth_result'));
     if (authData) {
         await handleTelegramLogin(authData, route, router);
         localStorage.removeItem('auth_result');
     }
-
-    await liff.ready;
-
-    const isMobile = getUserDevice() === 'mobile';
-    if (isMobile && !liff.isInClient()) {
-        const urlParams = new URLSearchParams(window.location.search);
-        const liffUrl = new URL(
-            `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
-        );
-        urlParams.forEach((value, key) => {
-            liffUrl.searchParams.set(key, value); // 傳遞所有參數
-        });
-        window.location.href = liffUrl.toString();
-    }
 });
 
 updateUTMSource();
+
+const isMobile = getUserDevice() === 'mobile';
+if (isMobile && !liff.isInClient()) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const liffUrl = new URL(
+        `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
+    );
+    urlParams.forEach((value, key) => liffUrl.searchParams.set(key, value));
+    window.location.href = liffUrl.toString();
+}
 </script>
 
 <template>
