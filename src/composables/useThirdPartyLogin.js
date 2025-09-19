@@ -98,7 +98,6 @@ export function useThirdPartyLogin() {
                 return;
             }
             const userProfile = await liff.getProfile();
-            console.log(userProfile);
             const idToken = liff.getIDToken();
             const tokenResult = {
                 access_token: idToken,

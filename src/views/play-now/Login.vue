@@ -70,19 +70,19 @@ onMounted(async () => {
         localStorage.removeItem('auth_result');
     }
 
-    await liff.ready;
-    const isMobile = getUserDevice() === 'mobile';
-    const inClient = liff.isInClient();
+    // await liff.ready;
+    // const isMobile = getUserDevice() === 'mobile';
+    // const inClient = liff.isInClient();
 
-    // 非 LINE 瀏覽器 → 可以安全跳轉一次
-    if (isMobile && !inClient) {
-        const urlParams = new URLSearchParams(window.location.search);
-        const liffUrl = new URL(
-            `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
-        );
-        urlParams.forEach((value, key) => liffUrl.searchParams.set(key, value));
-        window.location.href = liffUrl.toString();
-    }
+    // // 非 LINE 瀏覽器 → 可以安全跳轉一次
+    // if (isMobile && !inClient) {
+    //     const urlParams = new URLSearchParams(window.location.search);
+    //     const liffUrl = new URL(
+    //         `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
+    //     );
+    //     urlParams.forEach((value, key) => liffUrl.searchParams.set(key, value));
+    //     window.location.href = liffUrl.toString();
+    // }
 });
 
 updateUTMSource();
