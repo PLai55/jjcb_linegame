@@ -1,7 +1,6 @@
 let playNowWindow = null;
 export const openPlayNow = async () => {
     const isMobile = getUserDevice() === 'mobile';
-    const inClient = liff.isInClient();
     // 取得全部 utm 資料
     const utmParams = {
         utm_source: sessionStorage.getItem('utm_source'),
@@ -26,7 +25,7 @@ export const openPlayNow = async () => {
         .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
         .join('&');
 
-    if (isMobile && !inClient) {
+    if (isMobile) {
         window.location.href = `https://liff.line.me/${import.meta.env.VITE_LIFF_ID}?${queryParams}`;
         return;
     }

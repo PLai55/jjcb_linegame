@@ -64,7 +64,7 @@ onMounted(async () => {
 
     setTimeout(() => {
         if (!isAdult.value || isAdult.value !== true) openAdultAlert();
-    }, 1000);
+    }, 600);
 
     let authData = JSON.parse(localStorage.getItem('auth_result'));
     if (authData) {
@@ -73,11 +73,15 @@ onMounted(async () => {
     }
 
     await liff.ready;
+
     const isMobile = getUserDevice() === 'mobile';
     const inClient = liff.isInClient();
+    const redirected = sessionStorage.getItem('liff_redirected');
 
-    // 非 LINE 瀏覽器 → 可以安全跳轉一次
-    if (isMobile && !inClient) {
+    // 非 LINE 瀏覽器 → 僅跳轉一次
+    if (isMobile && !inClient && !redirected) {
+        sessionStorage.setItem('liff_redirected', 'true');
+
         const urlParams = new URLSearchParams(window.location.search);
         const liffUrl = new URL(
             `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
