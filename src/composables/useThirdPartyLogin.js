@@ -82,7 +82,7 @@ export function useThirdPartyLogin() {
 
     // ===== LINE 登入 =====
     const handleLogin = async () => {
-        if (!isMobile) {
+        if (isMobile) {
             await handleMobileLogin();
         } else {
             await lineAuth();
