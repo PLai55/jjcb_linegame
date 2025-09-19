@@ -62,7 +62,9 @@ onMounted(async () => {
     setTimeout(() => (lineBtnInAnimate.value = true), 150);
     setTimeout(() => (accountBtnInAnimate.value = true), 300);
 
-    if (!isAdult.value || isAdult.value !== true) openAdultAlert();
+    setTimeout(() => {
+        if (!isAdult.value || isAdult.value !== true) openAdultAlert();
+    }, 1000);
 
     let authData = JSON.parse(localStorage.getItem('auth_result'));
     if (authData) {
