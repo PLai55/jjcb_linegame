@@ -36,11 +36,11 @@ const getRecords = async () => {
             limit: 100,
             start_time: format(
                 startOfDay(startTime.value),
-                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+                "yyyy-MM-dd'T'HH:mm:ss+08:00"
             ),
             end_time: format(
                 endOfDay(endTime.value),
-                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+                "yyyy-MM-dd'T'HH:mm:ss+08:00"
             )
         });
 
@@ -85,7 +85,7 @@ onMounted(async () => {
                                     <th
                                         v-for="(th, index) in tableTh"
                                         :key="`goldLogTableTh${index}`"
-                                        class="border text-sm p-1 whitespace-nowrap"
+                                        class="border text-sm p-3 whitespace-nowrap"
                                     >
                                         {{ th }}
                                     </th>

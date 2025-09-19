@@ -26,7 +26,7 @@ const agreebtn = async () => {
                     () => import('@/components/play-now/club/ClubIndex.vue')
                 )
             ),
-            title: ['我的公會', '公會說明'],
+            title: ['我的公會', '全部公會', '公會說明'],
             defaultActiveIndex: 0,
             vip: 0
         });
@@ -85,7 +85,7 @@ const agreebtn = async () => {
         </div>
         <ClubButton
             :disabled="!agreed"
-            text="進入公會"
+            text="開啟公會UI"
             :type="agreed ? 'confirm' : 'disabled'"
             size="md"
             @click="agreebtn"

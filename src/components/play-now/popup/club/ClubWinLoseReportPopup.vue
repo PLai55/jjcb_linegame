@@ -194,12 +194,14 @@ watch(
                             class="w-fit text-nowrap"
                             @click="searchRecords"
                         />
-                        <ClubButton
-                            type="primary"
-                            text="附屬公會"
-                            class="w-fit text-nowrap"
-                            @click="activeTab = 2"
-                        />
+                        <div v-if="clubInfo.club_count !== 0">
+                            <ClubButton
+                                type="primary"
+                                text="附屬公會"
+                                class="w-fit text-nowrap"
+                                @click="activeTab = 2"
+                            />
+                        </div>
                     </div>
                 </template>
                 <template v-else>

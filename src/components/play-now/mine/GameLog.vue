@@ -77,7 +77,6 @@ const getGameLog = async () => {
         });
 
         const { code } = result.data;
-        console.log(result.data.data);
         if (code === constant.ResponseCode.Success) {
             const { data } = result.data;
 

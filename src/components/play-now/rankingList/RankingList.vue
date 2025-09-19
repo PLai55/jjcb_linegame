@@ -175,7 +175,7 @@ onUnmounted(() => {
 </script>
 <template>
     <div
-        class="flex flex-col gap-y-2 px-8 max-h-[80dvh] pb-20 overflow-y-auto text-[#333333]"
+        class="ranking-list-board flex flex-col gap-y-2 px-8 pb-20 overflow-y-auto text-[#333333]"
     >
         <!-- 剩餘時間 -->
         <div
@@ -212,3 +212,8 @@ onUnmounted(() => {
         <EventNote :acitve-tab="props.activeTabProp" />
     </div>
 </template>
+<style scoped>
+.ranking-list-board {
+    max-height: calc(100vh - 130px);
+}
+</style>

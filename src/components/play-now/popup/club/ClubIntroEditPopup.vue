@@ -5,7 +5,7 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const props = defineProps({
@@ -67,9 +67,9 @@ const updateClubIntro = async () => {
                         v-model="introInput"
                         type="text"
                         rows="5"
-                        cols="30"
+                        cols="32"
                         maxlength="50"
-                        class="p-2 rounded-lg resize-none club-info-board focus:outline-[#F16327]"
+                        class="rounded-lg resize-none club-info-board focus:outline-[#F16327]"
                     ></textarea>
                     <X
                         class="absolute text-white bg-[#999999] rounded-full right-2 top-2 cursor-pointer"
@@ -89,7 +89,7 @@ const updateClubIntro = async () => {
     </BasePopup>
 </template>
 <style scoped>
-.club-info-board {
-    padding: 10px 25px 10px 20px;
+textarea {
+    padding-right: 18px;
 }
 </style>

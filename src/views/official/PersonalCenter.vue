@@ -1,5 +1,4 @@
 <script setup>
-import { logout } from '@/api/account';
 import { invite } from '@/api/event';
 import { modify } from '@/api/member';
 import { verifyRewardCode } from '@/api/reward';
@@ -18,12 +17,15 @@ import { Copy, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 import { useRoute } from 'vue-router';
+import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const route = useRoute();
 const uStore = useUserInfoStore();
 const { copyToClipboard } = useClipboard();
 const { handleUserProfile } = useLineLogin();
-
+const { handleLogout } = useThirdPartyLogin();
+const { showReminder } = useReminderPopup();
 const { officialProfile } = storeToRefs(uStore);
 
 const menuItems = [
@@ -39,6 +41,7 @@ const isNicknameEditable = ref(false);
 const isInviteCodeEditable = ref(false);
 const nickName = ref('');
 const bindInviteCode = ref(officialProfile.value.bindInviteCode);
+const logoutBtnOutAnimate = ref(false);
 
 const submitRewardCode = async () => {
     if (!redeemCode.value) {
@@ -68,25 +71,13 @@ const submitRewardCode = async () => {
     }
 };
 
-const handleLogout = async () => {
-    try {
-        const params = {
-            amount_free: 0,
-            amount_pay: 0,
-            token: uStore.officialProfile.token,
-            trace_id: ''
-        };
-
-        const result = confirm('確定要登出嗎？');
-        if (result) {
-            await logout(params);
-            uStore.userLogout();
-            sessionStorage.removeItem('token');
-            router.push('/');
-        }
-    } catch (err) {
-        console.error(err);
-    }
+const logout = async () => {
+    await showReminder('確定要登出嗎', {
+        showCancel: true
+    }).then(async () => {
+        logoutBtnOutAnimate.value = true;
+        await handleLogout();
+    });
 };
 
 const confirmModifyNickName = () => {
@@ -493,7 +484,7 @@ onMounted(async () => {
                 <button
                     type="button"
                     class="px-6 py-2 bg-indigo-500 rounded-2xl text-white text-lg font-bold"
-                    @click="handleLogout"
+                    @click="logout"
                 >
                     登出
                 </button>

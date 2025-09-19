@@ -19,7 +19,6 @@ const isValidDate = computed(() => endOfDay(endTime.value) >= startTime.value);
 
 const getDonateRecords = async () => {
     showLoading();
-    console.log(isValidDate.value);
     records.value = [];
     if (!isValidDate.value) {
         await showReminder('開始時間不可晚於結束時間');

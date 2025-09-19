@@ -96,16 +96,20 @@ export function useThirdPartyLogin() {
                 liffId: import.meta.env.VITE_LIFF_ID,
                 withLoginOnExternalBrowser: true
             });
+            await liff.ready;
+
             const userProfile = await liff.getProfile();
             const idToken = liff.getIDToken();
-            const tokenResult = { access_token: idToken, id_token: idToken };
+            const tokenResult = {
+                access_token: idToken,
+                id_token: idToken
+            };
 
             if (userProfile) {
                 uStore.setLineProfile(userProfile);
                 await handleLineLogin(tokenResult, userProfile);
+                router.push('/play-now/lobby');
             }
-
-            router.push('/play-now/lobby');
         } catch (err) {
             console.error(err);
         } finally {

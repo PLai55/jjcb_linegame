@@ -39,7 +39,6 @@ const showAlert = () => {
 
 const submitRewardCode = async () => {
     if (!giftCode.value) {
-        console.log('empty');
         showAlert();
         return;
     }

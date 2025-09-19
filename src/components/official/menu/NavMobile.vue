@@ -13,7 +13,6 @@ import { RouterLink } from 'vue-router';
 import { openPlayNow } from '@/utils/common';
 
 const uStore = useUserInfoStore();
-const { handleMobileLogin } = useLineLogin();
 
 const props = defineProps(['modelValue']);
 const emit = defineEmits(['update:modelValue']);

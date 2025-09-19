@@ -60,11 +60,11 @@ function handleBack() {
 
 function handleClose() {
     closeBtnOutAnimate.value = true;
+    if (isSoundsOpen.value) {
+        closeSound.currentTime = 0;
+        closeSound.play();
+    }
     setTimeout(() => {
-        if (isSoundsOpen.value) {
-            closeSound.currentTime = 0;
-            closeSound.play();
-        }
         closeBtnOutAnimate.value = false;
         activeIndex.value = props.activeTab;
         emits('close');

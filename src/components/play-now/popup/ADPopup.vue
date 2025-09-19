@@ -14,9 +14,9 @@ const selectedAD = ref(null);
 const currentADIndex = ref(0);
 const isChecked = ref(false);
 
-const handleChangeADContent = () => {
+const handleChangeADContent = (closePopupFn) => {
     if (currentADIndex.value >= ADs.value.length - 1) {
-        isOpen.value = false;
+        closePopupFn();
         return;
     }
     currentADIndex.value++;

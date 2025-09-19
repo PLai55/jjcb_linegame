@@ -24,17 +24,17 @@ import GameTopTab from '../gameList/GameTopTab.vue';
 import SearchBar from '../gameList/SearchBar.vue';
 import OpenMoneyTree from '../moneyTree/openMoneyTree.vue';
 import ADPopup from '../popup/ADPopup.vue';
-import { tr } from 'date-fns/locale';
-
+import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 const emit = defineEmits(['componentLoaded', 'gameLoading', 'openChat']);
 
 const gameContentRef = useTemplateRef('gameContentRef');
 const searchAreaRef = useTemplateRef('searchAreaRef');
 const providerMenuRefs = useTemplateRef('providerMenuRefs');
-
+const { isLoggin } = useUserInfoStore();
 const isTeleportLogoReady = ref(false);
 const showGoTop = ref(false);
-
+const chatStore = useChatServiceStore();
 const { registerChild, setChildLoaded, setLoaded } = useLoading('main', emit);
 const { openPopup } = useDynamicPopup();
 const {
@@ -117,6 +117,14 @@ const getADInfo = async () => {
     }
 };
 
+async function connectToChat() {
+    try {
+        await chatStore.restart(3);
+    } catch (err) {
+        console.error(err);
+    }
+}
+
 const searchContentHeight = computed(() => {
     // SearchBar高度 + header高度 + 底部按鈕安全區域
     const searchBarHeight = 160; // SearchBar組件高度
@@ -170,7 +178,6 @@ const handleScrollToTop = () => {
 
 onMounted(async () => {
     const isNewRegister = await initialize();
-
     await nextTick();
     if (document.querySelector('.header-logo')) {
         isTeleportLogoReady.value = true;
@@ -199,7 +206,7 @@ onMounted(async () => {
     } else if (isNewRegister) {
         openPopup(NewbieGiftPopup);
     }
-    //
+    await connectToChat();
     registerChild('banner');
     // initialize 完成後通知 loading 系統
     setLoaded();
@@ -221,6 +228,15 @@ watch(isSearch, async (newValue) => {
         }
     }
 });
+
+watch(
+    () => chatStore.isConnected,
+    async (newVal) => {
+        if (!newVal && isLoggin) {
+            await connectToChat();
+        }
+    }
+);
 
 onBeforeUnmount(() => {
     if (gameContentRef.value) {

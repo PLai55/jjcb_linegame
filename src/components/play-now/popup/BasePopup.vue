@@ -15,7 +15,7 @@ const props = defineProps({
         default: null
     }
 });
-const emit = defineEmits(['close', 'afterLeave']);
+const emit = defineEmits(['close', 'afterLeave', 'cancel']);
 const isReportPopup = ref(false);
 const visible = defineModel();
 
@@ -34,6 +34,7 @@ function closePopup() {
         if (isSoundsOpen.value) {
             closeSound.currentTime = 0;
             closeSound.play();
+            console.log('sound played!');
         }
         visible.value = false;
     }, 300);
@@ -73,7 +74,7 @@ onMounted(() => {
         <Transition name="fade" @after-leave="$emit('afterLeave')">
             <div
                 v-if="visible && isADPopup"
-                class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
+                class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20 cant-close"
             ></div>
             <div
                 v-else-if="visible && !isADPopup"
@@ -117,7 +118,7 @@ onMounted(() => {
                     </div>
                 </div>
                 <div
-                    class="flex flex-col justify-center"
+                    class="flex flex-col justify-center pt-3"
                     :style="isADPopup ? { height: '100%' } : {}"
                 >
                     <slot name="content"></slot>
@@ -141,7 +142,7 @@ onMounted(() => {
                     >
                         <button
                             type="button"
-                            @click="customizedfn"
+                            @click="() => customizedfn(closePopup)"
                             v-if="customizedfn"
                         >
                             <X :stroke-width="4" class="w-6 h-6 text-white" />

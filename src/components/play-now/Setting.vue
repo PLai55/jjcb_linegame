@@ -8,6 +8,7 @@ import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { BGMPlay, BGMStop } from '@/utils/bgmManager';
 import { isSoundsOpen } from '@/utils/soundsManager';
 import { ChevronDown, ChevronRight } from 'lucide-vue-next';
+import { useChatServiceStore } from '@/stores/chatServiceStore';
 import {
     defineAsyncComponent,
     onMounted,
@@ -25,12 +26,13 @@ const logoutBtnOutAnimate = ref(false);
 const emit = defineEmits(['openPopupMidair']);
 const { handleLogout } = useThirdPartyLogin();
 const { showReminder } = useReminderPopup();
-
+const chatStore = useChatServiceStore();
 const logout = async () => {
     await showReminder('確定要登出嗎', {
         showCancel: true
     }).then(async () => {
         logoutBtnOutAnimate.value = true;
+        chatStore.stop();
         await handleLogout();
     });
 };
