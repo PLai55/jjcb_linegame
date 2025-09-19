@@ -15,7 +15,7 @@ import { useRoute, useRouter } from 'vue-router';
 const router = useRouter();
 const route = useRoute();
 const appVersion = import.meta.env.VITE_APP_VERSION;
-
+console.log(liff.isInClient());
 const {
     handleLogin,
     handleTelegramLogin,
@@ -72,18 +72,15 @@ onMounted(async () => {
 
     await liff.ready;
     const isMobile = getUserDevice() === 'mobile';
-    const redirected = sessionStorage.getItem('liff_redirected');
-    const params = new URLSearchParams(window.location.search);
-    const cameFromLIFF = params.has('liff.state') || params.has('code');
+    const inClient = liff.isInClient();
 
-    if (isMobile && !liff.isInClient() && !redirected && !cameFromLIFF) {
+    // 非 LINE 瀏覽器 → 可以安全跳轉一次
+    if (isMobile && !inClient) {
         const urlParams = new URLSearchParams(window.location.search);
         const liffUrl = new URL(
             `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
         );
         urlParams.forEach((value, key) => liffUrl.searchParams.set(key, value));
-
-        sessionStorage.setItem('liff_redirected', 'true');
         window.location.href = liffUrl.toString();
     }
 });
