@@ -8,6 +8,7 @@ import DropdownMenu from 'v-dropdown-menu';
 import { createApp } from 'vue';
 import App from './App';
 import router from './router';
+import liff from '@line/liff';
 
 // 手機用開發者工具 for dev環境
 if (!import.meta.env.PROD && import.meta.env.VITE_APP_ENV === 'devlocal') {
@@ -16,6 +17,16 @@ if (!import.meta.env.PROD && import.meta.env.VITE_APP_ENV === 'devlocal') {
     });
 }
 const app = createApp(App);
+
+liff.init({
+    liffId: import.meta.env.VITE_LIFF_ID
+})
+    .then(() => {
+        console.log('LIFF initialized');
+    })
+    .catch((err) => {
+        console.error('LIFF init error', err);
+    });
 
 app.use(createPinia());
 app.use(router);
