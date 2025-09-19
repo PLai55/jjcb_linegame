@@ -72,38 +72,23 @@ onMounted(async () => {
 
     await liff.ready;
     const isMobile = getUserDevice() === 'mobile';
-    const redirected = sessionStorage.getItem('liff_redirected'); // flag
-    const inClient = liff.isInClient();
+    const redirected = sessionStorage.getItem('liff_redirected');
+    const params = new URLSearchParams(window.location.search);
+    const cameFromLIFF = params.has('liff.state') || params.has('code');
 
-    console.log('isInClient:', inClient);
-
-    if (isMobile && !inClient && !redirected) {
+    if (isMobile && !liff.isInClient() && !redirected && !cameFromLIFF) {
         const urlParams = new URLSearchParams(window.location.search);
         const liffUrl = new URL(
             `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
         );
         urlParams.forEach((value, key) => liffUrl.searchParams.set(key, value));
 
-        sessionStorage.setItem('liff_redirected', 'true'); // 標記已跳轉
+        sessionStorage.setItem('liff_redirected', 'true');
         window.location.href = liffUrl.toString();
     }
 });
 
 updateUTMSource();
-
-const isMobile = getUserDevice() === 'mobile';
-const redirected = sessionStorage.getItem('liff_redirected');
-
-if (isMobile && !liff.isInClient() && !redirected) {
-    const urlParams = new URLSearchParams(window.location.search);
-    const liffUrl = new URL(
-        `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
-    );
-    urlParams.forEach((value, key) => liffUrl.searchParams.set(key, value));
-
-    sessionStorage.setItem('liff_redirected', 'true'); // 標記已跳轉
-    window.location.href = liffUrl.toString();
-}
 </script>
 
 <template>
