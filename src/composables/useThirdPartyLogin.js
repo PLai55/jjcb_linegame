@@ -91,11 +91,8 @@ export function useThirdPartyLogin() {
 
     const handleMobileLogin = async () => {
         showLoading();
+        // liff.init()已在main.js初始化完成
         try {
-            if (!liff.isLoggedIn()) {
-                liff.login();
-                return;
-            }
             const userProfile = await liff.getProfile();
             console.log(userProfile);
             const idToken = liff.getIDToken();
