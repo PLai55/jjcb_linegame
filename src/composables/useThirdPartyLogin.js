@@ -48,19 +48,19 @@ export function useThirdPartyLogin() {
                 useGtm().trackEvent({
                     event: 'login',
                     category: 'login',
-                    uid:  userId
+                    uid: userId
                 });
                 resolve();
             });
         }
 
         if (import.meta.env.PROD) {
-            fbq('trackSingle', '1434037387731680', 'InitiateCheckout',{
+            fbq('trackSingle', '1434037387731680', 'InitiateCheckout', {
                 content_name: '會員登入',
                 status: '成功'
             });
         }
-        fbq('trackSingle', '968262808793070', 'InitiateCheckout',{
+        fbq('trackSingle', '968262808793070', 'InitiateCheckout', {
             content_name: '會員登入',
             status: '成功'
         });
@@ -78,12 +78,11 @@ export function useThirdPartyLogin() {
                 status: '成功'
             });
         }
-        
     };
 
     // ===== LINE 登入 =====
     const handleLogin = async () => {
-        if (isMobile) {
+        if (!isMobile) {
             await handleMobileLogin();
         } else {
             await lineAuth();
@@ -93,17 +92,20 @@ export function useThirdPartyLogin() {
     const handleMobileLogin = async () => {
         showLoading();
         try {
-            await liff.init({ liffId: import.meta.env.VITE_LIFF_ID, withLoginOnExternalBrowser: true });
+            await liff.init({
+                liffId: import.meta.env.VITE_LIFF_ID,
+                withLoginOnExternalBrowser: true
+            });
+
+            await liff.ready;
             const userProfile = await liff.getProfile();
             const idToken = liff.getIDToken();
             const tokenResult = { access_token: idToken, id_token: idToken };
-
             if (userProfile) {
                 uStore.setLineProfile(userProfile);
                 await handleLineLogin(tokenResult, userProfile);
+                router.push('/play-now/lobby');
             }
-
-            router.push('/play-now/lobby');
         } catch (err) {
             console.error(err);
         } finally {
@@ -115,7 +117,8 @@ export function useThirdPartyLogin() {
         const params = new URLSearchParams(window.location.search);
         const code = params.get('code');
         if (!code) {
-            if (route.path.startsWith('/play-now')) router.push('/play-now/login');
+            if (route.path.startsWith('/play-now'))
+                router.push('/play-now/login');
             return;
         }
         try {
@@ -144,7 +147,8 @@ export function useThirdPartyLogin() {
                     ? import.meta.env.VITE_LINE_REDIRECT_FOR_9453VIP_URI
                     : import.meta.env.VITE_LINE_9453VIP_REDIRECT_URI
             };
-            redirectUri = redirectMap[origin] || import.meta.env.VITE_LINE_REDIRECT_URI;
+            redirectUri =
+                redirectMap[origin] || import.meta.env.VITE_LINE_REDIRECT_URI;
         } else {
             redirectUri = isPlayNow
                 ? import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI
@@ -166,7 +170,8 @@ export function useThirdPartyLogin() {
     };
 
     const handleUserProfile = async (tokenResult) => {
-        if (!sessionStorage.getItem('token')) sessionStorage.setItem('token', JSON.stringify(tokenResult));
+        if (!sessionStorage.getItem('token'))
+            sessionStorage.setItem('token', JSON.stringify(tokenResult));
         try {
             const response = await getLineUserProfile(tokenResult.access_token);
             if (response.data) {
@@ -221,7 +226,9 @@ export function useThirdPartyLogin() {
             uStore.setOfficialProfile(res.data.data);
             uStore.isLoggin = true;
 
-            const targetRoute = route.path.startsWith('/play-now') ? '/play-now/lobby' : '/';
+            const targetRoute = route.path.startsWith('/play-now')
+                ? '/play-now/lobby'
+                : '/';
             router.push(targetRoute);
             await trackEvents(user, res.data.data.is_new, utmParams);
         } catch (err) {

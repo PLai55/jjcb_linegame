@@ -34,6 +34,7 @@ function closePopup() {
         if (isSoundsOpen.value) {
             closeSound.currentTime = 0;
             closeSound.play();
+            console.log('sound played!');
         }
         visible.value = false;
     }, 300);
