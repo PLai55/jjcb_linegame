@@ -23,6 +23,7 @@ liff.init({
 })
     .then(() => {
         console.log('LIFF initialized');
+        console.log(liff.isInClient());
     })
     .catch((err) => {
         console.error('LIFF init error', err);
