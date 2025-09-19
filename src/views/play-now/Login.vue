@@ -1,5 +1,12 @@
 <script setup>
-import { ref, shallowRef, defineAsyncComponent, onMounted, provide } from 'vue';
+import {
+    ref,
+    shallowRef,
+    defineAsyncComponent,
+    onMounted,
+    provide,
+    onBeforeMount
+} from 'vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 import PopupBoxMidair from '@/components/feedback/PopupBoxMidair.vue';
 import { Headset } from 'lucide-vue-next';
@@ -75,18 +82,14 @@ onMounted(async () => {
     await liff.ready;
 
     const isMobile = getUserDevice() === 'mobile';
-    const inClient = liff.isInClient();
-    const redirected = sessionStorage.getItem('liff_redirected');
-
-    // 非 LINE 瀏覽器 → 僅跳轉一次
-    if (isMobile && !inClient && !redirected) {
-        sessionStorage.setItem('liff_redirected', 'true');
-
+    if (isMobile && !liff.isInClient()) {
         const urlParams = new URLSearchParams(window.location.search);
         const liffUrl = new URL(
             `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
         );
-        urlParams.forEach((value, key) => liffUrl.searchParams.set(key, value));
+        urlParams.forEach((value, key) => {
+            liffUrl.searchParams.set(key, value); // 傳遞所有參數
+        });
         window.location.href = liffUrl.toString();
     }
 });
