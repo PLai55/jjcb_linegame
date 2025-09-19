@@ -96,7 +96,11 @@ export function useThirdPartyLogin() {
                 liffId: import.meta.env.VITE_LIFF_ID,
                 withLoginOnExternalBrowser: true
             });
-            await liff.ready;
+
+            if (!liff.isLoggedIn()) {
+                liff.login();
+                return;
+            }
 
             const userProfile = await liff.getProfile();
             const idToken = liff.getIDToken();
