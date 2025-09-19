@@ -69,6 +69,16 @@ onMounted(async () => {
         await handleTelegramLogin(authData, route, router);
         localStorage.removeItem('auth_result');
     }
+    const isMobile = getUserDevice() === 'mobile';
+    await liff.ready; // 確保 SDK 已初始化
+    if (isMobile && !liff.isInClient()) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const liffUrl = new URL(
+            `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
+        );
+        urlParams.forEach((value, key) => liffUrl.searchParams.set(key, value));
+        window.location.href = liffUrl.toString();
+    }
 });
 
 updateUTMSource();
