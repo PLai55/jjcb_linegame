@@ -93,14 +93,10 @@ export function useThirdPartyLogin() {
         showLoading();
         try {
             await liff.init({
-                liffId: import.meta.env.VITE_LIFF_ID,
-                withLoginOnExternalBrowser: true
+                liffId: import.meta.env.VITE_LIFF_ID
             });
 
-            if (!liff.isLoggedIn()) {
-                liff.login();
-                return;
-            }
+            await liff.ready;
 
             const userProfile = await liff.getProfile();
             const idToken = liff.getIDToken();
