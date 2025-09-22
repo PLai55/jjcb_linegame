@@ -35,17 +35,15 @@ const props = defineProps({
     pageData: Object || null
 });
 
+const emits = defineEmits(['close', 'openPopupMidair', 'emitParent']);
+const { hasNewMail } = storeToRefs(useUserInfoStore());
 const textClass = computed(() => {
     return Array.isArray(props.titleComponent) ? 'text-sm' : 'text-xl';
 });
 
-const emits = defineEmits(['close', 'openPopupMidair', 'emitParent']);
-
 const openPopupMidair = (title, content, props) => {
     emits('openPopupMidair', title, content, props);
 };
-
-const { hasNewMail } = storeToRefs(useUserInfoStore());
 
 function handleBack() {
     if (props.onBack && props.returnable) {
@@ -226,6 +224,7 @@ watch(
                         :navigateToPage="props.navigateToPage"
                         @openPopupMidair="openPopupMidair"
                         @close="handleClose"
+                        @getActivedTab="setActiveIndex"
                         @emitParent="
                             (name, ...args) => {
                                 emits('emitParent', name, args);
