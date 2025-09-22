@@ -33,10 +33,8 @@ defineOptions({
     inheritAttrs: false
 });
 
-const handleActivedTab = async () => {
-    if (!hasClub.value) {
-        emit('getActivedTab', 1);
-    }
+const handleActivedTab = async (activedTab) => {
+    emit('getActivedTab', activedTab);
 };
 const openPopupMidair = (title, component) => {
     emit('openPopupMidair', title, component, props);
@@ -76,8 +74,13 @@ watch(
             subMenuBtnSound.play();
         }
         if (!hasClub.value && newVal === 0) {
-            await showReminder('尚未加入公會');
-            handleActivedTab();
+            try {
+                await showReminder('尚未加入公會');
+            } catch (err) {
+                console.error(err);
+            } finally {
+                handleActivedTab(1);
+            }
             return;
         }
         // 切換頁籤時，一律先顯示 Loading 動畫
