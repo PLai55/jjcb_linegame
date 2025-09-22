@@ -109,3 +109,28 @@ onMounted(async () => {
         <CurrentCoin />
     </div>
 </template>
+
+<style scoped>
+.scroll-bar {
+    max-height: calc(100vh - 200px);
+    padding-top: 15px;
+    padding-bottom: 15px;
+    padding-right: 5px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 5%,
+        black 95%,
+        transparent 100%
+    );
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    &::-webkit-scrollbar-track {
+        display: none;
+    }
+    &::-webkit-scrollbar-thumb {
+        display: none;
+    }
+}
+</style>

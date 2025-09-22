@@ -80,7 +80,7 @@ export function useThirdPartyLogin() {
         }
     };
 
-    // ===== LINE 登入 =====
+    // ===== LINE 登入相關方法 =====
     const handleLogin = async () => {
         if (isMobile) {
             await handleMobileLogin();
