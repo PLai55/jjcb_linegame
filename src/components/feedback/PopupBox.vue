@@ -1,11 +1,10 @@
 <script setup>
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import { ChevronLeftIcon, X } from 'lucide-vue-next';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch, nextTick } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
-import Divider from '../play-now/Divider.vue';
 import { useFriendStore } from '@/stores/useFriendStore';
 
 const footerInAnimate = ref(false);
@@ -37,6 +36,9 @@ const props = defineProps({
 
 const emits = defineEmits(['close', 'openPopupMidair', 'emitParent']);
 const { hasNewMail } = storeToRefs(useUserInfoStore());
+const isFullHeightPopup = ref(null);
+const isTitleArray = computed(() => Array.isArray(props.titleComponent));
+const activeIndex = ref(props.activeTab ?? 0);
 const textClass = computed(() => {
     return Array.isArray(props.titleComponent) ? 'text-sm' : 'text-xl';
 });
@@ -68,11 +70,6 @@ function handleClose() {
         emits('close');
     }, 300);
 }
-
-const isFullHeightPopup = ref(null);
-const isTitleArray = computed(() => Array.isArray(props.titleComponent));
-
-const activeIndex = ref(props.activeTab ? props.activeTab : 0);
 
 watch(
     () => props.activeTab,
@@ -128,6 +125,13 @@ watch(
                   newVal?.includes('商城') ||
                   newVal?.includes('聊天'))
             : (isFullHeightPopup.value = newVal[0].includes('排行榜'));
+    }
+);
+
+watch(
+    () => activeIndex.value,
+    (newVal) => {
+        if (newVal === undefined) activeIndex.value = props.activeTab;
     }
 );
 </script>
