@@ -5,11 +5,10 @@ import MyClub from '@/components/play-now/club/MyClub.vue';
 import AllClubsList from '@/components/play-now/club/AllClubsList.vue';
 import { useLoading } from '@/composables/useLoading';
 import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
-import { computed, onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useReminderPopup } from '@/composables/useReminderPopup';
-import { information } from '@/api/member';
 
 const { updateUserInformation } = useUserInfoStore();
 const { hasClub } = storeToRefs(useUserInfoStore());
@@ -20,9 +19,19 @@ const emit = defineEmits([
     'getActivedTab',
     'close'
 ]);
+// 當前選擇的 Tab
+const props = defineProps({
+    activeTabProp: Number,
+    updateTitle: Function,
+    openPopup: Function,
+    navigateToPage: Function,
+    setReturnable: Function
+});
 const { isLoaded, registerChild, setChildLoaded } = useLoading('club', emit);
-
 const loading = ref(true);
+defineOptions({
+    inheritAttrs: false
+});
 
 const handleActivedTab = async () => {
     if (!hasClub.value) {
@@ -32,19 +41,6 @@ const handleActivedTab = async () => {
 const openPopupMidair = (title, component) => {
     emit('openPopupMidair', title, component, props);
 };
-
-defineOptions({
-    inheritAttrs: false
-});
-
-// 當前選擇的 Tab
-const props = defineProps({
-    activeTabProp: Number,
-    updateTitle: Function,
-    openPopup: Function,
-    navigateToPage: Function,
-    setReturnable: Function
-});
 
 const activeTab = ref(props.activeTabProp);
 

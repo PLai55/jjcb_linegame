@@ -26,7 +26,6 @@ const { notify } = storeToRefs(useChatServiceStore());
 
 // 使用統一的 popup 管理
 const popupManager = inject('popupManager');
-
 const clubItem = computed(() => {
     // 若有公會直接進入公會
     if (hasClubRights.value) {
@@ -38,7 +37,7 @@ const clubItem = computed(() => {
                 )
             ),
             title: ['我的公會', '全部公會', '公會說明'],
-            defaultActiveIndex: 0,
+            defaultActiveIndex: hasClub.value ? 0 : 1,
             vip: 0,
             icon: new URL('@/assets/images/play-now/club.webp', import.meta.url)
         };
