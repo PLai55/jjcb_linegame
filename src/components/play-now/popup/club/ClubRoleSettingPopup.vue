@@ -9,6 +9,12 @@ import { computed, ref } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import { changeLeader } from '@/api/club';
+import {
+    normalBtnSound,
+    setSound,
+    isSoundsOpen,
+    closeSound
+} from '@/utils/soundsManager';
 
 const { getAvatar } = useAvatarStore();
 
@@ -23,6 +29,7 @@ const currentTitle = computed(() =>
 );
 
 const toggleDropdown = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     dropDownOpen.value = !dropDownOpen.value;
 };
 const props = defineProps({
@@ -35,6 +42,7 @@ const props = defineProps({
 const emits = defineEmits(['refresh', 'closePopup']);
 
 const selectRole = (role) => {
+    setSound(normalBtnSound, isSoundsOpen);
     selectedRole.value = role;
     dropDownOpen.value = false;
 };
@@ -59,6 +67,7 @@ const allroles = [
 
 const roles = allroles.filter((role) => role.label !== props.currentRole);
 const goNextStep = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (!selectedRole.value) {
         await showReminder('請先選擇階級');
         return;
@@ -74,9 +83,11 @@ const goNextStep = async () => {
 };
 
 const goPrevious = () => {
+    setSound(closeSound, isSoundsOpen);
     currentStep.value = 1;
 };
 const submitModifyMember = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     const cancelVice = '00000000-0000-0000-0000-000000000000';
     try {
         const role = selectedRole.value.value;
@@ -277,7 +288,7 @@ const submitModifyMember = async () => {
                             *該玩家先前輸贏報表、金庫紀錄仍會保留
                         </p>
                     </div>
-                    <div class="flex flex-row mt-4 justify-center gap-x-5">
+                    <div class="flex flex-row my-4 justify-center gap-x-5">
                         <ClubButton
                             type="delete"
                             text="取消"

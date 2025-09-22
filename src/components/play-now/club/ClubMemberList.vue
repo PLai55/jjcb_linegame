@@ -13,6 +13,13 @@ import Dropdown from '../other/Dropdown.vue';
 import { clubContribution } from '@/api/club';
 import { formatWithCommas } from '@/utils/common';
 import {
+    closeSound,
+    isSoundsOpen,
+    setSound,
+    normalBtnSound
+} from '@/utils/soundsManager';
+
+import {
     subDays,
     startOfDay,
     endOfDay,
@@ -64,12 +71,12 @@ const dropdownItems = [
 ];
 const activedDropdownItem = ref(dropdownItems[0]);
 const openRoleSetting = (member) => {
+    setSound(normalBtnSound, isSoundsOpen);
     const role = member.is_leader
         ? '會長'
         : member.is_vice_leader
           ? '副會長'
           : '一般會員';
-
     openPopup(ClubRoleSettingPopup, {
         selectedMember: member,
         currentRole: role,

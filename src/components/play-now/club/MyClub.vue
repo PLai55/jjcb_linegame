@@ -9,6 +9,12 @@ import { Files, Share2 } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import LeaveOrDisbandClubPopup from '../popup/club/LeaveOrDisbandClubPopup.vue';
 import {
+    normalBtnSound,
+    setSound,
+    isSoundsOpen,
+    subMenuBtnSound
+} from '@/utils/soundsManager';
+import {
     computed,
     defineAsyncComponent,
     inject,
@@ -93,10 +99,13 @@ const shareClubInvite = async () => {
         }
     } catch (error) {
         console.error('分享取消或失敗:', error);
+    } finally {
+        setSound(normalBtnSound, isSoundsOpen);
     }
 };
 
 const openMemberList = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     navigateToPage({
         content: markRaw(
             defineAsyncComponent(
@@ -111,6 +120,7 @@ const openMemberList = () => {
 };
 
 const openReviewList = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     navigateToPage({
         content: markRaw(
             defineAsyncComponent(
@@ -135,15 +145,18 @@ const getInfo = async () => {
 };
 
 const openDonate = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     openPopup(ClubDonatePopup, {
         cashbox: clubInfo.cahbox,
         onRefresh: async () => {
+            console.log('Donated!!!');
             await getInfo();
         }
     });
 };
 
 const openEdit = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     openPopup(ClubIntroEditPopup, {
         defaultValue: clubInfo.info,
         onRefresh: async () => {
@@ -153,6 +166,7 @@ const openEdit = () => {
 };
 
 const openTreasure = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     openPopup(ClubCasboxAccess, {
         cashbox: clubInfo.cahbox,
         onRefresh: async () => {
@@ -162,6 +176,7 @@ const openTreasure = () => {
 };
 
 const openAssing = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     openPopup(ClubAssignAmountPropup, {
         cashbox: clubInfo.cahbox,
         onRefresh: async () => {
@@ -171,16 +186,19 @@ const openAssing = () => {
 };
 
 const openWinLoseRepost = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     openPopup(ClubWinLoseReportPopup, {
         clubInfo: clubInfo
     });
 };
 
 const openGoldLog = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     openPopup(ClubGoldLogPopup);
 };
 
 const openLeaveOrDisbandClub = (action) => {
+    setSound(subMenuBtnSound, isSoundsOpen);
     openPopup(LeaveOrDisbandClubPopup, {
         currentClubInfo: clubInfo.name,
         action: action,
@@ -385,7 +403,12 @@ onMounted(async () => {
                                 text="捐獻紀錄"
                                 type="secondary"
                                 size="md"
-                                @click="openPopup(ClubDonateRecordPropup)"
+                                @click="
+                                    () => {
+                                        setSound(normalBtnSound, isSoundsOpen);
+                                        openPopup(ClubDonateRecordPropup);
+                                    }
+                                "
                             />
                         </template>
                         <div

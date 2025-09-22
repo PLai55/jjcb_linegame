@@ -1,6 +1,6 @@
 <script setup>
 import { X } from 'lucide-vue-next';
-import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
+import { closeSound, isSoundsOpen, setSound } from '@/utils/soundsManager';
 import { ref, watch, nextTick, onMounted, computed } from 'vue';
 
 const props = defineProps({
@@ -30,12 +30,8 @@ const contentInAnimate = ref(false);
 
 function closePopup() {
     closeBtnOutAnimate.value = true;
+    setSound(closeSound, isSoundsOpen);
     setTimeout(() => {
-        if (isSoundsOpen.value) {
-            closeSound.currentTime = 0;
-            closeSound.play();
-            console.log('sound played!');
-        }
         visible.value = false;
     }, 300);
     emit('close');

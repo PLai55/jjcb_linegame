@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted } from 'vue';
+import { normalBtnSound, setSound, isSoundsOpen } from '@/utils/soundsManager';
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 
@@ -18,6 +18,7 @@ const isOpen = defineModel();
 
 const confirm = () => {
     isOpen.value = false;
+    setSound(normalBtnSound, isSoundsOpen);
     emit('confirm');
 };
 </script>

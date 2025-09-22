@@ -6,11 +6,17 @@ import { useCountdown } from '@/composables/useCountdown';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import DecimalInput from '@/components/input/DecimalInput.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { storeToRefs } from 'pinia';
+import {
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const props = defineProps({
     cashbox: {
@@ -27,6 +33,7 @@ const { showReminder } = useReminderPopup();
 const activeStep = ref(1);
 const amount = ref(0);
 const isOpen = defineModel();
+const isDonated = ref(null);
 
 const confirmState = computed(() => {
     const isEnabled = reminderTime.value === 0;
@@ -38,6 +45,7 @@ const title = computed(() =>
     activeStep.value === 1 ? '金庫捐獻' : '捐獻確認'
 );
 const goNextStep = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (amount.value <= 0) {
         await showReminder('請輸入捐獻金額');
         return;
@@ -51,6 +59,7 @@ const goNextStep = async () => {
 };
 
 const goPrevStep = () => {
+    setSound(closeSound, isSoundsOpen);
     activeStep.value = 1;
     amount.value = 0;
     stop();
@@ -58,6 +67,7 @@ const goPrevStep = () => {
 };
 
 const submitDonate = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     try {
         const result = await donate({
             amount: amount.value
@@ -69,13 +79,16 @@ const submitDonate = async () => {
             await showReminder('金庫捐獻成功').then(async () => {
                 isOpen.value = false;
                 await updateCoin();
-                emit('refresh');
+                isDonated.value = true;
             });
         }
     } catch (err) {
         console.error('error', err);
     }
 };
+onBeforeUnmount(() => {
+    if (isDonated.value) emit('refresh');
+});
 </script>
 
 <template>
@@ -96,6 +109,7 @@ const submitDonate = async () => {
                 >
                     <template #icon>
                         <X
+                            v-if="amount"
                             :stroke-width="2"
                             class="absolute right-[3%] text-white bg-[#999999] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
                             @click="amount = 0"

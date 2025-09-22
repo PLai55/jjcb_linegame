@@ -1,7 +1,7 @@
 <script setup>
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
-import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 
 const props = defineProps({
     dropdownList: {
@@ -38,6 +38,7 @@ const bgColor = computed(() => {
 });
 
 const handleDropDownCliclk = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (isSoundsOpen.value) {
         normalBtnSound.currentTime = 0;
         normalBtnSound.play();

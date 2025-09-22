@@ -7,7 +7,7 @@ import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
 import { onMounted, ref, watch } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
-
+import { normalBtnSound, setSound, isSoundsOpen } from '@/utils/soundsManager';
 const props = defineProps({
     defaultValue: {
         type: String,
@@ -36,7 +36,6 @@ const updateClubIntro = async () => {
     if (!validate()) {
         return;
     }
-
     showLoading();
     try {
         const resp = await editInfo({
@@ -53,6 +52,7 @@ const updateClubIntro = async () => {
         console.error(err);
     } finally {
         hideLoading();
+        setSound(normalBtnSound, isSoundsOpen);
     }
 };
 </script>

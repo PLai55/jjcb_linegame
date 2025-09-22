@@ -6,7 +6,12 @@ import { X } from 'lucide-vue-next';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { leaveClub, clubDisband } from '@/api/club';
 import constant from '@/utils/constant';
-import { useRoute } from 'vue-router';
+import {
+    closeSound,
+    isSoundsOpen,
+    setSound,
+    normalBtnSound
+} from '@/utils/soundsManager';
 
 const props = defineProps({
     currentClubInfo: {
@@ -33,7 +38,13 @@ const verificationWords = computed(() =>
     props.action === 'leave' ? '退出公會' : '解散公會'
 );
 
+const handleClosePopup = () => {
+    setSound(closeSound, isSoundsOpen);
+    isOpen.value = false;
+};
+
 const handleAction = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     const currentActonAPIMap = {
         leave: leaveClub,
         disband: clubDisband
@@ -51,6 +62,7 @@ const handleAction = async () => {
 };
 
 const goNext = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (!inputValue.value) {
         showReminder(`請輸入「${verificationWords.value}」`);
         inputValue.value = '';
@@ -96,7 +108,7 @@ const goNext = () => {
                         type="delete"
                         text="取消"
                         size="sm"
-                        @click="isOpen = false"
+                        @click="handleClosePopup"
                     />
                     <ClubButton
                         type="confirm"
@@ -129,7 +141,7 @@ const goNext = () => {
                         type="delete"
                         text="取消"
                         size="sm"
-                        @click="isOpen = false"
+                        @click="handleClosePopup"
                     />
                     <ClubButton
                         type="confirm"

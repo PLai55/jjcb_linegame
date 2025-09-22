@@ -26,10 +26,18 @@ function defaultInit() {
     }
 }
 
+function setSound(sound, isSoundsOpen) {
+    if (isSoundsOpen) {
+        sound.currentTime = 0;
+        sound.play();
+    }
+}
+
 export {
     alertSound,
     closeSound,
     defaultInit,
+    setSound,
     gameCloseSound,
     gameStartSound,
     isSoundsOpen,

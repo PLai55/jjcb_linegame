@@ -1,5 +1,12 @@
 <script setup>
-import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
+import {
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound,
+    menuBtnSound,
+    subMenuBtnSound
+} from '@/utils/soundsManager';
 import { ChevronLeftIcon, X } from 'lucide-vue-next';
 import { computed, onMounted, ref, watch, nextTick } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
@@ -50,6 +57,7 @@ const openPopupMidair = (title, content, props) => {
 function handleBack() {
     if (props.onBack && props.returnable) {
         backBtnOutAnimate.value = true;
+        setSound(normalBtnSound, isSoundsOpen);
         setTimeout(() => {
             backBtnOutAnimate.value = false;
             activeIndex.value = 0;
@@ -60,10 +68,7 @@ function handleBack() {
 
 function handleClose() {
     closeBtnOutAnimate.value = true;
-    if (isSoundsOpen.value) {
-        closeSound.currentTime = 0;
-        closeSound.play();
-    }
+    setSound(closeSound, isSoundsOpen);
     setTimeout(() => {
         closeBtnOutAnimate.value = false;
         activeIndex.value = props.activeTab;
@@ -87,6 +92,7 @@ watch(
 );
 
 function setActiveIndex(index) {
+    setSound(subMenuBtnSound, isSoundsOpen);
     activeIndex.value = index;
 }
 
@@ -228,7 +234,7 @@ watch(
                         :navigateToPage="props.navigateToPage"
                         @openPopupMidair="openPopupMidair"
                         @close="handleClose"
-                        @getActivedTab="setActiveIndex"
+                        @getActivedTab="(index) => (activeIndex = index)"
                         @emitParent="
                             (name, ...args) => {
                                 emits('emitParent', name, args);
