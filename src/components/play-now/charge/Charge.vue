@@ -9,8 +9,8 @@ import { defineAsyncComponent, markRaw, onMounted, reactive, ref } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const selections = ref([]);
-const promotedProduct = ref([]);
-const promotedType = '10000';
+// const promotedProduct = ref([]);
+// const promotedType = '10000';
 const emits = defineEmits(['openPopupMidair', 'close', 'emitParent']);
 const props = defineProps({
     openPopup: Function,
@@ -78,12 +78,14 @@ async function getGashItems() {
                     };
                 }) || [];
             selections.value = [...eventSelections, ...normalSelections];
-            promotedProduct.value = selections.value.find(
-                (item) => item.type === promotedType
-            );
-            selections.value = selections.value.filter(
-                (item) => item.type !== promotedType
-            );
+            // 找出促銷商品
+            // promotedProduct.value = selections.value.find(
+            //     (item) => item.type === promotedType
+            // );
+            //過濾出促銷商品
+            // selections.value = selections.value.filter(
+            //     (item) => item.type !== promotedType
+            // );
         }
     } catch (error) {
         console.error(error);
@@ -100,11 +102,7 @@ onMounted(async () => {
 <template>
     <div class="h-full flex flex-col mt-4">
         <div class="flex flex-col w-[90%] mx-auto">
-            <ChargeSelections
-                :data="selections"
-                :class="'mt-5 relative'"
-                :selected-product="promotedProduct"
-            />
+            <ChargeSelections :data="selections" :class="'mt-5 relative'" />
         </div>
         <CurrentCoin />
     </div>

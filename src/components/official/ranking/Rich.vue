@@ -6,7 +6,7 @@ import { storeToRefs } from 'pinia';
 import RankingTable from './RankingTable.vue';
 import RewardTable from './RewardTable.vue';
 
-const rewardTheads = ['得獎排名', '暱稱', '寶幣餘額'];
+const rewardTheads = ['得獎排名', '暱稱', '累計贏分'];
 const rankingTheads = ['目前排名', '寶幣餘額'];
 
 const { isLoggin } = storeToRefs(useUserInfoStore());

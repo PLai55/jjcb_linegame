@@ -8,12 +8,12 @@ export const officialMenuItems = [
         name: 'event',
         component: () => import('@/views/official/Event.vue'),
         label: '最新活動',
-        redirect: '/event/morisawa_kana',
+        redirect: '/event/no_event',
         children: [
             {
-                path: 'morisawa_kana',
-                name: 'event-morisawa_kana',
-                component: () => import('@/views/official/event/Star.vue')
+                path: 'no_event',
+                name: 'no_event',
+                component: () => import('@/views/official/event/NoEvent.vue')
             },
             {
                 path: 'gold',

@@ -20,7 +20,7 @@ import EventNote from './EventNote.vue';
 import PlayerRankList from './PlayerRankList.vue';
 import Reward from './Reward.vue';
 
-const rankType = ['victories', 'lucky', 'rich'];
+const rankType = ['victories', 'winner', 'rich'];
 
 const props = defineProps({
     activeTabProp: Number

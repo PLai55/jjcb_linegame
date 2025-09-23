@@ -122,7 +122,8 @@ const games = [
     }
 ];
 
-const { handleLineCallback, handleUserProfile, handleTelegramLogin } = useThirdPartyLogin();
+const { handleLineCallback, handleUserProfile, handleTelegramLogin } =
+    useThirdPartyLogin();
 const { updateUTMSource } = useUTMSource();
 
 updateUTMSource();
@@ -154,7 +155,7 @@ onMounted(async () => {
             <transition-group
                 name="fade"
                 tag="div"
-                class="flex justify-center translate-y-20 xs:translate-y-14 h-full"
+                class="flex justify-center translate-y-18 xs:translate-y-6 h-full"
             >
                 <img
                     v-for="(image, index) in images"
