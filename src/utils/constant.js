@@ -1,4 +1,4 @@
-import Star from '@/views/official/event/Star.vue';
+import Star from '@/views/official/event/NoEvent.vue';
 
 export default {
     ResponseCode: {

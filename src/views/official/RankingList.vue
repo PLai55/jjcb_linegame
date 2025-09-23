@@ -7,7 +7,6 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { getLastWeekSunday } from '@/utils/time';
 import { format, subDays } from 'date-fns';
-import { es } from 'date-fns/locale';
 import { storeToRefs } from 'pinia';
 import {
     computed,
@@ -48,50 +47,14 @@ const integralMap = [
 
 const rankTypeList = [
     {
-        name: '森澤專屬榜',
-        type: constant.RankListTab.Star,
-        requestType: 'joyuu',
-        step: 0,
-        isLock: false,
-        component: markRaw(
-            defineAsyncComponent(
-                () => import('@/components/official/ranking/Star.vue')
-            )
-        )
-    },
-    {
-        name: '推薦王榜',
-        type: constant.RankListTab.Recommend,
-        requestType: 'recommend',
+        name: '幸運榜',
+        type: constant.RankListTab.Lucky,
+        requestType: 'winner',
         step: 1,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
-                () => import('@/components/official/ranking/Recommend.vue')
-            )
-        )
-    },
-    {
-        name: '儲值榜',
-        type: constant.RankListTab.Recharge,
-        requestType: 'recharge',
-        step: 2,
-        isLock: false,
-        component: markRaw(
-            defineAsyncComponent(
-                () => import('@/components/official/ranking/Charge.vue')
-            )
-        )
-    },
-    {
-        name: '幸運榜',
-        type: constant.RankListTab.Lucky,
-        requestType: 'lucky',
-        step: 3,
-        isLock: false,
-        component: markRaw(
-            defineAsyncComponent(
-                () => import('@/components/official/ranking/Lucky.vue')
+                () => import('@/components/official/ranking/winner.vue')
             )
         )
     },
@@ -99,7 +62,7 @@ const rankTypeList = [
         name: '常勝榜',
         type: constant.RankListTab.Victories,
         requestType: 'victories',
-        step: 4,
+        step: 2,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -111,7 +74,7 @@ const rankTypeList = [
         name: '富豪榜',
         type: constant.RankListTab.Rich,
         requestType: 'rich',
-        step: 5,
+        step: 3,
         isLock: false,
         component: markRaw(
             defineAsyncComponent(
@@ -171,14 +134,6 @@ const eventPhase = reactive([
     }
 ]);
 
-const newEventInfo = [
-    {
-        isLock: false,
-        isExpired: false,
-        startTime: '2025-08-14 00:00:00',
-        endTime: '2025-10-06 23:59:59'
-    }
-];
 const timer = ref(2);
 const { reset, reminderTime, start } = useCountdown(timer.value);
 
@@ -220,74 +175,13 @@ const changeWeek = (type) => {
             : subDays(new Date(), 1);
 };
 
-const singleStepEventTimeSpace = (newEventInfo) => {
-    let endTime;
-    let now = new Date();
-    let isStartYet =
-        format(now, 'yyyyMMdd') >= format(newEventInfo.startTime, 'yyyyMMdd');
-    if (isStartYet) {
-        endTime =
-            format(now, 'yyyyMMdd') === format(newEventInfo.endTime, 'yyyyMMdd')
-                ? new Date(newEventInfo.endTime)
-                : subDays(now, 1);
-    } else {
-        endTime = null;
-    }
-    stepTimeSepc.value = endTime;
-};
-
-const mutipleStepEventTimeSpace = () => {
-    let endTime;
-    const index = currentStep.value - 1;
-    const isExpired = eventPhase[index].isExpired;
-    // 賽段第一天顯示統計中
-    // 賽段期間顯示前一天資料
-    if (isExpired) {
-        // 若活動過期後，該階段stepTimeSepc為該階段的endTime
-        endTime = new Date(eventPhase[index].endTime);
-    } else {
-        // 若活動未過期，判斷目前是否為該階段的startTime。是，stepTimeSepc為當天日期，否，為當天日期減一天。
-        endTime =
-            format(new Date(), 'yyyyMMdd') ===
-            format(eventPhase[index].startTime, 'yyyyMMdd')
-                ? new Date(eventPhase[index].startTime)
-                : subDays(new Date(), 1);
-    }
-    stepTimeSepc.value = endTime;
-};
-
-const getActivedEventStep = () => {
-    let now = new Date();
-    let targetStep = 0;
-    eventPhase.forEach((step) => {
-        let eventStart = new Date(step.startTime);
-        if (now >= eventStart) {
-            targetStep++;
-        }
-    });
-
-    currentStep.value = targetStep;
-};
-
-const getTimeSpace = () => {
-    activeTab.value === 0
-        ? singleStepEventTimeSpace(newEventInfo[activeTab.value])
-        : mutipleStepEventTimeSpace();
-};
-
 const getRankList = async (length = 20) => {
     showLoading();
-    getTimeSpace();
     try {
         // 清空資料
         myRankData.value = [];
         rankListData.value = [];
-
-        const timeSepc =
-            currentRankType.value <= 3
-                ? stepTimeSepc.value
-                : weekTimeSepc.value;
-
+        const timeSepc = weekTimeSepc.value;
         const result = await officialInfo({
             type: currentRank.value.requestType,
             time_spec: format(timeSepc, 'yyyyMMdd')
@@ -381,16 +275,21 @@ const getRankList = async (length = 20) => {
 };
 
 const getListData = debounce(async () => {
-    activeTab.value === 0 ? await getRankList(50) : await getRankList();
+    await getRankList();
     reset(timer.value);
 }, 100);
-watch(() => [currentRank.value, weekTimeSepc.value], getListData);
-
-watch(() => currentStep.value, getListData);
+watch(() => weekTimeSepc.value, getListData);
+watch(
+    () => currentRank.value,
+    () => {
+        activeWeek.value = '本週';
+        getListData();
+    }
+);
 
 onMounted(async () => {
+    getListData();
     start();
-    getActivedEventStep();
     const params = new URLSearchParams();
     const tab = params.get('tab');
     if (tab) {
@@ -402,7 +301,7 @@ onMounted(async () => {
     <section class="w-full lg:w-2/3 mx-auto pt-[200px]">
         <div class="w-full flex flex-col gap-y-2 my-6">
             <div
-                class="text-2xl flex flex-col xl:flex-row justify-around gap-y-4 px-4 xl:gap-y-0"
+                class="w-full text-2xl flex justify-center gap-4 px-4 xl:gap-y-0 max-[480px]:flex-col"
             >
                 <button
                     v-for="(rank, index) in rankTypeList"
@@ -414,61 +313,37 @@ onMounted(async () => {
                             activeTab !== rank.step && !rank.isLock,
                         'bg-[#4e151a] text-[#7F7C7B]': rank.isLock
                     }"
-                    class="px-8 py-2 rounded-lg shadow-xl disabled:bg-gray-400"
+                    class="px-8 py-2 rounded-lg shadow-xl disabled:bg-gray-400 w-1/2 sm:w-auto max-[480px]:w-full"
                     :disabled="isButtonDisable && activeTab !== rank.step"
                     @click="activeTab = rank.step"
                 >
                     {{ rank.name }}
                 </button>
             </div>
-            <template v-if="activeTab <= 3 && activeTab !== 0">
-                <div class="mx-auto py-2">
-                    <EventPharse
-                        :pharse-list="eventPhase"
-                        v-model="currentStep"
-                    />
-                </div>
-            </template>
-            <template v-else-if="activeTab === 0">
-                <div class="my-2 flex justify-center gap-x-6">
-                    <button
-                        type="button"
-                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400 bg-[#9b2c33] cursor-default"
-                    >
-                        儲值階段(08/14 ~ 10/06)
-                    </button>
-                </div>
-            </template>
-            <template v-else>
-                <div class="my-2 flex justify-center gap-x-6">
-                    <button
-                        type="button"
-                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
-                        :class="[
-                            activeWeek === '上週'
-                                ? 'bg-[#9b2c33]'
-                                : 'bg-[#d1ab7c]'
-                        ]"
-                        :disabled="isButtonDisable && activeWeek !== '上週'"
-                        @click="changeWeek('上週')"
-                    >
-                        上週
-                    </button>
-                    <button
-                        type="button"
-                        class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
-                        :class="[
-                            activeWeek === '本週'
-                                ? 'bg-[#9b2c33]'
-                                : 'bg-[#d1ab7c]'
-                        ]"
-                        :disabled="isButtonDisable && activeWeek !== '本週'"
-                        @click="changeWeek('本週')"
-                    >
-                        本週
-                    </button>
-                </div>
-            </template>
+            <div class="my-2 flex justify-center gap-x-6">
+                <button
+                    type="button"
+                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
+                    :class="[
+                        activeWeek === '上週' ? 'bg-[#9b2c33]' : 'bg-[#d1ab7c]'
+                    ]"
+                    :disabled="isButtonDisable && activeWeek !== '上週'"
+                    @click="changeWeek('上週')"
+                >
+                    上週
+                </button>
+                <button
+                    type="button"
+                    class="w-fit px-6 py-2 text-white text-xl rounded-xl shadow-xl disabled:bg-gray-400"
+                    :class="[
+                        activeWeek === '本週' ? 'bg-[#9b2c33]' : 'bg-[#d1ab7c]'
+                    ]"
+                    :disabled="isButtonDisable && activeWeek !== '本週'"
+                    @click="changeWeek('本週')"
+                >
+                    本週
+                </button>
+            </div>
             <!-- 排行榜內容 -->
             <div v-if="currentRank">
                 <component :is="currentRank.component" />

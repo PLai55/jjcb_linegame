@@ -2,7 +2,7 @@
 import RegisterDialog from '@/components/official/Dialog/RegisterDialog.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { ChevronUp } from 'lucide-vue-next';
-import { computed, onMounted, ref, nextTick } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import { Vue3Lottie } from 'vue3-lottie';
 import { useThirdPartyLogin } from './composables/useThirdPartyLogin';
@@ -12,10 +12,7 @@ const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
 const isReady = ref(false);
-const { handleLogin } = useThirdPartyLogin();
-
 const playNowButtonData = ref(null);
-
 const inPlayNowPage = computed(() => {
     if (!isReady.value) return false;
     return (
@@ -64,38 +61,6 @@ onMounted(async () => {
     <div class="w-full h-full">
         <!-- HomeLayout and Home -->
         <RouterView />
-    </div>
-    <div
-        v-if="isReady && !inPlayNowPage"
-        class="flex flex-col gap-y-2 fixed z-20 bottom-[16px] left-[16px]"
-    >
-        <RouterLink
-            :to="{
-                name: 'event-gold'
-            }"
-        >
-            <img
-                class="event-hyper-link-img h-[40%] w-[40%] sm:h-4/5 sm:w-4/5 sm:pl-4"
-                src="@/assets/images/event/birkin/event.webp"
-                alt=""
-            />
-        </RouterLink>
-    </div>
-    <div
-        v-if="isReady && !inPlayNowPage"
-        class="event-hyper-link-img flex flex-col gap-y-2 fixed z-[10] left-[16px] bottom-[135px] sm:bottom-[250px]"
-    >
-        <RouterLink
-            :to="{
-                name: 'event-morisawa_kana'
-            }"
-        >
-            <img
-                class="h-[40%] w-[40%] sm:h-4/5 sm:w-4/5 sm:pl-4"
-                src="@/assets/images/event/birkin/event-icon.webp"
-                alt=""
-            />
-        </RouterLink>
     </div>
     <div
         v-if="isReady && !inPlayNowPage"
