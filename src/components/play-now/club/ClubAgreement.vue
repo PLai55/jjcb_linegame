@@ -27,7 +27,7 @@ const agreebtn = async () => {
                 )
             ),
             title: ['我的公會', '全部公會', '公會說明'],
-            defaultActiveIndex: 0,
+            defaultActiveIndex: 1,
             vip: 0
         });
     } catch (error) {
