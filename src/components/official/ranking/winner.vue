@@ -8,14 +8,7 @@ import { computed, inject } from 'vue';
 
 const { getAllRankList, getUserRankingData } = useRankList();
 const { isLoggin } = storeToRefs(useUserInfoStore());
-const rewardTheads = [
-    '得獎排名',
-    '暱稱',
-    '遊戲名稱',
-    '單筆最大爆擊金額',
-    '寶幣獎勵',
-    '金王積分'
-];
+const rewardTheads = ['得獎排名', '暱稱', '遊戲名稱', '單筆最大爆擊金額'];
 const rewards = ['30萬寶幣', '20萬寶幣', '10萬寶幣', '5萬寶幣', '1萬寶幣'];
 const rewardMap = [
     { maxRank: 3, indexSwitch: (playerRank) => playerRank - 1 },
@@ -32,26 +25,10 @@ const rankListData = inject('rankListData');
 const list = computed(() => {
     if (rankListData.value.length === 0) return [];
 
-    const getRewards = (rank) => {
-        if (!Number(rank)) {
-            return '-';
-        }
-
-        const rankToIndex = rank - 1;
-        if (rankToIndex <= 2) {
-            return rewards[rankToIndex];
-        } else if (rankToIndex < 10) {
-            return rewards[3];
-        } else {
-            return rewards[rewards.length - 1];
-        }
-    };
-
     const list = rankListData.value.map((player) => {
         const fileName = `icon_top${player.rank}.webp`;
         return {
             ...player,
-            reward: getRewards(player.rank),
             rankImg: icons[`/src/assets/images/play-now/${fileName}`]
         };
     });
@@ -73,9 +50,8 @@ const list = computed(() => {
                         《幸運榜》是金金財寶娛樂城為 VIP
                         玩家設計的爆擊王挑戰賽。
                         <br />
-                        只要在活動期間內,在電子遊戲(老虎機)或捕魚遊戲中達成「單次爆擊中最高獎金金額」,即可入榜爭霸!
+                        只要在活動期間內,在電子遊戲(老虎機)或捕魚遊戲中達成「單次爆擊中最高獎金金額」,即可入榜爭奪獎勵!
                         <br />
-                        每兩週結算一次,一擊成名、榮登金榜,角逐金王資格!
                     </p>
                     <div
                         v-if="rankListData && rankListData.length"
@@ -148,28 +124,6 @@ const list = computed(() => {
                                                 ? formatWithCommas(player.score)
                                                 : '-'
                                         }}
-                                    </td>
-                                    <td
-                                        class="text-lg px-2"
-                                        :class="[
-                                            player.isSelf
-                                                ? 'text-indigo-600'
-                                                : 'text-white'
-                                        ]"
-                                    >
-                                        {{
-                                            player.reward ? player.reward : '-'
-                                        }}
-                                    </td>
-                                    <td
-                                        class="text-lg px-2"
-                                        :class="[
-                                            player.isSelf
-                                                ? 'text-indigo-600'
-                                                : 'text-white'
-                                        ]"
-                                    >
-                                        {{ player.integral }}
                                     </td>
                                 </tr>
                             </tbody>

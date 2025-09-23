@@ -3,8 +3,8 @@ import ChargeSelectionElement from './ChargeSelectionElement.vue';
 import customedProduct from '@/assets/images/play-now/store/promoted-product-image.webp';
 const props = defineProps({
     data: Array,
-    hideBuyBtn: Boolean,
-    selectedProduct: Object
+    hideBuyBtn: Boolean
+    // selectedProduct: Object
 });
 </script>
 <template>
@@ -32,7 +32,7 @@ const props = defineProps({
                 <span class="title base-title">操作</span>
             </div>
         </div>
-        <div class="hot-item mb-2 mt-[80px]">
+        <!-- <div class="hot-item mb-2 mt-[80px]">
             <ChargeSelectionElement
                 v-bind="selectedProduct"
                 :hideBuyBtn="props.hideBuyBtn"
@@ -44,8 +44,8 @@ const props = defineProps({
                 :is-promoted-product="true"
                 :customize-poduct-image="customedProduct"
             />
-        </div>
-        <div class="scroll-bar mt-2 overflow-auto">
+        </div> -->
+        <div class="scroll-bar mt-4 overflow-auto">
             <ChargeSelectionElement
                 v-for="(item, index) in data"
                 v-bind="item"
@@ -75,7 +75,7 @@ const props = defineProps({
 }
 
 .scroll-bar {
-    max-height: calc(100vh - 380px);
+    max-height: calc(100vh - 210px);
     padding-top: 15px;
     padding-bottom: 15px;
     padding-right: 5px;

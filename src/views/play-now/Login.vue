@@ -116,7 +116,7 @@ if (isMobile && !liff.isInClient()) {
                 </Transition>
             </div>
             <Headset
-                class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"
+                class="main-head bg-white/30 text-[#FF4718] backdrop-blur-2xl rounded-full"
                 @click="openCustomerService"
             />
             <span class="text-gray-700 ml-auto pr-0.5">{{ appVersion }}</span>

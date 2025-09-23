@@ -11,7 +11,7 @@ const isWinningList = computed(() => props.activeTabProp === 0);
 </script>
 
 <template>
-    <div v-if="isWinningList" class="my-2">
+    <div class="my-2">
         <div class="text-left text-[#873D00] font-bold">排名獎勵</div>
         <ul
             class="w-full mx-auto flex flex-col gap-y-4 p-1 overflow-x-auto text-[#7D523D]"
@@ -31,9 +31,7 @@ const isWinningList = computed(() => props.activeTabProp === 0);
                         alt=""
                         class="w-8 h-8"
                     />
-                    <span class="w-1/3 text-right" v-if="isWinningList">
-                        200,000
-                    </span>
+                    <span class="w-1/3 text-right">200,000</span>
                 </div>
             </li>
             <li class="flex justify-between text-[#7D523D] font-bold">
@@ -51,9 +49,7 @@ const isWinningList = computed(() => props.activeTabProp === 0);
                         alt=""
                         class="w-8 h-8"
                     />
-                    <span class="w-1/3 text-right" v-if="isWinningList">
-                        100,000
-                    </span>
+                    <span class="w-1/3 text-right">100,000</span>
                 </div>
             </li>
             <li class="flex justify-between text-[#7D523D] font-bold">
@@ -71,15 +67,15 @@ const isWinningList = computed(() => props.activeTabProp === 0);
                         alt=""
                         class="w-8 h-8"
                     />
-                    <span class="text-right" v-if="isWinningList">50,000</span>
+                    <span class="text-right">50,000</span>
                 </div>
             </li>
         </ul>
-        <p v-if="!isWinningList" class="text-[#7D523D] font-bold">
+        <p class="text-[#7D523D] font-bold">
             獎勵至小數點第二位，如有餘數無條件進位。
         </p>
     </div>
-    <div v-else class="text-[#7D523D] font-bold mt-4">
+    <!-- <div v-else class="text-[#7D523D] font-bold mt-4">
         <div class="text-left text-[#7D523D]">排名獎勵</div>
         【詳情請至
         <a
@@ -90,5 +86,5 @@ const isWinningList = computed(() => props.activeTabProp === 0);
             官網
         </a>
         】
-    </div>
+    </div> -->
 </template>
