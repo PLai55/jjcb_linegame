@@ -23,7 +23,12 @@ const confirm = () => {
 </script>
 
 <template>
-    <BasePopup v-model="isOpen" :withCloseUI="false" :title="title">
+    <BasePopup
+        v-model="isOpen"
+        :withCloseUI="false"
+        :title="title"
+        :is-mask-closable="false"
+    >
         <template #content>
             <div
                 class="flex flex-col items-center gap-y-6 px-4 text-black text-center"
