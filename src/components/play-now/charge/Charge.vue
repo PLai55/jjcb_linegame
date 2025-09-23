@@ -7,6 +7,12 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { defineAsyncComponent, markRaw, onMounted, reactive, ref } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import {
+    alertSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const selections = ref([]);
 const promotedProduct = ref([]);
@@ -30,6 +36,7 @@ const selectedTopup = reactive({
 });
 
 const handleSelect = (type, amount) => {
+    setSound(normalBtnSound, isSoundsOpen);
     selectedTopup.type = type;
     selectedTopup.amount = amount;
 

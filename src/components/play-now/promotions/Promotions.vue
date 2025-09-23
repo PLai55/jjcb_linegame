@@ -3,6 +3,7 @@ import { list } from '@/api/announcement';
 import { eventList } from '@/api/event';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
+import { alertSound, isSoundsOpen, setSound } from '@/utils/soundsManager';
 import { onMounted, ref, watch } from 'vue';
 
 const emit = defineEmits(['openPopupMidair']);
@@ -19,6 +20,7 @@ const selectMenu = (index) => {
 };
 const handleClick = (item) => {
     if (item.event_link) {
+        setSound(alertSound, isSoundsOpen);
         window.open(item.event_link, '_blank');
     }
 };

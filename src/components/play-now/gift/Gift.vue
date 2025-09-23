@@ -22,7 +22,12 @@ const props = defineProps({
     pageData: Object || null
 });
 
-const emit = defineEmits(['openPopupMidair', 'close', 'emitParent']);
+const emit = defineEmits([
+    'openPopupMidair',
+    'close',
+    'emitParent',
+    'getActivedTab'
+]);
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
 
