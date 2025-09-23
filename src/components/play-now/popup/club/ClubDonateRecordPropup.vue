@@ -5,10 +5,11 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
-import { endOfDay, format, startOfDay } from 'date-fns';
+import { endOfDay, format, setSeconds, startOfDay } from 'date-fns';
 import { computed, onMounted, ref } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 const { showReminder } = useReminderPopup();
 const talbeTh = ['異動類別', ' 異動金額', '異動後金額', '時間'];
 
@@ -18,6 +19,7 @@ const records = ref([]);
 const isValidDate = computed(() => endOfDay(endTime.value) >= startTime.value);
 
 const getDonateRecords = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     showLoading();
     records.value = [];
     if (!isValidDate.value) {

@@ -12,6 +12,12 @@ import clubAvtarUploadIcon from '@/assets/images/play-now/club/club-avatar-uploa
 import constant from '@/utils/constant';
 import BasePopup from '../BasePopup.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import {
+    alertSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { showReminder } = useReminderPopup();
@@ -60,6 +66,7 @@ const resetInputValue = () => {
 };
 
 const CheckRequirements = async (newClubName) => {
+    setSound(normalBtnSound, isSoundsOpen);
     // check requirements to create a club
     // check if VIP level is above 6
     if (officialProfile.value.vip < 6) {

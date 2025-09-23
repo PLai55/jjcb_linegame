@@ -122,6 +122,11 @@ const getMemberList = async () => {
     }
 };
 
+const handleClickSearch = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
+    await handleSearch();
+};
+
 const handleSearch = async () => {
     showLoading();
     RankingMemberList.value = [];
@@ -213,7 +218,7 @@ onMounted(async () => {
                     text="搜尋"
                     size="sm"
                     type="confirm"
-                    @click="handleSearch"
+                    @click="handleClickSearch"
                 />
             </div>
         </div>

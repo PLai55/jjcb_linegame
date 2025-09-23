@@ -10,7 +10,7 @@ import { endOfDay, format, startOfDay } from 'date-fns';
 import { X } from 'lucide-vue-next';
 import { computed, onMounted, ref, watch, defineModel } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
-import { title } from 'vue-carousel-3d';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 
 const props = defineProps({
     clubInfo: {
@@ -67,10 +67,10 @@ const validate = () => {
 };
 
 const searchRecords = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (!validate()) {
         return;
     }
-
     showLoading();
     try {
         const payload = {
@@ -199,7 +199,12 @@ watch(
                                 type="primary"
                                 text="附屬公會"
                                 class="w-fit text-nowrap"
-                                @click="activeTab = 2"
+                                @click="
+                                    () => {
+                                        setSound(normalBtnSound, isSoundsOpen);
+                                        activeTab = 2;
+                                    }
+                                "
                             />
                         </div>
                     </div>
@@ -231,7 +236,12 @@ watch(
                             type="primary"
                             text="回上一層"
                             class="w-fit text-nowrap"
-                            @click="activeTab = 1"
+                            @click="
+                                () => {
+                                    setSound(normalBtnSound, isSoundsOpen);
+                                    activeTab = 1;
+                                }
+                            "
                         />
                     </div>
                 </template>

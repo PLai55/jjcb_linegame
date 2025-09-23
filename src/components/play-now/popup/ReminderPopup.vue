@@ -1,5 +1,10 @@
 <script setup>
-import { normalBtnSound, setSound, isSoundsOpen } from '@/utils/soundsManager';
+import {
+    normalBtnSound,
+    setSound,
+    isSoundsOpen,
+    closeSound
+} from '@/utils/soundsManager';
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 
@@ -17,6 +22,7 @@ const emit = defineEmits(['confirm', 'cancel']);
 const isOpen = defineModel();
 
 const confirm = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     isOpen.value = false;
     setSound(normalBtnSound, isSoundsOpen);
     emit('confirm');
@@ -43,7 +49,14 @@ const confirm = () => {
                     :color="'newRed'"
                     :is-border-exist="true"
                     :text="cancelText"
-                    :btn-fn="() => (isOpen = false)"
+                    :btn-fn="
+                        () => {
+                            setSound(
+                                closeSound,
+                                isSoundsOpen
+                            )((isOpen = false));
+                        }
+                    "
                 />
                 <GenericBtn
                     size="small"

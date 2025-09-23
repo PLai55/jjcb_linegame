@@ -6,6 +6,7 @@ import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import { formatWithCommas } from '@/utils/common';
 import { joinClub } from '@/api/club';
 import constant from '@/utils/constant';
+import { setSound, isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 const props = defineProps({
     clubInfo: {
         type: Object
@@ -18,6 +19,7 @@ const emit = defineEmits(['refresh', 'close']);
 const isOpen = defineModel();
 
 const handleJoinClub = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     try {
         const payload = {
             code: props.clubInfo.code

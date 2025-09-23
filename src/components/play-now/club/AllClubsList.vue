@@ -12,6 +12,12 @@ import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import ClubDetailInfoPopup from '../popup/club/ClubDetailInfoPopup.vue';
 import constant from '@/utils/constant';
 import CreatClubPopup from '../popup/club/CreatClubPopup.vue';
+import {
+    alertSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const { openPopup } = useDynamicPopup();
 const emit = defineEmits(['componentLoaded', 'openPopupMidair', 'close']);
@@ -20,6 +26,7 @@ const allClubs = ref([]);
 const clubs = ref([]);
 
 const handleSearch = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     clubs.value = allClubs.value.filter((club) =>
         club.name.includes(searchInput.value)
     );
@@ -28,6 +35,7 @@ const handleSearch = () => {
 const { hasClub } = storeToRefs(useUserInfoStore());
 
 const getClubInfo = (club) => {
+    setSound(normalBtnSound, isSoundsOpen);
     openPopup(ClubDetailInfoPopup, {
         clubInfo: club,
         hasClub: hasClub.value
@@ -48,6 +56,7 @@ const getAllClubList = async () => {
 };
 
 const openCreateClubPopup = () => {
+    setSound(alertSound, isSoundsOpen);
     openPopup(CreatClubPopup, {
         onClosePopup: () => emit('close')
     });
