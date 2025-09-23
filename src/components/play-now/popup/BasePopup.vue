@@ -13,6 +13,10 @@ const props = defineProps({
     customizedfn: {
         type: Function,
         default: null
+    },
+    isADPopup: {
+        type: Boolean,
+        default: false
     }
 });
 const emit = defineEmits(['close', 'afterLeave', 'cancel']);
@@ -34,7 +38,6 @@ function closePopup() {
         if (isSoundsOpen.value) {
             closeSound.currentTime = 0;
             closeSound.play();
-            console.log('sound played!');
         }
         visible.value = false;
     }, 300);
