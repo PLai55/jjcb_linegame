@@ -19,10 +19,7 @@ const props = defineProps({
     }
 });
 
-const { hasNewGfit, hasNewMail, hasClub, hasClubRights } =
-    storeToRefs(useUserInfoStore());
-
-const { notify } = storeToRefs(useChatServiceStore());
+const { hasNewGfit, hasClubRights, hasClub } = storeToRefs(useUserInfoStore());
 
 // 使用統一的 popup 管理
 const popupManager = inject('popupManager');
