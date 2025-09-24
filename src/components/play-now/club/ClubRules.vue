@@ -40,7 +40,7 @@ import Divider from '@/components/play-now/Divider.vue';
         />
         <ul class="list-decimal text-left text-[#333333] px-8 mb-4">
             <li>公會長可以指派一名副會長</li>
-            <li>副會長擁有協助「審核/踢除」公會成員的權限</li>
+            <li>副會長擁有協助「審核」公會成員的權限</li>
         </ul>
         <Divider
             :text="'會長交接'"

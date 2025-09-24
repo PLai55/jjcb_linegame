@@ -5,8 +5,7 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { format } from 'date-fns';
-import { computed, onMounted, ref, watch, inject } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import ClubRoleSettingPopup from '../popup/club/ClubRoleSettingPopup.vue';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import Dropdown from '../other/Dropdown.vue';
@@ -18,7 +17,10 @@ import {
     endOfDay,
     startOfWeek,
     endOfWeek,
-    startOfMonth
+    startOfMonth,
+    endOfMonth,
+    format,
+    subMonths
 } from 'date-fns';
 import constant from '@/utils/constant';
 const props = defineProps({
@@ -60,6 +62,11 @@ const dropdownItems = [
         label: '本月',
         startTime: startOfMonth(new Date()),
         endTime: new Date()
+    },
+    {
+        label: '上月',
+        startTime: startOfMonth(subMonths(new Date(), 1)),
+        endTime: endOfMonth(subMonths(new Date(), 1))
     }
 ];
 const activedDropdownItem = ref(dropdownItems[0]);
@@ -121,8 +128,14 @@ const handleSearch = async () => {
     const payload = {
         club_id: officialProfile.clubId,
         limit: 100,
-        start_time: activedDropdownItem.value.startTime,
-        end_time: activedDropdownItem.value.endTime
+        start_time: format(
+            activedDropdownItem.value.startTime,
+            "yyyy-MM-dd'T'HH:mm:ss'+08:00'"
+        ),
+        end_time: format(
+            activedDropdownItem.value.endTime,
+            "yyyy-MM-dd'T'HH:mm:ss'+08:00'"
+        )
     };
     try {
         const res = await clubContribution(payload);
