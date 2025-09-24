@@ -253,12 +253,12 @@ onMounted(async () => {
                         </div>
                     </template>
                 </ClubInfo>
-
                 <div
-                    class="club-info-board w-full bg-white flex justify-between items-center gap-4 club-intro-board"
+                    class="relative mx-auto text-left font-semibold break-words text-[#666666] text-[15px] whitespace-pre-line club-info-board w-full bg-white club-intro-board"
+                    style="padding-right: 0"
                 >
                     <p
-                        class="text-left font-semibold break-words w-0 flex-1 text-[#666666] text-[15px] whitespace-pre-line"
+                        class="w-full h-full overflow-auto max-h-[180px] remove-default-scrollbar"
                     >
                         {{
                             clubInfo.info
@@ -266,13 +266,14 @@ onMounted(async () => {
                                 : '這個人很懶，甚麼都沒留下。'
                         }}
                     </p>
-                    <ClubButton
-                        v-if="clubInfo.is_leader"
-                        text="編輯"
-                        type="primary"
+                    <button
+                        class="club-btn-primary club-btn absolute top-1/2 right-[15px] -translate-y-[50%]"
                         @click="openEdit"
-                    />
+                    >
+                        編輯
+                    </button>
                 </div>
+
                 <div class="w-full bg-white p-2 rounded-xl club-info-board">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center gap-3">

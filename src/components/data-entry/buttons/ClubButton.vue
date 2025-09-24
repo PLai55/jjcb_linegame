@@ -31,7 +31,7 @@ const size = computed(() => {
 });
 </script>
 <template>
-    <div class="relative">
+    <div>
         <button
             type="button"
             class="club-btn"

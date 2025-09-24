@@ -6,7 +6,7 @@ import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { formatWithCommas } from '@/utils/common';
 import { checkDate } from '@/utils/time';
-import { endOfDay, format, startOfDay } from 'date-fns';
+import { endOfDay, format, startOfDay, addHours } from 'date-fns';
 import { X } from 'lucide-vue-next';
 import { computed, onMounted, ref, watch, defineModel } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
@@ -76,13 +76,10 @@ const searchRecords = async () => {
         const payload = {
             limit: 100,
             start_time: format(
-                startOfDay(startTime.value),
-                "yyyy-MM-dd'T'HH:mm:ss'Z'"
+                startTime.value,
+                "yyyy-MM-dd'T'HH:mm:ss'+08:00'"
             ),
-            end_time: format(
-                endOfDay(endTime.value),
-                "yyyy-MM-dd'T'HH:mm:ss'Z'"
-            ),
+            end_time: format(endTime.value, "yyyy-MM-dd'T'HH:mm:ss'+08:00'"),
             target_nickname: nicknameInput.value
         };
         const resp = await winLoseReport(payload);
