@@ -49,6 +49,11 @@ const dropdownItems = [
         endTime: subDays(endOfDay(new Date()), 1)
     },
     {
+        label: '今天',
+        startTime: startOfDay(new Date()),
+        endTime: endOfDay(new Date())
+    },
+    {
         label: '本週',
         startTime: startOfWeek(new Date(), { weekStartsOn: 1 }),
         endTime: endOfWeek(new Date(), { weekStartsOn: 1 })
