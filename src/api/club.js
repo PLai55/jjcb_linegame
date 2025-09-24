@@ -134,3 +134,8 @@ export const clubDisband = async () => {
 export const clubContribution = async (params) => {
     return fetchService.post(`${path}/member/clubmembercontribution`, params);
 };
+
+// 公會不須審核開關
+export const noNeedApproveSwitch = (params) => {
+    return fetchService.post(`${path}/manager/noneedapproveswitch`, params);
+};

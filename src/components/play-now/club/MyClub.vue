@@ -1,5 +1,5 @@
 <script setup>
-import { getClubInfo, inviteLink } from '@/api/club';
+import { getClubInfo, inviteLink, noNeedApproveSwitch } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import ClubDonateRecordPropup from '@/components/play-now/popup/club/ClubDonateRecordPropup.vue';
 import { useClipboard } from '@/composables/useClipboard';
@@ -27,11 +27,12 @@ import ClubWinLoseReportPopup from '../popup/club/ClubWinLoseReportPopup.vue';
 import ClubInfo from './ClubInfo.vue';
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import { storeToRefs } from 'pinia';
+import { useReminderPopup } from '@/composables/useReminderPopup';
+
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
-
 const emit = defineEmits(['componentLoaded', 'openPopupMidair', 'close']);
-
+const { showReminder } = useReminderPopup();
 const popupManager = inject('popupManager');
 const { navigateToPage, setReturnable } = popupManager;
 const { hasClub } = storeToRefs(useUserInfoStore());
