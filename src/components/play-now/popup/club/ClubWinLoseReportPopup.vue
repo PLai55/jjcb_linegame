@@ -170,7 +170,12 @@ watch(
                 />
                 <template v-if="activeTab === 1">
                     <div
-                        class="max-w-430 flex gap-x-1 items-center justify-between flex-wrap mt-1 min-[400px]:justify-center min-[400px]:gap-x-2"
+                        class="max-w-430 flex gap-x-3 items-center flex-wrap mt-1 min-[400px]:justify-center min-[400px]:gap-x-2"
+                        :class="
+                            clubInfo.club_count === 0
+                                ? 'justify-center'
+                                : 'justify-between'
+                        "
                     >
                         <div class="relative w-[45%]">
                             <input
