@@ -8,6 +8,13 @@ import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
+import {
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
+import { setSeconds } from 'date-fns';
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, onMounted, reactive, ref } from 'vue';
@@ -73,6 +80,7 @@ const isBindPhone = computed(
 );
 
 const openGiftDescription = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     emit(
         'openPopupMidair',
         '贈禮說明',
@@ -83,6 +91,7 @@ const openGiftDescription = () => {
 
 // 贈禮密碼設定
 const openGiftPwdView = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (uStore.officialProfile.giftStatus === constant.GiftStatus.enabled) {
         // 有設定過贈禮密碼
         openResetGiftPassword();
@@ -124,6 +133,7 @@ const openVipInfo = () => {
 };
 
 const openGiftPwdPopup = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (!isBindPhone.value) {
         await showReminder('尚未完成手機驗證，請先完成手機驗證').then(() => {
             props.navigateToPage({
@@ -289,7 +299,12 @@ onMounted(async () => {
 <template>
     <div
         class="gift-info-board w-full mx-auto text-[#7D523D] font-medium text-[14px] flex flex-col gap-1 overflow-auto pb-22 py-2 px-3"
-        @click="isShowFriendList = false"
+        @click="
+            () => {
+                if (isShowFriendList) setSound(closeSound, isSoundsOpen);
+                isShowFriendList = false;
+            }
+        "
     >
         <div class="element">
             <div>收禮玩家暱稱：</div>
@@ -298,7 +313,12 @@ onMounted(async () => {
                     approvedOnlyFriendList && approvedOnlyFriendList.length > 0
                 "
                 class="relative p-1 rounded-md flex items-center cursor-pointer bg-white outline outline-1 outline-[#C59D87]"
-                @click.stop="isShowFriendList = !isShowFriendList"
+                @click.stop="
+                    () => {
+                        setSound(normalBtnSound, isSoundsOpen);
+                        isShowFriendList = !isShowFriendList;
+                    }
+                "
             >
                 <span class="text-[#7D523D] flex-1">
                     {{ !reciver ? '請選擇好友' : reciver.friend_nickname }}
