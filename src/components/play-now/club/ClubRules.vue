@@ -100,8 +100,8 @@ import Divider from '@/components/play-now/Divider.vue';
                 <div class="text-[#333333] text-base">範例:</div>
                 <ul class="list-decimal text-left text-[#333333] px-4 ]">
                     <li>
-                        小明加入等級0的公會A，並以單筆50寶幣進行遊玩，每次都會額外計算「50
-                        x 0.2% = 0.01」金幣，增加到公會金庫
+                        小明加入等級1的公會A，並以單筆50寶幣進行遊玩，每次都會額外計算「50
+                        x 0.02% = 0.01」金幣，增加到公會金庫
                     </li>
                     <li>
                         小美加入等級1的公會B，並以單筆30寶幣進行遊玩，因低於回饋門檻(50寶幣)，故不會計算回饋

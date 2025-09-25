@@ -165,7 +165,7 @@ onMounted(async () => {
     max-width: 430px;
     margin: 0 auto;
     overflow: auto;
-    max-height: calc(100vh - 280px);
+    max-height: calc(100vh - 250px);
 }
 
 @media screen and (max-width: 400px) {
