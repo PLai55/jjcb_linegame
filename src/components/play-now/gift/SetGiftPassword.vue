@@ -9,6 +9,12 @@ import constant from '@/utils/constant';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { validateGiftPassword } from '@/utils/common';
+import {
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const props = defineProps({
     navigateToPage: Function
@@ -54,7 +60,15 @@ const startCountdown = () => {
 const validateUserStatus = async () => {
     const { officialProfile } = storeToRefs(useUserInfoStore());
 
-    if (!officialProfile.value.phone && officialProfile.value.vip < 1) {
+    if (
+        passwordError.value !== '' ||
+        !newPassword.value ||
+        !newPasswordConfirm.value
+    ) {
+        await showReminder('請確認贈禮密碼');
+        return false;
+    }
+    if (!officialProfile.value.phone) {
         await showReminder('尚未完成手機驗證，請先完成手機驗證').then(() => {
             emit('close');
             props.navigateToPage({
@@ -66,19 +80,11 @@ const validateUserStatus = async () => {
         return false;
     }
 
-    if (
-        passwordError.value !== '' ||
-        !newPassword.value ||
-        !newPasswordConfirm.value
-    ) {
-        await showReminder('請確認贈禮密碼');
-        return false;
-    }
-
     return true;
 };
 
 const sendVerificationCode = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     const isValid = await validateUserStatus();
     if (!isValid) {
         return;
@@ -101,6 +107,7 @@ const sendVerificationCode = async () => {
 };
 
 const confirm = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     try {
         const result = await setPassword({
             newPassword: newPassword.value,
