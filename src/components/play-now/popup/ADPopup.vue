@@ -38,7 +38,8 @@ onMounted(async () => {
     <BasePopup
         v-model="isOpen"
         :with-close-UI="true"
-        :is-AD-popup="true"
+        :is-mask-closable="false"
+        :is-a-d-popup="true"
         :customizedfn="handleChangeADContent"
         @afterLeave="emit('closed')"
     >

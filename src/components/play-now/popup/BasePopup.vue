@@ -6,13 +6,17 @@ import { ref, watch, nextTick, onMounted, computed } from 'vue';
 const props = defineProps({
     title: String,
     withCloseUI: Boolean,
-    isADPopup: {
+    isMaskClosable: {
         type: Boolean,
-        default: false
+        default: true
     },
     customizedfn: {
         type: Function,
         default: null
+    },
+    isADPopup: {
+        type: Boolean,
+        default: false
     }
 });
 const emit = defineEmits(['close', 'afterLeave', 'cancel']);
@@ -34,7 +38,6 @@ function closePopup() {
         if (isSoundsOpen.value) {
             closeSound.currentTime = 0;
             closeSound.play();
-            console.log('sound played!');
         }
         visible.value = false;
     }, 300);
@@ -72,12 +75,13 @@ onMounted(() => {
     <Teleport to="body">
         <!-- 白金版 -->
         <Transition name="fade" @after-leave="$emit('afterLeave')">
+            <!--mask -->
             <div
-                v-if="visible && isADPopup"
+                v-if="visible && !isMaskClosable"
                 class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20 cant-close"
             ></div>
             <div
-                v-else-if="visible && !isADPopup"
+                v-else-if="visible && isMaskClosable"
                 class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
                 @click="closePopup"
             ></div>

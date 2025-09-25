@@ -53,6 +53,7 @@ export function usePopupManager() {
         currentTitle.value = item.title;
         currentContent.value = item.content;
         isPlatinumVersion.value = item.isPlatinumVersion;
+
         if (
             Array.isArray(item.title) &&
             item.defaultActiveIndex !== undefined

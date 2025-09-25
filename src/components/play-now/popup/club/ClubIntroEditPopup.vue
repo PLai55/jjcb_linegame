@@ -69,10 +69,10 @@ const updateClubIntro = async () => {
                         rows="5"
                         cols="32"
                         maxlength="50"
-                        class="rounded-lg resize-none club-info-board focus:outline-[#F16327]"
+                        class="rounded-lg resize-none club-info-board focus:outline-[#F16327 focus:outline-[#F16327]"
                     ></textarea>
                     <X
-                        class="absolute text-white bg-[#999999] rounded-full right-2 top-2 cursor-pointer"
+                        class="absolute text-white bg-[#999999] rounded-full right-4 top-2 cursor-pointer"
                         @click="introInput = ''"
                     />
                 </div>
@@ -91,5 +91,6 @@ const updateClubIntro = async () => {
 <style scoped>
 textarea {
     padding-right: 18px;
+    max-height: 300px;
 }
 </style>
