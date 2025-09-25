@@ -93,7 +93,7 @@ const getADInfo = async () => {
         const result = await ADInfo();
         const { code, data } = result.data;
         if (code === constant.ResponseCode.Success) {
-            if (data.length === 0) {
+            if (data?.length === 0 || !data) {
                 return;
             } else {
                 // 排序 & 過濾未開始或是已結束的活動
