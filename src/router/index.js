@@ -8,32 +8,24 @@ export const officialMenuItems = [
         name: 'event',
         component: () => import('@/views/official/Event.vue'),
         label: '最新活動',
-        redirect: '/event/no_event',
+        redirect: '/event/winner',
         children: [
             {
-                path: 'no_event',
-                name: 'no_event',
-                component: () => import('@/views/official/event/NoEvent.vue')
+                path: 'winner',
+                name: 'winner-event',
+                component: () => import('@/views/official/event/Winner.vue')
             },
             {
-                path: 'gold',
-                name: 'event-gold',
-                component: () => import('@/views/official/event/Gold.vue')
+                path: 'game_package',
+                name: 'event-game_package',
+                component: () =>
+                    import('@/views/official/event/GamePackage.vue')
             },
             {
-                path: 'recommend',
-                name: 'event-recommend',
-                component: () => import('@/views/official/event/Recommend.vue')
-            },
-            {
-                path: 'charge',
-                name: 'event-charge',
-                component: () => import('@/views/official/event/Charge.vue')
-            },
-            {
-                path: 'lucky',
-                name: 'event-lucky',
-                component: () => import('@/views/official/event/Lucky.vue')
+                path: 'birth_day_package',
+                name: 'event-birth_day',
+                component: () =>
+                    import('@/views/official/event/BirthDayPackage.vue')
             }
         ]
     },
