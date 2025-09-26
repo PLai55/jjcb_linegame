@@ -6,9 +6,7 @@ import { formatWithCommas } from '@/utils/common';
         <div class="flex flex-col gap-y-2 justify-center text-[#333333]">
             <h3 class="text-[#EF800B]">百家樂連勝王</h3>
             <p>活動時間：2025年09月30日 12:00:00－2025年11月04日 12:00:00</p>
-            <p>
-                活動內容：在金金財寶娛樂城任一真人視訊百家樂中連贏即可獲得對應獎金。
-            </p>
+            <p>活動內容：在金金財寶娛樂城任一百家樂中連贏即可獲得對應獎金。</p>
         </div>
         <div class="w-full py-5 px-0 min-[600px]:px-16">
             <table class="mx-auto w-full">
@@ -19,11 +17,7 @@ import { formatWithCommas } from '@/utils/common';
                     <th>獎金</th>
                 </tr>
                 <tr>
-                    <td rowspan="4">
-                        真人視訊
-                        <br />
-                        百家樂
-                    </td>
+                    <td rowspan="4">百家樂</td>
                     <td rowspan="4">{{ formatWithCommas(3000, 0) }}</td>
                     <td>5</td>
                     <td>888</td>
@@ -48,7 +42,7 @@ import { formatWithCommas } from '@/utils/common';
             <div class="w-full pl-[40px] pt-[10px]">
                 <ul class="text-[#333333] text-sm">
                     <li class="list-decimal">
-                        需在任何真人視訊百家樂中單筆投注金額不低於3000。
+                        需在任何百家樂中單筆投注金額不低於3000。
                     </li>
                     <li class="list-decimal">
                         連勝間隔時間不得超過3分鐘，超過則不予計算。
