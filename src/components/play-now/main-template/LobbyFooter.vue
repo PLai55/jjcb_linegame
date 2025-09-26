@@ -24,7 +24,7 @@ const { hasNewGfit, hasClubRights, hasClub } = storeToRefs(useUserInfoStore());
 // 使用統一的 popup 管理
 const popupManager = inject('popupManager');
 const clubItem = computed(() => {
-    // 若有公會直接進入公會
+    // 若已勾選公會同意後直接進入公會
     if (hasClubRights.value) {
         return {
             text: '公會',
@@ -39,7 +39,7 @@ const clubItem = computed(() => {
             icon: new URL('@/assets/images/play-now/club.webp', import.meta.url)
         };
     }
-    // 若無公會時，需要打開公會權益
+    // 若無，需要打開公會權益
     return {
         text: '公會',
         content: markRaw(

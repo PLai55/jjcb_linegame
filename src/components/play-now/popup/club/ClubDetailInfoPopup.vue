@@ -17,8 +17,9 @@ const props = defineProps({
     hasClub: Boolean
 });
 const { updateUserInformation } = useUserInfoStore();
+const { hasClub } = storeToRefs(useUserInfoStore());
 const { showReminder } = useReminderPopup();
-const emit = defineEmits(['refresh', 'close']);
+const emit = defineEmits(['refresh', 'close', 'getActivedTab']);
 const isOpen = defineModel();
 
 const handleJoinClub = async () => {
@@ -30,6 +31,11 @@ const handleJoinClub = async () => {
         const { code } = res.data;
         if (code === constant.ResponseCode.Success) {
             await updateUserInformation();
+            if (hasClub.value) {
+                await showReminder('已成功加入公會');
+                emit('close');
+                return;
+            }
             await showReminder('已申請加入公會');
             emit('close');
         } else if (code === constant.ResponseCode.ErrorCodeJoinClubFail) {
@@ -45,10 +51,6 @@ const handleJoinClub = async () => {
         await showReminder('申請失敗,請稍後再試');
     }
 };
-
-onBeforeUnmount(async () => {
-    await updateUserInformation();
-});
 </script>
 <template>
     <BasePopup v-model="isOpen" @close="isOpen = false" :title="null">
