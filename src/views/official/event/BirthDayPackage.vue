@@ -4,7 +4,7 @@
         <div class="flex flex-col gap-y-2 justify-center text-[#333333]">
             <h3 class="text-[#EF800B]">您生日我送錢！</h3>
             <p>活動時間：2025年09月30日 12:00:00－2026年03月31日 12:00:00</p>
-            <p>活動內容：壽星當月累積儲值滿5000，即可向客服申請66666禮金。</p>
+            <p>活動內容：壽星當月累積儲值滿5,000，即可向客服申請66666禮金。</p>
         </div>
         <div class="w-full py-5 px-0 min-[600px]:px-16">
             <table class="mx-auto w-full">
@@ -13,7 +13,7 @@
                     <th>生日禮金</th>
                 </tr>
                 <tr>
-                    <td>5000以上</td>
+                    <td>5,000以上</td>
                     <td>66666</td>
                 </tr>
             </table>

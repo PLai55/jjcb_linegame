@@ -28,7 +28,7 @@ const router = useRouter();
 const route = useRoute();
 const { isLoggin } = storeToRefs(useUserInfoStore());
 const { fetchAvatarList } = useAvatarStore();
-const activeEvent = ref(null);
+const activeEvent = ref(eventList[0]);
 
 watch(
     () => activeEvent.value,
@@ -75,7 +75,7 @@ onMounted(async () => {
                     :key="index"
                     class="mb-[10px]"
                     :class="
-                        tab.label === activeEvent.label ? 'actived ' : 'normal'
+                        tab?.label === activeEvent.label ? 'actived ' : 'normal'
                     "
                     @click="() => (activeEvent = eventList[index])"
                 >
