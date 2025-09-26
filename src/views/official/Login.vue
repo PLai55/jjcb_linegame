@@ -155,14 +155,14 @@ onMounted(async () => {
             <transition-group
                 name="fade"
                 tag="div"
-                class="flex justify-center translate-y-18 xs:translate-y-6 h-full"
+                class="flex justify-center translate-y-18 translate-y-20 h-full min-[500px]:translate-y-6"
             >
                 <img
                     v-for="(image, index) in images"
                     :key="index"
                     :src="image"
                     alt=""
-                    class="sm:max-w-none max-w-[900px] animate-zoomInOut"
+                    class="min-[500px]:max-w-none min-[500px]:max-h-none max-w-[610px] max-h-[610px] animate-zoomInOut"
                 />
             </transition-group>
             <div

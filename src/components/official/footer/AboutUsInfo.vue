@@ -42,7 +42,7 @@ const aboutUsItems = [
 </script>
 
 <template>
-    <div
+    <!-- <div
         class="flex lg:hidden justify-center items-center flex-col relative text-left gap-y-6 py-8"
     >
         <div
@@ -55,7 +55,7 @@ const aboutUsItems = [
             </div>
             <div v-if="item.link" class="flex-1 text-sm">
                 <a :href="item.link" target="_blank">
-                    <span class="text-yellow-400">{{ item.name }}</span>
+                    <span class="text-customRed">{{ item.name }}</span>
                     <span>
                         <p>{{ item.info }}</p>
                     </span>
@@ -65,14 +65,16 @@ const aboutUsItems = [
                 </span>
             </div>
             <div v-else class="flex-1 text-sm">
-                <span class="text-yellow-400">{{ item.name }}</span>
+                <span class="text-customRed">{{ item.name }}</span>
                 <span>
                     <p>{{ item.info }}</p>
                 </span>
             </div>
         </div>
-    </div>
-    <div class="w-full hidden lg:flex justify-around items-start flex-row py-6">
+    </div> -->
+    <div
+        class="w-full flex flex-col lg:justify-between lg:flex-row py-9 justify-center align-center"
+    >
         <div
             v-for="(item, index) in aboutUsItems"
             :key="index"
@@ -85,8 +87,8 @@ const aboutUsItems = [
                     class="text-bluishPurple"
                 />
             </div>
-            <div v-if="item.link">
-                <a :href="item.link" target="_blank">
+            <div class="w-[70%] text-start">
+                <a :href="item.link" target="_blank" class="">
                     <span
                         class="text-customRed text-lg font-semibold font-stretch-90"
                     >
@@ -101,7 +103,7 @@ const aboutUsItems = [
                 </span>
             </div>
 
-            <div v-else>
+            <!-- <div v-else>
                 <span
                     class="text-customRed text-lg font-semibold font-stretch-90"
                 >
@@ -110,17 +112,18 @@ const aboutUsItems = [
                 <span>
                     <p class="text-wine-500">{{ item.info }}</p>
                 </span>
-            </div>
+            </div> -->
         </div>
     </div>
 </template>
 
 <style scoped>
 .item {
+    margin: 0 auto;
+    width: 250px;
     display: flex;
     justify-content: center;
-    text-align: left;
-
+    margin-bottom: 15px;
     .item-name {
         font-size: 14px;
         color: #fbc323;

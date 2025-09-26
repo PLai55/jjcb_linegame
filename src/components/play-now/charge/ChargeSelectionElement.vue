@@ -14,6 +14,10 @@ const customizeDisplayImage = computed(() => {
         ? firstTopupProductImage
         : props.customizePoductImage;
 });
+
+const additionalValue = (point, additionalPoint) => {
+    return `${additionalPoint / point}%`;
+};
 const props = defineProps({
     describe: String,
     amount: Number,
@@ -35,9 +39,9 @@ const props = defineProps({
 </script>
 <template>
     <div
-        class="flex justify-around items-end gap-x-3 w-full h-20 pb-10 bg-contain bg-no-repeat bg-center"
+        class="flex justify-around items-end gap-x-3 w-full h-20 pb-10 bg-contain bg-no-repeat bg-center mb-2"
         :class="
-            isPromotedProduct
+            props.isEvent
                 ? 'bg-[url(@/assets/images/play-now/store/promotion-shelf.webp)]'
                 : 'bg-[url(@/assets/images/play-now/store/store-shelf.webp)]'
         "
@@ -49,12 +53,14 @@ const props = defineProps({
             <div class="flex justify-center gap-x-1 items-center">
                 <img :src="gameCoin" />
                 <div v-if="props.isEvent" class="relative">
-                    <span
-                        class="absolute -translate-y-3 left-1/2 -translate-x-1/2 text-red-500 text-xs line-through"
-                    >
-                        100,000
+                    <span class="line-through">
+                        {{ formatWithCommas(props.point, 0) }}
                     </span>
-                    <span>{{ formatWithCommas(props.describe, 0) }}</span>
+                    <span
+                        class="absolute -translate-y-5 left-1/2 -translate-x-1/2 text-red-500 text-base"
+                    >
+                        {{ formatWithCommas(props.describe, 0) }}
+                    </span>
                 </div>
                 <span v-else>{{ formatWithCommas(props.point, 0) }}</span>
             </div>
@@ -68,10 +74,13 @@ const props = defineProps({
                 class="absolute w-full h-full object-scale-down"
             />
             <span
-                v-if="!props.isEvent"
-                class="absolute left-1/2 -translate-x-1/2 bottom-0 text-white text-shadow-md text-[14px] min-[400px]:text-[16px] min-[400px]:-bottom-1"
+                class="absolute left-1/2 -translate-x-1/2 bottom-0 text-white text-shadow-md text-[14px] min-[400px]:text-[16px] min-[400px]:-bottom-1 w-full"
             >
-                {{ formatWithCommas(props.gift_point, 0) }}
+                {{
+                    props.isEvent
+                        ? `+${additionalValue(props.amount, props.gift_point)}`
+                        : formatWithCommas(props.gift_point, 0)
+                }}
             </span>
         </div>
         <div v-else class="w-[95%] relative">
