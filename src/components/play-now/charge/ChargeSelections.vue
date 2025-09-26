@@ -1,11 +1,20 @@
 <script setup>
+import { computed, onMounted, ref } from 'vue';
 import ChargeSelectionElement from './ChargeSelectionElement.vue';
-import customedProduct from '@/assets/images/play-now/store/promoted-product-image.webp';
+// import customedProduct from '@/assets/images/play-now/store/promoted-product-image.webp';
 const props = defineProps({
     data: Array,
     hideBuyBtn: Boolean
     // selectedProduct: Object
 });
+
+const sortedPromotionProduct = computed(() =>
+    props.data.sort((a, b) => {
+        if (a.isEvent && b.isEvent) {
+            return b.amount - a.amount;
+        }
+    })
+);
 </script>
 <template>
     <div>
@@ -47,7 +56,7 @@ const props = defineProps({
         </div> -->
         <div class="scroll-bar mt-4 overflow-auto">
             <ChargeSelectionElement
-                v-for="(item, index) in data"
+                v-for="(item, index) in sortedPromotionProduct"
                 v-bind="item"
                 :hideBuyBtn="props.hideBuyBtn"
                 :style="
@@ -75,8 +84,8 @@ const props = defineProps({
 }
 
 .scroll-bar {
-    max-height: calc(100vh - 210px);
-    padding-top: 15px;
+    max-height: calc(100vh - 230px);
+    padding-top: 18px;
     padding-bottom: 15px;
     padding-right: 5px;
     mask-image: linear-gradient(
