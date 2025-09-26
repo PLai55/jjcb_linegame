@@ -6,15 +6,20 @@ import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import { formatWithCommas } from '@/utils/common';
 import { joinClub } from '@/api/club';
 import constant from '@/utils/constant';
+import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
+import { onBeforeUnmount } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 const props = defineProps({
     clubInfo: {
         type: Object
     },
     hasClub: Boolean
 });
-
+const { updateUserInformation } = useUserInfoStore();
+const { hasClub } = storeToRefs(useUserInfoStore());
 const { showReminder } = useReminderPopup();
-const emit = defineEmits(['refresh', 'close']);
+const emit = defineEmits(['refresh', 'close', 'getActivedTab']);
 const isOpen = defineModel();
 
 const handleJoinClub = async () => {
@@ -25,6 +30,12 @@ const handleJoinClub = async () => {
         const res = await joinClub(payload);
         const { code } = res.data;
         if (code === constant.ResponseCode.Success) {
+            await updateUserInformation();
+            if (hasClub.value) {
+                await showReminder('已成功加入公會');
+                emit('close');
+                return;
+            }
             await showReminder('已申請加入公會');
             emit('close');
         } else if (code === constant.ResponseCode.ErrorCodeJoinClubFail) {

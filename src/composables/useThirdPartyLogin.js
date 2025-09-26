@@ -19,7 +19,6 @@ import { useRoute } from 'vue-router';
 import { ref } from 'vue';
 
 export function useThirdPartyLogin() {
-    const route = useRoute();
     const uStore = useUserInfoStore();
     const isMobile = getUserDevice() === 'mobile';
 
@@ -118,6 +117,7 @@ export function useThirdPartyLogin() {
     };
 
     const handleLineCallback = async () => {
+        const route = useRoute();
         const params = new URLSearchParams(window.location.search);
         const code = params.get('code');
         if (!code) {

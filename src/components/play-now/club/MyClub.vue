@@ -8,6 +8,7 @@ import constant from '@/utils/constant';
 import { Files, Share2 } from 'lucide-vue-next';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import LeaveOrDisbandClubPopup from '../popup/club/LeaveOrDisbandClubPopup.vue';
+import clubDefaultImage from '@/assets/images/play-now/club-default-image.webp';
 import {
     computed,
     defineAsyncComponent,
@@ -28,6 +29,8 @@ import ClubInfo from './ClubInfo.vue';
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import { storeToRefs } from 'pinia';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import { resolve } from 'vue-carousel-3d';
+import { isValid } from 'date-fns';
 
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
@@ -135,6 +138,20 @@ const getInfo = async () => {
     }
 };
 
+// 檢查圖片url是否有效
+const checkImageUrl = (url) => {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+            resolve(true); // 返回true表示有效
+        };
+        img.onerror = () => {
+            resolve(false); // 返回false表示无效
+        };
+        img.src = url;
+    });
+};
+
 const openDonate = () => {
     openPopup(ClubDonatePopup, {
         cashbox: clubInfo.cahbox,
@@ -195,6 +212,13 @@ onMounted(async () => {
     if (hasClub.value) {
         await getInfo();
     }
+    checkImageUrl(clubInfo.image).then((isValid) => {
+        if (isValid) {
+            return;
+        } else {
+            clubInfo.image = clubDefaultImage;
+        }
+    });
     emit('componentLoaded');
 });
 </script>
@@ -267,6 +291,7 @@ onMounted(async () => {
                         }}
                     </p>
                     <button
+                        v-if="clubInfo.is_leader"
                         class="club-btn-primary club-btn absolute top-1/2 right-[15px] -translate-y-[50%]"
                         @click="openEdit"
                     >
