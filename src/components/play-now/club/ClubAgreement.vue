@@ -3,11 +3,13 @@ import { agreerights } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
 import { defineAsyncComponent, inject, markRaw, ref } from 'vue';
 
 const popupManager = inject('popupManager');
-const { navigateToPage } = popupManager;
+const { navigateToPage, setReturnable } = popupManager;
 const userInfoStore = useUserInfoStore();
+const { hasClub } = storeToRefs(useUserInfoStore());
 const agreed = ref(false);
 
 const agreebtn = async () => {
@@ -27,9 +29,10 @@ const agreebtn = async () => {
                 )
             ),
             title: ['我的公會', '全部公會', '公會說明'],
-            defaultActiveIndex: 1,
+            defaultActiveIndex: hasClub.value ? 0 : 1,
             vip: 0
         });
+        setReturnable(false);
     } catch (error) {
         console.error('俱樂部權益送出失敗', error);
     } finally {

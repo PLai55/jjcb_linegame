@@ -267,6 +267,7 @@ onMounted(async () => {
                         }}
                     </p>
                     <button
+                        v-if="clubInfo.is_leader"
                         class="club-btn-primary club-btn absolute top-1/2 right-[15px] -translate-y-[50%]"
                         @click="openEdit"
                     >
