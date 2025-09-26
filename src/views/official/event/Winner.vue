@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+import { formatWithCommas } from '@/utils/common';
+</script>
 <template>
     <section class="w-full bg-white rounded-[20px] p-5 max-w-[1200px] mx-auto">
         <div class="flex flex-col gap-y-2 justify-center text-[#333333]">
@@ -22,7 +24,7 @@
                         <br />
                         百家樂
                     </td>
-                    <td rowspan="4">300</td>
+                    <td rowspan="4">{{ formatWithCommas(3000, 0) }}</td>
                     <td>5</td>
                     <td>888</td>
                 </tr>
@@ -55,7 +57,31 @@
                         此優惠僅僅計算百家樂遊戲中在同一桌的「莊」/「閒」玩法，如果投注百家樂遊戲的其它玩法無論輸贏，連勝將無效，並重新計算。
                     </li>
                     <li class="list-decimal">
-                        會員需在連勝當天12小時內主動向客服申請，申請方式可洽LINE官方、FB粉絲團、IG社群私訊，逾期視同放棄活動資格。
+                        會員需在連勝當天12小時內主動向客服申請，申請方式可洽
+                        <a
+                            href="https://lin.ee/kotW071"
+                            target="_blank"
+                            class="text-[#0000FF]"
+                        >
+                            LINE官方
+                        </a>
+                        、
+                        <a
+                            href="https://www.facebook.com/goldent9453/"
+                            target="_blank"
+                            class="text-[#0000FF]"
+                        >
+                            FB粉絲團
+                        </a>
+                        、
+                        <a
+                            href="https://www.instagram.com/goldent9453/"
+                            target="_blank"
+                            class="text-[#0000FF]"
+                        >
+                            IG社群
+                        </a>
+                        私訊，逾期視同放棄活動資格。
                     </li>
                     <li class="list-decimal">
                         5. 遊戲過程中如出現和局，無須重新計算連勝次數。
