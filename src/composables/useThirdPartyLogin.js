@@ -35,9 +35,9 @@ export function useThirdPartyLogin() {
 
     // 共用的追蹤事件處理
     const trackEvents = async (userProfile, isNew, utmParams) => {
-        // if (!import.meta.env.PROD) return;
+        if (!import.meta.env.PROD) return;
 
-        const userId = userProfile.userId || userProfile.id;
+        // const userId = userProfile.userId || userProfile.id;
 
         // if (import.meta.env.PROD) {
         //     // 登入追蹤
