@@ -129,6 +129,14 @@ const handleResetADStatus = () => {
     }
 };
 
+async function connectToChat() {
+    try {
+        await chatStore.restart(3);
+    } catch (err) {
+        console.error(err);
+    }
+}
+
 const searchContentHeight = computed(() => {
     // SearchBar高度 + header高度 + 底部按鈕安全區域
     const searchBarHeight = 160; // SearchBar組件高度
