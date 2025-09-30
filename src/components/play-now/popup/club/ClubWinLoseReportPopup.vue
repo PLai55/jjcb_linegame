@@ -6,11 +6,10 @@ import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { formatWithCommas } from '@/utils/common';
 import { checkDate } from '@/utils/time';
-import { endOfDay, format, startOfDay, addHours } from 'date-fns';
+import { endOfDay, format, startOfDay } from 'date-fns';
 import { X } from 'lucide-vue-next';
-import { computed, onMounted, ref, watch, defineModel } from 'vue';
+import { computed, ref, watch } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
-import { title } from 'vue-carousel-3d';
 
 const props = defineProps({
     clubInfo: {
@@ -23,8 +22,9 @@ const { showReminder } = useReminderPopup();
 const tableTh = ['會員暱稱', '押注金額', '輸贏金額', '打賞金額'];
 const subTableTh = ['公會名', '輸贏金額', '打賞金額'];
 
-const startTime = ref(new Date());
-const endTime = ref(new Date());
+// 預設當天開始與結束
+const startTime = ref(startOfDay(new Date()));
+const endTime = ref(endOfDay(new Date()));
 const activeTab = ref(1);
 const nicknameInput = ref('');
 const clubNameInput = ref('');
