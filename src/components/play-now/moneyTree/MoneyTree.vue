@@ -5,6 +5,12 @@ import { computed, reactive, ref, watch } from 'vue';
 import { Vue3Lottie } from 'vue3-lottie';
 import giftOpen from '@/assets/data/giftOpen.json';
 import { useCountdown } from '@/composables/useCountdown';
+import {
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 const emit = defineEmits(['receive', 'afterLeave', 'close']);
 const props = defineProps({
     reminderTime: Number
@@ -49,10 +55,12 @@ const isSelectGift = computed(() =>
 );
 
 function playAnimation() {
+    setSound(normalBtnSound, isSoundsOpen);
     bgShow.value = true;
 }
 
 function selectGift() {
+    setSound(isSelect.value ? normalBtnSound : closeSound, isSoundsOpen);
     if (!bgShow.value) return;
     // 隱藏禮物圖片
     giftImages.forEach((img) => {

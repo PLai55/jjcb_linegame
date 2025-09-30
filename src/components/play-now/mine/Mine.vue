@@ -1,7 +1,12 @@
 <script setup>
 import { onMounted, ref, watch, nextTick } from 'vue';
 // Router & Methods
-import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
+import {
+    isSoundsOpen,
+    normalBtnSound,
+    setSound,
+    subMenuBtnSound
+} from '@/utils/soundsManager';
 
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import PersonInfo from '@/components/play-now/mine/PersonInfo.vue';
@@ -75,6 +80,7 @@ const register = (tabNumber) => {
 };
 
 const logout = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     await showReminder('確定要登出嗎', {
         showCancel: true
     }).then(async () => {

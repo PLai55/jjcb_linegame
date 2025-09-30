@@ -11,6 +11,7 @@ import { zhTW } from 'date-fns/locale';
 import { computed, onMounted, ref, watch } from 'vue';
 import Datepicker from 'vue3-datepicker';
 import Dropdown from '../other/Dropdown.vue';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 
 const locale = { zhTW };
 
@@ -54,6 +55,10 @@ const searchList = ref([]);
 const totalWinAmount = ref(0);
 const totalFreeWinAmount = ref(0);
 
+const handleSearch = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
+    await getGameLog();
+};
 const getGameLog = async () => {
     if (!checkDate()) {
         return;
@@ -186,7 +191,7 @@ onMounted(async () => {
                         :text="`搜尋`"
                         :color="`newLightGreen`"
                         :is-border-exist="true"
-                        :btnFn="getGameLog"
+                        :btnFn="handleSearch"
                     />
                 </div>
             </div>

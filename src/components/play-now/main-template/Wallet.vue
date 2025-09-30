@@ -6,7 +6,7 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import { onActivated, onMounted, ref, useTemplateRef } from 'vue';
 import FortuneGoldPopup from '../popup/FortuneGoldPopup.vue';
-
+import { setSound, alertSound, isSoundsOpen } from '@/utils/soundsManager';
 const props = defineProps({
     amountPay: {
         type: Number,
@@ -34,6 +34,11 @@ const showRefreshToast = () => {
     setTimeout(() => {
         showRefreshTip.value = false;
     }, 3000); // 顯示 3 秒
+};
+
+const handleRefreshCoin = async () => {
+    setSound(alertSound, isSoundsOpen);
+    await refreshCoin();
 };
 
 const refreshCoin = async () => {
@@ -114,7 +119,7 @@ onActivated(() => {
             alt="刷新錢包"
             ref="refreshButton"
             class="w-6 h-6 cursor-pointer"
-            @click="refreshCoin"
+            @click="handleRefreshCoin"
         />
 
         <!-- Refresh Tip Toast -->

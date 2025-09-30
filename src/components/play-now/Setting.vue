@@ -23,7 +23,7 @@ const { navigateToPage, setReturnable } = popupManager;
 const appVersion = import.meta.env.VITE_APP_VERSION;
 const logoutBtnOutAnimate = ref(false);
 
-const emit = defineEmits(['openPopupMidair']);
+const emit = defineEmits(['openPopupMidair', 'close']);
 const { handleLogout } = useThirdPartyLogin();
 const { showReminder } = useReminderPopup();
 const chatStore = useChatServiceStore();
@@ -33,6 +33,7 @@ const logout = async () => {
     }).then(async () => {
         logoutBtnOutAnimate.value = true;
         chatStore.stop();
+        emit('close');
         await handleLogout();
     });
 };

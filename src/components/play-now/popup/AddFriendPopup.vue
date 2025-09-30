@@ -8,6 +8,7 @@ import { ref, watch } from 'vue';
 import constant from '@/utils/constant';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 
 const props = defineProps({
     searchUserName: String
@@ -29,6 +30,7 @@ const errorMsg = ref('');
 const searchList = ref([]);
 
 async function searchUser() {
+    setSound(normalBtnSound, isSoundsOpen);
     if (!searchName.value) {
         errorMsg.value = '請輸入暱稱';
         return;
@@ -145,7 +147,11 @@ watch(
                                 text="加入好友"
                                 :is-border-exist="true"
                                 @click="addFriend(u)"
-                                :btn-fn="() => {}"
+                                :btn-fn="
+                                    () => {
+                                        setSound(normalBtnSound, isSoundsOpen);
+                                    }
+                                "
                             />
                         </div>
                     </div>

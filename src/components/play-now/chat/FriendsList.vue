@@ -19,6 +19,13 @@ import {
 } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
+import {
+    alertSound,
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const { getAvatar } = useAvatarStore();
 
@@ -49,6 +56,7 @@ const showFriendRequst = ref(false);
 const isLastFriend = ref(false);
 
 const toggleFriendRequst = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     showFriendRequst.value = !showFriendRequst.value;
 };
 
@@ -103,6 +111,11 @@ const startPrivateChat = async (friend) => {
     } catch (error) {
         console.error('發送訊息 錯誤：', error);
     }
+};
+
+const handleRemoveFriend = async (friend) => {
+    setSound(closeSound, isSoundsOpen);
+    await removeFriend(friend);
 };
 
 const showUserOptions = (id) => {
@@ -160,7 +173,12 @@ onMounted(async () => {
                 text="加好友"
                 :is-border-exist="true"
                 :is-platinum-Btn="false"
-                :btn-fn="() => openPopup(AddFriendPopup)"
+                :btn-fn="
+                    () => {
+                        setSound(alertSound, isSoundsOpen);
+                        openPopup(AddFriendPopup);
+                    }
+                "
             />
         </div>
 
@@ -215,15 +233,20 @@ onMounted(async () => {
                         >
                             <button
                                 type="button"
-                                class="bg-gradient-to-b from-[#05B974] to-[#00894E] text-white w-[70px] h-[38px] rounded-[100px] text-[14px]"
-                                @click="confrimFriend(friend)"
+                                class="bg-gradient-to-b from-[#05B974] to-[#00894E] text-white w-[70px] h-[38px] rounded-[100px] text-[14px] club-btn-confirm"
+                                @click="
+                                    () => {
+                                        setSound(alertSound, isSoundsOpen);
+                                        confrimFriend(friend);
+                                    }
+                                "
                             >
                                 確認
                             </button>
                             <button
                                 type="button"
-                                class="bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] text-whitep w-[70px] h-[38px] rounded-[100px] text-[14px]"
-                                @click="removeFriend(friend)"
+                                class="bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] text-whitep w-[70px] h-[38px] rounded-[100px] text-[14px] club-btn-delete"
+                                @click="handleRemoveFriend(friend)"
                             >
                                 刪除
                             </button>
@@ -307,7 +330,12 @@ onMounted(async () => {
                         <button
                             class="ml-auto bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] w-[70px] h-[38px] rounded-[100px] text-white text-[14px]"
                             type="button"
-                            @click.stop="removeFriend(friend)"
+                            @click.stop="
+                                () => {
+                                    setSound(closeSound, isSoundsOpen);
+                                    removeFriend(friend);
+                                }
+                            "
                         >
                             刪除
                         </button>

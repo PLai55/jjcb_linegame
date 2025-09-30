@@ -51,10 +51,8 @@ const confirm = () => {
                     :text="cancelText"
                     :btn-fn="
                         () => {
-                            setSound(
-                                closeSound,
-                                isSoundsOpen
-                            )((isOpen = false));
+                            setSound(closeSound, isSoundsOpen);
+                            isOpen = false;
                         }
                     "
                 />

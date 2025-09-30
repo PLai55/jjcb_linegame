@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
+import { setSound, normalBtnSound, isSoundsOpen } from '@/utils/soundsManager';
 
 const btnClickOutAnimate = ref(false);
 const props = defineProps({

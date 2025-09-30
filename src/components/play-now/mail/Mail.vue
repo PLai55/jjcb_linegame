@@ -13,6 +13,12 @@ import constant from '@/utils/constant';
 import { format } from 'date-fns';
 import { onMounted, reactive, ref, watch } from 'vue';
 import MailItem from './MailItem.vue';
+import {
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 defineProps({
     activeTabProp: Number,
@@ -45,6 +51,7 @@ const pageInfo = reactive({
 });
 
 async function confimrDeleteAll() {
+    setSound(closeSound, isSoundsOpen);
     try {
         await showReminder('確定要刪除所有已讀信件？').then(async () => {
             showLoading();
@@ -69,6 +76,7 @@ async function confimrDeleteAll() {
 }
 
 async function confirmReceiveAll() {
+    setSound(normalBtnSound, isSoundsOpen);
     try {
         await showReminder('確定要領取所有信件？').then(async () => {
             showLoading();
@@ -111,6 +119,7 @@ function handleReceiveRewards(rewards) {
 }
 
 function openMail(id) {
+    setSound(normalBtnSound, isSoundsOpen);
     handleMailId.value = id;
     isShowMailContent.value = true;
 }

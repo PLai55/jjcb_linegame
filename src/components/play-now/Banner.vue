@@ -2,6 +2,12 @@
 import { eventList } from '@/api/event';
 import { list } from '@/api/newsticker';
 import constant from '@/utils/constant';
+import {
+    alertSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 import { isAfter, parseISO } from 'date-fns';
 import { ChevronLeft, ChevronRight, Volume2 } from 'lucide-vue-next';
 import { nextTick, onMounted, ref } from 'vue';
@@ -80,7 +86,15 @@ onMounted(async () => {
     <div id="banner" class="w-full h-fit">
         <Carousel :autoplay="3000" :wrap-around="true">
             <Slide v-for="(banner, index) in banners" :key="`banner__${index}`">
-                <a :href="banner.event_link" target="_blank">
+                <a
+                    :href="banner.event_link"
+                    target="_blank"
+                    @click="
+                        () => {
+                            setSound(alertSound, isSoundsOpen);
+                        }
+                    "
+                >
                     <img :src="banner.event_pic" alt="" />
                 </a>
             </Slide>
@@ -88,12 +102,26 @@ onMounted(async () => {
             <template #addons>
                 <Navigation>
                     <template #prev>
-                        <button class="custom-prev-btn">
+                        <button
+                            class="custom-prev-btn"
+                            @click="
+                                () => {
+                                    setSound(normalBtnSound, isSoundsOpen);
+                                }
+                            "
+                        >
                             <ChevronLeft class="text-white" :size="64" />
                         </button>
                     </template>
                     <template #next>
-                        <button class="custom-next-btn">
+                        <button
+                            class="custom-next-btn"
+                            @click="
+                                () => {
+                                    setSound(normalBtnSound, isSoundsOpen);
+                                }
+                            "
+                        >
                             <ChevronRight class="text-white" :size="64" />
                         </button>
                     </template>

@@ -3,6 +3,7 @@ import { agreerights } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 import { defineAsyncComponent, inject, markRaw, ref } from 'vue';
 
 const popupManager = inject('popupManager');
@@ -11,6 +12,7 @@ const userInfoStore = useUserInfoStore();
 const agreed = ref(false);
 
 const agreebtn = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (!agreed.value) {
         return;
     }

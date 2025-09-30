@@ -11,6 +11,12 @@ import { format } from 'date-fns';
 import { useMailUtils } from '@/composables/useMailUtils';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import {
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const props = defineProps({
     mailId: {
@@ -74,6 +80,7 @@ function formattedContent(content) {
 }
 
 async function confirmDelete() {
+    setSound(closeSound, isSoundsOpen);
     try {
         await showReminder('確定要刪除信件？', {
             showCancel: true
@@ -115,6 +122,7 @@ async function readMail() {
 }
 
 async function confirmReceiveAttcheds() {
+    setSound(normalBtnSound, isSoundsOpen);
     try {
         showLoading();
         const result = await read({

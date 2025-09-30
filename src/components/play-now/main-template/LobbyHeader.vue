@@ -9,7 +9,8 @@ import { BGMPlay, BGMStop, isBGMPlaying } from '@/utils/bgmManager';
 import {
     defaultInit,
     isSoundsOpen,
-    normalBtnSound
+    normalBtnSound,
+    setSound
 } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
 import {
@@ -83,6 +84,7 @@ function openTopup() {
 }
 
 const openSetting = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     popupManager.openPopup({
         content: markRaw(
             defineAsyncComponent(
@@ -95,6 +97,7 @@ const openSetting = () => {
 };
 
 const openVIP = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     popupManager.openPopupMidair(
         'VIP',
         defineAsyncComponent(
