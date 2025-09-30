@@ -209,6 +209,8 @@ const openLeaveOrDisbandClub = (action) => {
 };
 
 onMounted(async () => {
+    // 確保pageStack大於2時，我的公會無法返回公會權益頁面
+    setReturnable(false);
     if (hasClub.value) {
         await getInfo();
     }
