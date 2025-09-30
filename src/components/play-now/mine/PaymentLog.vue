@@ -69,7 +69,6 @@ const searchPaymentLog = async () => {
         });
 
         if (response.data.code === 0) {
-            console.log(response.data.data);
             searchList.value = response.data.data.sort(
                 (a, b) => new Date(b.createdtime) - new Date(a.createdtime)
             );

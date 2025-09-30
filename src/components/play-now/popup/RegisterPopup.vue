@@ -67,8 +67,6 @@ const RegisterForm = () => {
             password: password.value,
             phone: phone.value
         };
-
-        console.log('formData', formData);
     }
 
     return isValid;

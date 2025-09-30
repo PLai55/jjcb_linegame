@@ -1,7 +1,6 @@
 let playNowWindow = null;
 export const openPlayNow = () => {
     const isMobile = getUserDevice() === 'mobile';
-    console.log(isMobile);
     // 取得全部 utm 資料
     const utmParams = {
         utm_source: sessionStorage.getItem('utm_source'),
@@ -30,7 +29,6 @@ export const openPlayNow = () => {
     const left = (screen.width - windowWidth) / 2;
     const options = `menubar=1,resizable=1,width=${windowWidth},height=${windowHeight},top=0,left=${left}`;
 
-    console.log(url);
     if (playNowWindow && !playNowWindow.closed) {
         // 如果視窗存在，直接聚焦
         playNowWindow.focus();
