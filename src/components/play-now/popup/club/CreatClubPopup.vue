@@ -73,6 +73,11 @@ const CheckRequirements = async (newClubName) => {
         resetInputValue();
         return;
     }
+    if (/\s/.test(newClubName)) {
+        await showReminder('公會名稱不可以出現空白字元');
+        resetInputValue();
+        return;
+    }
     // check input value length
     if (newClubName.length < 2 || newClubName.length > 8) {
         await showReminder('公會名稱需要2~8字元之間');
