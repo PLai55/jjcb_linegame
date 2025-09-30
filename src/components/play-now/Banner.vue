@@ -186,7 +186,8 @@ onMounted(async () => {
 .volume {
     color: #ffffff;
     filter: drop-shadow(1px 1px 1px #000000);
-    width: 70px;
+    width: 35px;
+    min-width: 35px;
 }
 
 /* 單個文字區塊 */
