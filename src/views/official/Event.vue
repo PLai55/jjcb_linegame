@@ -19,7 +19,7 @@ const eventList = [
     },
     {
         label: '您生日我送錢',
-        name: 'birthday_package',
+        name: 'birth_day_package',
         path: '/event/birth_day_package'
     }
 ];
@@ -28,7 +28,7 @@ const router = useRouter();
 const route = useRoute();
 const { isLoggin } = storeToRefs(useUserInfoStore());
 const { fetchAvatarList } = useAvatarStore();
-const activeEvent = ref(eventList[0]);
+const activeEvent = ref(null);
 
 watch(
     () => activeEvent.value,
@@ -39,19 +39,23 @@ watch(
     { immediate: true }
 );
 
+const setActivedEvent = (currentPath) => {
+    const pathSegments = currentPath.split('/');
+
+    if (pathSegments.length > 2) {
+        const eventName = pathSegments[2];
+        const event = eventList.find((event) => event.name === eventName);
+
+        if (event && event !== activeEvent.value) {
+            activeEvent.value = event;
+        }
+    }
+};
+
 watch(
     () => route.path,
     (newPath, oldPath) => {
-        const pathSegments = newPath.split('/');
-
-        if (pathSegments.length > 2) {
-            const eventName = pathSegments[2];
-            const event = eventList.find((event) => event.name === eventName);
-
-            if (event && event !== activeEvent.value) {
-                activeEvent.value = event;
-            }
-        }
+        setActivedEvent(newPath);
     },
     { immediate: true }
 );
