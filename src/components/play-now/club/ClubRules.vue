@@ -180,7 +180,7 @@ import Divider from '@/components/play-now/Divider.vue';
                     </tr>
                     <tr class="border-b text-gray-800">
                         <td class="border text-sm p-1">8</td>
-                        <td class="border text-sm p-1">100人</td>
+                        <td class="border text-sm p-1">350人</td>
                         <td class="border text-sm p-1">累積達6000萬以上</td>
                     </tr>
                     <tr class="border-b text-gray-800">
