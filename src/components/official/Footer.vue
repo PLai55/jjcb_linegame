@@ -13,7 +13,9 @@ import CopyRightInfo from './footer/CopyRightInfo.vue';
                 alt=""
                 class="w-full"
             />
-            <div class="w-1/3 lg:w-[300px] absolute -top-20 -left-12">
+            <div
+                class="w-1/3 lg:w-[300px] absolute min-[1450px]:-top-20 -left-12 -top-[49px]"
+            >
                 <img src="@/assets/images/official/floating_04.webp" alt="" />
             </div>
         </div>

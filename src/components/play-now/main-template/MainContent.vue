@@ -93,7 +93,7 @@ const getADInfo = async () => {
         const result = await ADInfo();
         const { code, data } = result.data;
         if (code === constant.ResponseCode.Success) {
-            if (data.length === 0) {
+            if (data?.length === 0 || !data) {
                 return;
             } else {
                 // 排序 & 過濾未開始或是已結束的活動
@@ -117,18 +117,7 @@ const getADInfo = async () => {
     }
 };
 
-const searchContentHeight = computed(() => {
-    // SearchBar高度 + header高度 + 底部按鈕安全區域
-    const searchBarHeight = 160; // SearchBar組件高度
-    const bottomSafeArea = 70; // 底部按鈕安全區域
-    const hasNoResult = !searchState.hasResults;
-
-    if (hasNoResult) {
-        return searchBarHeight + bottomSafeArea + 30; // 270px
-    }
-    return searchBarHeight + bottomSafeArea; // 240px
-});
-
+// 確認蓋板廣告狀態是否存入localStorage與確認本日不要再出現日期是否過期
 const handleResetADStatus = () => {
     const ADInfo = JSON.parse(localStorage.getItem('noShowAD'));
     if (!localStorage.getItem('noShowAD')) {
@@ -140,6 +129,17 @@ const handleResetADStatus = () => {
     }
 };
 
+const searchContentHeight = computed(() => {
+    // SearchBar高度 + header高度 + 底部按鈕安全區域
+    const searchBarHeight = 160; // SearchBar組件高度
+    const bottomSafeArea = 70; // 底部按鈕安全區域
+    const hasNoResult = !searchState.hasResults;
+
+    if (hasNoResult) {
+        return searchBarHeight + bottomSafeArea + 30; // 270px
+    }
+    return searchBarHeight + bottomSafeArea; // 240px
+});
 let favoriteGameList = [];
 const favoriteCount = ref(0);
 
@@ -170,6 +170,8 @@ const handleScrollToTop = () => {
 
 onMounted(async () => {
     const isNewRegister = await initialize();
+    handleResetADStatus();
+    await getADInfo();
 
     await nextTick();
     if (document.querySelector('.header-logo')) {
@@ -182,8 +184,6 @@ onMounted(async () => {
     if (searchAreaRef.value) {
         searchAreaRef.value.addEventListener('scroll', handleScroll);
     }
-    await getADInfo();
-    handleResetADStatus();
 
     // 廣告 + 新手禮包
     if (!noShowAD.value && ADs.value.length !== 0) {
