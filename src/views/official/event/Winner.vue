@@ -10,30 +10,34 @@ import { formatWithCommas } from '@/utils/common';
         </div>
         <div class="w-full py-5 px-0 min-[600px]:px-16">
             <table class="mx-auto w-full">
-                <tr>
-                    <th>指定類別</th>
-                    <th>單筆最低投注</th>
-                    <th>連勝場數</th>
-                    <th>獎金</th>
-                </tr>
-                <tr>
-                    <td rowspan="4">百家樂</td>
-                    <td rowspan="4">{{ formatWithCommas(3000, 0) }}</td>
-                    <td>5</td>
-                    <td>888</td>
-                </tr>
-                <tr>
-                    <td>8</td>
-                    <td>5888</td>
-                </tr>
-                <tr>
-                    <td>10</td>
-                    <td>8888</td>
-                </tr>
-                <tr>
-                    <td>15</td>
-                    <td>88888</td>
-                </tr>
+                <thead>
+                    <tr>
+                        <th>指定類別</th>
+                        <th>單筆最低投注</th>
+                        <th>連勝場數</th>
+                        <th>獎金</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4">百家樂</td>
+                        <td rowspan="4">{{ formatWithCommas(3000, 0) }}</td>
+                        <td>5</td>
+                        <td>888</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>5888</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>8888</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>88888</td>
+                    </tr>
+                </tbody>
             </table>
         </div>
 
