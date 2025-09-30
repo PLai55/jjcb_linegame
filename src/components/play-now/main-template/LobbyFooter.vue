@@ -23,7 +23,9 @@ const { hasNewGfit, hasClubRights, hasClub } = storeToRefs(useUserInfoStore());
 
 // 使用統一的 popup 管理
 const popupManager = inject('popupManager');
+const { setReturnable } = popupManager;
 const clubItem = computed(() => {
+    setReturnable(false);
     // 若已勾選公會同意後直接進入公會
     if (hasClubRights.value) {
         return {
