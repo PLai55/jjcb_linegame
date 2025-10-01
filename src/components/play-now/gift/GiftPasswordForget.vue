@@ -43,7 +43,6 @@ const startCountdown = () => {
 };
 
 const sendVerificationCode = async () => {
-    setSound(normalBtnSound, isSoundsOpen);
     if (newPassword.value === '') {
         await showReminder('請輸入新密碼');
         return;
@@ -86,7 +85,7 @@ watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
         passwordError.value = '密碼不一致';
         isValid.value = false;
     } else {
-        passwordError.value = true; // 驗證通過
+        passwordError.value = ''; // 驗證通過
         isValid.value = true;
     }
 });

@@ -9,6 +9,7 @@ import { formatWithCommas, getVIPImage } from '@/utils/common';
 import { storeToRefs } from 'pinia';
 import { computed, defineAsyncComponent, inject, markRaw } from 'vue';
 import AddFriendPopup from '../popup/AddFriendPopup.vue';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 
 const icons = import.meta.glob('@/assets/images/play-now/icon_top*.webp', {
     eager: true,
@@ -73,6 +74,7 @@ const otherList = computed(() => {
 });
 
 async function handleClick(player) {
+    setSound(normalBtnSound, isSoundsOpen);
     if (player.name === officialProfile.value.nickName) {
         return;
     }

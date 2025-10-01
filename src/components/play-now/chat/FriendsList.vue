@@ -118,6 +118,11 @@ const handleRemoveFriend = async (friend) => {
     await removeFriend(friend);
 };
 
+const handleConfrimFriend = async (friend) => {
+    setSound(alertSound, isSoundsOpen);
+    await confrimFriend(friend);
+};
+
 const showUserOptions = (id) => {
     activeIndex.value = id;
     showPopupMenu.value = true;
@@ -173,9 +178,9 @@ onMounted(async () => {
                 text="加好友"
                 :is-border-exist="true"
                 :is-platinum-Btn="false"
+                :sound-type="alertSound"
                 :btn-fn="
                     () => {
-                        setSound(alertSound, isSoundsOpen);
                         openPopup(AddFriendPopup);
                     }
                 "
@@ -234,12 +239,7 @@ onMounted(async () => {
                             <button
                                 type="button"
                                 class="bg-gradient-to-b from-[#05B974] to-[#00894E] text-white w-[70px] h-[38px] rounded-[100px] text-[14px] club-btn-confirm"
-                                @click="
-                                    () => {
-                                        setSound(alertSound, isSoundsOpen);
-                                        confrimFriend(friend);
-                                    }
-                                "
+                                @click="handleConfrimFriend(friend)"
                             >
                                 確認
                             </button>
@@ -330,12 +330,7 @@ onMounted(async () => {
                         <button
                             class="ml-auto bg-gradient-to-b from-[#FE9A9A] to-[#E23B3E] w-[70px] h-[38px] rounded-[100px] text-white text-[14px]"
                             type="button"
-                            @click.stop="
-                                () => {
-                                    setSound(closeSound, isSoundsOpen);
-                                    removeFriend(friend);
-                                }
-                            "
+                            @click.stop="handleRemoveFriend(friend)"
                         >
                             刪除
                         </button>

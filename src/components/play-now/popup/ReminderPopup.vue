@@ -22,9 +22,7 @@ const emit = defineEmits(['confirm', 'cancel']);
 const isOpen = defineModel();
 
 const confirm = () => {
-    setSound(normalBtnSound, isSoundsOpen);
     isOpen.value = false;
-    setSound(normalBtnSound, isSoundsOpen);
     emit('confirm');
 };
 </script>
@@ -48,10 +46,10 @@ const confirm = () => {
                     size="small"
                     :color="'newRed'"
                     :is-border-exist="true"
+                    :sound-type="closeSound"
                     :text="cancelText"
                     :btn-fn="
                         () => {
-                            setSound(closeSound, isSoundsOpen);
                             isOpen = false;
                         }
                     "

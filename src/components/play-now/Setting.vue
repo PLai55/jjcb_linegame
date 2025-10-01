@@ -6,7 +6,7 @@ import { useLocalStorage } from '@/composables/useLocalStorage';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { BGMPlay, BGMStop } from '@/utils/bgmManager';
-import { isSoundsOpen } from '@/utils/soundsManager';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 import { ChevronDown, ChevronRight } from 'lucide-vue-next';
 import { useChatServiceStore } from '@/stores/chatServiceStore';
 import {
@@ -41,6 +41,7 @@ const logout = async () => {
 const isSoundSettingsOpen = ref(false);
 const isBGMOpen = ref(false);
 const toggleSoundSettings = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     isSoundSettingsOpen.value = !isSoundSettingsOpen.value;
 };
 
@@ -63,6 +64,7 @@ const openGameRule = () => {
 };
 
 const openGiftCode = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     navigateToPage({
         content: markRaw(
             defineAsyncComponent(
@@ -76,6 +78,7 @@ const openGiftCode = () => {
 
 watch(isBGMOpen, (newVal) => {
     useLocalStorage.write('is_bgm_playing', newVal);
+    setSound(normalBtnSound, isSoundsOpen);
     if (newVal) {
         // 背景音樂播放
         BGMPlay();
@@ -84,6 +87,13 @@ watch(isBGMOpen, (newVal) => {
         BGMStop();
     }
 });
+
+watch(
+    () => isSoundsOpen.value,
+    () => {
+        setSound(normalBtnSound, isSoundsOpen);
+    }
+);
 
 onMounted(() => {
     if (localStorage.getItem('is_bgm_playing') === null) {

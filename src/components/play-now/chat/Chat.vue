@@ -8,6 +8,12 @@ import { defineAsyncComponent, onMounted, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { useFriendStore } from '@/stores/useFriendStore';
+import {
+    isSoundsOpen,
+    normalBtnSound,
+    setSound,
+    subMenuBtnSound
+} from '@/utils/soundsManager';
 const props = defineProps({
     navigateToPage: Function,
     setReturnable: Function,
@@ -32,7 +38,13 @@ const startPrivateChat = (user) => {
     activeTab.value = 1; // 切換到私訊頁
 };
 
+const handleChangeTab = (index) => {
+    setSound(subMenuBtnSound, isSoundsOpen);
+    activeTab.value = index;
+};
+
 async function connectToChat() {
+    setSound(normalBtnSound, isSoundsOpen);
     showLoading();
     try {
         await chatStore.restart(3);
@@ -61,7 +73,7 @@ onMounted(() => {
                 :key="index"
                 :class="{ active: activeTab === index }"
                 class="tab_button"
-                @click="activeTab = index"
+                @click="handleChangeTab(index)"
             >
                 {{ tab }}
                 <NotificationDot

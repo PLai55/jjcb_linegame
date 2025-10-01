@@ -79,8 +79,12 @@ const isBindPhone = computed(
     () => uStore.officialProfile.vip >= 1 && uStore.officialProfile.phone !== ''
 );
 
-const openGiftDescription = () => {
+const toggleSendGiftList = () => {
     setSound(normalBtnSound, isSoundsOpen);
+    isShowFriendList.value = !isShowFriendList.value;
+};
+
+const openGiftDescription = () => {
     emit(
         'openPopupMidair',
         '贈禮說明',
@@ -91,7 +95,6 @@ const openGiftDescription = () => {
 
 // 贈禮密碼設定
 const openGiftPwdView = () => {
-    setSound(normalBtnSound, isSoundsOpen);
     if (uStore.officialProfile.giftStatus === constant.GiftStatus.enabled) {
         // 有設定過贈禮密碼
         openResetGiftPassword();
@@ -133,7 +136,6 @@ const openVipInfo = () => {
 };
 
 const openGiftPwdPopup = async () => {
-    setSound(normalBtnSound, isSoundsOpen);
     if (!isBindPhone.value) {
         await showReminder('尚未完成手機驗證，請先完成手機驗證').then(() => {
             props.navigateToPage({
@@ -313,12 +315,7 @@ onMounted(async () => {
                     approvedOnlyFriendList && approvedOnlyFriendList.length > 0
                 "
                 class="relative p-1 rounded-md flex items-center cursor-pointer bg-white outline outline-1 outline-[#C59D87]"
-                @click.stop="
-                    () => {
-                        setSound(normalBtnSound, isSoundsOpen);
-                        isShowFriendList = !isShowFriendList;
-                    }
-                "
+                @click.stop="toggleSendGiftList"
             >
                 <span class="text-[#7D523D] flex-1">
                     {{ !reciver ? '請選擇好友' : reciver.friend_nickname }}

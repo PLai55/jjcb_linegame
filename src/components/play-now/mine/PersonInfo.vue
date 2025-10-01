@@ -78,6 +78,18 @@ const handleInviteCodeBinding = () => {
     });
 };
 
+const handleOpenVIPInfo = () => {
+    setSound(normalBtnSound, isSoundsOpen);
+    emit(
+        'openPopupMidair',
+        'VIP',
+        defineAsyncComponent(
+            () => import('@/components/play-now/vip/VipInfo.vue')
+        ),
+        null
+    );
+};
+
 const copyString = (copevalue) => {
     const showCopyAlert = () => {
         const alert = document.createElement('div');
@@ -184,21 +196,7 @@ onMounted(async () => {
                         <div class="flex items-center justify-between w-full">
                             <button
                                 class="user-level h-[24px] text-[#452201] text-sm font-extrabold pt-0 px-[8px] rounded-[4px]"
-                                :onclick="
-                                    () => {
-                                        setSound(normalBtnSound, isSoundsOpen);
-                                        emit(
-                                            'openPopupMidair',
-                                            'VIP',
-                                            defineAsyncComponent(
-                                                () =>
-                                                    import(
-                                                        '@/components/play-now/vip/VipInfo.vue'
-                                                    )
-                                            )
-                                        );
-                                    }
-                                "
+                                @click="handleOpenVIPInfo"
                             >
                                 VIP{{ officialProfile.vip }}
                             </button>

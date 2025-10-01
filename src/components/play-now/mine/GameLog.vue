@@ -56,7 +56,6 @@ const totalWinAmount = ref(0);
 const totalFreeWinAmount = ref(0);
 
 const handleSearch = async () => {
-    setSound(normalBtnSound, isSoundsOpen);
     await getGameLog();
 };
 const getGameLog = async () => {

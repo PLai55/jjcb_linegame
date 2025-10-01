@@ -65,7 +65,6 @@ const handlePhoneInput = (event) => {
 };
 
 const getPhoneSMS = async () => {
-    setSound(normalBtnSound, isSoundsOpen);
     if (!phoneInput.value || phoneInput.value === '') {
         await showReminder('請輸入手機號碼');
         return;
@@ -93,7 +92,6 @@ const getPhoneSMS = async () => {
 };
 
 const verifyPhoneHandler = async () => {
-    setSound(normalBtnSound, isSoundsOpen);
     if (!isPhoneValid.value) {
         await showReminder('請輸入有效的手機號碼');
         return;

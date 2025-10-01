@@ -66,6 +66,16 @@ const validate = () => {
     return true;
 };
 
+const subClubTable = () => {
+    setSound(normalBtnSound, isSoundsOpen);
+    activeTab.value = 2;
+};
+
+const handleGoBack = () => {
+    setSound(normalBtnSound, isSoundsOpen);
+    activeTab.value = 1;
+};
+
 const searchRecords = async () => {
     setSound(normalBtnSound, isSoundsOpen);
     if (!validate()) {
@@ -199,12 +209,7 @@ watch(
                                 type="primary"
                                 text="附屬公會"
                                 class="w-fit text-nowrap"
-                                @click="
-                                    () => {
-                                        setSound(normalBtnSound, isSoundsOpen);
-                                        activeTab = 2;
-                                    }
-                                "
+                                @click="subClubTable"
                             />
                         </div>
                     </div>
@@ -236,12 +241,7 @@ watch(
                             type="primary"
                             text="回上一層"
                             class="w-fit text-nowrap"
-                            @click="
-                                () => {
-                                    setSound(normalBtnSound, isSoundsOpen);
-                                    activeTab = 1;
-                                }
-                            "
+                            @click="handleGoBack"
                         />
                     </div>
                 </template>

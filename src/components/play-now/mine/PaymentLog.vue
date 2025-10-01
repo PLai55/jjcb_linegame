@@ -8,6 +8,7 @@ import { zhTW } from 'date-fns/locale';
 import { paymentLog } from '@/api/member';
 import Dropdown from '../other/Dropdown.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 
 const locale = { zhTW };
 defineOptions({
@@ -47,6 +48,10 @@ const searchList = ref([]);
 const totalWinAmount = ref(0);
 
 const oneMonthAgo = computed(() => subMonths(new Date(), 1)); // 計算 1 個月前的日期
+
+const handleSearch = async () => {
+    await searchPaymentLog();
+};
 
 const searchPaymentLog = async () => {
     if (!checkDate()) {
@@ -144,7 +149,7 @@ onMounted(async () => {
                         :text="`搜尋`"
                         :color="`newLightGreen`"
                         :is-border-exist="true"
-                        :btnFn="searchPaymentLog"
+                        :btnFn="handleSearch"
                     />
                 </div>
             </div>

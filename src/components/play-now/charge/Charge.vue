@@ -36,7 +36,6 @@ const selectedTopup = reactive({
 });
 
 const handleSelect = (type, amount) => {
-    setSound(normalBtnSound, isSoundsOpen);
     selectedTopup.type = type;
     selectedTopup.amount = amount;
 

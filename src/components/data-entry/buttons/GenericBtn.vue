@@ -34,6 +34,10 @@ const props = defineProps({
     isBorderExist: {
         type: Boolean,
         default: false
+    },
+    soundType: {
+        type: HTMLAudioElement,
+        default: normalBtnSound
     }
 });
 
@@ -178,6 +182,7 @@ const btnColor = computed(() => {
 });
 
 const handleBtnClick = async () => {
+    setSound(props.soundType, isSoundsOpen);
     // 觸發 leave 動畫
     btnClickOutAnimate.value = true;
 

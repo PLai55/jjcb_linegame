@@ -33,8 +33,8 @@ const { userLogout, officialProfile } = useUserInfoStore();
 
 const loading = ref(true);
 const logoutBtnOutAnimate = ref(false);
-const openPopupMidair = (title, component) => {
-    emit('openPopupMidair', title, component, props);
+const openPopupMidair = (title, component, prop) => {
+    emit('openPopupMidair', title, component, prop === null ? null : props);
 };
 
 defineOptions({
@@ -80,7 +80,6 @@ const register = (tabNumber) => {
 };
 
 const logout = async () => {
-    setSound(normalBtnSound, isSoundsOpen);
     await showReminder('確定要登出嗎', {
         showCancel: true
     }).then(async () => {

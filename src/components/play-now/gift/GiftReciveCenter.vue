@@ -5,6 +5,7 @@ import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { formatWithCommas } from '@/utils/common';
 import constant from '@/utils/constant';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 import { format } from 'date-fns';
 import { onMounted, ref } from 'vue';
 
@@ -43,6 +44,7 @@ const getGiftList = async () => {
 };
 
 const confirmReceive = async (id) => {
+    setSound(normalBtnSound, isSoundsOpen);
     try {
         showLoading();
         const result = await receive({
@@ -100,7 +102,7 @@ onMounted(async () => {
                     <button
                         v-if="item.status === 'pending'"
                         type="button"
-                        class="text-[12px] bg-gradient-to-b from-[#DE853C] to-[#982300] px-[10px] py-[5px] rounded-[100px] text-white min-[420px]:px-4 min-[400px]:py-2"
+                        class="text-[12px] bg-gradient-to-b from-[#DE853C] to-[#982300] px-[10px] py-[5px] rounded-[100px] text-white min-[420px]:px-4 min-[400px]:py-2 receive-btn"
                         @click="confirmReceive(item.id)"
                     >
                         待接收
@@ -138,6 +140,11 @@ onMounted(async () => {
         /* Chrome, Safari and Opera */
     }
 }
+
+.receive-btn {
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.25);
+}
+
 .title {
     position: relative;
     &::after {

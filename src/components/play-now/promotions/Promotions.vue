@@ -100,7 +100,7 @@ onMounted(async () => {
                 >
                     <div @click="handleClick(item)">
                         <img
-                            class="rounded-[8px]"
+                            class="rounded-[8px] cursor-pointer"
                             :src="item.event_pic"
                             :alt="item.name"
                             @error="$event.target.style.display = 'none'"

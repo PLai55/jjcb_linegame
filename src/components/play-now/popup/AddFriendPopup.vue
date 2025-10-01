@@ -30,7 +30,6 @@ const errorMsg = ref('');
 const searchList = ref([]);
 
 async function searchUser() {
-    setSound(normalBtnSound, isSoundsOpen);
     if (!searchName.value) {
         errorMsg.value = '請輸入暱稱';
         return;
