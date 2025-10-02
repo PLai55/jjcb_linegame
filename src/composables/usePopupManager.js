@@ -67,15 +67,17 @@ export function usePopupManager() {
     }
 
     // 處理 PopupBox 的頁面導航
-    function navigateToPage(pageInfo) {
+    function navigateToPage(pageInfo, previousIsOneOff = false) {
         previousActivedTab.value = pageInfo.previousActivedTab;
         const currentLevel =
             pageStack.value.length > 0
                 ? pageStack.value[pageStack.value.length - 1].level
                 : 0;
+        // 判斷前一頁面是否為一次性頁面，若是從pageStack中移除
+        if (previousIsOneOff) pageStack.value.pop();
         pageStack.value.push({
             ...pageInfo,
-            level: currentLevel + 1 // 新頁面的層級為當前層級 + 1
+            level: previousIsOneOff ? currentLevel : currentLevel + 1 // 若前一頁面為一次性，currentLevel不變; 若非則新頁面的層級為當前層級 + 1
         });
         currentTitleText.value = pageInfo.titleText;
         currentTitle.value = pageInfo.title;
@@ -116,10 +118,11 @@ export function usePopupManager() {
             } else {
                 activeIndex.value = previousActivedTab.value;
             }
-        } else {
-            // 如果只有一頁，則關閉整個 PopupBox
-            showPopup.value = false;
         }
+        // } else {
+        //     // 如果只有一頁，則關閉整個 PopupBox
+        //     showPopup.value = false;
+        // }
     }
 
     // 開啟 PopupBoxMidair
