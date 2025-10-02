@@ -10,7 +10,7 @@ import { validateNickName } from '@/utils/common';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 
 const uStore = useUserInfoStore();
-
+const emit = defineEmits(['modifiedNickname']);
 const { showReminder } = useReminderPopup();
 
 const isOpen = defineModel();
@@ -43,6 +43,7 @@ async function modifyNickName() {
             await showReminder('暱稱修改成功！').then(async () => {
                 await uStore.updateUserInformation();
                 uStore.officialProfile.modifyCount++;
+                emit('modifiedNickname');
                 isOpen.value = false;
             });
         }
