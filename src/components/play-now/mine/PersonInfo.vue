@@ -14,7 +14,7 @@ import BindingInviteCode from '../popup/BindingInviteCode.vue';
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { handleUserProfile } = useThirdPartyLogin();
 const { openPopup } = useDynamicPopup();
-const { updateCoin } = useUserInfoStore();
+const { updateCoin, updateUserInformation } = useUserInfoStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { getAvatar } = useAvatarStore();
 // 顯示ID及VIP等級
