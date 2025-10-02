@@ -94,7 +94,7 @@ import Divider from '@/components/play-now/Divider.vue';
             <div class="text-[#7D523D] pl-2 font-bold">回饋條件：</div>
             <ul class="list-decimal text-[#333333] text-left pl-6 mb-1">
                 <li>每次進行遊戲，最少要押注「50寶幣」以上才會計算回饋</li>
-                <li>進行儲值時，則按照購買寶幣數量才進行計算</li>
+                <li>進行儲值時，則按照購買寶幣數量來進行計算</li>
             </ul>
             <div class="bg-[#DFD3CC] rounded-[10px] px-2 py-2 mt-1">
                 <div class="text-[#333333] text-base">範例:</div>
