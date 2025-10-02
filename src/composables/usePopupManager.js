@@ -117,10 +117,11 @@ export function usePopupManager() {
             } else {
                 activeIndex.value = previousActivedTab.value;
             }
-        } else {
-            // 如果只有一頁，則關閉整個 PopupBox
-            showPopup.value = false;
         }
+        // } else {
+        //     // 如果只有一頁，則關閉整個 PopupBox
+        //     showPopup.value = false;
+        // }
     }
 
     // 開啟 PopupBoxMidair

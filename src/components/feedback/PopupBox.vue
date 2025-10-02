@@ -9,7 +9,7 @@ import { useFriendStore } from '@/stores/useFriendStore';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
-const backBtnOutAnimate = ref(false);
+const backBtnOutAnimate = ref(null);
 const { newFriendList } = storeToRefs(useFriendStore());
 const props = defineProps({
     isOpen: Boolean,
@@ -47,7 +47,7 @@ const openPopupMidair = (title, content, props) => {
     emits('openPopupMidair', title, content, props);
 };
 
-function handleBack() {
+const handleBack = () => {
     if (props.onBack && props.returnable) {
         backBtnOutAnimate.value = true;
         setTimeout(() => {
@@ -56,7 +56,7 @@ function handleBack() {
             props.onBack();
         }, 300);
     }
-}
+};
 
 function handleClose() {
     closeBtnOutAnimate.value = true;
@@ -256,7 +256,10 @@ watch(
                             v-show="!backBtnOutAnimate"
                             class="platinum-btn-close font-extrabold w-32 text-white h-12 mt-5 mb-[60px] mx-10 flex justify-center items-center flex-row rounded-full"
                         >
-                            <button @click="handleBack">
+                            <button
+                                @click="handleBack"
+                                :disabled="backBtnOutAnimate"
+                            >
                                 <ChevronLeftIcon
                                     :class="'inline -ml-2 mb-1 text-white'"
                                 />
