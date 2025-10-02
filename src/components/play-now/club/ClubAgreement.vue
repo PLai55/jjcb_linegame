@@ -20,19 +20,21 @@ const agreebtn = async () => {
     try {
         await agreerights();
         await userInfoStore.updateUserInformation();
-        navigateToPage({
-            icon: 'club',
-            text: '公會',
-            content: markRaw(
-                defineAsyncComponent(
-                    () => import('@/components/play-now/club/ClubIndex.vue')
-                )
-            ),
-            title: ['我的公會', '全部公會', '公會說明'],
-            defaultActiveIndex: hasClub.value ? 0 : 1,
-            vip: 0
-        });
-        setReturnable(false);
+        navigateToPage(
+            {
+                icon: 'club',
+                text: '公會',
+                content: markRaw(
+                    defineAsyncComponent(
+                        () => import('@/components/play-now/club/ClubIndex.vue')
+                    )
+                ),
+                title: ['我的公會', '全部公會', '公會說明'],
+                defaultActiveIndex: hasClub.value ? 0 : 1,
+                vip: 0
+            },
+            true
+        );
     } catch (error) {
         console.error('俱樂部權益送出失敗', error);
     } finally {
