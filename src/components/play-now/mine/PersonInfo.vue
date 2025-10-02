@@ -3,16 +3,14 @@ import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import EditNickNamePopup from '@/components/play-now/popup/EditNickNamePopup.vue';
 import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { useAvatarStore } from '@/stores/useAvatarStore';
-import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { Files, RefreshCcw, Share2, SquarePen } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { defineAsyncComponent, onMounted, ref } from 'vue';
+import { defineAsyncComponent, onMounted } from 'vue';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import BindingInviteCode from '../popup/BindingInviteCode.vue';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
-const { handleUserProfile } = useThirdPartyLogin();
 const { openPopup } = useDynamicPopup();
 const { updateCoin, updateUserInformation } = useUserInfoStore();
 const { officialProfile } = storeToRefs(useUserInfoStore());
@@ -36,14 +34,6 @@ const handleShare = async () => {
         }
     } else {
         copyString(`${shareText} ${shareUrl}`);
-    }
-};
-
-const updateUserInfo = async () => {
-    const token = sessionStorage.getItem('token');
-    if (token) {
-        const parseToken = JSON.parse(token);
-        await handleUserProfile(parseToken);
     }
 };
 
