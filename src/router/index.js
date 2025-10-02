@@ -62,6 +62,12 @@ export const officialMenuItems = [
         label: 'VIP說明'
     },
     {
+        path: '/club-rules',
+        name: 'club-rules',
+        component: () => import('@/views/official/ClubInformation.vue'),
+        label: '公會說明'
+    },
+    {
         path: '/personal-center',
         name: 'personal-center',
         component: () => import('@/views/official/PersonalCenter.vue'),
