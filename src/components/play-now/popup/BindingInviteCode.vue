@@ -31,7 +31,7 @@ const handleSetInviteCode = async () => {
 };
 
 onBeforeUnmount(() => {
-    if (isBindingSuccess) emits('boundInviteCode');
+    if (isBindingSuccess.value) emits('boundInviteCode');
 });
 </script>
 <template>
