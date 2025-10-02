@@ -6,11 +6,13 @@ import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { invite } from '@/api/event';
 import constant from '@/utils/constant';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import { onBeforeUnmount } from 'vue';
 
 const isopen = defineModel();
 const { showReminder } = useReminderPopup();
 const emits = defineEmits(['boundInviteCode']);
 const inviteCode = ref(null);
+const isBindingSuccess = ref(false);
 const handleSetInviteCode = async () => {
     const payload = {
         invite_code: inviteCode.value
@@ -20,13 +22,17 @@ const handleSetInviteCode = async () => {
         const { code } = res.data;
         if (code === constant.ResponseCode.Success) {
             await showReminder('邀請碼綁定成功!');
-            emits('boundInviteCode');
+            isBindingSuccess.value = true;
             isopen.value = false;
         }
     } catch (error) {
         console.error(error);
     }
 };
+
+onBeforeUnmount(() => {
+    if (isBindingSuccess) emits('boundInviteCode');
+});
 </script>
 <template>
     <BasePopup :title="'綁定邀請碼'" v-model="isopen">

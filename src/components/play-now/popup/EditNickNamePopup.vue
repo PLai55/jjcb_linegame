@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { onBeforeUnmount, ref } from 'vue';
 import { X } from 'lucide-vue-next';
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
@@ -15,7 +15,7 @@ const { showReminder } = useReminderPopup();
 
 const isOpen = defineModel();
 const newNickName = ref('');
-
+const edited = ref(false);
 async function isValidNickName(nickname) {
     if (nickname === uStore.officialProfile.nickName) {
         await showReminder('請確認輸入暱稱與原暱稱不同');
@@ -43,7 +43,7 @@ async function modifyNickName() {
             await showReminder('暱稱修改成功！').then(async () => {
                 await uStore.updateUserInformation();
                 uStore.officialProfile.modifyCount++;
-                emit('modifiedNickname');
+                edited.value = true;
                 isOpen.value = false;
             });
         }
@@ -61,6 +61,9 @@ async function modifyNickName() {
         // }
     }
 }
+onBeforeUnmount(() => {
+    if (edited.value) emit('modifiedNickname');
+});
 </script>
 
 <template>
