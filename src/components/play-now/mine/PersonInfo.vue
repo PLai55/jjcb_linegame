@@ -51,7 +51,7 @@ const handleModifyNickName = () => {
     openPopup(EditNickNamePopup, {
         onModifiedNickname: async () => {
             try {
-                await updateUserInfo();
+                await updateUserInformation();
             } catch (err) {
                 console.error(err);
             }
@@ -63,7 +63,7 @@ const handleInviteCodeBinding = () => {
     openPopup(BindingInviteCode, {
         onBoundInviteCode: async () => {
             try {
-                await updateUserInfo();
+                await updateUserInformation();
             } catch (err) {
                 console.error(err);
             }
