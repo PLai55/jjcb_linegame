@@ -7,6 +7,8 @@ import { formatWithCommas } from '@/utils/common';
 import { joinClub } from '@/api/club';
 import constant from '@/utils/constant';
 import { setSound, isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
+import { storeToRefs } from 'pinia';
+import { useUserInfoStore } from '@/stores/useUserInfoStore';
 const props = defineProps({
     clubInfo: {
         type: Object
