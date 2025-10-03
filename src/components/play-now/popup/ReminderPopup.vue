@@ -1,5 +1,10 @@
 <script setup>
-import { onBeforeUnmount, onMounted } from 'vue';
+import {
+    normalBtnSound,
+    setSound,
+    isSoundsOpen,
+    closeSound
+} from '@/utils/soundsManager';
 import BasePopup from './BasePopup.vue';
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn.vue';
 
@@ -46,8 +51,13 @@ const confirm = () => {
                     size="small"
                     :color="'newRed'"
                     :is-border-exist="true"
+                    :sound-type="closeSound"
                     :text="cancelText"
-                    :btn-fn="() => (isOpen = false)"
+                    :btn-fn="
+                        () => {
+                            isOpen = false;
+                        }
+                    "
                 />
                 <GenericBtn
                     size="small"

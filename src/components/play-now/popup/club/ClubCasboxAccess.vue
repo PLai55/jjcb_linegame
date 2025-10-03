@@ -9,6 +9,13 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
+import {
+    closeSound,
+    isSoundsOpen,
+    setSound,
+    normalBtnSound,
+    subMenuBtnSound
+} from '@/utils/soundsManager';
 import { cashboxOperate } from '@/api/club';
 import DecimalInput from '@/components/input/DecimalInput.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
@@ -43,6 +50,7 @@ const popupTitle = computed(() => {
 });
 
 const handleGoPrevious = () => {
+    setSound(closeSound, isSoundsOpen);
     step.value = 1;
     amount.value = 0;
 };
@@ -71,7 +79,13 @@ const validate = async () => {
     return true;
 };
 
+const handleChangeTabs = (tab) => {
+    setSound(subMenuBtnSound, isSoundsOpen);
+    currentTab.value = tab;
+};
+
 const goNext = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (currentTab.value === 'withdraw') {
         const isValid = await validate();
         if (!isValid) {
@@ -88,6 +102,7 @@ const goNext = async () => {
 };
 
 const operateCashbox = async (operateType) => {
+    setSound(normalBtnSound, isSoundsOpen);
     showLoading();
     try {
         const resp = await cashboxOperate({
@@ -143,14 +158,14 @@ onBeforeUnmount(() => {
                             currentTab === 'withdraw' ? 'actived' : 'normal'
                         "
                         class="px-2 py-1 rounded-[100px] w-[40%] text-white withdraw-btn"
-                        @click="currentTab = 'withdraw'"
+                        @click="handleChangeTabs('withdraw')"
                     >
                         提領
                     </button>
                     <button
                         :class="currentTab === 'deposit' ? 'actived' : 'normal'"
                         class="px-2.5 py-2 rounded-[100px] w-[40%] text-white deposit-btn"
-                        @click="currentTab = 'deposit'"
+                        @click="handleChangeTabs('deposit')"
                     >
                         存入
                     </button>

@@ -6,11 +6,18 @@ import constant from '@/utils/constant';
 import { onMounted, ref } from 'vue';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
+import {
+    normalBtnSound,
+    isSoundsOpen,
+    closeSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const { getAvatar } = useAvatarStore();
 const pendingList = ref([]);
 
 const reject = async (pendingId) => {
+    setSound(closeSound, isSoundsOpen);
     const payload = {
         pending_id: pendingId,
         reason: ''
@@ -28,6 +35,7 @@ const reject = async (pendingId) => {
 };
 
 const agree = async (pendingId) => {
+    setSound(normalBtnSound, isSoundsOpen);
     const payload = {
         pending_id: pendingId
     };

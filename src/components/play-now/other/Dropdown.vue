@@ -1,7 +1,12 @@
 <script setup>
 import { ChevronDown, ChevronUp } from 'lucide-vue-next';
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
-import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
+import {
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const props = defineProps({
     dropdownList: {
@@ -21,11 +26,14 @@ const isShowMenu = ref(false);
 const dropdownEl = useTemplateRef('dropdownEl');
 
 function updateModel(value) {
+    setSound(normalBtnSound, isSoundsOpen);
     model.value = value;
     isShowMenu.value = false;
 }
 
 function handleClickOutside(event) {
+    if (!isShowMenu.value) return;
+    setSound(closeSound, isSoundsOpen);
     if (dropdownEl.value && !dropdownEl.value.contains(event.target)) {
         isShowMenu.value = false;
     }
@@ -38,10 +46,7 @@ const bgColor = computed(() => {
 });
 
 const handleDropDownCliclk = () => {
-    if (isSoundsOpen.value) {
-        normalBtnSound.currentTime = 0;
-        normalBtnSound.play();
-    }
+    setSound(normalBtnSound, isSoundsOpen);
     isShowMenu.value = !isShowMenu.value;
 };
 

@@ -10,6 +10,12 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
 import DecimalInput from '@/components/input/DecimalInput.vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import {
+    normalBtnSound,
+    setSound,
+    isSoundsOpen,
+    closeSound
+} from '@/utils/soundsManager';
 import { cashboxAssignment } from '@/api/club';
 
 const props = defineProps({
@@ -32,6 +38,7 @@ const step = ref(1);
 const amount = ref('');
 
 const handleGoPrevious = () => {
+    setSound(closeSound, isSoundsOpen);
     step.value = 1;
     amount.value = 0;
 };
@@ -51,13 +58,14 @@ const validate = async () => {
 };
 
 const goNext = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     const isValid = await validate();
     if (!isValid) return;
-
     step.value = 2;
 };
 
 const operateCashbox = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     showLoading();
     if (!validate()) {
         return;

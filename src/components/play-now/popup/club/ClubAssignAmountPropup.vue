@@ -7,7 +7,7 @@ import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
-import { useReminderPopup } from '@/composables/useReminderPopup';
+import { normalBtnSound, setSound, isSoundsOpen } from '@/utils/soundsManager';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import AssignAmountNextStepPopup from './AssignAmountNextStepPopup.vue';
@@ -31,6 +31,7 @@ const members = ref([]);
 const isOpen = defineModel();
 const currentCahbox = ref(props.cashbox);
 const assignMember = async (member) => {
+    setSound(normalBtnSound, isSoundsOpen);
     openPopup(AssignAmountNextStepPopup, {
         selectedMember: member,
         cashbox: currentCahbox.value,

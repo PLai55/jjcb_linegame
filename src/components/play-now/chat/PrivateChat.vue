@@ -4,6 +4,12 @@ import { useChatServiceStore } from '@/stores/chatServiceStore';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import {
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 import { format, fromUnixTime, getTime, parseISO } from 'date-fns';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
@@ -77,6 +83,7 @@ const confirmNewMessage = (msg) => {
 
 // 打開私訊
 const openPrivateChat = (channelObj) => {
+    setSound(normalBtnSound, isSoundsOpen);
     const payload = {
         id: 'CWCT_PRIVATECHATCONTENT',
         payload: JSON.stringify({
@@ -92,6 +99,7 @@ const openPrivateChat = (channelObj) => {
 
 // 關閉私訊
 const closePrivateChat = () => {
+    setSound(closeSound, isSoundsOpen);
     if (currentPrivateMessage.value.channelId) {
         const payload = {
             id: 'CWCT_LEAVETO',
@@ -121,6 +129,7 @@ const closePrivateChat = () => {
 
 // 送出私訊
 const sendMessage = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (newMessage.value.length === 0 || newMessage.value.trim() === '') {
         return;
     }

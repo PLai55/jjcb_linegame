@@ -1,4 +1,5 @@
 <script setup>
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 import BasePopup from './BasePopup.vue';
 import { Check } from 'lucide-vue-next';
 import { onMounted, ref, watch } from 'vue';
@@ -60,6 +61,11 @@ onMounted(async () => {
                         :href="selectedAD.link"
                         target="_blank"
                         class="go-see-more-btn"
+                        @click="
+                            () => {
+                                setSound(normalBtnSound, isSoundsOpen);
+                            }
+                        "
                     >
                         前往活動
                     </a>

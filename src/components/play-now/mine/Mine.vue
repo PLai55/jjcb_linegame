@@ -1,7 +1,12 @@
 <script setup>
 import { onMounted, ref, watch, nextTick } from 'vue';
 // Router & Methods
-import { isSoundsOpen, subMenuBtnSound } from '@/utils/soundsManager';
+import {
+    isSoundsOpen,
+    normalBtnSound,
+    setSound,
+    subMenuBtnSound
+} from '@/utils/soundsManager';
 
 import GenericBtn from '@/components/data-entry/buttons/GenericBtn';
 import PersonInfo from '@/components/play-now/mine/PersonInfo.vue';
@@ -28,8 +33,8 @@ const { userLogout, officialProfile } = useUserInfoStore();
 
 const loading = ref(true);
 const logoutBtnOutAnimate = ref(false);
-const openPopupMidair = (title, component) => {
-    emit('openPopupMidair', title, component, props);
+const openPopupMidair = (title, component, prop) => {
+    emit('openPopupMidair', title, component, prop === null ? null : props);
 };
 
 defineOptions({

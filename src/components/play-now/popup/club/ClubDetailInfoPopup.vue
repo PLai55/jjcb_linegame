@@ -6,10 +6,7 @@ import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import { formatWithCommas } from '@/utils/common';
 import { joinClub } from '@/api/club';
 import constant from '@/utils/constant';
-import { useThirdPartyLogin } from '@/composables/useThirdPartyLogin';
-import { onBeforeUnmount } from 'vue';
-import { storeToRefs } from 'pinia';
-import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { setSound, isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
 const props = defineProps({
     clubInfo: {
         type: Object
@@ -23,6 +20,7 @@ const emit = defineEmits(['refresh', 'close', 'getActivedTab']);
 const isOpen = defineModel();
 
 const handleJoinClub = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     try {
         const payload = {
             code: props.clubInfo.code

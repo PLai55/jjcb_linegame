@@ -1,7 +1,12 @@
 <script setup>
-import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
+import {
+    closeSound,
+    isSoundsOpen,
+    setSound,
+    subMenuBtnSound
+} from '@/utils/soundsManager';
 import { X } from 'lucide-vue-next';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
@@ -36,12 +41,8 @@ const openPopupMidair = (title, content, props) => {
 
 function closePopup() {
     closeBtnOutAnimate.value = true;
+    setSound(closeSound, isSoundsOpen);
     setTimeout(() => {
-        if (isSoundsOpen.value) {
-            closeSound.currentTime = 0;
-            closeSound.play();
-        }
-
         activeIndex.value = props.activeTab;
         emits('close');
     }, 300);
@@ -70,6 +71,7 @@ watch(
 );
 
 function setActiveIndex(index) {
+    setSound(subMenuBtnSound, isSoundsOpen);
     activeIndex.value = index;
 }
 

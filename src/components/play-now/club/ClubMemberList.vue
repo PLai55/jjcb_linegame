@@ -12,6 +12,13 @@ import Dropdown from '../other/Dropdown.vue';
 import { clubContribution } from '@/api/club';
 import { formatWithCommas } from '@/utils/common';
 import {
+    closeSound,
+    isSoundsOpen,
+    setSound,
+    normalBtnSound
+} from '@/utils/soundsManager';
+
+import {
     subDays,
     startOfDay,
     endOfDay,
@@ -76,12 +83,12 @@ const dropdownItems = [
 ];
 const activedDropdownItem = ref(dropdownItems[0]);
 const openRoleSetting = (member) => {
+    setSound(normalBtnSound, isSoundsOpen);
     const role = member.is_leader
         ? '會長'
         : member.is_vice_leader
           ? '副會長'
           : '一般會員';
-
     openPopup(ClubRoleSettingPopup, {
         selectedMember: member,
         currentRole: role,
@@ -125,6 +132,11 @@ const getMemberList = async () => {
     } finally {
         hideLoading();
     }
+};
+
+const handleClickSearch = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
+    await handleSearch();
 };
 
 const handleSearch = async () => {
@@ -224,7 +236,7 @@ onMounted(async () => {
                     text="搜尋"
                     size="sm"
                     type="confirm"
-                    @click="handleSearch"
+                    @click="handleClickSearch"
                 />
             </div>
         </div>

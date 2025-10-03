@@ -8,6 +8,7 @@ import constant from '@/utils/constant';
 import { storeToRefs } from 'pinia';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { validateGiftPassword } from '@/utils/common';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 
 const emit = defineEmits(['openPopupMidair', 'close']);
 const { showReminder } = useReminderPopup();
@@ -42,6 +43,15 @@ const startCountdown = () => {
 };
 
 const sendVerificationCode = async () => {
+    if (newPassword.value === '') {
+        await showReminder('請輸入新密碼');
+        return;
+    }
+
+    if (!isValid.value) {
+        await showReminder('請確認新密碼是否設定正確');
+        return;
+    }
     try {
         startCountdown();
         showReminder('驗證碼已發送');
@@ -53,25 +63,30 @@ const sendVerificationCode = async () => {
 
 // input 輸入錯誤
 const passwordError = ref('');
+const isValid = ref(false);
 
 // 檢查新密碼輸入是否一致
 watch([newPassword, newPasswordConfirm], ([newPwd, newPwdConfirm]) => {
     if (!newPwd || !newPwdConfirm) {
         passwordError.value = '';
+        isValid.value = false;
         return;
     }
 
     // 先檢查密碼格式是否正確
     if (!validateGiftPassword(newPwd)) {
         passwordError.value = '密碼格式錯誤，請輸入 4~8 碼英數字';
+        isValid.value = false;
         return;
     }
 
     // 檢查新密碼與確認密碼是否一致
     if (newPwd !== newPwdConfirm) {
         passwordError.value = '密碼不一致';
+        isValid.value = false;
     } else {
         passwordError.value = ''; // 驗證通過
+        isValid.value = true;
     }
 });
 

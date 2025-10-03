@@ -7,6 +7,12 @@ import { computed, onMounted, ref, useTemplateRef, watch, nextTick } from 'vue';
 import { useAvatarStore } from '@/stores/useAvatarStore';
 import { useFriendStore } from '@/stores/useFriendStore';
 import { storeToRefs } from 'pinia';
+import {
+    closeSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const chatStore = useChatServiceStore();
 const uStore = useUserInfoStore();
@@ -42,6 +48,7 @@ const isEnabledPrivateMessage = computed(() => {
 
 // 發送公頻訊息
 const sendPublicMessage = () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (newMessage.value.length === 0 || newMessage.value.trim() === '') {
         newMessage.value = '';
         return;
@@ -58,6 +65,11 @@ const sendPublicMessage = () => {
     newMessage.value = '';
 };
 
+const handleAddFriend = async (friend) => {
+    setSound(normalBtnSound, isSoundsOpen);
+    await addFriend(friend);
+};
+
 const isAddableFriend = (id) => {
     return (
         !isAlreadyFriend(id) &&
@@ -68,6 +80,7 @@ const isAddableFriend = (id) => {
 };
 
 const showUserOptions = (index) => {
+    setSound(normalBtnSound, isSoundsOpen);
     showFriendPopup.value = !showFriendPopup.value;
     activeIndex.value = index;
 
@@ -81,12 +94,14 @@ const showUserOptions = (index) => {
 };
 
 const closeUserOptions = () => {
+    if (showFriendPopup.value) setSound(closeSound, isSoundsOpen);
     showFriendPopup.value = false;
     activeIndex.value = null;
 };
 
 // 開始私聊
 const startPrivateChat = (friend) => {
+    setSound(normalBtnSound, isSoundsOpen);
     try {
         const msgData = {
             id: 'cwct_inviteto',
@@ -222,7 +237,7 @@ onMounted(async () => {
                                             isAddableFriend(message.sender_id)
                                         "
                                         class="w-[60px] px-2 py-2 text-sm hover:bg-[#E36D3A] bg-[#A07A6A] absolute -bottom-[4.5rem] text-white left-0 rounded-[8px]"
-                                        @click="addFriend(message)"
+                                        @click="handleAddFriend(message)"
                                     >
                                         加好友
                                     </button>

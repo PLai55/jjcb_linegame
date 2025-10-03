@@ -6,6 +6,8 @@ import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
 import { onMounted } from 'vue';
 import MoneyTree from './MoneyTree.vue';
+import { setSeconds } from 'date-fns';
+import { isSoundsOpen, menuBtnSound, setSound } from '@/utils/soundsManager';
 
 const { updateCoin } = useUserInfoStore();
 const { reminderTime, formatTime, reset } = useCountdown();
@@ -52,6 +54,7 @@ async function receiveMoney() {
 }
 
 function openMoneyTree() {
+    setSound(menuBtnSound, isSoundsOpen);
     openPopup(MoneyTree, {
         reminderTime: reminderTime.value,
         onReceive: () => receiveMoney()

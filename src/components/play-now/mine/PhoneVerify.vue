@@ -7,6 +7,7 @@ import { useReminderPopup } from '@/composables/useReminderPopup';
 import { useCountdownStore } from '@/stores/useCountdownStore';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import constant from '@/utils/constant';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
 import { computed, nextTick, onMounted, ref } from 'vue';
 

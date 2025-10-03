@@ -6,6 +6,7 @@ import ChargeType from '@/components/play-now/charge/ChargeType.vue';
 import constant from '@/utils/constant';
 import { onMounted, ref } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
+import { alertSound, isSoundsOpen, setSound } from '@/utils/soundsManager';
 
 const { showReminder } = useReminderPopup();
 
@@ -152,6 +153,7 @@ const decodeBase64 = (base64String) => {
 };
 
 const handleDeposit = async (payment) => {
+    setSound(alertSound, isSoundsOpen);
     const isBankTransfer = payment.name === '銀行轉帳';
     const isSMSE = payment.third_party_name === 'smse';
 

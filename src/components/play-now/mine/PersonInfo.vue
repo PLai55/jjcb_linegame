@@ -9,6 +9,12 @@ import { storeToRefs } from 'pinia';
 import { defineAsyncComponent, onMounted } from 'vue';
 import userAvatarFrame from '@/assets/images/play-now/user-avatar-frame.png';
 import BindingInviteCode from '../popup/BindingInviteCode.vue';
+import {
+    alertSound,
+    isSoundsOpen,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 
 const emit = defineEmits(['componentLoaded', 'openPopupMidair']);
 const { openPopup } = useDynamicPopup();
@@ -17,6 +23,7 @@ const { officialProfile } = storeToRefs(useUserInfoStore());
 const { getAvatar } = useAvatarStore();
 // 顯示ID及VIP等級
 const handleShare = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     const shareUrl = import.meta.env.VITE_LINE_REDIRECT_FOR_PLAY_URI; // 目前網頁網址
     const shareTitle = '金金財寶娛樂城'; // 分享標題
     const shareText = `快來看看 金金財寶娛樂城！`; // 分享文字
@@ -59,6 +66,18 @@ const handleInviteCodeBinding = () => {
             }
         }
     });
+};
+
+const handleOpenVIPInfo = () => {
+    setSound(normalBtnSound, isSoundsOpen);
+    emit(
+        'openPopupMidair',
+        'VIP',
+        defineAsyncComponent(
+            () => import('@/components/play-now/vip/VipInfo.vue')
+        ),
+        null
+    );
 };
 
 const copyString = (copevalue) => {
@@ -117,6 +136,7 @@ const copyString = (copevalue) => {
 };
 
 const getMyMoney = async () => {
+    setSound(alertSound, isSoundsOpen);
     try {
         const refreshIcon = document.querySelector('.refresh svg');
         if (refreshIcon) {
@@ -166,20 +186,7 @@ onMounted(async () => {
                         <div class="flex items-center justify-between w-full">
                             <button
                                 class="user-level h-[24px] text-[#452201] text-sm font-extrabold pt-0 px-[8px] rounded-[4px]"
-                                :onclick="
-                                    () => {
-                                        emit(
-                                            'openPopupMidair',
-                                            'VIP',
-                                            defineAsyncComponent(
-                                                () =>
-                                                    import(
-                                                        '@/components/play-now/vip/VipInfo.vue'
-                                                    )
-                                            )
-                                        );
-                                    }
-                                "
+                                @click="handleOpenVIPInfo"
                             >
                                 VIP{{ officialProfile.vip }}
                             </button>

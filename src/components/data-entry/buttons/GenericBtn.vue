@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
+import { setSound, normalBtnSound, isSoundsOpen } from '@/utils/soundsManager';
 
 const btnClickOutAnimate = ref(false);
 const props = defineProps({
@@ -33,6 +34,10 @@ const props = defineProps({
     isBorderExist: {
         type: Boolean,
         default: false
+    },
+    soundType: {
+        type: HTMLAudioElement,
+        default: normalBtnSound
     }
 });
 
@@ -177,6 +182,7 @@ const btnColor = computed(() => {
 });
 
 const handleBtnClick = async () => {
+    setSound(props.soundType, isSoundsOpen);
     // 觸發 leave 動畫
     btnClickOutAnimate.value = true;
 

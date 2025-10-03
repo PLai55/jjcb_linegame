@@ -9,6 +9,7 @@ import { checkDate } from '@/utils/time';
 import { endOfDay, format, startOfDay } from 'date-fns';
 import { onMounted, ref } from 'vue';
 import DateRangePicker from '../../club/DateRangePicker.vue';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 
 const tableTh = ['會員暱稱', '異動類別', '異動金額', '異動後金額', '時間'];
 
@@ -29,7 +30,7 @@ const getRecords = async () => {
     if (!validate()) {
         return;
     }
-
+    setSound(normalBtnSound, isSoundsOpen);
     showLoading();
     try {
         const resp = await cashboxHistory({

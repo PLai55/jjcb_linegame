@@ -16,7 +16,12 @@ import Loading from '@/components/feedback/Loading.vue';
 import Banner from '@/components/play-now/Banner';
 import NewbieGiftPopup from '@/components/play-now/popup/NewbieGiftPopup.vue';
 import constant from '@/utils/constant';
-import { isSoundsOpen, normalBtnSound } from '@/utils/soundsManager';
+import {
+    isSoundsOpen,
+    menuBtnSound,
+    normalBtnSound,
+    setSound
+} from '@/utils/soundsManager';
 import OpenChatButton from '../chat/OpenChatButton.vue';
 import BannerGameList from '../gameList/BannerGameList.vue';
 import GameList from '../gameList/GameList.vue';
@@ -233,9 +238,8 @@ watch(isSearch, async (newValue) => {
 watch(
     () => chatStore.isConnected,
     async (newVal) => {
-        if (!newVal && isLoggin) {
-            await connectToChat();
-        }
+        if (!newVal && !isLoggin) return;
+        await connectToChat();
     }
 );
 

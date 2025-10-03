@@ -5,6 +5,7 @@ import { verifyRewardCode } from '@/api/reward';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { storeToRefs } from 'pinia';
+import { isSoundsOpen, normalBtnSound, setSound } from '@/utils/soundsManager';
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
 const { showReminder } = useReminderPopup();
@@ -38,6 +39,7 @@ const showAlert = () => {
 };
 
 const submitRewardCode = async () => {
+    setSound(normalBtnSound, isSoundsOpen);
     if (!giftCode.value) {
         showAlert();
         return;

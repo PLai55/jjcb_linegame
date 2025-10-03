@@ -5,6 +5,7 @@ import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import SendGift from './SendGift.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
+import { isSoundsOpen, setSound, subMenuBtnSound } from '@/utils/soundsManager';
 
 const GiftReciveCenter = defineAsyncComponent(
     () => import('./GiftReciveCenter.vue')
@@ -22,12 +23,21 @@ const props = defineProps({
     pageData: Object || null
 });
 
-const emit = defineEmits(['openPopupMidair', 'close', 'emitParent']);
+const emit = defineEmits([
+    'openPopupMidair',
+    'close',
+    'emitParent',
+    'getActivedTab'
+]);
 
 const { officialProfile } = storeToRefs(useUserInfoStore());
 
 const activeTab = ref(props.activeTabProp);
 
+const handleChangeTab = (activedTab) => {
+    setSound(subMenuBtnSound, isSoundsOpen);
+    activeTab.value = activedTab;
+};
 watch(
     () => activeTab.value,
     () => {
@@ -47,7 +57,7 @@ watch(
                 v-for="(tab, index) in ['贈禮', '贈禮中心', '收禮中心']"
                 :key="index"
                 :class="{ active: activeTab === index }"
-                @click="activeTab = index"
+                @click="handleChangeTab(index)"
             >
                 {{ tab }}
                 <NotificationDot
