@@ -128,6 +128,13 @@ const handleResetADStatus = () => {
         localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
     }
 };
+async function connectToChat() {
+    try {
+        await chatStore.restart(3);
+    } catch (err) {
+        console.error(err);
+    }
+}
 
 const searchContentHeight = computed(() => {
     // SearchBar高度 + header高度 + 底部按鈕安全區域
