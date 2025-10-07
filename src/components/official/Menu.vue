@@ -66,7 +66,7 @@ const handleMenuOpen = (isOpen) => {
 }
 
 /* 最小桌機以下，非平板 */
-@media only screen and (min-width: 992px) and (max-width: 1366px) {
+@media only screen and (min-width: 992px) and (max-width: 1480px) {
     .nav-desktop {
         display: none;
     }

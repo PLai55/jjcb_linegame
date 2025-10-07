@@ -14,9 +14,9 @@ const selectedAD = ref(null);
 const currentADIndex = ref(0);
 const isChecked = ref(false);
 
-const handleChangeADContent = () => {
+const handleChangeADContent = (closePopupFn) => {
     if (currentADIndex.value >= ADs.value.length - 1) {
-        isOpen.value = false;
+        closePopupFn();
         return;
     }
     currentADIndex.value++;
@@ -38,7 +38,8 @@ onMounted(async () => {
     <BasePopup
         v-model="isOpen"
         :with-close-UI="true"
-        :is-AD-popup="true"
+        :is-mask-closable="false"
+        :is-a-d-popup="true"
         :customizedfn="handleChangeADContent"
         @afterLeave="emit('closed')"
     >

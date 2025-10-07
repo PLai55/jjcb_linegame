@@ -3,11 +3,13 @@ import { agreerights } from '@/api/club';
 import ClubButton from '@/components/data-entry/buttons/ClubButton.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
+import { storeToRefs } from 'pinia';
 import { defineAsyncComponent, inject, markRaw, ref } from 'vue';
 
 const popupManager = inject('popupManager');
-const { navigateToPage } = popupManager;
+const { navigateToPage, setReturnable } = popupManager;
 const userInfoStore = useUserInfoStore();
+const { hasClub } = storeToRefs(useUserInfoStore());
 const agreed = ref(false);
 
 const agreebtn = async () => {
@@ -18,18 +20,21 @@ const agreebtn = async () => {
     try {
         await agreerights();
         await userInfoStore.updateUserInformation();
-        navigateToPage({
-            icon: 'club',
-            text: '公會',
-            content: markRaw(
-                defineAsyncComponent(
-                    () => import('@/components/play-now/club/ClubIndex.vue')
-                )
-            ),
-            title: ['我的公會', '公會說明'],
-            defaultActiveIndex: 0,
-            vip: 0
-        });
+        navigateToPage(
+            {
+                icon: 'club',
+                text: '公會',
+                content: markRaw(
+                    defineAsyncComponent(
+                        () => import('@/components/play-now/club/ClubIndex.vue')
+                    )
+                ),
+                title: ['我的公會', '全部公會', '公會說明'],
+                defaultActiveIndex: hasClub.value ? 0 : 1,
+                vip: 0
+            },
+            true
+        );
     } catch (error) {
         console.error('俱樂部權益送出失敗', error);
     } finally {
@@ -85,7 +90,7 @@ const agreebtn = async () => {
         </div>
         <ClubButton
             :disabled="!agreed"
-            text="進入公會"
+            text="開啟公會UI"
             :type="agreed ? 'confirm' : 'disabled'"
             size="md"
             @click="agreebtn"

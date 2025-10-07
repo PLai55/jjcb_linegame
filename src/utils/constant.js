@@ -1,5 +1,3 @@
-import Star from '@/views/official/event/Winner.vue';
-
 export default {
     ResponseCode: {
         Success: 0,
@@ -12,7 +10,7 @@ export default {
         ErrorCdoeAnalyzeFailed: 36,
         ErrorCodeErrorPassword: 39,
         ErrorCodeUserAlreadyInGame: 53,
-        ErrorCodeUserVipNotEnough: 55,
+        ErrorCodeUserVIPNotEnough: 55,
         ErrorCodeUserAmountNotEnough: 72,
         ErrorCodeAlreadyUserByAnotherUser: 76,
         ErrorCodeTooManyWords: 77,
@@ -24,6 +22,8 @@ export default {
         ErrrorCodeUserAlreadyJoinClub: 85,
         ErrorCodeJoinClubFail: 86,
         ErrorCodeSendGiftDisabled: 91,
+        // 聊天
+        ErrorCodeLeavedClubRecently: 94,
         ErrorCodeUnauthorized: 401,
         ErrorCodeManyRequest: 429,
         /** Web Sokcet Error Code */
@@ -161,14 +161,18 @@ export default {
         Withdraw: 2,
         Assign: 3,
         Donate: 4,
-        ViceAllocation: 5
+        ViceAllocation: 5,
+        GameFeedback: 6,
+        TopUpFeedback: 7
     },
     ClubRecordType: {
         1: '會長存入',
         2: '會長領取',
         3: '會長分配',
         4: '會員捐獻',
-        5: '副會長分配'
+        5: '副會長分配',
+        6: '投注貢獻',
+        7: '儲值貢獻'
     },
     GameListTopTab: {
         All: 0,
@@ -179,5 +183,6 @@ export default {
     },
     MaxRecentCount: 30,
     MaxRecords: 10,
-    MaxCountMsg: `收藏遊戲已達上限30個\n請刪除後再進行新的收藏`
+    MaxCountMsg: `收藏遊戲已達上限30個\n請刪除後再進行新的收藏`,
+    createClubMiniumFee: 1000000
 };

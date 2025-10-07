@@ -5,7 +5,7 @@ import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { X } from 'lucide-vue-next';
 import { storeToRefs } from 'pinia';
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import AmountChange from '../../club/AmountChange.vue';
 import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
@@ -30,6 +30,7 @@ const isOpen = defineModel();
 const currentTab = ref('withdraw');
 const step = ref(1);
 const amount = ref(0);
+const donated = ref(false);
 
 const popupTitle = computed(() => {
     if (currentTab.value === 'withdraw' && step.value !== 1) {
@@ -106,7 +107,7 @@ const operateCashbox = async (operateType) => {
             await showReminder(successMessage).then(async () => {
                 isOpen.value = false;
                 await uStore.updateCoin();
-                emit('refresh');
+                donated.value = true;
             });
         }
     } catch (err) {
@@ -122,6 +123,10 @@ watch(
         amount.value = 0;
     }
 );
+
+onBeforeUnmount(() => {
+    if (donated.value) emit('refresh');
+});
 </script>
 
 <template>
@@ -171,6 +176,7 @@ watch(
                         >
                             <template #icon>
                                 <X
+                                    v-if="amount"
                                     class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-1/2 transform -translate-y-1/2"
                                     @click="amount = 0"
                                 />
@@ -235,6 +241,7 @@ watch(
                             >
                                 <template #icon>
                                     <X
+                                        v-if="amount"
                                         class="absolute right-[3%] text-white bg-[#6C727F] rounded-full cursor-pointer top-[50%] transform -translate-y-1/2"
                                         @click="amount = 0"
                                     />

@@ -5,14 +5,6 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import constant from '@/utils/constant';
 import { onMounted, ref, watch } from 'vue';
 
-// const announcements = [
-//     {
-//         title: '例行維護時間公告',
-//         context:
-//             '金金財寶娛樂城例行維護時間： <br> 每週二：10:00 ~ 12:00 (UTC+8) <br>如有異動都會在官方LINE@ 中公佈最新消息唷！ <br>遊戲中有任何問題或是建議，請聯繫金金財寶娛樂城LINE官方：@9453VIP<br>金金財寶娛樂城，為您打造最頂級的極致娛樂體驗！'
-//     }
-// ];
-
 const emit = defineEmits(['openPopupMidair']);
 
 const props = defineProps({ activeTabProp: Number, openPopupMidair: Function });
@@ -70,6 +62,7 @@ async function getEventList() {
 }
 
 async function getAnnouncementList() {
+    showLoading();
     try {
         const result = await list();
 
@@ -79,6 +72,8 @@ async function getAnnouncementList() {
         }
     } catch (err) {
         console.error(err);
+    } finally {
+        hideLoading();
     }
 }
 

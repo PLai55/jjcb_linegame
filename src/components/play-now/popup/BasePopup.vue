@@ -6,16 +6,20 @@ import { ref, watch, nextTick, onMounted, computed } from 'vue';
 const props = defineProps({
     title: String,
     withCloseUI: Boolean,
-    isADPopup: {
+    isMaskClosable: {
         type: Boolean,
-        default: false
+        default: true
     },
     customizedfn: {
         type: Function,
         default: null
+    },
+    isADPopup: {
+        type: Boolean,
+        default: false
     }
 });
-const emit = defineEmits(['close', 'afterLeave']);
+const emit = defineEmits(['close', 'afterLeave', 'cancel']);
 const isReportPopup = ref(false);
 const visible = defineModel();
 
@@ -71,12 +75,13 @@ onMounted(() => {
     <Teleport to="body">
         <!-- 白金版 -->
         <Transition name="fade" @after-leave="$emit('afterLeave')">
+            <!--mask -->
             <div
-                v-if="visible && isADPopup"
-                class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
+                v-if="visible && !isMaskClosable"
+                class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20 cant-close"
             ></div>
             <div
-                v-else-if="visible && !isADPopup"
+                v-else-if="visible && isMaskClosable"
                 class="fixed inset-0 z-50 backdrop-blur-sm bg-gray-200/20"
                 @click="closePopup"
             ></div>
@@ -117,7 +122,7 @@ onMounted(() => {
                     </div>
                 </div>
                 <div
-                    class="flex flex-col justify-center"
+                    class="flex flex-col justify-center pt-3"
                     :style="isADPopup ? { height: '100%' } : {}"
                 >
                     <slot name="content"></slot>
@@ -141,7 +146,7 @@ onMounted(() => {
                     >
                         <button
                             type="button"
-                            @click="customizedfn"
+                            @click="() => customizedfn(closePopup)"
                             v-if="customizedfn"
                         >
                             <X :stroke-width="4" class="w-6 h-6 text-white" />

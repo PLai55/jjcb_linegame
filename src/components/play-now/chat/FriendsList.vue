@@ -101,7 +101,7 @@ const startPrivateChat = async (friend) => {
         chatStore.sendMessage(msgData);
         emit('startPrivateChat', friend);
     } catch (error) {
-        console.log('發送訊息 錯誤：', error);
+        console.error('發送訊息 錯誤：', error);
     }
 };
 

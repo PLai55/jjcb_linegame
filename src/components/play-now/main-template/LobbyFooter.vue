@@ -19,29 +19,14 @@ const props = defineProps({
     }
 });
 
-const { hasNewGfit, hasNewMail, hasClub, hasClubRights } =
-    storeToRefs(useUserInfoStore());
-
-const { notify } = storeToRefs(useChatServiceStore());
+const { hasNewGfit, hasClubRights, hasClub } = storeToRefs(useUserInfoStore());
 
 // 使用統一的 popup 管理
 const popupManager = inject('popupManager');
-
+const { setReturnable } = popupManager;
 const clubItem = computed(() => {
-    if (!hasClub.value) {
-        return {
-            text: '我的',
-            content: markRaw(
-                defineAsyncComponent(
-                    () => import('@/components/play-now/mine/Mine.vue')
-                )
-            ),
-            title: ['個人', '好友', '信箱', '紀錄'],
-            defaultActiveIndex: 0,
-            vip: 0,
-            icon: new URL('@/assets/images/play-now/user.webp', import.meta.url)
-        };
-    }
+    setReturnable(false);
+    // 若已勾選公會同意後直接進入公會
     if (hasClubRights.value) {
         return {
             text: '公會',
@@ -50,13 +35,13 @@ const clubItem = computed(() => {
                     () => import('@/components/play-now/club/ClubIndex.vue')
                 )
             ),
-            title: ['我的公會', '公會說明'],
-            defaultActiveIndex: 0,
+            title: ['我的公會', '全部公會', '公會說明'],
+            defaultActiveIndex: hasClub.value ? 0 : 1,
             vip: 0,
             icon: new URL('@/assets/images/play-now/club.webp', import.meta.url)
         };
     }
-
+    // 若無，需要打開公會權益
     return {
         text: '公會',
         content: markRaw(

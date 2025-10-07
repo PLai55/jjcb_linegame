@@ -1,16 +1,15 @@
 <script setup>
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
 import { ChevronLeftIcon, X } from 'lucide-vue-next';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch, nextTick } from 'vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { storeToRefs } from 'pinia';
 import NotificationDot from '@/components/play-now/NotificationDot.vue';
-import Divider from '../play-now/Divider.vue';
 import { useFriendStore } from '@/stores/useFriendStore';
 
 const footerInAnimate = ref(false);
 const closeBtnOutAnimate = ref(false);
-const backBtnOutAnimate = ref(false);
+const backBtnOutAnimate = ref(null);
 const { newFriendList } = storeToRefs(useFriendStore());
 const props = defineProps({
     isOpen: Boolean,
@@ -35,19 +34,20 @@ const props = defineProps({
     pageData: Object || null
 });
 
+const emits = defineEmits(['close', 'openPopupMidair', 'emitParent']);
+const { hasNewMail } = storeToRefs(useUserInfoStore());
+const isFullHeightPopup = ref(null);
+const isTitleArray = computed(() => Array.isArray(props.titleComponent));
+const activeIndex = ref(props.activeTab ?? 0);
 const textClass = computed(() => {
     return Array.isArray(props.titleComponent) ? 'text-sm' : 'text-xl';
 });
-
-const emits = defineEmits(['close', 'openPopupMidair', 'emitParent']);
 
 const openPopupMidair = (title, content, props) => {
     emits('openPopupMidair', title, content, props);
 };
 
-const { hasNewMail } = storeToRefs(useUserInfoStore());
-
-function handleBack() {
+const handleBack = () => {
     if (props.onBack && props.returnable) {
         backBtnOutAnimate.value = true;
         setTimeout(() => {
@@ -56,25 +56,20 @@ function handleBack() {
             props.onBack();
         }, 300);
     }
-}
+};
 
 function handleClose() {
     closeBtnOutAnimate.value = true;
+    if (isSoundsOpen.value) {
+        closeSound.currentTime = 0;
+        closeSound.play();
+    }
     setTimeout(() => {
-        if (isSoundsOpen.value) {
-            closeSound.currentTime = 0;
-            closeSound.play();
-        }
         closeBtnOutAnimate.value = false;
         activeIndex.value = props.activeTab;
         emits('close');
     }, 300);
 }
-
-const isFullHeightPopup = ref(null);
-const isTitleArray = computed(() => Array.isArray(props.titleComponent));
-
-const activeIndex = ref(props.activeTab ? props.activeTab : 0);
 
 watch(
     () => props.activeTab,
@@ -130,6 +125,13 @@ watch(
                   newVal?.includes('商城') ||
                   newVal?.includes('聊天'))
             : (isFullHeightPopup.value = newVal[0].includes('排行榜'));
+    }
+);
+
+watch(
+    () => activeIndex.value,
+    (newVal) => {
+        if (newVal === undefined) activeIndex.value = props.activeTab;
     }
 );
 </script>
@@ -226,6 +228,7 @@ watch(
                         :navigateToPage="props.navigateToPage"
                         @openPopupMidair="openPopupMidair"
                         @close="handleClose"
+                        @getActivedTab="setActiveIndex"
                         @emitParent="
                             (name, ...args) => {
                                 emits('emitParent', name, args);
@@ -253,7 +256,10 @@ watch(
                             v-show="!backBtnOutAnimate"
                             class="platinum-btn-close font-extrabold w-32 text-white h-12 mt-5 mb-[60px] mx-10 flex justify-center items-center flex-row rounded-full"
                         >
-                            <button @click="handleBack">
+                            <button
+                                @click="handleBack"
+                                :disabled="backBtnOutAnimate"
+                            >
                                 <ChevronLeftIcon
                                     :class="'inline -ml-2 mb-1 text-white'"
                                 />

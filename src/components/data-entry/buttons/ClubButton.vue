@@ -25,11 +25,13 @@ const size = computed(() => {
             return 'w-28';
         case 'md':
             return 'w-[120px]';
+        case attrs.size:
+            return `${attrs.size}`;
     }
 });
 </script>
 <template>
-    <div class="relative">
+    <div>
         <button
             type="button"
             class="club-btn"
