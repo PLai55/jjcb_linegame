@@ -98,7 +98,7 @@ const getADInfo = async () => {
         const result = await ADInfo();
         const { code, data } = result.data;
         if (code === constant.ResponseCode.Success) {
-            if (data?.length === 0 || !data) {
+            if (data.length === 0) {
                 return;
             } else {
                 // 排序 & 過濾未開始或是已結束的活動
@@ -122,25 +122,6 @@ const getADInfo = async () => {
     }
 };
 
-// 確認蓋板廣告狀態是否存入localStorage與確認本日不要再出現日期是否過期
-const handleResetADStatus = () => {
-    const ADInfo = JSON.parse(localStorage.getItem('noShowAD'));
-    if (!localStorage.getItem('noShowAD')) {
-        localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
-        return;
-    }
-    if (now > new Date(ADInfo.currentDate)) {
-        localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
-    }
-};
-async function connectToChat() {
-    try {
-        await chatStore.restart(3);
-    } catch (err) {
-        console.error(err);
-    }
-}
-
 async function connectToChat() {
     try {
         await chatStore.restart(3);
@@ -160,6 +141,18 @@ const searchContentHeight = computed(() => {
     }
     return searchBarHeight + bottomSafeArea; // 240px
 });
+
+const handleResetADStatus = () => {
+    const ADInfo = JSON.parse(localStorage.getItem('noShowAD'));
+    if (!localStorage.getItem('noShowAD')) {
+        localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
+        return;
+    }
+    if (now > new Date(ADInfo.currentDate)) {
+        localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
+    }
+};
+
 let favoriteGameList = [];
 const favoriteCount = ref(0);
 
@@ -190,9 +183,6 @@ const handleScrollToTop = () => {
 
 onMounted(async () => {
     const isNewRegister = await initialize();
-    handleResetADStatus();
-    await getADInfo();
-
     await nextTick();
     if (document.querySelector('.header-logo')) {
         isTeleportLogoReady.value = true;
@@ -204,6 +194,8 @@ onMounted(async () => {
     if (searchAreaRef.value) {
         searchAreaRef.value.addEventListener('scroll', handleScroll);
     }
+    await getADInfo();
+    handleResetADStatus();
 
     // 廣告 + 新手禮包
     if (!noShowAD.value && ADs.value.length !== 0) {
