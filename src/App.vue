@@ -62,7 +62,6 @@ const showWebsiteShutDownInfo = () => {
 watch(
     () => route.fullPath,
     (newValue) => {
-        console.log(newValue);
         if (
             (newValue.includes('personal-center') && !uStore.isLoggin) ||
             newValue.includes('play-now')
@@ -74,7 +73,6 @@ watch(
 );
 
 onMounted(async () => {
-    console.log(route.path);
     router.isReady().then(() => {
         isReady.value = true;
     });
