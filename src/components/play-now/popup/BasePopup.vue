@@ -1,7 +1,7 @@
 <script setup>
 import { X } from 'lucide-vue-next';
 import { closeSound, isSoundsOpen } from '@/utils/soundsManager';
-import { ref, watch, nextTick, onMounted, computed } from 'vue';
+import { ref, watch, nextTick, onMounted, computed, customRef } from 'vue';
 
 const props = defineProps({
     title: String,
@@ -15,6 +15,10 @@ const props = defineProps({
         default: null
     },
     isADPopup: {
+        type: Boolean,
+        default: false
+    },
+    isOfficialPopup: {
         type: Boolean,
         default: false
     }
@@ -94,10 +98,12 @@ onMounted(() => {
         >
             <div
                 v-if="visible"
-                class="platinum-popup origin-center max-w-450 w-3/4 mx-auto fixed z-50 inset-0 py-3 pb-5 px-3"
+                class="platinum-popup origin-center w-3/4 mx-auto fixed z-50 inset-0 py-3 pb-5 px-3"
                 :class="{
                     'h-[95vh] mt-[5vh]': largePopup || isReportPopup,
-                    'm-auto h-fit': mediunPopup || reminderPopup
+                    'm-auto h-fit': mediunPopup || reminderPopup,
+                    'max-w-450': !isOfficialPopup,
+                    'max-w-[1024px]': isOfficialPopup
                 }"
                 :style="
                     isADPopup
