@@ -63,12 +63,58 @@ const RegisterForm = async (mode) => {
         invitationCodeError.value = '邀請碼不得為空';
         isValid = false;
     }
-    if (isValid) {
-        const formData = {
-            username: username.value,
-            password: password.value,
-            phone: phone.value
-        };
+
+    // if (isValid) {
+    //     const formData = {
+    //         username: username.value,
+    //         password: password.value,
+    //         club_code: invitationCode.value
+    //     };
+    //     emit('register', formData); // 將表單資料傳給父組件
+    // }
+
+    // 共用的 UTM 參數
+    const getUtmParams = () => ({
+        utm_source: sessionStorage.getItem('utm_source'),
+        utm_medium: sessionStorage.getItem('utm_medium'),
+        utm_campaign: sessionStorage.getItem('utm_campaign'),
+        utm_term: sessionStorage.getItem('utm_term'),
+        utm_content: sessionStorage.getItem('utm_content'),
+        utm_id: sessionStorage.getItem('utm_id')
+    });
+
+    const uStore = useUserInfoStore();
+
+    try {
+        if (isValid) {
+            const utmParams = getUtmParams();
+            const payload = {
+                ...utmParams,
+                device_id: '',
+                account: username.value,
+                password: window.btoa(password.value),
+                club_code: invitationCode.value
+            };
+
+            if (mode === 'login') {
+                const res = await login(payload);
+                emit('close');
+                uStore.setOfficialProfile(res.data.data);
+                uStore.isLoggin = true;
+                router.push('/play-now/lobby');
+                return;
+            } else if (mode === 'register') {
+                const res = await register(payload);
+                emit('close');
+                return;
+            }
+        }
+    } catch (error) {
+        const code = error.response.data.code;
+        if (code === 88) {
+            invitationCodeError.value = '未知錯誤，請稍後再嘗試';
+        }
+        emit('close');
     }
 
     return isValid;
