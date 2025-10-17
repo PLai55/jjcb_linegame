@@ -20,7 +20,7 @@ const getRouteLink = (item) => {
 
 <template>
     <div class="w-full h-fit flex justify-between items-center flex-row">
-        <ul class="flex-grow flex justify-center pl-[84px]">
+        <ul class="flex-grow flex justify-center pl-[25px]">
             <RouterLink
                 v-for="item in officialMenuItems"
                 :key="item.label"

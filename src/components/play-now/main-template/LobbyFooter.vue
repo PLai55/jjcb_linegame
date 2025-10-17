@@ -3,7 +3,7 @@ import NotificationDot from '@/components/play-now/NotificationDot.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { isSoundsOpen, menuBtnSound } from '@/utils/soundsManager';
 import { storeToRefs } from 'pinia';
-import { useChatServiceStore } from '@/stores/chatServiceStore';
+import { useReminderPopup } from '@/composables/useReminderPopup';
 import {
     computed,
     defineAsyncComponent,
@@ -12,6 +12,7 @@ import {
     onMounted
 } from 'vue';
 
+const { showReminder } = useReminderPopup();
 const props = defineProps({
     showGoTop: {
         type: Boolean,
@@ -81,11 +82,7 @@ const menuItems = computed(() => [
     },
     {
         text: '商城',
-        content: markRaw(
-            defineAsyncComponent(
-                () => import('@/components/play-now/charge/Charge.vue')
-            )
-        ),
+        content: null,
         title: '商城',
         vip: 0,
         icon: new URL('@/assets/images/play-now/shop.webp', import.meta.url)
@@ -114,7 +111,10 @@ async function openPopup(item) {
         menuBtnSound.currentTime = 0;
         menuBtnSound.play();
     }
-
+    if (item.text === '商城') {
+        await showReminder('商城儲值功能已關閉');
+        return;
+    }
     popupManager.openPopup(item);
 }
 

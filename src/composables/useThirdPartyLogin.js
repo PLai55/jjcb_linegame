@@ -54,10 +54,10 @@ export function useThirdPartyLogin() {
         // }
 
         // if (import.meta.env.PROD) {
-            // fbq('trackSingle', '1434037387731680', 'InitiateCheckout',{
-            //     content_name: '會員登入',
-            //     status: '成功'
-            // });
+        // fbq('trackSingle', '1434037387731680', 'InitiateCheckout',{
+        //     content_name: '會員登入',
+        //     status: '成功'
+        // });
         // }
         // fbq('trackSingle', '968262808793070', 'InitiateCheckout',{
         //     content_name: '會員登入',
@@ -77,7 +77,6 @@ export function useThirdPartyLogin() {
         //         status: '成功'
         //     });
         // }
-        
     };
 
     // ===== LINE 登入相關方法 =====

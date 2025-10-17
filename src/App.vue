@@ -2,17 +2,21 @@
 import RegisterDialog from '@/components/official/Dialog/RegisterDialog.vue';
 import { useUserInfoStore } from '@/stores/useUserInfoStore';
 import { ChevronUp } from 'lucide-vue-next';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import { Vue3Lottie } from 'vue3-lottie';
-import { useThirdPartyLogin } from './composables/useThirdPartyLogin';
+import { useDynamicPopup } from '@/composables/useDynamicPopup';
 import { openPlayNow } from './utils/common';
+import WebsiteClosedInformation from './components/official/event/WebsiteClosedInformation.vue';
 
 const route = useRoute();
 const router = useRouter();
 const uStore = useUserInfoStore();
+const { isLoggin } = useUserInfoStore();
 const isReady = ref(false);
 const playNowButtonData = ref(null);
+const emit = defineEmits(['close']);
+const { openPopup } = useDynamicPopup();
 const inPlayNowPage = computed(() => {
     if (!isReady.value) return false;
     return (
@@ -48,7 +52,29 @@ const loadAnimationButton = async () => {
         });
 };
 
+const showWebsiteShutDownInfo = () => {
+    if (inPlayNowPage.value) {
+        return;
+    }
+    openPopup(WebsiteClosedInformation);
+};
+
+watch(
+    () => route.fullPath,
+    (newValue) => {
+        console.log(newValue);
+        if (
+            (newValue.includes('personal-center') && !uStore.isLoggin) ||
+            newValue.includes('play-now')
+        ) {
+            return;
+        }
+        showWebsiteShutDownInfo();
+    }
+);
+
 onMounted(async () => {
+    console.log(route.path);
     router.isReady().then(() => {
         isReady.value = true;
     });

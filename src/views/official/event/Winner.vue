@@ -82,7 +82,7 @@ import { formatWithCommas } from '@/utils/common';
                         私訊，逾期視同放棄活動資格。
                     </li>
                     <li class="list-decimal">
-                        5. 遊戲過程中如出現和局，無須重新計算連勝次數。
+                        遊戲過程中如出現和局，無須重新計算連勝次數。
                     </li>
                     <li class="list-decimal">
                         此活動一天內(00:00:00-23:59:59 GMT+8)僅能申請一次。
