@@ -128,13 +128,6 @@ const handleResetADStatus = () => {
         localStorage.setItem('noShowAD', JSON.stringify(noShowADTimeStamp));
     }
 };
-async function connectToChat() {
-    try {
-        await chatStore.restart(3);
-    } catch (err) {
-        console.error(err);
-    }
-}
 
 async function connectToChat() {
     try {
