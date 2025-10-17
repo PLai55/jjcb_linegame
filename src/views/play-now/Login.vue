@@ -22,12 +22,6 @@ const {
     handleAccountLogin,
     showRegisterPopup
 } = useThirdPartyLogin();
-const {
-    handleLogin,
-    handleTelegramLogin,
-    handleAccountLogin,
-    showRegisterPopup
-} = useThirdPartyLogin();
 const { updateUTMSource } = useUTMSource();
 
 const lineBtnInAnimate = ref(false);
@@ -41,9 +35,6 @@ const { data: isAdult } = useLocalStorage('is_adult', null);
 const openAdultAlert = () => {
     showAdultAlert.value = true;
     currentTitle.value = '溫馨提醒';
-    currentContent.value = defineAsyncComponent(
-        () => import('@/components/play-now/popup/AdultAlertPopup.vue')
-    );
     currentContent.value = defineAsyncComponent(
         () => import('@/components/play-now/popup/AdultAlertPopup.vue')
     );
@@ -63,7 +54,6 @@ const openCustomerService = () => {
 
     if (isMobile) {
         window.location.href = lineUrl;
-        setTimeout(() => (window.location.href = webUrl), 700);
         setTimeout(() => (window.location.href = webUrl), 700);
     } else window.open(webUrl);
 };
@@ -87,9 +77,6 @@ updateUTMSource();
 const isMobile = getUserDevice() === 'mobile';
 if (isMobile && !liff.isInClient()) {
     const urlParams = new URLSearchParams(window.location.search);
-    const liffUrl = new URL(
-        `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
-    );
     const liffUrl = new URL(
         `https://line.me/R/app/${import.meta.env.VITE_LIFF_ID}`
     );
@@ -129,7 +116,7 @@ if (isMobile && !liff.isInClient()) {
                 </Transition>
             </div>
             <Headset
-                class="main-head bg-white/30 text-[#FF4718] backdrop-blur-2xl rounded-full"
+                class="main-head bg-white/30 text-white backdrop-blur-2xl rounded-full"
                 @click="openCustomerService"
             />
             <span class="text-gray-700 ml-auto pr-0.5">{{ appVersion }}</span>
@@ -142,24 +129,7 @@ if (isMobile && !liff.isInClient()) {
             @close="showAdultAlert = false"
             :withCloseUI="false"
         />
-        <PopupBoxMidair
-            :isOpen="showAdultAlert"
-            :titleComponent="currentTitle"
-            :contentComponent="currentContent"
-            @close="showAdultAlert = false"
-            :withCloseUI="false"
-        />
 
-        <RegisterPopup
-            :visible="showRegisterPopup"
-            @close="showRegisterPopup = false"
-            @register="
-                (formData) => {
-                    console.log('註冊帳號資料', formData);
-                }
-            "
-        />
-    </div>
         <RegisterPopup
             :visible="showRegisterPopup"
             @close="showRegisterPopup = false"
