@@ -5,7 +5,7 @@ import { hideLoading, showLoading } from '@/components/feedback/loadingService';
 import BasePopup from '@/components/play-now/popup/BasePopup.vue';
 import constant from '@/utils/constant';
 import { X } from 'lucide-vue-next';
-import { onMounted, ref, watch } from 'vue';
+import { ref } from 'vue';
 import { useReminderPopup } from '@/composables/useReminderPopup';
 import { normalBtnSound, setSound, isSoundsOpen } from '@/utils/soundsManager';
 const props = defineProps({
@@ -14,14 +14,11 @@ const props = defineProps({
         default: ''
     }
 });
-
 const emit = defineEmits(['refresh']);
-
 const { showReminder } = useReminderPopup();
-
 const isOpen = defineModel();
-
 const introInput = ref(props.defaultValue);
+
 const validate = () => {
     const maxlength = 50;
     if (introInput.value.length > maxlength) {

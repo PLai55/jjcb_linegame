@@ -35,8 +35,6 @@ import ClubInfo from './ClubInfo.vue';
 import NumberCounter from '@/components/data-entry/NumberCounter.vue';
 import { storeToRefs } from 'pinia';
 import { useReminderPopup } from '@/composables/useReminderPopup';
-import { resolve } from 'vue-carousel-3d';
-import { isValid } from 'date-fns';
 
 const { openPopup } = useDynamicPopup();
 const { copyToClipboard } = useClipboard();
